@@ -1,0 +1,81 @@
+"""Recount demo CODE and LE sites covered by the independently verified WLINK trials."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+from check_collide import COLLIDE
+from check_defaults import DEFAULTS
+from check_geometry import BLOCK, GEOMETRY
+from check_palette import PALETTE
+from check_pcm import PCM
+from check_slopes import SLOPES
+from check_unit import EDITOR, MOVEMENT
+from verify import DEMO, require
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from le_fixups import read_le_fixups
+from restoration_diagram import DEMO_CODE_SITES, LINKED
+from verify_c_leaf import FUNCTION_ADDRESSES, LEAVES, SPRITE_PATH_BOARDS
+
+
+def units(spec):
+    return [(start, size, absolute) for size, _, absolute, _, start in spec.values()]
+
+
+def leaves(names):
+    return [(FUNCTION_ADDRESSES[name], LEAVES[name][1], None) for name in names]
+
+
+def trials():
+    # The first trial also owns the height queries used again by three others.
+    baseline = ('setinterpolation_', 'stopinterpolation_', 'updateinterpolations_',
+                'dointerpolations_', 'restoreinterpolations_', 'ksqrt_', 'krand_')
+    yield leaves(baseline) + units({'slphgt': SLOPES.units['slphgt']})
+    yield [(FUNCTION_ADDRESSES['drawline256_'], EDITOR.size, EDITOR.absolute)]
+    yield units(PALETTE.units)
+    yield units(SLOPES.units)
+    yield units(PCM.units)
+    yield units(DEFAULTS.units)
+    movement = leaves(name for group in MOVEMENT.groups.values() for name in group)
+    require(sum(size for _, size, _ in movement) == MOVEMENT.size, 'Movement coverage changed')
+    yield movement + units(COLLIDE.units)
+    yield leaves(SPRITE_PATH_BOARDS)
+    yield units(BLOCK) + units(GEOMETRY.units)
+
+
+def verify(image):
+    require(sha256(image).hexdigest() == DEMO, 'Unknown reference')
+    le = read_le_fixups(image)
+    pointers = le['pointers']
+    first, limit = 0x10000, 0x10000 + 414639
+    require((le['record_count'], len(pointers), len(pointers.between(first, limit))) ==
+            (23359, 23350, DEMO_CODE_SITES), 'Unexpected record or site count')
+
+    ranges, occupied, sites = set(), set(), set()
+    result = {}
+    for (label, expected, count), group in zip(LINKED, trials(), strict=True):
+        before, previous = len(occupied), len(sites)
+        for start, size, absolute in group:
+            end = start + size
+            require(first <= start < end <= limit, f'{label} outside CODE')
+            fields = pointers.between(start, end)
+            require(absolute is None or len(fields) == absolute, f'{label} absolute count at {start:#x}')
+            require(all(pos + 4 <= end for pos, _ in fields), f'{label} splits a relocation')
+            if (start, end) in ranges:
+                continue
+            require(occupied.isdisjoint(range(start, end)), f'{label} overlaps a different range')
+            ranges.add((start, end))
+            occupied.update(range(start, end))
+            sites.update(pos for pos, _ in fields)
+        added = len(occupied) - before, len(sites) - previous
+        require(added == (expected, count), f'{label} adds {added} bytes and sites')
+        result[label] = dict(code=added[0], sites=added[1])
+    return dict(code=len(occupied), sites=len(sites), available=DEMO_CODE_SITES, trials=result)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('reference', type=Path)
+    print(json.dumps(verify(parser.parse_args().reference.read_bytes()), indent=2))

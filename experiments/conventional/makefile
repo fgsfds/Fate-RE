@@ -143,6 +143,24 @@ slopes.lib : grouscan.obj pallook.obj animate.obj slphgt.obj
 slopes.exe : slhost.obj returns.obj slopes.lib slopes.rsp
     $(LD) @slopes.rsp
 
+# Retain the adjacent engine blocks in source order. The two utility
+# members can be pulled from their library on demand.
+geometry : geometry.exe .SYMBOLIC
+
+sectwall.obj : sectwall.c
+align.obj : align.c
+wallproj.obj : wallproj.c
+
+geohost.obj : geohost.c slhost.c bgeom.h
+    $(CC) geohost.c $(HOSTFLAGS) /fo=$@
+
+geometry.lib : pallook.obj animate.obj
+    $(AR) geometry.lib /n /b +pallook.obj +animate.obj
+
+geometry.exe : geohost.obj returns.obj sectwall.obj slphgt.obj align.obj &
+               wallproj.obj grouscan.obj geometry.lib geometry.rsp
+    $(LD) @geometry.rsp
+
 editor : editor.exe .SYMBOLIC
 
 editunit.obj : editunit.c line256.c line16.c modes16.c clear2d.c grid2d.c &

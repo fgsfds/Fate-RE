@@ -34,32 +34,40 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 129,577 distinct CODE bytes (31.251%).
-WLINK placed 102,678 of those bytes (24.763% of demo CODE)
+WMAKE built 133,924 distinct CODE bytes (32.299%).
+WLINK placed 107,025 of those bytes (25.812% of demo CODE)
 in isolated DOS/4G executables with native LE relocations. The other
 trials stop at source-built WLIB archives.
 
-| Source group | Verified through | Distinct bytes added |
-| --- | --- | ---: |
-| Interpolation and engine primitives | WLINK | 1,226 |
-| Map editor | WLINK | 6,593 |
-| Palette and input | WLINK | 1,936 |
-| Slope renderer | WLINK | 3,480 |
-| PCM mixer | WLINK | 10,408 |
-| Board actors and object sequences | WLINK | 50,417 |
-| Movement and collision queries | WLINK | 15,359 |
-| Board path initializers | WLINK | 13,259 |
-| Shared engine returns | WLIB | 15,493 |
-| Walls and EGA text | WLIB | 6,909 |
-| Startup and gameplay | WLIB | 4,497 |
+The linked ranges contain **6,994 of 22,549 unique LE relocation
+sites in demo CODE (31.017%)**. This measures the
+subsystems tested with WLINK. The full executable still uses Python to
+place the objects and emit all 23,359 LE records. Cross-page records
+count once per site. The 801 sites outside CODE are excluded.
+
+| Source group | Verified through | Distinct bytes added | LE sites added |
+| --- | --- | ---: | ---: |
+| Interpolation and engine primitives | WLINK | 1,226 | 67 |
+| Map editor | WLINK | 6,593 | 124 |
+| Palette and input | WLINK | 1,936 | 107 |
+| Slope renderer | WLINK | 3,480 | 254 |
+| PCM mixer | WLINK | 10,408 | 640 |
+| Board actors and object sequences | WLINK | 50,417 | 4,535 |
+| Movement and collision queries | WLINK | 15,359 | 242 |
+| Board path initializers | WLINK | 13,259 | 839 |
+| Wall and slope geometry | WLINK | 4,347 | 186 |
+| Shared engine returns | WLIB | 15,493 | — |
+| Walls and EGA text | WLIB | 6,909 | — |
+| Startup and gameplay | WLIB | 4,497 | — |
 
 Each demo byte counts once. The three interpolation link orders use the same
-objects. The slope renderer and collision trial reuse the 823-byte
-height query module from the first trial. The 225 bytes of
+objects. The slope, collision and geometry trials reuse the 823-byte
+height query module. Geometry also reuses the renderer and its two
+support functions. The 225 bytes of
 `clipinsideboxline` count under collision once linked. The counts
 exclude test callers, temporary return stubs and runtime
 libraries. See the [build experiments](experiments/conventional/README.md)
-for the commands and verification results.
+for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).
 
 </details>
 <!-- code-attribution:end -->

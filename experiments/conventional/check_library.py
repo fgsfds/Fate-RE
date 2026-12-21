@@ -18,6 +18,8 @@ class Archive:
     coverage: tuple  # supported placements, public names and referenced names
     experimental: tuple = ()  # no exact-build counterpart
     control_paths: dict = field(default_factory=dict)  # overrides relative to controls
+    direct: dict = field(default_factory=dict)  # ordered loose game objects, same shape as units
+    aliases: dict = field(default_factory=dict)  # external spelling to mapped provider
 
 
 LEGACY = '8241274ed4fd62f81b1524025cf0207245690241a340ba7388624145518a3eca'
@@ -34,20 +36,31 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
     members = report(rekit, 'relocs', lib, '--members')
     require(tuple(PureWindowsPath(m['name']).stem.lower() for m in members) == tuple(trial.units),
             f'{lib.name} archive contents')
-    options = []
+    require(not (trial.units.keys() & trial.direct.keys()), 'Duplicate game unit')
+    options = [stage / (unit + '.obj') for unit in trial.direct]
     if not demo:
         link_map = stage / (trial.name + '.map')
         selected = re.findall(r'^Module: .*?clib3r\.lib\(([^)]+)\)', link_map.read_text('ascii'), re.I | re.M)
         require(tuple(selected) == trial.crt, 'Unexpected CRT providers')
-        options = [stage / name for name in trial.support]
+        options.extend(stage / name for name in trial.support)
+        if trial.direct:
+            options.append('--require-all-members')
+        if trial.aliases:
+            options.extend(['--wlink-aliases', stage / (trial.name + '.rsp')])
         options.extend(['--wlink-map', link_map, '--require-clean-map'])
     info = report(rekit, 'omf-candidates', image, lib, *options, '--segment', '_TEXT')
+    archive, *others = info['inputs']
+    loose, support = others[:len(trial.direct)], others[len(trial.direct):]
     if not demo:
         proof = info['wlink_map']
         require(not proof['diagnostics'] and not proof['unsupported_inputs'] and
                 (proof['supported_placements'], proof['public_names'], proof['referenced_names'])
                 == trial.coverage, 'Incomplete map evidence')
-        for data, (name, expected) in zip(info['inputs'][1:], trial.support.items(), strict=True):
+        if trial.aliases:
+            aliases = {a['alias']: a['target']['symbol'] for a in proof['aliases'] if a['verified']}
+            require(len(proof['aliases']) == len(aliases) and aliases == trial.aliases,
+                    'Unverified or unexpected response aliases')
+        for data, (name, expected) in zip(support, trial.support.items(), strict=True):
             host, = data['matches']
             pos, = host['placements']
             require(pos['wlink']['supported'] and (host['segment']['size'], pos['address']) == expected,
@@ -55,11 +68,16 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
             if name.endswith('.lib') and check_bindings:
                 check_bindings(PureWindowsPath(host['member']['name']).stem.lower(), pos, False)
     positions = {}
-    for match in info['inputs'][0]['matches']:
+    units = {**trial.units, **trial.direct}
+    matches = [(PureWindowsPath(m['member']['name']).stem.lower(), m) for m in archive['matches']]
+    for unit, data in zip(trial.direct, loose, strict=True):
+        match, = data['matches']
+        matches.append((unit, match))
+    for unit, match in matches:
         member = match['member']
-        unit = PureWindowsPath(member['name']).stem.lower()
-        require(unit in trial.units and unit not in positions, f'Unexpected member {unit}')
-        size, count, absolute, relative, address = trial.units[unit]
+        require(unit in units and unit not in positions and bool(member) == (unit in trial.units),
+                f'Unexpected unit {unit}')
+        size, count, absolute, relative, address = units[unit]
         pos, = match['placements']
         positions[unit] = pos['address']
         calls = [b for b in pos['bindings'] if b['relative']]
@@ -75,13 +93,14 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
         layout = report(rekit, 'omf-layout', obj, '--segment', 'CODE')['layout']
         require(layout['publics'] == [dict(name=p['name'], offset=p['offset']) for p in match['publics']],
                 f'{unit} archive publics')
-        compare_code(rekit, obj, lib, '--actual-member', str(member['ordinal']))
+        if member:
+            compare_code(rekit, obj, lib, '--actual-member', str(member['ordinal']))
         if controls and unit not in trial.experimental:
             control = controls / trial.control_paths.get(unit, obj.name)
             check = report(rekit, 'omf-layout', control, '--segment', 'CODE')['layout']
             require(check == layout, f'{unit} exact build layout')
             compare_code(rekit, obj, control)
-    require(tuple(positions) == tuple(trial.units), 'Missing or reordered archive members')
+    require(tuple(positions) == tuple(units), 'Missing or reordered units')
     return positions
 
 

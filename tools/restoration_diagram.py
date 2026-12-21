@@ -2,19 +2,23 @@
 from html import escape
 
 
-# Distinct demo CODE bytes added by each trial. The three baseline link
+# Additional demo CODE bytes and unique LE sites in each link trial.
+# Recount with experiments/conventional/check_scope.py. The baseline link
 # orders count once. Slopes and collision reuse the baseline slphgt
 # object. Collision also links clipline from the shared returns trial.
-# See experiments/conventional/README.md for the verification commands.
+# Geometry also reuses the four slope objects. Archived-only bytes below
+# are excluded from the linked relocation count.
+DEMO_CODE_SITES = 22549
 LINKED = (
-    ('Interpolation and engine primitives', 1226),
-    ('Map editor', 6593),
-    ('Palette and input', 1936),
-    ('Slope renderer', 4303 - 823),
-    ('PCM mixer', 10408),
-    ('Board actors and object sequences', 32303 + 18114),
-    ('Movement and collision queries', 16182 - 823),
-    ('Board path initializers', 13259),
+    ('Interpolation and engine primitives', 1226, 67),
+    ('Map editor', 6593, 124),
+    ('Palette and input', 1936, 107),
+    ('Slope renderer', 4303 - 823, 254),
+    ('PCM mixer', 10408, 640),
+    ('Board actors and object sequences', 32303 + 18114, 4535),
+    ('Movement and collision queries', 16182 - 823, 242),
+    ('Board path initializers', 13259, 839),
+    ('Wall and slope geometry', 170 + 425 + 3752, 186),
 )
 ARCHIVED = (
     ('Shared engine returns', 15718 - 225),
@@ -24,12 +28,16 @@ ARCHIVED = (
 
 
 def scope_bytes():
-    linked = sum(n for _, n in LINKED)
+    linked = sum(n for _, n, _ in LINKED)
     return linked + sum(n for _, n in ARCHIVED), linked
 
 
+def linked_sites():
+    return sum(n for _, _, n in LINKED)
+
+
 def progress_svg(audit, libraries):
-    """All percentages use the same denominator. Vendor bytes are a subset."""
+    """Use CODE bytes for source and build coverage, and distinct sites for relocations."""
     total = audit['code_bytes']
     compiler = audit['compiler_instructions']
     tables = audit['compiler_tables_and_alignment']
@@ -49,14 +57,15 @@ def progress_svg(audit, libraries):
     white, muted, line = '#f4f8fc', '#b1c1d3', '#304056'
     mint, gold, lilac, blue = '#67e5c2', '#ffc37c', '#b5b1ff', '#75bdff'
     svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" width="960" height="512"',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552"',
         '     role="img" aria-labelledby="title desc">',
         '  <title id="title">Fate-RE source restoration and conventional build coverage</title>',
         f'  <desc id="desc">Of {total:,} CODE bytes, C generated {compiler:,} instruction bytes. '
         f'Assembly accounts for {assembly:,} bytes, including {inline:,} inline and {vendor:,} precompiled. '
         f'Compiler tables and alignment use {tables:,} bytes. {unknown:,} bytes remain unclassified. '
-        f'WMAKE trials cover {compiled:,} bytes, including {linked:,} linked by WLINK.</desc>',
-        '  <rect width="960" height="512" rx="16" fill="#101b2b"/>',
+        f'WMAKE trials cover {compiled:,} bytes, including {linked:,} linked by WLINK. '
+        f'The linked ranges contain {linked_sites():,} of {DEMO_CODE_SITES:,} LE sites in CODE.</desc>',
+        '  <rect width="960" height="552" rx="16" fill="#101b2b"/>',
         '  <g font-family="Segoe UI, Arial, sans-serif">',
     ]
 
@@ -96,25 +105,28 @@ def progress_svg(audit, libraries):
     bar(36, 322, 888, 1, line)
     label(36, 365, 'Conventional build trials', 24, weight=700)
     label(924, 364, 'Share of demo CODE', 17, muted, end=True)
-    for y, name, trials, n, color in (
-        (407, 'WMAKE', len(LINKED + ARCHIVED), compiled, blue),
-        (447, 'WLINK', len(LINKED), linked, mint),
+    for y, name, detail, n, base, units, color in (
+        (407, 'WMAKE', f'{len(LINKED + ARCHIVED)} trials', compiled, total, f'{compiled:,} B', blue),
+        (447, 'WLINK', f'{len(LINKED)} trials', linked, total, f'{linked:,} B', mint),
+        (487, 'LE sites', 'covered', linked_sites(), DEMO_CODE_SITES,
+         f'{linked_sites():,} / {DEMO_CODE_SITES:,}', lilac),
     ):
         label(36, y, name, 18, color, 700)
-        label(152, y, f'{trials} trials', 17, muted)
+        label(152, y, detail, 17, muted)
         bar(243, y - 12, 426, 10, line)
-        bar(243, y - 12, 426 * n / total, 10, color)
-        label(804, y, f'{n:,} B', 18, end=True)
-        label(924, y, pct(n), 18, color, 700, end=True)
-    label(36, 489, 'WMAKE coverage includes the WLINK trials. The full demo still uses the custom packer.', 16, muted)
+        bar(243, y - 12, 426 * n / base, 10, color)
+        label(804, y, units, 17, end=True)
+        label(924, y, f'{100 * n / base:.3f}%', 18, color, 700, end=True)
+    label(36, 529, 'WMAKE includes the WLINK trials. The full build still uses Python to place code and emit LE fixups.', 16, muted)
     return '\n'.join([*svg, '  </g>', '</svg>', ''])
 
 
 def trial_details(total):
     compiled, linked = scope_bytes()
-    rows = ['| Source group | Verified through | Distinct bytes added |', '| --- | --- | ---: |']
-    for stage, trials in (('WLINK', LINKED), ('WLIB', ARCHIVED)):
-        rows.extend(f'| {name} | {stage} | {n:,} |' for name, n in trials)
+    rows = ['| Source group | Verified through | Distinct bytes added | LE sites added |',
+            '| --- | --- | ---: | ---: |']
+    rows.extend(f'| {name} | WLINK | {n:,} | {sites:,} |' for name, n, sites in LINKED)
+    rows.extend(f'| {name} | WLIB | {n:,} | — |' for name, n in ARCHIVED)
     return '\n'.join([
         '<details>',
         '<summary>How the WMAKE and WLINK trials were counted</summary>',
@@ -124,15 +136,22 @@ def trial_details(total):
         'in isolated DOS/4G executables with native LE relocations. The other',
         'trials stop at source-built WLIB archives.',
         '',
+        f'The linked ranges contain **{linked_sites():,} of {DEMO_CODE_SITES:,} unique LE relocation',
+        f'sites in demo CODE ({100 * linked_sites() / DEMO_CODE_SITES:.3f}%)**. This measures the',
+        'subsystems tested with WLINK. The full executable still uses Python to',
+        'place the objects and emit all 23,359 LE records. Cross-page records',
+        'count once per site. The 801 sites outside CODE are excluded.',
+        '',
         *rows,
         '',
         'Each demo byte counts once. The three interpolation link orders use the same',
-        'objects. The slope renderer and collision trial reuse the 823-byte',
-        'height query module from the first trial. The 225 bytes of',
+        'objects. The slope, collision and geometry trials reuse the 823-byte',
+        'height query module. Geometry also reuses the renderer and its two',
+        'support functions. The 225 bytes of',
         '`clipinsideboxline` count under collision once linked. The counts',
         'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
-        'for the commands and verification results.',
+        'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',
         '',
         '</details>',
     ])

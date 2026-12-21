@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'paths', 'collide')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'paths', 'geometry', 'collide')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -16,8 +16,8 @@ $archiveOnly = $unit -or $Target -eq 'gamecore'
 if ($Target -in 'walls', 'editor', 'collide' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'collide' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement, editor, palette, slopes, gamecore and collide targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'collide' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement, editor, palette, slopes, geometry, gamecore and collide targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -45,10 +45,10 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'slopes', 'collide' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'slopes', 'geometry', 'collide' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
-        !($Target -in 'slopes', 'collide' -and $path -eq 'binw/wasm.exe')) { continue }
+        !($Target -in 'slopes', 'geometry', 'collide' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -171,7 +171,7 @@ if ($Target -eq 'editor') {
         'experiments/conventional/editor.rsp' = 'editor.rsp'
     }
 }
-if ($Target -eq 'slopes') {
+if ($Target -in 'slopes', 'geometry') {
     $sources = @{
         'src/engine/bgeom.h' = 'bgeom.h'
         'src/engine/scale4.h' = 'scale4.h'
@@ -182,7 +182,17 @@ if ($Target -eq 'slopes') {
         'experiments/conventional/grouscan.c' = 'grouscan.c'
         'experiments/conventional/returns.asm' = 'returns.asm'
         'experiments/conventional/slhost.c' = 'slhost.c'
-        'experiments/conventional/slopes.rsp' = 'slopes.rsp'
+    }
+    if ($Target -eq 'geometry') {
+        $sources += @{
+            'src/engine/sectorofwall.c' = 'sectwall.c'
+            'src/engine/alignslopes.c' = 'align.c'
+            'src/engine/wall_projection.c' = 'wallproj.c'
+            'experiments/conventional/geohost.c' = 'geohost.c'
+            'experiments/conventional/geometry.rsp' = 'geometry.rsp'
+        }
+    } else {
+        $sources['experiments/conventional/slopes.rsp'] = 'slopes.rsp'
     }
 }
 if ($Target -eq 'paths') {
@@ -273,7 +283,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'collide'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -346,8 +356,14 @@ if ($isolated) {
         foreach ($object in 'moveunit', 'slphgt', 'raytrace', 'keepaway', 'clipadd', 'hit100', 'inside', 'clipline', 'mvhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -eq 'slopes') {
-        foreach ($object in 'grouscan', 'pallook', 'animate', 'slphgt', 'slhost') {
+    } elseif ($Target -in 'slopes', 'geometry') {
+        $members = 'grouscan', 'pallook', 'animate', 'slphgt'
+        if ($Target -eq 'geometry') {
+            $members += 'geohost', 'sectwall', 'align', 'wallproj'
+        } else {
+            $members += 'slhost'
+        }
+        foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'gamecore') {
@@ -445,6 +461,9 @@ $required = switch ($Target) {
     'palette' { 'palette.exe', 'palette.map', 'palette.lib', 'palhost.obj', 'palfade.obj', 'vgapal.obj', 'presinp.obj', 'mouse.obj' }
     'slopes' { 'slopes.exe', 'slopes.map', 'slopes.lib', 'slhost.obj', 'returns.obj',
                'grouscan.obj', 'pallook.obj', 'animate.obj', 'slphgt.obj' }
+    'geometry' { 'geometry.exe', 'geometry.map', 'geometry.lib', 'geohost.obj', 'returns.obj',
+                 'sectwall.obj', 'slphgt.obj', 'align.obj', 'wallproj.obj', 'grouscan.obj',
+                 'pallook.obj', 'animate.obj' }
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }

@@ -15,6 +15,8 @@ actor and object sequence initializers. The
 height queries and collision detection from two archives. The
 [paths target](#linked-board-paths) links all 25 board paths and their
 navigation data. The
+[geometry target](#linked-wall-and-slope-geometry) joins wall projection
+and slope rendering in demo order. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -671,3 +673,56 @@ against the linked image. With both optional inputs it also compares
 all 25 independent objects, their ordered fixups, and the demo placements.
 The [behavior test](../../tools/check_sprite_path_initializers.py) checks all
 263 route records separately.
+
+## Linked wall and slope geometry
+
+The `geometry` target links five ordered objects for sector lookup, slope
+heights, slope alignment, wall projection and sloped-plane drawing. It
+pulls animation and palette helpers from a source-built WLIB archive.
+Five [WLINK aliases](geometry.rsp) let projection and drawing use the
+same camera coordinates and view vector without changing either C API.
+The [caller](geohost.c) still supplies test storage and callbacks. Two
+shared exits are temporary assembly stubs.
+
+Use matching-decomp **2.5.199** or later to check the aliases. The
+`--controls` argument takes a completed exact build. Omit it or
+`--reference` to skip that comparison. To try the older WCC386, WLINK,
+stub and runtime, append `-Watcom100a $old` to **both** build commands
+using the [same kit as the collision trial](#linked-movement-and-collision-queries).
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target geometry
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target geometry
+python experiments/conventional/check_geometry.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
+```
+
+The [verifier](check_geometry.py) checks membership, the map, all five
+aliases, shared data bases, direct call destinations and the uninterrupted
+8,465-byte run. Add `--historical` with the path to the October 1995
+`ENGINE.OBJ` for a separate comparison of the slope renderer. No historical
+game object is linked.
+
+| DOS linker and runtime | Image bytes | LE records | Unique sites | SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| 10.5 | 28,765 | 524 | 523 | `721ef0846e9e5b997c76064b312bf6d4ab6ff45970383e2a52abcad39402fa57` |
+| 10.0a | 28,253 | 524 | 523 | `298963f719935b66addae50538e71f0c2a6fc8067d4a3915848593c00f4b96ac` |
+
+Two clean runs per toolchain reproduced all nine object files and each
+executable. Only the WLIB timestamps and corresponding checksums differed.
+One pointer crosses a page boundary in each image. The 10.0a image also
+matches all 10,832 bytes before the demo LE header.
+
+## Recounting the linked ranges
+
+```powershell
+python experiments/conventional/check_scope.py work/reference.exe
+```
+
+Run this optional [coverage check](check_scope.py) after the individual
+trials. It uses the pinned demo and the verified function and object
+ranges. It rejects partial overlaps, ignores repeated ranges, and compares
+the number of distinct CODE bytes and LE field starts with each row of
+the [README](../../README.md). The totals exclude archive-only trials,
+test code, runtime code, and relocation fields outside CODE. They measure
+which parts of the demo have been linked in isolation. They do not measure
+whether the complete executable can be linked with WLINK yet.
