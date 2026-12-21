@@ -1,0 +1,47 @@
+{
+  "bytes": 18,
+  "previous_inline": 8,
+  "transferred_ranges": [
+    [
+      0,
+      4
+    ]
+  ],
+  "inline_bytes": 4,
+  "inline_offsets": [
+    [
+      4,
+      8
+    ]
+  ],
+  "before_source_sha256": "a559b254b123cf4ca08f38b98f272db2ef22053329cebe3132a11c2fbd6b107a",
+  "source_sha256": "35a48a5536fa466673e98d142b65eb8b44941b3fda469ef63d078e1bf8dceb01",
+  "ordinary_object_sha256": "cdb0c36fd4fafe9425f44ec67c6d7dace5daf9918c32e9e7abe7ded6a4ccd70f",
+  "marker_object_sha256": "8d8de6f77e11c6fd5d3f8f7937d02e758c547c43d8800f4863fdcf26c7bfabc5",
+  "baseline_marker_sha256": "445b1b3bc0a96dd3551917da7239ea169ba93c591508adc71f2b2627fcd59202",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fucmsti.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "15c4bd45fbb2d033d427d68955c17a88cdb3cd9abdc037b42412d23f71af3ca9",
+  "baseline_report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
+  "updated_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "publics": [
+    {
+      "symbol": "fucom_sti_",
+      "offset": 0,
+      "raw_offset": 583474,
+      "bytes": 18,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          4,
+          8
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  }
+}

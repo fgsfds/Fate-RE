@@ -12,6 +12,15 @@ still use inline assembly. [544 cases](../tools/check_x87_memory.py) check
 the helper arguments and exits at every stack position, including both
 floating-point loads. The tests stop at helper boundaries.
 
+Another 27 x87 register and store handlers now take a byte offset for the
+selected stack slot. Watcom generates 128 more bytes of address arithmetic.
+Reserving EAX during the three overlapping saves in each non-popping
+integer store keeps the address calculation after the save. The rounding
+mask stays in assembly because the tested C forms split the 16-bit AND
+into two byte operations. [1,968 cases](../tools/check_x87_slots.py) check
+register pairs, sign and control changes, loads, rounding modes, signed
+overflow and restoration of the saved 80-bit values.
+
 [Palette upload](../src/runtime/upload_bios_palette.c) now packs RGB
 triples through a far pointer. The compiler generates all three component
 stores and adds the buffer offset without an explicit stack address.
@@ -1296,12 +1305,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 370,953 | 89.464% |
+| Compiler-generated instructions | 371,081 | 89.495% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 16,121 | 3.888% |
+| Inline assembly in C objects | 15,993 | 3.857% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 38,916 | 9.386% |
+| **Known assembly including inline assembly** | 38,788 | 9.355% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

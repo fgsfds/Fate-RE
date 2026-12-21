@@ -583,6 +583,7 @@ check_floor_extended {exe} {build}/flrext.obj | flrext
 check_narrow_fields {build}/narfld.obj | narfld
 check_fpu_slot_fields {build}/fpuslot.obj | fpuslot
 check_x87_slot_addresses {build}/slotaddr.obj | slotaddr
+check_x87_slots {exe} {build} | fpuentr fcomsti fucmsti fcpsti fucpsti fpustor fpudstr fpwmemc fpwm16c fpuimm
 check_integer_word_ops {build}/wordops.obj | wordops
 check_extended_bit_ops {build}/extbits.obj | extbits
 check_fp_immediate_ops {build}/immops.obj | immops

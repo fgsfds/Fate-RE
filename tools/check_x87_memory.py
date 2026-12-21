@@ -39,7 +39,31 @@ def machine(exe):
     return cpu
 
 
-def exercise(cpu, start, kind, op, slot, bits):
+def reach(cpu, address, end):
+    cpu.emu_start(address, end, count=24)
+    assert cpu.reg_read(r.UC_X86_REG_EIP) == end
+
+
+def call(cpu, address, name, saved=0):
+    reach(cpu, address, FUNCTION_ADDRESSES[name])
+    stack = STACK - saved
+    assert cpu.reg_read(r.UC_X86_REG_ESP) == stack - 4
+    resume, = struct.unpack('<I', cpu.mem_read(SS_BASE + stack - 4, 4))
+    cpu.reg_write(r.UC_X86_REG_ESP, stack)
+    return resume
+
+
+def checked_entry(exe, build, unit, name):
+    bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
+    raw, size = LEAVES[name]
+    address = raw - 0x25600
+    code, _ = bind((build / (unit + '.obj')).read_bytes(), name, address, {})
+    if code != exe[raw:raw+size]:
+        raise ValueError(f'{name} differs from the reference')
+    return address
+
+
+def exercise(cpu, start, kind, op, slot, bits, converter=None):
     write, read = cpu.reg_write, cpu.reg_read
     eax, ebx, edx = r.UC_X86_REG_EAX, r.UC_X86_REG_EBX, r.UC_X86_REG_EDX
     esp, edi = r.UC_X86_REG_ESP, r.UC_X86_REG_EDI
@@ -51,18 +75,7 @@ def exercise(cpu, start, kind, op, slot, bits):
                        (esp, STACK), (eax, 123), (ebx, 456), (edx, 789)):
         write(reg, value)
 
-    def reach(address, end):
-        cpu.emu_start(address, end, count=24)
-        assert read(r.UC_X86_REG_EIP) == end
-
-    def call(address, name):
-        reach(address, FUNCTION_ADDRESSES[name])
-        assert read(esp) == STACK - 4
-        resume, = struct.unpack('<I', cpu.mem_read(SS_BASE + STACK - 4, 4))
-        write(esp, STACK)
-        return resume
-
-    resume = call(start, FORMATS[kind][2])
+    resume = call(cpu, start, converter or FORMATS[kind][2])
     temporary = FRAME + 0x6c
     if op == 'ld':
         slot = (slot - 1) % 8
@@ -85,18 +98,18 @@ def exercise(cpu, start, kind, op, slot, bits):
     if kind == 'm64real':
         write(ebx, 0xdead0003)
     if op == 'ld':
-        reach(resume, FUNCTION_ADDRESSES['decode_next'])
+        reach(cpu, resume, FUNCTION_ADDRESSES['decode_next'])
     else:
-        resume = call(resume, HELPERS[op])
+        resume = call(cpu, resume, HELPERS[op])
         expected = (temporary, top) if op in ('subr', 'divr') else (top, temporary)
         assert (read(eax), read(edx)) == expected
         if op in ('com', 'comp'):
             write(eax, 0x4100)
-            reach(resume, FUNCTION_ADDRESSES['update_flags_pop' if op == 'comp' else 'update_flags'])
+            reach(cpu, resume, FUNCTION_ADDRESSES['update_flags_pop' if op == 'comp' else 'update_flags'])
             assert read(eax) == 0x4100
         else:
             assert read(ebx) == top
-            reach(resume, STOP)
+            reach(cpu, resume, STOP)
     assert read(esp) == STACK and read(edi) == 10*slot and read(r.UC_X86_REG_EBP) == FRAME
     assert read(r.UC_X86_REG_ESI) == OPERAND and read(r.UC_X86_REG_ES) == 16
     assert cpu.mem_read(FRAME, len(state)) == state
@@ -105,7 +118,6 @@ def exercise(cpu, start, kind, op, slot, bits):
 
 def check(exe, build):
     cpu = machine(exe)
-    bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
     cases = 0
     for kind, (comparison, arithmetic, _) in FORMATS.items():
         for op in list(HELPERS) + (['ld'] if kind.endswith('real') else []):
@@ -114,11 +126,7 @@ def check(exe, build):
             unit = comparison if op in ('com', 'comp') else arithmetic
             if kind == 'm64real' and op in ('add', 'mul', 'ld'):
                 unit = 'fpudam'
-            raw, size = LEAVES[name]
-            address = raw - 0x25600
-            code, _ = bind((build / (unit + '.obj')).read_bytes(), name, address, {})
-            if code != exe[raw:raw+size]:
-                raise ValueError(f'{name} differs from the reference')
+            address = checked_entry(exe, build, unit, name)
             for slot in range(8):
                 for bits in (0x4008000012347fff, 0xbff01234cdef8000):
                     try:

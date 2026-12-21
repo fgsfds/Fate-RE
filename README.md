@@ -16,11 +16,11 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 9.386%** of 414,639 CODE bytes.
+**Known assembly remaining 9.355%** of 414,639 CODE bytes.
 This includes 22,795 standalone bytes (5.498%, including tables and alignment)
-and 16,121 inline bytes (3.888%).
+and 15,993 inline bytes (3.857%).
 
-C generated **370,953 instruction bytes (89.464%)**.
+C generated **371,081 instruction bytes (89.495%)**.
 Compiler tables and alignment account for 4,770 more bytes.
 All CODE bytes are now accounted for.
 
@@ -77,7 +77,7 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 9.563% known assembly, including 4.174% inline.
+The historical build has 9.532% known assembly, including 4.143% inline.
 The chart's source breakdown describes the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.

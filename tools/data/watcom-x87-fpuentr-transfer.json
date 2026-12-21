@@ -1,0 +1,354 @@
+{
+  "bytes": 242,
+  "previous_inline": 154,
+  "transferred_ranges": [
+    [
+      0,
+      4
+    ],
+    [
+      13,
+      17
+    ],
+    [
+      26,
+      30
+    ],
+    [
+      40,
+      44
+    ],
+    [
+      53,
+      57
+    ],
+    [
+      66,
+      70
+    ],
+    [
+      79,
+      83
+    ],
+    [
+      92,
+      96
+    ],
+    [
+      113,
+      117
+    ],
+    [
+      134,
+      138
+    ],
+    [
+      155,
+      159
+    ],
+    [
+      176,
+      180
+    ],
+    [
+      197,
+      201
+    ],
+    [
+      218,
+      222
+    ]
+  ],
+  "inline_bytes": 98,
+  "inline_offsets": [
+    [
+      49,
+      53
+    ],
+    [
+      62,
+      66
+    ],
+    [
+      75,
+      79
+    ],
+    [
+      88,
+      92
+    ],
+    [
+      96,
+      104
+    ],
+    [
+      109,
+      113
+    ],
+    [
+      117,
+      125
+    ],
+    [
+      130,
+      134
+    ],
+    [
+      138,
+      146
+    ],
+    [
+      151,
+      155
+    ],
+    [
+      159,
+      167
+    ],
+    [
+      172,
+      176
+    ],
+    [
+      180,
+      188
+    ],
+    [
+      193,
+      197
+    ],
+    [
+      201,
+      209
+    ],
+    [
+      214,
+      218
+    ],
+    [
+      222,
+      232
+    ]
+  ],
+  "before_source_sha256": "49511b13389480a1236dd451a4d0f3679b302b153733bb789117ddbb43a99fbf",
+  "source_sha256": "fdd2949c9d9c3702f3308b530edfe9c304352e17279b715b98c5d686b3c8e34b",
+  "ordinary_object_sha256": "dcb9e0390c373d3118bfb8116de2fbb4faa7e48903900720719be01409973cca",
+  "marker_object_sha256": "a6e4404bbcf8560a40b7227674886b453b33657a55e980f8fd5811469a11b78b",
+  "baseline_marker_sha256": "fb06d98dea4a8a6c784bae683c78bce817ab13d88386ae238c23cdde98f2f709",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpuentr.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "15c4bd45fbb2d033d427d68955c17a88cdb3cd9abdc037b42412d23f71af3ca9",
+  "baseline_report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
+  "updated_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "publics": [
+    {
+      "symbol": "fchs_",
+      "offset": 0,
+      "raw_offset": 581872,
+      "bytes": 13,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "fabs_",
+      "offset": 13,
+      "raw_offset": 581885,
+      "bytes": 13,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "fxam_",
+      "offset": 26,
+      "raw_offset": 581947,
+      "bytes": 14,
+      "previous_inline": 4,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "f2xm1_",
+      "offset": 40,
+      "raw_offset": 582540,
+      "bytes": 13,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "symbol": "fsqrt_",
+      "offset": 53,
+      "raw_offset": 582919,
+      "bytes": 13,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "symbol": "fsin_",
+      "offset": 66,
+      "raw_offset": 583020,
+      "bytes": 13,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "symbol": "fcos_",
+      "offset": 79,
+      "raw_offset": 583033,
+      "bytes": 13,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "symbol": "fadd_sti_st0_",
+      "offset": 92,
+      "raw_offset": 583273,
+      "bytes": 21,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          4,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fmul_sti_st0_",
+      "offset": 113,
+      "raw_offset": 583294,
+      "bytes": 21,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          4,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fsubr_sti_st0_",
+      "offset": 134,
+      "raw_offset": 583315,
+      "bytes": 21,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          4,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fsub_sti_st0_",
+      "offset": 155,
+      "raw_offset": 583336,
+      "bytes": 21,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          4,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fdivr_sti_st0_",
+      "offset": 176,
+      "raw_offset": 583357,
+      "bytes": 21,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          4,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fdiv_sti_st0_",
+      "offset": 197,
+      "raw_offset": 583378,
+      "bytes": 21,
+      "previous_inline": 16,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          4,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "frndint_",
+      "offset": 218,
+      "raw_offset": 584397,
+      "bytes": 24,
+      "previous_inline": 14,
+      "inline_bytes": 10,
+      "inline_offsets": [
+        [
+          4,
+          14
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  }
+}

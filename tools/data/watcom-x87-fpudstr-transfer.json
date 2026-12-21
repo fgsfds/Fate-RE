@@ -1,0 +1,69 @@
+{
+  "bytes": 42,
+  "previous_inline": 22,
+  "transferred_ranges": [
+    [
+      0,
+      4
+    ],
+    [
+      21,
+      25
+    ]
+  ],
+  "inline_bytes": 14,
+  "inline_offsets": [
+    [
+      9,
+      16
+    ],
+    [
+      30,
+      37
+    ]
+  ],
+  "before_source_sha256": "c55c7fa5166107b13fe87ba1bc17ed0540bd43c3ff065f26dcbec7f674cda4bd",
+  "source_sha256": "faa2a5f2a28ee88b56e99406b396f171fc23a77ad8ea2b397a2c908a61cd1176",
+  "ordinary_object_sha256": "737ef8a475b021b8a28bf656ebe2870367458953bb0619f7b34b2abf557bc56b",
+  "marker_object_sha256": "b11a5279726cffd9a5496e30b9daaae8670354e74e3177df5a66d6ab50625ed5",
+  "baseline_marker_sha256": "d9efb28c746ac1c9f9b86a520c93e2646c168ab74e98f4be0c60dc667a3068fa",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpudstr.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "15c4bd45fbb2d033d427d68955c17a88cdb3cd9abdc037b42412d23f71af3ca9",
+  "baseline_report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
+  "updated_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "publics": [
+    {
+      "symbol": "fst_m64real_",
+      "offset": 0,
+      "raw_offset": 580766,
+      "bytes": 21,
+      "previous_inline": 11,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          9,
+          16
+        ]
+      ]
+    },
+    {
+      "symbol": "fstp_m64real_",
+      "offset": 21,
+      "raw_offset": 580817,
+      "bytes": 21,
+      "previous_inline": 11,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          9,
+          16
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  }
+}

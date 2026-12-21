@@ -1,10 +1,7 @@
-typedef unsigned long RegisterWord;
-
-RegisterWord current_compare_left(void);
-#pragma aux current_compare_left = "db 8dh,44h,2fh,1ch" value [eax] modify exact [eax];
+#include "emuframe.h"
 
 RegisterWord current_compare_right(void);
-#pragma aux current_compare_right = "db 8dh,54h,2eh,1ch" value [edx] modify exact [edx];
+#pragma aux current_compare_right = "lea edx,[ebp+esi+1ch]" value [edx] modify exact [edx];
 
 extern RegisterWord compare_extended_from_c(RegisterWord left, RegisterWord right);
 #pragma aux compare_extended_from_c "compare_extended" parm [eax] [edx] value [eax] modify exact [eax edx];
@@ -12,11 +9,11 @@ extern RegisterWord compare_extended_from_c(RegisterWord left, RegisterWord righ
 extern void update_flags_from_c(RegisterWord condition);
 #pragma aux update_flags_from_c "update_flags" parm [eax] aborts modify exact [];
 
-void fcom_sti(void);
-#pragma aux fcom_sti aborts modify exact [eax edx];
-void fcom_sti(void)
+void fcom_sti(unsigned slot);
+#pragma aux fcom_sti parm [edi] aborts modify exact [eax edx];
+void fcom_sti(unsigned slot)
 {
-    RegisterWord left = current_compare_left();
+    RegisterWord left = x87_left(X87_SLOT(slot));
     RegisterWord right = current_compare_right();
     RegisterWord condition = compare_extended_from_c(left, right);
     update_flags_from_c(condition);

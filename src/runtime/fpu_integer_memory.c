@@ -1,8 +1,4 @@
-typedef unsigned long RegisterWord;
-
-RegisterWord current_integer_store_address(void);
-#pragma aux current_integer_store_address = "db 8dh,44h,2fh,1ch" \
-    value [eax] modify exact [eax];
+#include "emuframe.h"
 
 void set_integer_rounding_control(void);
 #pragma aux set_integer_rounding_control = "db 3eh" \
@@ -17,16 +13,18 @@ extern RegisterWord pack_signed_integer(RegisterWord address);
     modify exact [eax];
 
 void store_integer_result_es(RegisterWord value);
-#pragma aux store_integer_result_es = "db 26h,89h,06h" parm [eax] modify exact [];
+#pragma aux store_integer_result_es = "mov es:[esi],eax" parm [eax] modify exact [];
 
 extern void mark_empty_and_pop(void);
 #pragma aux mark_empty_and_pop "mark_empty_and_pop" aborts modify exact [];
 
+/* Reserve EAX through the save. Otherwise Watcom forms part of the
+ * rounding address before saving the original ten bytes. */
 void save_extended_integer_state(void);
 #pragma aux save_extended_integer_state = \
     "lea ebx,[edi+ebp*1+1ch]" "push dword ptr [ebx]" \
     "push dword ptr [ebx+4]" "push dword ptr [ebx+6]" \
-    modify exact [ebx];
+    modify exact [eax ebx];
 
 void restore_extended_integer_state(void);
 #pragma aux restore_extended_integer_state = \
@@ -37,29 +35,29 @@ void restore_extended_integer_state(void);
 extern void dispatch_next_fpu_instruction(void);
 #pragma aux dispatch_next_fpu_instruction "decode_next" aborts modify exact [];
 
-void fistp_m32int(void);
-#pragma aux fistp_m32int aborts modify exact [eax ebx ecx edx];
-void fistp_m32int(void)
+void fistp_m32int(unsigned slot);
+#pragma aux fistp_m32int parm [edi] aborts modify exact [eax ebx ecx edx];
+void fistp_m32int(unsigned slot)
 {
-    RegisterWord address = current_integer_store_address();
+    RegisterWord address = x87_left(X87_SLOT(slot));
     set_integer_rounding_control();
     round_to_integer(address);
-    address = current_integer_store_address();
+    address = X87_SLOT(slot);
     store_integer_result_es(pack_signed_integer(address));
     mark_empty_and_pop();
 }
 
-void fist_m32int(void);
-#pragma aux fist_m32int aborts modify exact [eax ebx ecx edx];
-void fist_m32int(void)
+void fist_m32int(unsigned slot);
+#pragma aux fist_m32int parm [edi] aborts modify exact [eax ebx ecx edx];
+void fist_m32int(unsigned slot)
 {
     RegisterWord address;
 
     save_extended_integer_state();
-    address = current_integer_store_address();
+    address = x87_left(X87_SLOT(slot));
     set_integer_rounding_control();
     round_to_integer(address);
-    address = current_integer_store_address();
+    address = X87_SLOT(slot);
     store_integer_result_es(pack_signed_integer(address));
     restore_extended_integer_state();
     dispatch_next_fpu_instruction();
@@ -83,14 +81,6 @@ void clear_previous_integer_tag(RegisterWord top);
     "mov bx,word ptr [edi+x87_tag_clear]" "db 3eh" \
     "and word ptr [ebp+8],bx" parm [edi] modify exact [ebx];
 
-RegisterWord current_integer_operand_from_es(void);
-#pragma aux current_integer_operand_from_es = "db 26h,8bh,06h" \
-    value [eax] modify exact [eax];
-
-RegisterWord current_integer_top_address_edx(RegisterWord top);
-#pragma aux current_integer_top_address_edx = "db 8dh,54h,2fh,1ch" \
-    parm [edi] value [edx] modify exact [edx];
-
 extern void extend_integer_for_fild(RegisterWord value, RegisterWord destination);
 #pragma aux extend_integer_for_fild "extend_integer" parm [eax] [edx] \
     modify exact [eax ebx ecx edx];
@@ -105,8 +95,8 @@ void fild_m32int(RegisterWord top)
     top = previous_integer_top(top);
     update_integer_top_status(top);
     clear_previous_integer_tag(top);
-    operand = current_integer_operand_from_es();
-    destination = current_integer_top_address_edx(top);
+    operand = x87_memory_low();
+    destination = x87_right(top);
     extend_integer_for_fild(operand, destination);
     dispatch_next_fpu_instruction();
 }

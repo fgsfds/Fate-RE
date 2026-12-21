@@ -1,8 +1,4 @@
-typedef unsigned long RegisterWord;
-
-RegisterWord current_integer_store_address(void);
-#pragma aux current_integer_store_address = "db 8dh,44h,2fh,1ch" \
-    value [eax] modify exact [eax];
+#include "emuframe.h"
 
 void set_integer_rounding_control(void);
 #pragma aux set_integer_rounding_control = "db 3eh" \
@@ -17,19 +13,19 @@ extern RegisterWord pack_unsigned_integer(RegisterWord address);
     modify exact [eax];
 
 void store_integer_result_es(RegisterWord value);
-#pragma aux store_integer_result_es = "db 26h,89h,06h" parm [eax] modify exact [];
+#pragma aux store_integer_result_es = "mov es:[esi],eax" parm [eax] modify exact [];
 
 extern void mark_empty_and_pop(void);
 #pragma aux mark_empty_and_pop "mark_empty_and_pop" aborts modify exact [];
 
-void store_integer_low_dword(void);
-#pragma aux store_integer_low_dword aborts modify exact [eax ebx ecx edx];
-void store_integer_low_dword(void)
+void store_integer_low_dword(unsigned slot);
+#pragma aux store_integer_low_dword parm [edi] aborts modify exact [eax ebx ecx edx];
+void store_integer_low_dword(unsigned slot)
 {
-    RegisterWord address = current_integer_store_address();
+    RegisterWord address = x87_left(X87_SLOT(slot));
     set_integer_rounding_control();
     round_to_integer(address);
-    address = current_integer_store_address();
+    address = X87_SLOT(slot);
     store_integer_result_es(pack_unsigned_integer(address));
     mark_empty_and_pop();
 }

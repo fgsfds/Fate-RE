@@ -1,0 +1,101 @@
+{
+  "bytes": 120,
+  "previous_inline": 90,
+  "transferred_ranges": [
+    [
+      12,
+      16
+    ],
+    [
+      31,
+      35
+    ],
+    [
+      72,
+      76
+    ],
+    [
+      91,
+      95
+    ]
+  ],
+  "inline_bytes": 74,
+  "inline_offsets": [
+    [
+      0,
+      12
+    ],
+    [
+      16,
+      26
+    ],
+    [
+      40,
+      67
+    ],
+    [
+      76,
+      86
+    ],
+    [
+      100,
+      115
+    ]
+  ],
+  "before_source_sha256": "dfeb050b3dc7222f874957900ecf1f4f4d9d35d1b3daea1f1cbcb4f102689cf8",
+  "source_sha256": "955a08a2dace30ea23a8e7f9a29171b748ea36eed186653af5350449c807e70e",
+  "ordinary_object_sha256": "05ffcdc0091fc957871da72997ac7aa2cc23210d8d9b0f66cb742337ed05af2b",
+  "marker_object_sha256": "1d6b5806d96582959dd8547e80f9ccf904b5d75b92c91d3c78677c79697d428f",
+  "baseline_marker_sha256": "a3352a9ce75060a2f2cfcf74a2f26022415e0396af198da8cbd0231d6947ffa6",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpwm16c.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "15c4bd45fbb2d033d427d68955c17a88cdb3cd9abdc037b42412d23f71af3ca9",
+  "baseline_report_sha256": "b2285fe3890469e305d3f2669a8cb8be3fadcc1799df752dd1634feec3833ae9",
+  "updated_report_sha256": "020773d78207e0773e850a35a5ec78d5c58a791360b161a9383b205dd7715440",
+  "publics": [
+    {
+      "symbol": "fist_m16int_",
+      "offset": 0,
+      "raw_offset": 581284,
+      "bytes": 72,
+      "previous_inline": 57,
+      "inline_bytes": 49,
+      "inline_offsets": [
+        [
+          0,
+          12
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          40,
+          67
+        ]
+      ]
+    },
+    {
+      "symbol": "fistp_m16int_",
+      "offset": 72,
+      "raw_offset": 581356,
+      "bytes": 48,
+      "previous_inline": 33,
+      "inline_bytes": 25,
+      "inline_offsets": [
+        [
+          4,
+          14
+        ],
+        [
+          28,
+          43
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  }
+}

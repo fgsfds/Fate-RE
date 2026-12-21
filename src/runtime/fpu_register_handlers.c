@@ -1,7 +1,4 @@
-typedef unsigned long RegisterWord;
-
-RegisterWord current_fxam_address(void);
-#pragma aux current_fxam_address = "lea eax,[ebp+edi+1ch]" value [eax] modify exact [];
+#include "emuframe.h"
 
 extern void classify_x87(RegisterWord address);
 #pragma aux classify_x87 "classify_x87" parm [eax] modify exact [eax];
@@ -16,31 +13,34 @@ void set_rounding_control(void);
 extern void round_to_integer(RegisterWord address);
 #pragma aux round_to_integer "round_to_integer" parm [eax] modify exact [eax ebx ecx edx];
 
-void fxam(void)
+#pragma aux fxam parm [edi];
+void fxam(unsigned slot)
 {
-    classify_x87(current_fxam_address());
+    classify_x87(x87_left(X87_SLOT(slot)));
     decode_next();
 }
 
-#pragma aux frndint aborts modify [eax ebx ecx edx];
-void frndint(void)
+#pragma aux frndint parm [edi] aborts modify [eax ebx ecx edx];
+void frndint(unsigned slot)
 {
-    RegisterWord address = current_fxam_address();
+    RegisterWord address = x87_left(X87_SLOT(slot));
     set_rounding_control();
     round_to_integer(address);
     decode_next();
 }
 
-void fchs(void)
+#pragma aux fchs parm [edi];
+void fchs(unsigned slot)
 {
-    RegisterWord address = current_fxam_address();
+    RegisterWord address = x87_left(X87_SLOT(slot));
     ((unsigned char *)address)[9] ^= 0x80;
     decode_next();
 }
 
-void fabs(void)
+#pragma aux fabs parm [edi];
+void fabs(unsigned slot)
 {
-    RegisterWord address = current_fxam_address();
+    RegisterWord address = x87_left(X87_SLOT(slot));
     ((unsigned char *)address)[9] &= 0x7f;
     decode_next();
 }
@@ -63,7 +63,7 @@ void fnstsw_ax(void)
 }
 
 void clear_x87_exceptions(void);
-#pragma aux clear_x87_exceptions = "db 3eh,66h,81h,65h,04h,00h,7fh" modify exact [];
+#pragma aux clear_x87_exceptions = "db 3eh" "and word ptr [ebp+4],7f00h" modify exact [];
 
 void fnclex(void)
 {
@@ -72,10 +72,10 @@ void fnclex(void)
 }
 
 unsigned short current_control_word(void);
-#pragma aux current_control_word = "db 3eh,66h,8bh,45h,00h" value [ax] modify exact [];
+#pragma aux current_control_word = "db 3eh" "mov ax,[ebp]" value [ax] modify exact [];
 
 void store_control_word_es_esi(unsigned short value);
-#pragma aux store_control_word_es_esi = "db 26h,66h,89h,06h" parm [ax] modify exact [];
+#pragma aux store_control_word_es_esi = "db 26h" "mov [esi],ax" parm [ax] modify exact [];
 
 void fnstcw(void)
 {
@@ -87,14 +87,11 @@ void fnstcw(void)
 extern void exp2_minus_one_x87(RegisterWord address);
 #pragma aux exp2_minus_one_x87 "exp2_minus_one" parm [eax] modify exact [eax];
 
-void dispatch_x87_continuation(void);
-#pragma aux dispatch_x87_continuation = "db 3eh,0ffh,65h,76h" aborts modify exact [];
-
-#pragma aux f2xm1 aborts modify exact [eax];
-void f2xm1(void)
+#pragma aux f2xm1 parm [edi] aborts modify exact [eax];
+void f2xm1(unsigned slot)
 {
-    exp2_minus_one_x87(current_fxam_address());
-    dispatch_x87_continuation();
+    exp2_minus_one_x87(x87_left(X87_SLOT(slot)));
+    x87_continue();
 }
 
 extern void square_root_x87(RegisterWord address);
@@ -104,41 +101,35 @@ extern void sine_x87(RegisterWord address);
 extern void cosine_x87(RegisterWord address);
 #pragma aux cosine_x87 "cosine" parm [eax] modify exact [eax];
 
-#pragma aux fsqrt aborts modify exact [eax];
-void fsqrt(void)
+#pragma aux fsqrt parm [edi] aborts modify exact [eax];
+void fsqrt(unsigned slot)
 {
-    square_root_x87(current_fxam_address());
-    dispatch_x87_continuation();
+    square_root_x87(x87_left(X87_SLOT(slot)));
+    x87_continue();
 }
 
-#pragma aux fsin aborts modify exact [eax];
-void fsin(void)
+#pragma aux fsin parm [edi] aborts modify exact [eax];
+void fsin(unsigned slot)
 {
-    sine_x87(current_fxam_address());
-    dispatch_x87_continuation();
+    sine_x87(x87_left(X87_SLOT(slot)));
+    x87_continue();
 }
 
-#pragma aux fcos aborts modify exact [eax];
-void fcos(void)
+#pragma aux fcos parm [edi] aborts modify exact [eax];
+void fcos(unsigned slot)
 {
-    cosine_x87(current_fxam_address());
-    dispatch_x87_continuation();
+    cosine_x87(x87_left(X87_SLOT(slot)));
+    x87_continue();
 }
-
-RegisterWord current_sti_address_eax(void);
-#pragma aux current_sti_address_eax = "db 8dh,44h,2eh,1ch" value [eax] modify exact [eax];
 
 RegisterWord current_st0_address_edx(void);
-#pragma aux current_st0_address_edx = "db 8dh,54h,2fh,1ch" value [edx] modify exact [edx];
+#pragma aux current_st0_address_edx = "lea edx,[ebp+edi+1ch]" value [edx] modify exact [edx];
 
 RegisterWord current_sti_address_ebx(void);
-#pragma aux current_sti_address_ebx = "db 8dh,5ch,2eh,1ch" value [ebx] modify exact [ebx];
-
-RegisterWord current_st0_address_eax(void);
-#pragma aux current_st0_address_eax = "db 8dh,44h,2fh,1ch" value [eax] modify exact [eax];
+#pragma aux current_sti_address_ebx = "lea ebx,[ebp+esi+1ch]" value [ebx] modify exact [ebx];
 
 RegisterWord current_sti_address_edx(void);
-#pragma aux current_sti_address_edx = "db 8dh,54h,2eh,1ch" value [edx] modify exact [edx];
+#pragma aux current_sti_address_edx = "lea edx,[ebp+esi+1ch]" value [edx] modify exact [edx];
 
 extern void add_extended_x87(RegisterWord left, RegisterWord right,
                              RegisterWord destination);
@@ -160,68 +151,68 @@ extern void divide_extended_x87(RegisterWord left, RegisterWord right,
 #pragma aux divide_extended_x87 "divide_extended" parm [eax] [edx] [ebx] \
     modify exact [eax ebx ecx edx];
 
-#pragma aux fadd_sti_st0 aborts modify exact [eax ebx ecx edx];
-void fadd_sti_st0(void)
+#pragma aux fadd_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
+void fadd_sti_st0(unsigned source_slot)
 {
     RegisterWord left, right, destination;
-    left = current_sti_address_eax();
+    left = x87_left(X87_SLOT(source_slot));
     right = current_st0_address_edx();
     destination = current_sti_address_ebx();
     add_extended_x87(left, right, destination);
-    dispatch_x87_continuation();
+    x87_continue();
 }
 
-#pragma aux fmul_sti_st0 aborts modify exact [eax ebx ecx edx];
-void fmul_sti_st0(void)
+#pragma aux fmul_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
+void fmul_sti_st0(unsigned source_slot)
 {
     RegisterWord left, right, destination;
-    left = current_sti_address_eax();
+    left = x87_left(X87_SLOT(source_slot));
     right = current_st0_address_edx();
     destination = current_sti_address_ebx();
     multiply_extended_x87(left, right, destination);
-    dispatch_x87_continuation();
+    x87_continue();
 }
 
-#pragma aux fsubr_sti_st0 aborts modify exact [eax ebx ecx edx];
-void fsubr_sti_st0(void)
+#pragma aux fsubr_sti_st0 parm [edi] aborts modify exact [eax ebx ecx edx];
+void fsubr_sti_st0(unsigned slot)
 {
     RegisterWord left, right, destination;
-    left = current_st0_address_eax();
+    left = x87_left(X87_SLOT(slot));
     right = current_sti_address_edx();
     destination = current_sti_address_ebx();
     subtract_extended_x87(left, right, destination);
-    dispatch_x87_continuation();
+    x87_continue();
 }
 
-#pragma aux fsub_sti_st0 aborts modify exact [eax ebx ecx edx];
-void fsub_sti_st0(void)
+#pragma aux fsub_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
+void fsub_sti_st0(unsigned source_slot)
 {
     RegisterWord left, right, destination;
-    left = current_sti_address_eax();
+    left = x87_left(X87_SLOT(source_slot));
     right = current_st0_address_edx();
     destination = current_sti_address_ebx();
     subtract_extended_x87(left, right, destination);
-    dispatch_x87_continuation();
+    x87_continue();
 }
 
-#pragma aux fdivr_sti_st0 aborts modify exact [eax ebx ecx edx];
-void fdivr_sti_st0(void)
+#pragma aux fdivr_sti_st0 parm [edi] aborts modify exact [eax ebx ecx edx];
+void fdivr_sti_st0(unsigned slot)
 {
     RegisterWord left, right, destination;
-    left = current_st0_address_eax();
+    left = x87_left(X87_SLOT(slot));
     right = current_sti_address_edx();
     destination = current_sti_address_ebx();
     divide_extended_x87(left, right, destination);
-    dispatch_x87_continuation();
+    x87_continue();
 }
 
-#pragma aux fdiv_sti_st0 aborts modify exact [eax ebx ecx edx];
-void fdiv_sti_st0(void)
+#pragma aux fdiv_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
+void fdiv_sti_st0(unsigned source_slot)
 {
     RegisterWord left, right, destination;
-    left = current_sti_address_eax();
+    left = x87_left(X87_SLOT(source_slot));
     right = current_st0_address_edx();
     destination = current_sti_address_ebx();
     divide_extended_x87(left, right, destination);
-    dispatch_x87_continuation();
+    x87_continue();
 }
