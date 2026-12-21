@@ -193,7 +193,8 @@ def neartag():
     data = ('_sintable', '_clipsectorlist', '_sector', '_wall', '_headspritesect',
             '_sprite', '_tilesizy', '_picanm', '_tilesizx', '_nextspritesect')
     return Module(Unit('engine/neartag', 'ntag100'), 'neartag_', 1628, 0, data,
-                  'check_neartag', ('lintersect_',), marker_name='ntagmark')
+                  'check_neartag', ('lintersect_',), marker_name='ntagmark',
+                  headers=('bgeom.h', 'bsprite.h'))
 
 
 def wall_push():
@@ -222,7 +223,8 @@ def vertical_range():
             '_tilesizx', '_nextspritesect')
     calls = ('getzsofslope_', 'clipinsideboxline_', 'clipmove_return_')
     return Module(Unit('engine/vertical_range', 'zrng100'), 'getzrange_', 2966, 0, data,
-                  'check_vertical_range', calls, marker_name='zrngmark')
+                  'check_vertical_range', calls, marker_name='zrngmark',
+                  headers=('bgeom.h', 'bsprite.h'))
 
 
 def drawmapview():
@@ -317,7 +319,8 @@ def sector_scan():
         'finish_scansector_',
     )
     return Module(Unit('engine/sector_scan', 'scan100'), 'scansector_', 1853, 0, data,
-                  'check_sector_scan', calls, marker_name='scanmark')
+                  'check_sector_scan', calls, marker_name='scanmark',
+                  headers=('bgeom.h', 'bsprite.h'))
 
 
 def wall_bunch():
@@ -479,7 +482,10 @@ def measure_inline(module, stage):
 
 # Only declaration-only headers belong here. A header with an inline
 # helper would need its own instrumented copy for the marker compilation.
-DECLARATIONS = {'bgeom.h': '10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44'}
+DECLARATIONS = {
+    'bgeom.h': '10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44',
+    'bsprite.h': '9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813',
+}
 
 
 def header_digests(module, source, stage=None):

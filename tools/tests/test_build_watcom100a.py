@@ -117,9 +117,9 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual((module.raw, module.instructions, module.prefix), (0x775c1, 1628, 0))
         self.assertEqual(module.end, FUNCTION_ADDRESSES['lintersect_'] + 0x25600)
         self.assertEqual(module.calls, ('lintersect_',))
-        self.assertEqual(len(module.prior), 173)
+        self.assertEqual(module.prior, {module.raw: 'tagnear.obj'})
         self.assertIn('wat100a/ntagmark.obj', alt.artifacts())
-        self.assertEqual({n for n in module.replaces if n.endswith('.bin')}, {'neartag.bin'})
+        self.assertEqual(module.headers, ('bgeom.h', 'bsprite.h'))
         watch = next(f.objects for f in fixtures() if f.script == module.fixture)
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')} | {'linterc'})
 
@@ -220,9 +220,8 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual(set(module.data), set(historical.DATA))
         self.assertEqual(set(module.calls), set(historical.CALLS) | {'clipmove_return_'})
         self.assertEqual(FUNCTION_ADDRESSES['clipmove_return_'], 0x52c82)
-        self.assertEqual(set(module.replaces), {
-            'getzrange.bin', 'zrangefl.obj', 'zrangefn.obj', 'zrangefs.obj', 'zrangeng.obj',
-            'zrangent.obj', 'zrangeqd.obj', 'zrangewl.obj', 'zrangews.obj'})
+        self.assertEqual(module.prior, {module.raw: 'zrange.obj'})
+        self.assertEqual(module.headers, ('bgeom.h', 'bsprite.h'))
         self.assertIn('wat100a/zrngmark.obj', alt.artifacts())
         self.assertIn(module, alt.MODULES)
 
@@ -277,7 +276,7 @@ class HistoricalModules(unittest.TestCase):
         from restoration_registry import fixtures
         from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
         for module, start, end, refs, calls, count in (
-                (alt.sector_scan(), 0x6a1d6, 0x6a913, 35, 1, 164),
+                (alt.sector_scan(), 0x6a1d6, 0x6a913, 35, 1, 1),
                 (alt.wall_bunch(), 0x6ac10, 0x6cb1e, 66, 9, 746)):
             with self.subTest(module=module.name):
                 self.assertEqual((module.raw, module.end), (start, end))
@@ -288,7 +287,11 @@ class HistoricalModules(unittest.TestCase):
                 self.assertLessEqual(set(module.data), DATA_OFFSETS.keys())
                 self.assertLessEqual(set(module.calls), FUNCTION_ADDRESSES.keys())
                 self.assertIn(f'wat100a/{module.marker_name}.obj', alt.artifacts())
-                self.assertIn(module.symbol[:-1] + '.bin', module.replaces)
+                if module.symbol == 'scansector_':
+                    self.assertEqual(module.replaces, ('scanfull.obj',))
+                    self.assertEqual(module.headers, ('bgeom.h', 'bsprite.h'))
+                else:
+                    self.assertIn(module.symbol[:-1] + '.bin', module.replaces)
                 watch = next(f.objects for f in fixtures() if f.script == module.fixture)
                 self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
         self.assertEqual(FUNCTION_ADDRESSES['finish_scansector_'], 0x44764)

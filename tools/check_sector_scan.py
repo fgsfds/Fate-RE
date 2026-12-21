@@ -125,5 +125,14 @@ def check_generated(module, blob):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    memory = image(parser.parse_args().executable.read_bytes())
+    parser.add_argument('object', type=Path, nargs='?')
+    args = parser.parse_args()
+    executable = args.executable.read_bytes()
+    memory = image(executable)
     check(ENTRY, memory[ENTRY:ENTRY+SIZE])
+    if args.object:
+        from build_watcom100a import sector_scan
+        module = sector_scan()
+        blob = args.object.read_bytes()
+        check_generated(module, blob)
+        assert module.bind(blob, loaded=True)[0] == memory[ENTRY:ENTRY + SIZE]

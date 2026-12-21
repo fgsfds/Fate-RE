@@ -643,6 +643,15 @@ the original flat memory layout. The test seeds and checks this boundary.
 The new object matches all 5,380 unbound bytes at `_TEXT+0x16522` and
 all 301 symbolic operands in the historical comparison object.
 
+The sector scan, vertical query and tagged search share the
+[sector and wall declarations](../src/engine/bgeom.h) and
+[44-byte sprite record](../src/engine/bsprite.h). Watcom 10.5 and 10.0a
+produce identical code and fixups with `/4r /s /or /bt=dos`. Promote the
+result of the low-bit masks to `long` to keep the word loads and
+full-register tests. Keep the sign-bit visibility test unchanged.
+Widen both tag mode bounds and only the comparison with one for the
+collision mode. These choices leave the parameter widths intact.
+
 The [sector scanner](../src/engine/sector_scan.c) and
 [wall bunch renderer](../src/engine/wall_bunch.c) follow the earlier
 [scan loop](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L767)

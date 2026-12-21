@@ -3,48 +3,9 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Query the nearest ceiling and floor. See docs/BUILD-SOURCE-REFERENCES.md. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
+#include "bgeom.h"
+#include "bsprite.h"
 
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-typedef struct
-{
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    char pal, clipdist, filler;
-    unsigned char xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum;
-    short ang, owner, xvel, yvel, zvel;
-    short lotag, hitag, extra;
-} spritetype;
-
-extern sectortype sector[];
-extern walltype wall[];
-extern spritetype sprite[];
 extern short clipsectorlist[], headspritesect[], nextspritesect[];
 extern short tilesizx[], tilesizy[], sintable[];
 extern long picanm[];
@@ -135,13 +96,14 @@ void getzrange(long x, long y, long z, short sectnum,
                 if (dax >= day) continue;
 
                 /* Mode 0 tests movement blocking, mode 1 tests hitscan blocking. */
-                if ((cliptype == 0) && (wal->cstat&1)) continue;
-                if ((cliptype == 1) && (wal->cstat&64)) continue;
+                /* Preserve the full-register test by widening the masked result. */
+                if ((cliptype == 0) && (long)(wal->cstat & 1)) continue;
+                if (((long)cliptype == 1) && (long)(wal->cstat & 64)) continue;
                 sec = &sector[k];
                 if (editstatus == 0)
                 {
-                    if (((sec->ceilingstat&1) == 0) && (z <= sec->ceilingz+(3<<8))) continue;
-                    if (((sec->floorstat&1) == 0) && (z >= sec->floorz-(3<<8))) continue;
+                    if (((long)(sec->ceilingstat & 1) == 0) && (z <= sec->ceilingz+(3<<8))) continue;
+                    if (((long)(sec->floorstat & 1) == 0) && (z >= sec->floorz-(3<<8))) continue;
                 }
 
                 for(i=clipsectnum-1;i>=0;i--) if (clipsectorlist[i] == k) break;
@@ -170,7 +132,7 @@ void getzrange(long x, long y, long z, short sectnum,
         {
             spr = &sprite[j];
             cstat = spr->cstat;
-            if (((cliptype == 0) && (cstat&1)) || ((cliptype == 1) && (cstat&256)))
+            if (((cliptype == 0) && (long)(cstat & 1)) || (((long)cliptype == 1) && (long)(cstat & 256)))
             {
                 x1 = spr->x; y1 = spr->y;
 
@@ -183,7 +145,7 @@ void getzrange(long x, long y, long z, short sectnum,
                         {
                             daz = spr->z;
                             k = ((tilesizy[spr->picnum]*spr->yrepeat)<<1);
-                            if (cstat&128) daz += k;
+                            if ((long)(cstat & 128)) daz += k;
                             if (picanm[spr->picnum]&0x00ff0000) daz -= ((long)((signed char)((picanm[spr->picnum]>>16)&255))*spr->yrepeat<<2);
                             daz2 = daz - (k<<1);
                             clipyou = 1;
@@ -192,7 +154,7 @@ void getzrange(long x, long y, long z, short sectnum,
                     case 16:  /* Wall sprite */
                         tilenum = spr->picnum;
                         xoff = (long)((signed char)((picanm[tilenum]>>8)&255))+((long)spr->xoffset);
-                        if ((cstat&4) > 0) xoff = -xoff;
+                        if ((long)(cstat & 4) > 0) xoff = -xoff;
                         k = spr->ang; l = spr->xrepeat;
                         dax = sintable[k&2047]*l; day = sintable[(k+1536)&2047]*l;
                         l = tilesizx[tilenum]; k = (l>>1)+xoff;
@@ -201,7 +163,7 @@ void getzrange(long x, long y, long z, short sectnum,
                         if (clipinsideboxline(x,y,x1,y1,x2,y2,walldist+1) != 0)
                         {
                             daz = spr->z; k = ((tilesizy[spr->picnum]*spr->yrepeat)<<1);
-                            if (cstat&128) daz += k;
+                            if ((long)(cstat & 128)) daz += k;
                             if (picanm[spr->picnum]&0x00ff0000) daz -= ((long)((signed char)((picanm[spr->picnum]>>16)&255))*spr->yrepeat<<2);
                             daz2 = daz-(k<<1);
                             clipyou = 1;
@@ -210,14 +172,14 @@ void getzrange(long x, long y, long z, short sectnum,
                     case 32:  /* Floor sprite */
                         daz = spr->z; daz2 = daz;
 
-                        if ((cstat&64) != 0)
-                            if ((z > daz) == ((cstat&8)==0)) continue;
+                        if ((long)(cstat & 64) != 0)
+                            if ((z > daz) == ((long)(cstat & 8) == 0)) continue;
 
                         tilenum = spr->picnum;
                         xoff = (long)((signed char)((picanm[tilenum]>>8)&255))+((long)spr->xoffset);
                         yoff = (long)((signed char)((picanm[tilenum]>>16)&255))+((long)spr->yoffset);
-                        if ((cstat&4) > 0) xoff = -xoff;
-                        if ((cstat&8) > 0) yoff = -yoff;
+                        if ((long)(cstat & 4) > 0) xoff = -xoff;
+                        if ((long)(cstat & 8) > 0) yoff = -yoff;
 
                         ang = spr->ang;
                         cosang = sintable[(ang+512)&2047]; sinang = sintable[ang];

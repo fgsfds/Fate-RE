@@ -183,8 +183,9 @@ The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
 LE fields. The sector access now comes from C with its DATA fixup.
 
 Two further 10.0a modules cover [sector scanning](../src/engine/sector_scan.c)
-and [wall rendering](../src/engine/wall_bunch.c). They replace 164 and
-746 existing placements respectively. The scanner's 112 absolute DATA
+and [wall rendering](../src/engine/wall_bunch.c). The scanner is a complete
+unit in both builds. The renderer replaces 746 bundled placements in
+the 10.0a build. The scanner's 112 absolute DATA
 references and two relative exits come from its own object. Both exits
 reach the 56-byte frame release in `drawrooms`. The renderer has 622 DATA
 references, 33 calls and one jump to the register restore in the page routine.
@@ -200,7 +201,7 @@ renderer instructions. Short buffer tests cover skipped byte and word
 copies. Two isolated sky paths check the negations guarded by a flip bit
 that ordinary sky setup clears.
 
-The nineteenth 10.0a module supplies all 2,966 bytes of
+The nineteenth 10.0a module and the bundled compiler each produce the 2,966 bytes of
 [vertical collision](../src/engine/vertical_range.c). Its 37 DATA
 references, three calls and final jump to the shared register restore
 come from symbolic fixups. The [fixture](../tools/check_vertical_range.py)
@@ -226,9 +227,11 @@ the pair together in an empty sector and checks the queue on return.
 
 The twenty-first 10.0a module builds [wall separation](../src/engine/wall_push.c)
 from the same source as the bundled compiler. Both use the packed
-[geometry declarations](../src/engine/bgeom.h). The optional stage copies
-this header only after checking its reviewed contents with line endings
-normalized. The build report records the exact file digest. A change to
+[geometry declarations](../src/engine/bgeom.h). Sector scanning, vertical
+collision and tagged search use that header and the shared
+[sprite declarations](../src/engine/bsprite.h). The optional stage checks
+each reviewed header with line endings normalized before copying it.
+The build report records each exact file digest. A change to
 the staged inputs invalidates the report. Any additional includes require
 review, including how to measure inline helpers in headers.
 The [object and execution checks](../tools/check_pushmove.py) compare the
@@ -254,11 +257,11 @@ together lets Watcom share the return and its stack cleanup. The
 at the original address and again at 0x330000 in 98 cases.
 
 The twenty-fourth module compiles [neartag](../src/engine/neartag.c).
-The full function replaces 173 ranges. Its OMF records supply 23 DATA
+Both compilers generate the full function. Its OMF records supply 23 DATA
 addresses and a relative call to `lintersect_`. The [search checks](../tools/check_neartag.py)
 run the linked helper and its shared six-byte return with the caller
 at 0x51fc1 and again at 0x330000. Use `python tools/restore.py context neartag_`
-to inspect the five bundled objects and the historical alternative.
+to inspect the bundled and historical objects.
 
 The twenty-fifth module builds [planar EGA text](../src/engine/print_text_16.c).
 It covers all 690 bytes with three DATA fields and one external jump

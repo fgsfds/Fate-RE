@@ -230,7 +230,7 @@ check_input_fifo --exe {exe} --build {build} --output {build}/input-fifo.json | 
 check_input_clamps --exe {exe} --build {build} --output {build}/input-clamps.json | inpsel inpcurs inpacts inpfifo inpclamp inmap inlatch inmotion
 check_masked_wall_material --exe {exe} --output {build}/masked-wall-material-behavior.json | maskdraw
 check_drawmaskwall {exe} {build} | maskdraw
-check_sector_scan {exe} | scnbunch scnclip scnentry scnporta
+check_sector_scan {exe} {build}/scanfull.obj | scanfull
 check_wall_bunch {exe} | bunchang bunchdep bunchend bunchent bunchgap bunchlow bunchlpr bunchone bunchpar bunchpro bunchprt bunchsel bunchsol bunchtal bunchtx bunchupr bunchwal bunchxyz
 check_world_sprite {exe} {build} | sprbody sprproj sprclip mwtail spapply spclip spdsp spentry spface spfangle spfaxis spfbasis spfclip spfedge spfhclip spfinal spflower spfmat spfoccl spfproj spfquad spfrght spfull spfwind spoccl sppick sprstate sptex spvfinal spwband spwbasis spwcols spwcross spwindow spwint spwleft spwoccl spwpick spwright spwrows spwvert spwwind spyscale
 check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal spvfinal
@@ -296,15 +296,15 @@ check_drawalls_wall_lower_portal --exe {exe} --output {build}/drawalls_wall_lowe
 check_drawalls_wall_lower --exe {exe} --output {build}/drawalls_wall_lower-behavior.json | bunchlow bunchend bunchlpr bunchpar bunchprt bunchsol bunchtx bunchupr bunchwal
 check_drawalls_wall_one_way --exe {exe} --output {build}/drawalls_wall_one_way-behavior.json | bunchone bunchend bunchlow bunchsol bunchtx bunchwal
 check_drawalls_wall_tail --exe {exe} --output {build}/drawalls_wall_tail-behavior.json | bunchtal bunchdep bunchend bunchone bunchprt bunchsol bunchwal
-check_vertical_range {exe} | zrangent zrangewl zrangeng zrangefs zrangews zrangefl zrangeqd zrangefn
-check_getzrange_entry --exe {exe} --output {build}/getzrange_entry-behavior.json | zrangent
-check_getzrange_wall_gate --exe {exe} --output {build}/getzrange_wall_gate-behavior.json | zrangewl
-check_getzrange_neighbor --exe {exe} --output {build}/getzrange_neighbor-behavior.json | zrangeng
-check_getzrange_face_sprite --exe {exe} --output {build}/getzrange_face_sprite-behavior.json | zrangefs zrangewl
-check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-behavior.json | zrangews zrangefs
-check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrangefl
-check_getzrange_floor_quad --exe {exe} --output {build}/getzrange_floor_quad-behavior.json | zrangeqd
-check_getzrange_sprite_finish --exe {exe} --output {build}/getzrange_sprite_finish-behavior.json | zrangefn
+check_vertical_range {exe} {build}/zrange.obj | zrange
+check_getzrange_entry --exe {exe} --output {build}/getzrange_entry-behavior.json | zrange
+check_getzrange_wall_gate --exe {exe} --output {build}/getzrange_wall_gate-behavior.json | zrange
+check_getzrange_neighbor --exe {exe} --output {build}/getzrange_neighbor-behavior.json | zrange
+check_getzrange_face_sprite --exe {exe} --output {build}/getzrange_face_sprite-behavior.json | zrange
+check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-behavior.json | zrange
+check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrange
+check_getzrange_floor_quad --exe {exe} --output {build}/getzrange_floor_quad-behavior.json | zrange
+check_getzrange_sprite_finish --exe {exe} --output {build}/getzrange_sprite_finish-behavior.json | zrange
 check_clipmove_entry --exe {exe} --output {build}/clipmove_entry-behavior.json | clipent
 check_clipmove_projection --exe {exe} --output {build}/clipmove_projection-behavior.json | clipproj
 check_clipmove_finish --exe {exe} --output {build}/clipmove_finish-behavior.json | clipstr clipsect
@@ -319,12 +319,12 @@ check_getcliplines_wall_sprite_lines --exe {exe} --output {build}/getcliplines_w
 check_getcliplines_floor_sprite_entry --exe {exe} --output {build}/getcliplines_floor_sprite_entry-behavior.json | gclflent
 check_getcliplines_floor_quad --exe {exe} --output {build}/getcliplines_floor_quad-behavior.json | gclquad
 check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_floor_perimeter-behavior.json | gclqedge gclquad gclwline
-check_neartag {exe} | ntagentr ntagwall ntagwhit ntagsprt ntagshit linterc
-check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | ntagentr
-check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | ntagwall
-check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | ntagwhit
-check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | ntagsprt ntagwall
-check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | ntagshit ntagwhit
+check_neartag {exe} {build}/tagnear.obj | tagnear linterc
+check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | tagnear
+check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | tagnear
+check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | tagnear
+check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | tagnear
+check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | tagnear
 check_hitscan {exe} {build} | hitmasks hitedge hittrace hitcalls hitflat hitplane hitsent hitsface hitsflor hitswall hitwall ntagsprt
 check_hitscan_entry --exe {exe} --output {build}/hitscan-entry-behavior.json | hitsent
 check_hitscan_floor --exe {exe} --output {build}/hitscan-floor-behavior.json | hitplane hitsent
@@ -374,10 +374,10 @@ check_draw_2d_map_sprite_markers --exe {exe} --output {build}/draw-2d-map-sprite
 check_draw_2d_map_crosshair --exe {exe} --output {build}/draw-2d-map-crosshair-behavior.json | maparrow mapsmark maplines mapvis
 check_drawrooms_view --exe {exe} --output {build}/drawrooms-view-behavior.json | rooms
 check_drawrooms_scan --exe {exe} --output {build}/drawrooms-scan-behavior.json --object {build}/rooms.obj | rooms
-check_scansector_entry --exe {exe} --output {build}/scansector-entry-behavior.json | scnentry
-check_scansector_portals --exe {exe} --output {build}/scansector-portals-behavior.json | scnporta scnentry
-check_scansector_bunches --exe {exe} --output {build}/scansector-bunches-behavior.json | scnbunch scnporta
-check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behavior.json | scnclip scnbunch
+check_scansector_entry --exe {exe} --output {build}/scansector-entry-behavior.json | scanfull
+check_scansector_portals --exe {exe} --output {build}/scansector-portals-behavior.json | scanfull
+check_scansector_bunches --exe {exe} --output {build}/scansector-bunches-behavior.json | scanfull
+check_scansector_clipping --exe {exe} --output {build}/scansector-clipping-behavior.json | scanfull
 check_grouscan_column --exe {exe} --output {build}/grouscan-column-behavior.json | gcolrast
 check_grouscan_shades --exe {exe} --output {build}/grouscan-shades-behavior.json | gcolshad gcolrast
 check_grouscan_axes --exe {exe} --output {build}/grouscan-axes-behavior.json | gaxes gcolshad

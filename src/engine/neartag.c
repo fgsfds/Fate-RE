@@ -3,48 +3,9 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Tagged object search. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
+#include "bgeom.h"
+#include "bsprite.h"
 
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-typedef struct
-{
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    char pal, clipdist, filler;
-    unsigned char xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum;
-    short ang, owner, xvel, yvel, zvel;
-    short lotag, hitag, extra;
-} spritetype;
-
-extern sectortype sector[];
-extern walltype wall[];
-extern spritetype sprite[];
 extern short clipsectorlist[], headspritesect[], nextspritesect[];
 extern short tilesizx[], tilesizy[], sintable[];
 extern long picanm[];
@@ -87,7 +48,7 @@ int neartag(long xs, long ys, long zs, short sectnum, short ange,
     *neartaghitdist = 0;
 
     if (sectnum < 0) return 0;
-    if ((tagsearch < 1) || (tagsearch > 3)) return 0;
+    if ((long)tagsearch < 1 || (long)tagsearch > 3) return 0;
 
     vx = mulscale14(sintable[(ange + 2560) & 2047], neartagrange); xe = xs+vx;
     vy = mulscale14(sintable[(ange + 2048) & 2047], neartagrange); ye = ys+vy;
@@ -113,11 +74,12 @@ int neartag(long xs, long ys, long zs, short sectnum, short ange,
             good = 0;
             if (nextsector >= 0)
             {
-                if ((tagsearch & 1) && sector[nextsector].lotag) good |= 1;
-                if ((tagsearch & 2) && sector[nextsector].hitag) good |= 1;
+                /* Preserve the full-register test by widening the masked result. */
+                if ((long)(tagsearch & 1) && sector[nextsector].lotag) good |= 1;
+                if ((long)(tagsearch & 2) && sector[nextsector].hitag) good |= 1;
             }
-            if ((tagsearch & 1) && wal->lotag) good |= 2;
-            if ((tagsearch & 2) && wal->hitag) good |= 2;
+            if ((long)(tagsearch & 1) && wal->lotag) good |= 2;
+            if ((long)(tagsearch & 2) && wal->hitag) good |= 2;
 
             if ((good == 0) && (nextsector < 0)) continue;
             if ((x1-xs)*(y2-ys) < (x2-xs)*(y1-ys)) continue;
@@ -127,8 +89,8 @@ int neartag(long xs, long ys, long zs, short sectnum, short ange,
             {
                 if (good != 0)
                 {
-                    if (good & 1) *neartagsector = nextsector;
-                    if (good & 2) *neartagwall = z;
+                    if ((long)(good & 1)) *neartagsector = nextsector;
+                    if ((long)(good & 2)) *neartagwall = z;
                     *neartaghitdist = dmulscale14(
                         intx - xs, sintable[(ange + 2560) & 2047],
                         inty - ys, sintable[(ange + 2048) & 2047]);
@@ -148,8 +110,8 @@ int neartag(long xs, long ys, long zs, short sectnum, short ange,
             spr = &sprite[z];
 
             good = 0;
-            if ((tagsearch & 1) && spr->lotag) good |= 1;
-            if ((tagsearch & 2) && spr->hitag) good |= 1;
+            if ((long)(tagsearch & 1) && spr->lotag) good |= 1;
+            if ((long)(tagsearch & 2) && spr->hitag) good |= 1;
             if (good != 0)
             {
                 x1 = spr->x; y1 = spr->y; z1 = spr->z;
@@ -162,7 +124,7 @@ int neartag(long xs, long ys, long zs, short sectnum, short ange,
                     {
                         intz = zs+scale(vz, topt, bot);
                         i = tilesizy[spr->picnum]*spr->yrepeat;
-                        if (spr->cstat & 128) z1 += (i<<1);
+                        if ((long)(spr->cstat & 128)) z1 += (i<<1);
                         if (picanm[spr->picnum] & 0x00ff0000)
                             z1 -= (long)(signed char)((picanm[spr->picnum] >> 16) & 255)
                                   * spr->yrepeat << 2;

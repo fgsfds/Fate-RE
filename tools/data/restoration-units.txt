@@ -732,14 +732,8 @@ engine/drawalls_wall_lower_portal bunchlpr
 engine/drawalls_wall_lower bunchlow
 engine/drawalls_wall_one_way bunchone
 engine/drawalls_wall_tail bunchtal
-engine/getzrange_entry zrangent
-engine/getzrange_wall_gate zrangewl
-engine/getzrange_neighbor zrangeng
+engine/vertical_range zrange
 engine/getzrange_face_sprite zrangefs
-engine/getzrange_wall_sprite zrangews
-engine/getzrange_floor_sprite zrangefl
-engine/getzrange_floor_quad zrangeqd
-engine/getzrange_sprite_finish zrangefn
 engine/clipmove_entry clipent
 engine/clipmove_projection clipproj
 engine/clipmove_store clipstr
@@ -754,11 +748,8 @@ engine/getcliplines_wall_sprite_lines gclwslin
 engine/getcliplines_floor_sprite_entry gclflent
 engine/getcliplines_floor_quad gclquad
 engine/getcliplines_floor_perimeter gclqedge
-engine/neartag_entry ntagentr
-engine/neartag_wall_tags ntagwall
-engine/neartag_wall_hit ntagwhit
+engine/neartag tagnear
 engine/neartag_sprite_gates ntagsprt
-engine/neartag_sprite_hit ntagshit
 engine/hitscan hitmasks /4r /s /or /bt=dos /dHIT_MASKS
 engine/hitscan hitedge /4r /s /or /bt=dos /dHIT_WALL
 engine/hitscan hittrace
@@ -812,10 +803,7 @@ engine/draw_2d_map_wall_markers mapmark
 engine/draw_2d_map_sprite_markers mapsmark
 engine/draw_2d_map_arrow_crosshair maparrow
 engine/drawrooms rooms
-engine/scansector_entry scnentry
-engine/scansector_portals scnporta
-engine/scansector_bunches scnbunch
-engine/scansector_clipping scnclip
+engine/sector_scan scanfull
 engine/grouscan_columns gcolrast
 engine/grouscan_shades gcolshad
 engine/grouscan_axes gaxes

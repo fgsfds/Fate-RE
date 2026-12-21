@@ -185,6 +185,14 @@ def check_linked(module, blob, executable):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('object', type=Path, nargs='?')
     args = parser.parse_args()
-    loaded = image(args.executable.read_bytes())
-    exercise(loaded, BASE, loaded[BASE:CROSS])
+    executable = args.executable.read_bytes()
+    memory = image(executable)
+    exercise(memory, BASE, memory[BASE:CROSS])
+    if args.object:
+        from build_watcom100a import neartag
+        module = neartag()
+        blob = args.object.read_bytes()
+        check_generated(module, blob)
+        check_linked(module, blob, executable)

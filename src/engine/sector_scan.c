@@ -5,51 +5,12 @@
 /* Scan visible sectors, project their walls and group columns into bunches.
  * See docs/BUILD-SOURCE-REFERENCES.md for source and version notes. */
 
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
+#include "bgeom.h"
+#include "bsprite.h"
 
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-typedef struct
-{
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    char pal, clipdist, filler;
-    unsigned char xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum;
-    short ang, owner, xvel, yvel, zvel;
-    short lotag, hitag, extra;
-} spritetype;
-
-#pragma pack()
 #define MAXSPRITESONSCREEN 1024
 
-extern sectortype sector[];
-extern walltype wall[];
-extern spritetype sprite[], tsprite[];
+extern spritetype tsprite[];
 extern char automapping, showinvisibility, show2dsector[], gotsector[], pow2char[];
 extern short headspritesect[], nextspritesect[], scan_sector_stack[], scan_sector_depth;
 extern long spritesortcnt, globalposx, globalposy, cosglobalang, singlobalang;
@@ -131,7 +92,8 @@ void scansector(short sectnum)
                   (spritesortcnt < MAXSPRITESONSCREEN))
             {
                 xs = spr->x-globalposx; ys = spr->y-globalposy;
-                if ((spr->cstat&48) || (xs*cosglobalang+ys*singlobalang > 0))
+                /* Preserve the full-register test by widening the masked result. */
+                if ((long)(spr->cstat & 48) || (xs*cosglobalang+ys*singlobalang > 0))
                 {
                     copybufbyte(spr,&tsprite[spritesortcnt],sizeof(spritetype));
                     tsprite[spritesortcnt++].owner = z;
@@ -155,7 +117,7 @@ void scansector(short sectnum)
             x1 = wal->x-globalposx; y1 = wal->y-globalposy;
             x2 = wal2->x-globalposx; y2 = wal2->y-globalposy;
 
-            if ((nextsectnum >= 0) && ((wal->cstat&32) == 0))
+            if ((nextsectnum >= 0) && ((long)(wal->cstat & 32) == 0))
                 if ((gotsector[nextsectnum>>3]&pow2char[nextsectnum&7]) == 0)
                 {
                     templong = x1*y2-x2*y1;

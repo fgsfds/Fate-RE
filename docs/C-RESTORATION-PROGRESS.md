@@ -3,6 +3,27 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+Both Watcom versions compile the [sector scan](../src/engine/sector_scan.c),
+[vertical query](../src/engine/vertical_range.c) and
+[tagged object search](../src/engine/neartag.c) from the same three C
+units. This replaces 396 C slices and 227 assembly placements in the
+default build. The 6,447 bytes include 172 DATA references and seven
+relative transfers.
+
+| Function | Previous C | Current C | Current inline | Net C gain |
+| --- | ---: | ---: | ---: | ---: |
+| `scansector` | 1,525 | 1,745 | 108 | 220 |
+| `getzrange` | 2,531 | 2,858 | 108 | 327 |
+| `neartag` | 1,376 | 1,542 | 86 | 166 |
+| Total | 5,432 | 6,145 | 302 | 713 |
+
+The original copy and absolute-value helpers now account for 27 bytes
+previously generated from C. The earlier sources remain available for
+comparison. Two still supply seven guarded slices outside these functions.
+[Face sprite height](../src/engine/getzrange_face_sprite.c) supplies five to
+collision line generation and the [sprite gate object](../src/engine/neartag_sprite_gates.c)
+provides two to hitscan.
+
 Both compilers now generate [wall separation](../src/engine/wall_push.c)
 as one 999-byte function. It replaces 46 placements and reduces inline
 assembly from 398 to 25 bytes. The remaining instructions implement one
@@ -290,13 +311,11 @@ keeps the X origin live during shade setup. The [overlay test](../tools/check_dr
 checks all 11 LE references, the call and all 51 instructions at two
 addresses, including negative sine values and 32-bit wraparound.
 
-Watcom 10.0a compiles [the tagged object search](../src/engine/neartag.c)
+Both compilers build [the tagged object search](../src/engine/neartag.c)
 as a single 1,628-byte function. Marker objects attribute 1,542 bytes to
-the compiler and 86 to Build arithmetic helpers. The bundled build keeps
-all five existing C sources with 1,376 compiler bytes and 252 assembly
-bytes. The historical build gains 182 compiler bytes and moves 16 bytes
-of tests and negations into four original absolute-value helpers.
-That reduces known assembly by 166 bytes in the historical build.
+the compiler and 86 to Build arithmetic helpers. The previous five units
+generated 16 bytes of tests and negations that now belong to four
+original absolute-value helpers.
 
 The [32 search cases](../tools/check_neartag.py) execute all 463
 instructions with the linked intersection routine. They check which tags
@@ -1036,12 +1055,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 366,299 | 88.342% |
+| Compiler-generated instructions | 367,012 | 88.514% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 17,609 | 4.247% |
-| Standalone assembly, tables and alignment | 28,009 | 6.755% |
+| Inline assembly in C objects | 17,911 | 4.320% |
+| Standalone assembly, tables and alignment | 26,994 | 6.510% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 45,618 | 11.002% |
+| **Known assembly including inline assembly** | 44,905 | 10.830% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1352,21 +1371,18 @@ epilogue from the same [verified object](../tools/plane_scan_fixture.py).
 
 ### Sector scans and wall bunches
 
-Watcom 10.0a now compiles the [sector scan](../src/engine/sector_scan.c)
-and [wall renderer](../src/engine/wall_bunch.c) as two complete functions.
-The bundled compiler still uses its 22 earlier C units and the remaining
-branches and helpers in the two assembly files.
+Both compilers generate the complete [sector scan](../src/engine/sector_scan.c).
+The three-byte `test cl,1` at raw offset `0x6a2dd` now belongs to Build's
+copy helper. The earlier [copy setup](../src/engine/scansector_entry.c)
+generated that instruction in C.
 
-| Function | CODE bytes | Bundled C | 10.0a C | 10.0a inline | Net C gain |
+Watcom 10.0a also compiles the [wall renderer](../src/engine/wall_bunch.c)
+as one function. The bundled build still uses 18 earlier C units for it.
+
+| Function | CODE bytes | Bundled C | 10.0a C | 10.0a inline | Extra C in 10.0a |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| scansector | 1,853 | 1,525 | 1,745 | 108 | 220 |
+| scansector | 1,853 | 1,745 | 1,745 | 108 | 0 |
 | drawalls | 7,950 | 7,192 | 7,841 | 109 | 649 |
-
-This removes 1,086 standalone assembly bytes from the historical link.
-Of the 217 bytes now attributed to inline helpers, three were C in the
-bundled scan. The `test cl,1` at raw offset `0x6a2dd` belongs to Build's
-complete copy helper in this version. The earlier
-[copy setup](../src/engine/scansector_entry.c) remains in the default build.
 
 ### Viewport and display clearing
 
@@ -1415,21 +1431,11 @@ Reconstructing the original compilation as one object remains open.
 
 ### Vertical collision queries
 
-The historical build compiles [getzrange](../src/engine/vertical_range.c)
-as one function. It replaces 286 placements in that build. The bundled
-build retains all eight earlier C units and their assembly gaps.
-
-| Build | Compiler instructions | Inline assembly | Standalone assembly |
-| --- | ---: | ---: | ---: |
-| Watcom 10.5 | 2,531 | 0 | 435 |
-| Watcom 10.0a | 2,858 | 108 | 0 |
-
-The net gain is 327 compiler instruction bytes. The two absolute-value
-helpers span 12 bytes. The bundled build generates their tests and
-negations in C (eight bytes) and their two conditional jumps in assembly.
-The historical build uses inline assembly for both complete helpers.
-Its other inline instructions implement fixed-point math (90 bytes) and
-release the stack before the shared return (six bytes).
+Both builds compile [getzrange](../src/engine/vertical_range.c) as
+one function. It replaces 286 placements. The 108 inline bytes cover
+fixed-point math (90), two absolute values (12) and a stack release
+before the shared return (six). Eight of those 12 absolute-value bytes
+were tests and negations in the earlier C implementation.
 
 ### Patrols for both actor profiles
 

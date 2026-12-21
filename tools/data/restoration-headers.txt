@@ -1,4 +1,5 @@
 engine/bgeom.h
+engine/bsprite.h
 engine/dmul14.h
 engine/scale4.h
 engine/slpsqrt.h
