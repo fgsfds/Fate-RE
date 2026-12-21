@@ -24,6 +24,20 @@ engine : engine.lib .SYMBOLIC
 # Compile the shared-return trial independently of the three link targets.
 native : native.lib .SYMBOLIC
 
+editor : editor.exe .SYMBOLIC
+
+editunit.obj : editunit.c line256.c line16.c modes16.c clear2d.c grid2d.c &
+               screen2d.c bgeom.h bsprite.h
+
+edhost.obj : edhost.c bgeom.h bsprite.h
+    $(CC) edhost.c $(HOSTFLAGS) /fo=$@
+
+editor.lib : editunit.obj
+    $(AR) editor.lib /n /b +editunit.obj
+
+editor.exe : edhost.obj editor.lib editor.rsp
+    $(LD) @editor.rsp
+
 movement : movement.lib .SYMBOLIC
 
 moveunit.obj : moveunit.c bgeom.h bsprite.h cliplins.c zrange.c

@@ -66,6 +66,14 @@ six-byte return. The separate height query needs an explicit stack
 release and external exit. When compiled together WCC386 supplies both.
 These trials leave the exact build in place.
 
+The [editor link](../experiments/conventional/README.md#linked-map-editor)
+preserves a contiguous 6,593-byte source group. WCC386 10.0a generates
+three shared jumps to the same six-byte return, including the map
+renderer’s jump to the end of the first routine. WLINK 10.5 selects the
+single WLIB member with no external return stand-ins. The driver still
+supplies the timer callback and storage. Two clean links produced the
+same 175 native LE records and identical executable bytes.
+
 ### Wall counter binding
 
 A separate 10.5 WMAKE check linked the complete scanner, wall renderer

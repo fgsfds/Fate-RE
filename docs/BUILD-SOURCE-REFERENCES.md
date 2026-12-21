@@ -134,6 +134,21 @@ trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
 generates both the 88-byte frame release and that jump from an ordinary
 C return.
 
+### Editor map
+
+The experimental [map renderer](../src/engine/draw_2d_screen.c)
+uses lines 5895 through 6072 of the pinned `SRC/ENGINE.C`. The editor
+unit reuses the earlier `drawline16` and grid pragmas for VGA access,
+register assignments and fixed-point scaling. In particular,
+`mulscale11` uses EBX as its second operand, consistent with the
+historical engine object. The later `PRAGMAS.H` uses EDX.
+
+The seven editor routines occupy `0x10c61` through `0x12622`
+(end exclusive) in the pinned historical CODE segment. The
+[WMAKE trial](../experiments/conventional/README.md#linked-map-editor)
+compares the group in one pass with no displaced jumps or skipped fields.
+Keep the existing C pixel operations in the exact build.
+
 ### Planar text
 
 [Planar text](../src/engine/print_text_16.c) adapts `printext16` from

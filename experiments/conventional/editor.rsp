@@ -1,0 +1,6 @@
+system dos4g
+name editor.exe
+option verbose
+option map=editor.map
+file edhost.obj
+library editor.lib

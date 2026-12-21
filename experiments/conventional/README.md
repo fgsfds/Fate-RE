@@ -1,7 +1,8 @@
 # Conventional subsystem build
 
-This opt-in trial uses WMAKE to build five complete C objects and link
-three DOS/4G images. The [exact game build](../../docs/EXACT-BUILD.md)
+The `all` target uses WMAKE to build five complete C objects and link
+three DOS/4G images. A separate [editor target](#linked-map-editor)
+links seven consecutive functions from one archive member. The [exact game build](../../docs/EXACT-BUILD.md)
 remains the default. These small images exercise symbol resolution.
 **Do not run them.** The caller, BSS storage and two shared exits are
 test support, with no game logic or initialization behind them.
@@ -254,6 +255,60 @@ release 44 bytes and jump to `wallscan_`+3076, where three pops and
 `ret 8` finish the call. Only two operand bytes differ from the historical
 EGA function because intervening routines are absent. No stack adjustment
 helper or external return remains in the combined object.
+
+## Linked map editor
+
+Use the same DOS compiler kit as the walls trial. WCC386 10.0a builds
+the objects. WMAKE, WLIB, WLINK, WSTUB and the selected CLIB3R members
+use the 10.5 trial configuration. Each run starts a separate hidden
+DOSBox process and waits for it to exit.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target editor -Watcom100a work/historical-kit
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target editor -Watcom100a work/historical-kit
+python experiments/conventional/check_unit.py $a $rekit --editor --repeat $b
+```
+
+The optional verifier uses matching-decomp 2.5.177 or newer and Capstone.
+Add `--controls work/exact` with the path to your own exact build directory
+to compare the first six functions with `editor16.obj`. Add
+`--historical <path-to-ENGINE.OBJ>` to check the complete historical
+sequence or `--reference work/reference.exe` to locate the archive member
+and check all of its fixups in the demo. None of those files enters WMAKE.
+
+The [driver](edhost.c) requests `draw2dscreen_` from `editor.lib`.
+It supplies test storage and an empty timer callback. Do not run it.
+[WLINK](editor.rsp) selects the [editor unit](editunit.c) at CODE
+offset 54. Its seven functions occupy 6,593 consecutive bytes.
+
+| Function | Member offset | Bytes |
+| --- | ---: | ---: |
+| `drawline256_` | 0 | 1,123 |
+| `drawline16_` | 1,123 | 1,225 |
+| `qsetmode640350_` | 2,348 | 143 |
+| `qsetmode640480_` | 2,491 | 252 |
+| `clear2dscreen_` | 2,743 | 98 |
+| `draw2dgrid_` | 2,841 | 675 |
+| `draw2dscreen_` | 3,516 | 3,077 |
+
+The line, grid and map routines all jump to `drawline256_`+1117.
+WCC386 generated the three jumps with their exact original distances.
+The seven bodies, 124 absolute fields and 19 relative calls agree with
+the historical object and match the demo at `0x5446b` after binding.
+The bundled 10.5 compiler also matches the first six functions, then
+allocates four fewer stack bytes and produces a 3,076-byte renderer.
+
+Clean runs reproduced both loose objects and `editor.exe`. The
+21,597-byte image has three pages, two objects, 175 native LE records
+at 175 sites and SHA-256
+`7b36a54fb0f5055b71ce6cb0c2fa68d796369babfa44d726da0401968831fe9e`.
+The only archive differences observed were the WLIB member time and
+its checksum. The verifier compares CODE and ordered fixups in addition
+to checking the selected providers and the linked file.
+
+The editor uses Build's original planar pixel assembly. The default
+pipeline retains its existing C pixel operations. This trial changes
+neither the default executable nor the restoration totals.
 
 ## Provenance and open work
 

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor')]
     [string]$Target = 'all',
     [string]$Watcom100a
 )
@@ -12,11 +12,11 @@ $unit = switch ($Target) {
     'walls'  { 'wallunit' }
     'movement' { 'moveunit' }
 }
-if ($Target -eq 'walls' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
-    throw 'The walls target needs -Watcom100a with the DOS compiler kit.'
+if ($Target -in 'walls', 'editor' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
+    throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls and movement targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement and editor targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -66,8 +66,12 @@ if ($Watcom100a) {
         Copy-PinnedInput (Join-Path $Watcom100a $path) $dest $pins.$path
     }
 } else {
-    foreach ($path in 'binw/wcc386.exe', 'binw/w32run.exe', 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
-        if ($unit -and $path -like 'lib386/*') { continue }
+    foreach ($path in 'binw/wcc386.exe', 'binw/w32run.exe') {
+        Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
+    }
+}
+if (!$unit) {
+    foreach ($path in 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
 }
@@ -109,6 +113,21 @@ if ($Target -eq 'native') {
         'experiments/conventional/engunit.c' = 'engunit.c'
     }
 }
+if ($Target -eq 'editor') {
+    $sources = @{
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'src/engine/drawline256.c' = 'line256.c'
+        'src/engine/drawline16.c' = 'line16.c'
+        'src/engine/modes16.c' = 'modes16.c'
+        'src/engine/clear2dscreen.c' = 'clear2d.c'
+        'src/engine/draw2dgrid.c' = 'grid2d.c'
+        'src/engine/draw_2d_screen.c' = 'screen2d.c'
+        'experiments/conventional/editunit.c' = 'editunit.c'
+        'experiments/conventional/edhost.c' = 'edhost.c'
+        'experiments/conventional/editor.rsp' = 'editor.rsp'
+    }
+}
 if ($Target -eq 'movement') {
     $sources = @{
         'src/engine/bgeom.h' = 'bgeom.h'
@@ -133,7 +152,7 @@ foreach ($source in $sources.Keys) {
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if ($unit -and $item -ne 'makefile') { continue }
+    if (($unit -or $Target -eq 'editor') -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -150,12 +169,20 @@ foreach ($file in $files) {
         }
     }
 }
-if ($unit) {
-    $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
-    if ($rules -notmatch "(?mi)^$unit\.obj\s*:\s*([^\r\n]+)") { throw "Missing $unit.obj rule" }
+function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
+    if ($rules -notmatch "(?mi)^$Name\.obj\s*:\s*([^\r\n]+)") { throw "Missing $Name.obj rule" }
     $deps = $Matches[1].Trim() -split '\s+'
-    if (Compare-Object -ReferenceObject $files.Name -DifferenceObject $deps) {
-        throw "$unit.obj prerequisites differ from the staged engine sources"
+    if (Compare-Object -ReferenceObject $Expected -DifferenceObject $deps) {
+        throw "$Name.obj prerequisites differ from its staged sources"
+    }
+}
+if ($unit -or $Target -eq 'editor') {
+    $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
+    if ($Target -eq 'editor') {
+        Assert-UnitInputs 'editunit' ($files.Name -ne 'edhost.c')
+        Assert-UnitInputs 'edhost' @('edhost.c', 'bgeom.h', 'bsprite.h')
+    } else {
+        Assert-UnitInputs $unit $files.Name
     }
 }
 @"
@@ -226,6 +253,7 @@ $required = switch ($Target) {
     'direct'  { 'direct/trial.exe', 'direct/trial.map' }
     'archive' { 'archive/trial.exe', 'archive/trial.map', 'engine.lib' }
     'engine'  { 'engine.lib' }
+    'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
     'movement' { 'movement.lib', 'moveunit.obj' }

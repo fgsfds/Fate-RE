@@ -5,10 +5,11 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path, PureWindowsPath
+import re
 import subprocess
 import sys
 
-from verify import report, require
+from verify import CRT, DEMO, report, require
 
 
 GROUPS = {
@@ -54,6 +55,14 @@ MOVEMENT = Trial('moveunit', 'movement.lib',
                  7780, 162, 29, 2, 1,
                  '69c58edc85fb20f75367a88d2a24c5b180100801e84603c3e0da3cb18ca1ce93',
                  'e92be32e12cfee822db1162a8e59d3426c24869c84ecead20c89ea4f66ab9190')
+EDITOR = Trial('editunit', 'editor.lib', {
+    'editor16': ('drawline256_', 'drawline16_', 'qsetmode640350_', 'qsetmode640480_',
+                 'clear2dscreen_', 'draw2dgrid_'),
+    'screen2d': ('draw2dscreen_',),
+}, 6593, 124, 19, 3, 1,
+    '1613bd9606166009bd4020797d73519457ab8babbabee7c7e59491f059f13b52',
+    '9073571edb80ce4e18ecbe7c3bdb5fc7a962fce293fffb2616ebe9b452fbe827')
+EDITOR_IMAGE = '7b36a54fb0f5055b71ce6cb0c2fa68d796369babfa44d726da0401968831fe9e'
 WALLS = Trial('wallunit', 'walls.lib',
               {'wcols100': ('wallscan_', 'maskwallscan_'), 'ega100': ('draw_ega_text_',)},
               6909, 371, 45, 7, 1,
@@ -147,7 +156,63 @@ def check_historical(rekit, original, obj, exits):
     require(sites == set(exits), 'Missing historical shared return')
 
 
-def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE):
+def check_editor(stage, rekit, controls, historical, reference):
+    """Check the archive member in the linked stage and optionally in the demo."""
+    archive, exe, link_map = (stage / ('editor.' + ext) for ext in ('lib', 'exe', 'map'))
+    info = report(rekit, 'le-summary', exe)
+    require(not info['issues'] and info['sha256'] == EDITOR_IMAGE and
+            (info['header_offset'], info['pages'], info['objects'], info['records'], info['unique_sites'])
+            == (11392, 3, 2, 175, 175), 'Unexpected editor LE image')
+    text = link_map.read_text(encoding='ascii')
+    crt = re.findall(r'^Module: .*?clib3r\.lib\(([^)]+)\)', text, re.I | re.M)
+    require(tuple(crt) == CRT and text.count(r'Module: editor.lib(C:\editunit.c)') == 1,
+            'Unexpected editor member or CRT selection')
+
+    def placement(image, address, *options):
+        sources = [archive, stage / 'edhost.obj'] if options else [archive]
+        result = report(rekit, 'omf-candidates', image, *sources, '--segment', '_TEXT', *options)
+        match, = result['inputs'][0]['matches']
+        position, = match['placements']
+        fields = position['bindings']
+        calls = Counter(b['target']['external'] for b in fields if b['relative'])
+        require(match['segment']['size'] == EDITOR.size and position['address'] == address
+                and len(fields) == EDITOR.absolute + EDITOR.relative
+                and calls == dict(drawline16_=12, faketimerhandler_=5, clear2dscreen_=1, draw2dgrid_=1),
+                f'Unexpected editor placement or bindings in {image.name}')
+        if options:
+            caller, = result['inputs'][1]['matches']
+            host, = caller['placements']
+            require(host['wlink']['supported'] and
+                    [(b['target']['external'], b['relative']) for b in host['bindings']]
+                    == [('_qsetmode', False), ('draw2dscreen_', True)], 'Editor driver bindings')
+            proof = result['wlink_map']
+            require(position['wlink']['supported'] and not proof['diagnostics'] and not proof['unsupported_inputs']
+                    and (proof['supported_placements'], proof['public_names'], proof['referenced_names'])
+                    == (2, 9, 35), 'Editor map coverage')
+
+    placement(exe, 0x10036, '--wlink-map', link_map, '--require-clean-map')
+    if reference:
+        require(sha256(reference.read_bytes()).hexdigest() == DEMO, 'Unknown reference')
+        placement(reference, 0x5446b)
+    prefix, last = EDITOR.groups.values()
+    if historical:
+        require(sha256(historical.read_bytes()).hexdigest() == ENGINE_SHA, 'Unknown historical object')
+    # These public functions are contiguous in both the historical object
+    # and the demo. No substituted return operands are needed.
+    pairs = [(historical, prefix + last, EDITOR.size)]
+    if controls:
+        pairs.append((controls / 'editor16.obj', prefix, 3516))
+    for source, names, size in pairs:
+        if source:
+            args = [a for name in names for a in ('--public', name)]
+            diff = compare(rekit, source, stage / 'editunit.obj', *args, different=False)
+            require(diff['expected_size'] == diff['actual_size'] == size and diff['public_offsets_equal']
+                    and diff['relocations_equal'] and not diff['different_bytes'], 'Editor source mismatch')
+    return dict(image=info['sha256'], records=info['records'],
+                host=sha256((stage / 'edhost.obj').read_bytes()).hexdigest())
+
+
+def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, reference=None):
     obj, archive = stage / (trial.unit + '.obj'), stage / trial.archive
     members = report(rekit, 'relocs', archive, '--members')
     require(len(members) == 1 and PureWindowsPath(members[0]['name']).stem.lower() == trial.unit,
@@ -181,12 +246,23 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE):
     if trial == MOVEMENT:
         require([(j['next_site'], j['target_public']['delta']) for j in jumps] == [(4814, 867), (7780, 867)]
                 and exits == {7776: ('getzrange_', 'clipmove_', 867)}, 'Wrong movement return sites')
-    if controls:
-        check_controls(rekit, obj, controls, fields, exits, trial)
-    if historical:
-        check_historical(rekit, historical, obj, exits)
-    return dict(code=trial.size, absolute=trial.absolute, relative=trial.relative, shared_returns=len(exits),
-                owners=Counter(owner for _, owner, _ in exits.values()))
+    result = dict(code=trial.size, absolute=trial.absolute, relative=trial.relative, shared_returns=len(exits),
+                  owners=Counter(owner for _, owner, _ in exits.values()))
+    if trial == EDITOR:
+        require([p['offset'] for p in layout['layout']['publics']] == [0, 1123, 2348, 2491, 2743, 2841, 3516]
+                and [(j['next_site'], j['target_public']['delta']) for j in jumps]
+                == [(2348, 1117), (3516, 1117), (6593, 1117)]
+                and exits == {6589: ('draw2dscreen_', 'drawline256_', 1117)}, 'Editor returns')
+        result.update(check_editor(stage, rekit, controls, historical, reference))
+        result['shared_returns'] = len(jumps)
+        result['owners'] = Counter(j['target_public']['names'][0] for j in jumps)
+    else:
+        require(reference is None, '--reference requires --editor')
+        if controls:
+            check_controls(rekit, obj, controls, fields, exits, trial)
+        if historical:
+            check_historical(rekit, historical, obj, exits)
+    return result
 
 
 if __name__ == '__main__':
@@ -194,14 +270,20 @@ if __name__ == '__main__':
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--movement', action='store_true', help='Check the shared movement and height query return')
-    mode.add_argument('--walls', action='store_true', help='Check the 10.0a walls stage')
+    mode.add_argument('--movement', action='store_const', dest='trial', const=MOVEMENT,
+                      help='Check the shared movement and height query return')
+    mode.add_argument('--editor', action='store_const', dest='trial', const=EDITOR,
+                      help='Check the linked 10.0a editor stage')
+    parser.add_argument('--reference', type=Path, help='Verify the editor archive against the pinned demo')
+    mode.add_argument('--walls', action='store_const', dest='trial', const=WALLS,
+                      help='Check the 10.0a walls stage')
     parser.add_argument('--controls', type=Path, help='Split objects directory (wat100a for --walls)')
     parser.add_argument('--historical', type=Path, help='Original October 1995 ENGINE.OBJ')
     parser.add_argument('--repeat', type=Path, help='A second clean stage for the same target')
+    parser.set_defaults(trial=NATIVE)
     args = parser.parse_args()
-    trial = MOVEMENT if args.movement else WALLS if args.walls else NATIVE
-    result = check(args.stage, args.rekit, args.controls, args.historical, trial=trial)
+    trial = args.trial
+    result = check(args.stage, args.rekit, args.controls, args.historical, trial=trial, reference=args.reference)
     if args.repeat:
         first, second = [p / (trial.unit + '.obj') for p in (args.stage, args.repeat)]
         require(not first.samefile(second), 'Repeated object must be independent')
