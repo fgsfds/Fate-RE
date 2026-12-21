@@ -16,19 +16,11 @@ extern unsigned char unsigned_high_byte(unsigned long sample);
 extern unsigned short unsigned_low_word(unsigned long sample);
 #pragma aux unsigned_low_word = "xor eax,8000h" parm [eax] value [ax] modify exact [eax];
 
-/* Keep the input increment ahead of the unsigned bias and use ADD for output. */
-extern const long *advance_input(const long *src);
-#pragma aux advance_input = "add esi,4" parm [esi] value [esi] modify exact [esi];
+/* Watcom shortens a one-byte increment to INC. This loop uses ADD. */
 extern unsigned char *advance_byte_output(unsigned char *dst);
 #pragma aux advance_byte_output = "add edi,1" parm [edi] value [edi] modify exact [edi];
-extern unsigned short *advance_word_output(unsigned short *dst);
-#pragma aux advance_word_output = "add edi,2" parm [edi] value [edi] modify exact [edi];
-
-
-extern const long *advance_frame(const long *);
-#pragma aux advance_frame = "add esi,8" parm [esi] value [esi] modify exact [esi];
-extern unsigned short *advance_stereo16(unsigned short *);
-#pragma aux advance_stereo16 = "add edi,4" parm [edi] value [edi] modify exact [edi];
+#define advance_word_output(p) ((p) + 1)
+#define advance_stereo16(p) ((p) + 2)
 
 extern unsigned long bias_left(unsigned long);
 #pragma aux bias_left = "xor eax,8000h" parm [eax] value [eax] modify exact [eax];
@@ -58,7 +50,7 @@ extern unsigned short pack_right_first(unsigned long, unsigned long);
         long sample; \
         do { \
             sample = *src; \
-            src = advance_input(src); \
+            ++src; \
             if (clipped && sample > 32767) \
                 goto clip_high; \
             if (clipped && sample < -32768) \
@@ -83,7 +75,7 @@ extern unsigned short pack_right_first(unsigned long, unsigned long);
         do { \
             left = src[0]; \
             right = src[1]; \
-            src = advance_frame(src); \
+            src += 2; \
             if (clipped && left > 32767) \
                 goto clip_left_high; \
             if (clipped && left < -32768) \

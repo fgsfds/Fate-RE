@@ -447,10 +447,11 @@ before repeating a matrix.
   a mask or a clear and move. Direct C forms for the single-byte source
   step, left sign extension and unsigned bias still emit `INC`, `CWDE` and
   a high-byte XOR. The register copy and doubling use different encodings.
-- **PCM output:** bias narrows to XOR AH/BH; source/destination advancement
-  crosses stereo stores. Union copies choose 88 e3/88 f8 instead of 8a dc/8a c7.
-  Seek exact byte operations and ordering. `work/pcmoutput-next/`,
-  `work/dsh-r1-pcm-output/RESULT.md`.
+- **PCM output** — Plain pointer increments match with `/4r /s /bt=dos`.
+  Adding `/or` schedules some increments before the second channel access.
+  Advancing the mono byte output by one in C gives `INC`. The unsigned bias
+  still narrows to XOR AH/BH with `/3r`, `/4r` and `/5r`, even with full-width
+  register constraints. Union copies choose 88 e3/88 f8 over 8a dc/8a c7.
 - **Recycled stream flags/heap rounding:** casts and DI binding still widen
   OR DI,3; rounding moves the DL byte mask to CL and adds ECX saves. Need a
   truthful partial-register form retaining the following wide value/save set.

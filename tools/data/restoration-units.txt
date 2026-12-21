@@ -426,7 +426,7 @@ engine/wallfront walfrnt
 engine/neighbor_height neighz
 engine/keepaway keepaway
 engine/bunchfront bfront
-runtime/audio_output_pcm pcmaudio
+runtime/audio_output_pcm pcmaudio /4r /s /bt=dos
 runtime/audio_input_pcm pcminput /3r /s /bt=dos
 runtime/audio_sample_controls audctrl /3r /s /od /bt=dos
 runtime/audio_detector hmindet /3r /s /od /bt=dos

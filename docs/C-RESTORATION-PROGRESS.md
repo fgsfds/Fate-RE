@@ -3,6 +3,15 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+All 32 [PCM output loops](../src/runtime/audio_output_pcm.c) use C for
+input advancement and for advancing word and stereo destinations. Removing
+`/or` from this module keeps each increment after the last load or store
+that uses the old pointer. The 1,384-byte object has 168 fewer inline bytes.
+The [output fixture](../tools/check_pcm_output.py) checks 128 combinations
+of signed limits, wraparound, clipping and channel order. It also checks
+cursor positions and access widths, including the single word store for a
+pair of 8-bit channels. Four deliberate errors fail the checks.
+
 The [PCM input mixer](../src/runtime/audio_input_pcm.c) now compiles as
 128 complete functions in one 6,976-byte object. It replaces 190 placements
 from two objects, including 37 separately compiled byte loads. Each 8-bit
@@ -1226,12 +1235,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,377 | 89.084% |
+| Compiler-generated instructions | 369,545 | 89.125% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 17,697 | 4.268% |
+| Inline assembly in C objects | 17,529 | 4.228% |
 | Standalone assembly, tables and alignment | 24,843 | 5.991% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 42,540 | 10.260% |
+| **Known assembly including inline assembly** | 42,372 | 10.219% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

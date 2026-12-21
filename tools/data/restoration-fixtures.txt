@@ -432,6 +432,7 @@ check_menu_entries --exe {exe} --build {build} | entdraw menurwy mnplain mnstep 
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
 check_pcm_byte_sections {exe} {build}/pcminput.obj | pcminput
 check_pcm_mixer {exe} | pcminput
+check_pcm_output {exe} {build}/pcmaudio.obj | pcmaudio
 check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/tagcode.obj | benvmdl tagcode
 check_tagcode {exe} {build} | tagcode benvmdl benvpuls bplanes bpprims bteleprt bpanctx bmovsect bmfields bhinge bhgfield blatemov blatefld
 check_board_pulse {exe} {build}/benvpuls.obj --planes {build}/bplanes.obj --primitives {build}/bpprims.obj | benvpuls bplanes bpprims
