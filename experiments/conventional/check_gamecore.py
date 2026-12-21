@@ -11,7 +11,7 @@ from verify import DEMO, report, require
 UNITS = ('startgrp', 'levrest', 'levsave', 'proxupd', 'sprseq', 'plyrdist', 'statpan',
          'statadj', 'peffspn', 'melee', 'blast', 'event', 'reclook', 'spawn')
 # Ordered CODE digests, segment attributes, public layouts and symbolic OMF fields.
-SIGNATURE = 'd79b82cae530cdc3fc465079309485284d3baf72f86ecc36c2176d453312062a'
+SIGNATURE = '64849c2452139c770e0860b2ca0c8fed285daf5d8daef763508753059f147714'
 
 
 def check_demo(rekit, lib, layouts, demo):

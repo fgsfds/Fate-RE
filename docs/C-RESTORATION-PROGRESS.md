@@ -3,6 +3,17 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [startup group](../src/fate/main.c) now calls ten restored functions
+by their exported names. The [board loader](../src/fate/board_loader.c)
+also calls `initialize_board_entry` directly in all five compilation
+contexts. Both paths preserve the original bytes and LE pointer sites.
+
+The [startup fixture](../tools/check_startup_group.py) checks default
+and custom board selection, load failures, linked player lists and the
+501 record updates. It runs twelve scenarios on the demo and compiled
+code with external callees stubbed. Three negative controls check error
+handling, the last record and the completion flag.
+
 The [counted player effect](../src/fate/spawn_counted_player_effect.c)
 now supplies all 374 bytes from C under Watcom 10.5. A single seven-argument
 motion call lets the compiler track the position buffer across three

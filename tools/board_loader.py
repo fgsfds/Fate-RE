@@ -18,11 +18,11 @@ PUBLICS = {
                   '29cbf4b110a19bc0e685efd4765d3eed45f48e7ba800e341cb9e6944dd672d82'),
 }
 RECORDS = {
-    'initialize_destination_': '1a3250a702cb9e92e92653d2190439551af39a61d4da224ebd7942d9fc2c0b06',
-    'destination_door_center_': '8c9fc0c06c34198ced586e479a1dc3736753cc433832b8b4de425fdcecad92f8',
-    'destination_pivot_': '2ccb1df7cb6a2ae3917578188d98ccb2d6a7aa6ebdabfae631fcd7c90aa50526',
-    'destination_players_': '2ce9ea030c8e169dd26de00616e79efa4f56492edc677e131a76bf46905e75ef',
-    'destination_tags_': '7a15882c09a96531418dddf217c2bace07a06a6563fb9dcc8e3ea7cf0246a96c',
+    'initialize_destination_': 'c835e0ebc12458fb20d7e9de933ef9652d707a117bda9235463ddbd43866fbe1',
+    'destination_door_center_': 'b688efd7ec7b06f90b22f7711acccef885056b9cdb34dda8e45746e077b356a6',
+    'destination_pivot_': '45a54678703cf4a22e6a1ca2a4c535db64351643620168f6c6d830aaf67057ed',
+    'destination_players_': 'd4c6b976e68fa4c15d4bfa85cecfb08b5d1720c610684b6d9f26b336927d70f8',
+    'destination_tags_': '61549309c42161cd89565d59c86fd04594b6d7c72da037f64bb884b67e377bd9',
 }
 
 # Function offset, compiler offset and object. The next offset ends the run.

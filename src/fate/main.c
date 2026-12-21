@@ -1,41 +1,47 @@
-/* Provisional names for FATE's runtime-confirmed main entry at 0x1002c.
- * Callee names describe this orchestration only; their internals are separate.
- */
+/* Load a board, initialize connected players and run the startup sequence. */
 typedef struct { short saved, current; } MainRecord;
 extern char main_group_name[], main_load_error[], main_default_selection[];
 extern short connecthead, connectpoint2[], main_indices[];
 extern MainRecord main_records[];
 extern long main_before_players, main_state_a, main_state_b, main_state_c, main_finished;
 extern void main_prepare_callback(void);
-extern void main_prepare(void (*)(void)), main_init_sequences(void);
+extern int register_exit_callback(void (*)(void));
+extern void init_object_sequences(void);
 extern long initgroupfile(char *);
-extern void main_get_selection(char *);
+extern void parse_startup_arguments(char *);
 extern long main_load_selection(char *);
-extern void main_report(char *), main_step_a(void), main_step_b(void);
+extern void report_game_error(const char *);
+extern void initialize_game_subsystems(void), initialize_board_actors(void);
 extern char main_resource[];
 extern void main_install_resource(char *);
-extern void main_step_c(void), main_initialize_player(short), main_reset_timer(void);
-extern void main_step_d(void), main_step_e(void), main_step_f(void), main_run(void);
+extern void initialize_game_menus(void), initialize_board_entry(short);
+extern void main_reset_timer(void);
+extern void main_step_d(void), broadcast_network_ready(void), show_intro(void), main_run(void);
 
 void main(int argc, char **argv)
 {
     char selection[80];
     long player;
-    main_prepare(main_prepare_callback);
-    main_init_sequences();
+
+    register_exit_callback(main_prepare_callback);
+    init_object_sequences();
     initgroupfile(main_group_name);
     selection[0] = 0;
-    main_get_selection(selection);
+    parse_startup_arguments(selection);
     if (selection[0]) {
-        if (main_load_selection(selection)) main_report(main_load_error);
-    } else main_load_selection(main_default_selection);
-    main_step_a();
-    main_step_b();
+        if (main_load_selection(selection))
+            report_game_error(main_load_error);
+    } else {
+        main_load_selection(main_default_selection);
+    }
+
+    initialize_game_subsystems();
+    initialize_board_actors();
     main_install_resource(main_resource);
-    main_step_c();
+    initialize_game_menus();
     main_before_players = 0;
     for (player = connecthead; player >= 0; player = connectpoint2[player])
-        main_initialize_player((short)player);
+        initialize_board_entry((short)player);
     main_reset_timer();
     main_state_a = 0;
     main_state_b = 0;
@@ -46,8 +52,8 @@ void main(int argc, char **argv)
         main_records[player].current = main_records[player].saved;
     }
     main_step_d();
-    main_step_e();
-    main_step_f();
+    broadcast_network_ready();
+    show_intro();
     main_run();
     main_finished = 1;
 }

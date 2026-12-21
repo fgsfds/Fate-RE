@@ -119,8 +119,8 @@ extern short spawn_sprite_at_position(short, const BoardPosition *, short);
 #pragma aux spawn_sprite_at_position parm [eax] [edx] [ebx] value [ax] modify exact [eax ebx edx];
 extern void set_sprite_motion(int, BoardWord, BoardWord, int, int, int, int);
 #pragma aux set_sprite_motion parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void main_initialize_player(short);
-#pragma aux main_initialize_player parm [eax] modify exact [eax];
+extern void initialize_board_entry(short);
+#pragma aux initialize_board_entry parm [eax] modify exact [eax];
 
 extern void setinterpolation(long *);
 #pragma aux setinterpolation parm [eax] modify exact [eax];
@@ -510,5 +510,5 @@ mirror_check:
         }
     }
     for (index = connecthead; index >= 0; index = connectpoint2[index])
-        main_initialize_player((short)index);
+        initialize_board_entry((short)index);
 }

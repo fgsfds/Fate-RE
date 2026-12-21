@@ -468,6 +468,13 @@ first starts at `0x10010`, the last ends just before `0x111a1` and no
 address is passed to WMAKE. The range contains 4,463 compiler instruction
 bytes, 32 table bytes and two bytes from the original `copybuf` helper.
 
+The startup group now names ten restored providers, including the exit
+callback registry, command-line parser, subsystem initialization, player
+setup and intro. The 272 bytes and all 36 OMF field locations are unchanged.
+The ten new names agree with uniquely placed globals in the corresponding
+objects from the exact build. These providers still live outside the
+archive. The startup fixture checks calls with recording stand-ins.
+
 The counted effect calls `spawn_sprite_at_position_`. The creator calls
 the engine's `insertsprite_` and writes through `_sprite`. The demo check
 requires both calls between archive members to name the public at the

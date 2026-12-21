@@ -641,21 +641,17 @@ DATA_OFFSETS.update({
     '_main_finished': 0x3e08,
 })
 FUNCTION_ADDRESSES.update({
-    'main_prepare_': 0x40c0d,
-    'main_init_sequences_': 0x3b609,
+    'init_object_sequences_': 0x3b609,
     'initgroupfile_': 0x4105b,
-    'main_get_selection_': 0x37524,
+    'parse_startup_arguments_': 0x37524,
     'main_load_selection_': 0x3b404,
-    'main_report_': 0x26a03,
-    'main_step_a_': 0x3b272,
-    'main_step_b_': 0x1e91a,
+    'initialize_game_subsystems_': 0x3b272,
     'main_install_resource_': 0x27a8c,
-    'main_step_c_': 0x383d2,
-    'main_initialize_player_': 0x2e14f,
+    'initialize_game_menus_': 0x383d2,
     'main_reset_timer_': 0x4c0b0,
     'main_step_d_': 0x35634,
-    'main_step_e_': 0x4367c,
-    'main_step_f_': 0x38a16,
+    'broadcast_network_ready_': 0x4367c,
+    'show_intro_': 0x38a16,
     'main_run_': 0x3b34d,
 })
 CODE_OFFSETS.update({

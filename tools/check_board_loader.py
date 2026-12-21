@@ -218,7 +218,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
             assert (a, e, *info[4:]) == (123, 0, 1024, 1024, 0)
         else:
             assert name in ('setinterpolation', 'register_pan_sector', 'init_crush_bank',
-                            'activate_initial_crushers', 'main_initialize_player')
+                            'activate_initial_crushers', 'initialize_board_entry')
             info = a
         calls.append((name, info))
 
@@ -247,7 +247,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
             assert cpu.mem_read(d('player_mode'), 16) == bytes([3]) * 16
             assert cpu.mem_read(d('player_sprite'), 32) == b'\xff' * 32
         else:
-            assert [v for n, v in calls if n == 'main_initialize_player'] == list(chain)
+            assert [v for n, v in calls if n == 'initialize_board_entry'] == list(chain)
         assert [v for n, v in calls if n == 'register_pan_sector'] == [
             i for i, t in enumerate(tags) if 18 <= t <= 29]
         assert get(d('level_sector_count') + 2 * board, 'h') == (
@@ -278,7 +278,7 @@ def trace(memory, code, entry=ENTRY):
     initial = entry != ENTRY
     extra = ((*SHUTDOWN, 'printf', 'exit', 'initialize_board_sprite_state', 'finalize_board_state')
              if initial else ('strcpy', 'strcat', 'updatesector', 'lookup_type_index',
-                              'spawn_sprite_at_position', 'set_sprite_motion', 'main_initialize_player'))
+                              'spawn_sprite_at_position', 'set_sprite_motion', 'initialize_board_entry'))
     names = {FUNCTION_ADDRESSES[name + '_']: name for name in common + extra}
     assert set(names) == set(targets(code, entry))
     blocks = set()
