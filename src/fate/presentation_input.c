@@ -1,9 +1,10 @@
 /* Presentation keyboard scan and mouse-button edge handling. */
+#include "bmouse.h"
+
 extern unsigned char presentation_keys[256];
 extern short presentation_mouse_x, presentation_mouse_y;
 extern short presentation_buttons;
 extern long presentation_previous_buttons;
-extern void readmousexy(short *, short *, short *);
 extern void presentation_fill(void *, int, unsigned int);
 #pragma aux presentation_fill "__STOSB" parm [eax] [edx] [ecx] modify [eax edx ecx];
 
@@ -22,7 +23,7 @@ long presentation_input(void)
             return key;
         }
     } while (++key<256);
-    readmousexy(&presentation_mouse_x,&presentation_mouse_y,&presentation_buttons);
+    getmousevalues(&presentation_mouse_x, &presentation_mouse_y, &presentation_buttons);
     if (presentation_buttons && !presentation_previous_buttons) {
         presentation_previous_buttons=presentation_buttons;
         switch ((long)(short)(presentation_buttons&1)) { case 0: break; default: return 28; }

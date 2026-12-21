@@ -4567,7 +4567,7 @@ GROUPS = {
     'pickup': (2185, ('refresh_inventory_', 'interact_with_sector_sprites_')),
     'vidhelp': (109, VIDEO_SETTINGS_HELP),
     'loadpal': (281, ('load_palette_tables_',)),
-    'mouse': (90, ('getmousevalues_', 'initialize_mouse_')),
+    'mouse': (90, ('initialize_mouse_', 'getmousevalues_')),
     'vidtext': (277, VIDEO_TEXT),
     'prvset': (268, ('prompt_video_settings_',)),
     'faketick': (1347, ('faketimerhandler_',)),

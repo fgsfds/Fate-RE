@@ -859,7 +859,6 @@ DATA_OFFSETS.update({
 FUNCTION_ADDRESSES.update({
     '__STOSB': 0x62de0,
     'presentation_reset_': 0x36246,
-    'readmousexy_': 0x54424,
     'animation_prestep_': 0x37ee0,
     'stopinterpolation_': 0x3452a,
 })

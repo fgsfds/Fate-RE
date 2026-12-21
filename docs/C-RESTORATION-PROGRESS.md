@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Presentation input](../src/fate/presentation_input.c) now calls the
+[Build mouse reader](../src/engine/getmousevalues.c) by its public name.
+The 90-byte object places initialization first, matching the binary's
+order. The [input test](../tools/check_presentation_input.py) exercises
+keyboard priority, ignored scan code 170, signed movement, held buttons
+and a missing driver at two placements. The 27 inline bytes still issue
+the mouse interrupts and transfer their results.
+
 The [palette fade unit](../src/fate/palette_fade.c) combines 15 functions
 from four objects. Both Watcom 10.0a and 10.5 reproduce the 1,605 bytes
 with 91 absolute fields and 17 relative references. The scaler now declares
