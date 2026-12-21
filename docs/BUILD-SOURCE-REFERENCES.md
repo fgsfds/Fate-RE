@@ -671,6 +671,15 @@ reproduces the register choices in the historical engine object.
 The scanner names the two projected depth arrays by screen side. This
 keeps their proven addresses independent of older units' yb1 and yb2 names.
 
+The wall renderer widens selected mask results to retain register-width
+comparisons in 10.5. The hidden portal restores `smostwallcnt` and then
+`room_mask_count` before appending a single opaque wall. With a plain
+assignment, 10.5 drops the first counter store and shortens the function
+by nine bytes. A volatile view bound to `_smostwallcnt` with `#pragma aux`
+keeps the two writes on both compilers. Index both arrays from the saved
+count to avoid rereading the global. The [test](../tools/check_wall_bunch.py)
+checks all 17 references at two load addresses.
+
 The [viewport](../src/engine/clear_viewport.c) and
 [display page](../src/engine/clear_display_pages.c) clears follow the
 [earlier Build routines](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L10641)

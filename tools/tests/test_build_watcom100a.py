@@ -279,7 +279,7 @@ class HistoricalModules(unittest.TestCase):
         from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
         for module, start, end, refs, calls, count in (
                 (alt.sector_scan(), 0x6a1d6, 0x6a913, 35, 1, 1),
-                (alt.wall_bunch(), 0x6ac10, 0x6cb1e, 66, 9, 746)):
+                (alt.wall_bunch(), 0x6ac10, 0x6cb1e, 66, 9, 1)):
             with self.subTest(module=module.name):
                 self.assertEqual((module.raw, module.end), (start, end))
                 self.assertEqual(module.regions, ((0, end - start, module.symbol),))
@@ -293,7 +293,7 @@ class HistoricalModules(unittest.TestCase):
                     self.assertEqual(module.replaces, ('scanfull.obj',))
                     self.assertEqual(module.headers, ('bgeom.h', 'bsprite.h'))
                 else:
-                    self.assertIn(module.symbol[:-1] + '.bin', module.replaces)
+                    self.assertEqual(module.replaces, ('wallbnch.obj',))
                 watch = next(f.objects for f in fixtures() if f.script == module.fixture)
                 self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
         self.assertEqual(FUNCTION_ADDRESSES['finish_scansector_'], 0x44764)

@@ -231,7 +231,7 @@ check_input_clamps --exe {exe} --build {build} --output {build}/input-clamps.jso
 check_masked_wall_material --exe {exe} --output {build}/masked-wall-material-behavior.json | maskdraw
 check_drawmaskwall {exe} {build} | maskdraw
 check_sector_scan {exe} {build}/scanfull.obj | scanfull
-check_wall_bunch {exe} | bunchang bunchdep bunchend bunchent bunchgap bunchlow bunchlpr bunchone bunchpar bunchpro bunchprt bunchsel bunchsol bunchtal bunchtx bunchupr bunchwal bunchxyz
+check_wall_bunch {exe} {build}/wallbnch.obj | wallbnch
 check_world_sprite {exe} {build} | sprbody sprproj sprclip mwtail spapply spclip spdsp spentry spface spfangle spfaxis spfbasis spfclip spfedge spfhclip spfinal spflower spfmat spfoccl spfproj spfquad spfrght spfull spfwind spoccl sppick sprstate sptex spvfinal spwband spwbasis spwcols spwcross spwindow spwint spwleft spwoccl spwpick spwright spwrows spwvert spwwind spyscale
 check_drawsprite_entry --exe {exe} --output {build}/drawsprite-entry-behavior.json | spentry spfull spfinal spvfinal
 check_drawsprite_clipping --exe {exe} --output {build}/drawsprite-clipping-behavior.json | spclip spwindow sptex
@@ -278,24 +278,24 @@ check_wallscan_setup --exe {exe} --output {build}/wallscan-setup-behavior.json |
 check_wallscan_clip_raster --exe {exe} --output {build}/wallscan-clip-raster-behavior.json | wallcols
 check_wallscan_group --exe {exe} --output {build}/wallscan-group-behavior.json | wallcols
 check_wallscan_return --exe {exe} --output {build}/wallscan-return-behavior.json | wallcols
-check_drawalls_entry --exe {exe} --output {build}/drawalls_entry-behavior.json | bunchent
-check_drawalls_plane_select --exe {exe} --output {build}/drawalls_plane_select-behavior.json | bunchsel
-check_drawalls_parallax --exe {exe} --output {build}/drawalls_parallax-behavior.json | bunchpar
-check_drawalls_parallax_texture --exe {exe} --output {build}/drawalls_parallax_texture-behavior.json | bunchtx
-check_drawalls_parallax_coordinate --exe {exe} --output {build}/drawalls_parallax_coordinate-behavior.json | bunchxyz
-check_drawalls_parallax_flush --exe {exe} --output {build}/drawalls_parallax_flush-behavior.json | bunchend
-check_drawalls_parallax_columns --exe {exe} --output {build}/drawalls_parallax_columns-behavior.json | bunchang
-check_drawalls_parallax_depth --exe {exe} --output {build}/drawalls_parallax_depth-behavior.json | bunchdep bunchang
-check_drawalls_parallax_gap --exe {exe} --output {build}/drawalls_parallax_gap-behavior.json | bunchgap bunchend bunchxyz
-check_drawalls_wall_prefix --exe {exe} --output {build}/drawalls_wall_prefix-behavior.json | bunchwal bunchend
-check_drawalls_wall_solid --exe {exe} --output {build}/drawalls_wall_solid-behavior.json | bunchsol bunchtx bunchend bunchwal
-check_drawalls_wall_portal --exe {exe} --output {build}/drawalls_wall_portal-behavior.json | bunchprt bunchend bunchwal
-check_drawalls_portal_profile --exe {exe} --output {build}/drawalls_portal_profile-behavior.json | bunchpro bunchwal
-check_drawalls_wall_upper --exe {exe} --output {build}/drawalls_wall_upper-behavior.json | bunchupr bunchend bunchpro bunchprt bunchsol bunchtx bunchwal
-check_drawalls_wall_lower_portal --exe {exe} --output {build}/drawalls_wall_lower_portal-behavior.json | bunchlpr bunchend bunchpro bunchprt bunchwal
-check_drawalls_wall_lower --exe {exe} --output {build}/drawalls_wall_lower-behavior.json | bunchlow bunchend bunchlpr bunchpar bunchprt bunchsol bunchtx bunchupr bunchwal
-check_drawalls_wall_one_way --exe {exe} --output {build}/drawalls_wall_one_way-behavior.json | bunchone bunchend bunchlow bunchsol bunchtx bunchwal
-check_drawalls_wall_tail --exe {exe} --output {build}/drawalls_wall_tail-behavior.json | bunchtal bunchdep bunchend bunchone bunchprt bunchsol bunchwal
+check_drawalls_entry --exe {exe} --output {build}/drawalls_entry-behavior.json | wallbnch
+check_drawalls_plane_select --exe {exe} --output {build}/drawalls_plane_select-behavior.json | wallbnch
+check_drawalls_parallax --exe {exe} --output {build}/drawalls_parallax-behavior.json | wallbnch
+check_drawalls_parallax_texture --exe {exe} --output {build}/drawalls_parallax_texture-behavior.json | wallbnch
+check_drawalls_parallax_coordinate --exe {exe} --output {build}/drawalls_parallax_coordinate-behavior.json | wallbnch
+check_drawalls_parallax_flush --exe {exe} --output {build}/drawalls_parallax_flush-behavior.json | wallbnch
+check_drawalls_parallax_columns --exe {exe} --output {build}/drawalls_parallax_columns-behavior.json | wallbnch
+check_drawalls_parallax_depth --exe {exe} --output {build}/drawalls_parallax_depth-behavior.json | wallbnch
+check_drawalls_parallax_gap --exe {exe} --output {build}/drawalls_parallax_gap-behavior.json | wallbnch
+check_drawalls_wall_prefix --exe {exe} --output {build}/drawalls_wall_prefix-behavior.json | wallbnch
+check_drawalls_wall_solid --exe {exe} --output {build}/drawalls_wall_solid-behavior.json | wallbnch
+check_drawalls_wall_portal --exe {exe} --output {build}/drawalls_wall_portal-behavior.json | wallbnch
+check_drawalls_portal_profile --exe {exe} --output {build}/drawalls_portal_profile-behavior.json | wallbnch
+check_drawalls_wall_upper --exe {exe} --output {build}/drawalls_wall_upper-behavior.json | wallbnch
+check_drawalls_wall_lower_portal --exe {exe} --output {build}/drawalls_wall_lower_portal-behavior.json | wallbnch
+check_drawalls_wall_lower --exe {exe} --output {build}/drawalls_wall_lower-behavior.json | wallbnch
+check_drawalls_wall_one_way --exe {exe} --output {build}/drawalls_wall_one_way-behavior.json | wallbnch
+check_drawalls_wall_tail --exe {exe} --output {build}/drawalls_wall_tail-behavior.json | wallbnch
 check_vertical_range {exe} {build}/zrange.obj | zrange
 check_getzrange_entry --exe {exe} --output {build}/getzrange_entry-behavior.json | zrange
 check_getzrange_wall_gate --exe {exe} --output {build}/getzrange_wall_gate-behavior.json | zrange

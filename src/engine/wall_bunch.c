@@ -110,6 +110,13 @@ extern void finish_page(void);
 extern void release_drawalls(void);
 #pragma aux release_drawalls = "add esp,92" modify exact [];
 
+/* The hidden-portal rollback writes this external twice, once before
+ * restoring the mask count and once after recording the opaque wall.
+ * A volatile view of the same Watcom symbol preserves both stores
+ * without forcing volatile reads in the other wall paths. */
+extern volatile long rollback_wall_count;
+#pragma aux rollback_wall_count "_smostwallcnt";
+
 void drawalls(long bunch)
 {
     walltype *wal;
@@ -135,13 +142,14 @@ void drawalls(long bunch)
         andwstat2 &= wallmost(dplc,z,sectnum,(char)1);
     }
 
-    if ((andwstat1&3) != 3)     //draw ceilings
+    /* Keep the byte and word mask comparisons at register width. */
+    if ((long)(andwstat1 & 3) != 3)     //draw ceilings
     {
-        if ((cstat1&3) == 2)
+        if ((long)(cstat1 & 3) == 2)
         {
             grouscan(xb1[bunchfirst[bunch]],xb2[bunchlast[bunch]],(short)sectnum,0);
         }
-        else if ((cstat1&1) == 0)
+        else if ((long)(cstat1 & 1) == 0)
         {
             ceilscan(xb1[bunchfirst[bunch]],xb2[bunchlast[bunch]],(short)sectnum);
         }
@@ -177,7 +185,7 @@ void drawalls(long bunch)
                 wallnum = thewall[z]; nextsectnum = wall[wallnum].nextsector;
 
                 if ((nextsectnum == -1) ||
-                    ((sector[nextsectnum].ceilingstat&1) == 0) || ((wall[wallnum].cstat&32) > 0))
+                    ((long)(sector[nextsectnum].ceilingstat & 1) == 0) || ((long)(wall[wallnum].cstat & 32) > 0))
                 {
                     if (x == -1) x = xb1[z];
 
@@ -193,7 +201,7 @@ void drawalls(long bunch)
                         for (j=xb1[z];j<=xb2[z];j++)
                             sky_columns[j] = (((column_angles[j]+globalang)&2047)>>k);
                     }
-                    if (parallaxtype == 2)
+                    if ((long)parallaxtype == 2)
                     {
                         n = xdimscale;
                         for (j=xb1[z];j<=xb2[z];j++)
@@ -266,13 +274,13 @@ void drawalls(long bunch)
             globalhoriz = globalhorizbak;
         }
     }
-    if ((andwstat2&12) != 12)   //draw floors
+    if ((long)(andwstat2 & 12) != 12)   //draw floors
     {
-        if ((cstat2&3) == 2)
+        if ((long)(cstat2 & 3) == 2)
         {
             grouscan(xb1[bunchfirst[bunch]],xb2[bunchlast[bunch]],(short)sectnum,1);
         }
-        else if ((cstat2&1) == 0)
+        else if ((long)(cstat2 & 1) == 0)
         {
             florscan(xb1[bunchfirst[bunch]],xb2[bunchlast[bunch]],(short)sectnum);
         }
@@ -308,7 +316,7 @@ void drawalls(long bunch)
                 wallnum = thewall[z]; nextsectnum = wall[wallnum].nextsector;
 
                 if ((nextsectnum == -1) ||
-                    ((sector[nextsectnum].floorstat&1) == 0) || ((wall[wallnum].cstat&32) > 0))
+                    ((long)(sector[nextsectnum].floorstat & 1) == 0) || ((long)(wall[wallnum].cstat & 32) > 0))
                 {
                     if (x == -1) x = xb1[z];
 
@@ -324,7 +332,7 @@ void drawalls(long bunch)
                         for (j=xb1[z];j<=xb2[z];j++)
                             sky_columns[j] = ((((long)column_angles[j]+globalang)&2047)>>k);
                     }
-                    if (parallaxtype == 2)
+                    if ((long)parallaxtype == 2)
                     {
                         n = xdimscale;
                         for (j=xb1[z];j<=xb2[z];j++)
@@ -423,7 +431,7 @@ void drawalls(long bunch)
         startsmostwallcnt = smostwallcnt;
         startsmostcnt = room_mask_count;
 
-        if ((searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
+        if (((long)searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
         {
             if (searchy <= uplc[picking_x]) //ceiling
             {
@@ -497,9 +505,9 @@ void drawalls(long bunch)
             }
             else
                 redtouchflag = 0;
-            if ((wal->cstat&16) != 0) maskwall[maskwallcnt++] = z;
+            if ((long)(wal->cstat & 16) != 0) maskwall[maskwallcnt++] = z;
 
-            if (((cstat1&1) == 0) || ((nextsec->ceilingstat&1) == 0))
+            if (((long)(cstat1 & 1) == 0) || ((long)(nextsec->ceilingstat & 1) == 0))
             {
                 if (nextsec->ceilingz <= sec->ceilingz && ((cstat1|nextsec->ceilingstat)&2) == 0)
                 {
@@ -530,7 +538,7 @@ void drawalls(long bunch)
                     wallmost(dwall,z,nextsectnum,(char)0);
                         for (i=x1;i<=x2;i++) if (dwall[i] > dplc[i]) dwall[i] = dplc[i];
 
-                    if ((searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
+                    if (((long)searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
                         if (searchy <= dwall[picking_x]) //wall
                         {
                             searchsector = sectnum; searchwall = wallnum;
@@ -589,7 +597,7 @@ void drawalls(long bunch)
                     }
                 }
             }
-            if (((cstat2&1) == 0) || ((nextsec->floorstat&1) == 0))
+            if (((long)(cstat2 & 1) == 0) || ((long)(nextsec->floorstat & 1) == 0))
             {
                 if (nextsec->floorz >= sec->floorz && ((cstat2|nextsec->floorstat)&2) == 0)
                 {
@@ -620,15 +628,15 @@ void drawalls(long bunch)
                     wallmost(uwall,z,nextsectnum,(char)1);
                         for (i=x1;i<=x2;i++) if (uwall[i] < uplc[i]) uwall[i] = uplc[i];
 
-                    if ((searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
+                    if (((long)searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
                         if (searchy >= uwall[picking_x]) //wall
                         {
                             searchsector = sectnum; searchwall = wallnum;
-                            if ((wal->cstat&2) > 0) searchwall = wal->nextwall;
+                            if ((long)(wal->cstat & 2) > 0) searchwall = wal->nextwall;
                             searchstat = 0; searchit = 1;
                         }
 
-                    if ((wal->cstat&2) > 0)
+                    if ((long)(wal->cstat & 2) > 0)
                     {
                         wallnum = wal->nextwall; wal = &wall[wallnum];
                         globalorientation = (long)wal->cstat;
@@ -696,7 +704,7 @@ void drawalls(long bunch)
                     }
                 }
             }
-            if ((wal->cstat&32) > 0)   //1-way wall
+            if ((long)(wal->cstat & 32) > 0)   //1-way wall
             {
                 globalorientation = (long)wal->cstat;
                 globalpicnum = wal->overpicnum;
@@ -735,7 +743,7 @@ void drawalls(long bunch)
                 smostwalltype[smostwallcnt] = 0;
                 smostwallcnt++;
 
-                if ((searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
+                if (((long)searchit == 2) && (picking_x >= x1) && (picking_x <= x2))
                 {
                     searchsector = sectnum; searchwall = wallnum;
                     searchstat = 4; searchit = 1;
@@ -747,7 +755,7 @@ void drawalls(long bunch)
             /* The original probes the preceding bitmap byte for -1
              * before rejecting a non-portal. Preserve that read. */
             if ((*(char *)((unsigned long)gotsector + (nextsectnum>>3))&pow2char[nextsectnum&7]) == 0)
-                if ((nextsectnum >= 0) && ((wal->cstat&32) == 0))
+                if ((nextsectnum >= 0) && ((long)(wal->cstat & 32) == 0))
             {
                 if (room_upper_clip[x2] < room_lower_clip[x2])
                     scansector(nextsectnum);
@@ -760,11 +768,11 @@ void drawalls(long bunch)
                     /* Discard the newly saved clip spans for a hidden sector. */
                     if (x == x2)
                     {
-                        smostwallcnt = startsmostwallcnt;
+                        rollback_wall_count = startsmostwallcnt;
                         room_mask_count = startsmostcnt;
-                        smostwall[smostwallcnt] = z;
-                        smostwalltype[smostwallcnt] = 0;
-                        smostwallcnt++;
+                        smostwall[startsmostwallcnt] = z;
+                        smostwalltype[startsmostwallcnt] = 0;
+                        rollback_wall_count = startsmostwallcnt + 1;
                     }
                 }
             }

@@ -66,6 +66,25 @@ six-byte return. The separate height query needs an explicit stack
 release and external exit. When compiled together WCC386 supplies both.
 These trials leave the exact build in place.
 
+### Wall counter binding
+
+A separate 10.5 WMAKE check linked the complete scanner, wall renderer
+and wall columns in that order. The three objects total 16,022 bytes.
+WCC386 used `/4r /s /or /bt=dos`. WLINK used `system dos4g`, a verbose map,
+`direct\trial.exe` and the same pinned startup as the direct trial.
+For this link-only check the last three objects supplied an empty C main,
+one long per missing external variable and 18 WASM return stubs. These
+stand-ins have no runtime or source credit. Do not run the image.
+
+Two fresh stages produced identical loose objects and 40,541-byte images.
+The map places the four functions at CODE offsets `0x10`, `0x74d`,
+`0x265b` and `0x3265`. The plugin verified 1,102 absolute fields and
+81 relative transfers against the map and LE image. The two EXTDEF
+indices for `_smostwallcnt` share one public at DATA offset `0x98`.
+All 17 references resolve there, including both rollback writes.
+The complete trial image has 1,153 native LE records at 1,152 sites.
+One field crosses a page. No relocation editing was needed.
+
 ### Build rules and source boundaries
 
 - Give WMAKE shared rules for WCC386 and NASM or an evidenced period

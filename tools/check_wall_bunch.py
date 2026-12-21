@@ -204,6 +204,9 @@ def check_generated(module, blob):
     for base in (ENTRY, MOVED):
         code, data, local, targets = module.bind(blob, base=base, loaded=True)
         assert (len(code), len(data), len(local)) == (SIZE, 622, 0)
+        # Both rollback stores must refer to the regular wall counter.
+        assert data[0x1ebf] == data[0x1ee6] == addr('smostwallcnt')
+        assert sum(target == addr('smostwallcnt') for target in data.values()) == 17
         assert Counter(targets.values()) == expected
         assert targets[SIZE-4] == EXIT and code[-5] == 0xe9
         check(base, code)
@@ -212,5 +215,13 @@ def check_generated(module, blob):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    memory = image(parser.parse_args().executable.read_bytes())
+    parser.add_argument('object', type=Path, nargs='?')
+    args = parser.parse_args()
+    memory = image(args.executable.read_bytes())
     check(ENTRY, memory[ENTRY:ENTRY+SIZE])
+    if args.object:
+        from build_watcom100a import wall_bunch
+        module = wall_bunch()
+        blob = args.object.read_bytes()
+        check_generated(module, blob)
+        assert module.bind(blob, loaded=True)[0] == memory[ENTRY:ENTRY+SIZE]

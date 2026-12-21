@@ -183,9 +183,8 @@ The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
 LE fields. The sector access now comes from C with its DATA fixup.
 
 Two further 10.0a modules cover [sector scanning](../src/engine/sector_scan.c)
-and [wall rendering](../src/engine/wall_bunch.c). The scanner is a complete
-unit in both builds. The renderer replaces 746 bundled placements in
-the 10.0a build. The scanner's 112 absolute DATA
+and [wall rendering](../src/engine/wall_bunch.c). Both builds compile
+each as one complete function. The scanner's 112 absolute DATA
 references and two relative exits come from its own object. Both exits
 reach the 56-byte frame release in `drawrooms`. The renderer has 622 DATA
 references, 33 calls and one jump to the register restore in the page routine.
