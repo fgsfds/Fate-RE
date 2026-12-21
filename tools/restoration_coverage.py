@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from compare_exe import TARGET_SHA256
+from restoration_diagram import progress_svg, trial_details
 
 ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- restoration-coverage:start -->'
@@ -294,6 +295,11 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes):
     reused = sum(n for _, n in libraries)
     members = ', '.join(f'{label} ({size:,})' for label, size in libraries)
     return '\n'.join((ATTR_START,
+        '![Restored C instructions, assembly and conventional build coverage](docs/restoration-progress.svg)',
+        '',
+        '<details>',
+        '<summary>CODE attribution and precompiled libraries</summary>',
+        '',
         f'**Known assembly remaining {100*known/total:.3f}%** of {total:,} CODE bytes.',
         f'This includes {asm_bytes:,} standalone bytes ({100*asm_bytes/total:.3f}%, including tables and alignment)',
         f'and {INLINE_BYTES:,} inline bytes ({100*INLINE_BYTES/total:.3f}%).',
@@ -307,6 +313,10 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes):
         f'from {members}.',
         'These bytes are included in the standalone total and receive no C credit.',
         f'GRAPH.LIB also supplies {font_bytes:,} bytes of font data outside CODE.',
+        '',
+        '</details>',
+        '',
+        trial_details(total),
         ATTR_END))
 
 
@@ -368,12 +378,16 @@ def main():
     attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'], libraries=libraries)
     fonts = json.loads((inventory / 'matching-graphics-font-dependency.json').read_bytes())
     readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'])
+    chart = ROOT / 'docs/restoration-progress.svg'
     for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
-                 ROOT / 'docs/C-RESTORATION-PROGRESS.md'):
-        text = path.read_text(encoding='utf-8')
-        result = (update_document(text, coverage_text()) if path.name == 'RECONSTRUCTION.md'
-                  else update_attribution(text, readme
-                                         if path.name == 'README.md' else attribution))
+                 ROOT / 'docs/C-RESTORATION-PROGRESS.md', chart):
+        text = '' if path == chart and not path.exists() else path.read_text(encoding='utf-8')
+        if path == chart:
+            result = progress_svg(AUDIT, libraries)
+        elif path.name == 'RECONSTRUCTION.md':
+            result = update_document(text, coverage_text())
+        else:
+            result = update_attribution(text, readme if path.name == 'README.md' else attribution)
         if args.write:
             path.write_text(result, encoding='utf-8', newline='\n')
         elif result != text:

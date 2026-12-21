@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" width="960" height="512"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Fate-RE source restoration and conventional build coverage</title>
+  <desc id="desc">Of 414,639 CODE bytes, C generated 369,545 instruction bytes. Assembly accounts for 40,324 bytes, including 17,529 inline and 10,282 precompiled. Compiler tables and alignment use 4,770 bytes. 0 bytes remain unclassified. WMAKE trials cover 58,547 bytes, including 23,643 linked by WLINK.</desc>
+  <rect width="960" height="512" rx="16" fill="#101b2b"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="36" y="45" fill="#f4f8fc" font-size="26" font-weight="700">Source restoration</text>
+    <text x="924" y="44" fill="#b1c1d3" font-size="18" font-weight="400" text-anchor="end">414,639 CODE bytes</text>
+    <text x="36" y="103" fill="#67e5c2" font-size="36" font-weight="700">89.125%</text>
+    <text x="36" y="131" fill="#f4f8fc" font-size="18" font-weight="600">C instructions</text>
+    <text x="36" y="155" fill="#b1c1d3" font-size="16" font-weight="400">369,545 bytes</text>
+    <rect x="36.00" y="178" width="791.43" height="14" fill="#67e5c2"/>
+    <text x="332" y="103" fill="#ffc37c" font-size="36" font-weight="700">9.725%</text>
+    <text x="332" y="131" fill="#f4f8fc" font-size="18" font-weight="600">Assembly</text>
+    <text x="332" y="155" fill="#b1c1d3" font-size="16" font-weight="400">40,324 bytes</text>
+    <rect x="827.43" y="178" width="86.36" height="14" fill="#ffc37c"/>
+    <text x="628" y="103" fill="#b5b1ff" font-size="36" font-weight="700">1.150%</text>
+    <text x="628" y="131" fill="#f4f8fc" font-size="18" font-weight="600">Compiler tables &amp; alignment</text>
+    <text x="628" y="155" fill="#b1c1d3" font-size="16" font-weight="400">4,770 bytes</text>
+    <rect x="913.78" y="178" width="10.22" height="14" fill="#b5b1ff"/>
+    <text x="36" y="234" fill="#f4f8fc" font-size="20" font-weight="700">Assembly breakdown</text>
+    <text x="924" y="233" fill="#b1c1d3" font-size="16" font-weight="400" text-anchor="end">40,324 bytes in total</text>
+    <text x="36" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Inline assembly</text>
+    <text x="36" y="295" fill="#ffc37c" font-size="21" font-weight="600">17,529 B</text>
+    <text x="157" y="295" fill="#f4f8fc" font-size="18" font-weight="400">4.228%</text>
+    <text x="332" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Standalone ASM &amp; tables</text>
+    <text x="332" y="295" fill="#ffc37c" font-size="21" font-weight="600">12,513 B</text>
+    <text x="453" y="295" fill="#f4f8fc" font-size="18" font-weight="400">3.018%</text>
+    <text x="628" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Vendor libraries</text>
+    <text x="628" y="295" fill="#ffc37c" font-size="21" font-weight="600">10,282 B</text>
+    <text x="749" y="295" fill="#f4f8fc" font-size="18" font-weight="400">2.480%</text>
+    <rect x="36.00" y="322" width="888.00" height="1" fill="#304056"/>
+    <text x="36" y="365" fill="#f4f8fc" font-size="24" font-weight="700">Conventional build trials</text>
+    <text x="924" y="364" fill="#b1c1d3" font-size="17" font-weight="400" text-anchor="end">Share of demo CODE</text>
+    <text x="36" y="407" fill="#75bdff" font-size="18" font-weight="700">WMAKE</text>
+    <text x="152" y="407" fill="#b1c1d3" font-size="17" font-weight="400">9 trials</text>
+    <rect x="243.00" y="395" width="426.00" height="10" fill="#304056"/>
+    <rect x="243.00" y="395" width="60.15" height="10" fill="#75bdff"/>
+    <text x="804" y="407" fill="#f4f8fc" font-size="18" font-weight="400" text-anchor="end">58,547 B</text>
+    <text x="924" y="407" fill="#75bdff" font-size="18" font-weight="700" text-anchor="end">14.120%</text>
+    <text x="36" y="447" fill="#67e5c2" font-size="18" font-weight="700">WLINK</text>
+    <text x="152" y="447" fill="#b1c1d3" font-size="17" font-weight="400">5 trials</text>
+    <rect x="243.00" y="435" width="426.00" height="10" fill="#304056"/>
+    <rect x="243.00" y="435" width="24.29" height="10" fill="#67e5c2"/>
+    <text x="804" y="447" fill="#f4f8fc" font-size="18" font-weight="400" text-anchor="end">23,643 B</text>
+    <text x="924" y="447" fill="#67e5c2" font-size="18" font-weight="700" text-anchor="end">5.702%</text>
+    <text x="36" y="489" fill="#b1c1d3" font-size="16" font-weight="400">WMAKE coverage includes the WLINK trials. The full demo still uses the custom packer.</text>
+  </g>
+</svg>

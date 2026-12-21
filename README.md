@@ -6,10 +6,16 @@ AI performed the entire restoration. The original game and engine are the work o
 
 ## Restoration
 
-The rebuilt DOS executable matches all 741,347 bytes of the demo, including
-23,359 LE relocation records. Source recovery continues on `main`.
+**100% binary match.** The rebuilt DOS executable matches all 741,347 bytes
+of the demo, including 23,359 LE relocation records. Source recovery continues
+on `main`. All percentages in the chart use the demo's CODE segment as the denominator.
 
 <!-- code-attribution:start -->
+![Restored C instructions, assembly and conventional build coverage](docs/restoration-progress.svg)
+
+<details>
+<summary>CODE attribution and precompiled libraries</summary>
+
 **Known assembly remaining 9.725%** of 414,639 CODE bytes.
 This includes 22,795 standalone bytes (5.498%, including tables and alignment)
 and 17,529 inline bytes (4.228%).
@@ -22,6 +28,36 @@ The default build uses **10,282 bytes (2.480%)** of precompiled CODE
 from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (6,043).
 These bytes are included in the standalone total and receive no C credit.
 GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
+
+</details>
+
+<details>
+<summary>How the WMAKE and WLINK trials were counted</summary>
+
+WMAKE built 58,547 distinct CODE bytes (14.120%).
+WLINK placed 23,643 of those bytes (5.702% of demo CODE)
+in isolated DOS/4G executables with native LE relocations. The other
+trials stop at source-built WLIB archives.
+
+| Source group | Verified through | Distinct bytes added |
+| --- | --- | ---: |
+| Interpolation and engine primitives | WLINK | 1,226 |
+| Map editor | WLINK | 6,593 |
+| Palette and input | WLINK | 1,936 |
+| Slope renderer | WLINK | 3,480 |
+| PCM mixer | WLINK | 10,408 |
+| Shared engine returns | WLIB | 15,718 |
+| Movement and height queries | WLIB | 7,780 |
+| Walls and EGA text | WLIB | 6,909 |
+| Startup and gameplay | WLIB | 4,497 |
+
+Each demo byte counts once. The three interpolation link orders use the same
+objects. The slope renderer reuses the 823-byte height query module from
+the first trial. The counts exclude test callers, support code and runtime
+libraries. See the [build experiments](experiments/conventional/README.md)
+for the commands and verification results.
+
+</details>
 <!-- code-attribution:end -->
 
 The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
@@ -39,7 +75,7 @@ the [textured map](src/engine/drawmapview.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
 The historical build has 9.903% known assembly, including 4.513% inline.
-The percentages above describe the bundled build. Each profile counts
+The chart's source breakdown describes the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.
 

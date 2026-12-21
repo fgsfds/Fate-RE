@@ -5,6 +5,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
+
+from restoration_diagram import progress_svg, scope_bytes, trial_details
 import restoration_coverage
 
 from compare_exe import TARGET_SHA256
@@ -31,6 +34,35 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2,000 inline', text)
         self.assertIn('First (200), Second (800)', text)
         self.assertIn('500 bytes of font data outside CODE', text)
+
+    def test_chart_uses_one_denominator_and_excludes_library_overlap(self):
+        audit = dict(code_bytes=200000, compiler_instructions=150000,
+                     compiler_tables_and_alignment=4000, inline_assembly=18000,
+                     standalone_assembly=28000, unattributed=0)
+        chart = progress_svg(audit, [('A', 5000), ('B', 2000)])
+        root = ElementTree.fromstring(chart)
+        labels = [node.text for node in root.findall('.//{*}text')]
+        self.assertIn('75.000%', labels)
+        self.assertIn('23.000%', labels)
+        self.assertIn('2.000%', labels)
+        self.assertIn('21,000 B', labels)
+        self.assertIn('7,000 B', labels)
+        self.assertNotIn('Unclassified', labels)
+        with self.assertRaises(ValueError):
+            progress_svg(audit, [('Oversized', 28001)])
+        with self.assertRaises(ValueError):
+            progress_svg(dict(audit, unattributed=1), [])
+        partial = dict(audit, compiler_instructions=149000, unattributed=1000)
+        self.assertIn('Unclassified', progress_svg(partial, []))
+
+    def test_trial_coverage_counts_shared_slope_code_once(self):
+        compiled, linked = scope_bytes()
+        self.assertEqual(linked, 1226 + 6593 + 1936 + 4303 + 10408 - 823)
+        self.assertEqual(compiled - linked, 15718 + 7780 + 6909 + 4497)
+        details = trial_details(414639)
+        self.assertIn(f'{linked:,} of those bytes', details)
+        self.assertIn(f'{compiled:,} distinct CODE bytes', details)
+        self.assertIn('14.120%).\nWLINK placed', details)
 
     def test_library_selections_require_disjoint_assembly_ownership(self):
         assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]
