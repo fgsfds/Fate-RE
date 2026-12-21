@@ -11,6 +11,7 @@ LINKED = (
     ('Palette and input', 1936),
     ('Slope renderer', 4303 - 823),
     ('PCM mixer', 10408),
+    ('Board actors and object sequences', 32303 + 18114),
 )
 ARCHIVED = (
     ('Shared engine returns', 15718),

@@ -30,7 +30,9 @@ def read_attribution_audit():
             raise ValueError('Standalone transfer evidence digest differs')
         transfer = json.loads(evidence)
         if (transfer['target_sha256'] != TARGET_SHA256
-                or not text_sha_matches((ROOT / entry['source']).read_bytes(), transfer['source_sha256'])):
+                or not text_sha_matches((ROOT / entry['source']).read_bytes(), transfer['source_sha256'])
+                or any(not text_sha_matches((ROOT / path).read_bytes(), pin)
+                       for path, pin in transfer.get('source_headers', {}).items())):
             raise ValueError('Invalid standalone transfer evidence')
         rows = transfer.get('transfers', [transfer])
         if not rows:

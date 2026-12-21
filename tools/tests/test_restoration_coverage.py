@@ -55,14 +55,27 @@ class CoverageRendering(unittest.TestCase):
         partial = dict(audit, compiler_instructions=149000, unattributed=1000)
         self.assertIn('Unclassified', progress_svg(partial, []))
 
+    def test_standalone_transfer_checks_shared_header(self):
+        original = Path.read_bytes
+        header = restoration_coverage.ROOT / 'src/fate/boardini.h'
+
+        def modified(path):
+            return original(path) + (b' ' if path == header else b'')
+
+        with patch.object(Path, 'read_bytes', modified):
+            with self.assertRaisesRegex(ValueError, 'Invalid standalone transfer evidence'):
+                restoration_coverage.read_attribution_audit()
+
     def test_trial_coverage_counts_shared_slope_code_once(self):
         compiled, linked = scope_bytes()
-        self.assertEqual(linked, 1226 + 6593 + 1936 + 4303 + 10408 - 823)
+        self.assertEqual(linked, 1226 + 6593 + 1936 + 4303 + 10408 + 32303 + 18114 - 823)
         self.assertEqual(compiled - linked, 15718 + 7780 + 6909 + 4497)
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('14.120%).\nWLINK placed', details)
+        self.assertIn('26.279%).\nWLINK placed', details)
+        self.assertIn('17.861% of demo CODE', details)
+        self.assertIn('| Board actors and object sequences | WLINK | 50,417 |', details)
 
     def test_library_selections_require_disjoint_assembly_ownership(self):
         assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]

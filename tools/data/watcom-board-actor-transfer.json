@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "4391abb8fe26d2ba81214e6158d26cec8abb9717e34a6cab213c1c5f2086d452",
-  "object_sha256": "1c75fbac3c64afda97c83e0829c2123bac494ef499ca30765241422ac8ac02fe",
-  "marker_object_sha256": "42b84ac21472a8da56572dbad919dab9478f56fb2c912aecfefb18357eb8fb2f",
+  "source_sha256": "45c02d7734e810697d3973e437cb4f2064c0d6dc1c70e89528a37974b31aee6f",
+  "object_sha256": "8d349a1bc186d7b0dedaa6e4075ec167b6d1a5921bb0ee91275eb48b6def9400",
+  "marker_object_sha256": "9e301db85b5dd43644bc0cae9765d9853148f656f52bf405741882adb9affeba",
   "symbol": "initialize_board_actors_",
   "raw_offset": 278298,
   "bytes": 32303,
@@ -784,5 +784,8 @@
   "previous_standalone_bytes": 626,
   "net_compiler_bytes": 626,
   "le_pointers": 2579,
-  "relative_fixups": 0
+  "relative_fixups": 0,
+  "source_headers": {
+    "src/fate/boardini.h": "5dd70e4044084b07abaac4c90b2c65e4e2d7688b8a9a7e749d3ae63b1a31cb22"
+  }
 }

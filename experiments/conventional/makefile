@@ -58,6 +58,20 @@ gamecore.lib : startgrp.obj levrest.obj levsave.obj proxupd.obj sprseq.obj &
                blast.obj event.obj reclook.obj spawn.obj gamecore.lst
     $(AR) gamecore.lib /n /b @gamecore.lst
 
+defaults : defaults.exe .SYMBOLIC
+
+actinit.obj : actinit.c boardini.h
+initseq.obj : initseq.c objseq.h
+
+inithost.obj : inithost.c boardini.h objseq.h
+    $(CC) inithost.c $(HOSTFLAGS) /fo=$@
+
+defaults.lib : actinit.obj initseq.obj
+    $(AR) defaults.lib /n /b +initseq.obj +actinit.obj
+
+defaults.exe : inithost.obj defaults.lib defaults.rsp
+    $(LD) @defaults.rsp
+
 pcm : pcm.exe .SYMBOLIC
 
 pcminput.obj : pcminput.c

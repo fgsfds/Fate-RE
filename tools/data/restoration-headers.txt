@@ -10,6 +10,7 @@ fate/actstate.h
 fate/acttempl.h
 fate/animrow.h
 fate/bindmenu.h
+fate/boardini.h
 fate/cfgabi.h
 fate/copybuf.h
 fate/dosio.h
@@ -18,6 +19,7 @@ fate/levmods.h
 fate/menucall.h
 fate/menurec.h
 fate/navdata.h
+fate/objseq.h
 fate/palfade.h
 fate/plgeom.h
 fate/saveio.h

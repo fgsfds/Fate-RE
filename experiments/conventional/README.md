@@ -9,6 +9,8 @@ links the entire sloped-plane renderer with three source-built peers. The
 [gamecore library](#startup-and-gameplay-archive) packages the first
 fourteen complete game objects in demo order. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
+[defaults target](#linked-board-and-sequence-initializers) links the board
+actor and object sequence initializers. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -559,3 +561,35 @@ with 692 fixups at 692 sites. Only two WLIB timestamps differed.
 The trial links the members consecutively. The demo has four bytes
 between them for two lock-range markers and alignment. The full image
 still needs its surrounding modules and historical link layout.
+
+## Linked board and sequence initializers
+
+`defaults` compiles two complete C files under `/4r /s /or /bt=dos`.
+The [board](../../src/fate/boardini.h) and [sequence](../../src/fate/objseq.h)
+headers give the initializers and [test caller](inithost.c) the same types.
+The caller supplies 501 actor slots and enough storage for sequence rows
+0 through 73. It references the first configured actor and the last
+sequence so the map checker can identify the caller as well as both
+archive members. These test arrays establish no final game data order.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target defaults
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target defaults
+python experiments/conventional/check_defaults.py $a $rekit --repeat $b --reference work/reference.exe
+```
+
+Use `--controls` with the exact build directory to compare the loose objects
+too. The reference executable and controls enter only the post-link checks.
+The two WMAKE stages used separate directories, WLIB archives and WLINK maps.
+
+| Member | CODE bytes | DATA references | Trial address | Demo address |
+| --- | ---: | ---: | ---: | ---: |
+| `actinit.obj` | 32,303 | 2,579 | `0x10037` | `0x1e91a` |
+| `initseq.obj` | 18,114 | 1,956 | `0x17e66` | `0x3b609` |
+
+WLINK resolved all 4,535 references to 14 data symbols. The full trial
+image has 4,592 LE records for 4,587 distinct sites. Five fields cross page
+boundaries. Both executables have SHA-256
+`17e96dbabc6e4fa023a4aab4d1d67723aa9ded39a4571599757e53de02bb6bdb`.
+The strict archive comparison found only two WLIB timestamp differences.
+The [verifier](check_defaults.py) reports those differences separately.

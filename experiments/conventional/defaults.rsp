@@ -1,0 +1,6 @@
+system dos4g
+name defaults.exe
+option verbose
+option map=defaults.map
+file inithost.obj
+library defaults.lib

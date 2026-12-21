@@ -463,6 +463,18 @@ places both complete members in LE object 1, with 480 references to state
 in object 2. The same 640 symbolic fields match the demo at `0x6bdb9` and
 `0x6dcfd`. The two builds use different addresses for the mixer globals.
 
+## Board actors and object sequences
+
+The [defaults trial](../experiments/conventional/README.md#linked-board-and-sequence-initializers)
+places 50,417 bytes of startup C in a single WLIB archive. The two members
+are adjacent in the trial and separate in the demo. WLINK generated the
+data relocations directly. The first 13-byte caller had only five literal
+bytes after call operands were excluded. It fell below the verifier's
+eight-byte threshold. Reading one initialized field from each module
+gave a 39-byte caller with a unique placement under the same checks.
+Two clean links agreed. Final storage layout, object order and startup
+for the complete demo remain open.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

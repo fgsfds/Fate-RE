@@ -34,8 +34,8 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 58,547 distinct CODE bytes (14.120%).
-WLINK placed 23,643 of those bytes (5.702% of demo CODE)
+WMAKE built 108,964 distinct CODE bytes (26.279%).
+WLINK placed 74,060 of those bytes (17.861% of demo CODE)
 in isolated DOS/4G executables with native LE relocations. The other
 trials stop at source-built WLIB archives.
 
@@ -46,6 +46,7 @@ trials stop at source-built WLIB archives.
 | Palette and input | WLINK | 1,936 |
 | Slope renderer | WLINK | 3,480 |
 | PCM mixer | WLINK | 10,408 |
+| Board actors and object sequences | WLINK | 50,417 |
 | Shared engine returns | WLIB | 15,718 |
 | Movement and height queries | WLIB | 7,780 |
 | Walls and EGA text | WLIB | 6,909 |

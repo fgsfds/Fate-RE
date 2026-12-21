@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "240154e52785950b2a62b27ddb74c5d8b0bc593ec5a8c8511fa5af6b72817082",
-  "report_sha256": "0bbf765ddefb93a492c8bf07144078ab4de86cf89e743034b1311b231b90afe6",
+  "build_inventory_sha256": "8f8d45ecfdeec370e2ec248c68e38d166bb48d508fcf6b59a4c35a7ca7a42ad8",
+  "report_sha256": "b04b12e98239222ba1a1511c8af74e51225a52d5500cf45537c9002ced8dc389",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
   "compiler_instructions": 369731,
@@ -854,7 +854,7 @@
     {
       "source": "src/fate/initialize_board_actors.c",
       "evidence": "tools/data/watcom-board-actor-transfer.json",
-      "sha256": "339b801e2c3787adae64f0bdc8540d9204175fd3903eb193aadbe03f154d8722"
+      "sha256": "2dc148cef76ae8316416e3cfeb54afdf6806c4e3dd020faaba2abc87c7d464da"
     },
     {
       "source": "src/engine/clip_automap_polygon.c",
