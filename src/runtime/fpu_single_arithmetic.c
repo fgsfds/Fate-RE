@@ -1,4 +1,4 @@
-#include "emuframe.h"
+#include "emupush.h"
 
 extern void extend_single_for_memory(RegisterWord value,
                                      RegisterWord destination);
@@ -121,23 +121,6 @@ void fdivr_m32real(unsigned slot)
     x87_continue();
 }
 
-extern const unsigned short x87_previous_top[], x87_top_bits[], x87_tag_clear[];
-
-RegisterWord previous_single_top(RegisterWord top);
-#pragma aux previous_single_top = "movzx edi,word ptr cs:[edi+x87_previous_top]" \
-    parm [edi] value [edi] modify exact [edi];
-
-void update_single_top_status(RegisterWord top);
-#pragma aux update_single_top_status = "db 2eh" \
-    "mov bx,word ptr [edi+x87_top_bits]" "db 3eh" \
-    "and word ptr [ebp+4],0c7ffh" "db 3eh" \
-    "or word ptr [ebp+4],bx" parm [edi] modify exact [ebx];
-
-void clear_previous_single_tag(RegisterWord top);
-#pragma aux clear_previous_single_tag = "db 2eh" \
-    "mov bx,word ptr [edi+x87_tag_clear]" "db 3eh" \
-    "and word ptr [ebp+8],bx" parm [edi] modify exact [ebx];
-
 extern void extend_single_for_fld(RegisterWord value, RegisterWord destination);
 #pragma aux extend_single_for_fld "extend_single" parm [eax] [edx] \
     modify exact [eax edx];
@@ -152,9 +135,7 @@ void fld_m32real(RegisterWord top)
 {
     RegisterWord operand, destination;
 
-    top = previous_single_top(top);
-    update_single_top_status(top);
-    clear_previous_single_tag(top);
+    X87_PUSH(top);
     operand = x87_memory_low();
     destination = x87_right(top);
     extend_single_for_fld(operand, destination);

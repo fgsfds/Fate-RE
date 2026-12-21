@@ -29,4 +29,5 @@ fate/sndslot.h
 fate/terminal.h
 fate/vgapal.h
 runtime/emuframe.h
+runtime/emupush.h
 runtime/rtstream.h

@@ -1,0 +1,107 @@
+{
+  "bytes": 62,
+  "previous_inline": 52,
+  "transferred_ranges": [
+    [
+      1,
+      8
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      24,
+      28
+    ],
+    [
+      29,
+      36
+    ],
+    [
+      37,
+      41
+    ]
+  ],
+  "inline_bytes": 23,
+  "inline_offsets": [
+    [
+      0,
+      1
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      16,
+      24
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      41,
+      52
+    ]
+  ],
+  "before_source_sha256": "1ce391270e923a3e511233974f7a4144c0d6b73acb30b3ca1ef913ec4fa32696",
+  "source_sha256": "dfa7b92e77039275c20bb1fbc36e88e0aa64821cf952c7c1cb89787033661d61",
+  "ordinary_object_sha256": "9f7afdcab6d734dc35ddc31b75d3676292aee11744a0f08c7f8fa61682e98ce9",
+  "marker_object_sha256": "c32fc5f4ba286923073731168ecda5d8bc0be8e815cd64858a59dd55613d54f5",
+  "baseline_marker_sha256": "a4490033d62a9897a9e7cf39b2d5f973b42e9a897af4ac75bc495d9cde3db224",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpudam.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "085f80932939c66ef0bb94e71f5abf877631258abd2179e10dd4a88bacf68f65",
+  "baseline_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "updated_report_sha256": "39b40c8174c484b0d5ddd7d8f58511706fae5df72ba9d62b206d178c74487756",
+  "publics": [
+    {
+      "symbol": "fld_m64real_",
+      "offset": 0,
+      "raw_offset": 580704,
+      "bytes": 62,
+      "previous_inline": 52,
+      "inline_bytes": 23,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          41,
+          52
+        ]
+      ]
+    }
+  ],
+  "before_source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  },
+  "source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50"
+  }
+}

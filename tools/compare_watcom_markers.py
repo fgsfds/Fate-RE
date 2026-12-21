@@ -46,7 +46,7 @@ class Span:
     invocations: list
     offset: int
     publics: tuple
-    leading_override: bool = False
+    overrides: frozenset = frozenset()
 
 
 @dataclass(frozen=True)
@@ -197,6 +197,28 @@ def cached_flat_groups(blob):
     return frozenset(flat_frame_groups(blob))
 
 
+def split_prefix(opcode):
+    """A single segment override prefixes the closing marker in the probe."""
+    if opcode[:1] not in (b'\x2e', b'\x3e'):
+        return False
+    return opcode[1:] == MARK_END or (len(opcode) == 3 and opcode[1] == 0xcd and opcode[2] >= 0x80)
+
+
+def prefixed_memory(decoder, prefix, following):
+    # Decode a view ending at the original physical boundary. No fixup
+    # may point at the synthetic first byte (the probe's closing marker).
+    if following is None:
+        raise ValueError('Missing instruction after inline segment override')
+    data = prefix + bytes(following.bytes)
+    insn = next(decoder.disasm(data, following.address - 1, count=1), None)
+    override = X86_REG_CS if prefix == b'\x2e' else X86_REG_DS
+    if (insn is None or insn.size != len(data) or insn.mnemonic == 'lea'
+            or following.prefix[1] or insn.mnemonic != following.mnemonic
+            or [op.mem.segment for op in insn.operands if op.type == X86_OP_MEM] != [override]):
+        raise ValueError('Ambiguous inline segment override')
+    return insn
+
+
 @lru_cache(maxsize=512)
 def decode(blob, symbol, marked, tables=()):
     segments, publics, fixups, externals = object_metadata(blob)
@@ -234,29 +256,11 @@ def decode(blob, symbol, marked, tables=()):
     body = segments[segment]['data'][start:table_stop]
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
     decoder.detail = True
-    # A standalone CS/DS prefix immediately precedes the compiler's memory
-    # instruction. In the instrumented object it prefixes the end marker
-    # instead. Decode the contiguous instruction for comparison only, keeping
-    # each operand at its physical OMF offset. Neither input is modified.
-    skip = 0
-    if marked and body[:1] == MARK_BEGIN and body[1:2] in (b'\x2e', b'\x3e'):
-        if body[2:3] == MARK_END:
-            skip = 2
-        elif len(body) >= 4 and body[2] == 0xcd and body[3] >= 0x80:
-            skip = 3
-    stream = body[1:2] + body[skip + 1:] if skip else body
-    raw = list(decoder.disasm(stream, skip))
+
+    raw = list(decoder.disasm(body, 0))
     if not raw or raw[-1].address + raw[-1].size != len(body):
         raise ValueError(f'Could not decode complete routine {symbol}')
 
-    if skip:
-        override = X86_REG_CS if body[1] == 0x2e else X86_REG_DS
-        if (tables or raw[0].mnemonic == 'lea'
-                or not any(op.type == X86_OP_MEM and op.mem.segment == override
-                           for op in raw[0].operands)
-                or any(i.group(CS_GRP_BRANCH_RELATIVE) or i.group(CS_GRP_JUMP)
-                       or i.group(CS_GRP_CALL) for i in raw)):
-            raise ValueError('Ambiguous inline segment override')
     if table_stop < stop:
         # Watcom inserts NOP or MOV EAX,EAX alignment before the next table.
         # Skip only these decoded terminal alignment bytes after a RET and
@@ -281,15 +285,24 @@ def decode(blob, symbol, marked, tables=()):
             raise ValueError('Relocation overlaps switch alignment')
     active, invocations = False, []
     instructions, inline, positions = [], [], {}
-    for insn in raw:
+    overrides = set()
+    stream = iter(raw)
+    for insn in stream:
         positions[insn.address] = len(instructions)
         opcode = bytes(insn.bytes)
         end_marker = opcode == MARK_END or (
             len(opcode) == 2 and opcode[0] == 0xcd and opcode[1] >= 0x80
         )
-        if opcode == MARK_BEGIN or end_marker:
-            if skip:
-                raise ValueError('Extra marker after inline segment override')
+        if marked and split_prefix(opcode):
+            if not active or tables or invocation_start != len(instructions):
+                raise ValueError('Ambiguous inline segment override')
+            insn = prefixed_memory(decoder, opcode[:1], next(stream, None))
+            overrides.add(invocation_start)
+            instructions.append(insn)
+            inline.append(True)
+            invocations.append((invocation_start, len(instructions)))
+            active = False
+        elif opcode == MARK_BEGIN or end_marker:
             if not marked or end_marker != active:
                 raise ValueError(f'Conflicting marker at {symbol}+{insn.address:#x}')
             active = not active
@@ -310,13 +323,14 @@ def decode(blob, symbol, marked, tables=()):
     selected = relocations.get(segment, ())[bisect_left(offsets, start):bisect_left(offsets, stop)]
     for item in selected:
         site = item.offset - start
-        if skip and site <= skip:
-            raise ValueError('Fixup overlaps inline segment marker')
         # Each fixup must be fully contained in a decoded nonmarker instruction.
         index = bisect_right(boundaries, site) - 1
         if index < 0:
             raise ValueError('Fixup precedes first instruction')
         insn = instructions[index]
+        if index in overrides and (site == insn.address or site != insn.address + insn.disp_offset
+                                   or item.width != insn.disp_size or item.relative):
+            raise ValueError('Invalid fixup at split segment override')
         if site + item.width > insn.address + insn.size:
             raise ValueError('Fixup spans opcode or marker boundary')
         if item.target[0] == 2:
@@ -346,7 +360,7 @@ def decode(blob, symbol, marked, tables=()):
 
     segment_publics = tuple(sorted((off, name) for seg, off, name in publics if seg == segment))
     return Span(instructions, positions, inline, references, invocations,
-                start, segment_publics, bool(skip))
+                start, segment_publics, frozenset(overrides))
 
 
 def direct_branch(insn):
@@ -354,13 +368,18 @@ def direct_branch(insn):
         and insn.operands[0].type == X86_OP_IMM
 
 
-def flat_external_call(insn, refs, ordinary, marked):
-    return (insn.group(CS_GRP_CALL) and bytes(insn.bytes[:1]) == b'\xe8'
+def flat_external_transfer(insn, refs, ordinary, marked):
+    return (direct_branch(insn) and bytes(insn.bytes[:1]) in (b'\xe8', b'\xe9')
             and insn.imm_offset == 1 and insn.imm_size == 4
             and len(refs) == 1 and refs[0][:4] == (1, 4, 9, True)
             and refs[0][4][0] == 1 and isinstance(refs[0][5], str)
             and refs[0][4][1] in cached_flat_groups(ordinary)
             and refs[0][4][1] in cached_flat_groups(marked))
+
+
+def flat_external_call(insn, refs, ordinary, marked):
+    return (insn.group(CS_GRP_CALL)
+            and flat_external_transfer(insn, refs, ordinary, marked))
 
 
 @lru_cache(maxsize=16)
@@ -508,6 +527,12 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
     for index, (original, counting) in enumerate(zip(base.instructions, probe.instructions)):
         if original.mnemonic != counting.mnemonic:
             raise ValueError(f'Opcode changed at {original.address:#x}: {original.mnemonic} vs {counting.mnemonic}')
+        # Do not infer internal targets through a split prefix. Only allow
+        # matching direct external calls and jumps with flat OMF fixups.
+        if (probe.overrides and (original.group(CS_GRP_BRANCH_RELATIVE)
+                                 or original.group(CS_GRP_JUMP) or original.group(CS_GRP_CALL))
+                and not flat_external_transfer(original, base.references.get(index, ()), ordinary, marked)):
+            raise ValueError('Unverified control flow with split segment override')
         fixed = FIXED_SHORT_BRANCHES.get(symbol, {}).get(original.address)
         if linked_literals and original.address in linked_literals:
             fixed = linked_literals[original.address]
@@ -549,23 +574,20 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
         if original.size != counting.size:
             widened.append((original.address, original.mnemonic, original.size, counting.size))
         if probe.inline[index]:
-            start, end = original.address, original.address + original.size
+            start = original.address
+            end = start + (1 if index in probe.overrides else original.size)
             if spans and spans[-1][1] == start:
                 spans[-1] = (spans[-1][0], end)
             else:
                 spans.append((start, end))
 
-    if probe.leading_override:
-        # Equality of the complete instructions and OMF references has been
-        # checked above. Credit only the actual one-byte prefix as inline.
-        if invocation_ranges is not None:
-            invocation_ranges.append((0, 1))
-        return sum(i.size for i in base.instructions), 1, [(0, 1)], [], 1
     inline_bytes = sum(end - start for start, end in spans)
     total = sum(insn.size for insn in base.instructions)
     if invocation_ranges is not None:
         boundaries = [insn.address for insn in base.instructions] + [total]
-        invocation_ranges.extend((boundaries[a], boundaries[b]) for a, b in probe.invocations)
+        for a, b in probe.invocations:
+            end = boundaries[a] + 1 if a < b and a in probe.overrides else boundaries[b]
+            invocation_ranges.append((boundaries[a], end))
     return total, inline_bytes, spans, widened, len(probe.invocations)
 
 

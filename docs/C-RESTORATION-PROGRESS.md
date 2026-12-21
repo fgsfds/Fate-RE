@@ -8,7 +8,7 @@ C computes both temporary addresses in 32 arithmetic and comparison
 handlers, plus the left stack address in 24 of them. That accounts for
 288 bytes previously emitted by inline assembly. Segment overrides,
 the remaining register-specific addresses and the indirect dispatch
-still use inline assembly. [544 cases](../tools/check_x87_memory.py) check
+still use inline assembly. [640 cases](../tools/check_x87_memory.py) check
 the helper arguments and exits at every stack position, including both
 floating-point loads. The tests stop at helper boundaries.
 
@@ -17,9 +17,18 @@ selected stack slot. Watcom generates 128 more bytes of address arithmetic.
 Reserving EAX during the three overlapping saves in each non-popping
 integer store keeps the address calculation after the save. The rounding
 mask stays in assembly because the tested C forms split the 16-bit AND
-into two byte operations. [1,968 cases](../tools/check_x87_slots.py) check
+into two byte operations. [2,112 cases](../tools/check_x87_slots.py) check
 register pairs, sign and control changes, loads, rounding modes, signed
 overflow and restoration of the saved 80-bit values.
+
+Five x87 load handlers now [reserve a stack slot](../src/runtime/emupush.h)
+in C. The code reads the previous slot, merges TOP into the status word
+and clears just that slot's tag bits. Watcom 10.5 with `/3r /s /or /bt=dos`
+emits the original `MOVZX` where `/4r` emits a word load and a mask. All
+four objects retain the same CODE and fixups. This recovers 145 bytes.
+The segment prefixes and the 16-bit AND that clears TOP stay inline.
+The tests exercise all eight positions with four different initial status
+and tag patterns, including wraparound from slot zero to slot seven.
 
 Watcom's `inp`, `outp` and `outpw` intrinsics now generate 275 bytes
 previously supplied by inline assembly in six video units. These are
@@ -1324,12 +1333,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 371,457 | 89.586% |
+| Compiler-generated instructions | 371,602 | 89.621% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 15,617 | 3.766% |
+| Inline assembly in C objects | 15,472 | 3.731% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 38,412 | 9.264% |
+| **Known assembly including inline assembly** | 38,267 | 9.229% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -63,11 +63,17 @@ def checked_entry(exe, build, unit, name):
     return address
 
 
-def exercise(cpu, start, kind, op, slot, bits, converter=None):
+LOAD_STATES = ((0xffff, 0xffff), (0, 0), (0x5aa5, 0xa55a), (0xa55a, 0x5aa5))
+
+
+def exercise(cpu, start, kind, op, slot, bits, converter=None, initial=LOAD_STATES[0]):
     write, read = cpu.reg_write, cpu.reg_read
     eax, ebx, edx = r.UC_X86_REG_EAX, r.UC_X86_REG_EBX, r.UC_X86_REG_EDX
     esp, edi = r.UC_X86_REG_ESP, r.UC_X86_REG_EDI
     state = bytearray(b'\xff' * 128)
+    status, tags = initial
+    struct.pack_into('<H', state, 4, status)
+    struct.pack_into('<H', state, 8, tags)
     struct.pack_into('<I', state, 0x76, STOP)
     cpu.mem_write(FRAME, bytes(state))
     cpu.mem_write(ES_BASE + OPERAND, struct.pack('<Q', bits))
@@ -79,8 +85,8 @@ def exercise(cpu, start, kind, op, slot, bits, converter=None):
     temporary = FRAME + 0x6c
     if op == 'ld':
         slot = (slot - 1) % 8
-        struct.pack_into('<H', state, 4, 0xc7ff | slot << 11)
-        struct.pack_into('<H', state, 8, 0xffff ^ (3 << (2 * slot)))
+        struct.pack_into('<H', state, 4, (status & 0xc7ff) | (slot << 11))
+        struct.pack_into('<H', state, 8, tags & ~(3 << (2 * slot)))
     top = FRAME + 0x1c + 10*slot
     target = top if op == 'ld' else temporary
     low = bits & 0xffffffff
@@ -129,11 +135,12 @@ def check(exe, build):
             address = checked_entry(exe, build, unit, name)
             for slot in range(8):
                 for bits in (0x4008000012347fff, 0xbff01234cdef8000):
-                    try:
-                        exercise(cpu, address, kind, op, slot, bits)
-                    except AssertionError as error:
-                        raise AssertionError((name, slot, hex(bits))) from error
-                    cases += 1
+                    for initial in LOAD_STATES if op == 'ld' else LOAD_STATES[:1]:
+                        try:
+                            exercise(cpu, address, kind, op, slot, bits, initial=initial)
+                        except AssertionError as error:
+                            raise AssertionError((name, slot, hex(bits), initial)) from error
+                        cases += 1
     return cases
 
 

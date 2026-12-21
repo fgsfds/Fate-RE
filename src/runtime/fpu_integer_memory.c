@@ -1,4 +1,4 @@
-#include "emuframe.h"
+#include "emupush.h"
 
 void set_integer_rounding_control(void);
 #pragma aux set_integer_rounding_control = "db 3eh" \
@@ -63,24 +63,6 @@ void fist_m32int(unsigned slot)
     dispatch_next_fpu_instruction();
 }
 
-extern const unsigned short x87_previous_top[], x87_top_bits[], x87_tag_clear[];
-
-RegisterWord previous_integer_top(RegisterWord top);
-#pragma aux previous_integer_top = \
-    "movzx edi,word ptr cs:[edi+x87_previous_top]" \
-    parm [edi] value [edi] modify exact [edi];
-
-void update_integer_top_status(RegisterWord top);
-#pragma aux update_integer_top_status = "db 2eh" \
-    "mov bx,word ptr [edi+x87_top_bits]" "db 3eh" \
-    "and word ptr [ebp+4],0c7ffh" "db 3eh" \
-    "or word ptr [ebp+4],bx" parm [edi] modify exact [ebx];
-
-void clear_previous_integer_tag(RegisterWord top);
-#pragma aux clear_previous_integer_tag = "db 2eh" \
-    "mov bx,word ptr [edi+x87_tag_clear]" "db 3eh" \
-    "and word ptr [ebp+8],bx" parm [edi] modify exact [ebx];
-
 extern void extend_integer_for_fild(RegisterWord value, RegisterWord destination);
 #pragma aux extend_integer_for_fild "extend_integer" parm [eax] [edx] \
     modify exact [eax ebx ecx edx];
@@ -92,9 +74,7 @@ void fild_m32int(RegisterWord top)
 {
     RegisterWord operand, destination;
 
-    top = previous_integer_top(top);
-    update_integer_top_status(top);
-    clear_previous_integer_tag(top);
+    X87_PUSH(top);
     operand = x87_memory_low();
     destination = x87_right(top);
     extend_integer_for_fild(operand, destination);

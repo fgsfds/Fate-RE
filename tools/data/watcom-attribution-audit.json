@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
-  "report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "build_inventory_sha256": "085f80932939c66ef0bb94e71f5abf877631258abd2179e10dd4a88bacf68f65",
+  "report_sha256": "39b40c8174c484b0d5ddd7d8f58511706fae5df72ba9d62b206d178c74487756",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 371457,
+  "compiler_instructions": 371602,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 15617,
+  "inline_assembly": 15472,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -478,6 +478,26 @@
       "source": "src/engine/editor16.c",
       "evidence": "tools/data/watcom-editor-ports-transfer.json",
       "sha256": "1be57c391167f350387c0e60200ef85c7139702d5a2cc0470bdebb5e3ce76b24"
+    },
+    {
+      "source": "src/runtime/fpu_double_add_mul.c",
+      "evidence": "tools/data/watcom-push-double-transfer.json",
+      "sha256": "5e3c85a67cb669e89ebe4a6ce521f584f30b5fbfbd7d31b9e1e5087d18017594"
+    },
+    {
+      "source": "src/runtime/fpu_single_arithmetic.c",
+      "evidence": "tools/data/watcom-push-single-transfer.json",
+      "sha256": "13840701dc07d4f8c06ebbd32b3cbf842d63ee6adf736f59656bae7da24f0155"
+    },
+    {
+      "source": "src/runtime/fpu_integer_memory.c",
+      "evidence": "tools/data/watcom-push-integer-transfer.json",
+      "sha256": "ba475bf0eeaacd6f561c784f3b5442edeb03b4228ed1ebbddac9db23f476e1c2"
+    },
+    {
+      "source": "src/runtime/fpu_word_memory_m16_restore.c",
+      "evidence": "tools/data/watcom-push-word-transfer.json",
+      "sha256": "1f7bcffa59cfbf6ea732d67b58ddec2ffdf6c9b6ee8042743c0b3b06517b5a4c"
     }
   ],
   "standalone_transfers": [

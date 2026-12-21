@@ -70,6 +70,54 @@ class MarkerRetryTests(unittest.TestCase):
             with self.subTest(candidate=candidate), self.assertRaises(ValueError):
                 compare(base, object_with_code(bytes.fromhex(candidate)), 'test')
 
+    def test_multiple_split_overrides_and_full_inline_operations(self):
+        body = object_with_code(bytes.fromhex('90 2e 0f b7 3f 3e 66 21 5d 08 c3'))
+        for close in ('f4', 'cd 81'):
+            stream = f'f1 90 f4 f1 2e {close} 0f b7 3f f1 3e {close} 66 21 5d 08 c3'
+            invocations = []
+            self.assertEqual(compare(body, object_with_code(bytes.fromhex(stream)), 'test',
+                                     invocation_ranges=invocations),
+                             (11, 3, [(0, 2), (5, 6)], [], 3))
+            self.assertEqual(invocations, [(0, 1), (1, 2), (5, 6)])
+            for change in (stream.replace('3e', '2e'), stream.replace('08', '04'),
+                           stream.replace('0f b7', '2e 0f b7'), stream.replace('0f b7', 'f1 0f b7'),
+                           stream.replace('90 f4 f1', '90'), stream[:stream.rfind('66')]):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    compare(body, object_with_code(bytes.fromhex(change)), 'test')
+
+    def test_split_prefix_requires_verified_flat_external_transfers(self):
+        def make(marked, opcode, target=b'callee', *, relocated=True, flat=True, delta=0):
+            head = bytes.fromhex('f1 3e f4' if marked else '3e') + bytes.fromhex('66 09 5d 04')
+            body = head + opcode + bytes(4) + b'\xc3'
+            blob = record(0x96, b'\x05_TEXT\x04CODE\x04' + (b'FLAT' if flat else b'FALT'))
+            blob += record(0x99, b'\x69' + len(body).to_bytes(4, 'little') + b'\x01\x02\x00')
+            blob += record(0x9a, b'\x03')
+            blob += record(0x8c, bytes((len(target),)) + target + b'\x00')
+            blob += record(0xa1, b'\x01' + bytes(4) + body)
+            if relocated:
+                blob += record(0x9d, bytes((0xa4, len(head) + 1 + delta, 0x16, 1, 1)))
+            return blob + record(0x91, b'\x00\x01\x04test' + bytes(5))
+
+        for opcode in (b'\xe8', b'\xe9'):
+            base, probe = make(False, opcode), make(True, opcode)
+            self.assertEqual(compare(base, probe, 'test'), (11, 1, [(0, 1)], [], 1))
+            with self.assertRaises(ValueError):
+                compare(base, make(True, opcode, b'other'), 'test')
+            for options in (dict(flat=False), dict(relocated=False), dict(delta=-1)):
+                with self.subTest(options=options), self.assertRaises(ValueError):
+                    compare(make(False, opcode, **options), make(True, opcode, **options), 'test')
+            with self.assertRaises(ValueError):
+                compare(make(False, opcode, flat=False), probe, 'test')
+
+    def test_split_segment_markers_do_not_match_inside_immediates(self):
+        body = object_with_code(bytes.fromhex('b8 f1 2e f4 90 c3'))
+        self.assertEqual(compare(body, body, 'test'), (6, 0, [], [], 0))
+        for tail in ('eb 00 c3', 'ff d2 c3', 'ff 20', 'e2 00 c3', '75 00 c3'):
+            base = object_with_code(bytes.fromhex('3e 66 09 5d 04 ' + tail))
+            probe = object_with_code(bytes.fromhex('f1 3e f4 66 09 5d 04 ' + tail))
+            with self.subTest(tail=tail), self.assertRaises(ValueError):
+                compare(base, probe, 'test')
+
     def test_linked_end_requires_two_exact_jump_targets(self):
         ordinary = object_with_code(b'\x75\x01\x90')
         marked = object_with_code(b'\x75\x03\xf1\x90\xf4')

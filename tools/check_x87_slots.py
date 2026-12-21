@@ -5,7 +5,7 @@ import struct
 
 from unicorn import x86_const as r
 
-from check_x87_memory import (FRAME, STACK, STOP, OPERAND, ES_BASE, SS_BASE, HELPERS,
+from check_x87_memory import (FRAME, STACK, STOP, OPERAND, ES_BASE, SS_BASE, HELPERS, LOAD_STATES,
                               call, checked_entry, exercise as load, machine, reach)
 from verify_c_leaf import FUNCTION_ADDRESSES
 
@@ -141,8 +141,12 @@ def check(exe, build):
         address = checked_entry(exe, build, unit, name)
         for slot in range(8):
             for bits in (0x7fff7fff, 0x80008000):
-                load(cpu, address, kind, 'ld', slot, bits, converter)
-                cases += 1
+                for initial in LOAD_STATES:
+                    try:
+                        load(cpu, address, kind, 'ld', slot, bits, converter, initial)
+                    except AssertionError as error:
+                        raise AssertionError((name, slot, hex(bits), initial)) from error
+                    cases += 1
     return cases
 
 
