@@ -1,0 +1,114 @@
+{
+  "bytes": 344,
+  "previous_inline": 75,
+  "transferred_ranges": [
+    [
+      11,
+      18
+    ],
+    [
+      42,
+      44
+    ],
+    [
+      49,
+      61
+    ],
+    [
+      73,
+      76
+    ],
+    [
+      79,
+      96
+    ],
+    [
+      99,
+      102
+    ],
+    [
+      106,
+      110
+    ],
+    [
+      231,
+      233
+    ]
+  ],
+  "inline_bytes": 25,
+  "inline_offsets": [
+    [
+      70,
+      73
+    ],
+    [
+      222,
+      224
+    ],
+    [
+      255,
+      261
+    ],
+    [
+      297,
+      300
+    ],
+    [
+      324,
+      335
+    ]
+  ],
+  "before_source_sha256": "b8d7e9c317c5b7a5f685309e80932079daec3a154b1bfe6ac8e5181c1c3222f6",
+  "source_sha256": "f68a515bcf2f5c8ec84a178399ce22a7f6fe923bd2ed73698df19937fe7a4b63",
+  "ordinary_object_sha256": "31faac36723eb89ea1f82d91112d1c86509d09b7309f96070d37617b34e9e0f3",
+  "marker_object_sha256": "7640c62b45da73c26d40a0bcd72cde5d6edc5ffdfa56b79caa7f0e7592170378",
+  "baseline_marker_sha256": "0644e4d633c444a199ba7987392a3e1d54fdcb326b551131345f96b74e0bbb98",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "upal.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "54fb9aa6c542a661e32d203c054fe239c987c362a178495d6f7aabb666d5a849",
+  "baseline_report_sha256": "147700c2e2d24debe853748aff7124b3aba7a10b389f4c433defbf9956ac6b2e",
+  "updated_report_sha256": "57b6206b4752d0ea0d147705003f986901fefe80117850a9ea49725e00e137a1",
+  "publics": [
+    {
+      "symbol": "upload_bios_palette_",
+      "offset": 0,
+      "raw_offset": 623293,
+      "bytes": 166,
+      "previous_inline": 51,
+      "inline_bytes": 3,
+      "inline_offsets": [
+        [
+          70,
+          73
+        ]
+      ]
+    },
+    {
+      "symbol": "call_graphics_real_mode_interrupt_",
+      "offset": 166,
+      "raw_offset": 623648,
+      "bytes": 178,
+      "previous_inline": 24,
+      "inline_bytes": 22,
+      "inline_offsets": [
+        [
+          56,
+          58
+        ],
+        [
+          89,
+          95
+        ],
+        [
+          131,
+          134
+        ],
+        [
+          158,
+          169
+        ]
+      ]
+    }
+  ]
+}

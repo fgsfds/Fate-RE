@@ -1,13 +1,26 @@
-extern int save_palette_upload_inputs(const unsigned long *colors, int count);
-#pragma aux save_palette_upload_inputs = "mov ecx,eax" "mov esi,edx" "movsx eax,dx" parm [eax] [edx] value [eax] modify exact [eax ecx esi];
+/* The empty pragmas bind the loop's live registers across the DOS buffer
+ * calls. FS holds the selector, ECX advances through 32-bit colors and
+ * SI keeps the signed count used by the loop and the interrupt. */
+extern void set_palette_source(const unsigned long *p);
+#pragma aux set_palette_source = "" parm [ecx] modify exact [];
+extern void keep_palette_count(int n);
+#pragma aux keep_palette_count = "" parm [esi] modify exact [];
+extern int count_in_eax(int n);
+#pragma aux count_in_eax = "" parm [eax] value [eax] modify exact [];
+extern const unsigned long *palette_source(void);
+#pragma aux palette_source = "" value [ecx] modify exact [];
+extern unsigned long rgb_in_edx(unsigned long rgb);
+#pragma aux rgb_in_edx = "" parm [edx] value [edx] modify exact [];
+extern unsigned long in_ebx(unsigned long value);
+#pragma aux in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern unsigned char blue_in_bl(unsigned char v);
+#pragma aux blue_in_bl = "" parm [bl] value [bl] modify exact [];
+extern unsigned char green_in_dh(unsigned char v);
+#pragma aux green_in_dh = "" parm [dh] value [dh] modify exact [];
 extern short saved_palette_upload_count(void);
 #pragma aux saved_palette_upload_count = value [si] modify exact [];
-extern unsigned long next_palette_blue(void);
-#pragma aux next_palette_blue = "mov edx,[ecx]" "mov eax,edx" "and eax,0ff0000h" "shr eax,10h" value [eax] modify exact [eax edx];
-extern unsigned char next_palette_red(void);
-#pragma aux next_palette_red = value [dl] modify exact [];
-extern unsigned long next_palette_green(void);
-#pragma aux next_palette_green = "mov ebx,edx" "xor bl,dl" "movzx ebx,bx" "sar ebx,8" "add ecx,4" value [ebx] modify exact [ebx ecx];
+extern unsigned char red_in_dl(void);
+#pragma aux red_in_dl = value [dl] modify exact [];
 extern short palette_upload_first_index(void);
 #pragma aux palette_upload_first_index = value [di] modify exact [];
 #pragma pack(push,1)
@@ -24,22 +37,17 @@ extern int call_graphics_real_mode_interrupt(int interrupt_number, short ax, sho
                                              short cx, short dx, int es, short di);
 #pragma aux call_graphics_real_mode_interrupt modify exact [eax edx ebx ecx];
 
-extern unsigned long upload_buffer_offset(unsigned char __far *buffer);
-#pragma aux upload_buffer_offset = "xor edi,edi" parm [fs eax] value [eax] modify exact [fs edi];
-/* The verified Watcom palette frame keeps its buffer base at EBP-4. */
-extern unsigned long color_destination(unsigned long offset);
-#pragma aux color_destination = "push fs" "pop es" "add eax,dword ptr [ebp-4]" parm [eax] value [eax] modify exact [es];
+/* Bind the two halves of the far pointer and start the index at zero. */
+extern unsigned long upload_buffer_offset(unsigned char __far *buffer, unsigned first);
+#pragma aux upload_buffer_offset = "" parm [fs eax] [edi] value [eax] modify exact [fs edi];
+/* Copy the selector to ES for the three stores. */
+extern unsigned char __far *color_destination(unsigned long offset);
+#pragma aux color_destination = "push fs" "pop es" parm [eax] value [es eax] modify exact [es];
 
 extern short palette_upload_index_in_di(short index);
 #pragma aux palette_upload_index_in_di = "" parm [di] value [di] modify exact [];
 extern int palette_upload_success(int success);
 #pragma aux palette_upload_success = "" parm [eax] value [eax] modify exact [];
-extern void store_palette_blue(unsigned long color, unsigned char blue);
-#pragma aux store_palette_blue = "mov byte ptr es:[eax+2],bl" parm [eax] [bl] modify exact [];
-extern void store_palette_red(unsigned long color, unsigned char red);
-#pragma aux store_palette_red = "mov byte ptr es:[eax],dl" parm [eax] [dl] modify exact [];
-extern void store_palette_green(unsigned long color, unsigned char green);
-#pragma aux store_palette_green = "mov byte ptr es:[eax+1],dh" parm [eax] [dh] modify exact [];
 
 int upload_bios_palette(const unsigned long *colors, int count)
 {
@@ -49,25 +57,36 @@ int upload_bios_palette(const unsigned long *colors, int count)
         unsigned long base;
     } palette_frame;
     short i;
-    unsigned long destination;
+    unsigned char __far *destination;
+    unsigned long green;
+    unsigned long color;
     int n;
     int allocated;
 
-    n = save_palette_upload_inputs(colors, count);
+    set_palette_source(colors);
+    keep_palette_count(count);
+    n = count_in_eax((short)count);
     allocated = allocate_graphics_dos_buffer(n * 3, &buffer);
     if (!(short)allocated)
         return allocated;
 
-    palette_frame.base = upload_buffer_offset(buffer.pixels);
-    for (i = palette_upload_first_index(); i < saved_palette_upload_count(); i = palette_upload_index_in_di(i + 1)) {
-        palette_frame.component = next_palette_blue();
-        destination = color_destination(i * 3);
-        store_palette_blue(destination, palette_frame.component);
-        palette_frame.component = next_palette_green();
-        store_palette_red(destination, next_palette_red());
-        store_palette_green(destination, palette_frame.component);
+    palette_frame.base = upload_buffer_offset(buffer.pixels, 0);
+    for (i = palette_upload_first_index(); i < saved_palette_upload_count();
+         i = palette_upload_index_in_di(i + 1)) {
+        /* The BIOS expects packed RGB triples. The low byte stays in DL
+         * while the blue and green bytes pass through the frame slot. */
+        color = rgb_in_edx(*palette_source());
+        palette_frame.component = (color & 0xff0000UL) >> 16;
+        destination = color_destination(i * 3) + palette_frame.base;
+        destination[2] = blue_in_bl(palette_frame.component);
+        green = in_ebx((unsigned short)(in_ebx(color) & 0xff00UL) >> 8);
+        set_palette_source(palette_source() + 1);
+        palette_frame.component = green;
+        destination[0] = red_in_dl();
+        destination[1] = green_in_dh(palette_frame.component);
     }
-    call_graphics_real_mode_interrupt(0x10, 0x1012, 0, saved_palette_upload_count(), 0, buffer.segment, 0);
+    call_graphics_real_mode_interrupt(0x10, 0x1012, 0, saved_palette_upload_count(),
+                                     0, buffer.segment, 0);
     free_graphics_dos_buffer(&buffer);
     return palette_upload_success(1);
 }
@@ -99,8 +118,8 @@ extern int simulate_dos_interrupt(struct dos_interrupt_registers *registers, int
 /* DPMI function 0300h reads the interrupt number in BL and flags in BH. */
 extern void load_dpmi_vector(unsigned char vector);
 #pragma aux load_dpmi_vector = "" parm [bl] modify exact [];
-extern void prepare_dpmi_flags(void);
-#pragma aux prepare_dpmi_flags = "xor bh,bh" modify exact [ebx];
+extern int prepare_dpmi_flags(int data, unsigned char flags);
+#pragma aux prepare_dpmi_flags = "" parm [eax] [bh] value [eax] modify exact [ebx];
 extern void no_dpmi_stack_copy(int zero);
 #pragma aux no_dpmi_stack_copy = "" parm [ecx] modify exact [];
 extern int interrupt_result_in_eax(int result);
@@ -130,8 +149,7 @@ int call_graphics_real_mode_interrupt(int interrupt_number, short ax, short bx,
         dpmi.ebx = base_register;
         point_es_at_data();
         dpmi.ecx = cx;
-        data_register = dx;
-        prepare_dpmi_flags();
+        data_register = prepare_dpmi_flags(dx, 0);
         dpmi.edx = data_register;
         frame = dpmi_frame_and_segment(&dpmi, es);
         *(volatile unsigned short *)&dpmi.es = dpmi_segment_in_ax();
