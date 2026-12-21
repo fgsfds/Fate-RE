@@ -10,21 +10,15 @@ extern int random_value(void);
 #pragma aux random_value modify exact [eax];
 
 /* The activation list is one-based and uses DI for the current list slot. */
-extern void init_activation_list(void);
-#pragma aux init_activation_list = "push ebx" "push ecx" "push edx" "push esi" "push edi" \
-    "push ebp" modify exact [edi];
 extern short list_slot(void);
 #pragma aux list_slot = value [di] modify exact [];
 extern unsigned slot_in_esi(void);
 #pragma aux slot_in_esi = value [esi] modify exact [];
-extern void release_activation_registers(void);
-#pragma aux release_activation_registers = "pop ebp" "pop edi" "pop esi" "pop edx" \
-    "pop ecx" "pop ebx" modify exact [];
 
-/* Ask the engine about clear sight from the sprite center to the player. */
-
-extern int sight_saved_ebp(void);
-#pragma aux sight_saved_ebp = "" value [ebp] modify exact [];
+/* Keep the height and source X live across the register setup.
+ * With /3r Watcom allocates EBP and saves it once at entry. */
+extern void keep_coordinate(void);
+#pragma aux keep_coordinate = "" modify exact [eax ebx ecx edx esi edi];
 extern short do_proximity_sight(void);
 #pragma aux do_proximity_sight "cansee_" modify exact [eax ebx ecx edx];
 
@@ -33,10 +27,6 @@ extern void pass_sight_stack(long);
 #pragma aux pass_sight_stack = "" parm routine [] modify exact [];
 extern int sight_saved_ebx(void);
 #pragma aux sight_saved_ebx = "" value [ebx] modify exact [];
-extern void push_sight_height(void);
-#pragma aux push_sight_height = "mov ebp,[proximity_player_z]" "push ebp" modify exact [];
-extern void load_source_x_in_ebp(void);
-#pragma aux load_source_x_in_ebp = "mov ebp,[edx+proximity_sprite_x]" modify exact [];
 
 extern int prox_eax(int);
 #pragma aux prox_eax = "" parm [eax] value [eax] modify exact [];
@@ -83,14 +73,14 @@ extern unsigned char prox_al(void);
 #pragma aux prox_al = "" value [al] modify exact [];
 
 extern void update_proximity_sprites(void);
-#pragma aux update_proximity_sprites modify exact [eax ebx ecx edx esi edi];
+#pragma aux update_proximity_sprites modify exact [eax];
 
 void update_proximity_sprites(void)
 {
     int tile, height;
+    long dest_z, src_x;
     short sprite;
 
-    init_activation_list();
     prox_set_edi(1);
     goto count;
 entry:
@@ -137,17 +127,20 @@ check_range:
     /* Pass the four destination arguments before loading the source coordinates. */
     prox_eax(proximity_player_sector);
     pass_sight_stack(prox_result());
-    push_sight_height();
+    dest_z = proximity_player_z;
+    keep_coordinate();
+    pass_sight_stack(dest_z);
     prox_eax(proximity_player_y);
     prox_ebx(proximity_player_x);
     pass_sight_stack(prox_result());
     prox_ecx(*(short *)((char *)proximity_sprite_sector + prox_edx()));
-    load_source_x_in_ebp();
+    src_x = *(long *)((char *)proximity_sprite_x + prox_edx());
+    keep_coordinate();
     pass_sight_stack(sight_saved_ebx());
     prox_eax(*(long *)((char *)proximity_sprite_y + prox_edx()));
     prox_ebx(*(long *)((char *)proximity_sprite_z + prox_edx()));
     prox_set_edx(prox_result());
-    prox_eax(sight_saved_ebp());
+    prox_eax(src_x);
     if (prox_eax(do_proximity_sight()) != 1)
         goto advance;
     random_value();
@@ -160,5 +153,4 @@ advance:
 count:
     if (list_slot() <= activation_sprite_count)
         goto entry;
-    release_activation_registers();
 }

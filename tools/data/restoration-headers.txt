@@ -8,6 +8,7 @@ engine/viewfill.h
 fate/actstate.h
 fate/acttempl.h
 fate/animrow.h
+fate/bindmenu.h
 fate/cfgabi.h
 fate/copybuf.h
 fate/dosio.h

@@ -392,7 +392,7 @@ runtime/environment_copy envcopy
 fate/sprite_route_dispatch routedsp
 fate/route_sectors routesec
 fate/update_sector_panning sectpan
-fate/proximity_sprites proxupd /4r /s /or /os /bt=dos
+fate/proximity_sprites proxupd /3r /s /or /bt=dos
 fate/sprite_sequence_state sprseq /3r /s /or /bt=dos
 fate/spawn_counted_player_effect peffspn /3r /s /or /oa /bt=dos
 fate/teleport_terminals telterm

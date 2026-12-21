@@ -29,19 +29,17 @@ extern void playback_exit(int);
 #pragma aux playback_exit "exit_" parm [eax] modify exact [eax];
 extern unsigned char playback_quit;
 
-/* The playback entry preserves every general register except EAX. */
+/* Watcom saves EBX through EDI. The clock reset below also needs
+ * EBP, which is outside the compiler's declared clobber set. */
 extern void begin_playback(void);
-#pragma aux begin_playback = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push ebp" modify exact [];
+#pragma aux begin_playback = "push ebp" modify exact [ebx ecx edx esi edi];
 extern void end_playback(void);
-#pragma aux end_playback = "pop ebp" "pop edi" "pop esi" "pop edx" "pop ecx" "pop ebx" modify exact [];
-extern void playback_text_mode(void);
-#pragma aux playback_text_mode = "mov eax,3" "int 10h" modify exact [eax];
-extern unsigned char zero_playback_timer(void);
-#pragma aux zero_playback_timer = "xor ah,ah" value [ah] modify exact [eax];
-extern void zero_playback_clocks(void);
-#pragma aux zero_playback_clocks = "xor ebp,ebp" modify exact [];
-extern long previous_playback_clock(void);
-#pragma aux previous_playback_clock = value [ebp] modify exact [];
+#pragma aux end_playback = "pop ebp" modify exact [];
+extern void playback_text_mode(int);
+#pragma aux playback_text_mode = "int 10h" parm [eax] modify exact [eax];
+extern long zero_playback_clocks(void);
+#pragma aux zero_playback_clocks = "xor ebp,ebp" value [ebp] modify exact [];
+
 /* Keep the original Watcom register assignments without emitting instructions. */
 extern long in_eax(long);
 #pragma aux in_eax = parm [eax] value [eax] modify exact [];
@@ -59,6 +57,8 @@ extern short in_ax(short);
 #pragma aux in_ax = parm [ax] value [ax] modify exact [];
 extern short in_dx(short);
 #pragma aux in_dx = parm [dx] value [dx] modify exact [];
+extern unsigned char in_ah(unsigned char);
+#pragma aux in_ah = "" parm [ah] value [ah] modify exact [];
 extern unsigned char in_al(unsigned char);
 #pragma aux in_al = parm [al] value [al] modify exact [];
 extern unsigned char in_cl(unsigned char);
@@ -88,24 +88,23 @@ extern short dx_value(void);
 #pragma aux shutdown_step_e modify exact [eax ebx ecx edx];
 #pragma aux shutdown_engine modify exact [eax ebx ecx edx];
 #pragma aux uninitgroupfile modify exact [eax ebx ecx edx];
-extern void zero_mode_register(void);
-#pragma aux zero_mode_register = "xor edx,edx" modify exact [edx];
 extern void keep_incoming_edx(long);
 #pragma aux keep_incoming_edx = parm [edx] modify exact [];
 extern void keep_incoming_ebx(long);
 #pragma aux keep_incoming_ebx = parm [ebx] modify exact [];
 
 void run_recorded_session(void);
-#pragma aux run_recorded_session modify exact [eax ebx ecx edx esi edi];
+#pragma aux run_recorded_session modify exact [eax];
 
 void run_recorded_session(void)
 {
+    long clock;
     short next;
     unsigned char timer, field;
 
     begin_playback();
     in_ebx(playback_frame_count);
-    timer = zero_playback_timer();
+    timer = in_ah(0);
     keep_incoming_edx(edx_value());
     in_edx(0);
     timer_enabled = timer;
@@ -130,11 +129,11 @@ check_player:
     if (ebx_value() >= 0)
         goto initialize_player;
     reset_playback_timer();
-    zero_playback_clocks();
+    clock = zero_playback_clocks();
     keep_incoming_ebx(ebx_value());
     in_ebx(0);
-    last_tick = previous_playback_clock();
-    input_clock = previous_playback_clock();
+    last_tick = clock;
+    input_clock = clock;
 start_inputs:
     in_esi(playback_first_player);
     in_edi(0);
@@ -198,7 +197,8 @@ draw_frame:
     playback_keys[eax_value()] = field;
     in_eax(viewed_player);
     ++playback_player_mode[eax_value()];
-    zero_mode_register();
+    keep_incoming_edx(edx_value());
+    in_edx(0);
     in_dl(playback_player_mode[eax_value()]);
     if (edx_value() <= 3)
         goto check_quit;
@@ -211,7 +211,7 @@ shutdown:
     shutdown_step_e();
     shutdown_engine();
     uninitgroupfile();
-    playback_text_mode();
+    playback_text_mode(3);
     playback_exit(0);
     end_playback();
 }
