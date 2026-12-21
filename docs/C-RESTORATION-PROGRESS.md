@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Video shutdown](../src/engine/shutdown_video_engine.c) now compiles
+all 236 bytes, including 65 previously written inline. Watcom 10.0a
+and 10.5 produce the same register saves, `outp` writes and release
+loop. The [test](../tools/check_video_shutdown.py) checks repeated
+shutdown, sparse and full palette banks, the shared return and 14
+LE fields at the original placement. It also runs the object elsewhere.
+
 [Presentation input](../src/fate/presentation_input.c) now calls the
 [Build mouse reader](../src/engine/getmousevalues.c) by its public name.
 The 90-byte object places initialization first, matching the binary's
@@ -1118,12 +1125,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 368,813 | 88.948% |
+| Compiler-generated instructions | 368,878 | 88.964% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,244 | 4.400% |
+| Inline assembly in C objects | 18,179 | 4.384% |
 | Standalone assembly, tables and alignment | 24,860 | 5.996% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 43,104 | 10.396% |
+| **Known assembly including inline assembly** | 43,039 | 10.380% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
