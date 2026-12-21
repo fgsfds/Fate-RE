@@ -82,7 +82,7 @@ def verified_switch_tables(inventory, filename, obj):
 
 
 # Splitting a marked helper requires guarded full objects and exact slices.
-PARTIAL_INLINE_CONTEXTS = frozenset({'pushmove_', 'nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_',
+PARTIAL_INLINE_CONTEXTS = frozenset({'nextpage_', 'hitscan_masks_', 'map_view_', 'dorotatesprite_', 'tagcode_',
                                        'render_world_sprite_', 'clippoly_'})
 
 

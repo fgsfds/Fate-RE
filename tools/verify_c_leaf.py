@@ -754,7 +754,7 @@ LEAVES['float_to_u8_'] = (0x994f6, 10)
 LEAVES['presentation_input_'] = (0x5b85c, 169)
 LEAVES['ksqrt_'] = (0x72038, 54)
 LEAVES['initksqrt_'] = (0x720aa, 144)
-# The original pushmove context is linked only through guarded body slices.
+LEAVES['pushmove_'] = (0x794dd, 999)
 LEAVES['copytilepiece_'] = (0x7213a, 336)
 LEAVES['preparemirror_'] = (0x82c56, 712)
 LEAVES['load_art_files_'] = (0x71346, 752)
@@ -29679,14 +29679,10 @@ LEAF_CODE_SLICES.update({
 })
 
 
-LEAVES.update({
-    'pushmove_setup_0_': (496861, 18),
-    'pushmove_setup_22_': (496895, 18),
-    'pushmove_setup_44_': (496929, 21),
-    'pushmove_setup_5e_': (496955, 27),
-    'pushmove_setup_99_': (497014, 18),
-    'pushmove_setup_b0_': (497037, 16),
-})
+# The standalone public now owns every byte. The old setup and stack
+# slices are available only to independent regression fixtures.
+LEAF_CONTEXT_SHA256['pushmove_'] = '3ac0b0fcb5045938b026c6391e5db9bf6eeb0bbb5faba7c01bcebefda9b38ed6'
+LEAF_CONTEXT_RECORD_SHA256['pushmove_'] = '327eef2f8864c6263b99ab63be72ad1e6968440118df3f4a20747afa5fd2f249'
 LEAF_CODE_SLICES.update({
     'pushmove_setup_0_': ('pushmove_setup_', 0, 18, 961),
     'pushmove_setup_22_': ('pushmove_setup_', 34, 52, 961),
@@ -29695,18 +29691,6 @@ LEAF_CODE_SLICES.update({
     'pushmove_setup_99_': ('pushmove_setup_', 153, 171, 961),
     'pushmove_setup_b0_': ('pushmove_setup_', 176, 192, 961),
 })
-LEAF_CONTEXT_SHA256.update({
-    'pushmove_': '0c421a97d9cdf3347a06068c9bee61fa2810501318eaea498b87f5d742a21795',
-})
-LEAF_CONTEXT_FIXUPS.update({
-    'pushmove_': {78: ('_clipsectorlist', False, 0), 85: ('_clipsectnum', False, 0), 98: ('_clipsectorlist', False, 0), 117: ('_sector', False, 0), 167: ('_wall', False, 0), 172: ('pushmove_test_wall_', True, 0), 193: ('clipinsidebox_', True, 0), 293: ('_sector', False, 0), 318: ('_wall', False, 0), 326: ('_wall', False, 4), 474: ('_clipsectorlist', False, 0), 479: ('getflorzofslope_', True, 0), 499: ('getflorzofslope_', True, 0), 573: ('_clipsectorlist', False, 0), 578: ('getceilzofslope_', True, 0), 598: ('getceilzofslope_', True, 0), 678: ('_wall', False, 4), 684: ('_wall', False, 0), 693: ('getangle_', True, 0), 718: ('_sintable', False, 0), 734: ('_sintable', False, 0), 796: ('clipinsidebox_', True, 0), 842: ('updatesector_', True, 0), 851: ('_clipsectnum', False, 0), 865: ('_clipsectorlist', False, 0), 882: ('_clipsectnum', False, 0), 892: ('_clipsectnum', False, 0), 904: ('_clipsectorlist', False, 0), 938: ('pushmove_closest_wall_', True, 0), 950: ('_clipsectnum', False, 0), 995: ('finish_wall_push_', True, 0)},
-})
-LEAF_CONTEXT_RECORDS.update({
-    'pushmove_': {'flat_groups': [2], 'fixups': [[1, 78, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 85, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 98, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 117, 4, 9, False, [1, 2], [2, 3], 0, '_sector'], [1, 167, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 172, 4, 9, True, [1, 2], [2, 5], 0, 'pushmove_test_wall_'], [1, 193, 4, 9, True, [1, 2], [2, 6], 0, 'clipinsidebox_'], [1, 293, 4, 9, False, [1, 2], [2, 3], 0, '_sector'], [1, 318, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 326, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 474, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 479, 4, 9, True, [1, 2], [2, 7], 0, 'getflorzofslope_'], [1, 499, 4, 9, True, [1, 2], [2, 7], 0, 'getflorzofslope_'], [1, 573, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 578, 4, 9, True, [1, 2], [2, 8], 0, 'getceilzofslope_'], [1, 598, 4, 9, True, [1, 2], [2, 8], 0, 'getceilzofslope_'], [1, 678, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 684, 4, 9, False, [1, 2], [2, 4], 0, '_wall'], [1, 693, 4, 9, True, [1, 2], [2, 9], 0, 'getangle_'], [1, 718, 4, 9, False, [1, 2], [2, 10], 0, '_sintable'], [1, 734, 4, 9, False, [1, 2], [2, 10], 0, '_sintable'], [1, 796, 4, 9, True, [1, 2], [2, 6], 0, 'clipinsidebox_'], [1, 842, 4, 9, True, [1, 2], [2, 11], 0, 'updatesector_'], [1, 851, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 865, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 882, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 892, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 904, 4, 9, False, [1, 2], [2, 1], 0, '_clipsectorlist'], [1, 938, 4, 9, True, [1, 2], [2, 12], 0, 'pushmove_closest_wall_'], [1, 950, 4, 9, False, [1, 2], [2, 2], 0, '_clipsectnum'], [1, 995, 4, 9, True, [1, 2], [2, 13], 0, 'finish_wall_push_']]},
-})
-
-
-
 LEAVES.update({'board_late_907_': (328821, 2), 'board_late_90e_': (328828, 15), 'board_late_91d_': (328843, 8), 'board_late_925_': (328851, 8), 'board_late_931_': (328863, 8), 'board_late_93e_': (328876, 3), 'board_late_941_': (328879, 5), 'board_late_94a_': (328888, 8), 'board_late_95c_': (328906, 8), 'board_late_964_': (328914, 2), 'board_late_96c_': (328922, 37), 'board_late_991_': (328959, 5), 'board_late_99d_': (328971, 2), 'board_late_99f_': (328973, 5), 'board_late_9aa_': (328984, 2), 'board_late_9ae_': (328988, 10), 'board_late_9be_': (329004, 2), 'board_late_9c5_': (329011, 19), 'board_late_9de_': (329036, 5), 'board_late_9e3_': (329041, 7), 'board_late_9ea_': (329048, 3), 'board_late_9f1_': (329055, 7), 'board_late_9f8_': (329062, 8), 'board_late_a17_': (329093, 81), 'board_late_a6d_': (329179, 4), 'board_late_a7e_': (329196, 2), 'board_late_a82_': (329200, 3), 'board_late_a85_': (329203, 8), 'board_late_a8d_': (329211, 3), 'board_late_a94_': (329218, 7), 'board_late_aba_': (329256, 29), 'board_late_adc_': (329290, 4), 'board_late_ae5_': (329299, 8), 'board_late_aef_': (329309, 10), 'board_late_b01_': (329327, 8), 'board_late_b1b_': (329353, 8), 'board_late_b23_': (329361, 2), 'board_late_b2b_': (329369, 6), 'board_late_b36_': (329380, 3), 'board_late_b39_': (329383, 3), 'board_late_b3e_': (329388, 7), 'board_late_b48_': (329398, 7), 'board_late_b55_': (329411, 1), 'board_late_b5e_': (329420, 3), 'board_late_b61_': (329423, 7), 'board_late_b6a_': (329432, 5), 'board_late_b72_': (329440, 166), 'board_late_c1d_': (329611, 8), 'board_late_c3b_': (329641, 17), 'board_late_c4c_': (329658, 6), 'board_late_c56_': (329668, 2), 'board_late_c5e_': (329676, 23), 'board_late_c75_': (329699, 2), 'board_late_c79_': (329703, 6), 'board_late_c85_': (329715, 6), 'board_late_c95_': (329731, 8), 'board_late_ca3_': (329745, 6), 'board_late_cca_': (329784, 2), 'board_late_ce9_': (329815, 2), 'board_late_cf5_': (329827, 5), 'board_late_cfa_': (329832, 9), 'board_late_d09_': (329847, 3), 'board_late_d12_': (329856, 2), 'board_late_d18_': (329862, 2), 'board_late_d1a_': (329864, 11), 'board_late_d2b_': (329881, 13), 'board_late_d3e_': (329900, 173), 'board_late_field_a0c_': (329082, 2), 'board_late_field_ae0_': (329294, 5), 'board_late_field_b17_': (329349, 4), 'board_late_field_c81_': (329711, 4), 'board_late_field_b56_': (329412, 4), 'board_late_field_c2b_': (329625, 4), 'board_late_field_b45_': (329395, 3), 'board_late_field_c9f_': (329741, 4), 'board_late_field_cb7_': (329765, 5), 'board_late_field_cd6_': (329796, 5), 'board_late_field_a00_': (329070, 8), 'board_late_reuse_9a5_': (328979, 5), 'board_late_reuse_9ed_': (329051, 4), 'board_late_reuse_a90_': (329214, 4), 'board_late_reuse_a68_': (329174, 5), 'board_late_reuse_ad7_': (329285, 5), 'board_late_reuse_a9b_': (329225, 8), 'board_late_reuse_aa3_': (329233, 8), 'board_late_reuse_939_': (328871, 5), 'board_late_reuse_a08_': (329078, 4), 'board_late_reuse_aab_': (329241, 4), 'board_late_reuse_a0e_': (329084, 5), 'board_late_reuse_ab1_': (329247, 5), 'board_late_reuse_a13_': (329089, 4), 'board_late_reuse_ab6_': (329252, 4), 'board_late_reuse_aaf_': (329245, 2), 'board_late_reuse_92d_': (328859, 4), 'board_late_reuse_946_': (328884, 4), 'board_late_reuse_c18_': (329606, 5), 'board_late_reuse_c25_': (329619, 4), 'board_late_reuse_a71_': (329183, 8), 'board_late_reuse_b13_': (329345, 4), 'board_late_reuse_c52_': (329664, 4)})
 LEAF_CODE_SLICES.update({'board_late_907_': ('update_board_rotation_', 4, 6, 244), 'board_late_90e_': ('update_board_rotation_', 11, 26, 244), 'board_late_91d_': ('update_board_rotation_', 29, 37, 244), 'board_late_925_': ('update_board_rotation_', 43, 51, 244), 'board_late_931_': ('update_board_rotation_', 63, 71, 244), 'board_late_93e_': ('update_board_rotation_', 81, 84, 244), 'board_late_941_': ('update_board_rotation_', 93, 98, 244), 'board_late_94a_': ('update_board_rotation_', 110, 118, 244), 'board_late_95c_': ('update_board_rotation_', 120, 128, 244), 'board_late_964_': ('update_board_rotation_', 137, 139, 244), 'board_late_96c_': ('update_board_rotation_', 139, 176, 244), 'board_late_991_': ('update_board_rotation_', 191, 196, 244), 'board_late_99d_': ('update_board_rotation_', 206, 208, 244), 'board_late_99f_': ('update_board_rotation_', 209, 214, 244), 'board_late_9aa_': ('update_board_rotation_', 219, 221, 244), 'board_late_9ae_': ('update_board_rotation_', 223, 233, 244), 'board_late_9be_': ('update_board_group_motion_', 4, 6, 1158), 'board_late_9c5_': ('update_board_group_motion_', 11, 30, 1158), 'board_late_9de_': ('update_board_group_motion_', 36, 41, 1158), 'board_late_9e3_': ('update_board_group_motion_', 43, 50, 1158), 'board_late_9ea_': ('update_board_group_motion_', 53, 56, 1158), 'board_late_9f1_': ('update_board_group_motion_', 62, 69, 1158), 'board_late_9f8_': ('update_board_group_motion_', 71, 79, 1158), 'board_late_a17_': ('update_board_group_motion_', 113, 194, 1158), 'board_late_a6d_': ('update_board_group_motion_', 199, 203, 1158), 'board_late_a7e_': ('update_board_group_motion_', 216, 218, 1158), 'board_late_a82_': ('update_board_group_motion_', 218, 221, 1158), 'board_late_a85_': ('update_board_group_motion_', 227, 235, 1158), 'board_late_a8d_': ('update_board_group_motion_', 238, 241, 1158), 'board_late_a94_': ('update_board_group_motion_', 247, 254, 1158), 'board_late_aba_': ('update_board_group_motion_', 301, 330, 1158), 'board_late_adc_': ('update_board_group_motion_', 335, 339, 1158), 'board_late_ae5_': ('update_board_group_motion_', 344, 352, 1158), 'board_late_aef_': ('update_board_group_motion_', 356, 366, 1158), 'board_late_b01_': ('update_board_group_motion_', 372, 380, 1158), 'board_late_b1b_': ('update_board_group_motion_', 392, 400, 1158), 'board_late_b23_': ('update_board_group_motion_', 404, 406, 1158), 'board_late_b2b_': ('update_board_group_motion_', 414, 420, 1158), 'board_late_b36_': ('update_board_group_motion_', 449, 452, 1158), 'board_late_b39_': ('update_board_group_motion_', 454, 457, 1158), 'board_late_b3e_': ('update_board_group_motion_', 460, 467, 1158), 'board_late_b48_': ('update_board_group_motion_', 467, 474, 1158), 'board_late_b55_': ('update_board_group_motion_', 480, 481, 1158), 'board_late_b5e_': ('update_board_group_motion_', 497, 500, 1158), 'board_late_b61_': ('update_board_group_motion_', 505, 512, 1158), 'board_late_b6a_': ('update_board_group_motion_', 512, 517, 1158), 'board_late_b72_': ('update_board_group_motion_', 517, 683, 1158), 'board_late_c1d_': ('update_board_group_motion_', 690, 698, 1158), 'board_late_c3b_': ('update_board_group_motion_', 703, 720, 1158), 'board_late_c4c_': ('update_board_group_motion_', 722, 728, 1158), 'board_late_c56_': ('update_board_group_motion_', 738, 740, 1158), 'board_late_c5e_': ('update_board_group_motion_', 740, 763, 1158), 'board_late_c75_': ('update_board_group_motion_', 768, 770, 1158), 'board_late_c79_': ('update_board_group_motion_', 772, 778, 1158), 'board_late_c85_': ('update_board_group_motion_', 789, 795, 1158), 'board_late_c95_': ('update_board_group_motion_', 806, 814, 1158), 'board_late_ca3_': ('update_board_group_motion_', 825, 831, 1158), 'board_late_cca_': ('update_board_group_motion_', 854, 856, 1158), 'board_late_ce9_': ('update_board_group_motion_', 880, 882, 1158), 'board_late_cf5_': ('update_board_group_motion_', 892, 897, 1158), 'board_late_cfa_': ('update_board_group_motion_', 899, 908, 1158), 'board_late_d09_': ('update_board_group_motion_', 914, 917, 1158), 'board_late_d12_': ('update_board_group_motion_', 930, 932, 1158), 'board_late_d18_': ('update_board_group_motion_', 932, 934, 1158), 'board_late_d1a_': ('update_board_group_motion_', 938, 949, 1158), 'board_late_d2b_': ('update_board_group_motion_', 955, 968, 1158), 'board_late_d3e_': ('update_board_group_motion_', 974, 1147, 1158), 'board_late_field_a0c_': ('late_add_wall_width_', 0, 2, 3), 'board_late_field_ae0_': ('late_read_sector_esi_', 0, 5, 6), 'board_late_field_b17_': ('late_read_phase_ecx_', 0, 4, 5), 'board_late_field_c81_': ('late_read_phase_ecx_', 0, 4, 5), 'board_late_field_b56_': ('late_save_player_sector_', 0, 4, 5), 'board_late_field_c2b_': ('late_read_player_ecx_', 0, 4, 5), 'board_late_field_b45_': ('late_group_row_size_', 0, 3, 4), 'board_late_field_c9f_': ('late_read_phase_ebx_', 0, 4, 5), 'board_late_field_cb7_': ('late_original_speed_negative_', 0, 5, 14), 'board_late_field_cd6_': ('late_original_speed_positive_', 0, 5, 15), 'board_late_field_a00_': ('late_fill_sector_width_', 0, 8, 9), 'board_late_reuse_9a5_': ('update_board_pulse_', 140, 145, 166), 'board_late_reuse_9ed_': ('update_board_pulse_', 15, 19, 166), 'board_late_reuse_a90_': ('update_board_pulse_', 15, 19, 166), 'board_late_reuse_a68_': ('update_board_pulse_', 140, 145, 166), 'board_late_reuse_ad7_': ('update_board_pulse_', 140, 145, 166), 'board_late_reuse_a9b_': ('update_board_pulse_walls_', 26, 34, 99), 'board_late_reuse_aa3_': ('update_board_pulse_walls_', 39, 47, 99), 'board_late_reuse_939_': ('pulse_read_first_wall_', 0, 5, 6), 'board_late_reuse_a08_': ('pulse_store_first_wall_', 0, 4, 5), 'board_late_reuse_aab_': ('pulse_store_first_wall_', 0, 4, 5), 'board_late_reuse_a0e_': ('pulse_read_first_wall_', 0, 5, 6), 'board_late_reuse_ab1_': ('pulse_read_first_wall_', 0, 5, 6), 'board_late_reuse_a13_': ('pulse_store_wall_end_', 0, 4, 5), 'board_late_reuse_ab6_': ('pulse_store_wall_end_', 0, 4, 5), 'board_late_reuse_aaf_': ('pulse_wall_end_', 0, 2, 3), 'board_late_reuse_92d_': ('move_store_wall_start_', 0, 4, 5), 'board_late_reuse_946_': ('move_store_wall_stop_', 0, 4, 5), 'board_late_reuse_c18_': ('move_read_player_eax_', 0, 5, 6), 'board_late_reuse_c25_': ('move_store_player_', 0, 4, 5), 'board_late_reuse_a71_': ('hinge_initialize_idle_cursor_', 0, 8, 9), 'board_late_reuse_b13_': ('hinge_advance_pass_', 0, 4, 5), 'board_late_reuse_c52_': ('hinge_store_idle_cursor_', 0, 4, 5)})
 
@@ -30016,49 +30000,6 @@ def _cli_main():
                             code_bindings=code_bindings)
     print(f'PASS: {args.symbol} all {size} bytes and {len(bindings)} LE pointer targets match')
 
-# Caller-cleaned field operations: private RETs remain guarded and unlinked.
-LEAVES.update({
-    'pushmove_frame_166_': (497219, 4),
-    'pushmove_frame_15b_': (497208, 4),
-    'pushmove_frame_17c_': (497241, 4),
-    'pushmove_frame_138_': (497173, 4),
-    'pushmove_frame_3cd_': (497834, 4),
-    'pushmove_frame_3c_': (496921, 4),
-    'pushmove_frame_32e_': (497675, 4),
-    'pushmove_frame_59_': (496950, 5),
-    'pushmove_frame_1c7_': (497316, 5),
-    'pushmove_frame_22c_': (497417, 5),
-    'pushmove_frame_40_': (496925, 4),
-    'pushmove_frame_14a_': (497191, 4),
-    'pushmove_frame_1b8_': (497301, 4),
-    'pushmove_frame_153_': (497200, 4),
-    'pushmove_frame_1e3_': (497344, 4),
-    'pushmove_frame_231_': (497422, 4),
-    'pushmove_frame_246_': (497443, 4),
-    'pushmove_frame_1d2_': (497327, 4),
-    'pushmove_frame_1e7_': (497348, 4),
-    'pushmove_frame_235_': (497426, 4),
-    'pushmove_frame_24a_': (497447, 4),
-    'pushmove_body_12_': (496879, 16),
-    'pushmove_body_34_': (496913, 8),
-    'pushmove_body_79_': (496982, 32),
-    'pushmove_body_ab_': (497032, 5),
-    'pushmove_body_c0_': (497053, 120),
-    'pushmove_body_13c_': (497177, 14),
-    'pushmove_body_14e_': (497195, 5),
-    'pushmove_body_157_': (497204, 4),
-    'pushmove_body_15f_': (497212, 7),
-    'pushmove_body_16a_': (497223, 18),
-    'pushmove_body_180_': (497245, 56),
-    'pushmove_body_1bc_': (497305, 11),
-    'pushmove_body_1cc_': (497321, 6),
-    'pushmove_body_1d6_': (497331, 13),
-    'pushmove_body_1eb_': (497352, 65),
-    'pushmove_body_239_': (497430, 13),
-    'pushmove_body_24e_': (497451, 224),
-    'pushmove_body_332_': (497679, 155),
-    'pushmove_body_3d1_': (497838, 22),
-})
 LEAF_CODE_SLICES.update({
     'pushmove_frame_166_': ('stack_read_dx_', 0, 4, 5),
     'pushmove_frame_15b_': ('stack_read_dy_', 0, 4, 5),
@@ -30081,25 +30022,6 @@ LEAF_CODE_SLICES.update({
     'pushmove_frame_1e7_': ('stack_read_dx_dx_', 0, 4, 5),
     'pushmove_frame_235_': ('stack_read_dx_dx_', 0, 4, 5),
     'pushmove_frame_24a_': ('stack_read_dx_dx_', 0, 4, 5),
-    'pushmove_body_12_': ('pushmove_', 18, 34, 999),
-    'pushmove_body_34_': ('pushmove_', 52, 60, 999),
-    'pushmove_body_79_': ('pushmove_', 121, 153, 999),
-    'pushmove_body_ab_': ('pushmove_', 171, 176, 999),
-    'pushmove_body_c0_': ('pushmove_', 192, 312, 999),
-    'pushmove_body_13c_': ('pushmove_', 316, 330, 999),
-    'pushmove_body_14e_': ('pushmove_', 334, 339, 999),
-    'pushmove_body_157_': ('pushmove_', 343, 347, 999),
-    'pushmove_body_15f_': ('pushmove_', 351, 358, 999),
-    'pushmove_body_16a_': ('pushmove_', 362, 380, 999),
-    'pushmove_body_180_': ('pushmove_', 384, 440, 999),
-    'pushmove_body_1bc_': ('pushmove_', 444, 455, 999),
-    'pushmove_body_1cc_': ('pushmove_', 460, 466, 999),
-    'pushmove_body_1d6_': ('pushmove_', 470, 483, 999),
-    'pushmove_body_1eb_': ('pushmove_', 491, 556, 999),
-    'pushmove_body_239_': ('pushmove_', 569, 582, 999),
-    'pushmove_body_24e_': ('pushmove_', 590, 814, 999),
-    'pushmove_body_332_': ('pushmove_', 818, 973, 999),
-    'pushmove_body_3d1_': ('pushmove_', 977, 999, 999),
 })
 LEAF_CONTEXT_SHA256.update({
     'stack_read_dx_': 'a036751ddb4957b0fbe689880f440af3ff82fa0dfdfe5a59fcb429ec923b147e',

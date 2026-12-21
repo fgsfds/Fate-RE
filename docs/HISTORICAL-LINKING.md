@@ -44,12 +44,12 @@ output basename stays fixed. The harness, storage and shared exits remain
 experimental. No game image or Python builder participates.
 
 The [shared-return trial](../experiments/conventional/README.md#compiler-generated-shared-returns)
-builds eleven source groups in one translation unit. WCC386 reproduces
-all fifteen cross-group returns, including a forward transfer, and keeps
-977 OMF references. This confirms that ordinary C returns can replace
-these temporary exit helpers once the intervening source is restored.
-The 13,851-byte unit is experimental and has no place in the default
-link yet.
+builds thirteen source groups in one translation unit. WCC386 reproduces
+all sixteen cross-group returns, including a forward transfer, and keeps
+1,015 OMF references. The `pushmove` return shares the last six bytes of
+`copytilepiece`. Watcom emits the 64-byte local stack release and a jump
+to the three register restores and `ret 16`. Missing intervening functions
+still change branch distances. This 15,186-byte unit remains experimental.
 
 A second [WMAKE trial](../experiments/conventional/README.md#watcom-100a-walls-and-ega-text)
 uses WCC386 10.0a and WLIB 10.5. The wall scans and EGA text retain all

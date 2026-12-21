@@ -95,4 +95,21 @@ class PushmoveSetupSections(unittest.TestCase):
                 setup.verified_context_tables(blob,rows)
 
 
+class WholeWallPush(unittest.TestCase):
+    def test_only_the_complete_object_supplies_production_bytes(self):
+        from verify_c_leaf import LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_RECORD_SHA256
+        from verify_c_suite import OBJECT_NAMES
+        from report_watcom_markers import PARTIAL_INLINE_CONTEXTS
+        from check_pushmove_frame import frame_controls
+        self.assertEqual([(k, v) for k, v in LEAVES.items() if 0x794dd <= v[0] < 0x798c4],
+                         [('pushmove_', (0x794dd, 999))])
+        self.assertEqual(OBJECT_NAMES['pushmove_'], 'pushmove')
+        self.assertNotIn('pushmove_', LEAF_CODE_SLICES)
+        self.assertNotIn('pushmove_', PARTIAL_INLINE_CONTEXTS)
+        self.assertIn('pushmove_', LEAF_CONTEXT_RECORD_SHA256)
+        self.assertFalse(set(OBJECT_NAMES.values()) & {'pusetup', 'puframe'})
+        self.assertEqual(len(setup.SECTIONS), 6)
+        self.assertEqual(sum(n for _, _, _, n in frame_controls()), 87)
+
+
 if __name__=='__main__':unittest.main()

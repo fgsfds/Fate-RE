@@ -169,7 +169,7 @@ OBJECT_NAMES['rebuild_view_angle_table_'] = 'viewang'
 OBJECT_NAMES['setview_'] = 'setview'
 OBJECT_NAMES['setaspect_'] = 'setview'
 OBJECT_NAMES['initksqrt_'] = 'sqrtinit'
-# pushmove ownership is registered through body/setup sections below.
+OBJECT_NAMES['pushmove_'] = 'pushmove'
 OBJECT_NAMES['copytilepiece_'] = 'tilecopy'
 OBJECT_NAMES['preparemirror_'] = 'prepmir'
 OBJECT_NAMES['load_art_files_'] = 'loadart'
@@ -7219,61 +7219,6 @@ OBJECT_NAMES.update({
     'menu_local52_38fec_': 'mnframe',
     'menu_local52_39006_': 'mnframe',
     'menu_local52_390a0_': 'mnframe',
-})
-
-
-OBJECT_NAMES.update({
-    'pushmove_setup_0_': 'pusetup',
-    'pushmove_setup_22_': 'pusetup',
-    'pushmove_setup_44_': 'pusetup',
-    'pushmove_setup_5e_': 'pusetup',
-    'pushmove_setup_99_': 'pusetup',
-    'pushmove_setup_b0_': 'pusetup',
-})
-
-
-
-OBJECT_NAMES.update({
-    'pushmove_frame_166_': 'puframe',
-    'pushmove_frame_15b_': 'puframe',
-    'pushmove_frame_17c_': 'puframe',
-    'pushmove_frame_138_': 'puframe',
-    'pushmove_frame_3cd_': 'puframe',
-    'pushmove_frame_3c_': 'puframe',
-    'pushmove_frame_32e_': 'puframe',
-    'pushmove_frame_59_': 'puframe',
-    'pushmove_frame_1c7_': 'puframe',
-    'pushmove_frame_22c_': 'puframe',
-    'pushmove_frame_40_': 'puframe',
-    'pushmove_frame_14a_': 'puframe',
-    'pushmove_frame_1b8_': 'puframe',
-    'pushmove_frame_153_': 'puframe',
-    'pushmove_frame_1e3_': 'puframe',
-    'pushmove_frame_231_': 'puframe',
-    'pushmove_frame_246_': 'puframe',
-    'pushmove_frame_1d2_': 'puframe',
-    'pushmove_frame_1e7_': 'puframe',
-    'pushmove_frame_235_': 'puframe',
-    'pushmove_frame_24a_': 'puframe',
-    'pushmove_body_12_': 'pushmove',
-    'pushmove_body_34_': 'pushmove',
-    'pushmove_body_79_': 'pushmove',
-    'pushmove_body_ab_': 'pushmove',
-    'pushmove_body_c0_': 'pushmove',
-    'pushmove_body_13c_': 'pushmove',
-    'pushmove_body_14e_': 'pushmove',
-    'pushmove_body_157_': 'pushmove',
-    'pushmove_body_15f_': 'pushmove',
-    'pushmove_body_16a_': 'pushmove',
-    'pushmove_body_180_': 'pushmove',
-    'pushmove_body_1bc_': 'pushmove',
-    'pushmove_body_1cc_': 'pushmove',
-    'pushmove_body_1d6_': 'pushmove',
-    'pushmove_body_1eb_': 'pushmove',
-    'pushmove_body_239_': 'pushmove',
-    'pushmove_body_24e_': 'pushmove',
-    'pushmove_body_332_': 'pushmove',
-    'pushmove_body_3d1_': 'pushmove',
 })
 
 OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_env_trigger_')),'benvmdl'))

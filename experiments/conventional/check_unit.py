@@ -17,16 +17,18 @@ GROUPS = {
     'loadart': ('loadtile_', 'allocatepermanenttile_', 'load_art_files_'),
     'clipline': ('clipinsideboxline_',),
     'scrncap': ('readpixel16_', 'screencapture_'),
+    'tilecopy': ('copytilepiece_',),
     'maskdraw': ('drawmaskwall_',),
     'ceilspr': ('ceilspritescan_', 'ceilspritehline_'),
+    'pushmove': ('pushmove_',),
     'rotpoint': ('rotatepoint_',),
     'palinit': ('initialize_color_lookup_', 'getclosestcol_'),
     'setbrigh': ('setbrightness_',),
     'fillpoly': ('fillpolygon_',),
 }
 
-CODE_SHA = 'a7a82ad1b54ada72968a75a7987adef6e8967f19c4db3a92b15dfbea21f59c22'
-FIXUPS_SHA = '87b6a136c39497b3489c07540c0619798694e4f59c783e8f2c8cfea341828ccf'
+CODE_SHA = '2c234472960ef9c68bd47a0b008c5ec798e1e77b8ff66991b5fff1b66106a97d'
+FIXUPS_SHA = '255917cc81d2e50e4bcd0f938f9645408a20059e4938c509989054758c14189d'
 ENGINE_SHA = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
 RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfastcolorlookup_',
            'draw_ega_text_': 'printext16_'}
@@ -46,7 +48,7 @@ class Trial:
     fixups_sha: str
 
 
-NATIVE = Trial('engunit', 'native.lib', GROUPS, 13851, 879, 98, 21, 15, CODE_SHA, FIXUPS_SHA)
+NATIVE = Trial('engunit', 'native.lib', GROUPS, 15186, 907, 108, 22, 16, CODE_SHA, FIXUPS_SHA)
 WALLS = Trial('wallunit', 'walls.lib',
               {'wcols100': ('wallscan_', 'maskwallscan_'), 'ega100': ('draw_ega_text_',)},
               6909, 371, 45, 7, 1,
@@ -88,6 +90,8 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
                         and field['stored'] == '00000000' and field['addend'] == 0
                         and field['frame'].get('name') == 'FLAT' and field['target'].get('external'),
                         f'{unit} return operand')
+                if unit == 'pushmove':
+                    require(field['target']['external'] == 'finish_wall_push_', 'Wall push external return')
                 if unit == 'fillpoly':
                     require(field['target']['external'] == 'finish_page_', 'Polygon external return')
                 if unit == 'ega100':
@@ -117,6 +121,10 @@ def check_historical(rekit, original, obj, exits):
                 require((jump['owner'], jump['owner_offset']) == ('clipinsideboxline_', 216)
                         and jump.get('stack_release_bytes') == jump.get('callee_cleanup_bytes') == 12,
                         'Point rotation must release 12 local bytes and 12 stack argument bytes')
+            if name == 'pushmove_':
+                require((jump['owner'], jump['owner_offset'], jump['site']) == ('copytilepiece_', 330, 995)
+                        and jump['return_bytes'] == '5d5f5ec21000' and jump['stack_release_bytes'] == 0
+                        and jump['callee_cleanup_bytes'] == 16, 'Wrong wall push epilogue')
             if name == 'fillpolygon_':
                 require(jump['owner'] == 'transmaskvline_' and jump['owner_offset'] == 406
                         and jump['return_bytes'] == '5d5f5e5a595bc3', 'Wrong polygon epilogue')

@@ -140,12 +140,53 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')})
         self.assertTrue({'spdsp', 'spfmat'} <= watch)
 
+    def test_declared_geometry_header_must_be_present_once(self):
+        headers = alt.wall_push().headers
+        include = '#include "bgeom.h"\n'
+        self.assertFalse(alt.needs_review(include + 'int x;', headers))
+        self.assertTrue(alt.needs_review(include))
+        for text in ('', '// ' + include, include * 2, '#include <bgeom.h>',
+                     '#include "other.h"', include + '#include ALIAS',
+                     include + '/* note */ __asm mov ax, 1', include + '#inclu\\\nde "extra.h"'):
+            with self.subTest(text=text):
+                self.assertTrue(alt.needs_review(text, headers))
+
+    def test_staged_declarations_are_pinned_and_report_exact_input_bytes(self):
+        from hashlib import sha256
+        module = alt.wall_push()
+        original = (alt.ROOT / 'src/engine/bgeom.h').read_bytes().replace(b'\r\n', b'\n')
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            stage = root / 'stage'
+            stage.mkdir()
+            source = root / 'wall_push.c'
+            header = root / 'bgeom.h'
+            header.write_bytes(original)
+            result = alt.header_digests(module, source, stage)
+            self.assertEqual(result, {'bgeom.h': sha256(original).hexdigest()})
+            self.assertEqual((stage / header.name).read_bytes(), original)
+            self.assertEqual(alt.header_digests(module, source, stage), result)
+            dos = original.replace(b'\n', b'\r\n')
+            header.write_bytes(dos)
+            self.assertEqual(alt.header_digests(module, source), {'bgeom.h': sha256(dos).hexdigest()})
+            with self.assertRaisesRegex(ValueError, 'Conflicting'):
+                alt.header_digests(module, source, stage)
+            header.write_bytes(original + b'#pragma aux unmeasured = "nop"\n')
+            with self.assertRaisesRegex(ValueError, 'Unexpected declaration'):
+                alt.header_digests(module, source)
+            header.write_bytes(original)
+            for names in (('missing.h',), ('../bgeom.h',), module.headers * 2):
+                with self.assertRaisesRegex(ValueError, 'Unreviewed or duplicate'):
+                    alt.header_digests(replace(module, headers=names), source)
+            self.assertEqual((stage / header.name).read_bytes(), original)
+
     def test_wall_push_replaces_the_complete_scan(self):
         module = alt.wall_push()
         self.assertEqual((module.raw, module.instructions, module.prefix), (0x794dd, 999, 0))
         self.assertEqual(module.regions, ((0, 999, 'pushmove_'),))
-        self.assertEqual(module.replaces, ('puframe.obj', 'pusetup.obj', 'pushmove.obj'))
-        self.assertEqual(len(module.prior), 46)
+        self.assertEqual(module.replaces, ('pushmove.obj',))
+        self.assertEqual(module.headers, ('bgeom.h',))
+        self.assertEqual(len(module.prior), 1)
         self.assertIn('finish_wall_push_', module.calls)
         self.assertIn('wat100a/pushmark.obj', alt.artifacts())
         self.assertIn(module, alt.MODULES)

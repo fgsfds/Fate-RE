@@ -223,7 +223,12 @@ def check_linked(module, blob, executable):
 
 def check(executable, obj, setup_object=None, frame_object=None):
     original = image(executable)
-    # Retained private context; production ownership is split into guarded slices.
+    # Exercise both complete compiler outputs against the same independent
+    # historical signature, including the unlinked shared-return operand.
+    from build_watcom100a import wall_push
+    module = wall_push()
+    check_generated(module, obj)
+    check_linked(module, obj, executable)
     raw, size = ENTRY + 0x25600, 999
     code, bindings = bind_leaf_details(
         obj, SYMBOL, DATA_OFFSETS, address=ENTRY, functions=FUNCTION_ADDRESSES,
@@ -251,10 +256,9 @@ def check(executable, obj, setup_object=None, frame_object=None):
         assert bytes(mixed)==restored, 'setup/body placement differs'
         restored=bytes(mixed)
     if frame_object is not None:
-        from verify_c_leaf import LEAVES
+        from check_pushmove_frame import frame_controls
         mixed=bytearray(restored)
-        for symbol,(raw_offset,length) in LEAVES.items():
-            if not symbol.startswith('pushmove_frame_'):continue
+        for symbol, _, raw_offset, length in frame_controls():
             address=raw_offset-0x25600
             code_bindings={}
             part,refs=bind_leaf_details(frame_object,symbol,DATA_OFFSETS,address=address,
@@ -304,11 +308,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing pushmove_')
-    parser.add_argument('--setup-object', type=Path, help='Guarded setup context for the mixed production path')
+    parser.add_argument('--setup-object', type=Path, help='Independent setup control object')
     parser.add_argument('--frame-object', type=Path, help='Caller-cleaned C frame contexts')
     args = parser.parse_args()
     size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes(),
                                      args.setup_object.read_bytes() if args.setup_object else None,
                                      args.frame_object.read_bytes() if args.frame_object else None)
     print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored wall-push/queue cases, six portal-vector cases per scope and two mutations')
-    print('Setup context: verified mixed path' if args.setup_object else 'Setup context: not supplied; retained-context diagnostic only')
+    print('Setup control agrees with complete function' if args.setup_object else 'Setup control not supplied')

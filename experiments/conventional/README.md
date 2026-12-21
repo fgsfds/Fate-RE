@@ -123,7 +123,7 @@ $d = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
 python experiments/conventional/check_unit.py $c $rekit --repeat $d
 ```
 
-Add `--controls <exact-build-dir>` to compare the eleven accepted split
+Add `--controls <exact-build-dir>` to compare the thirteen accepted split
 objects, or `--historical <path-to-ENGINE.OBJ>` to confirm the shared
 returns in the [pinned comparison object](../../docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects).
 Both checks can run together after compilation. The verifier checks the
@@ -133,13 +133,13 @@ A control archive with only a renamed public passed the segment and
 fixup comparisons but failed this layout check.
 Only differences within the new relative return operands are allowed
 when comparing split controls. The historical comparison checks the
-ten functions using these exits and allows the known two differing
+eleven functions using these exits and allows the known two differing
 bytes of the tile reader's debug string reference.
 
-WCC386 emitted 13,851 CODE bytes in 18 functions. All 879 absolute and
-98 relative fixups stayed in order. Six branches between functions were
+WCC386 emitted 15,186 CODE bytes in 20 functions. All 907 absolute and
+108 relative fixups stayed in order. Six branches between functions were
 already local to the split objects. Compiling the sources together turned
-another 15 external jumps into local ones, with no additional CODE bytes.
+another 16 external jumps into local ones, with no additional CODE bytes.
 
 | Caller | Jumps | Shared cleanup |
 | --- | ---: | --- |
@@ -147,6 +147,7 @@ another 15 external jumps into local ones, with no additional CODE bytes.
 | `readpixel16` | 1 | `transmaskvline_+0x197` |
 | `screencapture` | 1 | `ceilspritescan_+0xd6` |
 | `drawmaskwall` and `fillpolygon` | 2 | `transmaskvline_+0x196` |
+| `pushmove` | 1 | `copytilepiece_+0x14a` |
 | `rotatepoint` | 1 | `clipinsideboxline_+0xd8` |
 | `initialize_color_lookup` | 1 | `allocatepermanenttile_+0xb0` |
 | `getclosestcol` | 2 | `ceilscan_+0x64f` |
@@ -161,7 +162,13 @@ Watcom changed the three VGA mask sequences, shortening that function
 by nine bytes. The [byte fill header](../../src/engine/bufbyte.h)
 keeps the port declarations out of this translation unit.
 
-The PCX encoder jumps forward. The other fourteen jumps go backward.
+With `copytilepiece` before `pushmove`, an ordinary C return releases
+64 local bytes and jumps to the three register restores and `ret 16` in
+the tile copier. The return starts at offset 330 in both objects. The
+[verifier](check_unit.py) also checks the split object's external target,
+`finish_wall_push_`. A changed target fails even when CODE is unchanged.
+
+The PCX encoder jumps forward. The other fifteen jumps go backward.
 `FATE_ENGINE_UNIT` selects ordinary returns in this trial. WCC386
 generates the shared cleanups. The rotation exit releases 12 local
 bytes and three saved registers before `ret 12` discards the stack
@@ -171,7 +178,7 @@ typed prototype shortened the ceiling span by nine bytes. The brightness
 loop also needs its shift and byte indexing expressed separately.
 
 Two clean stages produced identical loose objects. The CODE digest was
-`a7a82ad1b54ada72968a75a7987adef6e8967f19c4db3a92b15dfbea21f59c22`.
+`2c234472960ef9c68bd47a0b008c5ec798e1e77b8ff66991b5fff1b66106a97d`.
 Missing intervening functions still change branch distances. The original
 public following `transmaskvline2_` also has a 32-byte switch table before
 its entry. Its eight CODE pointers target `initengine_`. Keep them outside

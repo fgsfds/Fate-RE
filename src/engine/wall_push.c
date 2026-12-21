@@ -3,34 +3,8 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Move an overlapping point away from nearby walls. See docs/BUILD-SOURCE-REFERENCES.md. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
+#include "bgeom.h"
 
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-extern sectortype sector[];
-extern walltype wall[];
 extern short clipsectorlist[], clipsectnum, sintable[];
 extern int clipinsidebox(long, long, short, long);
 extern long getceilzofslope(short, long, long);
@@ -46,6 +20,9 @@ extern long mulscale30(long, long);
 #pragma aux mulscale30 = "imul ebx" "shrd eax, edx,30" \
     parm nomemory [eax] [ebx] modify exact [eax edx];
 
+#ifdef FATE_ENGINE_UNIT
+int pushmove(long *x, long *y, long *z, short *sectnum,
+#else
 /* This separate compilation jumps to the register restore in copytilepiece.
  * The caller receives the status in EAX. The jump consumes that value
  * and never returns to this function. */
@@ -55,6 +32,7 @@ extern void release_push_frame(void);
 #pragma aux release_push_frame = "add esp,40h" modify exact [];
 
 void pushmove(long *x, long *y, long *z, short *sectnum,
+#endif
              long walldist, long ceildist, long flordist, char cliptype)
 {
     sectortype *sec, *sec2;
@@ -92,8 +70,10 @@ void pushmove(long *x, long *y, long *z, short *sectnum,
                 {
                     j = 0;
                     if (wal->nextsector < 0) j = 1;
-                    if ((cliptype == 0) && (wal->cstat&1)) j = 1;
-                    if ((cliptype == 1) && (wal->cstat&64)) j = 1;
+                    /* Preserve the short mask result before promotion.
+                     * Only the comparison with one widens the clip type. */
+                    if ((cliptype == 0) && (long)(short)(wal->cstat&1)) j = 1;
+                    if (((long)cliptype == 1) && (long)(short)(wal->cstat&64)) j = 1;
                     if (j == 0)
                     {
                         sec2 = &sector[wal->nextsector];
@@ -115,12 +95,12 @@ void pushmove(long *x, long *y, long *z, short *sectnum,
 
                         daz = getflorzofslope(clipsectorlist[clipsectcnt], dax, day);
                         daz2 = getflorzofslope(wal->nextsector, dax, day);
-                        if ((daz2 < daz-(1<<8)) && ((sec2->floorstat&1) == 0))
+                        if ((daz2 < daz-(1<<8)) && ((long)(short)(sec2->floorstat&1) == 0))
                             if (*z >= daz2-(flordist-1)) j = 1;
 
                         daz = getceilzofslope(clipsectorlist[clipsectcnt], dax, day);
                         daz2 = getceilzofslope(wal->nextsector, dax, day);
-                        if ((daz2 > daz+(1<<8)) && ((sec2->ceilingstat&1) == 0))
+                        if ((daz2 > daz+(1<<8)) && ((long)(short)(sec2->ceilingstat&1) == 0))
                             if (*z <= daz2+(ceildist-1)) j = 1;
                     }
                     if (j != 0)
@@ -159,6 +139,10 @@ void pushmove(long *x, long *y, long *z, short *sectnum,
 
     result = bad;
 done:
+#ifdef FATE_ENGINE_UNIT
+    return result;
+#else
     release_push_frame();
     finish_wall_push(result);
+#endif
 }

@@ -551,9 +551,9 @@ before repeating a matrix.
   `work/clip-complete-next/`.
 - **Slope tile lock/board Y:** C uses DH instead of an immediate store, or
   adds a move before EDI. Recover immediate store and EAX-indexed Y load into EDI.
-- **`pushmove`:** whole model changes reseeding, swaps ESP+0x38/+0x34 queue
-  roles, calls Q30 instead of inline wide arithmetic and loses shared return.
-  Preserve real queue lifetimes. `work/pushmove-live-prefix-next/REPORT.md`.
+- [Wall separation](../src/engine/wall_push.c) now matches with both compilers.
+  Preserve the mask promotions and the early Q30 helpers. The grouped
+  engine also needs `copytilepiece` to share the 16-byte argument cleanup.
 
 ## Actors and movement
 

@@ -1,4 +1,4 @@
-"""Verify private and placed caller-cleaned pushmove C field operations."""
+"""Compare private frame controls with the complete pushmove implementation."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -10,7 +10,7 @@ from unicorn.x86_const import (
     UC_X86_REG_EFLAGS, UC_X86_REG_EIP,
 )
 from verify_c_leaf import (
-    LEAVES, LEAF_CODE_SLICES, DATA_OFFSETS, FUNCTION_ADDRESSES,
+    LEAF_CODE_SLICES, DATA_OFFSETS, FUNCTION_ADDRESSES,
     bind_leaf_details, verify_leaf_relocations,
 )
 from le_fixups import read_le_fixups
@@ -102,6 +102,14 @@ def run(code, symbol, address, queue_index, normal=False):
                 queue_index_word=queue_index, guarded_frame_sha256=checksum(guarded))
 
 
+def frame_controls():
+    """The suffix gives the offset within the full function, in hex."""
+    for name, (public, start, end, _) in LEAF_CODE_SLICES.items():
+        if name.startswith('pushmove_frame_'):
+            offset = int(name.split('_')[2], 16)
+            yield name, public, ENTRY + 0x25600 + offset, end - start
+
+
 def check(executable, obj):
     assert checksum(executable)==TARGET_SHA256
     pointers=read_le_fixups(executable)['pointers']
@@ -112,9 +120,7 @@ def check(executable, obj):
         probes=INDEX_PROBES if public=='stack_read_queue_index_' else INDEX_PROBES[:1]
         for index in probes:
             run(code,public,PRIVATE,index,normal=True);normal+=1
-    for symbol,(offset,size) in LEAVES.items():
-        if not symbol.startswith('pushmove_frame_'):continue
-        public,_,_,_=LEAF_CODE_SLICES[symbol]
+    for symbol,public,offset,size in frame_controls():
         address=offset-0x25600;codes={}
         body,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=address,
                                    functions=FUNCTION_ADDRESSES,code_bindings=codes)

@@ -371,7 +371,7 @@ engine/sectorofwall sectwall
 engine/rebuild_view_angle_table viewang
 engine/setview setview
 engine/cansee vizporta
-engine/pushmove pushmove
+engine/wall_push pushmove
 engine/draw_screen_text scrntxt
 engine/draw_ega_text egatext
 engine/rotatesprite rotspr

@@ -224,7 +224,13 @@ line, three successive hits, sector fallback and slopes. Collision-line
 tests cover all 1,105 instructions in 218 cases. A further case runs
 the pair together in an empty sector and checks the queue on return.
 
-The twenty-first 10.0a module builds [wall separation](../src/engine/wall_push.c).
+The twenty-first 10.0a module builds [wall separation](../src/engine/wall_push.c)
+from the same source as the bundled compiler. Both use the packed
+[geometry declarations](../src/engine/bgeom.h). The optional stage copies
+this header only after checking its reviewed contents with line endings
+normalized. The build report records the exact file digest. A change to
+the staged inputs invalidates the report. Any additional includes require
+review, including how to measure inline helpers in headers.
 The [object and execution checks](../tools/check_pushmove.py) compare the
 first 995 unlinked bytes and 28 symbolic records to ENGINE.OBJ. The separate
 module has a final external reference for the shared return. Its bound

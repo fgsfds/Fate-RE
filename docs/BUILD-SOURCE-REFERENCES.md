@@ -711,6 +711,13 @@ restore at the end of `copytilepiece`. The declaration uses `void`
 because that jump never returns to the C body. Callers receive the
 signed status and the restore removes four stack arguments.
 
+Both Watcom 10.5 and 10.0a generate the same 999 bytes and named OMF
+operands under `/4r /s /or /bt=dos`. Widen the masked wall and parallax
+flags through `short` before testing the result as `long`. The comparison
+of the byte collision mode with zero stays narrow. Widen the comparison
+with one. Without these promotions, 10.5 emits 965 bytes, including
+byte tests and a different arrangement of stack locals.
+
 The original `pushmove_` in the ENGINE.OBJ identified above has 20 data
 references and eight calls. The instruction bytes through the final jump
 opcode and the ordered records match after normalizing external indices

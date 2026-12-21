@@ -35,6 +35,7 @@ class Module:
     inline_ranges: tuple = ()
     following: tuple = ()
     dense_counts: tuple = ()
+    headers: tuple = ()
 
     @property
     def switch_tables(self):
@@ -200,7 +201,7 @@ def wall_push():
     calls = ('clipinsidebox_', 'getflorzofslope_', 'getceilzofslope_', 'getangle_',
              'updatesector_', 'finish_wall_push_')
     return Module(Unit('engine/wall_push', 'push100'), 'pushmove_', 999, 0, data,
-                  'check_pushmove', calls, marker_name='pushmark')
+                  'check_pushmove', calls, marker_name='pushmark', headers=('bgeom.h',))
 
 
 def clip_lines():
@@ -476,7 +477,32 @@ def measure_inline(module, stage):
                 inline_offsets=[list(pair) for pair in spans], inline_invocations=calls, inline_bytes=count)
 
 
-def needs_review(text):
+# Only declaration-only headers belong here. A header with an inline
+# helper would need its own instrumented copy for the marker compilation.
+DECLARATIONS = {'bgeom.h': '10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44'}
+
+
+def header_digests(module, source, stage=None):
+    """Check adjacent headers before copying them into a flat DOS stage."""
+    hashes = {}
+    for name in module.headers:
+        if name not in DECLARATIONS or name in hashes:
+            raise ValueError(f'Unreviewed or duplicate header: {name}')
+        data = (source.parent / name).read_bytes()
+        if sha256(data.replace(b'\r\n', b'\n')).hexdigest() != DECLARATIONS[name]:
+            raise ValueError(f'Unexpected declaration header: {name}')
+        if stage is not None:
+            path = stage / name
+            if path.exists():
+                if path.read_bytes() != data:
+                    raise ValueError(f'Conflicting header: {name}')
+            else:
+                path.write_bytes(data)
+        hashes[name] = sha256(data).hexdigest()
+    return hashes
+
+
+def needs_review(text, headers=()):
     """Ignore comment text while checking for includes and unmeasured assembly."""
     def without_comment(match):
         value = match.group()
@@ -485,7 +511,10 @@ def needs_review(text):
         return value
 
     code = TOKENS.sub(without_comment, text.replace('\\\n', ''))
-    return bool(re.search(r'^\s*#\s*include|\b_*(?:asm|emit)\b', code, re.I | re.M))
+    literal = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"([a-z0-9_]+\.h)"[ \t]*$', re.M)
+    if tuple(literal.findall(code)) != headers or any(h not in DECLARATIONS for h in headers):
+        return True
+    return bool(re.search(r'^\s*#\s*include|\b_*(?:asm|emit)\b', literal.sub('', code), re.I | re.M))
 
 
 def compile_modules(kit, stage, modules=MODULES):
@@ -500,13 +529,15 @@ def compile_modules(kit, stage, modules=MODULES):
         shutil.copyfile(source, staged)
         text = staged.read_text(encoding='ascii')
         marked, count = instrument(text)
-        if bool(count) != bool(module.marker) or needs_review(text):
+        if bool(count) != bool(module.marker) or needs_review(text, module.headers):
             raise ValueError(f'Review {source} dependencies or inline instructions')
         if module.marker:
             (stage / module.marker.filename).write_text(marked, encoding='ascii')
             units.append(module.marker)
         rows[module.name] = dict(source=source.relative_to(ROOT).as_posix(), source_sha256=digest(staged),
                                  command=unit.command)
+        if module.headers:
+            rows[module.name]['headers'] = header_digests(module, source, stage)
     if len({unit.name for unit in units}) != len(units):
         raise ValueError('Duplicate historical object name')
     run_compiler_batch(stage, units, TOOLS / 'inputs/dosbox/DOSBox.exe')
@@ -578,6 +609,7 @@ def inventory_modules(build):
         row = report['modules'][m.name]
         source = ROOT / 'src' / (m.unit.source + '.c')
         if (row['source_sha256'] != digest(source) or row['source'] != source.relative_to(ROOT).as_posix()
+                or row.get('headers', {}) != header_digests(m, source)
                 or row['command'] != m.unit.command or row['object_sha256'] != digest(out / m.name)):
             raise ValueError(f'Stale 10.0a module: {m.name}')
         audit = measure_inline(m, out)

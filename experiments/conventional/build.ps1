@@ -103,6 +103,8 @@ if ($Target -eq 'native') {
         'src/engine/initialize_color_lookup.c' = 'palinit.c'
         'src/engine/setbrightness.c' = 'setbrigh.c'
         'src/engine/fillpolygon.c' = 'fillpoly.c'
+        'src/engine/copytilepiece.c' = 'tilecopy.c'
+        'src/engine/wall_push.c' = 'pushmove.c'
         'experiments/conventional/engunit.c' = 'engunit.c'
     }
 }

@@ -74,8 +74,15 @@ class PlacedMarkerMeasurements(unittest.TestCase):
 
 
 class GuardedPartialInline(unittest.TestCase):
-    public = "pushmove_"
-    binding = "pushmove_"
+    public = "partial_test_"
+    binding = public
+
+    def setUp(self):
+        import report_watcom_markers as markers
+        self.enterContext(patch.object(markers, 'PARTIAL_INLINE_CONTEXTS', frozenset({self.public})))
+        from verify_c_leaf import FUNCTION_ADDRESSES
+        self.enterContext(patch.dict(FUNCTION_ADDRESSES, {self.public: 0x53edd}))
+
     def context(self):
         from test_match_objects import record
         code=bytes.fromhex('b80100000040c3')
