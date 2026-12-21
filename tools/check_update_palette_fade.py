@@ -47,8 +47,10 @@ def exercise(entry, body, restore, previous, mode, ticks=(100, 90)):
         def call(m):
             m.record(name, m.register(argument))
             changed = {'eax': 0xbeef, 'edx': 0xfeed}
+            if name == 'wait':
+                changed.update(ecx=0, edx=0x3da)
             if name == 'write':
-                changed['ecx'] = 0xcafe
+                changed.update(ecx=0, edx=0x3c9, esi=m.register('esi') + 768)
             return changed
         return call
 

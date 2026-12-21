@@ -22,4 +22,5 @@ fate/saveio.h
 fate/seqctx.h
 fate/sndslot.h
 fate/terminal.h
+fate/vgapal.h
 runtime/rtstream.h

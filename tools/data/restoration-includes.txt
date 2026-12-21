@@ -15,6 +15,7 @@ network/ipxctx ipxctx
 network/serialin serialin
 fate/draw_small_tile_text drawsml
 fate/run_palette_fade fadeloop
+fate/wait_vertical_retrace waitret
 fate/palette_fade_start palstart
 fate/palette_fade_in_entry fadeinen
 fate/command_line_help cmdhelp

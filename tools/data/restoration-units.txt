@@ -488,7 +488,7 @@ fate/teleport_sprite telepspr
 fate/restore_board_actor_sprites boardact /4r /s /bt=dos
 fate/sprite_blast blast /4r /s /or /bt=dos /fpi87
 fate/update_palette_fade fadeupd
-fate/write_vga_palette vgapal /4r /s /or /os /bt=dos
+fate/write_vga_palette vgapal /4r /s /or /os /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/run_recorded_session playrec /3r /s /or /bt=dos
 fate/sprite_view sprview
 fate/synchronize_network_players netrsync
@@ -499,7 +499,6 @@ fate/find_spawn_position spawnpos
 fate/resolve_teleport_destination telepdst
 fate/sectors_share_portal sectport /4r /s /bt=dos
 fate/lookup_record_value lookup
-fate/wait_vertical_retrace waitret
 engine/code_entry_helpers codehelp
 runtime/audio_driver_commands audcmds
 runtime/graphics_planar_scan planar2

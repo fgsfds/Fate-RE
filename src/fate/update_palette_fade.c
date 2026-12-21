@@ -1,4 +1,6 @@
 /* Advance palette fades and flash timers, then display the current palette. */
+#include "vgapal.h"
+
 extern long fade_level, qsetmode;
 extern volatile long totalclock;
 extern long palette_fade_up, palette_fade_down, palette_fade_step, palette_fade_last_tick;
@@ -7,10 +9,6 @@ extern unsigned char palette_tint_a[], palette_tint_b[], palette_tint_c[], brigh
 
 extern void scale_fade_palette(long);
 #pragma aux scale_fade_palette parm [eax] modify exact [eax edx];
-extern void wait_vertical_retrace(long);
-#pragma aux wait_vertical_retrace parm [ecx] modify exact [eax edx];
-extern void write_vga_palette(unsigned char *);
-#pragma aux write_vga_palette parm [esi] modify exact [eax ecx edx];
 
 /* All exits share the register restore at the end of the fade table builder. */
 extern void palette_fade_shared_return(void);

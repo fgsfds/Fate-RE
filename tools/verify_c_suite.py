@@ -38,7 +38,7 @@ OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dos
 OBJECT_NAMES.update({
     'prepare_planar_write_': 'planwr',
     'write_plane_tail_mask_': 'planpt',
-    'write_vga_palette_': 'vgapal',
+    'wait_vertical_retrace_': 'vgapal', 'write_vga_palette_': 'vgapal',
     'actor_common_mode_two_four_1735b_': 'actcomm',
     'actor_common_mode_one_four_1860e_': 'actcomm',
 })
@@ -156,7 +156,6 @@ OBJECT_NAMES.update({symbol: 'menuhook' for symbol in DISABLED_MENU_HOOKS})
 OBJECT_NAMES.update({symbol: 'raspatch' for symbol in RASTER_SETUP})
 OBJECT_NAMES.update({'deletespritesect_': 'sprlists', 'deletespritestat_': 'sprlists'})
 OBJECT_NAMES['initspritelists_'] = 'initspr'
-OBJECT_NAMES['wait_vertical_retrace_'] = 'waitret'
 OBJECT_NAMES['nsqrt_'] = 'nsqrt'
 SPRITE_INSERTION = ('insertsprite_', 'insertspritesect_', 'insertspritestat_')
 OBJECT_NAMES.update({symbol: 'insert' for symbol in SPRITE_INSERTION})
@@ -4693,6 +4692,7 @@ GROUPS = {
     'ceilspr': (1157, ('ceilspritescan_', 'ceilspritehline_')),
     'reclook': (212, ('remove_listed_sprite_', 'lookup_record_value_', 'lookup_type_index_')),
     'slopes': (425, ('alignceilslope_', 'alignflorslope_')),
+    'vgapal': (50, ('wait_vertical_retrace_', 'write_vga_palette_')),
     'editor16': (3516, ('drawline256_', 'drawline16_', 'qsetmode640350_',
                        'qsetmode640480_', 'clear2dscreen_', 'draw2dgrid_')),
 }

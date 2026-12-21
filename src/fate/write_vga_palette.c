@@ -1,19 +1,28 @@
-/* Upload 256 RGB triples to the VGA DAC. The port and string I/O instructions
-   retain the original register contract. */
-/* The conservative clobbers keep the port and count loads in original order. */
-extern unsigned zero_palette_index(unsigned value);
-#pragma aux zero_palette_index = "" parm [eax] value [eax] modify exact [edx];
-extern void output_palette_index(unsigned value, unsigned port);
-#pragma aux output_palette_index = "out dx,al" parm [eax] [edx] modify exact [ecx];
-extern void write_rgb(unsigned char *source, unsigned port);
-/* E2 F8 loops back over the six bytes of RGB port output. */
-#pragma aux write_rgb = "mov cx,100h" "lodsb" "out dx,al" "lodsb" "out dx,al" "lodsb" "out dx,al" "db 0e2h,0f8h" "cld" parm [esi] [edx] modify exact [eax ecx edx esi];
+/* Load the DAC from interleaved red, green and blue bytes. */
+#include "vgapal.h"
+#ifdef FATE_DOS_SHORT_NAMES
+#include "waitret.c"
+#else
+#include "wait_vertical_retrace.c"
+#endif
 
-void write_vga_palette(unsigned char *source);
-#pragma aux write_vga_palette parm [esi] modify exact [eax ecx edx esi];
+extern unsigned zero_palette_index(unsigned);
+#pragma aux zero_palette_index = "" parm [eax] value [eax] modify exact [edx];
+extern unsigned outp(unsigned, unsigned);
+#pragma intrinsic(outp)
+
+/* LOOP uses all of ECX. The preceding retrace wait cleared the high word. */
+extern void write_rgb(unsigned char *, unsigned);
+#pragma aux write_rgb = \
+    "mov cx,100h" \
+    "rgb: lodsb" "out dx,al" \
+    "lodsb" "out dx,al" \
+    "lodsb" "out dx,al" \
+    "loop rgb" "cld" parm [esi] [edx] modify exact [eax ecx edx esi];
+
 void write_vga_palette(unsigned char *source)
 {
     unsigned index = zero_palette_index(0);
-    output_palette_index(index, 0x3c8);
+    outp(0x3c8, index);
     write_rgb(source, 0x3c9);
 }
