@@ -733,21 +733,8 @@ engine/drawalls_wall_lower bunchlow
 engine/drawalls_wall_one_way bunchone
 engine/drawalls_wall_tail bunchtal
 engine/vertical_range zrange
-engine/getzrange_face_sprite zrangefs
-engine/clipmove_entry clipent
-engine/clipmove_projection clipproj
-engine/clipmove_store clipstr
-engine/clipmove_sector clipsect
-engine/getcliplines_entry gclentry
-engine/getcliplines_facing gclface
+engine/clip_lines cliplins
 engine/getcliplines_portal gclport
-engine/getcliplines_wall_lines gclwline
-engine/getcliplines_sprite_gates gclsprit
-engine/getcliplines_wall_sprite gclwsprt
-engine/getcliplines_wall_sprite_lines gclwslin
-engine/getcliplines_floor_sprite_entry gclflent
-engine/getcliplines_floor_quad gclquad
-engine/getcliplines_floor_perimeter gclqedge
 engine/neartag tagnear
 engine/neartag_sprite_gates ntagsprt
 engine/hitscan hitmasks /4r /s /or /bt=dos /dHIT_MASKS

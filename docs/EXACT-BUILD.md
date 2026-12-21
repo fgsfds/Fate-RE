@@ -211,7 +211,7 @@ limits, hit indices and stack. The reference executes the shared return.
 The generated object must reach that return with the correct saved
 registers and caller address from either placement.
 
-The twentieth 10.0a module compiles [movement and collision lines](../src/engine/clip_lines.c)
+The twentieth 10.0a module and the default build compile [movement and collision lines](../src/engine/clip_lines.c)
 together. The [object check](../tools/check_clip_lines.py) compares all
 4,814 unlinked bytes and the ordered symbolic records for 125 data references
 and 26 calls with the historical object. The first call resolves to the
@@ -227,8 +227,8 @@ the pair together in an empty sector and checks the queue on return.
 
 The twenty-first 10.0a module builds [wall separation](../src/engine/wall_push.c)
 from the same source as the bundled compiler. Both use the packed
-[geometry declarations](../src/engine/bgeom.h). Sector scanning, vertical
-collision and tagged search use that header and the shared
+[geometry declarations](../src/engine/bgeom.h). Sector scanning, movement,
+vertical collision and tagged search use that header and the shared
 [sprite declarations](../src/engine/bsprite.h). The optional stage checks
 each reviewed header with line endings normalized before copying it.
 The build report records each exact file digest. A change to

@@ -695,7 +695,12 @@ outside the editor. Only an open portal receives the ceiling query.
 The caller reads the low word of the full-width `raytrace` result and
 accumulates the prior wall projection one axis at a time.
 
-Watcom 10.0a emits both functions consecutively in 4,814 bytes. The
+Watcom 10.5 and 10.0a both emit the two functions in 4,814 bytes.
+The full-width first-hit comparison `(long)cnt == BOX_TRACES` matters
+for register allocation. Leaving it narrow changes the saved coordinate
+pointer and 153 bytes of the caller under 10.5. Widen the wall and
+sector mask results, keeping the sprite flags in their existing long.
+The
 [signature check](../tools/check_clip_lines.py) uses the `clipmove_` public
 in ENGINE.OBJ with SHA-256
 `42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561`.

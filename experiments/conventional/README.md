@@ -88,6 +88,14 @@ constant made the archive and replay byte-identical.
 
 ## Incremental checks
 
+WCC386 copies DOS file times into its OMF dependency comments.
+Two copies of the movement sources produced identical CODE and fixups
+but different timestamps in all five dependency records. The staging
+script now sets the `.c` and `.h` copies to noon local time on
+2000-01-01. This is a reproducibility setting. The checkout and compiler
+outputs keep their own times. Incremental edits in the stage still
+trigger WMAKE normally.
+
 After a clean build, advancing just `slpsqrt.h` in the same DOS stage
 rebuilt `slphgt.obj` and `state.obj`, regenerated `engine.lib` and relinked
 all three images. The other six objects stayed untouched. Each image
@@ -105,8 +113,8 @@ unequal payloads. Compare the linked images separately.
 ## Compiler-generated shared returns
 
 The stage checks DOS name collisions and every quoted local include
-in the copied C and header files before starting DOSBox. For `native` and
-`walls` it also checks that the WMAKE prerequisites for the combined
+in the copied C and header files before starting DOSBox. For `native`,
+`movement` and `walls` it also checks that the WMAKE prerequisites for the combined
 object list the exact set of staged sources. A new include needs an explicit DOS name and a
 prerequisite even if the normal restoration build already copies it.
 
@@ -184,6 +192,37 @@ public following `transmaskvline2_` also has a 32-byte switch table before
 its entry. Its eight CODE pointers target `initengine_`. Keep them outside
 the preceding 1,129-byte routine. The next step is to recover the missing
 sources in order. This experiment earns no additional restoration credit.
+
+### Movement and height queries
+
+The `movement` target compiles [one ordered unit](moveunit.c) and
+archives it as `movement.lib`. It uses the bundled WCC386 10.5 by
+default. Pass `-Watcom100a` for the second compiler. WMAKE and WLIB
+stay at 10.5. The commands below use both versions.
+
+```powershell
+$old = 'C:\WATCOM100A'
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target movement
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target movement -Watcom100a $old
+python experiments/conventional/check_unit.py $a $rekit --movement --repeat $b
+```
+
+The two compilers produced four identical `moveunit.obj` files across
+two independent source copies. The SHA-256 was
+`48ece8a90359f950f75a148adf4079d1c2595924ce50e7ad464a701c9d229e9e`.
+WLIB still records a member timestamp, so raw libraries can differ.
+Each object has 7,780 CODE bytes, 162 absolute DATA
+references and 29 relative calls. Both `getcliplines` and `getzrange`
+jump to `clipmove_+867`. The last six bytes of `clipmove` restore three
+registers and return with 24 bytes of argument cleanup.
+
+Use `--controls <exact-build-dir>` to compare the bundled `cliplins.obj`
+and `zrange.obj`. Only the final jump operand changes. The compiler
+emits `add esp,136` before it and resolves the jump within the combined
+unit. The split object must refer to `clipmove_return_`. The optional
+`--historical <ENGINE.OBJ>` comparison checks the same return owner,
+offset and instructions in the original object. Intervening functions
+still affect the distance of the jump. This experiment stops at WLIB.
 
 ### Watcom 10.0a walls and EGA text
 

@@ -353,6 +353,14 @@ def check_generated(module, blob):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    memory = image(parser.parse_args().executable.read_bytes())
+    parser.add_argument('object', type=Path, nargs='?')
+    args = parser.parse_args()
+    memory = image(args.executable.read_bytes())
     slide.exercise(slide.ENTRY, memory[slide.ENTRY:ENTRY + SIZE])
     exercise(ENTRY, memory[ENTRY:ENTRY + SIZE], memory[RESTORE:RESTORE + 6])
+    if args.object:
+        from build_watcom100a import clip_lines
+        module = clip_lines()
+        blob = args.object.read_bytes()
+        check_generated(module, blob)
+        assert module.bind(blob, loaded=True)[0] == memory[slide.ENTRY:ENTRY + SIZE]

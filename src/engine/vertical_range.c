@@ -18,6 +18,7 @@ extern long clipinsideboxline(long, long, long, long, long, long, long);
 extern long klabs(long);
 #pragma aux klabs = "test eax,eax" "jns pos" "neg eax" "pos:" parm nomemory [eax];
 
+#ifndef FATE_MOVEMENT_UNIT
 /* The sine table supplies a signed word, extended at the call site. */
 extern long mulscale14(short, long);
 #pragma aux mulscale14 = "imul ebx" "shrd eax,edx,14" \
@@ -39,6 +40,7 @@ extern void clipmove_return(void);
 extern void release_query_frame(void);
 #pragma aux release_query_frame = "add esp, 136" modify exact [];
 #pragma aux clipmove_return aborts modify exact [];
+#endif
 
 void getzrange(long x, long y, long z, short sectnum,
                long *ceilz, long *ceilhit, long *florz, long *florhit,
@@ -234,6 +236,10 @@ void getzrange(long x, long y, long z, short sectnum,
         }
     }
 done:
+#ifdef FATE_MOVEMENT_UNIT
+    return;
+#else
     release_query_frame();
     clipmove_return();
+#endif
 }

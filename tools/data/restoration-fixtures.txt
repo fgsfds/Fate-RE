@@ -305,20 +305,20 @@ check_getzrange_wall_sprite --exe {exe} --output {build}/getzrange_wall_sprite-b
 check_getzrange_floor_sprite --exe {exe} --output {build}/getzrange_floor_sprite-behavior.json | zrange
 check_getzrange_floor_quad --exe {exe} --output {build}/getzrange_floor_quad-behavior.json | zrange
 check_getzrange_sprite_finish --exe {exe} --output {build}/getzrange_sprite_finish-behavior.json | zrange
-check_clipmove_entry --exe {exe} --output {build}/clipmove_entry-behavior.json | clipent
-check_clipmove_projection --exe {exe} --output {build}/clipmove_projection-behavior.json | clipproj
-check_clipmove_finish --exe {exe} --output {build}/clipmove_finish-behavior.json | clipstr clipsect
-check_clip_lines {exe} | clipent clipproj clipstr clipsect gclentry gclface gclport gclwline gclsprit gclwsprt gclwslin gclflent gclquad gclqedge zrangefs
-check_getcliplines_entry --exe {exe} --output {build}/getcliplines_entry-behavior.json | gclentry
-check_getcliplines_facing --exe {exe} --output {build}/getcliplines_facing-behavior.json | gclface
-check_getcliplines_portal --exe {exe} --output {build}/getcliplines_portal-behavior.json | gclport
-check_getcliplines_wall_lines --exe {exe} --output {build}/getcliplines_wall_lines-behavior.json | gclwline
-check_getcliplines_sprite_gates --exe {exe} --output {build}/getcliplines_sprite_gates-behavior.json | gclsprit gclwline zrangefs
-check_getcliplines_wall_sprite --exe {exe} --output {build}/getcliplines_wall_sprite-behavior.json | gclwsprt gclsprit zrangefs
-check_getcliplines_wall_sprite_lines --exe {exe} --output {build}/getcliplines_wall_sprite_lines-behavior.json | gclwslin gclwline
-check_getcliplines_floor_sprite_entry --exe {exe} --output {build}/getcliplines_floor_sprite_entry-behavior.json | gclflent
-check_getcliplines_floor_quad --exe {exe} --output {build}/getcliplines_floor_quad-behavior.json | gclquad
-check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_floor_perimeter-behavior.json | gclqedge gclquad gclwline
+check_clipmove_entry --exe {exe} --output {build}/clipmove_entry-behavior.json | cliplins
+check_clipmove_projection --exe {exe} --output {build}/clipmove_projection-behavior.json | cliplins
+check_clipmove_finish --exe {exe} --output {build}/clipmove_finish-behavior.json | cliplins
+check_clip_lines {exe} {build}/cliplins.obj | cliplins
+check_getcliplines_entry --exe {exe} --output {build}/getcliplines_entry-behavior.json | cliplins
+check_getcliplines_facing --exe {exe} --output {build}/getcliplines_facing-behavior.json | cliplins
+check_getcliplines_portal --exe {exe} --output {build}/getcliplines_portal-behavior.json | cliplins
+check_getcliplines_wall_lines --exe {exe} --output {build}/getcliplines_wall_lines-behavior.json | cliplins
+check_getcliplines_sprite_gates --exe {exe} --output {build}/getcliplines_sprite_gates-behavior.json | cliplins
+check_getcliplines_wall_sprite --exe {exe} --output {build}/getcliplines_wall_sprite-behavior.json | cliplins
+check_getcliplines_wall_sprite_lines --exe {exe} --output {build}/getcliplines_wall_sprite_lines-behavior.json | cliplins
+check_getcliplines_floor_sprite_entry --exe {exe} --output {build}/getcliplines_floor_sprite_entry-behavior.json | cliplins
+check_getcliplines_floor_quad --exe {exe} --output {build}/getcliplines_floor_quad-behavior.json | cliplins
+check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_floor_perimeter-behavior.json | cliplins
 check_neartag {exe} {build}/tagnear.obj | tagnear linterc
 check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | tagnear
 check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | tagnear

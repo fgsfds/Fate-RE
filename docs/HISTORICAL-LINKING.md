@@ -56,7 +56,15 @@ uses WCC386 10.0a and WLIB 10.5. The wall scans and EGA text retain all
 416 symbolic references after the compiler shares the original wall
 return. Two clean builds agreed on the full 6,909-byte CODE segment.
 The distance of the final jump still depends on the missing intervening
-source. Neither trial changes the default link.
+source.
+
+The [movement trial](../experiments/conventional/README.md#movement-and-height-queries)
+uses WMAKE and WLIB 10.5 with either WCC386 version. Each produced
+the same 7,780 CODE bytes and 191 ordered OMF fields. Both the collision
+line generator and the height query jump to the sliding routine's
+six-byte return. The separate height query needs an explicit stack
+release and external exit. When compiled together WCC386 supplies both.
+These trials leave the exact build in place.
 
 ### Build rules and source boundaries
 

@@ -202,12 +202,13 @@ class HistoricalModules(unittest.TestCase):
             '_clipx1', '_clipx2', '_clipy1', '_clipy2', '_hitwalls', '_clipobjectval', '_numsectors'})
         self.assertEqual(DATA_OFFSETS['_hitwalls'], DATA_OFFSETS['_clip_trace_hits'])
         self.assertEqual(set(module.calls), set(historical.CALLS) | {'raytrace_', 'keepaway_', 'inside_'})
-        self.assertEqual(set(module.replaces), {
-            'getcliplines.bin', 'gclentry.obj', 'gclface.obj', 'gclflent.obj', 'gclport.obj',
-            'gclqedge.obj', 'gclquad.obj', 'gclsprit.obj', 'gclwline.obj', 'gclwslin.obj',
-            'gclwsprt.obj', 'zrangefs.obj', 'clipmove.bin', 'clipent.obj', 'clipproj.obj',
-            'clipstr.obj', 'clipsect.obj'})
-        self.assertEqual(len(module.prior), 501)
+        self.assertEqual(module.prior, {module.raw: 'cliplins.obj', module.raw + 873: 'cliplins.obj'})
+        self.assertEqual(module.headers, ('bgeom.h', 'bsprite.h'))
+        from verify_c_suite import GROUPS, OBJECT_NAMES
+        self.assertEqual(GROUPS['cliplins'], (4814, ('clipmove_', 'getcliplines_')))
+        self.assertEqual([k for k, v in OBJECT_NAMES.items() if v == 'gclport'],
+                         ['automap_sprite_material_shared_5ae47_'])
+        self.assertNotIn('zrangefs', OBJECT_NAMES.values())
         self.assertIn('wat100a/linemark.obj', alt.artifacts())
         self.assertIn(module, alt.MODULES)
 

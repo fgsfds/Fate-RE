@@ -49,6 +49,11 @@ class Trial:
 
 
 NATIVE = Trial('engunit', 'native.lib', GROUPS, 15186, 907, 108, 22, 16, CODE_SHA, FIXUPS_SHA)
+MOVEMENT = Trial('moveunit', 'movement.lib',
+                 {'cliplins': ('clipmove_', 'getcliplines_'), 'zrange': ('getzrange_',)},
+                 7780, 162, 29, 2, 1,
+                 '69c58edc85fb20f75367a88d2a24c5b180100801e84603c3e0da3cb18ca1ce93',
+                 'e92be32e12cfee822db1162a8e59d3426c24869c84ecead20c89ea4f66ab9190')
 WALLS = Trial('wallunit', 'walls.lib',
               {'wcols100': ('wallscan_', 'maskwallscan_'), 'ega100': ('draw_ega_text_',)},
               6909, 371, 45, 7, 1,
@@ -90,6 +95,8 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
                         and field['stored'] == '00000000' and field['addend'] == 0
                         and field['frame'].get('name') == 'FLAT' and field['target'].get('external'),
                         f'{unit} return operand')
+                if unit == 'zrange':
+                    require(field['target']['external'] == 'clipmove_return_', 'Height query external return')
                 if unit == 'pushmove':
                     require(field['target']['external'] == 'finish_wall_push_', 'Wall push external return')
                 if unit == 'fillpoly':
@@ -121,6 +128,10 @@ def check_historical(rekit, original, obj, exits):
                 require((jump['owner'], jump['owner_offset']) == ('clipinsideboxline_', 216)
                         and jump.get('stack_release_bytes') == jump.get('callee_cleanup_bytes') == 12,
                         'Point rotation must release 12 local bytes and 12 stack argument bytes')
+            if name == 'getzrange_':
+                require((jump['owner'], jump['owner_offset'], jump['site']) == ('clipmove_', 867, 2962)
+                        and jump['return_bytes'] == '5d5f5ec21800' and jump['stack_release_bytes'] == 0
+                        and jump['callee_cleanup_bytes'] == 24, 'Wrong height query epilogue')
             if name == 'pushmove_':
                 require((jump['owner'], jump['owner_offset'], jump['site']) == ('copytilepiece_', 330, 995)
                         and jump['return_bytes'] == '5d5f5ec21000' and jump['stack_release_bytes'] == 0
@@ -167,6 +178,9 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE):
             require(jump['immediate_width'] == 4, 'Unexpected branch width')
             exits[jump['next_site'] - 4] = (source, owner, jump['target_public']['delta'])
     require(len(jumps) == trial.jumps and len(exits) == trial.exits, 'Unexpected cross-public jumps')
+    if trial == MOVEMENT:
+        require([(j['next_site'], j['target_public']['delta']) for j in jumps] == [(4814, 867), (7780, 867)]
+                and exits == {7776: ('getzrange_', 'clipmove_', 867)}, 'Wrong movement return sites')
     if controls:
         check_controls(rekit, obj, controls, fields, exits, trial)
     if historical:
@@ -179,12 +193,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
-    parser.add_argument('--walls', action='store_true', help='Check the 10.0a walls stage')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--movement', action='store_true', help='Check the shared movement and height query return')
+    mode.add_argument('--walls', action='store_true', help='Check the 10.0a walls stage')
     parser.add_argument('--controls', type=Path, help='Split objects directory (wat100a for --walls)')
     parser.add_argument('--historical', type=Path, help='Original October 1995 ENGINE.OBJ')
     parser.add_argument('--repeat', type=Path, help='A second clean stage for the same target')
     args = parser.parse_args()
-    trial = WALLS if args.walls else NATIVE
+    trial = MOVEMENT if args.movement else WALLS if args.walls else NATIVE
     result = check(args.stage, args.rekit, args.controls, args.historical, trial=trial)
     if args.repeat:
         first, second = [p / (trial.unit + '.obj') for p in (args.stage, args.repeat)]

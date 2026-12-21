@@ -24,6 +24,13 @@ engine : engine.lib .SYMBOLIC
 # Compile the shared-return trial independently of the three link targets.
 native : native.lib .SYMBOLIC
 
+movement : movement.lib .SYMBOLIC
+
+moveunit.obj : moveunit.c bgeom.h bsprite.h cliplins.c zrange.c
+
+movement.lib : moveunit.obj
+    $(AR) movement.lib /n /b +moveunit.obj
+
 # This stage uses the 10.0a compiler for the whole translation unit.
 walls : walls.lib .SYMBOLIC
 

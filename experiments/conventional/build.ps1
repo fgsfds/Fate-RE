@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement')]
     [string]$Target = 'all',
     [string]$Watcom100a
 )
@@ -10,12 +10,13 @@ $ErrorActionPreference = 'Stop'
 $unit = switch ($Target) {
     'native' { 'engunit' }
     'walls'  { 'wallunit' }
+    'movement' { 'moveunit' }
 }
 if ($Target -eq 'walls' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw 'The walls target needs -Watcom100a with the DOS compiler kit.'
 }
-if ($Target -ne 'walls' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls target accepts -Watcom100a.'
+if ($Target -notin 'walls', 'movement' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls and movement targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -57,7 +58,7 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
         $bundled[$Matches[2]] = $Matches[1]
     }
 }
-if ($Target -eq 'walls') {
+if ($Watcom100a) {
     $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
         ConvertFrom-Json
     foreach ($path in 'binb/wcc386.exe', 'bin/w32run.exe', 'bin/dos4gw.exe') {
@@ -108,6 +109,15 @@ if ($Target -eq 'native') {
         'experiments/conventional/engunit.c' = 'engunit.c'
     }
 }
+if ($Target -eq 'movement') {
+    $sources = @{
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'src/engine/clip_lines.c' = 'cliplins.c'
+        'src/engine/vertical_range.c' = 'zrange.c'
+        'experiments/conventional/moveunit.c' = 'moveunit.c'
+    }
+}
 if ($Target -eq 'walls') {
     $sources = @{
         'src/engine/wall_columns.c' = 'wcols.c'
@@ -129,7 +139,11 @@ foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay
 # Check literal local includes at every depth in this flat stage. Read only
 # the copies DOS sees. Do this before starting the emulator.
 $files = Get-ChildItem -LiteralPath $stage -File | Where-Object { $_.Extension -in '.c', '.h' }
+# WCC386 records local DOS file times in OMF dependency comments.
+# Normalize only these fresh source copies. Incremental edits keep their times.
+$sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 foreach ($file in $files) {
+    $file.LastWriteTime = $sourceTime
     foreach ($line in Get-Content -LiteralPath $file.FullName) {
         if ($line -match '^\s*#\s*include\s*"([^"]+)"' -and $Matches[1] -notin $files.Name) {
             throw "$($file.Name) includes missing staged file $($Matches[1])"
@@ -214,6 +228,7 @@ $required = switch ($Target) {
     'engine'  { 'engine.lib' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
+    'movement' { 'movement.lib', 'moveunit.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
 foreach ($name in $required) {

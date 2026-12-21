@@ -3,48 +3,9 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Move a point while sliding along clip lines. See docs/BUILD-SOURCE-REFERENCES.md. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
+#include "bgeom.h"
+#include "bsprite.h"
 
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-typedef struct
-{
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    char pal, clipdist, filler;
-    unsigned char xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum;
-    short ang, owner, xvel, yvel, zvel;
-    short lotag, hitag, extra;
-} spritetype;
-
-extern sectortype sector[];
-extern walltype wall[];
-extern spritetype sprite[];
 extern short clipsectorlist[], headspritesect[], nextspritesect[];
 extern short tilesizx[], tilesizy[], sintable[];
 extern long picanm[];
@@ -155,7 +116,8 @@ long clipmove(long *x, long *y, long *z, short *sectnum,
             xvect = ((goalx-intx)<<14);
             yvect = ((goaly-inty)<<14);
 
-            if (cnt == BOX_TRACES) retval = clipobjectval[hitwall];
+            /* Keep the first-hit test at full register width. */
+            if ((long)cnt == BOX_TRACES) retval = clipobjectval[hitwall];
             hitwalls[cnt] = hitwall;
         }
         cnt--;
@@ -176,7 +138,7 @@ long clipmove(long *x, long *y, long *z, short *sectnum,
     for(j=numsectors-1;j>=0;j--)
         if (inside(*x,*y,j) == 1)
         {
-            if (sector[j].ceilingstat&2)
+            if ((long)(sector[j].ceilingstat & 2))
                 templong2 = (getceilzofslope((short)j,*x,*y)-(*z));
             else
                 templong2 = (sector[j].ceilingz-(*z));
@@ -188,7 +150,7 @@ long clipmove(long *x, long *y, long *z, short *sectnum,
             }
             else
             {
-                if (sector[j].floorstat&2)
+                if ((long)(sector[j].floorstat & 2))
                     templong2 = ((*z)-getflorzofslope((short)j,*x,*y));
                 else
                     templong2 = ((*z)-sector[j].floorz);
@@ -256,8 +218,9 @@ void getcliplines(long x, long y, long z, long goalx, long goaly,
 
             clipyou = 0;
             if (wal->nextsector < 0) clipyou = 1;
-            if ((cliptype == 0) && (wal->cstat&1)) clipyou = 1;
-            if ((cliptype == 1) && (wal->cstat&64)) clipyou = 1;
+            /* As in getzrange, widen the mask result and the mode check for one. */
+            if ((cliptype == 0) && (long)(wal->cstat & 1)) clipyou = 1;
+            if (((long)cliptype == 1) && (long)(wal->cstat & 64)) clipyou = 1;
             /* The October code tests the floor even for a blocked wall.
              * The ceiling query only runs while the portal remains open. */
             sec2 = &sector[wal->nextsector];
@@ -269,14 +232,14 @@ void getcliplines(long x, long y, long z, long goalx, long goaly,
                 daz2 = getflorzofslope(wal->nextsector,dax,day);
 
                 if (daz2 < daz-(1<<8))
-                    if ((sec2->floorstat&1) == 0)
+                    if ((long)(sec2->floorstat & 1) == 0)
                         if (z >= daz2-(flordist-1)) clipyou = 1;
                 if (clipyou == 0)
                 {
                     daz = getceilzofslope(clipsectorlist[clipsectcnt],dax,day);
                     daz2 = getceilzofslope(wal->nextsector,dax,day);
                     if (daz2 > daz+(1<<8))
-                        if ((sec2->ceilingstat&1) == 0)
+                        if ((long)(sec2->ceilingstat & 1) == 0)
                             if (z <= daz2+(ceildist-1)) clipyou = 1;
                 }
             }
@@ -313,7 +276,7 @@ void getcliplines(long x, long y, long z, long goalx, long goaly,
         {
             spr = &sprite[j];
             cstat = spr->cstat;
-            if (!(((cliptype == 0) && (cstat&1)) || ((cliptype == 1) && (cstat&256))))
+            if (!(((cliptype == 0) && (cstat&1)) || (((long)cliptype == 1) && (cstat&256))))
                 continue;
             x1 = spr->x; y1 = spr->y;
             switch(cstat&48)

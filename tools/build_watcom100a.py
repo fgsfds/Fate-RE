@@ -214,7 +214,7 @@ def clip_lines():
              'getceilzofslope_', 'addclipline_', 'clipinsideboxline_')
     return Module(Unit('engine/clip_lines', 'lines100'), 'clipmove_', 4814, 0, data,
                   'check_clip_lines', calls, marker_name='linemark',
-                  following=((873, 'getcliplines_'),))
+                  following=((873, 'getcliplines_'),), headers=('bgeom.h', 'bsprite.h'))
 
 
 def vertical_range():
