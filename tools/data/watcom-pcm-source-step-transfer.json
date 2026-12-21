@@ -1,0 +1,2806 @@
+{
+  "bytes": 3896,
+  "previous_inline": 1808,
+  "transferred_ranges": [
+    [
+      18,
+      24
+    ],
+    [
+      62,
+      68
+    ],
+    [
+      104,
+      110
+    ],
+    [
+      112,
+      119
+    ],
+    [
+      154,
+      160
+    ],
+    [
+      162,
+      169
+    ],
+    [
+      199,
+      205
+    ],
+    [
+      246,
+      252
+    ],
+    [
+      291,
+      297
+    ],
+    [
+      299,
+      306
+    ],
+    [
+      344,
+      350
+    ],
+    [
+      352,
+      359
+    ],
+    [
+      391,
+      397
+    ],
+    [
+      399,
+      406
+    ],
+    [
+      449,
+      455
+    ],
+    [
+      457,
+      464
+    ],
+    [
+      498,
+      504
+    ],
+    [
+      506,
+      513
+    ],
+    [
+      558,
+      564
+    ],
+    [
+      566,
+      573
+    ],
+    [
+      611,
+      617
+    ],
+    [
+      619,
+      626
+    ],
+    [
+      675,
+      681
+    ],
+    [
+      683,
+      690
+    ],
+    [
+      730,
+      736
+    ],
+    [
+      738,
+      745
+    ],
+    [
+      796,
+      802
+    ],
+    [
+      804,
+      811
+    ],
+    [
+      850,
+      856
+    ],
+    [
+      906,
+      912
+    ],
+    [
+      960,
+      966
+    ],
+    [
+      968,
+      975
+    ],
+    [
+      1022,
+      1028
+    ],
+    [
+      1030,
+      1037
+    ],
+    [
+      1096,
+      1102
+    ],
+    [
+      1172,
+      1178
+    ],
+    [
+      1246,
+      1252
+    ],
+    [
+      1254,
+      1261
+    ],
+    [
+      1328,
+      1334
+    ],
+    [
+      1336,
+      1343
+    ],
+    [
+      1387,
+      1393
+    ],
+    [
+      1395,
+      1402
+    ],
+    [
+      1457,
+      1463
+    ],
+    [
+      1465,
+      1472
+    ],
+    [
+      1518,
+      1524
+    ],
+    [
+      1526,
+      1533
+    ],
+    [
+      1590,
+      1596
+    ],
+    [
+      1598,
+      1605
+    ],
+    [
+      1667,
+      1673
+    ],
+    [
+      1675,
+      1682
+    ],
+    [
+      1755,
+      1761
+    ],
+    [
+      1763,
+      1770
+    ],
+    [
+      1834,
+      1840
+    ],
+    [
+      1842,
+      1849
+    ],
+    [
+      1924,
+      1930
+    ],
+    [
+      1932,
+      1939
+    ],
+    [
+      1966,
+      1972
+    ],
+    [
+      2010,
+      2016
+    ],
+    [
+      2052,
+      2058
+    ],
+    [
+      2060,
+      2067
+    ],
+    [
+      2102,
+      2108
+    ],
+    [
+      2110,
+      2117
+    ],
+    [
+      2147,
+      2153
+    ],
+    [
+      2194,
+      2200
+    ],
+    [
+      2239,
+      2245
+    ],
+    [
+      2247,
+      2254
+    ],
+    [
+      2292,
+      2298
+    ],
+    [
+      2300,
+      2307
+    ],
+    [
+      2339,
+      2345
+    ],
+    [
+      2347,
+      2354
+    ],
+    [
+      2397,
+      2403
+    ],
+    [
+      2405,
+      2412
+    ],
+    [
+      2446,
+      2452
+    ],
+    [
+      2454,
+      2461
+    ],
+    [
+      2506,
+      2512
+    ],
+    [
+      2514,
+      2521
+    ],
+    [
+      2559,
+      2565
+    ],
+    [
+      2567,
+      2574
+    ],
+    [
+      2623,
+      2629
+    ],
+    [
+      2631,
+      2638
+    ],
+    [
+      2678,
+      2684
+    ],
+    [
+      2686,
+      2693
+    ],
+    [
+      2744,
+      2750
+    ],
+    [
+      2752,
+      2759
+    ],
+    [
+      2798,
+      2804
+    ],
+    [
+      2854,
+      2860
+    ],
+    [
+      2908,
+      2914
+    ],
+    [
+      2916,
+      2923
+    ],
+    [
+      2970,
+      2976
+    ],
+    [
+      2978,
+      2985
+    ],
+    [
+      3044,
+      3050
+    ],
+    [
+      3120,
+      3126
+    ],
+    [
+      3194,
+      3200
+    ],
+    [
+      3202,
+      3209
+    ],
+    [
+      3276,
+      3282
+    ],
+    [
+      3284,
+      3291
+    ],
+    [
+      3335,
+      3341
+    ],
+    [
+      3343,
+      3350
+    ],
+    [
+      3405,
+      3411
+    ],
+    [
+      3413,
+      3420
+    ],
+    [
+      3466,
+      3472
+    ],
+    [
+      3474,
+      3481
+    ],
+    [
+      3538,
+      3544
+    ],
+    [
+      3546,
+      3553
+    ],
+    [
+      3615,
+      3621
+    ],
+    [
+      3623,
+      3630
+    ],
+    [
+      3703,
+      3709
+    ],
+    [
+      3711,
+      3718
+    ],
+    [
+      3782,
+      3788
+    ],
+    [
+      3790,
+      3797
+    ],
+    [
+      3872,
+      3878
+    ],
+    [
+      3880,
+      3887
+    ]
+  ],
+  "inline_bytes": 1088,
+  "inline_offsets": [
+    [
+      10,
+      13
+    ],
+    [
+      24,
+      30
+    ],
+    [
+      49,
+      57
+    ],
+    [
+      68,
+      74
+    ],
+    [
+      94,
+      97
+    ],
+    [
+      102,
+      104
+    ],
+    [
+      110,
+      112
+    ],
+    [
+      139,
+      147
+    ],
+    [
+      152,
+      154
+    ],
+    [
+      160,
+      162
+    ],
+    [
+      188,
+      191
+    ],
+    [
+      205,
+      211
+    ],
+    [
+      230,
+      238
+    ],
+    [
+      252,
+      258
+    ],
+    [
+      278,
+      281
+    ],
+    [
+      289,
+      291
+    ],
+    [
+      297,
+      299
+    ],
+    [
+      326,
+      334
+    ],
+    [
+      342,
+      344
+    ],
+    [
+      350,
+      352
+    ],
+    [
+      381,
+      384
+    ],
+    [
+      389,
+      391
+    ],
+    [
+      397,
+      399
+    ],
+    [
+      428,
+      442
+    ],
+    [
+      447,
+      449
+    ],
+    [
+      455,
+      457
+    ],
+    [
+      488,
+      491
+    ],
+    [
+      496,
+      498
+    ],
+    [
+      504,
+      506
+    ],
+    [
+      537,
+      551
+    ],
+    [
+      556,
+      558
+    ],
+    [
+      564,
+      566
+    ],
+    [
+      595,
+      598
+    ],
+    [
+      609,
+      611
+    ],
+    [
+      617,
+      619
+    ],
+    [
+      648,
+      662
+    ],
+    [
+      673,
+      675
+    ],
+    [
+      681,
+      683
+    ],
+    [
+      714,
+      717
+    ],
+    [
+      728,
+      730
+    ],
+    [
+      736,
+      738
+    ],
+    [
+      769,
+      783
+    ],
+    [
+      794,
+      796
+    ],
+    [
+      802,
+      804
+    ],
+    [
+      833,
+      842
+    ],
+    [
+      856,
+      862
+    ],
+    [
+      881,
+      886
+    ],
+    [
+      889,
+      898
+    ],
+    [
+      912,
+      918
+    ],
+    [
+      941,
+      950
+    ],
+    [
+      958,
+      960
+    ],
+    [
+      966,
+      968
+    ],
+    [
+      995,
+      1000
+    ],
+    [
+      1003,
+      1012
+    ],
+    [
+      1020,
+      1022
+    ],
+    [
+      1028,
+      1030
+    ],
+    [
+      1056,
+      1058
+    ],
+    [
+      1061,
+      1070
+    ],
+    [
+      1078,
+      1087
+    ],
+    [
+      1102,
+      1108
+    ],
+    [
+      1127,
+      1134
+    ],
+    [
+      1137,
+      1146
+    ],
+    [
+      1154,
+      1163
+    ],
+    [
+      1178,
+      1184
+    ],
+    [
+      1204,
+      1206
+    ],
+    [
+      1209,
+      1218
+    ],
+    [
+      1226,
+      1235
+    ],
+    [
+      1244,
+      1246
+    ],
+    [
+      1252,
+      1254
+    ],
+    [
+      1281,
+      1288
+    ],
+    [
+      1291,
+      1300
+    ],
+    [
+      1308,
+      1317
+    ],
+    [
+      1326,
+      1328
+    ],
+    [
+      1334,
+      1336
+    ],
+    [
+      1368,
+      1377
+    ],
+    [
+      1385,
+      1387
+    ],
+    [
+      1393,
+      1395
+    ],
+    [
+      1424,
+      1435
+    ],
+    [
+      1438,
+      1447
+    ],
+    [
+      1455,
+      1457
+    ],
+    [
+      1463,
+      1465
+    ],
+    [
+      1499,
+      1508
+    ],
+    [
+      1516,
+      1518
+    ],
+    [
+      1524,
+      1526
+    ],
+    [
+      1557,
+      1568
+    ],
+    [
+      1571,
+      1580
+    ],
+    [
+      1588,
+      1590
+    ],
+    [
+      1596,
+      1598
+    ],
+    [
+      1630,
+      1639
+    ],
+    [
+      1647,
+      1656
+    ],
+    [
+      1665,
+      1667
+    ],
+    [
+      1673,
+      1675
+    ],
+    [
+      1704,
+      1715
+    ],
+    [
+      1718,
+      1727
+    ],
+    [
+      1735,
+      1744
+    ],
+    [
+      1753,
+      1755
+    ],
+    [
+      1761,
+      1763
+    ],
+    [
+      1797,
+      1806
+    ],
+    [
+      1814,
+      1823
+    ],
+    [
+      1832,
+      1834
+    ],
+    [
+      1840,
+      1842
+    ],
+    [
+      1873,
+      1884
+    ],
+    [
+      1887,
+      1896
+    ],
+    [
+      1904,
+      1913
+    ],
+    [
+      1922,
+      1924
+    ],
+    [
+      1930,
+      1932
+    ],
+    [
+      1958,
+      1961
+    ],
+    [
+      1972,
+      1978
+    ],
+    [
+      1997,
+      2005
+    ],
+    [
+      2016,
+      2022
+    ],
+    [
+      2042,
+      2045
+    ],
+    [
+      2050,
+      2052
+    ],
+    [
+      2058,
+      2060
+    ],
+    [
+      2087,
+      2095
+    ],
+    [
+      2100,
+      2102
+    ],
+    [
+      2108,
+      2110
+    ],
+    [
+      2136,
+      2139
+    ],
+    [
+      2153,
+      2159
+    ],
+    [
+      2178,
+      2186
+    ],
+    [
+      2200,
+      2206
+    ],
+    [
+      2226,
+      2229
+    ],
+    [
+      2237,
+      2239
+    ],
+    [
+      2245,
+      2247
+    ],
+    [
+      2274,
+      2282
+    ],
+    [
+      2290,
+      2292
+    ],
+    [
+      2298,
+      2300
+    ],
+    [
+      2329,
+      2332
+    ],
+    [
+      2337,
+      2339
+    ],
+    [
+      2345,
+      2347
+    ],
+    [
+      2376,
+      2390
+    ],
+    [
+      2395,
+      2397
+    ],
+    [
+      2403,
+      2405
+    ],
+    [
+      2436,
+      2439
+    ],
+    [
+      2444,
+      2446
+    ],
+    [
+      2452,
+      2454
+    ],
+    [
+      2485,
+      2499
+    ],
+    [
+      2504,
+      2506
+    ],
+    [
+      2512,
+      2514
+    ],
+    [
+      2543,
+      2546
+    ],
+    [
+      2557,
+      2559
+    ],
+    [
+      2565,
+      2567
+    ],
+    [
+      2596,
+      2610
+    ],
+    [
+      2621,
+      2623
+    ],
+    [
+      2629,
+      2631
+    ],
+    [
+      2662,
+      2665
+    ],
+    [
+      2676,
+      2678
+    ],
+    [
+      2684,
+      2686
+    ],
+    [
+      2717,
+      2731
+    ],
+    [
+      2742,
+      2744
+    ],
+    [
+      2750,
+      2752
+    ],
+    [
+      2781,
+      2790
+    ],
+    [
+      2804,
+      2810
+    ],
+    [
+      2829,
+      2834
+    ],
+    [
+      2837,
+      2846
+    ],
+    [
+      2860,
+      2866
+    ],
+    [
+      2889,
+      2898
+    ],
+    [
+      2906,
+      2908
+    ],
+    [
+      2914,
+      2916
+    ],
+    [
+      2943,
+      2948
+    ],
+    [
+      2951,
+      2960
+    ],
+    [
+      2968,
+      2970
+    ],
+    [
+      2976,
+      2978
+    ],
+    [
+      3004,
+      3006
+    ],
+    [
+      3009,
+      3018
+    ],
+    [
+      3026,
+      3035
+    ],
+    [
+      3050,
+      3056
+    ],
+    [
+      3075,
+      3082
+    ],
+    [
+      3085,
+      3094
+    ],
+    [
+      3102,
+      3111
+    ],
+    [
+      3126,
+      3132
+    ],
+    [
+      3152,
+      3154
+    ],
+    [
+      3157,
+      3166
+    ],
+    [
+      3174,
+      3183
+    ],
+    [
+      3192,
+      3194
+    ],
+    [
+      3200,
+      3202
+    ],
+    [
+      3229,
+      3236
+    ],
+    [
+      3239,
+      3248
+    ],
+    [
+      3256,
+      3265
+    ],
+    [
+      3274,
+      3276
+    ],
+    [
+      3282,
+      3284
+    ],
+    [
+      3316,
+      3325
+    ],
+    [
+      3333,
+      3335
+    ],
+    [
+      3341,
+      3343
+    ],
+    [
+      3372,
+      3383
+    ],
+    [
+      3386,
+      3395
+    ],
+    [
+      3403,
+      3405
+    ],
+    [
+      3411,
+      3413
+    ],
+    [
+      3447,
+      3456
+    ],
+    [
+      3464,
+      3466
+    ],
+    [
+      3472,
+      3474
+    ],
+    [
+      3505,
+      3516
+    ],
+    [
+      3519,
+      3528
+    ],
+    [
+      3536,
+      3538
+    ],
+    [
+      3544,
+      3546
+    ],
+    [
+      3578,
+      3587
+    ],
+    [
+      3595,
+      3604
+    ],
+    [
+      3613,
+      3615
+    ],
+    [
+      3621,
+      3623
+    ],
+    [
+      3652,
+      3663
+    ],
+    [
+      3666,
+      3675
+    ],
+    [
+      3683,
+      3692
+    ],
+    [
+      3701,
+      3703
+    ],
+    [
+      3709,
+      3711
+    ],
+    [
+      3745,
+      3754
+    ],
+    [
+      3762,
+      3771
+    ],
+    [
+      3780,
+      3782
+    ],
+    [
+      3788,
+      3790
+    ],
+    [
+      3821,
+      3832
+    ],
+    [
+      3835,
+      3844
+    ],
+    [
+      3852,
+      3861
+    ],
+    [
+      3870,
+      3872
+    ],
+    [
+      3878,
+      3880
+    ]
+  ],
+  "before_source_sha256": "c96a5ab3da098c2d02d4ce0fdf02c73a16579ac3cd05dcc30012345eb70b40c7",
+  "source_sha256": "65945bd874130dee26b7cf9686b71bd0609c016e686d29455ba6dd7518fe54bf",
+  "ordinary_object_sha256": "00cf4df18c0b88ff9112121e9db34baa56c90b0300cdc9f37f4d27092b84ad11",
+  "marker_object_sha256": "8a61da80f16fc040daebc8ca7d6c3ccb8f7500c02c1f7a3c875293460f6c1e20",
+  "baseline_marker_sha256": "9665dcb9caf6d258538f2a1a00389941fd1e261155fa1b3321674f9777f27d10",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "pcminput.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "3ac9f677a088a52d2baad41b818ffe4f0ebe723e5b4c100daaee64af63618c2d",
+  "baseline_report_sha256": "1cde6602b813508cfa0361a6abfb67e6f40fc4b34e021ce01440659d8fc0a47a",
+  "updated_report_sha256": "147700c2e2d24debe853748aff7124b3aba7a10b389f4c433defbf9956ac6b2e",
+  "publics": [
+    {
+      "symbol": "resample_mono_to_mono_signed_8_",
+      "offset": 0,
+      "raw_offset": 596513,
+      "bytes": 39,
+      "previous_inline": 15,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          10,
+          13
+        ],
+        [
+          24,
+          30
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_mono_unsigned_8_",
+      "offset": 39,
+      "raw_offset": 596552,
+      "bytes": 44,
+      "previous_inline": 20,
+      "inline_bytes": 14,
+      "inline_offsets": [
+        [
+          10,
+          18
+        ],
+        [
+          29,
+          35
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_mono_signed_16_",
+      "offset": 83,
+      "raw_offset": 596596,
+      "bytes": 45,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          11,
+          14
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          27,
+          29
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_mono_unsigned_16_",
+      "offset": 128,
+      "raw_offset": 596641,
+      "bytes": 50,
+      "previous_inline": 25,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          11,
+          19
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          32,
+          34
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_stereo_signed_8_",
+      "offset": 178,
+      "raw_offset": 596691,
+      "bytes": 42,
+      "previous_inline": 15,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          10,
+          13
+        ],
+        [
+          27,
+          33
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_stereo_unsigned_8_",
+      "offset": 220,
+      "raw_offset": 596733,
+      "bytes": 47,
+      "previous_inline": 20,
+      "inline_bytes": 14,
+      "inline_offsets": [
+        [
+          10,
+          18
+        ],
+        [
+          32,
+          38
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_stereo_signed_16_",
+      "offset": 267,
+      "raw_offset": 596780,
+      "bytes": 48,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          11,
+          14
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          30,
+          32
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_mono_to_stereo_unsigned_16_",
+      "offset": 315,
+      "raw_offset": 596828,
+      "bytes": 53,
+      "previous_inline": 25,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          11,
+          19
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          35,
+          37
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_mono_signed_8_",
+      "offset": 368,
+      "raw_offset": 596881,
+      "bytes": 47,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          13,
+          16
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          29,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_mono_unsigned_8_",
+      "offset": 415,
+      "raw_offset": 596928,
+      "bytes": 58,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          13,
+          27
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          40,
+          42
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_mono_signed_16_",
+      "offset": 473,
+      "raw_offset": 596986,
+      "bytes": 49,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          15,
+          18
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          31,
+          33
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_mono_unsigned_16_",
+      "offset": 522,
+      "raw_offset": 597035,
+      "bytes": 60,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          15,
+          29
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          42,
+          44
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_stereo_signed_8_",
+      "offset": 582,
+      "raw_offset": 597095,
+      "bytes": 53,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          13,
+          16
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          35,
+          37
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_stereo_unsigned_8_",
+      "offset": 635,
+      "raw_offset": 597148,
+      "bytes": 64,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          13,
+          27
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          46,
+          48
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_stereo_signed_16_",
+      "offset": 699,
+      "raw_offset": 597212,
+      "bytes": 55,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          15,
+          18
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          37,
+          39
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_stereo_to_stereo_unsigned_16_",
+      "offset": 754,
+      "raw_offset": 597267,
+      "bytes": 66,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          15,
+          29
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          48,
+          50
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_mono_signed_8_",
+      "offset": 820,
+      "raw_offset": 598257,
+      "bytes": 51,
+      "previous_inline": 21,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          13,
+          22
+        ],
+        [
+          36,
+          42
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_mono_unsigned_8_",
+      "offset": 871,
+      "raw_offset": 598308,
+      "bytes": 56,
+      "previous_inline": 26,
+      "inline_bytes": 20,
+      "inline_offsets": [
+        [
+          10,
+          15
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          41,
+          47
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_mono_signed_16_",
+      "offset": 927,
+      "raw_offset": 598364,
+      "bytes": 57,
+      "previous_inline": 26,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          14,
+          23
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          39,
+          41
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_mono_unsigned_16_",
+      "offset": 984,
+      "raw_offset": 598421,
+      "bytes": 62,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          11,
+          16
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          44,
+          46
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_stereo_signed_8_",
+      "offset": 1046,
+      "raw_offset": 598483,
+      "bytes": 71,
+      "previous_inline": 32,
+      "inline_bytes": 26,
+      "inline_offsets": [
+        [
+          10,
+          12
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          56,
+          62
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_stereo_unsigned_8_",
+      "offset": 1117,
+      "raw_offset": 598554,
+      "bytes": 76,
+      "previous_inline": 37,
+      "inline_bytes": 31,
+      "inline_offsets": [
+        [
+          10,
+          17
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          61,
+          67
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_stereo_signed_16_",
+      "offset": 1193,
+      "raw_offset": 598630,
+      "bytes": 77,
+      "previous_inline": 37,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          11,
+          13
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          59,
+          61
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_mono_to_stereo_unsigned_16_",
+      "offset": 1270,
+      "raw_offset": 598707,
+      "bytes": 82,
+      "previous_inline": 42,
+      "inline_bytes": 29,
+      "inline_offsets": [
+        [
+          11,
+          18
+        ],
+        [
+          21,
+          30
+        ],
+        [
+          38,
+          47
+        ],
+        [
+          56,
+          58
+        ],
+        [
+          64,
+          66
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_mono_signed_8_",
+      "offset": 1352,
+      "raw_offset": 598789,
+      "bytes": 59,
+      "previous_inline": 26,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          16,
+          25
+        ],
+        [
+          33,
+          35
+        ],
+        [
+          41,
+          43
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_mono_unsigned_8_",
+      "offset": 1411,
+      "raw_offset": 598848,
+      "bytes": 70,
+      "previous_inline": 37,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          13,
+          24
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          52,
+          54
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_mono_signed_16_",
+      "offset": 1481,
+      "raw_offset": 598918,
+      "bytes": 61,
+      "previous_inline": 26,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          18,
+          27
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          43,
+          45
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_mono_unsigned_16_",
+      "offset": 1542,
+      "raw_offset": 598979,
+      "bytes": 72,
+      "previous_inline": 37,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          15,
+          26
+        ],
+        [
+          29,
+          38
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          54,
+          56
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_stereo_signed_8_",
+      "offset": 1614,
+      "raw_offset": 599051,
+      "bytes": 77,
+      "previous_inline": 35,
+      "inline_bytes": 22,
+      "inline_offsets": [
+        [
+          16,
+          25
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          59,
+          61
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_stereo_unsigned_8_",
+      "offset": 1691,
+      "raw_offset": 599128,
+      "bytes": 88,
+      "previous_inline": 46,
+      "inline_bytes": 33,
+      "inline_offsets": [
+        [
+          13,
+          24
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          44,
+          53
+        ],
+        [
+          62,
+          64
+        ],
+        [
+          70,
+          72
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_stereo_signed_16_",
+      "offset": 1779,
+      "raw_offset": 599216,
+      "bytes": 79,
+      "previous_inline": 35,
+      "inline_bytes": 22,
+      "inline_offsets": [
+        [
+          18,
+          27
+        ],
+        [
+          35,
+          44
+        ],
+        [
+          53,
+          55
+        ],
+        [
+          61,
+          63
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_stereo_to_stereo_unsigned_16_",
+      "offset": 1858,
+      "raw_offset": 599295,
+      "bytes": 90,
+      "previous_inline": 46,
+      "inline_bytes": 33,
+      "inline_offsets": [
+        [
+          15,
+          26
+        ],
+        [
+          29,
+          38
+        ],
+        [
+          46,
+          55
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          72,
+          74
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_mono_signed_8_",
+      "offset": 1948,
+      "raw_offset": 600001,
+      "bytes": 39,
+      "previous_inline": 15,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          10,
+          13
+        ],
+        [
+          24,
+          30
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_mono_unsigned_8_",
+      "offset": 1987,
+      "raw_offset": 600040,
+      "bytes": 44,
+      "previous_inline": 20,
+      "inline_bytes": 14,
+      "inline_offsets": [
+        [
+          10,
+          18
+        ],
+        [
+          29,
+          35
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_mono_signed_16_",
+      "offset": 2031,
+      "raw_offset": 600084,
+      "bytes": 45,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          11,
+          14
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          27,
+          29
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_mono_unsigned_16_",
+      "offset": 2076,
+      "raw_offset": 600129,
+      "bytes": 50,
+      "previous_inline": 25,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          11,
+          19
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          32,
+          34
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_stereo_signed_8_",
+      "offset": 2126,
+      "raw_offset": 600179,
+      "bytes": 42,
+      "previous_inline": 15,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          10,
+          13
+        ],
+        [
+          27,
+          33
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_stereo_unsigned_8_",
+      "offset": 2168,
+      "raw_offset": 600221,
+      "bytes": 47,
+      "previous_inline": 20,
+      "inline_bytes": 14,
+      "inline_offsets": [
+        [
+          10,
+          18
+        ],
+        [
+          32,
+          38
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_stereo_signed_16_",
+      "offset": 2215,
+      "raw_offset": 600268,
+      "bytes": 48,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          11,
+          14
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          30,
+          32
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_mono_to_stereo_unsigned_16_",
+      "offset": 2263,
+      "raw_offset": 600316,
+      "bytes": 53,
+      "previous_inline": 25,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          11,
+          19
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          35,
+          37
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_mono_signed_8_",
+      "offset": 2316,
+      "raw_offset": 600369,
+      "bytes": 47,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          13,
+          16
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          29,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_mono_unsigned_8_",
+      "offset": 2363,
+      "raw_offset": 600416,
+      "bytes": 58,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          13,
+          27
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          40,
+          42
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_mono_signed_16_",
+      "offset": 2421,
+      "raw_offset": 600474,
+      "bytes": 49,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          15,
+          18
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          31,
+          33
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_mono_unsigned_16_",
+      "offset": 2470,
+      "raw_offset": 600523,
+      "bytes": 60,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          15,
+          29
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          42,
+          44
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_stereo_signed_8_",
+      "offset": 2530,
+      "raw_offset": 600583,
+      "bytes": 53,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          13,
+          16
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          35,
+          37
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_stereo_unsigned_8_",
+      "offset": 2583,
+      "raw_offset": 600636,
+      "bytes": 64,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          13,
+          27
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          46,
+          48
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_stereo_signed_16_",
+      "offset": 2647,
+      "raw_offset": 600700,
+      "bytes": 55,
+      "previous_inline": 20,
+      "inline_bytes": 7,
+      "inline_offsets": [
+        [
+          15,
+          18
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          37,
+          39
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_swapped_stereo_to_stereo_unsigned_16_",
+      "offset": 2702,
+      "raw_offset": 600755,
+      "bytes": 66,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          15,
+          29
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          48,
+          50
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_mono_signed_8_",
+      "offset": 2768,
+      "raw_offset": 601745,
+      "bytes": 51,
+      "previous_inline": 21,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          13,
+          22
+        ],
+        [
+          36,
+          42
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_mono_unsigned_8_",
+      "offset": 2819,
+      "raw_offset": 601796,
+      "bytes": 56,
+      "previous_inline": 26,
+      "inline_bytes": 20,
+      "inline_offsets": [
+        [
+          10,
+          15
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          41,
+          47
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_mono_signed_16_",
+      "offset": 2875,
+      "raw_offset": 601852,
+      "bytes": 57,
+      "previous_inline": 26,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          14,
+          23
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          39,
+          41
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_mono_unsigned_16_",
+      "offset": 2932,
+      "raw_offset": 601909,
+      "bytes": 62,
+      "previous_inline": 31,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          11,
+          16
+        ],
+        [
+          19,
+          28
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          44,
+          46
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_stereo_signed_8_",
+      "offset": 2994,
+      "raw_offset": 601971,
+      "bytes": 71,
+      "previous_inline": 32,
+      "inline_bytes": 26,
+      "inline_offsets": [
+        [
+          10,
+          12
+        ],
+        [
+          15,
+          24
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          56,
+          62
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_stereo_unsigned_8_",
+      "offset": 3065,
+      "raw_offset": 602042,
+      "bytes": 76,
+      "previous_inline": 37,
+      "inline_bytes": 31,
+      "inline_offsets": [
+        [
+          10,
+          17
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          37,
+          46
+        ],
+        [
+          61,
+          67
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_stereo_signed_16_",
+      "offset": 3141,
+      "raw_offset": 602118,
+      "bytes": 77,
+      "previous_inline": 37,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          11,
+          13
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          59,
+          61
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_mono_to_stereo_unsigned_16_",
+      "offset": 3218,
+      "raw_offset": 602195,
+      "bytes": 82,
+      "previous_inline": 42,
+      "inline_bytes": 29,
+      "inline_offsets": [
+        [
+          11,
+          18
+        ],
+        [
+          21,
+          30
+        ],
+        [
+          38,
+          47
+        ],
+        [
+          56,
+          58
+        ],
+        [
+          64,
+          66
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_mono_signed_8_",
+      "offset": 3300,
+      "raw_offset": 602277,
+      "bytes": 59,
+      "previous_inline": 26,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          16,
+          25
+        ],
+        [
+          33,
+          35
+        ],
+        [
+          41,
+          43
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_mono_unsigned_8_",
+      "offset": 3359,
+      "raw_offset": 602336,
+      "bytes": 70,
+      "previous_inline": 37,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          13,
+          24
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          52,
+          54
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_mono_signed_16_",
+      "offset": 3429,
+      "raw_offset": 602406,
+      "bytes": 61,
+      "previous_inline": 26,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          18,
+          27
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          43,
+          45
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_mono_unsigned_16_",
+      "offset": 3490,
+      "raw_offset": 602467,
+      "bytes": 72,
+      "previous_inline": 37,
+      "inline_bytes": 24,
+      "inline_offsets": [
+        [
+          15,
+          26
+        ],
+        [
+          29,
+          38
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          54,
+          56
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_stereo_signed_8_",
+      "offset": 3562,
+      "raw_offset": 602539,
+      "bytes": 77,
+      "previous_inline": 35,
+      "inline_bytes": 22,
+      "inline_offsets": [
+        [
+          16,
+          25
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          59,
+          61
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_stereo_unsigned_8_",
+      "offset": 3639,
+      "raw_offset": 602616,
+      "bytes": 88,
+      "previous_inline": 46,
+      "inline_bytes": 33,
+      "inline_offsets": [
+        [
+          13,
+          24
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          44,
+          53
+        ],
+        [
+          62,
+          64
+        ],
+        [
+          70,
+          72
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_stereo_signed_16_",
+      "offset": 3727,
+      "raw_offset": 602704,
+      "bytes": 79,
+      "previous_inline": 35,
+      "inline_bytes": 22,
+      "inline_offsets": [
+        [
+          18,
+          27
+        ],
+        [
+          35,
+          44
+        ],
+        [
+          53,
+          55
+        ],
+        [
+          61,
+          63
+        ]
+      ]
+    },
+    {
+      "symbol": "resample_scaled_swapped_stereo_to_stereo_unsigned_16_",
+      "offset": 3806,
+      "raw_offset": 602783,
+      "bytes": 90,
+      "previous_inline": 46,
+      "inline_bytes": 33,
+      "inline_offsets": [
+        [
+          15,
+          26
+        ],
+        [
+          29,
+          38
+        ],
+        [
+          46,
+          55
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          72,
+          74
+        ]
+      ]
+    }
+  ]
+}

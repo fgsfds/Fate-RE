@@ -1,0 +1,194 @@
+{
+  "bytes": 294,
+  "previous_inline": 175,
+  "transferred_ranges": [
+    [
+      8,
+      10
+    ],
+    [
+      14,
+      17
+    ],
+    [
+      55,
+      60
+    ],
+    [
+      81,
+      91
+    ],
+    [
+      100,
+      105
+    ],
+    [
+      137,
+      142
+    ],
+    [
+      163,
+      173
+    ],
+    [
+      182,
+      187
+    ],
+    [
+      214,
+      232
+    ],
+    [
+      246,
+      249
+    ],
+    [
+      277,
+      294
+    ]
+  ],
+  "inline_bytes": 92,
+  "inline_offsets": [
+    [
+      0,
+      8
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      24,
+      29
+    ],
+    [
+      32,
+      41
+    ],
+    [
+      60,
+      72
+    ],
+    [
+      114,
+      118
+    ],
+    [
+      121,
+      123
+    ],
+    [
+      142,
+      154
+    ],
+    [
+      196,
+      200
+    ],
+    [
+      203,
+      207
+    ],
+    [
+      249,
+      277
+    ]
+  ],
+  "before_source_sha256": "822643951d9ac92d7af3dc9ba1b21102526abed6a01f05687d62332a801a1319",
+  "source_sha256": "48bf5ecd88e282c8b6f4c138b766aa6399d548769e3fee82289960d97a464ef7",
+  "ordinary_object_sha256": "72b087dc864498aedd3d4cb641292ca0b2add2dbceed292dc8d6c1cac38d6999",
+  "marker_object_sha256": "955ebe86ce89e82c2eab93dab726bea2017d8a69c42c1ca12730205965ab78f9",
+  "baseline_marker_sha256": "6dbf7d1e2932ed3407ba2fab51101bc2556ebb441e2331db3150d3c4232dce36",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "grouentr.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "3ac9f677a088a52d2baad41b818ffe4f0ebe723e5b4c100daaee64af63618c2d",
+  "baseline_report_sha256": "1cde6602b813508cfa0361a6abfb67e6f40fc4b34e021ce01440659d8fc0a47a",
+  "updated_report_sha256": "147700c2e2d24debe853748aff7124b3aba7a10b389f4c433defbf9956ac6b2e",
+  "publics": [
+    {
+      "symbol": "grouscan_",
+      "offset": 0,
+      "raw_offset": 542712,
+      "bytes": 123,
+      "previous_inline": 69,
+      "inline_bytes": 44,
+      "inline_offsets": [
+        [
+          0,
+          8
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          60,
+          72
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          121,
+          123
+        ]
+      ]
+    },
+    {
+      "symbol": "grouscan_select_floor_",
+      "offset": 123,
+      "raw_offset": 542835,
+      "bytes": 80,
+      "previous_inline": 36,
+      "inline_bytes": 16,
+      "inline_offsets": [
+        [
+          19,
+          31
+        ],
+        [
+          73,
+          77
+        ]
+      ]
+    },
+    {
+      "symbol": "grouscan_select_tile_",
+      "offset": 203,
+      "raw_offset": 542915,
+      "bytes": 36,
+      "previous_inline": 22,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "symbol": "grouscan_require_tile_",
+      "offset": 239,
+      "raw_offset": 542951,
+      "bytes": 55,
+      "previous_inline": 48,
+      "inline_bytes": 28,
+      "inline_offsets": [
+        [
+          10,
+          38
+        ]
+      ]
+    }
+  ]
+}

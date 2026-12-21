@@ -433,7 +433,7 @@ check_movement_compare_sector {exe} {build}/movcmp.obj | movcmp
 check_menu_entries --exe {exe} --build {build} | entdraw menurwy mnplain mnstep mncenter mnslider mnspace mntoggle mnright mnrowadv mnhgtsum mntgrght mnhgtadd mnframe mnreturn mnfocus mnswitch mnbar mnlabel mnloop
 check_pushmove_frame {exe} {build}/puframe.obj | puframe
 check_pcm_byte_sections {exe} {build}/pcminput.obj | pcminput
-check_pcm_mixer {exe} | pcminput
+check_pcm_mixer {exe} {build}/pcminput.obj | pcminput
 check_pcm_output {exe} {build}/pcmaudio.obj | pcmaudio
 check_pcm_dispatch {exe} {build} | pcminput pcmaudio
 check_board_environment_trigger {exe} {build}/benvmdl.obj {build}/tagcode.obj | benvmdl tagcode

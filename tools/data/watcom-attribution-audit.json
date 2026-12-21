@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "954a97db8b5cddba5999e47d0272aaf654bda934fe986de6032102695f2b2168",
-  "report_sha256": "1cde6602b813508cfa0361a6abfb67e6f40fc4b34e021ce01440659d8fc0a47a",
+  "build_inventory_sha256": "3ac9f677a088a52d2baad41b818ffe4f0ebe723e5b4c100daaee64af63618c2d",
+  "report_sha256": "147700c2e2d24debe853748aff7124b3aba7a10b389f4c433defbf9956ac6b2e",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 369812,
+  "compiler_instructions": 370615,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 17262,
+  "inline_assembly": 16459,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -308,6 +308,16 @@
       "source": "src/runtime/replace_graphics_palette.c",
       "evidence": "tools/data/watcom-palette-channels-transfer.json",
       "sha256": "4af6755660bcefbbdc5a3070af15e254ff91bf9cff2970e6eef3bd3c5be0ed09"
+    },
+    {
+      "source": "src/runtime/audio_input_pcm.c",
+      "evidence": "tools/data/watcom-pcm-source-step-transfer.json",
+      "sha256": "c7382540f2b3eb66a83e710061ea416d9389a7a64e8765001130672d2328fe62"
+    },
+    {
+      "source": "src/engine/grouscan_entry.c",
+      "evidence": "tools/data/watcom-slope-scan-fields-transfer.json",
+      "sha256": "9aeb63e452d393a6e1ec345dd389f2e3dcc35f060a73673558049d27ab7b18a3"
     }
   ],
   "standalone_transfers": [

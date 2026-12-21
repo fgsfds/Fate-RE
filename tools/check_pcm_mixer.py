@@ -11,7 +11,8 @@ from unicorn.x86_const import (
 )
 
 from check_start_hook import DS, image
-from pcm_byte_layout import DATA, OWNERS
+from pcm_byte_layout import DATA, OWNERS, verify_context
+from verify_c_leaf import bind_leaf_details
 
 SOURCE, MIX, STACK, RETURN = 0x320001, 0x330000, 0x340800, 0x340f00
 MASK = 0xffffffff
@@ -23,6 +24,9 @@ CASES = (
     (4, 6, 1, 0, 0x615b, -0x5451),
     (6, 5, 1, 0x9abcdef1, -0x4723, 0x3274),
     (4, 6, 0, 0x72345678, 0x7fff, -32768),
+    # The initial phase is 0x73335555. Check both sides of the first carry.
+    (4, 1, 1, 0x8cccaaaa, 0x4000, 0x7fff),
+    (4, 1, 1, 0x8cccaaab, 0x4000, 0x7fff),
 )
 SAMPLES = bytes.fromhex('00 80 ff 7f ff ff 00 00 81 30 51 ef 00 ff 80 00 37 ab d1 72 42 16 01 80')
 
@@ -126,14 +130,27 @@ MUTATIONS = (
     # Read the first byte twice, then try a wrong zero extension on the right.
     ('mix_scaled_stereo_to_stereo_unsigned_8_', 2, '8a7e01', '8a7e00'),
     ('mix_scaled_stereo_to_stereo_unsigned_8_', 2, '0fb7c3', '0fb7c0'),
-    # Lose the fractional carry, then stop a frame early at the mix limit.
+    # Lose the carry in each stepping path, or index the step pair as words.
+    ('resample_mono_to_mono_signed_8_', 6, '1335', '0335'),
+    ('resample_mono_to_mono_signed_16_', 6, '0334ad', '03346d'),
     ('resample_scaled_swapped_stereo_to_mono_signed_16_', 3, '13ed', '03ed'),
+    # Stop one frame early at the mix limit.
     ('mix_mono_to_mono_signed_8_', 3, '76e3', '72e3'),
 )
 
 
-def check(executable):
+def check(executable, obj=None):
     memory = image(executable)
+    if obj is not None:
+        verify_context(obj)
+        restored = bytearray(memory)
+        symbols = {key: DS + offset for key, offset in DATA.items()}
+        for name, (_, size, entry) in OWNERS.items():
+            code, _ = bind_leaf_details(obj, name, symbols, address=entry)
+            if len(code) != size or code != memory[entry:entry + size]:
+                raise ValueError(f'Compiled mixer differs from the demo at {name}')
+            restored[entry:entry + size] = code
+        memory = bytes(restored)
     cpu, reads, writes = machine(memory)
     assert len(OWNERS) == 128
     for name, (_, _, entry) in OWNERS.items():
@@ -159,6 +176,7 @@ def check(executable):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
+    parser.add_argument('object', type=Path, nargs='?', help='Exercise the complete compiled input mixer')
     args = parser.parse_args()
-    check(args.executable.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes() if args.object else None)
     print(f'PASS: {len(OWNERS)} mixer routines, {len(CASES)} cases each, {len(MUTATIONS)} rejected mutations')

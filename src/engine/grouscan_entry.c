@@ -1,11 +1,36 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
-extern unsigned char sector[], picanm[], walock[], gotpic[], pow2char[];
+#include "bgeom.h"
+
+extern unsigned char picanm[], walock[], gotpic[], pow2char[];
 extern short globalpicnum, tilesizx[], tilesizy[];
 extern long camera_x, camera_y, camera_z, globalorientation, globalshade, globalpal;
 extern long waloff[];
-extern void getceilzofslope(void), getflorzofslope(void), grouscan_restore_stack(void);
-extern void animateoffs(void), loadtile(void);
+extern void grouscan_restore_stack(void);
+extern long getceilzofslope(long sector_num, long x, long y);
+extern long getflorzofslope(long sector_num, long x, long y);
+#pragma aux getceilzofslope parm [eax] [edx] [ebx] value [eax] modify exact [eax ebx ecx edx];
+#pragma aux getflorzofslope parm [eax] [edx] [ebx] value [eax] modify exact [eax ebx ecx edx];
+extern long animateoffs(long tile, long sector_num);
+#pragma aux animateoffs parm [eax] [edx] value [eax] modify exact [eax ebx ecx edx];
+extern void loadtile(long tile);
+#pragma aux loadtile parm [eax] modify exact [eax ebx ecx edx esi edi];
 
+/* The five public entry points share the same stack and live registers.
+ * ESI retains the sector index until animation, EBP points at its fields. */
+extern void in_al(unsigned char palette);
+#pragma aux in_al = "" parm [al] modify exact [];
+extern short slope_sector(void);
+#pragma aux slope_sector = "" value [si] modify exact [];
+extern long from_dx(void);
+#pragma aux from_dx = "" value [edx] modify exact [];
+extern void save_sector(long sector_num);
+#pragma aux save_sector = "" parm [esi] modify exact [];
+extern short current_sector(void);
+#pragma aux current_sector = "" value [bx] modify exact [];
+extern void set_sector(long sector_num);
+#pragma aux set_sector = "" parm [ecx] modify exact [];
+extern void store_plane(void);
+#pragma aux store_plane = "mov byte ptr [esp + 0x64], cl" modify exact [];
 extern long from_ax(void);
 #pragma aux from_ax = value [eax] modify exact [];
 extern void in_ax(long value);
@@ -16,46 +41,33 @@ extern void in_bx(long value);
 #pragma aux in_bx = "" parm [ebx] modify exact [];
 extern long from_cx(void);
 #pragma aux from_cx = value [ecx] modify exact [];
-extern long from_bp(void);
-#pragma aux from_bp = value [ebp] modify exact [];
+extern const sectortype *scan_sector(void);
+#pragma aux scan_sector = value [ebp] modify exact [];
 extern void in_dx(long value);
 #pragma aux in_dx = "" parm [edx] modify exact [];
 
 extern void save_slope_scan_frame(void);
-#pragma aux save_slope_scan_frame = "push esi" "push edi" "push ebp" "sub esp, 0x60" "push eax" "push edx" \
-    "mov esi, ebx" "mov byte ptr [esp + 0x64], cl" "movsx ecx, bx" modify exact [eax ecx esi];
+#pragma aux save_slope_scan_frame = "push esi" "push edi" "push ebp" "sub esp, 0x60" "push eax" "push edx" modify exact [];
 
 extern void read_sector_table(void);
 #pragma aux read_sector_table = "mov ebp, offset sector" modify exact [];
 
 extern void select_floor_plane(void);
-#pragma aux select_floor_plane = "add ebp, eax" "cmp byte ptr [esp + 0x64], 0" "db 75h, 52h" /* marker-rel8 +5,+6 */ modify exact [];
+#pragma aux select_floor_plane = "add ebp, eax" "cmp byte ptr [esp + 0x64], 0" "db 75h, 52h" /* marker-rel8 +3,+4 */ modify exact [];
 
-extern void require_visible_ceiling(void);
-#pragma aux require_visible_ceiling = "call getceilzofslope" "cmp eax, dword ptr [camera_z]" "jge near grouscan_restore_stack" \
-    modify exact [eax ebx ecx edx esi edi];
+extern void require_visible_ceiling(long height);
+#pragma aux require_visible_ceiling = "cmp eax, dword ptr [camera_z]" "jge near grouscan_restore_stack" \
+    parm [eax] modify exact [eax ebx ecx edx esi edi];
 
-extern void require_visible_floor(void);
-#pragma aux require_visible_floor = "call getflorzofslope" "cmp eax, dword ptr [camera_z]" "jle near grouscan_restore_stack" \
-    modify exact [eax ebx ecx edx esi edi];
+extern void require_visible_floor(long height);
+#pragma aux require_visible_floor = "cmp eax, dword ptr [camera_z]" "jle near grouscan_restore_stack" \
+    parm [eax] modify exact [eax ebx ecx edx esi edi];
 
-extern void read_ceiling_tile(void);
-#pragma aux read_ceiling_tile = "mov ax, word ptr [ebp + 0x10]" "mov word ptr [globalpicnum], ax" modify exact [eax];
-
-extern void read_floor_tile(void);
-#pragma aux read_floor_tile = "mov ax, word ptr [ebp + 0x18]" "mov word ptr [globalpicnum], ax" modify exact [eax];
-
-extern void read_ceiling_palette(void);
-#pragma aux read_ceiling_palette = "xor eax, eax" "mov al, byte ptr [ebp + 0x15]" modify exact [eax];
-
-extern void read_floor_palette(void);
-#pragma aux read_floor_palette = "xor eax, eax" "mov al, byte ptr [ebp + 0x1d]" modify exact [eax];
-
-extern void save_plane_slope(void);
-#pragma aux save_plane_slope = "mov dword ptr [esp + 0x1c], eax" modify exact [];
+extern void save_plane_slope(long heinum);
+#pragma aux save_plane_slope = "mov dword ptr [esp + 0x1c], eax" parm [eax] modify exact [];
 
 extern void use_ceiling_tile(void);
-#pragma aux use_ceiling_tile = "db 0ebh, 50h" /* marker-rel8 +4,+5 */ aborts modify exact [];
+#pragma aux use_ceiling_tile = "db 0ebh, 50h" /* marker-rel8 +2,+3 */ aborts modify exact [];
 
 void grouscan(void);
 #pragma aux grouscan aborts;
@@ -64,6 +76,10 @@ void grouscan(void)
 {
     /* Save the shared raster frame and choose ceiling or floor. */
     save_slope_scan_frame();
+    save_sector(from_bx());
+    store_plane();
+    set_sector(current_sector());
+    /* The 40-byte sector stride is (4 + 1) * 8. */
     in_ax(from_cx());
     in_ax(from_ax() << 2);
     in_ax(from_ax() + from_cx());
@@ -71,20 +87,15 @@ void grouscan(void)
     in_ax(from_ax() << 3);
     select_floor_plane();
 
-    in_bx(camera_y);
-    in_dx(camera_x);
-    in_ax(from_cx());
-    require_visible_ceiling();
-    in_ax(*(short *)(from_bp() + 0xc));
-    globalorientation = from_ax();
-    read_ceiling_tile();
-    in_ax(*(signed char *)(from_bp() + 0x14));
-    globalshade = from_ax();
-    read_ceiling_palette();
+    require_visible_ceiling(getceilzofslope(from_cx(), camera_x, camera_y));
+    globalorientation = scan_sector()->ceilingstat;
+    globalpicnum = scan_sector()->ceilingpicnum;
+    globalshade = scan_sector()->ceilingshade;
+    in_ax(0);
+    in_al(scan_sector()->ceilingpal);
     globalpal = from_ax();
-    in_ax(*(short *)(from_bp() + 0x12));
-    save_plane_slope();
-    in_ax(*(long *)(from_bp() + 4));
+    save_plane_slope(scan_sector()->ceilingheinum);
+    in_ax(scan_sector()->ceilingz);
     use_ceiling_tile();
 }
 
@@ -93,50 +104,35 @@ void grouscan_select_floor(void);
 
 void grouscan_select_floor(void)
 {
-    in_bx(camera_y);
-    in_dx(camera_x);
-    in_ax(from_cx());
-    require_visible_floor();
-    in_ax(*(short *)(from_bp() + 0xe));
-    globalorientation = from_ax();
-    read_floor_tile();
-    in_ax(*(signed char *)(from_bp() + 0x1c));
-    globalshade = from_ax();
-    read_floor_palette();
+    require_visible_floor(getflorzofslope(from_cx(), camera_x, camera_y));
+    globalorientation = scan_sector()->floorstat;
+    globalpicnum = scan_sector()->floorpicnum;
+    globalshade = scan_sector()->floorshade;
+    in_ax(0);
+    in_al(scan_sector()->floorpal);
     globalpal = from_ax();
-    in_ax(*(short *)(from_bp() + 0x1a));
-    save_plane_slope();
-    in_ax(*(long *)(from_bp() + 8));
+    save_plane_slope(scan_sector()->floorheinum);
+    in_ax(scan_sector()->floorz);
 }
 
 extern void save_plane_height(void);
 #pragma aux save_plane_height = "mov dword ptr [esp + 0x28], eax" modify exact [];
-
-extern void check_tile_animation(void);
-#pragma aux check_tile_animation = "test byte ptr [eax*4 + picanm], 0xc0" "db 74h, 0fh" /* marker-rel8 +1,+2 */ modify exact [eax edx];
-
-extern void read_animation_offset(void);
-#pragma aux read_animation_offset = "movsx edx, si" "call animateoffs" modify exact [eax ebx ecx edx];
 
 void grouscan_select_tile(void);
 #pragma aux grouscan_select_tile aborts;
 
 void grouscan_select_tile(void)
 {
+    long tile;
     save_plane_height();
-    in_ax(globalpicnum);
-    check_tile_animation();
-    read_animation_offset();
-    globalpicnum += (short)from_ax();
+    tile = globalpicnum;
+    if (picanm[tile * 4] & 0xc0)
+        globalpicnum += (short)animateoffs(tile, slope_sector());
 }
 
 extern void require_tile_dimensions(void);
-#pragma aux require_tile_dimensions = "lea eax, [edx + edx]" "cmp word ptr [eax + tilesizx], 0" "jle near grouscan_restore_stack" \
+#pragma aux require_tile_dimensions = "cmp word ptr [eax + tilesizx], 0" "jle near grouscan_restore_stack" \
     "cmp word ptr [eax + tilesizy], 0" "jle near grouscan_restore_stack" modify exact [eax];
-
-extern void load_tile_if_uncached(void);
-#pragma aux load_tile_if_uncached = "cmp dword ptr [edx*4 + waloff], 0" "db 75h, 07h" /* marker-rel8 0,+1 */ \
-    "mov eax, edx" "call loadtile" modify exact [eax ebx ecx edx esi edi];
 
 void grouscan_require_tile(void);
 #pragma aux grouscan_require_tile aborts;
@@ -144,8 +140,12 @@ void grouscan_require_tile(void);
 void grouscan_require_tile(void)
 {
     in_dx(globalpicnum);
+    /* Tile dimensions are arrays of 16-bit values. */
+    in_ax(from_dx() * 2);
     require_tile_dimensions();
-    load_tile_if_uncached();
+    if (!waloff[from_dx()]) {
+        loadtile(from_dx());
+    }
 }
 
 extern void in_low_word(short value);

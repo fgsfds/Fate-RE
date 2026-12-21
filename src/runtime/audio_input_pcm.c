@@ -85,13 +85,23 @@ extern short multiply_right_word(unsigned long);
 
 #define scale_left(v) scaled_result((long)multiply_left_word((unsigned short)(v)))
 #define scale_right(v) scaled_result((long)multiply_right_word((unsigned short)(v)))
-/* ECX holds the fractional cursor. Its carry selects the source step. */
+/* ECX holds the fractional source position. Each addition must compile
+   to ADD ECX,[step] immediately before ADC. This mixer relies on the
+   carry flag left by Watcom /3r when it compiles the addition. */
 extern unsigned long pcm_fractional_step, pcm_source_step[2];
-extern const unsigned char *step_mono_byte(const unsigned char *);
-#pragma aux step_mono_byte = "add ecx,pcm_fractional_step" "adc esi,pcm_source_step" parm [esi] value [esi] modify exact [ecx esi];
-/* EBP is carry scratch in this frame-free ABI. Watcom reserves it. */
-extern const unsigned char *step_frame(const unsigned char *);
-#pragma aux step_frame = 0x33 0xed "add ecx,pcm_fractional_step" 0x13 0xed "add esi,pcm_source_step[ebp*4]" parm [esi] value [esi] modify exact [ecx esi];
+extern unsigned long fractional_position(void);
+#pragma aux fractional_position = "" value [ecx] modify exact [ecx];
+extern const unsigned char *step_byte_with_carry(const unsigned char *, unsigned long);
+#pragma aux step_byte_with_carry = "adc esi,pcm_source_step" parm [esi] [ecx] value [esi] modify exact [ecx esi];
+#define step_mono_byte(p) step_byte_with_carry(p, fractional_position() + pcm_fractional_step)
+
+/* For larger frames the carry picks one of two byte strides. EBP is
+   scratch here. Keep the original XOR EBP,EBP and ADC EBP,EBP encodings. */
+extern unsigned long reset_frame_carry(void);
+#pragma aux reset_frame_carry = 0x33 0xed value [ecx] modify exact [ecx];
+extern unsigned long source_carry(unsigned long);
+#pragma aux source_carry = 0x13 0xed parm [ecx] value [ebp] modify exact [ecx];
+#define step_frame(p) ((p) + pcm_source_step[source_carry(reset_frame_carry() + pcm_fractional_step)])
 
 #define advance_double_word_src(p) ((p) + 4)
 #define advance_stereo_dst(p) ((p) + 2)

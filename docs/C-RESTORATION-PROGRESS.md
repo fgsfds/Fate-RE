@@ -3,6 +3,20 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+All 64 [PCM resamplers](../src/runtime/audio_input_pcm.c) now advance the
+fractional cursor in C. The 48 multibyte variants also select their byte
+stride in C. The mixer still uses the processor carry flag, and Watcom
+generates 720 more instruction bytes. The [mixer checks](../tools/check_pcm_mixer.py)
+exercise the compiled input object in 896 cases, including the two sides
+of the first carry, and reject six mutations. Two clean WMAKE builds gave
+identical PCM executables with 692 native LE records.
+
+The [slope scanner](../src/engine/grouscan_entry.c) now reads ceiling
+and floor fields through the shared sector type. Height queries, tile
+animation and cache checks use C calls. Watcom generates 83 more instruction
+bytes. The shared stack frame, exits to the rasterizer and exact byte
+store remain in assembly.
+
 [Palette reads and writes](../src/runtime/replace_graphics_palette.c) now
 use C to split RGB channels, pack DAC requests and build the EGA color
 and index. Watcom generates another 81 instruction bytes. The
@@ -1266,12 +1280,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,812 | 89.189% |
+| Compiler-generated instructions | 370,615 | 89.383% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 17,262 | 4.163% |
+| Inline assembly in C objects | 16,459 | 3.969% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 40,057 | 9.661% |
+| **Known assembly including inline assembly** | 39,254 | 9.467% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
