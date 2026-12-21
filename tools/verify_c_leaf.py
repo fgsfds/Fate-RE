@@ -781,7 +781,7 @@ LEAVES['prepwall_'] = (0x6cb1e, 919)
 LEAVES['transmaskwallscan_'] = (0x6f3d1, 440)
 LEAVES['completemirror_'] = (0x82f1e, 1192)
 LEAVES.update({'init_fpu_callbacks_': (0x89c00, 49), 'check_fpu_callbacks_': (0x89c31, 10)})
-LEAVES['run_menu_loop_'] = (0x5ec4c, 266)
+LEAVES['run_menu_loop_'] = (0x5ec3b, 283)
 LEAVES['wallfront_'] = (0x6a913, 5)
 LEAVES['wallfront_geometry_'] = (0x6a918, 527)
 LEAVES['cansee_'] = (0x76333, 482)
@@ -3396,7 +3396,7 @@ DATA_OFFSETS.update({'_inventory_override_request': 424318, '_inventory_override
 
 # These main-public entries are supplied separately: menu-loop assembly and
 # status-panel compiler contexts. Keep their original main-public tails.
-LEAF_ENTRY_PREFIXES = {'run_menu_loop_': 17, 'draw_status_panel_': 84}
+LEAF_ENTRY_PREFIXES = {'draw_status_panel_': 84}
 LEAF_PRIVATE_PREFIXES = {}
 # Only these compiler-prefix references may be excluded from the main-public
 # tail. Independently verified entry suppliers own the production operands.

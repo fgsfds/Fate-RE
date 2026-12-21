@@ -456,7 +456,6 @@ ROUTINES = [
      0x44137, 5, {}),
     ('main_menu_resume_jump', 'fate/main_menu_resume.asm', 'main_menu_resume.bin', 0x3a300, 2,
      {}),
-    ('run_menu_loop_entry', 'fate/run_menu_loop.asm', 'run_menu_loop.bin', 0x3963b, 17, {}),
     ('update_player_motion', 'fate/player_motion.asm', 'player_motion.bin', 0x2b3ed, 4176,
      {24: 0xdac8f, 38: 0xf09bc, 59: 0xdacfc, 80: 0xf093c, 88: 0xdad1c, 94: 0xf097c, 106: 0xdad5c, 117: 0xdad9c,
       129: 0xef87c, 135: 0xe30ac, 143: 0xe2f2c, 155: 0x2840c0, 162: 0x2840c2, 169: 0x2840c4, 181: 0xdac8d, 188:

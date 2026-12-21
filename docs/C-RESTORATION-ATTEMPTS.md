@@ -648,9 +648,13 @@ before repeating a matrix.
 
 ## Menus and gameplay rendering
 
-- **Menu loop entry (`run_menu_loop`)/glyph/main guard:** staging reorders ESI row/count/EDI/EBP,
-  spills loop/font indices, or merges the false-path two-byte JMP. Keep true row/
-  argument lifetimes and branch width. `work/menu-guard-handoff.json`.
+- **Menu loop entry (`run_menu_loop`)** — A volatile two-field frame
+  reordered the count store. A volatile local swapped the stack slots.
+  Using the count argument directly, initializing the previous selection
+  to unsigned minus one and keeping the returned key live in EAX through
+  the comparison reproduces all 283 bytes with both compilers.
+- **Glyph and main guard** — Watch for spilled font indices and a merged
+  false-path two-byte jump. Keep argument lifetimes and branch width.
 - **Menu entries** — A whole-loop candidate now reproduces the 24-byte frame,
   all 48 DATA references and the order of 17 calls. It still takes 1,545 bytes
   for a 1,532-byte target. Index the row array directly and share a caption

@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [menu loop](../src/fate/run_menu_loop.c) now supplies its entire
+283-byte object. Both Watcom compilers generate the 17-byte entry and
+the two-byte enabled-row shift. The three-byte stack release remains
+inline before the shared return. The [menu test](../tools/check_run_menu_loop.py)
+checks 19 LE fields and covers all 32 mask bits, demo backgrounds,
+previews and cancellation at the original and independent placements.
+
 [Video shutdown](../src/engine/shutdown_video_engine.c) now compiles
 all 236 bytes, including 65 previously written inline. Watcom 10.0a
 and 10.5 produce the same register saves, `outp` writes and release
@@ -1125,12 +1132,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 368,878 | 88.964% |
+| Compiler-generated instructions | 368,897 | 88.968% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,179 | 4.384% |
-| Standalone assembly, tables and alignment | 24,860 | 5.996% |
+| Inline assembly in C objects | 18,177 | 4.384% |
+| Standalone assembly, tables and alignment | 24,843 | 5.991% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 43,039 | 10.380% |
+| **Known assembly including inline assembly** | 43,020 | 10.375% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

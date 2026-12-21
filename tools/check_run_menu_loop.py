@@ -12,7 +12,7 @@ from unicorn.x86_const import (
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
-ADDRESS, SIZE, ENTRY_SIZE = 0x3963b, 283, 17
+ADDRESS, SIZE = 0x3963b, 283
 RESET, FRAME, UPDATE, PREVIEW, TAIL = 0x36246, 0x39511, 0x39235, 0x39cfa, 0x386cd
 DATA_BASE = 0x80000
 STATE, PREVIEW_ENABLED = 0x12dd4, 0x1314d
@@ -25,10 +25,10 @@ VOLATILE_ARGS = (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX)
 SAVED_REGS = (UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_ESI)
 
 
-def exercise(body, shared_tail, rows, start, updates):
+def exercise(body, shared_tail, rows, start, updates, *, origin=ADDRESS, row_count=3, enabled=0b101):
     engine = Uc(UC_ARCH_X86, UC_MODE_32)
     engine.mem_map(0, 0x400000)
-    engine.mem_write(ADDRESS, bytes(body))
+    engine.mem_write(origin, bytes(body))
     engine.mem_write(TAIL, bytes(shared_tail))
     for target, instruction in ((RESET, b'\xc3'), (FRAME, b'\xc2\x04\x00'),
                                 (UPDATE, b'\xc3'), (PREVIEW, b'\xc3')):
@@ -40,10 +40,9 @@ def exercise(body, shared_tail, rows, start, updates):
     def write_data(offset, value):
         engine.mem_write(DATA_BASE + offset, pack('<I', value & 0xffffffff))
 
-    entry_pointers = (0x330000, 0x330100, 0x330200)
-    room_count = len(entry_pointers)
+    entry_pointers = tuple(0x330000 + i * 0x100 for i in range(row_count))
     for index, entry in enumerate(entry_pointers):
-        engine.mem_write(entry, bytes([int(index != 1)]))
+        engine.mem_write(entry, bytes([(enabled >> index) & 1]))
         engine.mem_write(rows + index * 4, pack('<I', entry))
     # Enter with enabled rows left over from a previous menu.
     write_data(ENABLED_ROWS, 0xffffffff)
@@ -55,14 +54,14 @@ def exercise(body, shared_tail, rows, start, updates):
         if address == RESET:
             assert read_dword(DATA_BASE + STORAGE) == SELECTION_PTR
             assert read_dword(DATA_BASE + SELECTION) == start
-            assert read_dword(DATA_BASE + ROW_COUNT) == room_count
-            assert read_dword(DATA_BASE + ENABLED_ROWS) == 0b101
-            assert unpack('<3I', cpu.mem_read(DATA_BASE + ACTIVE_ROWS, 12)) == entry_pointers
+            assert read_dword(DATA_BASE + ROW_COUNT) == row_count
+            assert read_dword(DATA_BASE + ENABLED_ROWS) == enabled
+            assert unpack(f'<{row_count}I', cpu.mem_read(DATA_BASE + ACTIVE_ROWS, row_count * 4)) == entry_pointers
             events.append(('reset',))
             cpu.reg_write(UC_X86_REG_EAX, 0x11111111)
         elif address == FRAME:
             selection, count, tile, title = (cpu.reg_read(reg) for reg in VOLATILE_ARGS)
-            assert count == room_count and title == TITLE
+            assert count == row_count and title == TITLE
             assert read_dword(cpu.reg_read(UC_X86_REG_ESP) + 4) == rows
             events.append(('frame', selection, tile))
             for reg in VOLATILE_ARGS:
@@ -81,12 +80,12 @@ def exercise(body, shared_tail, rows, start, updates):
         engine.hook_add(UC_HOOK_CODE, hook, begin=target, end=target)
 
     incoming = dict(zip(SAVED_REGS, (0x9abc0001, 0x9abc0002, 0x9abc0003)))
-    incoming.update(zip(VOLATILE_ARGS, (SELECTION_PTR, room_count, 0xabcdfffe, TITLE)))
+    incoming.update(zip(VOLATILE_ARGS, (SELECTION_PTR, row_count, 0xabcdfffe, TITLE)))
     incoming[UC_X86_REG_ESP] = STACK
     for reg, value in incoming.items():
         engine.reg_write(reg, value)
     engine.mem_write(STACK, pack('<II', RETURN, rows) + b'\xa5' * 16)
-    engine.emu_start(ADDRESS, RETURN, count=2000)
+    engine.emu_start(origin, RETURN, count=2000, timeout=500000)
     assert engine.reg_read(UC_X86_REG_EIP) == RETURN
     assert engine.reg_read(UC_X86_REG_ESP) == STACK + 8
     assert engine.mem_read(STACK + 8, 16) == b'\xa5' * 16
@@ -99,23 +98,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('entry', type=Path, help='assembled 17-byte menu entry')
     args = parser.parse_args()
 
     executable = args.executable.read_bytes()
     obj = args.object.read_bytes()
     unrelocated, refs = bind_leaf_details(
-        obj, 'run_menu_loop_', DATA_OFFSETS, address=ADDRESS + ENTRY_SIZE, functions=FUNCTION_ADDRESSES)
-    verify_leaf_relocations(unrelocated, refs, read_le_fixups(executable)['pointers'], ADDRESS + ENTRY_SIZE)
-    entry = args.entry.read_bytes()
-    assert len(entry) == ENTRY_SIZE
-    assert len(unrelocated) == SIZE - ENTRY_SIZE and len(refs) == 19
-    assert entry + unrelocated == executable[0x25600 + ADDRESS:0x25600 + ADDRESS + SIZE]
-    compiled, _ = bind_leaf_details(
-        obj, 'run_menu_loop_', {name: DATA_BASE + offset for name, offset in DATA_OFFSETS.items()},
-        address=ADDRESS + ENTRY_SIZE, functions=FUNCTION_ADDRESSES)
-    compiled = entry + compiled
+        obj, 'run_menu_loop_', DATA_OFFSETS, address=ADDRESS, functions=FUNCTION_ADDRESSES)
+    verify_leaf_relocations(unrelocated, refs, read_le_fixups(executable)['pointers'], ADDRESS)
+    assert len(unrelocated) == SIZE and len(refs) == 19
+    assert unrelocated == executable[0x25600 + ADDRESS:0x25600 + ADDRESS + SIZE]
     linked = image(executable)
+    data = {name: DATA_BASE + offset for name, offset in DATA_OFFSETS.items()}
+    placements = [(ADDRESS, bytes(linked[ADDRESS:ADDRESS + SIZE]))]
+    for origin in (ADDRESS, 0x350000):
+        compiled, _ = bind_leaf_details(obj, 'run_menu_loop_', data, address=origin, functions=FUNCTION_ADDRESSES)
+        if origin == ADDRESS:
+            assert compiled == placements[0][1]
+        placements.append((origin, compiled))
     cases = (
         (NORMAL_ROWS, 2, ((1, -1, 1),),
          ([('reset',), ('frame', 2, 0xfffffffe)], 0, 0)),
@@ -126,10 +125,15 @@ def main():
            ('frame', 1, 0xfffffffe), ('frame', 2, 0xfffffffe), ('frame', 2, 0xfffffffe), ('preview', 0)],
           0, 0)),
     )
-    for rows, initial, updates, expected in cases:
-        for body in (linked[ADDRESS:ADDRESS + SIZE], compiled):
-            assert exercise(body, linked[TAIL:TAIL + 6], rows, initial, updates) == expected
-    print(f'{len(cases)} menu-loop scenarios and {len(refs)} LE relocations passed.')
+    tail = linked[TAIL:TAIL + 6]
+    for origin, body in placements:
+        for rows, initial, updates, expected in cases:
+            assert exercise(body, tail, rows, initial, updates, origin=origin) == expected
+        for mask in (0, 0x80000001, 0xaaaaaaaa, 0xffffffff):
+            result = exercise(body, tail, NORMAL_ROWS, 31, ((0, -1, 0),),
+                              origin=origin, row_count=32, enabled=mask)
+            assert result == ([('reset',), ('frame', 31, 0xfffffffe)], 0, 0)
+    print(f'21 menu-loop scenarios and {len(refs)} LE relocations passed.')
 
 
 if __name__ == '__main__':
