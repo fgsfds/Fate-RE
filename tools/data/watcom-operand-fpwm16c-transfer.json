@@ -1,0 +1,230 @@
+{
+  "bytes": 238,
+  "previous_inline": 114,
+  "transferred_ranges": [
+    [
+      42,
+      50
+    ],
+    [
+      112,
+      115
+    ],
+    [
+      172,
+      175
+    ],
+    [
+      222,
+      228
+    ]
+  ],
+  "inline_bytes": 94,
+  "inline_offsets": [
+    [
+      0,
+      1
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      16,
+      24
+    ],
+    [
+      28,
+      29
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      60,
+      72
+    ],
+    [
+      76,
+      86
+    ],
+    [
+      100,
+      112
+    ],
+    [
+      115,
+      127
+    ],
+    [
+      136,
+      146
+    ],
+    [
+      160,
+      172
+    ],
+    [
+      180,
+      181
+    ],
+    [
+      188,
+      189
+    ],
+    [
+      196,
+      204
+    ],
+    [
+      208,
+      209
+    ],
+    [
+      216,
+      217
+    ],
+    [
+      221,
+      222
+    ]
+  ],
+  "before_source_sha256": "8453249eb7f65bee1742995c56da0c613f3dd85ecf8a0c2f0f33a7d4aa9e54b0",
+  "source_sha256": "ac7e8f4e355779b035bb6549c801fee198dc8f2d84e49d2f6230040c0325f14b",
+  "ordinary_object_sha256": "f3c24f914cc138b231606f8efd0274d2d1858c1d41c965dcc6761a4a3c8d74cf",
+  "marker_object_sha256": "328e9fedf1fd14d2397c49b791fadd6128c430fb53bd862d5340fc23e25507e3",
+  "baseline_marker_sha256": "f40260cc95f82f9537b0064703b8189004d05b106852239930e1ea988b0df6da",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpwm16c.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "29aa48dd5212a20c3c46dd6c2af62a60053c6a85da60b0227a9b2402cbcb5fd1",
+  "baseline_report_sha256": "39b40c8174c484b0d5ddd7d8f58511706fae5df72ba9d62b206d178c74487756",
+  "updated_report_sha256": "77d47873438b8ed5ef1a74142b659edcf1247da5d22beaad9a506b4f1becf174",
+  "publics": [
+    {
+      "symbol": "fild_m16int_",
+      "offset": 0,
+      "raw_offset": 581224,
+      "bytes": 60,
+      "previous_inline": 21,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          41,
+          42
+        ]
+      ]
+    },
+    {
+      "symbol": "fist_m16int_",
+      "offset": 60,
+      "raw_offset": 581284,
+      "bytes": 72,
+      "previous_inline": 49,
+      "inline_bytes": 46,
+      "inline_offsets": [
+        [
+          0,
+          12
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          40,
+          52
+        ],
+        [
+          55,
+          67
+        ]
+      ]
+    },
+    {
+      "symbol": "fistp_m16int_",
+      "offset": 132,
+      "raw_offset": 581356,
+      "bytes": 48,
+      "previous_inline": 25,
+      "inline_bytes": 22,
+      "inline_offsets": [
+        [
+          4,
+          14
+        ],
+        [
+          28,
+          40
+        ]
+      ]
+    },
+    {
+      "symbol": "load_integer_low_dword_",
+      "offset": 180,
+      "raw_offset": 581409,
+      "bytes": 58,
+      "previous_inline": 19,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          41,
+          42
+        ]
+      ]
+    }
+  ],
+  "before_source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50"
+  },
+  "source_headers": {
+    "src/runtime/emuframe.h": "089e93a5bc79d3d25048b6620b159744763825b6d39878134f9e3edae1b0d1dc",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50"
+  }
+}

@@ -20,13 +20,13 @@ void fadd_m64real(unsigned slot);
 void fadd_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, left, right, destination;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     add_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -36,13 +36,13 @@ void fmul_m64real(unsigned slot);
 void fmul_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, left, right, destination;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     multiply_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -58,9 +58,9 @@ void fld_m64real(RegisterWord top)
     RegisterWord low, high, destination;
 
     X87_PUSH(top);
-    low = x87_memory_low();
-    high = x87_memory_high();
-    destination = x87_destination();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
+    destination = X87_SLOT(x87_top_slot(top));
     extend_double_from_c(low, high, destination);
     dispatch_next_fpu_instruction();
 }

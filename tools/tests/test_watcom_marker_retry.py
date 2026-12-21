@@ -34,7 +34,8 @@ def shared_call_object(marked=False, *, callee=b'callee', relocated=True, addend
 
 class MarkerRetryTests(unittest.TestCase):
     def test_separate_segment_override_is_one_inline_byte(self):
-        for code in ('3e 66 09 5d 04 c3', '2e 66 8b 9f 00 00 00 00 c3'):
+        for code in ('3e 66 09 5d 04 c3', '2e 66 8b 9f 00 00 00 00 c3',
+                     '26 8b 06 c3', '26 66 89 06 c3', '26 8b 56 04 c3'):
             body = bytes.fromhex(code)
             for end in (b'\xf4', b'\xcd\x81'):
                 invocations = []
@@ -43,6 +44,36 @@ class MarkerRetryTests(unittest.TestCase):
                                          'test', invocation_ranges=invocations),
                                  (len(body), 1, [(0, 1)], [], 1))
                 self.assertEqual(invocations, [(0, 1)])
+
+    def test_segment_prefix_requires_an_actual_memory_operand(self):
+        for data in ('0f 1f 00', '66 90', '8d 06', '2e 8b 06'):
+            base = object_with_code(bytes.fromhex(f'26 {data} c3'))
+            probe = object_with_code(bytes.fromhex(f'f1 26 f4 {data} c3'))
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                compare(base, probe, 'test')
+
+    def test_split_prefix_with_terminal_frame_dispatch(self):
+        def check(tail, alternate=None):
+            a = object_with_code(bytes.fromhex('26 8b 06 ' + tail))
+            b = object_with_code(bytes.fromhex('f1 26 f4 8b 06 f1 ' + (alternate or tail) + ' f4'))
+            return compare(a, b, 'test')
+
+        self.assertEqual(check('3e ff 65 76'), (7, 5, [(0, 1), (3, 7)], [], 2))
+        for tail in ('3e ff 65 76 90', '3e ff 55 76', 'ff 65 76', '3e ff 20', 'ff e0'):
+            with self.subTest(tail=tail), self.assertRaises(ValueError):
+                check(tail)
+        with self.assertRaises(ValueError):
+            check('3e ff 65 76', '3e ff 65 72')
+
+    def test_branch_inside_pragma_can_reach_its_own_closing_marker(self):
+        ordinary = object_with_code(bytes.fromhex('74 01 90 26 8b 06 c3'))
+        probe = object_with_code(bytes.fromhex('f1 74 01 90 f4 f1 26 f4 8b 06 c3'))
+        self.assertEqual(compare(ordinary, probe, 'test'), (7, 4, [(0, 4)], [], 2))
+        for stream in ('f1 74 02 90 f4 f1 26 f4 8b 06 c3',
+                       'f1 74 03 90 f4 f1 26 f4 8b 06 c3',
+                       'f1 74 01 f4 90 f1 26 f4 8b 06 c3'):
+            with self.subTest(stream=stream), self.assertRaises(ValueError):
+                compare(ordinary, object_with_code(bytes.fromhex(stream)), 'test')
 
     def test_prefix_keeps_absolute_fixup_checks(self):
         def make(prefix, *, name=b'table', site=None):

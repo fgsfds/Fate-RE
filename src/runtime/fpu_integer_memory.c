@@ -12,9 +12,6 @@ extern RegisterWord pack_signed_integer(RegisterWord address);
 #pragma aux pack_signed_integer "pack_signed_integer" parm [eax] value [eax] \
     modify exact [eax];
 
-void store_integer_result_es(RegisterWord value);
-#pragma aux store_integer_result_es = "mov es:[esi],eax" parm [eax] modify exact [];
-
 extern void mark_empty_and_pop(void);
 #pragma aux mark_empty_and_pop "mark_empty_and_pop" aborts modify exact [];
 
@@ -43,7 +40,7 @@ void fistp_m32int(unsigned slot)
     set_integer_rounding_control();
     round_to_integer(address);
     address = X87_SLOT(slot);
-    store_integer_result_es(pack_signed_integer(address));
+    *x87_operand() = pack_signed_integer(address);
     mark_empty_and_pop();
 }
 
@@ -58,7 +55,7 @@ void fist_m32int(unsigned slot)
     set_integer_rounding_control();
     round_to_integer(address);
     address = X87_SLOT(slot);
-    store_integer_result_es(pack_signed_integer(address));
+    *x87_operand() = pack_signed_integer(address);
     restore_extended_integer_state();
     dispatch_next_fpu_instruction();
 }
@@ -75,8 +72,8 @@ void fild_m32int(RegisterWord top)
     RegisterWord operand, destination;
 
     X87_PUSH(top);
-    operand = x87_memory_low();
-    destination = x87_right(top);
+    operand = X87_MEMORY_LOW;
+    destination = X87_SLOT(x87_top_slot(top));
     extend_integer_for_fild(operand, destination);
     dispatch_next_fpu_instruction();
 }

@@ -29,12 +29,12 @@ void fiadd_m16int(unsigned slot);
 void fiadd_m16int(unsigned slot)
 {
     RegisterWord value, scratch, left, right, destination;
-    value = x87_memory_word();
+    value = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     add_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -44,12 +44,12 @@ void fimul_m16int(unsigned slot);
 void fimul_m16int(unsigned slot)
 {
     RegisterWord value, scratch, left, right, destination;
-    value = x87_memory_word();
+    value = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     multiply_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -59,12 +59,12 @@ void fisub_m16int(unsigned slot);
 void fisub_m16int(unsigned slot)
 {
     RegisterWord value, scratch, left, right, destination;
-    value = x87_memory_word();
+    value = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     subtract_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -74,12 +74,12 @@ void fisubr_m16int(unsigned slot);
 void fisubr_m16int(unsigned slot)
 {
     RegisterWord value, scratch, left, right, destination;
-    value = x87_memory_word();
+    value = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right(slot);
-    destination = x87_destination();
+    right = x87_right();
+    destination = X87_SLOT(x87_top_slot(slot));
     subtract_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -89,12 +89,12 @@ void fidiv_m16int(unsigned slot);
 void fidiv_m16int(unsigned slot)
 {
     RegisterWord value, scratch, left, right, destination;
-    value = x87_memory_word();
+    value = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     divide_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -104,12 +104,12 @@ void fidivr_m16int(unsigned slot);
 void fidivr_m16int(unsigned slot)
 {
     RegisterWord value, scratch, left, right, destination;
-    value = x87_memory_word();
+    value = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right(slot);
-    destination = x87_destination();
+    right = x87_right();
+    destination = X87_SLOT(x87_top_slot(slot));
     divide_word_extended_from_c(left, right, destination);
     x87_continue();
 }

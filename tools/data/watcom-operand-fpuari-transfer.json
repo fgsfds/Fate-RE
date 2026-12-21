@@ -1,0 +1,248 @@
+{
+  "bytes": 186,
+  "previous_inline": 74,
+  "transferred_ranges": [
+    [
+      1,
+      3
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      32,
+      34
+    ],
+    [
+      49,
+      53
+    ],
+    [
+      63,
+      65
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      94,
+      96
+    ],
+    [
+      111,
+      115
+    ],
+    [
+      125,
+      127
+    ],
+    [
+      142,
+      146
+    ],
+    [
+      156,
+      158
+    ],
+    [
+      173,
+      177
+    ]
+  ],
+  "inline_bytes": 38,
+  "inline_offsets": [
+    [
+      0,
+      1
+    ],
+    [
+      27,
+      31
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      58,
+      62
+    ],
+    [
+      62,
+      63
+    ],
+    [
+      89,
+      93
+    ],
+    [
+      93,
+      94
+    ],
+    [
+      107,
+      111
+    ],
+    [
+      120,
+      124
+    ],
+    [
+      124,
+      125
+    ],
+    [
+      151,
+      155
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      169,
+      173
+    ],
+    [
+      182,
+      186
+    ]
+  ],
+  "before_source_sha256": "b85320be73b33fc96c25b25ae5a02fa3c1184e8fe922e7326f2bac9168169034",
+  "source_sha256": "b4f75b1c2a7632a5d8cdd03f2ba5043dff2970e08bd90317b3f537c6b06e0bf8",
+  "ordinary_object_sha256": "c67ae0e736eadaa7f400e7b30e46bbddc34f6685d2b65f4db314254da44d4795",
+  "marker_object_sha256": "389c57175c51b1ce378aaca9fc7337586eeeceb268770d9ddcfbffa80f929a23",
+  "baseline_marker_sha256": "98a20d65139a7d55bd05013ea37139f71c2c3b8b680f58d4cf9ee39b29b826a4",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpuari.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "29aa48dd5212a20c3c46dd6c2af62a60053c6a85da60b0227a9b2402cbcb5fd1",
+  "baseline_report_sha256": "39b40c8174c484b0d5ddd7d8f58511706fae5df72ba9d62b206d178c74487756",
+  "updated_report_sha256": "77d47873438b8ed5ef1a74142b659edcf1247da5d22beaad9a506b4f1becf174",
+  "publics": [
+    {
+      "symbol": "fiadd_m32int_",
+      "offset": 0,
+      "raw_offset": 579963,
+      "bytes": 31,
+      "previous_inline": 11,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fimul_m32int_",
+      "offset": 31,
+      "raw_offset": 579994,
+      "bytes": 31,
+      "previous_inline": 11,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fisub_m32int_",
+      "offset": 62,
+      "raw_offset": 580081,
+      "bytes": 31,
+      "previous_inline": 11,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fisubr_m32int_",
+      "offset": 93,
+      "raw_offset": 580112,
+      "bytes": 31,
+      "previous_inline": 15,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fidiv_m32int_",
+      "offset": 124,
+      "raw_offset": 580143,
+      "bytes": 31,
+      "previous_inline": 11,
+      "inline_bytes": 5,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "fidivr_m32int_",
+      "offset": 155,
+      "raw_offset": 580174,
+      "bytes": 31,
+      "previous_inline": 15,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    }
+  ],
+  "before_source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  },
+  "source_headers": {
+    "src/runtime/emuframe.h": "089e93a5bc79d3d25048b6620b159744763825b6d39878134f9e3edae1b0d1dc"
+  }
+}

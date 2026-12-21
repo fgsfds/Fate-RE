@@ -18,7 +18,7 @@ void fcom_m32real(unsigned slot);
 void fcom_m32real(unsigned slot)
 {
     RegisterWord bits, scratch, top, condition;
-    bits = x87_memory_low();
+    bits = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_from_c(bits, scratch);
     top = x87_left(X87_SLOT(slot));
@@ -32,7 +32,7 @@ void fcomp_m32real(unsigned slot);
 void fcomp_m32real(unsigned slot)
 {
     RegisterWord bits, scratch, top, condition;
-    bits = x87_memory_low();
+    bits = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_from_c(bits, scratch);
     top = x87_left(X87_SLOT(slot));

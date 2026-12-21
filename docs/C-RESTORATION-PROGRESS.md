@@ -30,6 +30,21 @@ The segment prefixes and the 16-bit AND that clears TOP stay inline.
 The tests exercise all eight positions with four different initial status
 and tag patterns, including wraparound from slot zero to slot seven.
 
+C now supplies 304 more bytes in 57 handlers across 19 x87 objects. The
+[shared operand helpers](../src/runtime/emuframe.h) keep the ES override
+on memory reads and writes. Binding a signed word to AX preserves the
+separate load and sign extension. C computes the result addresses in EBX
+and both arguments of four register comparisons. Those four objects
+now contain no inline assembly. Two EDX address helpers remain for
+arithmetic because the tested C forms split the indexed LEA.
+
+All 19 objects kept their full CODE and fixups. Independent measurements
+agree on the offsets of all 459 remaining inline bytes, including 83
+single-byte segment overrides. The [marker tests](../tools/tests/test_watcom_marker_retry.py)
+cover labels at the end of an inline block and a final jump through the
+emulator frame. They reject altered displacements and branches entering
+a split instruction.
+
 Watcom's `inp`, `outp` and `outpw` intrinsics now generate 275 bytes
 previously supplied by inline assembly in six video units. These are
 platform-specific C intrinsics. The machine still executes the same port
@@ -1333,12 +1348,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 371,602 | 89.621% |
+| Compiler-generated instructions | 371,906 | 89.694% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 15,472 | 3.731% |
+| Inline assembly in C objects | 15,168 | 3.658% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 38,267 | 9.229% |
+| **Known assembly including inline assembly** | 37,963 | 9.156% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -20,13 +20,13 @@ void fsub_m64real(unsigned slot);
 void fsub_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, left, right, destination;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     subtract_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -36,13 +36,13 @@ void fsubr_m64real(unsigned slot);
 void fsubr_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, left, right, destination;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right(slot);
-    destination = x87_destination();
+    right = x87_right();
+    destination = X87_SLOT(x87_top_slot(slot));
     subtract_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -52,13 +52,13 @@ void fdiv_m64real(unsigned slot);
 void fdiv_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, left, right, destination;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     divide_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -68,13 +68,13 @@ void fdivr_m64real(unsigned slot);
 void fdivr_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, left, right, destination;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right(slot);
-    destination = x87_destination();
+    right = x87_right();
+    destination = X87_SLOT(x87_top_slot(slot));
     divide_extended_from_c(left, right, destination);
     x87_continue();
 }

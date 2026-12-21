@@ -20,8 +20,8 @@ void fcom_m64real(unsigned slot);
 void fcom_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, top, condition;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     top = x87_left(X87_SLOT(slot));
@@ -35,8 +35,8 @@ void fcomp_m64real(unsigned slot);
 void fcomp_m64real(unsigned slot)
 {
     RegisterWord low, high, scratch, top, condition;
-    low = x87_memory_low();
-    high = x87_memory_high();
+    low = X87_MEMORY_LOW;
+    high = X87_MEMORY_HIGH;
     scratch = X87_TEMP;
     extend_double_from_c(low, high, scratch);
     top = x87_left(X87_SLOT(slot));

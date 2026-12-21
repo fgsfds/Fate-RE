@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "085f80932939c66ef0bb94e71f5abf877631258abd2179e10dd4a88bacf68f65",
-  "report_sha256": "39b40c8174c484b0d5ddd7d8f58511706fae5df72ba9d62b206d178c74487756",
+  "build_inventory_sha256": "29aa48dd5212a20c3c46dd6c2af62a60053c6a85da60b0227a9b2402cbcb5fd1",
+  "report_sha256": "77d47873438b8ed5ef1a74142b659edcf1247da5d22beaad9a506b4f1becf174",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 371602,
+  "compiler_instructions": 371906,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 15472,
+  "inline_assembly": 15168,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -498,6 +498,101 @@
       "source": "src/runtime/fpu_word_memory_m16_restore.c",
       "evidence": "tools/data/watcom-push-word-transfer.json",
       "sha256": "1f7bcffa59cfbf6ea732d67b58ddec2ffdf6c9b6ee8042743c0b3b06517b5a4c"
+    },
+    {
+      "source": "src/runtime/fpu_double_add_mul.c",
+      "evidence": "tools/data/watcom-operand-fpudam-transfer.json",
+      "sha256": "5d0c246cbf80828548aaab38838f0628b7469235843628ac8016f98cccd65831"
+    },
+    {
+      "source": "src/runtime/fpu_integer_memory.c",
+      "evidence": "tools/data/watcom-operand-fpuimm-transfer.json",
+      "sha256": "88a4b0b1f2e5407f33728b42ca0791e0874ecc15f3c71746154fb29279d22f54"
+    },
+    {
+      "source": "src/runtime/fpu_single_arithmetic.c",
+      "evidence": "tools/data/watcom-operand-fpu1ar-transfer.json",
+      "sha256": "2527a0d7c0c926c0509c611642d0a3e3fc2b7e8ec74aac706b1404d15c27f666"
+    },
+    {
+      "source": "src/runtime/fpu_word_memory_m16_restore.c",
+      "evidence": "tools/data/watcom-operand-fpwm16c-transfer.json",
+      "sha256": "10c7152d9a5c7812bea296ceaeea7762bc43ffc5f4939069fb61461468cbcfd6"
+    },
+    {
+      "source": "src/runtime/fpu_double_sub_div.c",
+      "evidence": "tools/data/watcom-operand-fpudsv-transfer.json",
+      "sha256": "cc7edb10f5edbb3660cfc962787c0786dbbe1644916a05fd98b1c5eb1e71cbf5"
+    },
+    {
+      "source": "src/runtime/fpu_double_compare.c",
+      "evidence": "tools/data/watcom-operand-fcomdbl-transfer.json",
+      "sha256": "b99167a4d063656d48f7bba8e8f318e825518eeafa9472ebf15966322a806540"
+    },
+    {
+      "source": "src/runtime/fpu_single_compare.c",
+      "evidence": "tools/data/watcom-operand-fcomsng-transfer.json",
+      "sha256": "021191e34fd342d892b572da91609103eaff1a33d2155f91c3d973060ab2223c"
+    },
+    {
+      "source": "src/runtime/fpu_integer_compare.c",
+      "evidence": "tools/data/watcom-operand-fcomint-transfer.json",
+      "sha256": "59e5a8efcf50836b74c4611d49251b6ad00b7798788eaf8ee9c4b0757f6537d8"
+    },
+    {
+      "source": "src/runtime/fpu_integer_arithmetic.c",
+      "evidence": "tools/data/watcom-operand-fpuari-transfer.json",
+      "sha256": "ffcefeb5a507f25d9afc6ce851b6db48f3d101d044db7571b4d0ebe82e26cad2"
+    },
+    {
+      "source": "src/runtime/fpu_word_integer_arithmetic.c",
+      "evidence": "tools/data/watcom-operand-fpuwrd-transfer.json",
+      "sha256": "07b5aa93242847b216c9cb941cc5c2fda3a1f8e74fda710f53e48ae6d1f15558"
+    },
+    {
+      "source": "src/runtime/fpu_word_integer_compare.c",
+      "evidence": "tools/data/watcom-operand-fcomwrd-transfer.json",
+      "sha256": "51e82aea169c410a149ec875189e5e14219e7dae9412fc47c5c234cdf9b516fc"
+    },
+    {
+      "source": "src/runtime/fpu_register_handlers.c",
+      "evidence": "tools/data/watcom-operand-fpuentr-transfer.json",
+      "sha256": "f272db2165cc7831b79f3df6f2f01bf6c43d35ec028d3fca1d0a0d06c9687516"
+    },
+    {
+      "source": "src/runtime/fpu_compare_sti.c",
+      "evidence": "tools/data/watcom-operand-fcomsti-transfer.json",
+      "sha256": "aa3575052aab7deac3eb5d557a0466ffca4c43e125f692cb1589b54f7030b30a"
+    },
+    {
+      "source": "src/runtime/fpu_unordered_compare_sti.c",
+      "evidence": "tools/data/watcom-operand-fucmsti-transfer.json",
+      "sha256": "d6143753ba3a022641ab9637b50dc6980f69f0d834acfd15411f0aee93c32e0c"
+    },
+    {
+      "source": "src/runtime/fpu_compare_pop_sti.c",
+      "evidence": "tools/data/watcom-operand-fcpsti-transfer.json",
+      "sha256": "2365aabf2236eb02abf8192105915b6c190a23ec5350b7fa0029b37cd76fa66b"
+    },
+    {
+      "source": "src/runtime/fpu_unordered_compare_pop_sti.c",
+      "evidence": "tools/data/watcom-operand-fucpsti-transfer.json",
+      "sha256": "e190364f4b87e3851a91494c82ff8d2eef9a123ba2560b23601f38a224f35147"
+    },
+    {
+      "source": "src/runtime/fpu_single_stores.c",
+      "evidence": "tools/data/watcom-operand-fpustor-transfer.json",
+      "sha256": "7552c732a74bca11374537d35ee6daf6cc9a9547506a934791ad9e647ab19b71"
+    },
+    {
+      "source": "src/runtime/fpu_double_stores.c",
+      "evidence": "tools/data/watcom-operand-fpudstr-transfer.json",
+      "sha256": "ab84c9a5c4142157615658305cfcec2122b259c6fa022c9ce60f2bcbbd1dbc13"
+    },
+    {
+      "source": "src/runtime/fpu_word_memory_restore.c",
+      "evidence": "tools/data/watcom-operand-fpwmemc-transfer.json",
+      "sha256": "26e7e3b2b830a1633eee297b0d7cf16d11310714be5a77e48e38e7266f187b5d"
     }
   ],
   "standalone_transfers": [

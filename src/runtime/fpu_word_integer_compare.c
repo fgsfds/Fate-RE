@@ -20,7 +20,7 @@ void ficom_m16int(unsigned slot);
 void ficom_m16int(unsigned slot)
 {
     RegisterWord bits, scratch, top, condition;
-    bits = x87_memory_word();
+    bits = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_compare_integer(bits, scratch);
     top = x87_left(X87_SLOT(slot));
@@ -34,7 +34,7 @@ void ficomp_m16int(unsigned slot);
 void ficomp_m16int(unsigned slot)
 {
     RegisterWord bits, scratch, top, condition;
-    bits = x87_memory_word();
+    bits = X87_MEMORY_WORD;
     scratch = X87_TEMP;
     extend_word_compare_integer(bits, scratch);
     top = x87_left(X87_SLOT(slot));

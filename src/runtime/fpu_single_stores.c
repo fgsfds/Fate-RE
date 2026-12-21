@@ -4,9 +4,6 @@ extern RegisterWord pack_single_from_c(RegisterWord address);
 #pragma aux pack_single_from_c "pack_single" parm [eax] value [eax] \
     modify exact [eax edx];
 
-void store_single_result_es(RegisterWord value);
-#pragma aux store_single_result_es = "mov es:[esi],eax" parm [eax] modify exact [];
-
 extern void decode_next(void);
 #pragma aux decode_next "decode_next" aborts modify exact [];
 
@@ -18,7 +15,7 @@ void fst_m32real(unsigned slot);
 void fst_m32real(unsigned slot)
 {
     RegisterWord value = pack_single_from_c(x87_left(X87_SLOT(slot)));
-    store_single_result_es(value);
+    *x87_operand() = value;
     decode_next();
 }
 
@@ -27,6 +24,6 @@ void fstp_m32real(unsigned slot);
 void fstp_m32real(unsigned slot)
 {
     RegisterWord value = pack_single_from_c(x87_left(X87_SLOT(slot)));
-    store_single_result_es(value);
+    *x87_operand() = value;
     mark_empty_and_pop();
 }

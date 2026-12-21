@@ -7,7 +7,8 @@ from pathlib import Path
 
 from capstone import (CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP,
                       CS_GRP_BRANCH_RELATIVE, Cs)
-from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_CS, X86_REG_DS
+from capstone.x86_const import (X86_INS_JMP, X86_OP_IMM, X86_OP_MEM, X86_REG_CS,
+                                X86_REG_DS, X86_REG_EBP, X86_REG_ES)
 
 from leaf_batch import actor_slice_binder
 from match_objects import read_object
@@ -197,9 +198,12 @@ def cached_flat_groups(blob):
     return frozenset(flat_frame_groups(blob))
 
 
+SEGMENT_OVERRIDES = {b'\x26': X86_REG_ES, b'\x2e': X86_REG_CS, b'\x3e': X86_REG_DS}
+
+
 def split_prefix(opcode):
     """A single segment override prefixes the closing marker in the probe."""
-    if opcode[:1] not in (b'\x2e', b'\x3e'):
+    if opcode[:1] not in SEGMENT_OVERRIDES:
         return False
     return opcode[1:] == MARK_END or (len(opcode) == 3 and opcode[1] == 0xcd and opcode[2] >= 0x80)
 
@@ -211,8 +215,8 @@ def prefixed_memory(decoder, prefix, following):
         raise ValueError('Missing instruction after inline segment override')
     data = prefix + bytes(following.bytes)
     insn = next(decoder.disasm(data, following.address - 1, count=1), None)
-    override = X86_REG_CS if prefix == b'\x2e' else X86_REG_DS
-    if (insn is None or insn.size != len(data) or insn.mnemonic == 'lea'
+    override = SEGMENT_OVERRIDES[prefix]
+    if (insn is None or insn.size != len(data) or insn.mnemonic in ('lea', 'nop')
             or following.prefix[1] or insn.mnemonic != following.mnemonic
             or [op.mem.segment for op in insn.operands if op.type == X86_OP_MEM] != [override]):
         raise ValueError('Ambiguous inline segment override')
@@ -377,6 +381,30 @@ def flat_external_transfer(insn, refs, ordinary, marked):
             and refs[0][4][1] in cached_flat_groups(marked))
 
 
+def checked_split_transfer(index, base, probe, ordinary, marked):
+    """Keep split prefixes out of branch targets and instruction displacements."""
+    a, b = base.instructions[index], probe.instructions[index]
+    refs = base.references.get(index, ())
+    if flat_external_transfer(a, refs, ordinary, marked):
+        return True
+    if (refs or not a.group(CS_GRP_JUMP) or not probe.inline[index]
+            or index in probe.overrides or a.bytes != b.bytes):
+        return False
+    if not direct_branch(a):
+        # A terminal indirect jump reads its continuation from the frame.
+        # There is no encoded CODE target to adjust in the diagnostic object.
+        return (a.id == X86_INS_JMP and index + 1 == len(base.instructions)
+                and len(a.operands) == 1 and a.operands[0].type == X86_OP_MEM
+                and a.operands[0].mem.base == X86_REG_EBP and not a.operands[0].mem.index
+                and a.operands[0].mem.segment == X86_REG_DS)
+    # A label inside this one pragma can sit just before the end marker.
+    # Require the same instruction boundary and exact physical displacement.
+    target = base.positions.get(a.operands[0].imm)
+    if target is None or target != probe.positions.get(b.operands[0].imm):
+        return False
+    return any(lo <= index < hi and lo <= target <= hi for lo, hi in probe.invocations)
+
+
 def flat_external_call(insn, refs, ordinary, marked):
     return (insn.group(CS_GRP_CALL)
             and flat_external_transfer(insn, refs, ordinary, marked))
@@ -527,11 +555,9 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
     for index, (original, counting) in enumerate(zip(base.instructions, probe.instructions)):
         if original.mnemonic != counting.mnemonic:
             raise ValueError(f'Opcode changed at {original.address:#x}: {original.mnemonic} vs {counting.mnemonic}')
-        # Do not infer internal targets through a split prefix. Only allow
-        # matching direct external calls and jumps with flat OMF fixups.
         if (probe.overrides and (original.group(CS_GRP_BRANCH_RELATIVE)
                                  or original.group(CS_GRP_JUMP) or original.group(CS_GRP_CALL))
-                and not flat_external_transfer(original, base.references.get(index, ()), ordinary, marked)):
+                and not checked_split_transfer(index, base, probe, ordinary, marked)):
             raise ValueError('Unverified control flow with split segment override')
         fixed = FIXED_SHORT_BRANCHES.get(symbol, {}).get(original.address)
         if linked_literals and original.address in linked_literals:

@@ -31,12 +31,12 @@ void fadd_m32real(unsigned slot)
 {
     RegisterWord operand, scratch, left, right, destination;
 
-    operand = x87_memory_low();
+    operand = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     add_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -47,12 +47,12 @@ void fmul_m32real(unsigned slot)
 {
     RegisterWord operand, scratch, left, right, destination;
 
-    operand = x87_memory_low();
+    operand = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     multiply_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -63,12 +63,12 @@ void fsub_m32real(unsigned slot)
 {
     RegisterWord operand, scratch, left, right, destination;
 
-    operand = x87_memory_low();
+    operand = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     subtract_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -79,12 +79,12 @@ void fsubr_m32real(unsigned slot)
 {
     RegisterWord operand, scratch, left, right, destination;
 
-    operand = x87_memory_low();
+    operand = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right(slot);
-    destination = x87_destination();
+    right = x87_right();
+    destination = X87_SLOT(x87_top_slot(slot));
     subtract_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -95,12 +95,12 @@ void fdiv_m32real(unsigned slot)
 {
     RegisterWord operand, scratch, left, right, destination;
 
-    operand = x87_memory_low();
+    operand = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = x87_destination();
+    destination = X87_SLOT(x87_top_slot(slot));
     divide_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -111,12 +111,12 @@ void fdivr_m32real(unsigned slot)
 {
     RegisterWord operand, scratch, left, right, destination;
 
-    operand = x87_memory_low();
+    operand = X87_MEMORY_LOW;
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right(slot);
-    destination = x87_destination();
+    right = x87_right();
+    destination = X87_SLOT(x87_top_slot(slot));
     divide_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -136,8 +136,8 @@ void fld_m32real(RegisterWord top)
     RegisterWord operand, destination;
 
     X87_PUSH(top);
-    operand = x87_memory_low();
-    destination = x87_right(top);
+    operand = X87_MEMORY_LOW;
+    destination = X87_SLOT(x87_top_slot(top));
     extend_single_for_fld(operand, destination);
     decode_next();
 }

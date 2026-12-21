@@ -1,0 +1,72 @@
+{
+  "bytes": 56,
+  "previous_inline": 6,
+  "transferred_ranges": [
+    [
+      1,
+      3
+    ],
+    [
+      29,
+      31
+    ]
+  ],
+  "inline_bytes": 2,
+  "inline_offsets": [
+    [
+      0,
+      1
+    ],
+    [
+      28,
+      29
+    ]
+  ],
+  "before_source_sha256": "bc260a40325c7571b737ca49c5d9f9b09d43d9f3cf7d71c28b1da43d12c017a0",
+  "source_sha256": "9fa1fa4e7a9f8ca2a93a7521bd2ded088e95db7e050a8a3553c1540fb24be4fb",
+  "ordinary_object_sha256": "3d1eadca3d1db223a75e593a5ae71ab453c4c7e5572a627ff8eca8e143abb6c7",
+  "marker_object_sha256": "863af86074f11804dc9687aab516c38d7255807b3db8f077718be354a14117d3",
+  "baseline_marker_sha256": "fda64a36e130c735e7c9e1ef941becfea608259a2b39a11f8267ba43aec02763",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fcomint.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "29aa48dd5212a20c3c46dd6c2af62a60053c6a85da60b0227a9b2402cbcb5fd1",
+  "baseline_report_sha256": "39b40c8174c484b0d5ddd7d8f58511706fae5df72ba9d62b206d178c74487756",
+  "updated_report_sha256": "77d47873438b8ed5ef1a74142b659edcf1247da5d22beaad9a506b4f1becf174",
+  "publics": [
+    {
+      "symbol": "ficom_m32int_",
+      "offset": 0,
+      "raw_offset": 580025,
+      "bytes": 28,
+      "previous_inline": 3,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "symbol": "ficomp_m32int_",
+      "offset": 28,
+      "raw_offset": 580053,
+      "bytes": 28,
+      "previous_inline": 3,
+      "inline_bytes": 1,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "before_source_headers": {
+    "src/runtime/emuframe.h": "d916fdc42ad39c9aee632cce72c3ae2959f9b9055d6e81c4c5a8b505c2dfbb43"
+  },
+  "source_headers": {
+    "src/runtime/emuframe.h": "089e93a5bc79d3d25048b6620b159744763825b6d39878134f9e3edae1b0d1dc"
+  }
+}

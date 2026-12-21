@@ -22,10 +22,6 @@ unsigned short checked_signed_word(RegisterWord packed);
     "db 3bh,0c2h" "je in_range" "mov ax,8000h" "in_range:" \
     parm [eax] value [ax] modify exact [eax edx];
 
-void store_integer_word_es(unsigned short value);
-#pragma aux store_integer_word_es = "db 26h" "mov [esi],ax" \
-    parm [ax] modify exact [];
-
 extern void mark_empty_and_pop(void);
 #pragma aux mark_empty_and_pop "mark_empty_and_pop" aborts modify exact [];
 
@@ -41,7 +37,7 @@ void fistp_m16int(unsigned slot)
     round_to_integer_with_control(address, rounding_control);
     address = X87_SLOT(slot);
     packed = pack_signed_integer(address);
-    store_integer_word_es(checked_signed_word(packed));
+    *(unsigned short *)x87_operand() = checked_signed_word(packed);
     mark_empty_and_pop();
 }
 
@@ -74,7 +70,7 @@ void fist_m16int(unsigned slot)
     round_to_integer_with_control(address, rounding_control);
     address = X87_SLOT(slot);
     packed = pack_signed_integer(address);
-    store_integer_word_es(checked_signed_word(packed));
+    *(unsigned short *)x87_operand() = checked_signed_word(packed);
     restore_extended_integer_state();
     dispatch_next_fpu_instruction();
 }
@@ -91,8 +87,8 @@ void fild_m16int(RegisterWord top)
     RegisterWord operand, destination;
 
     X87_PUSH(top);
-    operand = x87_memory_word();
-    destination = x87_right(top);
+    operand = X87_MEMORY_WORD;
+    destination = X87_SLOT(x87_top_slot(top));
     extend_integer_for_fild(operand, destination);
     dispatch_next_fpu_instruction();
 }
@@ -110,8 +106,8 @@ void load_integer_low_dword(RegisterWord top)
     RegisterWord operand, destination;
 
     X87_PUSH(top);
-    operand = x87_memory_low();
-    destination = x87_right(top);
+    operand = X87_MEMORY_LOW;
+    destination = X87_SLOT(x87_top_slot(top));
     extend_unsigned_integer_for_fild(operand, destination);
     dispatch_next_fpu_instruction();
 }
