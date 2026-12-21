@@ -50,6 +50,88 @@ ceilscan (long x1, long x2, long sectnum)
             with self.assertRaisesRegex(ValueError, 'Unreviewed'):
                 helpers.engine_calls(source.replace('19960320L', guard), 'ceilscan')
 
+    def test_choose_only_one_early_drawing_path(self):
+        src = """
+void drawsprite(void)
+{
+#ifdef SUPERBUILD
+    special();
+#elif (LIBVER_BUILDREV < 19960427L)
+#if (LIBVER_BUILDREV >= 19960320L)
+    later();
+#else
+    scale();
+#endif
+#elif (LIBVER_BUILDREV < 19961006L)
+    later();
+#else
+    fallback();
+#endif
+}
+"""
+        got = helpers.engine_calls(src, 'drawsprite')
+        self.assertEqual(got, {'drawsprite': 1, 'scale': 1})
+        for bad in (src * 2, src.replace('19960427L', '19960321L'),
+                    src.replace('#endif', '', 1), src.replace('#else', '#else\n#else', 1),
+                    src.replace('SUPERBUILD', 'OTHER'), src.replace('#ifdef SUPERBUILD', '#else')):
+            with self.assertRaises(ValueError):
+                helpers.engine_calls(bad, 'drawsprite')
+
+    def test_short_arithmetic_needs_the_exact_witness_and_instruction_edges(self):
+        scale = bytes.fromhex('f7ebf7f9')
+        pair = [(1, 0, 'proc_')]
+        # A byte match inside mov eax, imm32 has neither required boundary.
+        body = b'\xb8' + scale + scale
+        self.assertFalse(helpers.match_sites({'other': scale}, body, pair, []))
+        self.assertFalse(helpers.match_sites({'scale': scale[::-1]}, body[::-1], pair, []))
+        self.assertEqual(helpers.match_sites({'scale': scale}, body, pair, []),
+                         {('proc', 'scale'): [1, 5]})
+        def check(offset, code=body, symbols=pair):
+            helpers.check_boundaries(code, symbols, {'scale': dict(bytes=4, sites={'proc': [hex(offset)]})})
+        check(5)
+        for pos in (0, 1, 6):
+            with self.assertRaisesRegex(ValueError, 'Partial'):
+                check(pos)
+        with self.assertRaisesRegex(ValueError, 'Incomplete'):
+            check(5, body + b'\x0f')
+        with self.assertRaisesRegex(ValueError, 'Ambiguous'):
+            check(5, symbols=pair + [(1, 5, 'proc_')])
+
+    def test_mode_x_requires_six_flat_external_operands(self):
+        code = bytes(helpers.MODE_X_SIZE)
+        slots = (54, 412, 435, 451, 467, 1368)
+        def verify(**changes):
+            refs = [dict(segment=1, offset=p, width=4, relative=False, location=9, frame=(1, 2),
+                         target=(2, 1 if i < 4 else 2), displacement=0) for i, p in enumerate(slots)]
+            refs[0].update(changes)
+            return helpers.mode_x_code((({}, {'data': code}), [(1, 0, 'setxmode_')],
+                                        (None, '_xdim', '_ydim'), {2}, [SimpleNamespace(**r) for r in refs]))
+        self.assertEqual(verify(), (0, code))
+        for change in (dict(relative=True), dict(offset=53), dict(width=2), dict(location=1),
+                       dict(frame=(1, 1)), dict(target=(2, 2)), dict(target=(0, 1)), dict(displacement=1)):
+            with self.assertRaisesRegex(ValueError, 'Mode X'):
+                verify(**change)
+
+    def test_short_ledger_entries_are_scoped_to_reviewed_evidence(self):
+        image = bytearray(helpers.SIZE)
+        start = helpers.MODE_X
+        member = dict(member='engine.obj', package='engine', member_sha256=helpers.ENGINE,
+                      status='candidate', address=hex(-0x25600), size=len(image))
+        entry = json.loads(helpers.LEDGER.read_bytes())['helpers']['kinp']
+        offsets = entry['sites']['setxmode']
+        for off in offsets:
+            image[int(off, 0)] = 0xec
+        def ranges(name, row):
+            return helpers.ranges(image, dict(members=[member]), dict(pins=helpers.PINS, helpers={name: row}))
+        with patch.object(helpers, 'RAW', 0):
+            self.assertEqual(len(ranges('kinp', entry)), 13)
+            for name, change in [('kinp', dict(sites={'other': offsets})),
+                                 ('kinp', dict(sites={'setxmode': offsets[1:]})),
+                                 ('kinp', dict(sites={'setxmode': [hex(start-1)] + offsets[1:]})),
+                                 ('kinp', dict(sha256='0' * 64)), ('other', {}), ('scale', {})]:
+                with self.assertRaisesRegex(ValueError, 'Mode X|signature|helper size'):
+                    ranges(name, dict(entry, **change))
+
     def test_square_root_change_needs_both_operands_and_all_anchors(self):
         from verify_c_leaf import DATA_OFFSETS
         base = 0x1902c0
@@ -190,7 +272,14 @@ ceilscan (long x1, long x2, long sectnum)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (67, 498, 8413))
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (75, 757, 9365))
+        for name, total in [('scale', 74), ('mulscale', 12), ('koutpw', 92), ('koutp', 15), ('kinp', 13)]:
+            row = doc['helpers'][name]
+            self.assertEqual(sum(map(len, row['sites'].values())), total)
+            if name in helpers.SHORT:
+                self.assertEqual((row['bytes'], row['sha256']), helpers.SHORT[name])
+            else:
+                self.assertEqual(list(row['sites']), ['setxmode'])
         counts = {k: len(v) for k, v in doc['helpers']['krecipasm']['sites'].items()}
         self.assertEqual(counts, {'grouscan': 5, 'drawsprite': 3, 'krecip': 1})
         for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8),

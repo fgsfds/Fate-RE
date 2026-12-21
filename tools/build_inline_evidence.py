@@ -24,16 +24,10 @@ PINS = {'engine_object': ENGINE, 'engine_source': SOURCE, 'pragma_header': PRAGM
 # Only the named pairs have a reviewed difference between the number of
 # source calls (including alternate revisions) and complete object sites.
 REVIEWED_COUNTS = {
-    ('clearbufbyte', 'drawsprite'): (4, 3),
     ('clearbufbyte', 'owallmost'): (6, 3),
     ('clearbufbyte', 'wallmost'): (6, 3),
-    ('clearbufbyte', 'preparemirror'): (3, 2),
-    ('copybufbyte', 'completemirror'): (3, 2),   # Two early paths and a later linear-only variant.
-    ('copybufreverse', 'completemirror'): (3, 2),
     ('fillscreen16', 'clear2dscreen'): (3, 1),  # One shared tail for all three sizes.
     ('mulscale16', 'grouscan'): (6, 4),  # The original uses two shifts before the view scaling revision.
-    ('redblueblit', 'nextpage'): (2, 1),  # One call in each mutually exclusive stereo path.
-    ('mulscale14', 'draw2dgrid'): (11, 6),  # Five calls in mutually exclusive alternatives.
 }
 
 
@@ -55,7 +49,7 @@ def witness(header):
     declarations = {}
     for m in re.finditer(r'^#pragma aux (\w+) = *\\\n(.*?)(?=\n\n)', source, re.M | re.S):
         name = m[1]
-        if re.fullmatch(r'([dt]?mulscale|divscale)\d*|clearbufbyte|copybufbyte|copybufreverse|'
+        if re.fullmatch(r'([dt]?mulscale|divscale)\d*|scale|clearbufbyte|copybufbyte|copybufreverse|'
                         r'chainblit|redblueblit|limitrate|qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
                         r'drawpixel16|fillscreen16|swap(char2?|short|long)|readmousexy', name):
             declarations.setdefault(name, m.group().rstrip('\\'))
@@ -67,7 +61,7 @@ def witness(header):
         n = parameters[1].count('[') if parameters else 0
         args = [f'a{i}' for i in range(n)]
         params = ', '.join('long ' + a for a in args) or 'void'
-        returns = name.startswith(('mul', 'dmul', 'tmul', 'div', 'klabs', 'ksgn'))
+        returns = name.startswith(('scale', 'mul', 'dmul', 'tmul', 'div', 'klabs', 'ksgn'))
         kind, op = ('long', 'return ') if returns else ('void', '')
         fragments.append(f'extern {kind} {name}({params});\n{pragma};\n'
                          f'{kind} witness_{name}({params}) {{ {op}{name}({", ".join(args)}); }}\n')
@@ -121,15 +115,19 @@ def compile_helpers(header):
     return compiled_helpers(*compile_pair(normal, marked), names)
 
 
-def call_order(source, name):
-    """Find named calls in a single identifiable source definition."""
+def definition(source, name):
+    """Locate a unique function body after its optional declaration."""
     prefix = r'^(?:(?:static|void|short|long|char|unsigned|int|inline|far|__interrupt|signed|_interrupt)\s+)*'
     matches = [m.start() for m in re.finditer(prefix + re.escape(name) + r'\s*\(', source, re.M)
                if not source[m.start():source.index('\n', m.start())].endswith(';')]
     if len(matches) != 1:
-        return []
+        return ''
     start = matches[0]
-    body = source[start:source.index('\n}', start) + 2]
+    return source[start:source.index('\n}', start) + 2]
+
+
+def call_order(source, name):
+    body = definition(source, name)
     return re.findall(r'\b(\w+)\s*\(', re.sub(r'//[^\n]*|/\*.*?\*/', '', body, flags=re.S))
 
 
@@ -146,28 +144,61 @@ def early_scan(source, name):
     start = source.index('\n' + name + ' (') + 1
     start = source.rindex('\n#if ', 0, start) + 1
     end = source.index('\n}', start) + 2
-    active, lines = [], []
-    for line in source[start:end].splitlines():
-        if line.startswith('#if '):
-            cond = re.fullmatch(r'#if \(LIBVER_BUILDREV (<|>=) 1996(?:0320|0427|1012)L\)(?: //.*)?', line)
-            if not cond:
-                raise ValueError('Unreviewed engine revision guard ' + line)
-            active.append(cond[1] == '<')
-        elif line.startswith('#else') and active:
-            active[-1] = not active[-1]
-        elif line.startswith('#endif') and active:
-            active.pop()
-        elif line.startswith('#'):
-            raise ValueError('Unexpected scan directive ' + line)
-        elif all(active):
-            lines.append(line)
-    if active or not lines or not lines[0].startswith(name+' (') or 'short sectnum' not in lines[0]:
+    result = early_paths(source[start:end], name, ('19960320', '19960427', '19961012'))
+    if not result.startswith(name + ' (') or 'short sectnum' not in result.splitlines()[0]:
         raise ValueError('Incomplete early definition of ' + name)
+    return result
+
+
+# Single-definition functions with alternative drawing paths in ENGINE.C.
+EARLY_DRAW = ('drawsprite', 'drawalls', 'drawmapview', 'wallscan', 'maskwallscan',
+              'alignceilslope', 'alignflorslope', 'draw2dgrid', 'preparemirror',
+              'completemirror', 'nextpage')
+DRAW_CUTOFFS = ('19960320', '19960427', '19960820', '19961006', '19961112',
+                '19970212', '19970522', '19970602', '20000614')
+
+
+def early_paths(body, name, cutoffs):
+    """Select the reviewed October 1995 branches, including nested alternatives."""
+    if not body:
+        raise ValueError('Expected one definition for ' + name)
+    # Each level records the active branch, any branch taken, and a final else.
+    guards, lines = [], []
+    for line in body.splitlines():
+        directive = line.split('//')[0].strip()
+        if not directive.startswith('#'):
+            if all(active for active, _, _ in guards):
+                lines.append(line)
+            continue
+        match = re.fullmatch(r'#(if|elif) \(LIBVER_BUILDREV (<|>=) (\d{8})L\)', directive)
+        if ((match and match[3] in cutoffs) or
+                (directive == '#ifdef SUPERBUILD' and name == 'drawsprite')):
+            # Each cutoff postdates the object. SUPERBUILD is off.
+            condition = bool(match and match[2] == '<')
+            taken = False
+            if match and match[1] == 'elif':
+                if not guards or guards[-1][2]:
+                    raise ValueError('Unexpected elif in ' + name)
+                _, taken, _ = guards.pop()
+            guards.append((condition and not taken, taken or condition, False))
+        elif directive == '#else' and guards and not guards[-1][2]:
+            _, taken, _ = guards.pop()
+            guards.append((not taken, True, True))
+        elif directive == '#endif' and guards:
+            guards.pop()
+        else:
+            raise ValueError('Unreviewed engine revision guard ' + directive)
+    if guards:
+        raise ValueError('Incomplete revision guard in ' + name)
     return '\n'.join(lines)
 
 
 def engine_calls(source, name):
-    return calls(early_scan(source, name) if name in EARLY_SCANS else source, name)
+    if name in EARLY_SCANS:
+        source = early_scan(source, name)
+    elif name in EARLY_DRAW:
+        source = early_paths(definition(source, name), name, DRAW_CUTOFFS)
+    return calls(source, name)
 
 
 RELOCATED = ('setgotpic', 'nsqrtasm', 'ksqrtasm', 'krecipasm')
@@ -284,6 +315,43 @@ def relocated_sites(source, engine, obj, rekit):
     return table
 
 
+# The two short arithmetic forms also need an exact measured pragma,
+# matching source call count and full instruction boundaries in ENGINE.OBJ.
+SHORT = {
+    'scale': (4, '591c84725ffbd3f4570bd6cff56431aa19e152b88f8da24a6bcc6163cc2a516e'),
+    'mulscale': (5, '2bd44f131831e5cc5e37ed9429f1a2847d066f074e5bccef57a1b449219aee2d'),
+}
+
+
+def check_boundaries(code, publics, table):
+    """Decode each owning public once, including the relocated witnesses."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    entries = sorted((off, name.removesuffix('_')) for seg, off, name in publics if seg == 1)
+    ends = [off for off, _ in entries[1:]] + [len(code)]
+    ranges = {name: (off, end) for (off, name), end in zip(entries, ends)}
+    if len(entries) != len(ranges) or any(not 0 <= a < b <= len(code) for a, b in ranges.values()):
+        raise ValueError('Ambiguous helper public')
+    boundaries = {}
+    for name, row in table.items():
+        for symbol, sites in row['sites'].items():
+            if symbol not in ranges:
+                raise ValueError('Missing helper public ' + symbol)
+            if symbol not in boundaries:
+                lo, hi = ranges[symbol]
+                edges = {lo}
+                for pc, size, _, _ in decoder.disasm_lite(bytes(code[lo:hi]), lo):
+                    edges.add(pc + size)
+                if hi not in edges:
+                    raise ValueError('Incomplete instruction stream in ' + symbol)
+                boundaries[symbol] = edges
+            edges = boundaries[symbol]
+            for site in sites:
+                pos = int(site, 0)
+                if pos not in edges or pos + row['bytes'] not in edges:
+                    raise ValueError(f'Partial {name} instruction in {symbol}')
+
+
 def match_sites(helpers, code, publics, fixups):
     """Exclude relocated operands and shorter prefixes of larger expansions."""
     entries = sorted((o, n) for k, o, n in publics if k == 1)
@@ -291,7 +359,7 @@ def match_sites(helpers, code, publics, fixups):
     taken = {i for f in fixups if f.segment == 1 for i in range(f.offset, f.offset + f.width)}
     sites = {}
     for name, body in sorted(helpers.items(), key=lambda pair: -len(pair[1])):
-        if len(body) < 6:
+        if len(body) < 6 and SHORT.get(name) != (len(body), digest(body)):
             continue
         for m in re.finditer(re.escape(bytes(body)), code):
             a, b = m.span()
@@ -304,6 +372,67 @@ def match_sites(helpers, code, publics, fixups):
     return sites
 
 
+# One- and two-byte port opcodes are too short to search for as byte strings.
+# Only accept them inside a separately reproduced public. The second count
+# is the number emitted by the compiler after common code is shared.
+MODE_X, MODE_X_SIZE = 0x18f97, 1528
+PORTS = {'koutpw': (b'\x66\xef', 101, 92), 'koutp': (b'\xee', 15, 15), 'kinp': (b'\xec', 13, 13)}
+
+
+def mode_x_code(engine):
+    """Read the complete function and its six symbolic dimension references."""
+    segments, publics, externals, groups, fixups = engine
+    start, = [pos for seg, pos, name in publics if seg == 1 and name == 'setxmode_']
+    code = segments[1]['data']
+    end = min((pos for seg, pos, _ in publics if seg == 1 and pos > start), default=len(code))
+    references = []
+    for fix in fixups:
+        if fix.segment != 1 or fix.offset >= end or fix.offset + fix.width <= start:
+            continue
+        if (not start <= fix.offset <= end - 4 or fix.relative or fix.width != 4
+                or fix.location != 9 or fix.displacement or fix.target[0] != 2
+                or fix.frame[0] != 1 or fix.frame[1] not in groups):
+            raise ValueError('Unexpected Mode X fixup')
+        references.append((fix.offset - start, externals[fix.target[1]]))
+    if (end - start != MODE_X_SIZE or sorted(references) !=
+            [(54, '_xdim'), (412, '_xdim'), (435, '_xdim'), (451, '_xdim'), (467, '_ydim'), (1368, '_ydim')]):
+        raise ValueError('Mode X extent or dimension references differ')
+    return start, bytes(code[start:end])
+
+
+def mode_x_sites(source, header, engine):
+    """Compare both C implementations before crediting the port instructions."""
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from verify_c_leaf import parsed_leaf_object
+    calls_by_name = calls(source, 'setxmode')
+    probe = ('extern long xdim, ydim;\nextern void koutp(long, long), koutpw(long, long);\n'
+             'extern long kinp(long);\n')
+    pragmas = header.decode('ascii').replace('\r', '')
+    for name, (_, count, _) in PORTS.items():
+        if calls_by_name[name] != count:
+            raise ValueError('Mode X source calls differ for ' + name)
+        start = pragmas.index('#pragma aux ' + name + ' =')
+        probe += pragmas[start:pragmas.index('\n\n', start)].rstrip('\\') + ';\n'
+    probe += 'long ' + definition(source, 'setxmode') + '\n'
+    start, code = mode_x_code(engine)
+    if start != MODE_X:
+        raise ValueError('Unexpected Mode X public offset')
+    restored = (ROOT / 'src/engine/setxmode.c').read_text(encoding='ascii')
+    for blob in compile_pair(probe, restored):
+        if mode_x_code(parsed_leaf_object(blob)) != (0, code):
+            raise ValueError('Mode X compiler output differs')
+    instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(code, start))
+    if sum(i.size for i in instructions) != len(code):
+        raise ValueError('Incomplete Mode X code')
+    table = {}
+    for name, (opcode, _, count) in PORTS.items():
+        offsets = [hex(i.address) for i in instructions if bytes(i.bytes) == opcode]
+        if len(offsets) != count:
+            raise ValueError('Mode X port count differs for ' + name)
+        table[name] = dict(bytes=len(opcode), sha256=digest(opcode), sites={'setxmode': offsets})
+    return table
+
+
 def generate(directory, obj, rekit=None):
     from verify_c_leaf import parsed_leaf_object
     source = checked(directory / 'ENGINE.C', SOURCE).decode('cp437').replace('\r', '')
@@ -314,8 +443,12 @@ def generate(directory, obj, rekit=None):
     if len(code) != SIZE:
         raise ValueError('Wrong engine CODE extent')
     helpers = compile_helpers(header)
-    if len(helpers) != 151 or len(set(helpers.values())) != len(helpers):
+    if len(helpers) != 152 or len(set(helpers.values())) != len(helpers):
         raise ValueError('Ambiguous or incomplete helper set')
+    for name, expected in SHORT.items():
+        body = helpers[name]
+        if (len(body), digest(body)) != expected:
+            raise ValueError('Unexpected short arithmetic witness ' + name)
     sites = match_sites(helpers, code, publics, fixups)
     table = {}
     counts = {symbol: engine_calls(source, symbol) for symbol in sorted({s for s, _ in sites})}
@@ -328,6 +461,8 @@ def generate(directory, obj, rekit=None):
         entry['sites'][symbol] = [hex(off) for off in offsets]
     if rekit is not None:
         table.update(relocated_sites(source, engine, obj, rekit))
+    table.update(mode_x_sites(source, header, engine))
+    check_boundaries(code, publics, table)
     return dict(pins=PINS, helpers=table)
 
 
@@ -341,8 +476,18 @@ def ranges(image, evidence, ledger):
     result = []
     for name, entry in ledger['helpers'].items():
         size = entry['bytes']
-        if type(size) is not int or size < 6:
+        expected = SHORT.get(name)
+        if name in PORTS:
+            opcode, _, count = PORTS[name]
+            expected = (len(opcode), digest(opcode))
+            if (set(entry['sites']) != {'setxmode'} or len(entry['sites']['setxmode']) != count or
+                    any(not MODE_X <= int(site, 0) <= MODE_X + MODE_X_SIZE - len(opcode)
+                        for site in entry['sites']['setxmode'])):
+                raise ValueError('Unexpected Mode X instruction range')
+        if type(size) is not int or (expected is None and size < 6):
             raise ValueError(f'Invalid {name} helper size')
+        if expected and expected != (size, entry['sha256']):
+            raise ValueError(f'Invalid {name} short signature')
         for symbol, offsets in entry['sites'].items():
             for offset in offsets:
                 lo = RAW + int(offset, 0)

@@ -54,10 +54,14 @@ python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.O
 
 The [audit](../tools/build_inline_evidence.py) verifies all three inputs and
 compiles ordinary and marked probes with Watcom 10.5. The first pass
-tests 151 definitions from `PRAGMAS.H`. It keeps complete expansions of at
-least six bytes, rejects relocated operands and public boundary crossings,
-and checks longer sequences first. The 27-byte VGA fill starts with the
-same instructions as setting the color. Only the full fill is counted there.
+tests 152 definitions from `PRAGMAS.H`. It rejects relocated operands
+and public boundary crossings and checks longer sequences first. The
+27-byte VGA fill starts with the same instructions as setting the color.
+Only the full fill is counted there. The usual minimum is six bytes.
+The four-byte `scale` and five-byte `mulscale` also require their pinned
+length and SHA-256, an exact call count and instruction boundaries. The
+audit disassembles each owning public from its start to check both ends
+of every accepted expansion, including those with relocations.
 
 Use matching-decomp 2.5.157 or later with Capstone for the second pass.
 It compiles the four relocated helpers from `ENGINE.C`. The plugin compares
@@ -70,17 +74,25 @@ the reviewed ledger.
 Each expansion needs a named call in the historical source function.
 For `ceilscan`, `florscan` and `grouscan` the audit selects the early
 short-sector declarations and their pre-March 1996 paths. It rejects
-unreviewed revision guards. `REVIEWED_COUNTS` records ten other count
-differences. Four functions have additional paths using `clearbufbyte`.
-Three fill sizes share one tail in `clear2dscreen`. Five of the eleven
-`mulscale14` calls in `draw2dgrid` belong to mutually exclusive source
-revisions. The six calls in the [earlier grid](../src/engine/draw2dgrid.c)
-match six object sites. The two mirror copies each have two sites. A
-third call in the released source belongs to the later linear-only path.
-The early `getcliplines` square root corresponds to the unique clip
-radius expression now inside `clipmove`.
+unreviewed revision guards. Eleven other drawing functions use the
+same checks on nested alternatives. These select the six `mulscale14`
+calls in the [earlier grid](../src/engine/draw2dgrid.c), both mirror
+copies and the single red and blue path in `nextpage`. Four count
+differences remain in `REVIEWED_COUNTS`. They cover `clearbufbyte`
+in `owallmost` and `wallmost`, the shared `clear2dscreen` tail and
+`mulscale16` in the slope scan. The early `getcliplines` square root
+corresponds to the unique clip radius expression now inside `clipmove`.
 
-There are 498 expansions of 67 helpers covering 8,413 bytes.
+Port instructions need a separate check. The audit compiles the historical
+`setxmode` with the early port pragmas and the [restored C](../src/engine/setxmode.c)
+independently. Both must reproduce the entire 1,528-byte public, four
+`_xdim` references and two `_ydim` references. In that public alone, the
+101 `koutpw` calls compile to 92 word outputs. The 15 `koutp` and 13 `kinp`
+calls each produce one instruction. These 120 sites cover 212 bytes.
+Searching for one- or two-byte patterns in arbitrary code cannot establish
+this provenance.
+
+There are 757 expansions of 75 helpers covering 9,365 bytes.
 Nine 55-byte `krecipasm` expansions contain the x87 conversion and
 reciprocal table lookup. One occurs in `krecip`, three in `drawsprite`
 and five in `grouscan`. The slope scan also has four `mulscale16`
@@ -89,8 +101,14 @@ where the earlier object simply shifts sine and cosine left four places.
 In `nextpage`, four `chainblit`, three `limitrate` and one `redblueblit`
 expansions cover 362 bytes. Lines 3909 and 4045 select mutually exclusive
 stereo paths. The earlier object contains one red and blue copy.
-The 881 new bytes document provenance. Their C or assembly classification
-still depends on the compiler output of each build.
+
+Compared with `8f9995bb`, 139 arithmetic expansions and the 120 Mode X
+instructions add 952 bytes of evidence. The bundled build accounts for
+784 of these as inline assembly and 144 as standalone assembly. The
+other 24 bytes in `drawsprite` remain compiler-generated C. All 952
+bytes are inline assembly in the optional build. The evidence changes
+which instructions need investigation without changing source credit.
+
 At `cb45e624` the previous 464 expansions of 61 helpers covered 6,977
 bytes. Those ranges included 4,513 assembly bytes in the bundled build and 5,171
 in the optional build. Of the 1,373 bytes added by the scan and relocation
