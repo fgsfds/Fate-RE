@@ -40,7 +40,7 @@ LEAVES = {'processreservedmessage_': (0x688c1, 719), 'sendpacket_': (0x67aec, 11
           'lookup_record_value_': (0x365f3, 66),
           'transmaskvline_': (0x70028, 413), 'transmaskvline2_': (0x701c5, 1129),
           'comsend_': (0x675ce, 129),
-          'netinitconnection_': (0x67919, 374), 'lookup_type_index_': (0x36635, 62), 'getpalookup_': (0x854d7, 46), 'spawn_template_sprite_': (0x36673, 302), 'insertsprite_': (0x75eb8, 21), 'add_listed_sprite_': (0x38ac2, 88),
+          'netinitconnection_': (0x67919, 374), 'lookup_type_index_': (0x36635, 62), 'getpalookup_': (0x854d7, 46), 'spawn_sprite_at_position_': (0x36673, 302), 'insertsprite_': (0x75eb8, 21), 'add_listed_sprite_': (0x38ac2, 88),
           'convalloc32_': (0x685bb, 65), 'uninstallbicomhandlers_': (0x68843, 126),
           'raytrace_': (0x792d5, 520), 'netuninitconnection_': (0x67a8f, 93),
           'advance_sequences_': (0x379d6, 203), 'addclipline_': (0x791ed, 65),
@@ -302,7 +302,7 @@ DATA_OFFSETS.update({
 })
 
 # Error/printing dependencies remain identified bindings, not reconstructed code.
-FUNCTION_ADDRESSES = {'netuninitconnection_': 0x4248f, 'getpacket_': 0x42985, 'processreservedmessage_': 0x432c1, 'netinitconnection_': 0x42319, 'sendpacket_': 0x424ec, 'comsend_': 0x41fce, 'getcrc_': 0x42f73, 'netsend_': 0x41d59, 'simulate_network_interrupt_': 0x42ffc, 'convalloc32_': 0x42fbb, 'sequence_remove_sprite_': 0x10f9f, 'int386_': 0x630b3, 'int386x_': 0x6309a, 'format_listed_sprite_error_': 0x601f3, 'report_listed_sprite_error_': 0x26a03, 'insertspritesect_': 0x508cd, 'insertspritestat_': 0x5096b, 'insert_template_sprite_': 0x508b8, 'memcpy_': 0x63245, 'type_lookup_error_': 0x26a03, 'getpalookup_': 0x5fed7, 'tvlineasm1_': 0x744d0, 'lookup_error_': 0x26a03, 'setverts_': 0x599c5, 'remove_engine_sprite_': 0x50a09, 'inside_': 0x4c88f, 'allocache_': 0x40c73,
+FUNCTION_ADDRESSES = {'netuninitconnection_': 0x4248f, 'getpacket_': 0x42985, 'processreservedmessage_': 0x432c1, 'netinitconnection_': 0x42319, 'sendpacket_': 0x424ec, 'comsend_': 0x41fce, 'getcrc_': 0x42f73, 'netsend_': 0x41d59, 'simulate_network_interrupt_': 0x42ffc, 'convalloc32_': 0x42fbb, 'sequence_remove_sprite_': 0x10f9f, 'int386_': 0x630b3, 'int386x_': 0x6309a, 'format_listed_sprite_error_': 0x601f3, 'report_listed_sprite_error_': 0x26a03, 'insertspritesect_': 0x508cd, 'insertspritestat_': 0x5096b, 'memcpy_': 0x63245, 'type_lookup_error_': 0x26a03, 'getpalookup_': 0x5fed7, 'tvlineasm1_': 0x744d0, 'lookup_error_': 0x26a03, 'setverts_': 0x599c5, 'remove_engine_sprite_': 0x50a09, 'inside_': 0x4c88f, 'allocache_': 0x40c73,
                       'printf_': 0x40bb4, 'reportandexit_': 0x40f9e,
                       'lseek_': 0x615b6, 'filelength_': 0x63208, 'close_': 0x6219a, 'outpw_': 0x63320,
                       'kfree_': 0x44791, 'read_': 0x615f7, 'min_': 0x63201,

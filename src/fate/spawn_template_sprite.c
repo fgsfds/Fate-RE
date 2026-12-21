@@ -1,7 +1,7 @@
 /* Provisional reconstruction of the template-based sprite creation helper.
  * The original makes no insertion-failure check; do not add one for matching.
  */
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     short cstat;
     signed char shade;
@@ -18,20 +18,25 @@ typedef struct {
     short sectnum, statnum, ang, owner, xvel, yvel, zvel, lotag, hitag, extra;
 } GameSprite;
 typedef struct { long x, y, z; } SpritePosition;
-#pragma pack(pop)
+#pragma pack()
+
+typedef char CheckSpriteTemplateSize[sizeof(SpriteTemplate) == 31 ? 1 : -1];
+typedef char CheckGameSpriteSize[sizeof(GameSprite) == 44 ? 1 : -1];
+typedef char CheckSpritePositionSize[sizeof(SpritePosition) == 12 ? 1 : -1];
+
 extern SpriteTemplate sprite_templates[];
-extern GameSprite game_sprites[];
+extern GameSprite sprite[];
 extern SpritePosition sprite_old_positions[];
 extern unsigned char sprite_visibility[];
-extern short insert_template_sprite(short, short);
+extern int insertsprite(short sector, short status);
 #include "copybuf.h"
 
-short spawn_template_sprite(short type, const SpritePosition *position, short sector)
+short spawn_sprite_at_position(short type, const SpritePosition *position, short sector)
 {
-    short sprite;
+    short slot;
     GameSprite *s;
-    sprite = insert_template_sprite(sector, sprite_templates[type].statnum);
-    s = &game_sprites[sprite];
+    slot = insertsprite(sector, sprite_templates[type].statnum);
+    s = &sprite[slot];
     s->x = position->x;
     s->y = position->y;
     s->z = position->z;
@@ -52,7 +57,7 @@ short spawn_template_sprite(short type, const SpritePosition *position, short se
     s->lotag = sprite_templates[type].lotag;
     s->hitag = sprite_templates[type].hitag;
     s->extra = sprite_templates[type].extra;
-    copybuf(s, &sprite_old_positions[sprite], 3);
-    sprite_visibility[sprite >> 3] &= ~(1 << (sprite & 7));
-    return sprite;
+    copybuf(s, &sprite_old_positions[slot], 3);
+    sprite_visibility[slot >> 3] &= ~(1 << (slot & 7));
+    return slot;
 }

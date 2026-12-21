@@ -82,6 +82,13 @@ including its driver and runtime. The driver, four hooks and two shared
 returns remain test support. The renderer also uses more assembly overall
 than the default implementation.
 
+The [startup and gameplay archive](../experiments/conventional/README.md#startup-and-gameplay-archive)
+now builds fourteen consecutive source objects. WCC386 10.0a and 10.5 agree
+on all 4,497 CODE bytes and 376 typed fields. The melee switch table stays
+inside its object. The order in `gamecore.lib` follows the demo, with
+no reference executable, positioning script or post-link step. Verify
+archive extraction and placement in a complete link before adopting it.
+
 ### Wall counter binding
 
 A separate 10.5 WMAKE check linked the complete scanner, wall renderer

@@ -9,9 +9,9 @@ from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
 
 ADDRESS, SIZE = 0x11073, 302
-DATA = {'_sprite_templates': 0x2bfe, '_game_sprites': 0x2040a0,
+DATA = {'_sprite_templates': 0x2bfe, '_sprite': 0x2040a0,
         '_sprite_old_positions': 0x20a2c, '_sprite_visibility': 0x1ecfa0}
-FUNCTIONS = {'insert_template_sprite_': 0x508b8}
+FUNCTIONS = {'insertsprite_': 0x508b8}
 FIELDS = [(0, 12, 2), (2, 16, 1), (3, 17, 1), (4, 18, 1),
           (5, 20, 1), (6, 21, 1), (7, 22, 1), (8, 23, 1),
           (9, 14, 2), (11, 28, 2), (13, 32, 2), (15, 34, 2),
@@ -19,17 +19,20 @@ FIELDS = [(0, 12, 2), (2, 16, 1), (3, 17, 1), (4, 18, 1),
 
 
 def bind(blob, loaded=False):
-    return bind_leaf_details(blob, 'spawn_template_sprite_',
+    return bind_leaf_details(blob, 'spawn_sprite_at_position_',
         {key: value + (0x80000 if loaded else 0) for key, value in DATA.items()},
         address=ADDRESS, functions=FUNCTIONS)
 
 
 def behavior(blob):
+    return exercise(bind(blob, loaded=True)[0])
+
+
+def exercise(code):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
     from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_EBX,
         UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI,
         UC_X86_REG_EBP, UC_X86_REG_ESP, UC_X86_REG_EIP, UC_X86_REG_EFLAGS)
-    code, _ = bind(blob, loaded=True)
     cases = []
     for template_index in (0, 1, 128):
         template = bytes((i * 37 + template_index * 11) & 255 for i in range(31))
@@ -44,7 +47,7 @@ def behavior(blob):
                     uc.mem_write(template_address, template)
                     position = struct.pack('<3i', -2147483647, 12345678, -987654)
                     uc.mem_write(0x380000, position)
-                    sprite_address = 0x80000 + DATA['_game_sprites'] + sprite * 44
+                    sprite_address = 0x80000 + DATA['_sprite'] + sprite * 44
                     old_address = 0x80000 + DATA['_sprite_old_positions'] + sprite * 12
                     bitmap_address = 0x80000 + DATA['_sprite_visibility'] + (sprite >> 3)
                     uc.mem_write(sprite_address - 16, b'\xe7' * 16 + b'\xa5' * 44 + b'\xe7' * 16)

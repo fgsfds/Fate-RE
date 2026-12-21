@@ -6,6 +6,8 @@ links seven consecutive functions from one archive member. The
 [palette target](#linked-palette-and-input) links 21 functions across four
 archive members with either of two runtimes. The [slope trial](#linked-slope-renderer)
 links the entire sloped-plane renderer with three source-built peers. The
+[gamecore library](#startup-and-gameplay-archive) packages the first
+fourteen complete game objects in demo order. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -424,6 +426,64 @@ result and reject any unexplained change.
 The [source comparison](../../docs/BUILD-SOURCE-REFERENCES.md#whole-slope-renderer)
 explains the four visibility differences and the 59-byte increase in
 inline plus standalone assembly. Keep the default slope sources intact.
+
+## Startup and gameplay archive
+
+`gamecore` compiles the startup callback and main, level saves and restores,
+sprite processing, proximity and distance tests, the status panel, the
+counted effect, melee, blast, events, record lookups and template creation.
+It ends before the mouse-held sprite update, which still uses several
+compiler contexts. The result is a library. WLINK still needs providers
+for the rest of the program.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target gamecore
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target gamecore
+python experiments/conventional/check_gamecore.py $a $rekit --repeat $b
+python experiments/conventional/check_gamecore.py $a $rekit --reference work/reference.exe
+```
+
+Add `-Watcom100a work/historical-kit` to both build commands to repeat
+with WCC386 10.0a. WMAKE and WLIB remain at 10.5. The optional
+`--controls work/exact` argument compares all fourteen loose objects
+with a completed exact build. Substitute the appropriate build directory.
+Neither the controls nor the demo are used to build the archive.
+
+The makefile lists prerequisites in physical order. WLIB prepends members,
+so [the response file](gamecore.lst) lists them in reverse. The stage checks
+the two lists and each source's include dependencies before starting DOSBox.
+The default C rule uses `/4r /s /or /bt=dos`. Proximity and sprite sequences
+use `/3r`, and the counted effect also uses `/oa`. The blast uses `/fpi87`.
+The startup group selects DOS include names. Use `#pragma pack(1)` followed
+by `#pragma pack()` in the standalone sprite creator. The earlier push and
+pop forms failed under 10.0a. Compile-time checks enforce the 31-, 44- and
+12-byte structures.
+
+Both compilers produced 18 publics and 4,497 contiguous CODE bytes with
+376 equal ordered OMF fields. There are 265 absolute external fields,
+102 relative fields and nine within the melee object. The last group
+includes the eight jump-table pointers before its only public and the
+reference back to the table. Each member has one demo placement. The
+first starts at `0x10010`, the last ends just before `0x111a1` and no
+address is passed to WMAKE. The range contains 4,463 compiler instruction
+bytes, 32 table bytes and two bytes from the original `copybuf` helper.
+
+The counted effect calls `spawn_sprite_at_position_`. The creator calls
+the engine's `insertsprite_` and writes through `_sprite`. The demo check
+requires both calls between archive members to name the public at the
+inferred destination. The insertion group lives outside this archive.
+The exact build checks the creator and insertion group together against
+the demo on both successful and failed allocations.
+
+The [verifier](check_gamecore.py) compares the complete member CODE and
+public layouts with the loose objects, then checks an aggregate digest
+of ordered layouts, CODE hashes and typed fields. Its repeat check requires
+identical loose objects and permits only explained WLIB timestamp changes.
+Use matching-decomp 2.5.185 or newer for that comparison. For each
+compiler, two clean stages produced identical loose objects. Each pair
+of 20,992-byte libraries differed only in fourteen WLIB timestamps.
+Physical order alone does not establish how WLINK will select members.
+Keep this target separate from the production build.
 
 ## Provenance and open work
 

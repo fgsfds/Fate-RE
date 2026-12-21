@@ -8,7 +8,10 @@ from check_start_hook import EXPECTED, image
 from le_fixups import read_le_fixups
 from match_objects import read_object
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations, FUNCTION_ADDRESSES
-from verify_spawn_template_sprite import bind as bind_spawn, verify as verify_spawn, FIELDS
+from verify_spawn_template_sprite import (
+    ADDRESS as SPAWN, SIZE as SPAWN_SIZE, FIELDS, bind as bind_spawn,
+    exercise as exercise_spawn, verify as verify_spawn,
+)
 
 BASE = 0x508b8
 DATA = {'_sprite': 0x2040a0, '_headspritesect': 0x28891e,
@@ -64,10 +67,11 @@ def integration(obj, spawn, original, *, use_compiled):
                     code, _ = bind_leaf_details(obj, symbol, loaded_data, address=BASE + offset,
                                                 functions=ORIGINAL_FUNCTIONS)
                     memory[BASE + offset:BASE + offset + len(code)] = code
+                spawn_code, _ = bind_spawn(spawn, loaded=True)
             else:
                 memory[BASE:BASE + INSERTION_SIZE] = original[BASE:BASE + INSERTION_SIZE]
-            spawn_code, _ = bind_spawn(spawn, loaded=True)
-            memory[0x11073:0x11073 + len(spawn_code)] = spawn_code
+                spawn_code = original[SPAWN:SPAWN + SPAWN_SIZE]
+            memory[SPAWN:SPAWN + SPAWN_SIZE] = spawn_code
             def put(fmt, address, value):
                 struct.pack_into('<' + fmt, memory, address, value)
             def get(fmt, address):
@@ -137,15 +141,30 @@ def integration(obj, spawn, original, *, use_compiled):
             uc.reg_write(UC_X86_REG_ESP, 0x3ff000)
             uc.reg_write(UC_X86_REG_EFLAGS, 2)
             uc.mem_write(0x3ff000, struct.pack('<I', 0x3fff00))
-            uc.emu_start(0x11073 if call_spawn else BASE, 0x3fff00, count=10000)
+            uc.emu_start(SPAWN if call_spawn else BASE, 0x3fff00, count=10000)
             assert uc.reg_read(UC_X86_REG_EIP) == 0x3fff00
             assert uc.reg_read(UC_X86_REG_ESP) == 0x3ff004
             assert all(uc.reg_read(reg) == 0x12345678 for reg in saved)
             assert uc.reg_read(UC_X86_REG_EAX) == result & 0xffffffff
             assert bytes(uc.mem_read(0, 0x3f0000)) == bytes(memory[:0x3f0000])
-            results.append(dict(case=name, compiled_spawn=call_spawn, status_result_ignored=status_result,
+            results.append(dict(case=name, via_spawn=call_spawn, status_result_ignored=status_result,
                                 result=result, whole_nonstack_memory_equal=True))
     return results
+
+
+def check_strides(spawn):
+    loaded, _ = bind_spawn(spawn, loaded=True)
+    # Detect template indexing by 32 instead of 31, or a 43-byte sprite.
+    for offset, expected, wrong in ((0x13, b'\x29\xf3', b'\x90\x90'),
+                                    (0x29, b'\x6b\xf5\x2c', b'\x6b\xf5\x2b')):
+        assert loaded[offset:offset + len(expected)] == expected
+        mutated = bytearray(loaded)
+        mutated[offset:offset + len(wrong)] = wrong
+        try:
+            exercise_spawn(bytes(mutated))
+        except AssertionError:
+            continue
+        raise AssertionError(f'Undetected stride change at {offset:#x}')
 
 
 if __name__ == '__main__':
@@ -161,7 +180,12 @@ if __name__ == '__main__':
     refs = verify_group(exe, obj)
     original = image(exe)
     spawn_report = verify_spawn(args.executable, args.spawn_object)
-    result = dict(executable_sha256=EXPECTED, insertion_object_sha256=hashlib.sha256(obj).hexdigest(),
+    spawn = args.spawn_object.read_bytes()
+    cases = spawn_report['compiled_source_cases']
+    assert len(cases) == 60 and spawn_report['le_data_pointer_count'] == 21
+    assert cases == exercise_spawn(original[SPAWN:SPAWN + SPAWN_SIZE])
+    check_strides(spawn)
+    result = dict(spawn_cases=cases, stride_mutations_rejected=2, executable_sha256=EXPECTED, insertion_object_sha256=hashlib.sha256(obj).hexdigest(),
                   spawn_object_sha256=spawn_report['object_sha256'], wrapper_entry=hex(BASE),
                   exact_wrapper_bytes=21, wrapper_le_targets=refs[0], wrapper_calls=2,
                   list_helpers_exact=True, list_helper_le_targets=sum(refs[1:]),
@@ -169,8 +193,9 @@ if __name__ == '__main__':
                   generated_public_offsets={name: offset for offset, name in INSERTION_LAYOUT},
                   original_list_helper_offsets={'insertspritesect_': 21, 'insertspritestat_': 179},
                   no_resolved_branch_patching=True, no_external_stubs=True,
-                  integration_cases=integration(obj, args.spawn_object.read_bytes(), original, use_compiled=True),
-                  original_instruction_oracle_cases=integration(obj, args.spawn_object.read_bytes(), original, use_compiled=False))
+                  integration_cases=integration(obj, spawn, original, use_compiled=True),
+                  original_instruction_oracle_cases=integration(None, None, original, use_compiled=False))
+    assert len(result['integration_cases']) == 12
     assert result['integration_cases'] == result['original_instruction_oracle_cases']
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    print('PASS: exact 337-byte insertion group; 12 compiled insertion/spawn cases plus 12 original-oracle cases, no stubs')
+    print('PASS: exact 337-byte insertion and 302-byte spawn, 60 isolated and 12 integrated cases on both paths, two mutations')

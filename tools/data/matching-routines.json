@@ -671,9 +671,9 @@
       "le_pointers": 2
     },
     {
-      "symbol": "spawn_template_sprite_",
+      "symbol": "spawn_sprite_at_position_",
       "object": "spawn.obj",
-      "object_sha256": "faadc041f24a0b22d5b5e852deaa1d564558b08235647fbf2ea290c7ba956138",
+      "object_sha256": "3b29f64b17426631c43000286a84cedfce6aaa49c7cb91f2718e163476f1ca1d",
       "sha256": "c4448c93995b6e6220d7bb92833376dc3bb40f0930623a75c184b7d27e22d62a",
       "raw_offset": "0x36673",
       "loaded_address": "0x11073",

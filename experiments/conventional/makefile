@@ -24,6 +24,40 @@ engine : engine.lib .SYMBOLIC
 # Compile the shared-return trial independently of the three link targets.
 native : native.lib .SYMBOLIC
 
+# First consecutive source modules after the CODE trap. WLIB prepends
+# modules, so the response list runs in reverse physical order.
+gamecore : gamecore.lib .SYMBOLIC
+
+startgrp.obj : startgrp.c maincln.c fatemain.c
+    $(CC) startgrp.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+levrest.obj : levrest.c levmods.h
+levsave.obj : levsave.c levmods.h
+proxupd.obj : proxupd.c
+    $(CC) proxupd.c /3r /s /or /bt=dos /fo=$@
+
+sprseq.obj : sprseq.c
+    $(CC) sprseq.c /3r /s /or /bt=dos /fo=$@
+
+plyrdist.obj : plyrdist.c
+statpan.obj : statpan.c
+statadj.obj : statadj.c
+peffspn.obj : peffspn.c
+    $(CC) peffspn.c /3r /s /or /oa /bt=dos /fo=$@
+
+melee.obj : melee.c
+blast.obj : blast.c
+    $(CC) blast.c $(CFLAGS) /fpi87 /fo=$@
+
+event.obj : event.c
+reclook.obj : reclook.c
+spawn.obj : spawn.c copybuf.h
+
+gamecore.lib : startgrp.obj levrest.obj levsave.obj proxupd.obj sprseq.obj &
+               plyrdist.obj statpan.obj statadj.obj peffspn.obj melee.obj &
+               blast.obj event.obj reclook.obj spawn.obj gamecore.lst
+    $(AR) gamecore.lib /n /b @gamecore.lst
+
 palette : palette.exe .SYMBOLIC
 
 palfade.obj : palfade.c palfade.h fadetab.c fadeloop.c palstart.c &

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -12,11 +12,12 @@ $unit = switch ($Target) {
     'walls'  { 'wallunit' }
     'movement' { 'moveunit' }
 }
+$archiveOnly = $unit -or $Target -eq 'gamecore'
 if ($Target -in 'walls', 'editor' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement, editor, palette and slopes targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement, editor, palette, slopes and gamecore targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -46,7 +47,7 @@ $external = @{
 }
 $legacyLink = $Target -in 'palette', 'slopes' -and $Watcom100a
 foreach ($path in $external.Keys) {
-    if (($unit -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
+    if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -eq 'slopes' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
@@ -89,7 +90,7 @@ if ($legacyLink) {
         $dest = $path -replace '^bin/', 'binw/'
         Copy-PinnedInput (Join-Path $Watcom100a $path) $dest $legacy[$path]
     }
-} elseif (!$unit) {
+} elseif (!$archiveOnly) {
     foreach ($path in 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
@@ -181,6 +182,29 @@ if ($Target -eq 'slopes') {
         'experiments/conventional/slopes.rsp' = 'slopes.rsp'
     }
 }
+if ($Target -eq 'gamecore') {
+    $sources = @{
+        'src/fate/main_cleanup.c' = 'maincln.c'
+        'src/fate/main.c' = 'fatemain.c'
+        'src/fate/startup_group.c' = 'startgrp.c'
+        'src/fate/restore_level_modifications.c' = 'levrest.c'
+        'src/fate/save_level_modifications.c' = 'levsave.c'
+        'src/fate/proximity_sprites.c' = 'proxupd.c'
+        'src/fate/sprite_sequence_state.c' = 'sprseq.c'
+        'src/fate/player_distance.c' = 'plyrdist.c'
+        'src/fate/status_panel.c' = 'statpan.c'
+        'src/fate/adjust_status_value.c' = 'statadj.c'
+        'src/fate/spawn_counted_player_effect.c' = 'peffspn.c'
+        'src/fate/melee_trigger.c' = 'melee.c'
+        'src/fate/sprite_blast.c' = 'blast.c'
+        'src/fate/append_sprite_event.c' = 'event.c'
+        'src/fate/record_lookups.c' = 'reclook.c'
+        'src/fate/spawn_template_sprite.c' = 'spawn.c'
+        'src/fate/levmods.h' = 'levmods.h'
+        'src/fate/copybuf.h' = 'copybuf.h'
+        'experiments/conventional/gamecore.lst' = 'gamecore.lst'
+    }
+}
 if ($Target -eq 'movement') {
     $sources = @{
         'src/engine/bgeom.h' = 'bgeom.h'
@@ -205,7 +229,7 @@ foreach ($source in $sources.Keys) {
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if (($unit -or $Target -in 'editor', 'palette', 'slopes') -and $item -ne 'makefile') { continue }
+    if (($archiveOnly -or $Target -in 'editor', 'palette', 'slopes') -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -217,7 +241,7 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -eq 'palette') {
+if ($Target -in 'palette', 'gamecore') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -253,7 +277,7 @@ function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
         throw "$Name.obj prerequisites differ from its staged sources"
     }
 }
-if ($unit -or $Target -in 'editor', 'palette', 'slopes') {
+if ($archiveOnly -or $Target -in 'editor', 'palette', 'slopes') {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
     if ($Target -eq 'palette') {
         foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
@@ -261,6 +285,22 @@ if ($unit -or $Target -in 'editor', 'palette', 'slopes') {
         }
     } elseif ($Target -eq 'slopes') {
         foreach ($object in 'grouscan', 'pallook', 'animate', 'slphgt', 'slhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'gamecore') {
+        if ($rules -notmatch '(?mi)^gamecore\.lib\s*:\s*([^\r\n]+)') { throw 'Missing gamecore.lib rule' }
+        $deps = $Matches[1].Trim() -split '\s+'
+        $members = @(Get-Content -LiteralPath (Join-Path $stage 'gamecore.lst') | ForEach-Object {
+            if ($_ -notmatch '^\-\+([a-z0-9_]{1,8})\.obj$') { throw "Invalid WLIB input $_" }
+            $Matches[1]
+        })
+        [array]::Reverse($members)
+        $objects = @($members | ForEach-Object { "$_.obj" })
+        if (($members | Sort-Object -Unique).Count -ne $members.Count -or
+            ($objects + 'gamecore.lst') -join ' ' -ne ($deps -join ' ')) {
+            throw 'WLIB order differs from the gamecore.lib prerequisites'
+        }
+        foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'editor') {
@@ -345,6 +385,7 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
+    'gamecore' { 'gamecore.lib'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
