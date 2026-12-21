@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -15,8 +15,8 @@ $unit = switch ($Target) {
 if ($Target -in 'walls', 'editor' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement, editor and palette targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement, editor, palette and slopes targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -44,9 +44,10 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyPalette = $Target -eq 'palette' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'slopes' -and $Watcom100a
 foreach ($path in $external.Keys) {
-    if (($unit -or $legacyPalette) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe') { continue }
+    if (($unit -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
+        !($Target -eq 'slopes' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -71,7 +72,7 @@ if ($Watcom100a) {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
 }
-if ($legacyPalette) {
+if ($legacyLink) {
     # DOS WLINK 10.0 reads WLSYSTEM.LNK from BINB. Keep WMAKE and WLIB
     # on 10.5 and select the compiler, libraries and linker as a group.
     New-Item -ItemType Directory -Path (Join-Path $stage 'binb') | Out-Null
@@ -166,6 +167,20 @@ if ($Target -eq 'editor') {
         'experiments/conventional/editor.rsp' = 'editor.rsp'
     }
 }
+if ($Target -eq 'slopes') {
+    $sources = @{
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/scale4.h' = 'scale4.h'
+        'src/engine/slpsqrt.h' = 'slpsqrt.h'
+        'src/engine/slope_height.c' = 'slphgt.c'
+        'src/engine/pallook.c' = 'pallook.c'
+        'src/engine/animateoffs.c' = 'animate.c'
+        'experiments/conventional/grouscan.c' = 'grouscan.c'
+        'experiments/conventional/returns.asm' = 'returns.asm'
+        'experiments/conventional/slhost.c' = 'slhost.c'
+        'experiments/conventional/slopes.rsp' = 'slopes.rsp'
+    }
+}
 if ($Target -eq 'movement') {
     $sources = @{
         'src/engine/bgeom.h' = 'bgeom.h'
@@ -190,7 +205,7 @@ foreach ($source in $sources.Keys) {
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if (($unit -or $Target -in 'editor', 'palette') -and $item -ne 'makefile') { continue }
+    if (($unit -or $Target -in 'editor', 'palette', 'slopes') -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -238,10 +253,14 @@ function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
         throw "$Name.obj prerequisites differ from its staged sources"
     }
 }
-if ($unit -or $Target -in 'editor', 'palette') {
+if ($unit -or $Target -in 'editor', 'palette', 'slopes') {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
     if ($Target -eq 'palette') {
         foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'slopes') {
+        foreach ($object in 'grouscan', 'pallook', 'animate', 'slphgt', 'slhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'editor') {
@@ -251,7 +270,7 @@ if ($unit -or $Target -in 'editor', 'palette') {
         Assert-UnitInputs $unit $files.Name
     }
 }
-$dosPath = if ($legacyPalette) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
+$dosPath = if ($legacyLink) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
 @"
 @echo off
 set WATCOM=C:
@@ -321,6 +340,8 @@ $required = switch ($Target) {
     'archive' { 'archive/trial.exe', 'archive/trial.map', 'engine.lib' }
     'engine'  { 'engine.lib' }
     'palette' { 'palette.exe', 'palette.map', 'palette.lib', 'palhost.obj', 'palfade.obj', 'vgapal.obj', 'presinp.obj', 'mouse.obj' }
+    'slopes' { 'slopes.exe', 'slopes.map', 'slopes.lib', 'slhost.obj', 'returns.obj',
+               'grouscan.obj', 'pallook.obj', 'animate.obj', 'slphgt.obj' }
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }

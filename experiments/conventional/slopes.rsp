@@ -1,0 +1,7 @@
+system dos4g
+name slopes.exe
+option verbose
+option map=slopes.map
+file slhost.obj
+file returns.obj
+library slopes.lib

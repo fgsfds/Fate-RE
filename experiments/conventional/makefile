@@ -45,6 +45,22 @@ palette.lib : presinp.obj palfade.obj vgapal.obj mouse.obj
 palette.exe : palhost.obj palette.lib palette.rsp
     $(LD) @palette.rsp
 
+slopes : slopes.exe .SYMBOLIC
+
+grouscan.obj : grouscan.c bgeom.h scale4.h
+pallook.obj : pallook.c
+animate.obj : animate.c
+slphgt.obj : slphgt.c slpsqrt.h
+
+slhost.obj : slhost.c bgeom.h
+    $(CC) slhost.c $(HOSTFLAGS) /fo=$@
+
+slopes.lib : grouscan.obj pallook.obj animate.obj slphgt.obj
+    $(AR) slopes.lib /n /b +grouscan.obj +pallook.obj +animate.obj +slphgt.obj
+
+slopes.exe : slhost.obj returns.obj slopes.lib slopes.rsp
+    $(LD) @slopes.rsp
+
 editor : editor.exe .SYMBOLIC
 
 editunit.obj : editunit.c line256.c line16.c modes16.c clear2d.c grid2d.c &
@@ -92,7 +108,7 @@ native.lib : engunit.obj
 host.obj : host.c
     $(CC) host.c $(HOSTFLAGS) /fo=$@
 
-slphgt.obj state.obj : slpsqrt.h
+state.obj : slpsqrt.h
 
 engine.lib : $(BUILD) engine.lst
     $(AR) engine.lib /n /b @engine.lst

@@ -4,7 +4,8 @@ The `all` target uses WMAKE to build five complete C objects and link
 three DOS/4G images. A separate [editor target](#linked-map-editor)
 links seven consecutive functions from one archive member. The
 [palette target](#linked-palette-and-input) links 21 functions across four
-archive members with either of two runtimes. The
+archive members with either of two runtimes. The [slope trial](#linked-slope-renderer)
+links the entire sloped-plane renderer with three source-built peers. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -375,6 +376,54 @@ The verifier reports the strict archive comparison separately and
 rejects any unexplained difference. See the
 [historical controls](../../docs/HISTORICAL-LINKING.md#palette-link-and-dos-prefix)
 for the runtime and stub evidence.
+
+## Linked slope renderer
+
+The `slopes` target builds [grouscan.c](grouscan.c) as one translation
+unit. It also compiles the same height queries, tile animation and palette
+lookup as the exact build. WMAKE uses the shared C flags for all four
+members. Only the [driver](slhost.c) uses `/os`. The [response file](slopes.rsp)
+requests the driver, the existing [WASM returns](returns.asm) and
+`slopes.lib`. The driver provides storage and four temporary hooks for the
+timer, tile loading, column setup and column drawing. The resulting image
+is only for link checks.
+
+Use the same two kits as the palette trial. WMAKE, WASM and WLIB stay
+at 10.5 for both. Pass the optional reference, October 1995 engine object
+and exact objects only to the [post-link verifier](check_slopes.py).
+The basic checks need just a stage and matching-decomp 2.5.185 or later.
+
+```powershell
+$old = .\experiments\conventional\build.ps1 -Watcom $watcom -Target slopes -Watcom100a $legacy
+$again = .\experiments\conventional\build.ps1 -Watcom $watcom -Target slopes -Watcom100a $legacy
+$new = .\experiments\conventional\build.ps1 -Watcom $watcom -Target slopes
+python experiments/conventional/check_slopes.py $old $rekit --repeat $again
+python experiments/conventional/check_slopes.py $new $rekit --reference work/reference.exe --historical $engineObj --controls work/exact
+```
+
+| Member in physical order | Public functions | CODE bytes | Absolute fields | Relative fields |
+| --- | ---: | ---: | ---: | ---: |
+| `slphgt` | 3 | 823 | 33 | 5 |
+| `animate` | 1 | 139 | 4 | 0 |
+| `pallook` | 1 | 46 | 1 | 0 |
+| `grouscan` | 1 | 3,295 | 249 | 9 |
+
+WLINK requests `grouscan` first, then `slphgt`, `animate` and `pallook`.
+Both maps support six placements, 13 CODE publics and 67 referenced
+names. All 4,303 bytes and 301 fields place in the demo as complete
+objects. The square-root reads bind to one table. The two palette calls
+resolve to the same function.
+
+Both compilers produced identical loose objects. Each toolchain reproduced
+its own executable with 337 native LE records at 337 sites across three
+pages. The older build also matches the entire 10,832-byte demo prefix
+before LE. In each pair of runs the four WLIB member timestamps changed.
+The [shared checks](check_library.py) retain the strict library comparison
+result and reject any unexplained change.
+
+The [source comparison](../../docs/BUILD-SOURCE-REFERENCES.md#whole-slope-renderer)
+explains the four visibility differences and the 59-byte increase in
+inline plus standalone assembly. Keep the default slope sources intact.
 
 ## Provenance and open work
 

@@ -74,6 +74,14 @@ single WLIB member with no external return stand-ins. The driver still
 supplies the timer callback and storage. Two clean links produced the
 same 175 native LE records and identical executable bytes.
 
+The [slope link](../experiments/conventional/README.md#linked-slope-renderer)
+combines a whole renderer with three existing source objects. The two
+compiler versions produce identical objects. WLINK resolves all 301
+fields across the four members and emits 337 LE records for the trial
+including its driver and runtime. The driver, four hooks and two shared
+returns remain test support. The renderer also uses more assembly overall
+than the default implementation.
+
 ### Wall counter binding
 
 A separate 10.5 WMAKE check linked the complete scanner, wall renderer
