@@ -3,6 +3,13 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Hercules setup and text clearing](../src/runtime/set_standard_text_rows.c)
+now use C for the controller arguments, BIOS fields, text page address
+and blank character. Watcom generates another 68 and 41 bytes respectively.
+The [display checks](../tools/check_bios_display.py) verify both text
+buffers, empty rectangles, all 15 Hercules port writes and the bounds
+of the 32 KiB clear. The hardware I/O and repeated stores remain inline.
+
 Three [display routines](../src/runtime/set_standard_text_rows.c) now use C
 for BIOS request arguments, mode preservation and adapter selection.
 Watcom generates 77 more instruction bytes. The [display checks](../tools/check_bios_display.py)
@@ -1251,12 +1258,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,622 | 89.143% |
+| Compiler-generated instructions | 369,731 | 89.169% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 17,452 | 4.209% |
+| Inline assembly in C objects | 17,343 | 4.183% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 40,247 | 9.707% |
+| **Known assembly including inline assembly** | 40,138 | 9.680% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

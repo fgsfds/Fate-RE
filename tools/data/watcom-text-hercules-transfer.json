@@ -1,0 +1,178 @@
+{
+  "bytes": 349,
+  "previous_inline": 149,
+  "transferred_ranges": [
+    [
+      8,
+      10
+    ],
+    [
+      60,
+      66
+    ],
+    [
+      85,
+      91
+    ],
+    [
+      98,
+      107
+    ],
+    [
+      110,
+      118
+    ],
+    [
+      121,
+      124
+    ],
+    [
+      125,
+      128
+    ],
+    [
+      138,
+      140
+    ],
+    [
+      162,
+      164
+    ],
+    [
+      199,
+      210
+    ],
+    [
+      211,
+      220
+    ],
+    [
+      236,
+      242
+    ],
+    [
+      268,
+      270
+    ],
+    [
+      287,
+      294
+    ],
+    [
+      306,
+      316
+    ],
+    [
+      319,
+      342
+    ]
+  ],
+  "inline_bytes": 40,
+  "inline_offsets": [
+    [
+      133,
+      138
+    ],
+    [
+      142,
+      149
+    ],
+    [
+      164,
+      167
+    ],
+    [
+      210,
+      211
+    ],
+    [
+      220,
+      221
+    ],
+    [
+      242,
+      244
+    ],
+    [
+      270,
+      287
+    ],
+    [
+      294,
+      295
+    ],
+    [
+      316,
+      319
+    ]
+  ],
+  "before_source_sha256": "1090171e496fb001f5cc730a51e4a83dcd193f7d63dbcac8c57bd28fdef353de",
+  "source_sha256": "6d5ed28fb7d2107fababcef5c84a7690d3fcb4499d7e129f79c04fa6dc40a31d",
+  "ordinary_object_sha256": "2e3663f37935c3ec0e6e2ff51aa5d29da57cad640b423d05a794c250f0e64335",
+  "marker_object_sha256": "6e1c76f60aa7a7df999807b211a92e3eb9457afdf0841a4fd88f61efb495ed7e",
+  "baseline_marker_sha256": "52909e3a75c8ed9139ec8ffb3c2587f8dc14f0ef7a59b780a09985206b71bb1f",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "stdrows.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "240154e52785950b2a62b27ddb74c5d8b0bc593ec5a8c8511fa5af6b72817082",
+  "baseline_report_sha256": "80f9b22b265071a80c6a1e606d97bdab474a05b48287565980156466adb5b7a1",
+  "updated_report_sha256": "0bbf765ddefb93a492c8bf07144078ab4de86cf89e743034b1311b231b90afe6",
+  "publics": [
+    {
+      "symbol": "clear_text_region_",
+      "offset": 0,
+      "raw_offset": 609034,
+      "bytes": 179,
+      "previous_inline": 56,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          133,
+          138
+        ],
+        [
+          142,
+          149
+        ],
+        [
+          164,
+          167
+        ]
+      ]
+    },
+    {
+      "symbol": "program_hercules_graphics_",
+      "offset": 179,
+      "raw_offset": 612329,
+      "bytes": 170,
+      "previous_inline": 93,
+      "inline_bytes": 25,
+      "inline_offsets": [
+        [
+          31,
+          32
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          63,
+          65
+        ],
+        [
+          91,
+          108
+        ],
+        [
+          115,
+          116
+        ],
+        [
+          137,
+          140
+        ]
+      ]
+    }
+  ]
+}

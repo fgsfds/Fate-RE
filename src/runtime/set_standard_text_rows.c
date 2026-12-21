@@ -449,44 +449,58 @@ extern const unsigned char hercules_crtc_registers[];
 extern unsigned long mono_video_offset;
 extern unsigned short mono_video_selector;
 
-/* Select the Hercules graphics aperture and leave the display blank. */
-extern short start_hercules_graphics(unsigned char __far *equipment);
-#pragma aux start_hercules_graphics = "mov edx,3bfh" "or byte ptr es:[eax],30h" "mov al,1" "out dx,al" "mov edx,3b8h" "mov al,2" "xor edi,edi" "out dx,al" parm [es eax] value [di] modify exact [eax edx edi es];
+extern int hercules_crtc_port(int port);
+#pragma aux hercules_crtc_port = "" parm [edx] value [edx] modify exact [];
+extern short write_hercules_crtc(int index_value, short index, int port);
+#pragma aux write_hercules_crtc = "out dx,ax" parm [eax] [di] [edx] value [di] modify exact [];
+extern void clear_hercules_buffer(unsigned char fill, unsigned short selector, unsigned long address, int count);
+#pragma aux clear_hercules_buffer = "push es" "push edi" "mov es,dx" "mov ah,al" "shr ecx,1" "repne stosw" "adc ecx,ecx" "repne stosb" "pop edi" "pop es" parm [al] [dx] [edi] [ecx] modify exact [eax ecx edi];
 
-extern short write_hercules_crtc(int index_value, short index);
-#pragma aux write_hercules_crtc = "mov edx,3b4h" "inc edi" "out dx,ax" parm [eax] [di] value [di] modify exact [edx edi];
-extern void clear_hercules_buffer(int count, unsigned long address, unsigned short selector);
-#pragma aux clear_hercules_buffer = "xor al,al" "push es" "push edi" "mov es,dx" "mov ah,al" "shr ecx,1" "repne stosw" "adc ecx,ecx" "repne stosb" "pop edi" "pop es" parm [ecx] [edi] [dx] modify exact [eax ecx edi];
+extern void hercules_out(unsigned char value, unsigned int port);
+#pragma aux hercules_out = "out dx,al" parm [al] [edx] modify exact [];
 
-extern void enable_hercules_display(void);
-#pragma aux enable_hercules_display = "mov edx,3b8h" "mov al,0ah" "out dx,al" modify exact [eax edx];
-
-/* Record the mode, columns, last row, and display offset in the BIOS data area. */
-extern void update_hercules_bios(unsigned char __far *bios);
-#pragma aux update_hercules_bios = "lea edx,[eax+49h]" "mov byte ptr es:[edx],0bh" "lea edx,[eax+4ah]" "push es" "pop fs" "mov byte ptr es:[edx],5ah" "lea edx,[eax+84h]" "add eax,50h" "mov byte ptr fs:[edx],18h" "mov word ptr es:[eax],0" parm [es eax] modify exact [eax edx es fs];
+/* Save the BIOS selector in FS at the column write. The last-row
+ * store uses that copy while ES remains available for the cursor. */
+extern unsigned char __far *hercules_columns(unsigned char __far *address);
+#pragma aux hercules_columns = "push es" "pop fs" parm [es edx] value [es edx] modify exact [fs];
+extern unsigned char __far *hercules_last_row(unsigned char __far *address);
+#pragma aux hercules_last_row = "" parm [es edx] value [fs edx] modify exact [];
 
 void program_hercules_graphics(void)
 {
     unsigned long address;
     unsigned short selector;
-    short index = start_hercules_graphics((unsigned char __far *)
-        ((__segment)bios_data_selector :> (unsigned char *)(bios_data_offset + 0x10)));
+    __segment bios_segment;
+    short index;
+    unsigned char __far *equipment;
+
+    equipment = (unsigned char __far *)((__segment)bios_data_selector :> (unsigned char *)(bios_data_offset + 0x10));
+    /* Select the monochrome aperture and blank the display during setup. */
+    *equipment |= 0x30;
+    hercules_out(1, 0x3bf);
+    index = 0;
+    hercules_out(2, 0x3b8);
 
     do {
         int command = index + ((int)hercules_crtc_registers[index] << 8);
-        index = write_hercules_crtc(command, index);
+        int port = hercules_crtc_port(0x3b4);
+        index = write_hercules_crtc(command, index + 1, port);
     } while (index < 12);
 
     address = mono_video_offset;
     selector = mono_video_selector;
-    clear_hercules_buffer(0x8000, address, selector);
-    enable_hercules_display();
-    update_hercules_bios((unsigned char __far *)
-        ((__segment)bios_data_selector :> (unsigned char *)bios_data_offset));
+    clear_hercules_buffer(0, selector, address, 0x8000);
+    hercules_out(10, 0x3b8);
+
+    /* BIOS mode, columns, last row and cursor position. */
+    address = bios_data_offset;
+    bios_segment = (__segment)bios_data_selector;
+    *((unsigned char __far *)(bios_segment :> (unsigned char *)(address + 0x49))) = 0x0b;
+    *hercules_columns((unsigned char __far *)(bios_segment :> (unsigned char *)(address + 0x4a))) = 90;
+    *hercules_last_row((unsigned char __far *)(bios_segment :> (unsigned char *)(address + 0x84))) = 24;
+    *((unsigned short __far *)(bios_segment :> (unsigned short *)(address + 0x50))) = 0;
 }
 
-extern short current_text_row(void);
-#pragma aux current_text_row = value [si] modify exact [];
 extern unsigned char text_attribute;
 extern unsigned short mono_text_selector, color_text_selector;
 extern unsigned long mono_text_offset, color_text_offset;
@@ -496,44 +510,36 @@ extern void text_screen_segment(unsigned short selector);
 #pragma aux text_screen_segment = "" parm [fs] modify exact [fs];
 extern unsigned long text_base_in_eax(unsigned long address);
 #pragma aux text_base_in_eax = "" parm [eax] value [eax] modify exact [];
-extern int text_page_cell_row(short row, int columns);
-#pragma aux text_page_cell_row = "movsx ecx,si" "imul ecx,ebx" parm [si] [ebx] value [ecx] modify exact [ecx];
-extern void address_text_page_size(short __far *records);
-#pragma aux address_text_page_size = "" parm [es edx] modify exact [es edx];
-extern int add_text_column_and_read_page(int row, int left);
-#pragma aux add_text_column_and_read_page = "movsx edx,word ptr es:[edx]" "add ecx,ebx" parm [ecx] [ebx] value [edx] modify exact [edx ecx];
-extern unsigned long add_text_page_offset(unsigned long base, int page_bytes, int page);
-#pragma aux add_text_page_offset = "imul edx,ebx" "add ecx,ecx" "add edx,ecx" "add eax,edx" parm [eax] [edx] [ebx] value [eax] modify exact [eax edx ecx];
-extern void load_blank_attribute(void);
-#pragma aux load_blank_attribute = "movzx cx,byte ptr [text_attribute]" modify exact [ecx];
-extern int compose_blank_cell(int width);
-#pragma aux compose_blank_cell = "shl ecx,8" parm [edx] value [edx] modify exact [ecx];
-extern void put_space_in_blank_cell(void);
-#pragma aux put_space_in_blank_cell = "add ecx,20h" modify exact [ecx];
-extern void text_row_offset(unsigned long offset);
-#pragma aux text_row_offset = "push fs" "pop es" "mov edx,eax" "xor ebx,ebx" parm [eax] modify exact [es edx ebx];
-extern short draw_blank_text_cell(void);
-#pragma aux draw_blank_text_cell = "inc ebx" "mov word ptr es:[edx],cx" "inc edx" "inc edx" value [bx] modify exact [ebx edx];
-extern short text_cell_column(void);
-#pragma aux text_cell_column = value [bx] modify exact [];
-extern void clear_text_row_in_esi(int row);
-#pragma aux clear_text_row_in_esi = "mov esi,eax" parm [eax] modify exact [esi];
-extern short next_text_row(unsigned long address, int stride);
-#pragma aux next_text_row = "add edx,edx" "inc esi" "add eax,edx" parm [eax] [edx] value [si] modify exact [eax edx esi];
-extern unsigned long text_row_address(void);
-#pragma aux text_row_address = value [eax] modify exact [];
+extern int text_column_in_ebx(int columns);
+#pragma aux text_column_in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern int text_page_in_edx(int size);
+#pragma aux text_page_in_edx = "" parm [edx] value [edx] modify exact [];
+extern void set_blank_cell(unsigned short blank);
+#pragma aux set_blank_cell = "" parm [cx] modify exact [ecx];
+extern unsigned short blank_attribute(unsigned short attribute);
+#pragma aux blank_attribute = "" parm [cx] value [cx] modify exact [];
 extern int clear_text_width(int width);
 #pragma aux clear_text_width = "" parm [edx] value [edx] modify exact [];
+extern void text_row_offset(unsigned long offset);
+#pragma aux text_row_offset = "push fs" "pop es" "mov edx,eax" parm [eax] modify exact [es edx];
+extern short draw_blank_text_cell(short column);
+#pragma aux draw_blank_text_cell = "inc ebx" "mov word ptr es:[edx],cx" "inc edx" "inc edx" parm [bx] value [bx] modify exact [ebx edx];
+extern short next_text_row(unsigned long address, int stride, short row);
+#pragma aux next_text_row = "inc esi" "add eax,edx" parm [eax] [edx] [si] value [si] modify exact [eax edx esi];
+extern unsigned long text_row_address(void);
+#pragma aux text_row_address = value [eax] modify exact [];
 
 void clear_text_region(int top, int left, int bottom, int right)
 {
     volatile struct {
         int last_column, width, last_row, first_column;
     } region;
-    short column;
-    int row_cells, page_bytes, width;
+    short column, row;
+    int row_cells, page_bytes, width, first_column, page_offset;
+    short __far *page_size;
+    unsigned short blank;
 
-    clear_text_row_in_esi(top);
+    row = (short)top;
     region.first_column = left;
     region.last_row = bottom;
     region.last_column = right;
@@ -544,35 +550,40 @@ void clear_text_region(int top, int left, int bottom, int right)
         text_screen_segment(color_text_selector);
         text_base_in_eax(color_text_offset);
     }
-    row_cells = text_page_cell_row(current_text_row(), text_columns);
-    address_text_page_size((short __far *)((__segment)bios_data_selector :> (short *)(bios_data_offset + 0x4c)));
-    page_bytes = add_text_column_and_read_page(row_cells, (short)region.first_column);
-    add_text_page_offset(text_row_address(), page_bytes, active_text_page);
 
-    width = clear_text_width(region.last_column);
-    load_blank_attribute();
+    /* The BIOS reports page size in bytes. Each text cell takes two. */
+    row_cells = text_column_in_ebx(text_columns) * row;
+    page_size = (short __far *)((__segment)bios_data_selector :> (short *)(bios_data_offset + 0x4c));
+    first_column = text_column_in_ebx((short)region.first_column);
+    page_bytes = text_page_in_edx(*page_size);
+    row_cells += first_column;
+    page_offset = page_bytes * active_text_page;
+    text_base_in_eax(text_row_address() + (page_offset + 2 * row_cells));
+
+    width = region.last_column;
+    blank = blank_attribute(text_attribute);
     width = clear_text_width(width - region.first_column);
-    width = compose_blank_cell(width);
+    blank <<= 8;
     width = clear_text_width(width + 1);
-    put_space_in_blank_cell();
+    set_blank_cell(blank + 0x20);
     region.width = width;
 
     /* Both loop conditions use the original signed 16-bit counters. */
     goto check_row;
     do {
         text_row_offset(text_row_address());
-        column = text_cell_column();
+        column = 0;
         goto check_column;
         do {
-            column = draw_blank_text_cell();
+            column = draw_blank_text_cell(column);
         check_column:
             ;
         } while (column < (short)region.width);
-        next_text_row(text_row_address(), text_columns);
+        row = next_text_row(text_row_address(), 2 * text_columns, row);
 
     check_row:
         ;
-    } while (current_text_row() <= (short)region.last_row);
+    } while (row <= (short)region.last_row);
 }
 
 /* Select the font and cursor shape for a requested number of text rows. */
