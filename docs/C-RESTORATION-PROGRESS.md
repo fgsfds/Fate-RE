@@ -3,17 +3,26 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The PCM input and output modules now each start with a 256-slot C table.
+Their 160 function pointers use the symbols of the routines that follow.
+The other 352 entries are zero. The [table check](../tools/check_pcm_dispatch.py)
+checks every slot and rejects 16 changes to the OMF fields and reserved
+entries. These tables move 2,048 bytes from assembly data to compiler data.
+The instruction and inline counts are unchanged. The
+[WMAKE PCM target](../experiments/conventional/README.md#linked-pcm-mixer)
+links both complete objects without the demo or a placement inventory.
+
 All 32 [PCM output loops](../src/runtime/audio_output_pcm.c) use C for
 input advancement and for advancing word and stereo destinations. Removing
 `/or` from this module keeps each increment after the last load or store
-that uses the old pointer. The 1,384-byte object has 168 fewer inline bytes.
+that uses the old pointer. The 1,384-byte loop body has 168 fewer inline bytes.
 The [output fixture](../tools/check_pcm_output.py) checks 128 combinations
 of signed limits, wraparound, clipping and channel order. It also checks
 cursor positions and access widths, including the single word store for a
 pair of 8-bit channels. Four deliberate errors fail the checks.
 
 The [PCM input mixer](../src/runtime/audio_input_pcm.c) now compiles as
-128 complete functions in one 6,976-byte object. It replaces 190 placements
+128 complete functions occupying 6,976 bytes after its table. It replaces 190 placements
 from two objects, including 37 separately compiled byte loads. Each 8-bit
 reader keeps the incoming low byte and replaces the high byte. Watcom
 10.5 with `/3r /s /bt=dos` emits all 96 zero extensions before the gain
@@ -21,7 +30,7 @@ multiplications and 13 more signed conversions after them. This moves
 327 bytes from inline assembly to C. The mixer retains 2,656 inline bytes.
 
 The [object check](../tools/pcm_byte_layout.py) pins the public order,
-unbound CODE and all 480 ordered symbolic fixups. The [byte checks](../tools/check_pcm_byte_sections.py)
+unbound CODE and all 608 ordered symbolic fixups, including the 128 table entries. The [byte checks](../tools/check_pcm_byte_sections.py)
 exercise all 96 high-byte loads with distinct incoming registers and a
 guarded source buffer. The [loop checks](../tools/check_pcm_mixer.py)
 run five cases per function and verify gains, channel order, fractional
@@ -1236,11 +1245,11 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
 | Compiler-generated instructions | 369,545 | 89.125% |
-| Compiler tables and alignment | 2,722 | 0.656% |
+| Compiler tables and alignment | 4,770 | 1.150% |
 | Inline assembly in C objects | 17,529 | 4.228% |
-| Standalone assembly, tables and alignment | 24,843 | 5.991% |
+| Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 42,372 | 10.219% |
+| **Known assembly including inline assembly** | 40,324 | 9.725% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

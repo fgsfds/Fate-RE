@@ -776,3 +776,34 @@ void resample_scaled_swapped_stereo_to_stereo_unsigned_16(const unsigned char *,
 #pragma aux resample_scaled_swapped_stereo_to_stereo_unsigned_16 parm [esi] [edi] modify exact [eax esi edi ebx edx ecx];
 MIX_PCM(resample_scaled_swapped_stereo_to_stereo_unsigned_16, read_swapped_left_word, read_swapped_right_word,
         step_frame, advance_stereo_dst, 1, 1, 1, 1, 1)
+
+/*
+ * The low seven input flags select bias, width, output and source channel
+ * counts, fractional stepping, gain and channel swap. The service indexes
+ * the array in CODE and supplies ESI and EDI before entering a mixer.
+ */
+typedef void InputMixer(const unsigned char *, unsigned long *);
+
+#define FORMATS(X, prefix) \
+    X(prefix##_signed_8)    X(prefix##_unsigned_8) \
+    X(prefix##_signed_16)   X(prefix##_unsigned_16)
+
+#define CHANNELS(X, operation) \
+    FORMATS(X, operation##_mono_to_mono) \
+    FORMATS(X, operation##_mono_to_stereo) \
+    FORMATS(X, operation##_stereo_to_mono) \
+    FORMATS(X, operation##_stereo_to_stereo)
+
+#define INPUTS(X) \
+    CHANNELS(X, mix) \
+    CHANNELS(X, resample) \
+    CHANNELS(X, mix_scaled) \
+    CHANNELS(X, resample_scaled) \
+    CHANNELS(X, mix_swapped) \
+    CHANNELS(X, resample_swapped) \
+    CHANNELS(X, mix_scaled_swapped) \
+    CHANNELS(X, resample_scaled_swapped)
+
+/* The upper 128 slots are reserved and stay zero. */
+#define ENTRY(name) name,
+InputMixer * const audio_input_dispatch[256] = { INPUTS(ENTRY) };

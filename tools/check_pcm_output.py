@@ -13,7 +13,7 @@ from verify_c_leaf import LEAVES, bind_leaf_details
 from verify_c_suite import GROUPS
 
 ENTRY, BUFFER, STACK, STOP = 0x10000, 0x20000, 0x30f00, 0x30ff0
-SIZE, NAMES = GROUPS['pcmaudio']
+UNIT_SIZE, NAMES = GROUPS['pcmaudio']
 CASES = (
     ((0x1267, -0x35ac),),
     ((-32769, 32768), (32768, -32769), (-32768, 32767), (32767, -32768)),
@@ -105,7 +105,7 @@ def check(exe, obj):
                 exercise(name, code.replace(before, after), CASES[1])
             except AssertionError:
                 rejected += 1
-    assert len(NAMES) == 32 and covered == SIZE == 1384 and rejected == len(MUTATIONS)
+    assert len(NAMES) == 32 and covered == UNIT_SIZE - 1024 == 1384 and rejected == len(MUTATIONS)
     print(f'PASS: {covered} PCM output bytes, {len(NAMES)*len(CASES)} cases and {rejected} rejected mutations')
 
 

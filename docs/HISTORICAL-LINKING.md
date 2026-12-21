@@ -447,6 +447,22 @@ float operands resolve to a restored constant block. All three x87
 conversions resolve to the same 29-byte Watcom library member in the
 trial and the game.
 
+## PCM dispatch placement
+
+The [PCM trial](../experiments/conventional/README.md#linked-pcm-mixer)
+demonstrates why the segment name alone cannot prove placement. With a
+separate `#pragma data_seg("_TEXT", "CODE")` table, WCC386 emitted an
+empty default segment and a second `_TEXT` in DGROUP. WLINK combined the
+latter with the actual instructions in LE object 2. The map exposed the
+problem even though the link was reproducible and had 692 fixups.
+
+With constant function-pointer arrays in the mixer modules, WCC386 places
+each table first in the same ungrouped `_TEXT` as its functions. Use
+`/3r /s /bt=dos` for input and `/4r /s /bt=dos` for output. The map now
+places both complete members in LE object 1, with 480 references to state
+in object 2. The same 640 symbolic fields match the demo at `0x6bdb9` and
+`0x6dcfd`. The two builds use different addresses for the mixer globals.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

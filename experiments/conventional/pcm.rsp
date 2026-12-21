@@ -1,0 +1,6 @@
+system dos4g
+name pcm.exe
+option verbose
+option map=pcm.map
+file pcmhost.obj
+library pcm.lib

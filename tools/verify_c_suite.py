@@ -335,7 +335,8 @@ AUDIO_SAMPLE_ROUTINES = tuple(
 )
 OBJECT_NAMES.update(dict.fromkeys(AUDIO_SAMPLE_ROUTINES, 'audctrl'))
 OBJECT_NAMES['int386x_'] = OBJECT_NAMES['int386_'] = 'dosint'
-from pcm_byte_layout import PUBLICS as PCM_INPUT
+from pcm_byte_layout import (PUBLICS as PCM_INPUT, TABLES as PCM_TABLES,
+                             TABLE_SIZE as PCM_TABLE_SIZE, bind_pcm_dispatch, pcm_region)
 OBJECT_NAMES.update(dict.fromkeys(PCM_INPUT, 'pcminput'))
 OBJECT_NAMES['output_signed_8_'] = 'pcmaudio'
 OBJECT_NAMES['output_signed_16_'] = 'pcmaudio'
@@ -4473,7 +4474,7 @@ GROUPS = {
     'transwal': (440, ('transmaskwallscan_',)),
     'cmpmir': (1192, ('completemirror_',)),
     'spnfpu': (59, ('init_fpu_callbacks_', 'check_fpu_callbacks_')),
-    'pcminput': (6976, PCM_INPUT),
+    'pcminput': (8000, PCM_INPUT),
     'walfrnt': (532, ('wallfront_', 'wallfront_geometry_')),
     'vizporta': (482, ('cansee_',)),
     'egatext': (690, ('draw_ega_text_',)),
@@ -4523,7 +4524,7 @@ GROUPS = {
     'hmiwork': (234, HMIWORK_ROUTINES),
     'hmictrl': (517, HMICTRL_ROUTINES),
     'dosint': (52, ('int386x_', 'int386_')),
-    'pcmaudio': (1384, (
+    'pcmaudio': (2408, (
         'output_signed_8_', 'output_signed_16_',
         'output_unsigned_8_', 'output_unsigned_16_',
         'output_stereo_signed_8_', 'output_stereo_signed_16_',
@@ -4707,6 +4708,10 @@ def verify_compiler_groups(exe, directory, names=None):
         # can place the same functions apart, with other routines between them.
         layout = []
         offset = 0
+        if name + '.obj' in PCM_TABLES:
+            direction, _ = PCM_TABLES[name + '.obj']
+            layout.append((f'_audio_{direction}_dispatch', 0))
+            offset = PCM_TABLE_SIZE
         for symbol in symbols:
             layout.append((symbol, offset))
             offset += LEAVES[symbol][1]
@@ -6486,6 +6491,21 @@ if __name__ == '__main__':
                 non_routine.append(dict(kind=kind, **row))
             else:
                 rows.append(dict(symbol=symbol, **row))
+    for filename, (direction, _) in PCM_TABLES.items():
+        address, _ = pcm_region(direction)
+        blob = read_blob(filename)
+        table, codes = bind_pcm_dispatch(filename, blob)
+        raw = address + 0x25600
+        sites = set(range(raw, raw + len(table)))
+        if covered & sites or table != exe[raw:raw+len(table)]:
+            raise ValueError('Overlapping or changed PCM dispatch: ' + filename)
+        verify_leaf_relocations(table, codes, pointers, address, code_bindings=codes)
+        covered.update(sites)
+        non_routine.append(dict(kind='compiler-placed PCM dispatch', object=filename,
+            object_sha256=hashlib.sha256(blob).hexdigest(), raw_offset=hex(raw),
+            loaded_address=hex(address), bytes=len(table),
+            sha256=hashlib.sha256(table).hexdigest(), le_pointers=len(codes)))
+
     # Bind the near x87 handler pointers through their OMF relocations.
     from bind_x87_dispatch import bind_x87_dispatch
     dispatch_blob = read_blob('fpudisp.obj')

@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1394,
-  "unique_code_bytes": 24843,
-  "le_pointers": 740,
+  "unique_code_bytes": 22795,
+  "le_pointers": 580,
   "non_routine_code_spans": [
     {
       "symbol": "code_padding_5d088",
@@ -653,30 +653,6 @@
       "kind": "alignment between raster routines"
     },
     {
-      "symbol": "audio_input_dispatch_zero_tail",
-      "source": "src/runtime/audio_input_dispatch_zero_tail.asm",
-      "binary": "audio_input_dispatch_zero_tail.bin",
-      "sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
-      "bytes": 512,
-      "raw_offset": "0x915b9",
-      "loaded_address": "0x6bfb9",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "zero-filled tail of mixer dispatch region"
-    },
-    {
-      "symbol": "audio_output_dispatch_zero_tail",
-      "source": "src/runtime/audio_output_dispatch_zero_tail.asm",
-      "binary": "audio_output_dispatch_zero_tail.bin",
-      "sha256": "d54f02b97ed5bc2a642756268b41d4b8f7a077e73224e1580d22436834a14db5",
-      "bytes": 896,
-      "raw_offset": "0x9337d",
-      "loaded_address": "0x6dd7d",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "zero-filled tail of mixer dispatch region"
-    },
-    {
       "symbol": "page_present_alignment",
       "source": "src/engine/page_present_alignment.asm",
       "binary": "page_present_alignment.bin",
@@ -952,30 +928,6 @@
       "le_pointers": 0,
       "kind": "indexed interrupt instruction thunks",
       "content": "instructions"
-    },
-    {
-      "symbol": "audio_input_dispatch",
-      "source": "src/runtime/audio_input_dispatch.asm",
-      "binary": "audio_input_dispatch.bin",
-      "sha256": "21148210b794f02e3f98711ab61d1cc201c393d683e5f20066c88f921ac49171",
-      "bytes": 512,
-      "raw_offset": "0x913b9",
-      "loaded_address": "0x6bdb9",
-      "binary_offset": 0,
-      "le_pointers": 128,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "audio_output_dispatch",
-      "source": "src/runtime/audio_output_dispatch.asm",
-      "binary": "audio_output_dispatch.bin",
-      "sha256": "4abd9ed70d6e3746a42e001d506905cc30580f487885f9058dfd872aa9b7234e",
-      "bytes": 128,
-      "raw_offset": "0x932fd",
-      "loaded_address": "0x6dcfd",
-      "binary_offset": 0,
-      "le_pointers": 32,
-      "kind": "declared read-only tables in CODE"
     },
     {
       "symbol": "fcompp_table",

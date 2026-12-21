@@ -3810,6 +3810,14 @@ def leaf_code_bounds(symbol, public_size):
     return 0, public_size
 
 
+def read_code_fixups(blob, publics):
+    # read_object expanded the reserved table slots with segment bounds.
+    # A FIXUPP for an iterated record must still fail in read_fixups.
+    pcm_table = bool(publics) and publics[0] in (
+        (1, 0, '_audio_input_dispatch'), (1, 0, '_audio_output_dispatch'))
+    return read_fixups(blob, allow_unfixed_lidata=pcm_table)
+
+
 @lru_cache(maxsize=512)
 def parsed_leaf_object(blob):
     """Cache only immutable parser results, never placed code or binding outputs."""
@@ -3817,7 +3825,7 @@ def parsed_leaf_object(blob):
     immutable = tuple(None if segment is None else MappingProxyType(
         {**segment, 'data': bytes(segment['data'])}) for segment in segments)
     return (immutable, tuple(publics), tuple(read_externals(blob)),
-            frozenset(flat_frame_groups(blob)), tuple(read_fixups(blob)))
+            frozenset(flat_frame_groups(blob)), tuple(read_code_fixups(blob, publics)))
 
 
 def context_records(externals, flat_groups, fixups):

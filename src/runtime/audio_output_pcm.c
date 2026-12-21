@@ -249,3 +249,28 @@ void output_clipped_swapped_stereo_unsigned_16(const long *, unsigned short *, u
 #pragma aux output_clipped_swapped_stereo_unsigned_16 parm [esi] [edi] [ecx] modify exact [eax ebx esi edi ecx];
 STEREO_OUTPUT(output_clipped_swapped_stereo_unsigned_16, bias_left, bias_right,
               STORE_WORDS_RL, advance_stereo16, 1)
+
+/*
+ * Output flags select width, bias, stereo, channel swap and clipping.
+ * Only a mono byte stream uses a byte destination. Stereo byte pairs
+ * share one word store. The service calls through ESI, EDI and ECX.
+ */
+
+#define FORMATS(X, prefix) \
+    X(prefix##_signed_8)       X(prefix##_signed_16) \
+    X(prefix##_unsigned_8)     X(prefix##_unsigned_16)
+
+#define OUTPUTS(X) \
+    FORMATS(X, output) \
+    FORMATS(X, output_stereo) \
+    FORMATS(X, output_swapped_mono) \
+    FORMATS(X, output_swapped_stereo) \
+    FORMATS(X, output_clipped_mono) \
+    FORMATS(X, output_clipped_stereo) \
+    FORMATS(X, output_clipped_swapped_mono) \
+    FORMATS(X, output_clipped_swapped_stereo)
+
+/* Storage type only. The mixer service owns the register calling sequence. */
+typedef void (*OutputEntry)(void);
+#define ENTRY(name) (OutputEntry)name,
+const OutputEntry audio_output_dispatch[256] = { OUTPUTS(ENTRY) };

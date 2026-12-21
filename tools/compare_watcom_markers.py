@@ -12,7 +12,7 @@ from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_CS, X86_REG_DS
 from leaf_batch import actor_slice_binder
 from match_objects import read_object
 from omf_fixups import read_externals, read_fixups
-from verify_c_leaf import (flat_frame_groups, LEAF_CONTEXT_LITERALS,
+from verify_c_leaf import (flat_frame_groups, read_code_fixups, LEAF_CONTEXT_LITERALS,
                            LEAF_CODE_SLICES, LEAVES, DATA_OFFSETS,
                            FUNCTION_ADDRESSES)
 
@@ -171,7 +171,7 @@ def object_metadata(blob):
     The cache is keyed by full object bytes, including fixups.
     """
     segments, publics = read_object(blob)
-    return segments, publics, tuple(read_fixups(blob)), tuple(read_externals(blob))
+    return segments, publics, tuple(read_code_fixups(blob, publics)), tuple(read_externals(blob))
 
 
 @lru_cache(maxsize=256)

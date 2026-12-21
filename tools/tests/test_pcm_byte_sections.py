@@ -10,7 +10,7 @@ from verify_c_leaf import context_record_digest, context_records, parsed_leaf_ob
 
 def fixture(*, wrong=None):
     """Use synthetic data, with independent fields per function and no game code."""
-    raw = bytearray(b'\x90' * pcm.SIZE)
+    raw = bytearray(bytes(pcm.TABLE_SIZE) + b'\x90' * pcm.SIZE)
     names = list(pcm.EXTERNALS)
     if wrong == 'declaration':
         names[1], names[2] = names[2], names[1]
@@ -18,10 +18,12 @@ def fixture(*, wrong=None):
     blob += record(0x99, b'\x69' + len(raw).to_bytes(4, 'little') + b'\x01\x02\x00')
     blob += record(0x9a, b'\x03') + record(0x9a, b'\x04')
     blob += record(0x8c, b''.join(bytes([len(n)]) + n.encode() + b'\0' for n in names[1:]))
-    fields = []
+    table = b'_audio_input_dispatch'
+    blob += record(0x91, b'\0\1' + bytes([len(table)]) + table + bytes(5))
+    fields = [(4 * i, i + 1) for i in range(len(pcm.PUBLICS))]
     for name, (start, _, _) in pcm.OWNERS.items():
         label = name.encode()
-        pos = start + int(wrong == 'offset' and start == 0)
+        pos = pcm.TABLE_SIZE + start + int(wrong == 'offset' and start == 0)
         if wrong != 'missing public' or start:
             blob += record(0x91, b'\0\1' + bytes([len(label)]) + label + pos.to_bytes(4, 'little') + b'\0')
         targets = [1, 2]
@@ -32,8 +34,8 @@ def fixture(*, wrong=None):
             if '_to_stereo_' in name:
                 targets.append(6)
         for index, target in enumerate(targets):
-            site = start + 2 + 4*index
-            fields.append((site, target))
+            site = pcm.TABLE_SIZE + start + 2 + 4*index
+            fields.append((site, len(pcm.PUBLICS) + target))
             raw[site:site+4] = bytes(4)
     if wrong == 'extra public':
         blob += record(0x91, b'\0\1\x05extra' + bytes(5))
@@ -56,7 +58,7 @@ def fixture(*, wrong=None):
             if not start <= site < end:
                 continue
             frame, tag = 2, 0xe4
-            if site == 2:
+            if site == pcm.TABLE_SIZE + 2:
                 if wrong == 'target':
                     target = 2
                 elif wrong == 'frame':
@@ -64,7 +66,10 @@ def fixture(*, wrong=None):
                 elif wrong == 'relative':
                     tag = 0xa4
             off = site - start
-            encoded += bytes((tag | (off >> 8), off & 255, 0x16, frame, target))
+            encoded += bytes((tag | (off >> 8), off & 255, 0x16, frame))
+            if target > 127:
+                encoded.append(0x80 | (target >> 8))
+            encoded.append(target & 255)
         blob += record(0x9d, encoded)
         start = end
     if wrong == 'bss':

@@ -8,6 +8,7 @@ archive members with either of two runtimes. The [slope trial](#linked-slope-ren
 links the entire sloped-plane renderer with three source-built peers. The
 [gamecore library](#startup-and-gameplay-archive) packages the first
 fourteen complete game objects in demo order. The
+[PCM target](#linked-pcm-mixer) links two complete mixer modules. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -526,3 +527,35 @@ member in these maps.
 The full game still needs its own source and data boundaries, startup,
 shared returns, subsystem order, alignment and relocation stream.
 See the [promotion criteria](../../docs/HISTORICAL-LINKING.md#default-build-acceptance).
+
+## Linked PCM mixer
+
+The `pcm` target uses Watcom 10.5. The host supplies the six mixer state
+symbols and references both tables. WLIB archives the input and output
+objects in demo order. WLINK [links the host and library](pcm.rsp) with
+the DOS/4G runtime. Both tables and their routines are compiled directly
+from the [input](../../src/runtime/audio_input_pcm.c) and
+[output](../../src/runtime/audio_output_pcm.c) modules.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target pcm
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target pcm
+python experiments/conventional/check_pcm.py $a $rekit --repeat $b
+```
+
+Add `--controls work/restoration-build --reference work/reference.exe` to the verifier
+with the paths of a completed exact build and the demo. These are optional
+verification inputs. The [verifier](check_pcm.py) checks the WLINK map, CRT
+selection, byte and relocation agreement between the archive members and
+loose objects, slot order, and the separation between CODE and DATA.
+Two clean stages produced identical 29,277-byte images and four LE pages
+with 692 fixups at 692 sites. Only two WLIB timestamps differed.
+
+| Member | Module bytes | Function pointers | DATA references |
+| --- | ---: | ---: | ---: |
+| `pcminput.obj` | 8,000 | 128 | 480 |
+| `pcmaudio.obj` | 2,408 | 32 | 0 |
+
+The trial links the members consecutively. The demo has four bytes
+between them for two lock-range markers and alignment. The full image
+still needs its surrounding modules and historical link layout.

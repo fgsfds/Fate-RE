@@ -58,6 +58,23 @@ gamecore.lib : startgrp.obj levrest.obj levsave.obj proxupd.obj sprseq.obj &
                blast.obj event.obj reclook.obj spawn.obj gamecore.lst
     $(AR) gamecore.lib /n /b @gamecore.lst
 
+pcm : pcm.exe .SYMBOLIC
+
+pcminput.obj : pcminput.c
+    $(CC) pcminput.c /3r /s /bt=dos /fo=$@
+
+pcmaudio.obj : pcmaudio.c
+    $(CC) pcmaudio.c /4r /s /bt=dos /fo=$@
+
+pcmhost.obj : pcmhost.c
+    $(CC) pcmhost.c $(HOSTFLAGS) /fo=$@
+
+pcm.lib : pcminput.obj pcmaudio.obj
+    $(AR) pcm.lib /n /b +pcmaudio.obj +pcminput.obj
+
+pcm.exe : pcmhost.obj pcm.lib pcm.rsp
+    $(LD) @pcm.rsp
+
 palette : palette.exe .SYMBOLIC
 
 palfade.obj : palfade.c palfade.h fadetab.c fadeloop.c palstart.c &

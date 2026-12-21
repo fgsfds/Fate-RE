@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -183,6 +183,14 @@ if ($Target -eq 'slopes') {
         'experiments/conventional/slopes.rsp' = 'slopes.rsp'
     }
 }
+if ($Target -eq 'pcm') {
+    $sources = @{
+        'src/runtime/audio_input_pcm.c' = 'pcminput.c'
+        'src/runtime/audio_output_pcm.c' = 'pcmaudio.c'
+        'experiments/conventional/pcmhost.c' = 'pcmhost.c'
+        'experiments/conventional/pcm.rsp' = 'pcm.rsp'
+    }
+}
 if ($Target -eq 'gamecore') {
     $sources = @{
         'src/fate/main_cleanup.c' = 'maincln.c'
@@ -230,7 +238,7 @@ foreach ($source in $sources.Keys) {
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if (($archiveOnly -or $Target -in 'editor', 'palette', 'slopes') -and $item -ne 'makefile') { continue }
+    if (($archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm') -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -278,10 +286,14 @@ function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
         throw "$Name.obj prerequisites differ from its staged sources"
     }
 }
-if ($archiveOnly -or $Target -in 'editor', 'palette', 'slopes') {
+if ($archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm') {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
     if ($Target -eq 'palette') {
         foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'pcm') {
+        foreach ($object in 'pcminput', 'pcmaudio', 'pcmhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'slopes') {
@@ -386,6 +398,7 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
+    'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'gamecore' { 'gamecore.lib'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
