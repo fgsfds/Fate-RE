@@ -1,6 +1,7 @@
-"""Check a WMAKE native stage without supplying any inputs to the build."""
+"""Verify a completed WMAKE shared-return trial without supplying build inputs."""
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path, PureWindowsPath
@@ -26,7 +27,30 @@ GROUPS = {
 CODE_SHA = '6328e0f6112275663995ed13e7d6f0e39ba726dda49babee0bf8ad24870de24c'
 FIXUPS_SHA = '582f118668db8dbab77166012ec8715fad157e241b88a0dcd5ac2ccc324e90ee'
 ENGINE_SHA = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
-RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfastcolorlookup_'}
+RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfastcolorlookup_',
+           'draw_ega_text_': 'printext16_'}
+
+
+@dataclass(frozen=True)
+class Trial:
+    unit: str
+    archive: str
+    groups: dict
+    size: int
+    absolute: int
+    relative: int
+    jumps: int
+    exits: int
+    code_sha: str
+    fixups_sha: str
+
+
+NATIVE = Trial('engunit', 'native.lib', GROUPS, 11825, 800, 88, 20, 14, CODE_SHA, FIXUPS_SHA)
+WALLS = Trial('wallunit', 'walls.lib',
+              {'wcols100': ('wallscan_', 'maskwallscan_'), 'ega100': ('draw_ega_text_',)},
+              6909, 371, 45, 7, 1,
+              'cf78b288829d607f0183a281b17f1481d63458ae99d75d1b5ffd8ccd25ef2747',
+              'cce95ea900df63e1c8d275ff839c70738056a3cfd380c1d40e2ff64f12bd8f32')
 
 
 def compare(rekit, first, second, *options, different):
@@ -36,12 +60,12 @@ def compare(rekit, first, second, *options, different):
     return json.loads(result.stdout)
 
 
-def check_controls(rekit, obj, directory, fields, exits):
+def check_controls(rekit, obj, directory, fields, exits, trial):
     """Compare full consecutive objects. Only externalized return operands may differ."""
     base = 0
     retained = []
     remaining = set(exits)
-    for unit, names in GROUPS.items():
+    for unit, names in trial.groups.items():
         control = directory / (unit + '.obj')
         layout = report(rekit, 'omf-layout', control, '--segment', 'CODE')['layout']
         require(tuple(p['name'] for p in layout['publics']) == names and
@@ -63,11 +87,13 @@ def check_controls(rekit, obj, directory, fields, exits):
                         and field['stored'] == '00000000' and field['addend'] == 0
                         and field['frame'].get('name') == 'FLAT' and field['target'].get('external'),
                         f'{unit} return operand')
+                if unit == 'ega100':
+                    require(field['target']['external'] == 'finish_ega_text_', 'EGA external return')
                 remaining.remove(site)
             else:
-                retained.append(dict(field, site=site, section=dict(field['section'], size=11825)))
+                retained.append(dict(field, site=site, section=dict(field['section'], size=trial.size)))
         base = limit
-    require(not remaining and base == 11825 and retained == fields, 'Split CODE or ordered fixups differ')
+    require(not remaining and base == trial.size and retained == fields, 'Split CODE or ordered fixups differ')
 
 
 def check_historical(rekit, original, obj, exits):
@@ -88,25 +114,34 @@ def check_historical(rekit, original, obj, exits):
                 require((jump['owner'], jump['owner_offset']) == ('clipinsideboxline_', 216)
                         and jump.get('stack_release_bytes') == jump.get('callee_cleanup_bytes') == 12,
                         'Point rotation must release 12 local bytes and 12 stack argument bytes')
+            if name == 'draw_ega_text_':
+                require(jump['owner'] == 'wallscan_' and jump['owner_offset'] == 3076
+                        and jump['return_bytes'] == '5d5f5ec20800' and jump['stack_release_bytes'] == 0
+                        and jump['callee_cleanup_bytes'] == 8, 'Wrong EGA return or stack cleanup')
             sites.add(site)
     require(sites == set(exits), 'Missing historical shared return')
 
 
-def check(stage, rekit, controls=None, historical=None):
-    obj, archive = stage / 'engunit.obj', stage / 'native.lib'
+def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE):
+    obj, archive = stage / (trial.unit + '.obj'), stage / trial.archive
     members = report(rekit, 'relocs', archive, '--members')
-    require(len(members) == 1 and PureWindowsPath(members[0]['name']).stem.lower() == 'engunit',
+    require(len(members) == 1 and PureWindowsPath(members[0]['name']).stem.lower() == trial.unit,
             'Unexpected archive members')
     archived = compare(rekit, obj, archive, '--actual-member', '1', different=False)
-    require(archived['segment_sha256'] == [CODE_SHA, CODE_SHA], 'Combined CODE differs')
+    require(archived['segment_sha256'] == [trial.code_sha] * 2 and archived['relocations_equal'],
+            'Combined CODE or archived fixups differ')
     fields = report(rekit, 'relocs', obj)
     digest = sha256(json.dumps(fields, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    require(len(fields) == 888 and sum(f['relative'] for f in fields) == 88
-            and digest == FIXUPS_SHA, 'Ordered OMF fixups differ')
-    layout = report(rekit, 'omf-layout', obj, '--segment', 'CODE',
-                    '--slice', '0', '11825', '--x86-32-from', '0')
-    group = {name: unit for unit, names in GROUPS.items() for name in names}
-    require(layout['layout']['size'] == 11825 and [p['name'] for p in layout['layout']['publics']]
+    require(len(fields) == trial.absolute + trial.relative and sum(f['relative'] for f in fields) == trial.relative
+            and digest == trial.fixups_sha, 'Ordered OMF fixups differ')
+    options = ['--segment', 'CODE', '--slice', '0', str(trial.size), '--x86-32-from', '0']
+    layout = report(rekit, 'omf-layout', obj, *options)
+    packed = report(rekit, 'omf-layout', archive, '--member', '1', *options)
+    member = packed.pop('member')
+    require(member.pop('library_sha256') == sha256(archive.read_bytes()).hexdigest()
+            and member == members[0] and packed == layout, 'Archive layout differs from loose object')
+    group = {name: unit for unit, names in trial.groups.items() for name in names}
+    require(layout['layout']['size'] == trial.size and [p['name'] for p in layout['layout']['publics']]
             == list(group), 'Public order')
     jumps = [j for j in layout['slice']['x86_32']['jumps'] if j.get('cross_public')]
     exits = {}
@@ -117,12 +152,12 @@ def check(stage, rekit, controls=None, historical=None):
         if group[source] != group[owner]:
             require(jump['immediate_width'] == 4, 'Unexpected branch width')
             exits[jump['next_site'] - 4] = (source, owner, jump['target_public']['delta'])
-    require(len(jumps) == 20 and len(exits) == 14, 'Unexpected cross-public jumps')
+    require(len(jumps) == trial.jumps and len(exits) == trial.exits, 'Unexpected cross-public jumps')
     if controls:
-        check_controls(rekit, obj, controls, fields, exits)
+        check_controls(rekit, obj, controls, fields, exits, trial)
     if historical:
         check_historical(rekit, historical, obj, exits)
-    return dict(code=11825, absolute=800, relative=88, shared_returns=len(exits),
+    return dict(code=trial.size, absolute=trial.absolute, relative=trial.relative, shared_returns=len(exits),
                 owners=Counter(owner for _, owner, _ in exits.values()))
 
 
@@ -130,14 +165,16 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
-    parser.add_argument('--controls', type=Path, help='Accepted split build directory')
+    parser.add_argument('--walls', action='store_true', help='Check the 10.0a walls stage')
+    parser.add_argument('--controls', type=Path, help='Split objects directory (wat100a for --walls)')
     parser.add_argument('--historical', type=Path, help='Original October 1995 ENGINE.OBJ')
-    parser.add_argument('--repeat', type=Path, help='A second clean native stage')
+    parser.add_argument('--repeat', type=Path, help='A second clean stage for the same target')
     args = parser.parse_args()
-    result = check(args.stage, args.rekit, args.controls, args.historical)
+    trial = WALLS if args.walls else NATIVE
+    result = check(args.stage, args.rekit, args.controls, args.historical, trial=trial)
     if args.repeat:
-        first, second = [p / 'engunit.obj' for p in (args.stage, args.repeat)]
+        first, second = [p / (trial.unit + '.obj') for p in (args.stage, args.repeat)]
         require(not first.samefile(second), 'Repeated object must be independent')
-        require(check(args.repeat, args.rekit) == result and first.read_bytes() == second.read_bytes(),
+        require(check(args.repeat, args.rekit, trial=trial) == result and first.read_bytes() == second.read_bytes(),
                 'Combined object changed across clean builds')
     print(json.dumps(result, indent=2))

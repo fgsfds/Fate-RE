@@ -51,6 +51,13 @@ these temporary exit helpers once the intervening source is restored.
 The 11,825-byte unit is experimental and has no place in the default
 link yet.
 
+A second [WMAKE trial](../experiments/conventional/README.md#watcom-100a-walls-and-ega-text)
+uses WCC386 10.0a and WLIB 10.5. The wall scans and EGA text retain all
+416 symbolic references after the compiler shares the original wall
+return. Two clean builds agreed on the full 6,909-byte CODE segment.
+The distance of the final jump still depends on the missing intervening
+source. Neither trial changes the default link.
+
 ### Build rules and source boundaries
 
 - Give WMAKE shared rules for WCC386 and NASM or an evidenced period

@@ -105,9 +105,9 @@ unequal payloads. Compare the linked images separately.
 ## Compiler-generated shared returns
 
 The stage checks DOS name collisions and every quoted local include
-in the copied C and header files before starting DOSBox. For `native` it
-also checks that the WMAKE prerequisites for `engunit.obj` list the exact
-set of staged sources. A new include needs an explicit DOS name and a
+in the copied C and header files before starting DOSBox. For `native` and
+`walls` it also checks that the WMAKE prerequisites for the combined
+object list the exact set of staged sources. A new include needs an explicit DOS name and a
 prerequisite even if the normal restoration build already copies it.
 
 The independent `native` target compiles [one engine unit](engunit.c)
@@ -115,7 +115,7 @@ under `/4r /s /or /bt=dos` and places it in `native.lib`. Only WMAKE,
 WCC386 with W32RUN and WLIB enter this DOS tool stage. No linker,
 libraries, harness, exit stubs or other build artifacts are inputs.
 This target tests compiler behavior before linking. Run the optional
-[object verifier](check_unit.py) with matching-decomp 2.5.173 or later.
+[object verifier](check_unit.py) with matching-decomp 2.5.177 or later.
 
 ```powershell
 $c = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
@@ -128,6 +128,9 @@ objects, or `--historical <path-to-ENGINE.OBJ>` to confirm the shared
 returns in the [pinned comparison object](../../docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects).
 Both checks can run together after compilation. The verifier checks the
 archive member, public order, CODE digest and ordered symbolic fixups.
+It also decodes jumps and checks public offsets inside the WLIB member.
+A control archive with only a renamed public passed the segment and
+fixup comparisons but failed this layout check.
 Only differences within the new relative return operands are allowed
 when comparing split controls. The historical comparison checks the
 nine functions using these exits and allows the known two differing
@@ -173,6 +176,37 @@ public following `transmaskvline2_` also has a 32-byte switch table before
 its entry. Its eight CODE pointers target `initengine_`. Keep them outside
 the preceding 1,129-byte routine. The next step is to recover the missing
 sources in order. This experiment earns no additional restoration credit.
+
+### Watcom 10.0a walls and EGA text
+
+For `walls`, supply a DOS Watcom 10.0a compiler directory alongside
+the Watcom 10.5 tools. The stage checks WCC386, W32RUN and DOS4GW
+against the [same pins](../../tools/data/watcom100a-compiler.json) as
+the optional exact build. The 10.5 installation supplies WMAKE and WLIB.
+The compiler uses `/4r /s /or /bt=dos`. This target produces an object
+and library only.
+
+```powershell
+$old = 'C:\WATCOM100A'
+$w = .\experiments\conventional\build.ps1 -Watcom $watcom -Target walls -Watcom100a $old
+$x = .\experiments\conventional\build.ps1 -Watcom $watcom -Target walls -Watcom100a $old
+python experiments/conventional/check_unit.py $w $rekit --walls --repeat $x
+```
+
+To compare the two accepted compiler outputs, add
+`--controls work/restoration-build/wat100a` using the directory from the
+optional exact build. Add `--historical <path-to-ENGINE.OBJ>` to check
+the original `printext16_` jump independently. Neither input is staged.
+
+Two clean [wall units](wallunit.c) produced identical `wallunit.obj`
+files. Their `walls.lib` members retain 6,909 CODE bytes, 371 absolute
+references and 45 relative calls. The opaque wall starts at zero, the
+masked wall at 3,082 and EGA text at 6,219. The six jumps from the
+masked wall stay local. A normal C return in EGA text lets WCC386
+release 44 bytes and jump to `wallscan_`+3076, where three pops and
+`ret 8` finish the call. Only two operand bytes differ from the historical
+EGA function because intervening routines are absent. No stack adjustment
+helper or external return remains in the combined object.
 
 ## Provenance and open work
 

@@ -1,11 +1,22 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native')]
-    [string]$Target = 'all'
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls')]
+    [string]$Target = 'all',
+    [string]$Watcom100a
 )
 # Stage an isolated DOS filesystem. WMAKE owns compilation, archiving and linking.
 $ErrorActionPreference = 'Stop'
+$unit = switch ($Target) {
+    'native' { 'engunit' }
+    'walls'  { 'wallunit' }
+}
+if ($Target -eq 'walls' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
+    throw 'The walls target needs -Watcom100a with the DOS compiler kit.'
+}
+if ($Target -ne 'walls' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls target accepts -Watcom100a.'
+}
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
 $stage = Join-Path $root ('work/wmake-' + [Guid]::NewGuid().ToString('N'))
@@ -33,7 +44,7 @@ $external = @{
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
 foreach ($path in $external.Keys) {
-    if ($Target -eq 'native' -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe') { continue }
+    if ($unit -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe') { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -46,9 +57,18 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
         $bundled[$Matches[2]] = $Matches[1]
     }
 }
-foreach ($path in 'binw/wcc386.exe', 'binw/w32run.exe', 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
-    if ($Target -eq 'native' -and $path -like 'lib386/*') { continue }
-    Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
+if ($Target -eq 'walls') {
+    $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
+        ConvertFrom-Json
+    foreach ($path in 'binb/wcc386.exe', 'bin/w32run.exe', 'bin/dos4gw.exe') {
+        $dest = 'binw/' + [IO.Path]::GetFileName($path)
+        Copy-PinnedInput (Join-Path $Watcom100a $path) $dest $pins.$path
+    }
+} else {
+    foreach ($path in 'binw/wcc386.exe', 'binw/w32run.exe', 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
+        if ($unit -and $path -like 'lib386/*') { continue }
+        Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
+    }
 }
 foreach ($name in 'DOSBox.exe', 'SDL.dll', 'SDL_net.dll') {
     $file = Join-Path $inputs "dosbox/$name"
@@ -85,6 +105,13 @@ if ($Target -eq 'native') {
         'experiments/conventional/engunit.c' = 'engunit.c'
     }
 }
+if ($Target -eq 'walls') {
+    $sources = @{
+        'src/engine/wall_columns.c' = 'wcols.c'
+        'src/engine/print_text_16.c' = 'text16.c'
+        'experiments/conventional/wallunit.c' = 'wallunit.c'
+    }
+}
 if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
     throw 'Conflicting DOS source names'
 }
@@ -93,7 +120,7 @@ foreach ($source in $sources.Keys) {
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if ($Target -eq 'native' -and $item -ne 'makefile') { continue }
+    if ($unit -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -106,12 +133,12 @@ foreach ($file in $files) {
         }
     }
 }
-if ($Target -eq 'native') {
+if ($unit) {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
-    if ($rules -notmatch '(?mi)^engunit\.obj\s*:\s*([^\r\n]+)') { throw 'Missing engunit.obj rule' }
+    if ($rules -notmatch "(?mi)^$unit\.obj\s*:\s*([^\r\n]+)") { throw "Missing $unit.obj rule" }
     $deps = $Matches[1].Trim() -split '\s+'
     if (Compare-Object -ReferenceObject $files.Name -DifferenceObject $deps) {
-        throw 'engunit.obj prerequisites differ from the staged engine sources'
+        throw "$unit.obj prerequisites differ from the staged engine sources"
     }
 }
 @"
@@ -183,6 +210,7 @@ $required = switch ($Target) {
     'archive' { 'archive/trial.exe', 'archive/trial.map', 'engine.lib' }
     'engine'  { 'engine.lib' }
     'native'  { 'native.lib', 'engunit.obj' }
+    'walls'   { 'walls.lib', 'wallunit.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
 foreach ($name in $required) {
