@@ -316,10 +316,13 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         else:
             shutil.copyfile(path, d / f'{dest}.c')
     objects = ['host.obj', *(key + '.obj' for key in sources), *BUILD]
+    # Keep the historical input control's runtime providers in demand order.
+    # Pure compound assignment no longer requests floating-point formatting.
+    input_runtime = 'reference _cstart_\nreference __CHP\nreference _fltused_\n' if inputs else ''
     (d / 'engine.lnk').write_text(
         'system dos4g\noption map=engine.map\nname engine.exe\nlibpath .\n'
         'file ' + ','.join(objects) + '\nlibrary graph.lib\n' +
-        ('library math387r.lib\n' if blast else ''), encoding='ascii')
+        ('library math387r.lib\n' if blast else '') + input_runtime, encoding='ascii')
     commands = ['@echo off', 'set WATCOM=C:']
     for key in ('host', *sources):
         opt = '' if key == 'disp' else '/or'

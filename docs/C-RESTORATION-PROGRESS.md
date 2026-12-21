@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Mouse scaling](../src/fate/mouse_scale.c) uses one compound assignment
+per axis. Watcom 10.0a and 10.5 generate all 61 bytes, including the
+eight x87 bytes previously supplied inline. The [test](../tools/check_mouse_scale.py)
+runs the real conversion helper under four rounding modes and checks
+signed products, aliased coordinates and x87 stack balance. The
+[input link](BINARY-DEPENDENCIES.md#mouse-scaling-and-runtime-demand)
+still selects the same runtime providers.
+
 The [menu loop](../src/fate/run_menu_loop.c) now supplies its entire
 283-byte object. Both Watcom compilers generate the 17-byte entry and
 the two-byte enabled-row shift. The three-byte stack release remains
@@ -1132,12 +1140,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 368,897 | 88.968% |
+| Compiler-generated instructions | 368,905 | 88.970% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,177 | 4.384% |
+| Inline assembly in C objects | 18,169 | 4.382% |
 | Standalone assembly, tables and alignment | 24,843 | 5.991% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 43,020 | 10.375% |
+| **Known assembly including inline assembly** | 43,012 | 10.373% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

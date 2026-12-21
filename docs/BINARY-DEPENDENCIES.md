@@ -229,7 +229,7 @@ supplies the remaining input globals. Its layout is local to the probe.
 | [Packet reception](../src/fate/receive_packets.c) | 916 | 69 |
 | **Total** | **5,550** | **509** |
 
-The mouse function includes eight inline x87 bytes. WLINK produces a
+The compiler generates every mouse scaling instruction. WLINK produces a
 250,269-byte control with 7,713 LE records at 7,709 sites. All ten objects
 match in the map and in the separate reference scan. The nine CODE
 segments have 461 public definitions, 526 external names and 7,765 OMF
@@ -243,6 +243,23 @@ The two adjacent 1.0 floats occur twice in the game. The plugin's
 `build-comparison.json` records the other byte match and both references.
 The control link provides an independent map check at another address.
 The reference executable is read only after WLINK finishes.
+
+#### Mouse scaling and runtime demand
+
+With both Watcom compilers, `*x *= mouse_x_scale` generates the original
+duplicate and drop on the x87 stack. The former helper declarations
+also requested `_fltused_` without a CODE operand. Removing them kept
+all 61 bytes and four bindings but changed library selection in the
+isolated input link. WLINK then produced 250,123 bytes and 7,692 LE
+records. Requesting `_fltused_` alone restored the size and record count,
+but selected the formatting support before the startup code.
+
+In the input experiment only, WLINK `reference` directives request
+`_cstart_`, `__CHP` and `_fltused_` in that order. This reproduced the
+earlier map selection and the entire 250,269-byte control, SHA-256
+`0067ee0a501fe4f13225b17df2eeaea74fb77664aead11e6060f1fc37c5d5a0b`.
+The full game may demand these symbols through other modules. Test its
+own link independently.
 
 ### Door and animation control
 
