@@ -139,24 +139,24 @@ extern void divide_extended_x87(RegisterWord left, RegisterWord right,
 #pragma aux divide_extended_x87 "divide_extended" parm [eax] [edx] [ebx] \
     modify exact [eax ebx ecx edx];
 
-#pragma aux fadd_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
-void fadd_sti_st0(unsigned source_slot)
+#pragma aux fadd_sti_st0 parm [edi] [esi] aborts modify exact [eax ebx ecx edx];
+void fadd_sti_st0(unsigned slot, unsigned source_slot)
 {
     RegisterWord left, right, destination;
     left = x87_left(X87_SLOT(source_slot));
-    right = x87_right();
-    destination = X87_SLOT(x87_source_slot(source_slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(source_slot);
     add_extended_x87(left, right, destination);
     x87_continue();
 }
 
-#pragma aux fmul_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
-void fmul_sti_st0(unsigned source_slot)
+#pragma aux fmul_sti_st0 parm [edi] [esi] aborts modify exact [eax ebx ecx edx];
+void fmul_sti_st0(unsigned slot, unsigned source_slot)
 {
     RegisterWord left, right, destination;
     left = x87_left(X87_SLOT(source_slot));
-    right = x87_right();
-    destination = X87_SLOT(x87_source_slot(source_slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(source_slot);
     multiply_extended_x87(left, right, destination);
     x87_continue();
 }
@@ -166,19 +166,19 @@ void fsubr_sti_st0(unsigned slot, unsigned source_slot)
 {
     RegisterWord left, right, destination;
     left = x87_left(X87_SLOT(slot));
-    right = x87_peer_right();
-    destination = X87_SLOT(x87_source_slot(source_slot));
+    right = X87_SLOT(source_slot);
+    destination = X87_SLOT(source_slot);
     subtract_extended_x87(left, right, destination);
     x87_continue();
 }
 
-#pragma aux fsub_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
-void fsub_sti_st0(unsigned source_slot)
+#pragma aux fsub_sti_st0 parm [edi] [esi] aborts modify exact [eax ebx ecx edx];
+void fsub_sti_st0(unsigned slot, unsigned source_slot)
 {
     RegisterWord left, right, destination;
     left = x87_left(X87_SLOT(source_slot));
-    right = x87_right();
-    destination = X87_SLOT(x87_source_slot(source_slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(source_slot);
     subtract_extended_x87(left, right, destination);
     x87_continue();
 }
@@ -188,19 +188,19 @@ void fdivr_sti_st0(unsigned slot, unsigned source_slot)
 {
     RegisterWord left, right, destination;
     left = x87_left(X87_SLOT(slot));
-    right = x87_peer_right();
-    destination = X87_SLOT(x87_source_slot(source_slot));
+    right = X87_SLOT(source_slot);
+    destination = X87_SLOT(source_slot);
     divide_extended_x87(left, right, destination);
     x87_continue();
 }
 
-#pragma aux fdiv_sti_st0 parm [esi] aborts modify exact [eax ebx ecx edx];
-void fdiv_sti_st0(unsigned source_slot)
+#pragma aux fdiv_sti_st0 parm [edi] [esi] aborts modify exact [eax ebx ecx edx];
+void fdiv_sti_st0(unsigned slot, unsigned source_slot)
 {
     RegisterWord left, right, destination;
     left = x87_left(X87_SLOT(source_slot));
-    right = x87_right();
-    destination = X87_SLOT(x87_source_slot(source_slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(source_slot);
     divide_extended_x87(left, right, destination);
     x87_continue();
 }

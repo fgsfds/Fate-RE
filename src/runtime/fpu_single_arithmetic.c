@@ -36,7 +36,7 @@ void fadd_m32real(unsigned slot)
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     add_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -52,7 +52,7 @@ void fmul_m32real(unsigned slot)
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     multiply_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -68,7 +68,7 @@ void fsub_m32real(unsigned slot)
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     subtract_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -83,8 +83,8 @@ void fsubr_m32real(unsigned slot)
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right();
-    destination = X87_SLOT(x87_top_slot(slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(slot);
     subtract_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -100,7 +100,7 @@ void fdiv_m32real(unsigned slot)
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     divide_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -115,8 +115,8 @@ void fdivr_m32real(unsigned slot)
     scratch = X87_TEMP;
     extend_single_for_memory(operand, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right();
-    destination = X87_SLOT(x87_top_slot(slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(slot);
     divide_extended_for_single(left, right, destination);
     x87_continue();
 }
@@ -137,7 +137,7 @@ void fld_m32real(RegisterWord top)
 
     X87_PUSH(top);
     operand = X87_MEMORY_LOW;
-    destination = X87_SLOT(x87_top_slot(top));
+    destination = X87_SLOT(top);
     extend_single_for_fld(operand, destination);
     decode_next();
 }

@@ -34,7 +34,7 @@ void fiadd_m16int(unsigned slot)
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     add_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -49,7 +49,7 @@ void fimul_m16int(unsigned slot)
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     multiply_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -64,7 +64,7 @@ void fisub_m16int(unsigned slot)
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     subtract_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -78,8 +78,8 @@ void fisubr_m16int(unsigned slot)
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right();
-    destination = X87_SLOT(x87_top_slot(slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(slot);
     subtract_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -94,7 +94,7 @@ void fidiv_m16int(unsigned slot)
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_SLOT(slot));
     right = X87_TEMP;
-    destination = X87_SLOT(x87_top_slot(slot));
+    destination = X87_SLOT(slot);
     divide_word_extended_from_c(left, right, destination);
     x87_continue();
 }
@@ -108,8 +108,8 @@ void fidivr_m16int(unsigned slot)
     scratch = X87_TEMP;
     extend_word_integer_from_c(value, scratch);
     left = x87_left(X87_TEMP);
-    right = x87_right();
-    destination = X87_SLOT(x87_top_slot(slot));
+    right = X87_SLOT(slot);
+    destination = X87_SLOT(slot);
     divide_word_extended_from_c(left, right, destination);
     x87_continue();
 }

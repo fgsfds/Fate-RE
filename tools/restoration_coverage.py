@@ -56,6 +56,25 @@ def check_standalone_revision(transfer, source, changes):
             raise ValueError('Standalone transfer inline ranges differ')
 
 
+def check_header_revision(prior, update):
+    """Advance a dependency hash without counting unchanged code as progress."""
+    old = prior.get('source_headers', {})
+    new = update.get('source_headers', {})
+    if (not old or old.keys() != new.keys() or new == old
+            or old != update.get('before_source_headers')
+            or update.get('object') != prior.get('object')
+            or update.get('target_sha256') != TARGET_SHA256
+            or update.get('before_source_sha256') != prior.get('source_sha256')
+            or update.get('source_sha256') != prior.get('source_sha256')
+            or update.get('baseline_marker_sha256') != prior.get('marker_object_sha256')
+            or update.get('baseline_ordinary_sha256') != prior.get('ordinary_object_sha256')
+            or 'transferred_ranges' in update or 'transferred' in update
+            or update.get('measured_publics', 0) <= 0 or update.get('measured_bytes', 0) <= 0
+            or any(update.get(k) not in ('identical', 'dependency-times')
+                   for k in ('marker_comparison', 'ordinary_comparison'))):
+        raise ValueError('Invalid shared header revision')
+
+
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
     inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
@@ -89,6 +108,14 @@ def read_attribution_audit():
         if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Additional transfer evidence digest differs')
         transfer = json.loads(evidence)
+        if transfer.get('kind') == 'header_revision':
+            source = entry['source']
+            if not source_transfers.get(source):
+                raise ValueError('Missing baseline for shared header revision')
+            check_header_revision(source_transfers[source][-1], transfer)
+            source_transfers[source].append(transfer)
+            header_heads[source] = transfer['source_headers']
+            continue
         ranges = transfer.get('transferred_ranges', [transfer.get('transferred')])
         if (not ranges or any(not 0 <= a < b <= transfer['bytes'] for a, b in ranges)
                 or any(b > c for (_, b), (c, _) in zip(ranges, ranges[1:]))

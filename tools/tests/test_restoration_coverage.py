@@ -98,6 +98,22 @@ class CoverageRendering(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid standalone transfer evidence'):
                 restoration_coverage.read_attribution_audit()
 
+    def test_shared_header_revision_preserves_previous_objects_and_source(self):
+        prior = dict(source_headers={'a.h': 'old'}, source_sha256='source', object='unit.obj',
+                     marker_object_sha256='m', ordinary_object_sha256='o')
+        update = dict(before_source_headers={'a.h': 'old'}, source_headers={'a.h': 'new'},
+                      source_sha256='source', before_source_sha256='source', object='unit.obj',
+                      target_sha256=restoration_coverage.TARGET_SHA256, measured_publics=1,
+                      measured_bytes=6, marker_comparison='identical', ordinary_comparison='dependency-times',
+                      baseline_marker_sha256='m', baseline_ordinary_sha256='o')
+        restoration_coverage.check_header_revision(prior, update)
+        for change in (dict(source_headers={'other.h': 'new'}), dict(source_headers={'a.h': 'old'}),
+                       dict(before_source_headers={}), dict(source_sha256='stale'), dict(object='other.obj'),
+                       dict(baseline_marker_sha256='changed'), dict(baseline_ordinary_sha256='changed'),
+                       dict(marker_comparison='different'), dict(measured_bytes=0), dict(transferred=[0, 4])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                restoration_coverage.check_header_revision(prior, {**update, **change})
+
     def test_inline_transfer_checks_shared_header(self):
         original = Path.read_bytes
         header = restoration_coverage.ROOT / 'src/runtime/emuframe.h'

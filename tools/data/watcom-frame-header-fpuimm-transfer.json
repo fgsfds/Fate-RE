@@ -1,0 +1,27 @@
+{
+  "kind": "header_revision",
+  "object": "fpuimm.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "before_source_sha256": "88ede9fa7f219e38d9304533513bb61e853da35304e6514661b260dce655fee0",
+  "source_sha256": "88ede9fa7f219e38d9304533513bb61e853da35304e6514661b260dce655fee0",
+  "baseline_inventory_sha256": "29aa48dd5212a20c3c46dd6c2af62a60053c6a85da60b0227a9b2402cbcb5fd1",
+  "inventory_sha256": "f62e88431f6a470a7a70cd6100ba8a8d5df6152c0c06b5f041c9ab8fada470cd",
+  "baseline_report_sha256": "77d47873438b8ed5ef1a74142b659edcf1247da5d22beaad9a506b4f1becf174",
+  "updated_report_sha256": "b568769670fa26b4211aa94130c731f25acfff070d065d0ba94b8cd271ee0678",
+  "baseline_ordinary_sha256": "7c759a94e1622cf89fc07ec6af824a9f138bc838edfc93a08d87477558ff5077",
+  "ordinary_object_sha256": "de59d701a03a4cad7160c523f7b7da3ba495a21940aa171c06c1cb804fb14c8d",
+  "baseline_marker_sha256": "36ac7a5ecf9d68e4a7a6051fb94c59fb70cd2f3e0b693b731c04fd2ee59ac46e",
+  "marker_object_sha256": "66edb021f0895b0ecf9b11f1e87c0c22edebb851208185aae9d5cc3c9cfdcd2e",
+  "ordinary_comparison": "dependency-times",
+  "marker_comparison": "dependency-times",
+  "measured_publics": 3,
+  "measured_bytes": 154,
+  "before_source_headers": {
+    "src/runtime/emuframe.h": "089e93a5bc79d3d25048b6620b159744763825b6d39878134f9e3edae1b0d1dc",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50"
+  },
+  "source_headers": {
+    "src/runtime/emuframe.h": "02cd736e9ee0c832ff530610caeae76e2b2feabf3ac78df0d34299db6ceaff17",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50"
+  }
+}

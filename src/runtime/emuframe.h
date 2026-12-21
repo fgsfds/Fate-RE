@@ -35,7 +35,7 @@ extern RegisterWord x87_high(RegisterWord);
 extern RegisterWord x87_result_high(void);
 #pragma aux x87_result_high = "" value [edx] modify exact [];
 
-/* Rebind a byte offset before computing a later slot address. Otherwise
+/* Rebind a byte offset before computing a later slot address. With /or
  * Watcom can split the indexed LEA into a base calculation and an ADD. */
 extern unsigned x87_top_slot(unsigned);
 #pragma aux x87_top_slot = "" parm [edi] value [edi] modify exact [];
@@ -45,13 +45,6 @@ extern unsigned x87_source_slot(unsigned);
 #define X87_MEMORY_WORD x87_left((RegisterWord)x87_word(*(short *)x87_operand()))
 #define X87_MEMORY_LOW  x87_left(x87_operand()[0])
 #define X87_MEMORY_HIGH x87_high(x87_operand()[1])
-
-/* Arithmetic operations need the source in EDX before calculating the
- * result address in EBX. Computing both in C splits the first LEA. */
-extern RegisterWord x87_right(void);
-#pragma aux x87_right = "lea edx,[ebp+edi+1ch]" value [edx] modify exact [edx];
-extern RegisterWord x87_peer_right(void);
-#pragma aux x87_peer_right = "lea edx,[ebp+esi+1ch]" value [edx] modify exact [edx];
 
 extern void x87_continue(void);
 #pragma aux x87_continue = "jmp dword ptr ds:[ebp+76h]" aborts modify exact [];

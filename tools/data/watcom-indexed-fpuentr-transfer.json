@@ -1,0 +1,160 @@
+{
+  "bytes": 126,
+  "previous_inline": 48,
+  "transferred_ranges": [
+    [
+      4,
+      8
+    ],
+    [
+      25,
+      29
+    ],
+    [
+      46,
+      50
+    ],
+    [
+      67,
+      71
+    ],
+    [
+      88,
+      92
+    ],
+    [
+      109,
+      113
+    ]
+  ],
+  "inline_bytes": 24,
+  "inline_offsets": [
+    [
+      17,
+      21
+    ],
+    [
+      38,
+      42
+    ],
+    [
+      59,
+      63
+    ],
+    [
+      80,
+      84
+    ],
+    [
+      101,
+      105
+    ],
+    [
+      122,
+      126
+    ]
+  ],
+  "before_source_sha256": "c47d8459ccc06eaebae0e1382dba8a9951f7b0376840449f4dad7f63d71d57c7",
+  "source_sha256": "86f1b0189294f2676233b31b9d0d62aa4b9d06c92003358d36578636c50d779f",
+  "ordinary_object_sha256": "db74ffbc7ada6897a48d427c58209f7c5be237656319b0ae5d39631c12e167cc",
+  "marker_object_sha256": "69cb2a3fecded3d99deca603aa93583c1e99fda863ee0e8d5d2fa687dcdeb4af",
+  "baseline_marker_sha256": "ced13251379c639874d53ae949549c1ab4d5abe07a90acbfca2a1f5e1e7ec46d",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "fpuentr.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "f62e88431f6a470a7a70cd6100ba8a8d5df6152c0c06b5f041c9ab8fada470cd",
+  "baseline_report_sha256": "77d47873438b8ed5ef1a74142b659edcf1247da5d22beaad9a506b4f1becf174",
+  "updated_report_sha256": "b568769670fa26b4211aa94130c731f25acfff070d065d0ba94b8cd271ee0678",
+  "publics": [
+    {
+      "symbol": "fadd_sti_st0_",
+      "offset": 0,
+      "raw_offset": 583273,
+      "bytes": 21,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fmul_sti_st0_",
+      "offset": 21,
+      "raw_offset": 583294,
+      "bytes": 21,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fsubr_sti_st0_",
+      "offset": 42,
+      "raw_offset": 583315,
+      "bytes": 21,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fsub_sti_st0_",
+      "offset": 63,
+      "raw_offset": 583336,
+      "bytes": 21,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fdivr_sti_st0_",
+      "offset": 84,
+      "raw_offset": 583357,
+      "bytes": 21,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "fdiv_sti_st0_",
+      "offset": 105,
+      "raw_offset": 583378,
+      "bytes": 21,
+      "previous_inline": 8,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    }
+  ],
+  "before_source_headers": {
+    "src/runtime/emuframe.h": "089e93a5bc79d3d25048b6620b159744763825b6d39878134f9e3edae1b0d1dc"
+  },
+  "source_headers": {
+    "src/runtime/emuframe.h": "02cd736e9ee0c832ff530610caeae76e2b2feabf3ac78df0d34299db6ceaff17"
+  }
+}
