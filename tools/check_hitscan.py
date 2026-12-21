@@ -11,6 +11,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn import x86_const as reg
 
 from check_start_hook import DS, image
+from hitscan_layout import ENTRY, LENGTH
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 STACK, OUTPUT, RETURN = 0x3f0000, 0x3e0000, 0x3fff00
@@ -117,13 +118,16 @@ def cases():
                        inside=False, calls=(INSIDE,))
 
 
-def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(None, None),
+def run(code, start, seen, *, local_shift=0, ray_entry=INTERSECT, ray_code=None,
+        ray=(16, 0, 0), sector=0, slopes=(None, None),
         edge=8, origin_z=0, planes=(-16, 16), walls=(), sprites=(), animation=0,
         reverse=False, inside=True,
         intersect=True, heights=(-24, 24), expected=NO_HIT, calls=(), queue=(0,)):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)
     cpu.mem_write(start, bytes(code))
+    if ray_code is not None:
+        cpu.mem_write(ray_entry, ray_code)
 
     def at(name):
         return DS + DATA_OFFSETS['_' + name]
@@ -177,6 +181,8 @@ def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(N
         if start <= pc < start + len(code):
             seen.add(pc - start)
             return
+        if ray_code is not None and ray_entry < pc < ray_entry + len(ray_code):
+            return
         actual_calls.append(pc)
         sp = emu.reg_read(reg.UC_X86_REG_ESP)
         ret, = unpack('<I', emu.mem_read(sp, 4))
@@ -184,7 +190,7 @@ def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(N
         if pc == INSIDE:
             assert b in (0, 1)
             result, cleanup = int(inside), 0
-        elif pc == INTERSECT:
+        elif pc == ray_entry:
             c = unpack('<i', pack('<I', c))[0]
             assert (a, d, b, c) == (0, 0, 0, ray[0])
             vy, vz, ax, ay, bx, by, xp, yp, zp = unpack('<6i3I', emu.mem_read(sp + 4, 36))
@@ -193,6 +199,8 @@ def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(N
             assert (xp, yp, zp) == tuple(STACK - 0x8c + local_shift + off for off in (0x30, 0x2c, 0x28))
             if intersect:
                 ax_hit, ay_hit = ax, ax * vy // c
+                if ray_code is not None:
+                    return  # Continue into rintersect and its shared return.
                 for address, value in zip((xp, yp, zp), (ax_hit, ay_hit, ax * vz // c)):
                     write(address, 'i', value)
             result, cleanup = int(intersect), 36
@@ -220,7 +228,8 @@ def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(N
     assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK + 40
     assert cpu.reg_read(reg.UC_X86_REG_EAX) == (0xffffffff if sector < 0 else 0)
     assert all(cpu.reg_read(r) == UNSET + i for i, r in enumerate(SAVED))
-    assert tuple(actual_calls) == calls, (actual_calls, calls)
+    expected_calls = tuple(ray_entry if pc == INTERSECT else pc for pc in calls)
+    assert tuple(actual_calls) == expected_calls, (actual_calls, expected_calls)
     values = unpack('<hxxhxxhxxiii', cpu.mem_read(OUTPUT, 24))
     assert values == expected, (values, expected)
     assert all(cpu.mem_read(OUTPUT + 4*i + 2, 2) == b'\x34\x12' for i in range(3))
@@ -229,11 +238,11 @@ def run(code, start, seen, *, local_shift=0, ray=(16, 0, 0), sector=0, slopes=(N
     assert entries == queued + (-1,) * (4 - len(queued)), entries
 
 
-def exercise(start, code, local_shift=0):
+def exercise(start, code, local_shift=0, ray_entry=INTERSECT):
     seen = set()
     for i, scenario in enumerate(cases(), 1):
         try:
-            run(code, start, seen, local_shift=local_shift, **scenario)
+            run(code, start, seen, local_shift=local_shift, ray_entry=ray_entry, **scenario)
         except Exception as exc:
             raise AssertionError((i, scenario, exc)) from exc
     instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0))
@@ -242,14 +251,40 @@ def exercise(start, code, local_shift=0):
     print(f'PASS: hitscan at {start:#x}, {i} cases, {len(seen)} of {len(instructions)} instructions')
 
 
+def exercise_linked_ray(start, group):
+    ray_offset = INTERSECT - ENTRY
+    count = 0
+    for scenario in cases():
+        # The stubbed failure case deliberately rejects a valid hit.
+        if INTERSECT not in scenario.get('calls', ()) or not scenario.get('intersect', True):
+            continue
+        run(group[:LENGTH], start, set(), ray_entry=start + ray_offset,
+            ray_code=group[ray_offset:], **scenario)
+        count += 1
+    assert count > 0
+    print(f'PASS: {count} hitscan cases calling the real ray helper at {start + ray_offset:#x}')
+
+
 def check_generated(module, blob, *, base=None):
     for start in (module.raw - 0x25600 if base is None else base, 0x330000):
         code, data, pointers, calls = module.bind(blob, base=start, loaded=True)
-        assert len(data) == 35 and not pointers
-        assert Counter(calls.values()) == {INSIDE: 2, INTERSECT: 2, HEIGHTS: 1}
-        # The default 10.5 public places its five address-taken locals
-        # one slot higher. All other passes use the original stack frame.
-        exercise(start, code, local_shift=4 if module.name == 'hittrace.obj' else 0)
+        assert not pointers
+        if module.following:
+            from check_intersections import exercise as intersections
+            from check_neartag import exercise as tags
+            ray = start + INTERSECT - ENTRY
+            line = start + FUNCTION_ADDRESSES['lintersect_'] - ENTRY
+            assert len(data) == 58 and sum(pos < LENGTH for pos in data) == 35
+            assert Counter(calls.values()) == {INSIDE: 2, ray: 2, HEIGHTS: 1, line: 1}
+            exercise(start, code[:LENGTH], ray_entry=ray)
+            intersections(start, code)
+            exercise_linked_ray(start, code)
+            tags(start, code)
+        else:
+            assert len(data) == 35
+            assert Counter(calls.values()) == {INSIDE: 2, INTERSECT: 2, HEIGHTS: 1}
+            # The plain 10.5 pass places five address-taken locals one slot higher.
+            exercise(start, code, local_shift=4 if module.name == 'hittrace.obj' else 0)
 
 
 def boundaries(code):
@@ -265,21 +300,25 @@ def check(executable, build):
     from verify_c_leaf import bind_leaf_details, read_le_fixups, verify_leaf_relocations
     module = hitscan()
     base = layout.ENTRY
-    assert module.raw == base + 0x25600 and module.instructions == layout.LENGTH
+    assert module.raw == base + 0x25600 and module.instructions == layout.GROUP_SIZE
     original = image(executable)[base:base + layout.LENGTH]
     inventory = json.loads((build / 'c.json').read_bytes())
     loaded = layout.rebuild(executable, build, inventory)
     assert loaded == original
     exercise(base, loaded)
-    target = executable[module.raw:module.end]
+    exercise_linked_ray(base, image(executable)[base:base + module.instructions])
+    target = executable[module.raw:module.raw + layout.LENGTH]
     cuts = boundaries(target)
     pointers = read_le_fixups(executable)['pointers']
     fields, occupied = 0, set()
     for unit, (public, size, _) in layout.PUBLICS.items():
         blob = (build / (unit + '.obj')).read_bytes()
-        context = replace(module, unit=Unit(module.unit.source, unit), symbol=public, instructions=size)
+        context = module
+        if unit != layout.OWNER:
+            context = replace(module, unit=Unit(module.unit.source, unit), symbol=public,
+                              instructions=size, following=(), calls=module.calls + ('rintersect_',))
         check_generated(context, blob, base=base)
-        source = context.bind(blob, base=base)[0]
+        source = context.bind(blob, base=base)[0][:size]
         edges = boundaries(source)
         for symbol, owner, lo, offset, n in layout.placements():
             if unit != owner:

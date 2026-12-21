@@ -3,6 +3,18 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [geometry queries](../src/engine/hitscan.c) now share a translation
+unit. Both compilers generate the register saves, stack cleanup and
+shared return jumps for the 271-byte segment and 246-byte ray tests.
+These two functions now use 56 inline bytes for fixed-point arithmetic,
+down from 100. Their 44 new compiler bytes leave earlier C work intact.
+
+Watcom 10.0a reproduces all 6,413 bytes of the four functions together.
+Watcom 10.5 matches the final 2,145 bytes directly. The default build
+retains the existing hitscan placements to preserve the C implementations
+of several arithmetic helpers. The [intersection checks](../tools/check_intersections.py)
+reject a one-byte displacement error in either jump to the shared return.
+
 The [startup group](../src/fate/main.c) now calls ten restored functions
 by their exported names. The [board loader](../src/fate/board_loader.c)
 also calls `initialize_board_entry` directly in all five compilation
@@ -159,7 +171,7 @@ compiler-generated stack release and shared return.
 
 Both Watcom versions compile the [sector scan](../src/engine/sector_scan.c),
 [vertical query](../src/engine/vertical_range.c) and
-[tagged object search](../src/engine/neartag.c) from the same three C
+[tagged object search](../src/engine/hitscan.c) from the same three C
 units. This replaces 396 C slices and 227 assembly placements in the
 default build. The 6,447 bytes include 172 DATA references and seven
 relative transfers.
@@ -464,7 +476,7 @@ keeps the X origin live during shade setup. The [overlay test](../tools/check_dr
 checks all 11 LE references, the call and all 51 instructions at two
 addresses, including negative sine values and 32-bit wraparound.
 
-Both compilers build [the tagged object search](../src/engine/neartag.c)
+Both compilers build [the tagged object search](../src/engine/hitscan.c)
 as a single 1,628-byte function. Marker objects attribute 1,542 bytes to
 the compiler and 86 to Build arithmetic helpers. The previous five units
 generated 16 bytes of tests and negations that now belong to four
@@ -1198,12 +1210,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,006 | 88.995% |
+| Compiler-generated instructions | 369,050 | 89.005% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,068 | 4.358% |
+| Inline assembly in C objects | 18,024 | 4.347% |
 | Standalone assembly, tables and alignment | 24,843 | 5.991% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 42,911 | 10.349% |
+| **Known assembly including inline assembly** | 42,867 | 10.338% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

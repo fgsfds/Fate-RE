@@ -66,7 +66,7 @@ def setup(exe, historical, objects, binaries, inventory, compiled=False):
     code.update({0x4caaa: init, 0x4abbf: init_tail, 0x4c944: original[0x4c944:0x4c94c]})
     for symbol, filename in (('inside_','inside'),('addclipline_','clipadd'),
                              ('raytrace_','raytrace'),('clipinsideboxline_','clipline'),
-                             ('keepaway_','keepaway'),('rintersect_','rinterc'),
+                             ('keepaway_','keepaway'),('rintersect_','hitmasks'),
                              ('getceilzofslope_','slphgt'),('getflorzofslope_','slphgt')):
         raw, size = LEAVES[symbol]
         address = raw-0x25600

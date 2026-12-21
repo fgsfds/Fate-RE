@@ -76,17 +76,21 @@ pass at two placements, checks the instruction boundaries and LE targets
 of all 40 new slices and the six table entries, and executes the final
 linked routine. The bundled build needs 119 inline bytes here.
 
-The eleventh module, [hitscan](../src/engine/hitscan.c), supplies a whole
-function without a prefix table. Its 35 DATA references and five relative
-calls come from the Watcom object. The [fixture](../tools/check_hitscan.py)
-checks all 1,307 instructions over 121 scenarios at the original address
-and after rebinding. Three external routines have bounded stand-ins for
-polygon membership, vertical segment intersections and portal heights.
-The tests check return values, outputs, queue order, stack cleanup and
-saved registers. The same scenarios also exercise every bundled pass at
-two addresses and the full routine reconstructed from the individual C
-objects. The collision fixtures load all current owners of the shared
-returns, wall clipping and height code.
+The eleventh module compiles [four geometry queries](../src/engine/hitscan.c)
+into one 6,413-byte object with 58 DATA references and six relative
+calls. Two calls to `rintersect_` and one to `lintersect_` resolve
+inside the object. Both intersection functions return through the last
+six bytes of `hitscan_`. The compiler emits both jumps.
+
+The [hitscan checks](../tools/check_hitscan.py) exercise 1,307 instructions
+in 121 scenarios with controlled calls. Another 17 cases call the compiled
+ray routine. The [tag search](../tools/check_neartag.py) runs 32 cases
+with the compiled segment routine. The [intersection checks](../tools/check_intersections.py)
+run 17 cases per function and check the shared return. The group runs at
+0x50f15 and 0x330000 to check relative calls, outputs, queue order,
+saved registers and stack cleanup. The bundled build also checks each
+hitscan pass and the final linked routine. Use `python tools/restore.py context neartag_`
+to inspect both object profiles.
 
 The twelfth module, [drawmapview](../src/engine/drawmapview.c), covers
 5,380 bytes with 289 data references and 12 calls. Its 58 measured helper
@@ -256,14 +260,7 @@ together lets Watcom share the return and its stack cleanup. The
 [wall tests](../tools/check_wall_columns.py) cover all 1,689 instructions
 at the original address and again at 0x330000 in 98 cases.
 
-The twenty-fourth module compiles [neartag](../src/engine/neartag.c).
-Both compilers generate the full function. Its OMF records supply 23 DATA
-addresses and a relative call to `lintersect_`. The [search checks](../tools/check_neartag.py)
-run the linked helper and its shared six-byte return with the caller
-at 0x51fc1 and again at 0x330000. Use `python tools/restore.py context neartag_`
-to inspect the bundled and historical objects.
-
-The twenty-fifth module builds [planar EGA text](../src/engine/print_text_16.c).
+The twenty-fourth module builds [planar EGA text](../src/engine/print_text_16.c).
 It covers all 690 bytes with three DATA fields and one external jump
 to the six-byte return in `wallscan_`. The [controller tests](../tools/check_draw_ega_text.py)
 run 44 cases each at 0x55e2c and 0x330000. They check both font sizes,

@@ -1,18 +1,18 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "0196815e77c83e49c40fee4240722e1c689758b149650471007d9ffe6b89e7dc",
+  "source_sha256": "24807322ef900b3fea3f8caff0728a9cde5a8b3bb0960b7c25d5cb258e0d6bdb",
   "objects": {
     "hitmasks.obj": {
-      "object_sha256": "879c610fde876e2460ec8f3ed8794f542ab9437ae574b473a1ac758533ea787c",
-      "marker_object_sha256": "64523298a447cf29ee6e05820fedc99f94a010ba91f704a985d82e7aff5cc613"
+      "object_sha256": "bfab6a6a44f27274fb0d25b1c684121714d074e8cf765e512599ff5772dab202",
+      "marker_object_sha256": "a89f49f4b7fb7f9dbc8fb9263b3db937e2028124e7cf9a795ea132b791378903"
     },
     "hitedge.obj": {
-      "object_sha256": "b9316a3d4ff6d72517005fef8da28ee2db484ac79ad8c194cefe43dd16f005f5",
-      "marker_object_sha256": "374724452f1b5d44b1c67b9cdf10ebfffef3fe8e52193a8219f3cf672461cb8f"
+      "object_sha256": "1a46e1fd99054b49806e48f80b66362f6b18ae4f11e48766c86d82e49cffebee",
+      "marker_object_sha256": "2a9715f8d21546a172eaaa66c056779afab15858246945e165dfbfde43f293f0"
     },
     "hittrace.obj": {
-      "object_sha256": "45aa33fd9d6d000467dacb4ac930761daa61ce663da7c318d0a01f9757493560",
-      "marker_object_sha256": "dea122a6bd2f1c5e55479e2419804c0eb4e718103021b63faa7d341859faf683"
+      "object_sha256": "74613516845f81106de5bef303e5cbbce4c965c9ac403c8fa336f963e553c12b",
+      "marker_object_sha256": "fd404085d1496665a3223bf83008cd511b9fc4ebc6f2bdb49e54f18fb35b6d49"
     }
   },
   "transfers": [
@@ -24,7 +24,7 @@
       "compiler_bytes": 9,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         0,
         9
@@ -39,7 +39,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         24,
         26
@@ -54,7 +54,7 @@
       "compiler_bytes": 5,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         31,
         36
@@ -69,7 +69,7 @@
       "compiler_bytes": 5,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         135,
         140
@@ -84,7 +84,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         149,
         155
@@ -99,7 +99,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         206,
         210
@@ -119,7 +119,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         230,
         232
@@ -139,7 +139,7 @@
           38
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         234,
         272
@@ -154,7 +154,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         277,
         283
@@ -174,7 +174,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         304,
         306
@@ -189,7 +189,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         310,
         313
@@ -204,7 +204,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         345,
         347
@@ -224,7 +224,7 @@
           15
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         366,
         381
@@ -239,7 +239,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         391,
         397
@@ -263,7 +263,7 @@
           25
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         447,
         472
@@ -283,7 +283,7 @@
           10
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         474,
         484
@@ -298,7 +298,7 @@
       "compiler_bytes": 12,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         486,
         498
@@ -318,7 +318,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         500,
         502
@@ -338,7 +338,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         508,
         510
@@ -358,7 +358,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         519,
         525
@@ -373,7 +373,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         529,
         533
@@ -397,7 +397,7 @@
           21
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         546,
         567
@@ -412,7 +412,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         576,
         578
@@ -427,7 +427,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         587,
         589
@@ -442,7 +442,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         601,
         603
@@ -462,7 +462,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         619,
         621
@@ -477,7 +477,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         623,
         627
@@ -497,7 +497,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         629,
         631
@@ -517,7 +517,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         637,
         639
@@ -537,7 +537,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         648,
         654
@@ -552,7 +552,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         658,
         662
@@ -572,7 +572,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         675,
         683
@@ -592,7 +592,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         699,
         701
@@ -612,7 +612,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         711,
         713
@@ -627,7 +627,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         715,
         718
@@ -647,7 +647,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         731,
         733
@@ -667,7 +667,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         754,
         756
@@ -682,7 +682,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         762,
         764
@@ -697,7 +697,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         782,
         784
@@ -712,7 +712,7 @@
       "compiler_bytes": 5,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         867,
         872
@@ -727,7 +727,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         881,
         887
@@ -747,7 +747,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         956,
         958
@@ -767,7 +767,7 @@
           38
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         960,
         998
@@ -782,7 +782,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1003,
         1009
@@ -802,7 +802,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1030,
         1032
@@ -817,7 +817,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1036,
         1039
@@ -832,7 +832,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1071,
         1073
@@ -852,7 +852,7 @@
           15
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1092,
         1107
@@ -867,7 +867,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1117,
         1123
@@ -882,7 +882,7 @@
       "compiler_bytes": 9,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1150,
         1159
@@ -897,7 +897,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1163,
         1165
@@ -921,7 +921,7 @@
           25
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1173,
         1198
@@ -941,7 +941,7 @@
           10
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1200,
         1210
@@ -956,7 +956,7 @@
       "compiler_bytes": 12,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1212,
         1224
@@ -976,7 +976,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1226,
         1228
@@ -996,7 +996,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1234,
         1236
@@ -1016,7 +1016,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1245,
         1251
@@ -1031,7 +1031,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1255,
         1259
@@ -1055,7 +1055,7 @@
           21
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1272,
         1293
@@ -1070,7 +1070,7 @@
       "compiler_bytes": 12,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1302,
         1314
@@ -1085,7 +1085,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1326,
         1328
@@ -1105,7 +1105,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1349,
         1351
@@ -1120,7 +1120,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1353,
         1359
@@ -1140,7 +1140,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1361,
         1363
@@ -1160,7 +1160,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1369,
         1371
@@ -1180,7 +1180,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1380,
         1386
@@ -1195,7 +1195,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1390,
         1394
@@ -1215,7 +1215,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1407,
         1415
@@ -1235,7 +1235,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1431,
         1433
@@ -1255,7 +1255,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1443,
         1445
@@ -1270,7 +1270,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1447,
         1450
@@ -1290,7 +1290,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1463,
         1465
@@ -1310,7 +1310,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1486,
         1488
@@ -1325,7 +1325,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1494,
         1496
@@ -1340,7 +1340,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1514,
         1516
@@ -1355,7 +1355,7 @@
       "compiler_bytes": 5,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1629,
         1634
@@ -1370,7 +1370,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1683,
         1685
@@ -1385,7 +1385,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1687,
         1691
@@ -1400,7 +1400,7 @@
       "compiler_bytes": 15,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1694,
         1709
@@ -1415,7 +1415,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1724,
         1730
@@ -1430,7 +1430,7 @@
       "compiler_bytes": 7,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1767,
         1774
@@ -1445,7 +1445,7 @@
       "compiler_bytes": 11,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1775,
         1786
@@ -1460,7 +1460,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1800,
         1806
@@ -1480,7 +1480,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1818,
         1820
@@ -1500,7 +1500,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1832,
         1834
@@ -1515,7 +1515,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1836,
         1839
@@ -1535,7 +1535,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1852,
         1854
@@ -1555,7 +1555,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1867,
         1873
@@ -1570,7 +1570,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1879,
         1885
@@ -1585,7 +1585,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1896,
         1898
@@ -1600,7 +1600,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1913,
         1915
@@ -1615,7 +1615,7 @@
       "compiler_bytes": 10,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         1994,
         2004
@@ -1630,7 +1630,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2029,
         2031
@@ -1645,7 +1645,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2035,
         2037
@@ -1660,7 +1660,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2042,
         2044
@@ -1675,7 +1675,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2052,
         2054
@@ -1690,7 +1690,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2057,
         2059
@@ -1705,7 +1705,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2061,
         2063
@@ -1720,7 +1720,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2114,
         2120
@@ -1735,7 +1735,7 @@
       "compiler_bytes": 5,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2133,
         2138
@@ -1750,7 +1750,7 @@
       "compiler_bytes": 11,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2155,
         2166
@@ -1765,7 +1765,7 @@
       "compiler_bytes": 36,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2186,
         2222
@@ -1780,7 +1780,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2268,
         2274
@@ -1795,7 +1795,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2289,
         2295
@@ -1815,7 +1815,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2306,
         2310
@@ -1830,7 +1830,7 @@
       "compiler_bytes": 5,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2348,
         2353
@@ -1845,7 +1845,7 @@
       "compiler_bytes": 9,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2374,
         2383
@@ -1860,7 +1860,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2431,
         2437
@@ -1875,7 +1875,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2447,
         2453
@@ -1895,7 +1895,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2504,
         2508
@@ -1915,7 +1915,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2519,
         2523
@@ -1930,7 +1930,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2563,
         2569
@@ -1950,7 +1950,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2582,
         2586
@@ -1970,7 +1970,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2603,
         2607
@@ -1990,7 +1990,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2633,
         2635
@@ -2010,7 +2010,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2647,
         2649
@@ -2025,7 +2025,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2651,
         2654
@@ -2045,7 +2045,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2667,
         2669
@@ -2065,7 +2065,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2682,
         2688
@@ -2080,7 +2080,7 @@
       "compiler_bytes": 11,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2694,
         2705
@@ -2095,7 +2095,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2746,
         2748
@@ -2115,7 +2115,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2832,
         2838
@@ -2135,7 +2135,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2854,
         2860
@@ -2159,7 +2159,7 @@
           20
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2876,
         2896
@@ -2174,7 +2174,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2906,
         2908
@@ -2189,7 +2189,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2948,
         2954
@@ -2204,7 +2204,7 @@
       "compiler_bytes": 7,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2991,
         2998
@@ -2219,7 +2219,7 @@
       "compiler_bytes": 11,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         2999,
         3010
@@ -2234,7 +2234,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3026,
         3032
@@ -2254,7 +2254,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3046,
         3048
@@ -2274,7 +2274,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3060,
         3062
@@ -2289,7 +2289,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3064,
         3067
@@ -2309,7 +2309,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3082,
         3086
@@ -2329,7 +2329,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3099,
         3105
@@ -2344,7 +2344,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3111,
         3117
@@ -2359,7 +2359,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3146,
         3150
@@ -2374,7 +2374,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3163,
         3165
@@ -2389,7 +2389,7 @@
       "compiler_bytes": 16,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3172,
         3188
@@ -2404,7 +2404,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3236,
         3242
@@ -2419,7 +2419,7 @@
       "compiler_bytes": 11,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3252,
         3263
@@ -2434,7 +2434,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3272,
         3278
@@ -2449,7 +2449,7 @@
       "compiler_bytes": 13,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3295,
         3308
@@ -2464,7 +2464,7 @@
       "compiler_bytes": 8,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3341,
         3349
@@ -2484,7 +2484,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3372,
         3376
@@ -2504,7 +2504,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3399,
         3403
@@ -2524,7 +2524,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3429,
         3431
@@ -2544,7 +2544,7 @@
           4
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3441,
         3445
@@ -2559,7 +2559,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3447,
         3450
@@ -2579,7 +2579,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3463,
         3465
@@ -2599,7 +2599,7 @@
           2
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3486,
         3488
@@ -2614,7 +2614,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3494,
         3500
@@ -2629,7 +2629,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3568,
         3570
@@ -2644,7 +2644,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3579,
         3583
@@ -2664,7 +2664,7 @@
           15
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3714,
         3729
@@ -2684,7 +2684,7 @@
           15
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3761,
         3776
@@ -2704,7 +2704,7 @@
           12
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3791,
         3803
@@ -2728,7 +2728,7 @@
           26
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3815,
         3841
@@ -2748,7 +2748,7 @@
           6
         ]
       ],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3869,
         3875
@@ -2763,7 +2763,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3879,
         3881
@@ -2778,7 +2778,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3892,
         3894
@@ -2793,7 +2793,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3904,
         3906
@@ -2808,7 +2808,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3910,
         3913
@@ -2823,7 +2823,7 @@
       "compiler_bytes": 13,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3930,
         3943
@@ -2838,7 +2838,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3949,
         3951
@@ -2853,7 +2853,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3963,
         3965
@@ -2868,7 +2868,7 @@
       "compiler_bytes": 9,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         3991,
         4000
@@ -2883,7 +2883,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4006,
         4010
@@ -2898,7 +2898,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4022,
         4024
@@ -2913,7 +2913,7 @@
       "compiler_bytes": 16,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4045,
         4061
@@ -2928,7 +2928,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4067,
         4071
@@ -2958,7 +2958,7 @@
       "compiler_bytes": 4,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_",
+      "compiler_public": "hitscan_plain_",
       "compiler_slice": [
         4043,
         4047
@@ -2973,7 +2973,7 @@
       "compiler_bytes": 3,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4094,
         4097
@@ -2988,7 +2988,7 @@
       "compiler_bytes": 9,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4113,
         4122
@@ -3003,7 +3003,7 @@
       "compiler_bytes": 2,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4126,
         4128
@@ -3018,7 +3018,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4229,
         4235
@@ -3033,7 +3033,7 @@
       "compiler_bytes": 6,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4248,
         4254
@@ -3048,7 +3048,7 @@
       "compiler_bytes": 12,
       "inline_bytes": 0,
       "inline_offsets": [],
-      "compiler_public": "hitscan_masks_",
+      "compiler_public": "hitscan_",
       "compiler_slice": [
         4256,
         4268

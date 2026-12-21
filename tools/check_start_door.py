@@ -76,7 +76,7 @@ def check(exe, objects, binaries, inventory, archive, rand_object, map_path, art
             bodies[0x50f15] = original_hitscan
         for symbol,filename,address,size in (
             ('inside_','inside',0x4c88f,189),('drawline256_','editor16',0x5446b,1123),
-            ('rintersect_','rinterc',0x5272c,246),
+            ('rintersect_','hitmasks',0x5272c,246),
             ('getzsofslope_','slphgt',0x5e07a,301),
         ):
             obj = (objects/(filename+'.obj')).read_bytes()

@@ -44,7 +44,7 @@ check_proximity_sprites {exe} {build}/proxupd.obj | proxupd
 check_cansee {exe} {build}/vizporta.obj | vizporta
 check_neighbor_height {exe} {build}/neighz.obj | neighz
 check_sector_activation {exe} {build} | actsect actframe
-check_intersections {exe} {build}/linterc.obj {build}/rinterc.obj | linterc rinterc
+check_intersections {exe} {build}/hitmasks.obj | hitmasks
 check_wallfront {exe} {build}/walfrnt.obj | walfrnt
 check_sector_portal {exe} {build}/sectport.obj | sectport
 check_bunchfront {exe} {build}/bfront.obj | bfront
@@ -326,12 +326,12 @@ check_getcliplines_wall_sprite_lines --exe {exe} --output {build}/getcliplines_w
 check_getcliplines_floor_sprite_entry --exe {exe} --output {build}/getcliplines_floor_sprite_entry-behavior.json | cliplins
 check_getcliplines_floor_quad --exe {exe} --output {build}/getcliplines_floor_quad-behavior.json | cliplins
 check_getcliplines_floor_perimeter --exe {exe} --output {build}/getcliplines_floor_perimeter-behavior.json | cliplins
-check_neartag {exe} {build}/tagnear.obj | tagnear linterc
-check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | tagnear
-check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | tagnear
-check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | tagnear
-check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | tagnear
-check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | tagnear
+check_neartag {exe} {build}/hitmasks.obj | hitmasks
+check_neartag_entry --exe {exe} --output {build}/neartag_entry-behavior.json | hitmasks
+check_neartag_wall_tags --exe {exe} --output {build}/neartag_wall_tags-behavior.json | hitmasks
+check_neartag_wall_hit --exe {exe} --output {build}/neartag_wall_hit-behavior.json | hitmasks
+check_neartag_sprite_gates --exe {exe} --output {build}/neartag_sprite_gates-behavior.json | hitmasks
+check_neartag_sprite_hit --exe {exe} --output {build}/neartag_sprite_hit-behavior.json | hitmasks
 check_hitscan {exe} {build} | hitmasks hitedge hittrace hitcalls hitflat hitplane hitsent hitsface hitsflor hitswall hitwall ntagsprt
 check_hitscan_entry --exe {exe} --output {build}/hitscan-entry-behavior.json | hitsent
 check_hitscan_floor --exe {exe} --output {build}/hitscan-floor-behavior.json | hitplane hitsent

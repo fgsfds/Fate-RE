@@ -239,7 +239,6 @@ OBJECT_NAMES.update({symbol: 'gfxbyte' for symbol in (
 )})
 OBJECT_NAMES['getzsofslope_'] = 'slphgt'
 OBJECT_NAMES['setbrightness_'] = 'setbrigh'
-OBJECT_NAMES['rintersect_'] = 'rinterc'
 OBJECT_NAMES['apply_projectile_hit_'] = 'prjhit'
 OBJECT_NAMES['move_actor_'] = 'actmove'
 OBJECT_NAMES['update_proximity_sprites_'] = 'proxupd'
@@ -256,7 +255,6 @@ OBJECT_NAMES['run_save_game_menu_'] = 'savmenu'
 OBJECT_NAMES['run_load_game_menu_'] = 'loadmenu'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
-OBJECT_NAMES['lintersect_'] = 'linterc'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
 OBJECT_NAMES['readpixel16_'] = 'scrncap'
 OBJECT_NAMES['squarerotatetile_'] = 'tilerot'
@@ -2084,7 +2082,6 @@ OBJECT_NAMES['drawalls_'] = 'wallbnch'
 OBJECT_NAMES['getzrange_'] = 'zrange'
 OBJECT_NAMES['clipmove_'] = 'cliplins'
 OBJECT_NAMES['getcliplines_'] = 'cliplins'
-OBJECT_NAMES['neartag_'] = 'tagnear'
 OBJECT_NAMES.update(dict.fromkeys((
     'hitscan_entry_clear_sector_',
     'hitscan_entry_invalid_sector_',
@@ -4491,7 +4488,6 @@ GROUPS = {
     'viewtile': (377, ('setviewtotile_',)),
     'viewback': (309, ('setviewback_',)),
     'setbrigh': (318, ('setbrightness_',)),
-    'rinterc': (246, ('rintersect_',)),
     'prjhit': (290, ('apply_projectile_hit_',)),
     'actmove': (326, ('move_actor_',)),
     'savename': (370, ('edit_save_slot_name_',)),
@@ -4506,7 +4502,6 @@ GROUPS = {
     'savmenu': (394, ('run_save_game_menu_',)),
     'loadmenu': (431, ('run_load_game_menu_',)),
     'slphgt': (823, ('getceilzofslope_', 'getflorzofslope_', 'getzsofslope_')),
-    'linterc': (271, ('lintersect_',)),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'tilerot': (180, ('squarerotatetile_',)),
     'rotpoint': (146, ('rotatepoint_',)),
@@ -5691,6 +5686,11 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
         COMPILER_GROUP_PUBLIC_LAYOUTS[_unit] = _prior + ((_public, _start),)
     for _symbol, _unit, *_ in _ranged.placements():
         OBJECT_NAMES[_symbol] = _unit
+
+GROUPS[_hitscan.OWNER] = (_hitscan.GROUP_SIZE, ())
+for _offset, _symbol in _hitscan.FOLLOWING:
+    OBJECT_NAMES[_symbol] = _hitscan.OWNER
+    COMPILER_GROUP_PUBLIC_LAYOUTS[_hitscan.OWNER] += ((_symbol, _offset),)
 
 import sector_activation as _activation
 import inventory_panel_epilogue as _inventory_epilogue

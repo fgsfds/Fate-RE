@@ -13,7 +13,8 @@ from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 BASE = FUNCTION_ADDRESSES['neartag_']
 CROSS = FUNCTION_ADDRESSES['lintersect_']
-EXIT = FUNCTION_ADDRESSES['finish_lintersect_']
+TRACE = FUNCTION_ADDRESSES['hitscan_']
+EXIT = BASE - 6
 END = FUNCTION_ADDRESSES['rintersect_']
 OUT, STACK, STOP = 0x3e0000, 0x3f0000, 0x3fff00
 X, Y, Z = 320, -777, -200
@@ -97,13 +98,15 @@ def at(name):
     return DS + DATA_OFFSETS['_' + name]
 
 
-def scenario(memory, start, body, seen, *, sector=0, mode=1, angle=0, distance=128,
+def scenario(group, start, body, seen, *, sector=0, mode=1, angle=0, distance=128,
              walls=(), tags=(0, 0), sprites=(), expected=NONE, queue=(0,), calls=0):
     writable = (Region('out', OUT, 16), Region('queue', at('clipsectorlist'), 8))
     machine = Machine(Contract(start, STOP, STACK, 32, results=('eax',),
                                instruction_limit=10000), body, writable)
-    machine.add_code(CROSS, memory[CROSS:END])
-    machine.add_code(EXIT, memory[EXIT:BASE])
+    # Relocate the compiled callee and its shared exit with the caller.
+    shift = start - BASE
+    machine.add_code(CROSS + shift, group[CROSS - TRACE:END - TRACE])
+    machine.add_code(EXIT + shift, group[EXIT - TRACE:BASE - TRACE])
     machine.write(OUT, b'\xa5' * 16)
     machine.write(at('clipsectorlist'), b'\xff' * 8)
     for index, value in enumerate((0, 16384, 0, -16384)):
@@ -140,7 +143,7 @@ def scenario(memory, start, body, seen, *, sector=0, mode=1, angle=0, distance=1
     def trace(cpu, pc, size, _):
         if start <= pc < start + len(body):
             seen.add(pc - start)
-        if pc == CROSS:
+        if pc == CROSS + shift:
             machine.record('cross')
 
     machine.cpu.hook_add(UC_HOOK_CODE, trace)
@@ -154,11 +157,13 @@ def scenario(memory, start, body, seen, *, sector=0, mode=1, angle=0, distance=1
                                          sprite_id, 0xa5a5, hit), unpack('<hxxhxxhxxi', result.memory['out'])
 
 
-def exercise(memory, start, body):
+def exercise(base, group):
+    start = base + BASE - TRACE
+    body = group[BASE - TRACE:CROSS - TRACE]
     seen = set()
     for count, case in enumerate(cases(), 1):
         try:
-            scenario(memory, start, body, seen, **case)
+            scenario(group, start, body, seen, **case)
         except Exception as exc:
             raise AssertionError((count, case, exc)) from exc
     offsets = {pc for pc, _, _, _ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(body, 0)}
@@ -166,20 +171,15 @@ def exercise(memory, start, body):
     print(f'PASS: neartag at {start:#x}, {count} cases, all {len(seen)} instructions')
 
 
-def check_generated(module, blob):
-    body, data, pointers, calls = module.bind(blob)
-    assert len(body) == CROSS - BASE and len(data) == 23 and not pointers
-    assert calls == {0x263: CROSS}
-
-
 def check_linked(module, blob, executable):
     memory = image(executable)
-    for start in (BASE, 0x330000):
-        body, data, pointers, calls = module.bind(blob, base=start, loaded=True)
-        assert len(data) == 23 and not pointers and calls == {0x263: CROSS}
-        if start == BASE:
-            assert body == memory[BASE:CROSS]
-        exercise(memory, start, body)
+    for start in (TRACE, 0x330000):
+        group, data, pointers, calls = module.bind(blob, base=start, loaded=True)
+        assert sum(BASE - TRACE <= site < CROSS - TRACE for site in data) == 23 and not pointers
+        assert calls[BASE - TRACE + 0x263] == start + CROSS - TRACE
+        if start == TRACE:
+            assert group[EXIT - TRACE:] == memory[EXIT:TRACE + len(group)]
+        exercise(start, group)
 
 
 if __name__ == '__main__':
@@ -188,11 +188,7 @@ if __name__ == '__main__':
     parser.add_argument('object', type=Path, nargs='?')
     args = parser.parse_args()
     executable = args.executable.read_bytes()
-    memory = image(executable)
-    exercise(memory, BASE, memory[BASE:CROSS])
+    exercise(TRACE, image(executable)[TRACE:END])
     if args.object:
-        from build_watcom100a import neartag
-        module = neartag()
-        blob = args.object.read_bytes()
-        check_generated(module, blob)
-        check_linked(module, blob, executable)
+        from build_watcom100a import hitscan
+        check_linked(hitscan(), args.object.read_bytes(), executable)

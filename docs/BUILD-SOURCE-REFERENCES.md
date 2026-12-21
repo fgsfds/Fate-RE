@@ -872,7 +872,20 @@ byte width. Both compilers now agree on the unbound bytes, the public
 offsets 0 and 555, and all 360 ordered symbolic fixups. Marker objects
 agree on the 22 helper expansions.
 
-The [tagged object search](../src/engine/neartag.c) follows `neartag`
+The [segment and ray tests](../src/engine/hitscan.c) follow `lintersect`
+and `rintersect` at lines 4907–4960 of the pinned Build release
+`ENGINE.C`. Compute determinant products and differences modulo 2³²,
+then interpret the result as a signed 32-bit value for the range
+checks. The segment uses a 24-bit fraction. The ray uses 16 bits and
+can continue past the direction vector. Both exclude the second endpoint
+of the wall. Retain the original fixed-point multiply and divide helpers.
+
+Compile in the order `hitscan`, `neartag`, `lintersect`, `rintersect`.
+The entry offsets are 0, 4268, 5896 and 6167. Both intersection functions
+jump back to the same return at offset 4262. Test the complete object
+at two bases so the shared return travels with its callers.
+
+The [tagged object search](../src/engine/hitscan.c) follows `neartag`
 at lines 7048–7164 of the pinned Vanilla Duke `ENGINE.C`. The packed
 records are the same as in hitscan. Keep the sine samples signed shorts
 at the boundaries of `mulscale14` and `dmulscale14`. With long parameters,

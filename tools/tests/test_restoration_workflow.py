@@ -167,7 +167,7 @@ class Registrations(unittest.TestCase):
                     row = mixed_routine(symbol)
                     self.assertEqual(int(row['loaded_address'], 16), FUNCTION_ADDRESSES[symbol])
                     self.assertEqual(row['compiler_bytes'] + row['assembly_bytes'], hi - lo)
-        for selector, units, retained, obj in (('neartag_', 1, 0, 'ntag100.obj'),
+        for selector, units, retained, obj in (('neartag_', 1, 0, 'hit100.obj'),
                                                ('maskwallscan', 1, 0, 'wcols100.obj')):
             context = routine_context(selector)
             self.assertEqual(len(resolve_units(selector)), units)

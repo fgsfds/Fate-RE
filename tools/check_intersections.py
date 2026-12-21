@@ -1,7 +1,7 @@
 """Exercise Build's segment and ray tests with independent expected fractions."""
 import argparse
 from pathlib import Path
-from struct import pack
+from struct import pack, unpack_from
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import (
@@ -67,31 +67,62 @@ def run_case(machine, entry, ray, origin, delta, wall, ratio):
     assert all(machine.reg_read(reg) == 0x123400 + i for i, reg in enumerate(SAVED))
 
 
-def check(executable, line, ray):
-    original = image(executable)
+def verify_shared_return(body):
+    start = FUNCTION_ADDRESSES['hitscan_']
+    restore = FUNCTION_ADDRESSES['neartag_'] - start - 6
+    assert body[restore:restore + 6] == b'\x5d\x5f\x5e\xc2\x24\x00'
+    for symbol in ('lintersect_', 'rintersect_'):
+        end = FUNCTION_ADDRESSES[symbol] - start + LEAVES[symbol][1]
+        assert body[end - 5] == 0xe9
+        assert end + unpack_from('<i', body, end - 4)[0] == restore
+
+
+def exercise(start, body):
+    verify_shared_return(body)
+    for symbol in ('lintersect_', 'rintersect_'):
+        entry = start + FUNCTION_ADDRESSES[symbol] - FUNCTION_ADDRESSES['hitscan_']
+        machine = Uc(UC_ARCH_X86, UC_MODE_32)
+        machine.mem_map(0x10000, 0x3f0000)
+        machine.mem_write(start, body)
+        for name, *case in CASES:
+            try:
+                run_case(machine, entry, symbol == 'rintersect_', *case)
+            except AssertionError as error:
+                raise AssertionError(f'{entry:#x} {symbol} {name} failed') from error
+
+
+def check(executable, obj):
+    from build_watcom100a import hitscan
+
+    module = hitscan()
+    start = FUNCTION_ADDRESSES['hitscan_']
+    original = image(executable)[start:start + module.instructions]
+    exercise(start, original)
     pointers = read_le_fixups(executable)['pointers']
-    for symbol, obj in [('lintersect_', line), ('rintersect_', ray)]:
+    for symbol in ('lintersect_', 'rintersect_'):
         raw, size = LEAVES[symbol]
         entry = FUNCTION_ADDRESSES[symbol]
         code, bindings = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry, functions=FUNCTION_ADDRESSES)
         assert len(code) == size and code == executable[raw:raw + size]
         verify_leaf_relocations(code, bindings, pointers, entry)
-        for label, source in [('original', original[entry:entry + size]), ('restored', code)]:
-            machine = Uc(UC_ARCH_X86, UC_MODE_32)
-            machine.mem_map(0x10000, 0x3f0000)
-            machine.mem_write(0x10000, original[0x10000:])
-            machine.mem_write(entry, source)
-            for name, *case in CASES:
-                try:
-                    run_case(machine, entry, symbol == 'rintersect_', *case)
-                except AssertionError as error:
-                    raise AssertionError(f'{label} {symbol} {name} failed') from error
+    for base in (start, 0x330000):
+        body = module.bind(obj, base=base, loaded=True)[0]
+        exercise(base, body)
+    # A jump one byte past the common entry must fail for either routine.
+    for _, end, symbol in module.regions[-2:]:
+        changed = bytearray(body)
+        changed[end - 4] ^= 1
+        try:
+            verify_shared_return(changed)
+        except AssertionError:
+            continue
+        raise AssertionError(f'Undetected shared exit change in {symbol}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('executable', 'line', 'ray'):
-        parser.add_argument(name, type=Path)
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('object', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.line.read_bytes(), args.ray.read_bytes())
-    print(f'PASS: {len(CASES)} segment and {len(CASES)} ray cases per image')
+    check(args.executable.read_bytes(), args.object.read_bytes())
+    print(f'PASS: {len(CASES)} segment and {len(CASES)} ray cases per image, two shared exit mutations')

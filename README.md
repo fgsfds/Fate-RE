@@ -10,11 +10,11 @@ The rebuilt DOS executable matches all 741,347 bytes of the demo, including
 23,359 LE relocation records. Source recovery continues on `main`.
 
 <!-- code-attribution:start -->
-**Known assembly remaining 10.349%** of 414,639 CODE bytes.
+**Known assembly remaining 10.338%** of 414,639 CODE bytes.
 This includes 24,843 standalone bytes (5.991%, including tables and alignment)
-and 18,068 inline bytes (4.358%).
+and 18,024 inline bytes (4.347%).
 
-C generated **369,006 instruction bytes (88.995%)**.
+C generated **369,050 instruction bytes (89.005%)**.
 Compiler tables and alignment account for 2,722 more bytes.
 All CODE bytes are now accounted for.
 
@@ -25,12 +25,12 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <!-- code-attribution:end -->
 
 The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
-also matches the demo. It compiles twenty-eight complete functions in
-twenty-five units, including [opaque and masked walls](src/engine/wall_columns.c),
+also matches the demo. It compiles thirty complete functions in
+twenty-four units, including [opaque and masked walls](src/engine/wall_columns.c),
 [planar text](src/engine/print_text_16.c),
 [packet reception](src/fate/receive_packets.c),
 [frame presentation](src/engine/nextpage.c),
-[ray tracing](src/engine/hitscan.c), [tagged object search](src/engine/neartag.c),
+[ray tracing, tag search and intersections](src/engine/hitscan.c),
 the [textured map](src/engine/drawmapview.c),
 [sprite rotation](src/engine/rotated_sprite.c),
 [world sprites](src/engine/world_sprite.c), [sector scanning](src/engine/sector_scan.c),
@@ -38,7 +38,7 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 10.527% known assembly, including 4.643% inline.
+The historical build has 10.516% known assembly, including 4.632% inline.
 The percentages above describe the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.

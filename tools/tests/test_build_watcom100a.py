@@ -100,7 +100,7 @@ class HistoricalModules(unittest.TestCase):
     def test_hitscan_covers_its_old_sources_and_measures_inline_helpers(self):
         from restoration_registry import fixtures
         module = alt.hitscan()
-        self.assertEqual((module.raw, module.instructions, module.prefix), (0x76515, 4268, 0))
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x76515, 6413, 0))
         self.assertIn('wat100a/hitmark.obj', alt.artifacts())
         self.assertFalse(any(n.endswith('.bin') for n in module.replaces))
         self.assertTrue({'hittrace.obj', 'hitmasks.obj', 'hitedge.obj'} <= set(module.replaces))
@@ -109,19 +109,19 @@ class HistoricalModules(unittest.TestCase):
         self.assertIn('ntagsprt', watch)
         self.assertIn(module.raw, module.prior)
 
-    def test_neartag_covers_the_search_before_the_intersection_helper(self):
-        from restoration_registry import fixtures
+    def test_queries_share_one_return_and_both_intersection_providers(self):
         from verify_c_leaf import FUNCTION_ADDRESSES
-        module = alt.neartag()
+        module = alt.hitscan()
         self.assertIn(module, alt.MODULES)
-        self.assertEqual((module.raw, module.instructions, module.prefix), (0x775c1, 1628, 0))
-        self.assertEqual(module.end, FUNCTION_ADDRESSES['lintersect_'] + 0x25600)
-        self.assertEqual(module.calls, ('lintersect_',))
-        self.assertEqual(module.prior, {module.raw: 'tagnear.obj'})
-        self.assertIn('wat100a/ntagmark.obj', alt.artifacts())
+        self.assertEqual(module.regions, ((0, 4268, 'hitscan_'), (4268, 5896, 'neartag_'),
+                                          (5896, 6167, 'lintersect_'), (6167, 6413, 'rintersect_')))
+        for start, _, symbol in module.regions:
+            self.assertEqual(module.raw + start, FUNCTION_ADDRESSES[symbol] + 0x25600)
+            self.assertEqual(module.prior[module.raw + start], 'hitmasks.obj')
+        self.assertEqual(module.end, 0x77e22)
+        self.assertEqual(module.calls, ('inside_', 'getzsofslope_'))
         self.assertEqual(module.headers, ('bgeom.h', 'bsprite.h'))
-        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
-        self.assertEqual(watch, {Path(n).stem for n in module.replaces if n.endswith('.obj')} | {'linterc'})
+        self.assertNotIn('wat100a/ntagmark.obj', alt.artifacts())
 
     def test_wall_columns_replace_only_the_two_complete_ranges(self):
         from restoration_registry import fixtures

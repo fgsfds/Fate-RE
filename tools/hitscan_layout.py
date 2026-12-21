@@ -1,17 +1,21 @@
 """Complete Watcom 10.5 ray traces supplying gaps in the earlier C coverage."""
 ENTRY, LENGTH = 0x50f15, 4268
 OWNER = 'hitmasks'
+# All four functions occupy one CODE segment. The supplementary
+# contexts below provide instructions only for the first function.
+FOLLOWING = ((4268, 'neartag_'), (5896, 'lintersect_'), (6167, 'rintersect_'))
+GROUP_SIZE = 6413
 PUBLICS = {
-    'hittrace': ('hitscan_', 4230,
+    'hittrace': ('hitscan_plain_', 4230,
                  '2507a9e6efdf5701add0bcb52307eda1db71b3dc22eedc55a79b8afa7d9ec882'),
-    'hitmasks': ('hitscan_masks_', 4268,
+    'hitmasks': ('hitscan_', 4268,
                  'f5d879dd31b23ba9d0578981862b04351e7f898db8cc6b45941b4cecdd7dcf61'),
     'hitedge': ('hitscan_wall_mask_', 4223,
                  '37af1d6042970b052fa76394d9b942462c8229a6203772a83fdd55089929ca5a'),
 }
 RECORDS = {
-    'hitscan_': '2d31c454dc55ab08cd0243af56b99fdfff1136f07c79de21af4f198bc48b7703',
-    'hitscan_masks_': '4b713ab8aa1524b7656b20bb93714e946c7019faae199aa62670fbc3d3cbec31',
+    'hitscan_plain_': '2d31c454dc55ab08cd0243af56b99fdfff1136f07c79de21af4f198bc48b7703',
+    'hitscan_': '47d2ef9f0746d3b9560d665e606b3dadcd4ba2cf9018ee0389ef287f6c774547',
     'hitscan_wall_mask_': 'bfe27da21689f030da53e78c4cc3fd42ef5366bd34148af0f459706040c57688',
 }
 

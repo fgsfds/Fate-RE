@@ -182,19 +182,13 @@ def page_presentation():
 
 
 def hitscan():
+    from hitscan_layout import FOLLOWING, GROUP_SIZE
     data = ('_clipsectorlist', '_sector', '_wall', '_sqrtable', '_headspritesect',
             '_sprite', '_tilesizy', '_picanm', '_tilesizx', '_sintable', '_nextspritesect')
-    calls = ('inside_', 'rintersect_', 'getzsofslope_')
-    return Module(Unit('engine/hitscan', 'hit100'), 'hitscan_', 4268, 0, data,
-                  'check_hitscan', calls, marker_name='hitmark')
-
-
-def neartag():
-    data = ('_sintable', '_clipsectorlist', '_sector', '_wall', '_headspritesect',
-            '_sprite', '_tilesizy', '_picanm', '_tilesizx', '_nextspritesect')
-    return Module(Unit('engine/neartag', 'ntag100'), 'neartag_', 1628, 0, data,
-                  'check_neartag', ('lintersect_',), marker_name='ntagmark',
-                  headers=('bgeom.h', 'bsprite.h'))
+    # Calls to both intersection routines resolve to group publics.
+    return Module(Unit('engine/hitscan', 'hit100'), 'hitscan_', GROUP_SIZE, 0, data,
+                  'check_hitscan', ('inside_', 'getzsofslope_'), marker_name='hitmark',
+                  following=FOLLOWING, headers=('bgeom.h', 'bsprite.h'))
 
 
 def wall_push():
@@ -420,7 +414,6 @@ MODULES = (
     input_collection(),
     page_presentation(),
     hitscan(),
-    neartag(),
     drawmapview(),
     draw_map_overlays(),
     rotated_sprite(),
