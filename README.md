@@ -16,16 +16,16 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 9.142%** of 414,639 CODE bytes.
-This includes 22,795 standalone bytes (5.498%, including tables and alignment)
-and 15,112 inline bytes (3.645%).
+**Known assembly remaining 9.125%** of 414,639 CODE bytes.
+This includes 22,651 standalone bytes (5.463%, including tables and alignment)
+and 15,184 inline bytes (3.662%).
 
-C generated **371,962 instruction bytes (89.707%)**.
+C generated **372,034 instruction bytes (89.725%)**.
 Compiler tables and alignment account for 4,770 more bytes.
 All CODE bytes are now accounted for.
 
-The default build uses **10,282 bytes (2.480%)** of precompiled CODE
-from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (6,043).
+The default build uses **10,138 bytes (2.445%)** of precompiled CODE
+from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (5,899).
 These bytes are included in the standalone total and receive no C credit.
 GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 
@@ -86,7 +86,7 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 9.328% known assembly, including 3.939% inline.
+The historical build has 9.311% known assembly, including 3.956% inline.
 The chart's source breakdown describes the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.

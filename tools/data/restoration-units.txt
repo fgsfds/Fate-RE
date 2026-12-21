@@ -1019,6 +1019,8 @@ fate/board_setup bsheight /4r /s /or /bt=dos /dSETUP_HEIGHT
 fate/board_setup bsangle /4r /s /or /bt=dos /dSETUP_ANGLE
 fate/sprite_interaction pickup
 runtime/fpu_register_handlers fpuentr /3r /s /bt=dos
+runtime/fpu_add_mul_pop fpuamp /3r /s /bt=dos
+runtime/fpu_sub_div_pop fpusdp /3r /s /bt=dos
 runtime/fpu_status_store fpuwmem
 runtime/fpu_compare_sti fcomsti
 runtime/fpu_unordered_compare_sti fucmsti
@@ -1185,6 +1187,7 @@ runtime/check_write_mode wrtmode
 runtime/check_read_mode rdmode
 runtime/digit_tables digittab
 runtime/fpu_constant_tables fpuctbl
+runtime/fpu_fraction_masks fpufrac
 runtime/fpu_extended_constants fpuconst
 runtime/fpu_polynomial_constants fpupoly
 runtime/fpu_dispatch_tables fpudisp

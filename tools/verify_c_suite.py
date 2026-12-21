@@ -20,7 +20,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES,
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
-                           SPRITE_PATH_BOARDS,
+                           SPRITE_PATH_BOARDS, X87_POP_GROUPS,
                            verify_leaf_relocations)
 from leaf_batch import production_binder
 
@@ -776,6 +776,7 @@ DOS_RUNTIME_TRANSFERS = (
 )
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
 OBJECT_NAMES.update({
+    **{symbol: unit for unit, (_, names) in X87_POP_GROUPS.items() for symbol in names},
     'fxam_': 'fpuentr', 'frndint_': 'fpuentr',
     'f2xm1_': 'fpuentr',
     'fsqrt_': 'fpuentr', 'fsin_': 'fpuentr', 'fcos_': 'fpuentr',
@@ -4290,6 +4291,7 @@ GROUPS = {
     'portio': (33, PORT_IO),
     'iomode': (678, DOS_DESCRIPTOR_MODES),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
+    **{unit: (75 * len(names), names) for unit, (_, names) in X87_POP_GROUPS.items()},
     'fpuentr': (284, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_', 'fnstcw_', 'f2xm1_', 'fsqrt_', 'fsin_', 'fcos_', 'fadd_sti_st0_', 'fmul_sti_st0_', 'fsubr_sti_st0_', 'fsub_sti_st0_', 'fdivr_sti_st0_', 'fdiv_sti_st0_')),
     'fpuwmem': (14, ('fnstsw_m16_',)),
     'fcomsti': (18, ('fcom_sti_',)),
@@ -6589,33 +6591,34 @@ if __name__ == '__main__':
             object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
 
-    # The x87 emulator's read-only state and fraction tables occupy CODE.
-    fpu_blob = read_blob('fpuctbl.obj')
-    fpu_segments, fpu_publics = read_object(fpu_blob)
-    if fpu_publics != [(6, 0, '_x87_integer_fraction_masks'), (6, 128, '_x87_state_slots'),
-                       (6, 208, '_x87_tag_masks'), (6, 288, '_x87_status_high_bytes')]:
-        raise ValueError('x87 table public layout differs')
-    fpu_segment = fpu_segments[6]
-    if (fpu_segment['cls'].upper() != 'CODE' or len(fpu_segment['data']) != 300
-            or any(item and item['data'] for i, item in enumerate(fpu_segments) if i != 6)):
-        raise ValueError('x87 tables have unexpected segments')
+    # Each read-only table now occupies a complete, independently linkable CODE segment.
     from omf_fixups import read_fixups
-    if read_fixups(fpu_blob):
-        raise ValueError('x87 tables contain unexpected fixups')
-    for label, start, address, size in (
-            ('fraction_masks', 0, 0x69de3, 128), ('state_tables', 128, 0x67a4e, 172)):
-        table = bytes(fpu_segment['data'][start:start+size])
+    for obj, segment, address, size, layout in (
+            ('fpufrac.obj', 5, 0x69de3, 128, [(0, '_x87_integer_fraction_masks')]),
+            ('fpuctbl.obj', 6, 0x67a4e, 172, [(0, '_x87_state_slots'), (80, '_x87_tag_masks'),
+                                              (160, '_x87_status_high_bytes')])):
+        blob = read_blob(obj)
+        segments, publics = read_object(blob)
+        if publics != [(segment, start, name) for start, name in layout]:
+            raise ValueError(f'x87 table public layout differs: {obj}')
+        for start, name in layout:
+            if name in CODE_OFFSETS and address + start != 0x10000 + CODE_OFFSETS[name]:
+                raise ValueError(f'x87 table symbol address differs: {name}')
+        table = bytes(segments[segment]['data'])
+        if (segments[segment]['cls'].upper() != 'CODE' or len(table) != size or read_fixups(blob)
+                or any(item and item['data'] for i, item in enumerate(segments) if i != segment)):
+            raise ValueError(f'Unexpected x87 table segment or fixups: {obj}')
         raw = address + 0x25600
-        if len(table) != size or table != exe[raw:raw+size]:
-            raise ValueError('x87 table differs: '+label)
+        if table != exe[raw:raw+size]:
+            raise ValueError(f'x87 table differs: {obj}')
         verify_leaf_relocations(table, {}, pointers, address)
         sites = set(range(raw, raw+size))
         if covered & sites:
             raise ValueError('Overlapping x87 table')
         covered.update(sites)
-        non_routine.append(dict(kind='compiler-placed x87 table', object='fpuctbl.obj',
-            object_sha256=hashlib.sha256(fpu_blob).hexdigest(), object_code_segment=6,
-            object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
+        non_routine.append(dict(kind='compiler-placed x87 table', object=obj,
+            object_sha256=hashlib.sha256(blob).hexdigest(), object_code_segment=segment,
+            object_code_offset=0, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
 
     # Watcom places these read-only radix alphabets in a separate CODE segment.

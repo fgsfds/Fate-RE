@@ -1,11 +1,8 @@
-; x87 arithmetic with pop, status transfer, and register math handlers.
+; x87 double comparison, status transfer and other register handlers.
+; The two sections surround the C arithmetic handlers without filler.
 BITS 32
-ORG 0x69182
+section .text align=1 vstart=0x69218
 
-add_extended equ 0x69574
-multiply_extended equ 0x699a8
-subtract_extended equ 0x69566
-divide_extended equ 0x697d3
 compare_extended equ 0x6973a
 update_flags_pop equ 0x67ff2
 decode_next equ 0x67e50
@@ -20,36 +17,6 @@ next_top equ 0x57a4e
 previous_top equ 0x57a50
 top_bits equ 0x57a52
 condition_bits equ 0x57af2
-
-faddp:
-    lea eax, [esi + ebp + 0x1c]
-    lea edx, [edi + ebp + 0x1c]
-    lea ebx, [esi + ebp + 0x1c]
-    call add_extended
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    jmp dword ds:[ebp + 0x76]
-
-fmulp:
-    lea eax, [esi + ebp + 0x1c]
-    lea edx, [edi + ebp + 0x1c]
-    lea ebx, [esi + ebp + 0x1c]
-    call multiply_extended
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    jmp dword ds:[ebp + 0x76]
 
 dispatch_fcompp:
     jmp dword cs:[ebx*4 + fcompp_table - 0x10000]
@@ -84,66 +51,7 @@ fcompp:
     call compare_extended
     jmp near update_flags_pop
 
-fsubrp:
-    lea eax, [edi + ebp + 0x1c]
-    lea edx, [esi + ebp + 0x1c]
-    lea ebx, [esi + ebp + 0x1c]
-    call subtract_extended
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    jmp dword ds:[ebp + 0x76]
-
-fsubp:
-    lea eax, [esi + ebp + 0x1c]
-    lea edx, [edi + ebp + 0x1c]
-    lea ebx, [esi + ebp + 0x1c]
-    call subtract_extended
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    jmp dword ds:[ebp + 0x76]
-
-fdivrp:
-    lea eax, [edi + ebp + 0x1c]
-    lea edx, [esi + ebp + 0x1c]
-    lea ebx, [esi + ebp + 0x1c]
-    call divide_extended
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    jmp dword ds:[ebp + 0x76]
-
-fdivp:
-    lea eax, [esi + ebp + 0x1c]
-    lea edx, [edi + ebp + 0x1c]
-    lea ebx, [esi + ebp + 0x1c]
-    call divide_extended
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    jmp dword ds:[ebp + 0x76]
-
+section .status align=1 vstart=0x693cd
 dispatch_fnstsw:
     jmp dword cs:[ebx*4 + fnstsw_table - 0x10000]
 

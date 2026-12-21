@@ -10,7 +10,9 @@ def target_addresses():
     from verify_assembly_suite import ROUTINES, SPLIT_ENTRY_POINTS
     candidates = {}
     for name, (raw, _) in LEAVES.items():
-        candidates.setdefault(name.rstrip('_'), set()).add(raw - 0x25600)
+        # Whole C handlers may already export the table's exact external.
+        entry = name.removeprefix('x87_target_').rstrip('_')
+        candidates.setdefault(entry, set()).add(raw - 0x25600)
     for name, _, _, address, _, _ in ROUTINES:
         candidates.setdefault(name.rstrip('_'), set()).add(address)
     for name, address in SPLIT_ENTRY_POINTS.items():

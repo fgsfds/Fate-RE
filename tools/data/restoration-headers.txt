@@ -30,4 +30,6 @@ fate/terminal.h
 fate/vgapal.h
 runtime/emuframe.h
 runtime/emupush.h
+runtime/emupop.h
+runtime/emutbl.h
 runtime/rtstream.h

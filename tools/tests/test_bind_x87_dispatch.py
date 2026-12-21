@@ -10,6 +10,17 @@ class DispatchBinding(unittest.TestCase):
     def test_split_handler_keeps_its_entry_address(self):
         self.assertEqual(target_addresses()['fnsave'], 0x6872d)
 
+    def test_whole_arithmetic_handlers_resolve_from_their_exported_names(self):
+        from verify_c_leaf import X87_POP_GROUPS
+        from verify_assembly_suite import ROUTINES
+        for start, names in X87_POP_GROUPS.values():
+            for i, symbol in enumerate(names):
+                name = symbol.removeprefix('x87_target_').removesuffix('_')
+                with self.subTest(name=name):
+                    address = start + 75 * i - 0x25600
+                    self.assertEqual(target_addresses()[name], address)
+                    self.assertFalse(any(address <= row[3] < address + 75 for row in ROUTINES))
+
     def setUp(self):
         self.segments = [None] * 6 + [{'cls': 'CODE', 'data': bytes(704)}]
         self.publics = ((6, 0, '_x87_address_dispatch'), (6, 192, '_x87_memory_dispatch'),

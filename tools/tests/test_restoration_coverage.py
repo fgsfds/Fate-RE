@@ -89,14 +89,26 @@ class CoverageRendering(unittest.TestCase):
 
     def test_standalone_transfer_checks_shared_header(self):
         original = Path.read_bytes
-        header = restoration_coverage.ROOT / 'src/fate/boardini.h'
+        for name in ('src/fate/boardini.h', 'src/runtime/emuframe.h', 'src/runtime/emutbl.h'):
+            header = restoration_coverage.ROOT / name
 
-        def modified(path):
-            return original(path) + (b' ' if path == header else b'')
+            def modified(path):
+                return original(path) + (b' ' if path == header else b'')
 
-        with patch.object(Path, 'read_bytes', modified):
-            with self.assertRaisesRegex(ValueError, 'Invalid standalone transfer evidence'):
-                restoration_coverage.read_attribution_audit()
+            with self.subTest(header=name), patch.object(Path, 'read_bytes', modified):
+                with self.assertRaisesRegex(ValueError, 'Invalid standalone transfer evidence'):
+                    restoration_coverage.read_attribution_audit()
+
+    def test_whole_replacement_protects_retired_slice(self):
+        previous = {'part': dict(raw_offset=5, bytes=4, inline_offsets=[[0, 1]])}
+        owner = dict(raw_offset=1, bytes=12, inline_offsets=[[2, 5], [8, 9]])
+        check = restoration_coverage.check_absorbed_slices
+        check(previous, {'part': owner})
+        check(previous, {'part': dict(owner, inline_offsets=[])})
+        for bad in ({}, {'other': owner}, {'part': dict(owner, bytes=7)},
+                    {'part': dict(owner, raw_offset=6)}, {'part': dict(owner, inline_offsets=[[5, 6]])}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check(previous, bad)
 
     def test_shared_header_revision_preserves_previous_objects_and_source(self):
         prior = dict(source_headers={'a.h': 'old'}, source_sha256='source', object='unit.obj',
@@ -116,7 +128,9 @@ class CoverageRendering(unittest.TestCase):
 
     def test_inline_transfer_checks_shared_header(self):
         original = Path.read_bytes
-        header = restoration_coverage.ROOT / 'src/runtime/emuframe.h'
+        # This header is pinned only by inline transfers. The frame header
+        # is now checked earlier by both whole register-pop objects.
+        header = restoration_coverage.ROOT / 'src/engine/vgaport.h'
 
         def modified(path):
             return original(path) + (b' ' if path == header else b'')

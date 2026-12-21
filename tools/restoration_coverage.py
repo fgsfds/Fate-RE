@@ -75,12 +75,28 @@ def check_header_revision(prior, update):
         raise ValueError('Invalid shared header revision')
 
 
+def check_absorbed_slices(previous, owners):
+    """A whole routine can retire a measured slice without losing its C bytes."""
+    if previous.keys() != owners.keys():
+        raise ValueError('Standalone transfer is absent from the C inventory')
+    for name, row in previous.items():
+        owner = owners[name]
+        offset = row['raw_offset'] - owner['raw_offset']
+        if offset < 0 or offset + row['bytes'] > owner['bytes']:
+            raise ValueError('Retired slice outside replacement')
+        old = {offset + i for a, b in row['inline_offsets'] for i in range(a, b)}
+        new = {i for a, b in owner['inline_offsets'] for i in range(a, b)}
+        if (new & set(range(offset, offset + row['bytes']))) - old:
+            raise ValueError('Retired compiler bytes became inline')
+
+
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
     inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
     spans = {(row['symbol'], int(row['raw_offset'], 16), row['bytes'])
              for row in inventory['spans']}
     replacements = []
+    previous, owners = {}, {}
     for entry in audit.get('standalone_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
         if not text_sha_matches(evidence, entry['sha256']):
@@ -99,7 +115,14 @@ def read_attribution_audit():
                     or sum(b-a for a, b in row['inline_offsets']) != row['inline_bytes']):
                 raise ValueError('Invalid standalone transfer evidence')
             if (row['symbol'], row['raw_offset'], row['bytes']) not in spans:
-                raise ValueError('Standalone transfer is absent from the C inventory')
+                if row['symbol'] in previous or row.get('absorbs'):
+                    raise ValueError('Ambiguous retired slice')
+                previous[row['symbol']] = row
+            for name in row.get('absorbs', []):
+                if name in owners:
+                    raise ValueError('Duplicate replacement for retired slice')
+                owners[name] = row
+    check_absorbed_slices(previous, owners)
     source_heads = {}
     header_heads = {}
     source_transfers = {}

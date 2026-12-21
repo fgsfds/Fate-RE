@@ -151,8 +151,10 @@ DATA_OFFSETS.update({
 
 # Absolute CODE pointers are object-relative, unlike loaded relative-call targets.
 CODE_OFFSETS = {'comhandler_': 0x3215b, '_format_digits': 0x57491, '_integer_digits': 0x52cbf,
-                '_x87_previous_top': 0x57a50, '_x87_top_bits': 0x57a52,
+                '_x87_state_slots': 0x57a4e, '_x87_previous_top': 0x57a50,
+                '_x87_top_bits': 0x57a52,
                 '_x87_tag_clear': 0x57a9e}
+CODE_OFFSETS['_x87_tag_masks'] = CODE_OFFSETS['_x87_tag_clear']
 CODE_OFFSETS.update({
     'stream_format_putc_': 0x5316b,
     'timer_module_noop_': 0x50b2b,
@@ -21667,6 +21669,19 @@ LEAVES['interact_with_sector_sprites_'] = (0x4ea9c, 2104)
 LEAVES['fpu_address_absolute_context_']=(0x8d6ce,6)
 
 
+# The register dispatch table references these exact Watcom publics.
+# The first object ends at the double comparison dispatch. The second
+# follows that handler, with no padding or slicing of either CODE segment.
+X87_POP_GROUPS = {
+    'fpuamp': (0x8e782, ('x87_target_faddp_', 'x87_target_fmulp_')),
+    'fpusdp': (0x8e8a1, ('x87_target_fsubrp_', 'x87_target_fsubp_',
+                       'x87_target_fdivrp_', 'x87_target_fdivp_')),
+}
+for _start, _ops in X87_POP_GROUPS.values():
+    for _index, _public in enumerate(_ops):
+        LEAVES[_public] = (_start + 75 * _index, 75)
+
+
 LEAVES.update({
     'fnop_': (0x8dfb1, 5),
     'skip_register_operation_': (0x8df84, 5),
@@ -25034,10 +25049,6 @@ for _operation, _field, _offset, _length, _hash in _X87_INDIRECT_FIELDS:
 _X87_EXTRA_ADDRESSES = (
     (0x8e019, 'source_address_eax_'),
     (0x8e043, 'source_address_eax_'),
-    (0x8e782, 'source_address_eax_'),
-    (0x8e7cd, 'source_address_eax_'),
-    (0x8e8ec, 'source_address_eax_'),
-    (0x8e982, 'source_address_eax_'),
     (0x8d584, 'slot_address_ebx_'),
     (0x8d5c0, 'slot_address_ebx_'),
     (0x8dfb6, 'slot_address_eax_'),
@@ -25050,8 +25061,6 @@ _X87_EXTRA_ADDRESSES = (
     (0x8e496, 'slot_address_eax_'),
     (0x8e4c0, 'slot_address_eax_'),
     (0x8e514, 'slot_address_ebx_'),
-    (0x8e8a1, 'slot_address_eax_'),
-    (0x8e937, 'slot_address_eax_'),
     (0x8e9f5, 'slot_address_edx_'),
     (0x8eaa3, 'slot_address_eax_'),
 )

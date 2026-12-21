@@ -15,6 +15,7 @@ UNARY = {'fxam': 'classify_x87', 'frndint': 'round_to_integer', 'fchs': None, 'f
 COMPARE = {'fcom_sti': 'fcomsti', 'fucom_sti': 'fucmsti',
            'fcomp_sti': 'fcpsti', 'fucomp_sti': 'fucpsti'}
 BINARY = {f'f{op}_sti_st0': name for op, name in HELPERS.items() if op not in ('com', 'comp')}
+POP = {f'f{op}p': name for op, name in HELPERS.items() if op not in ('com', 'comp')}
 REAL = {'fst_m32real': 'fpustor', 'fstp_m32real': 'fpustor',
         'fst_m64real': 'fpudstr', 'fstp_m64real': 'fpudstr'}
 INTEGER = {'fistp_m16int': 'fpwm16c', 'fist_m16int': 'fpwm16c',
@@ -66,7 +67,7 @@ def exercise(cpu, address, op, slot, other):
     struct.pack_into('<H', frame, 0, control)
     struct.pack_into('<I', frame, 0x76, STOP)
     cpu.mem_write(FRAME, bytes(frame))
-    source = 10 * other if op in BINARY or op in COMPARE else OPERAND
+    source = 10 * other if op in BINARY or op in POP or op in COMPARE else OPERAND
     for reg, val in ((ebp, FRAME), (edi, 10 * slot), (esi, source), (esp, STACK),
                      (eax, 0x11223344), (edx, 0x778899aa), (ebx, 0xffeeddcc)):
         write(reg, val)
@@ -96,10 +97,21 @@ def exercise(cpu, address, op, slot, other):
         frame[5] &= 0x7f
     elif op == 'fnstsw_ax':
         cpu.mem_write(SS_BASE + STACK + 0x28, b'\x00' * 4)
-    elif op in BINARY:
-        address = call(cpu, address, BINARY[op])
+    elif op in BINARY or op in POP:
+        address = call(cpu, address, POP[op] if op in POP else BINARY[op])
         expected = (top, peer) if op.startswith(('fsubr', 'fdivr')) else (peer, top)
         assert (read(eax), read(edx)) == expected and read(ebx) == peer
+        if op in POP:
+            # Simulate a result at the destination before the pop resumes.
+            value = bytes(range(10, 20))
+            cpu.mem_write(peer, value)
+            frame[peer - FRAME:peer - FRAME + 10] = value
+            status, = struct.unpack_from('<H', frame, 4)
+            tags, = struct.unpack_from('<H', frame, 8)
+            next_slot = (slot + 1) % 8
+            struct.pack_into('<H', frame, 4, (status & 0xc7ff) | (next_slot << 11))
+            struct.pack_into('<H', frame, 8, tags | (3 << (slot * 2)))
+            slot = next_slot
         end = None
     elif op in COMPARE:
         address = call(cpu, address, 'compare_extended')
@@ -124,9 +136,11 @@ def check(exe, build):
     cpu = machine(exe)
     registers = [*UNARY, *BINARY, 'fnstcw', 'fnclex', 'fnstsw_ax']
     entries = dict.fromkeys(registers, 'fpuentr') | COMPARE | REAL | INTEGER
+    entries.update({op: 'fpuamp' if op in ('faddp', 'fmulp') else 'fpusdp' for op in POP})
     cases = 0
     for op, unit in entries.items():
-        address = checked_entry(exe, build, unit, op + '_')
+        name = ('x87_target_' if op in POP else '') + op + '_'
+        address = checked_entry(exe, build, unit, name)
         for slot in range(8):
             for other in range(8):
                 try:
