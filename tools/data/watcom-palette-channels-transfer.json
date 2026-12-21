@@ -1,0 +1,130 @@
+{
+  "bytes": 280,
+  "previous_inline": 107,
+  "transferred_ranges": [
+    [
+      4,
+      40
+    ],
+    [
+      74,
+      84
+    ],
+    [
+      91,
+      98
+    ],
+    [
+      134,
+      137
+    ],
+    [
+      145,
+      147
+    ],
+    [
+      153,
+      156
+    ],
+    [
+      170,
+      173
+    ],
+    [
+      186,
+      193
+    ],
+    [
+      198,
+      202
+    ],
+    [
+      260,
+      266
+    ]
+  ],
+  "inline_bytes": 26,
+  "inline_offsets": [
+    [
+      130,
+      134
+    ],
+    [
+      147,
+      151
+    ],
+    [
+      164,
+      168
+    ],
+    [
+      202,
+      208
+    ],
+    [
+      254,
+      260
+    ],
+    [
+      266,
+      268
+    ]
+  ],
+  "before_source_sha256": "8b8e0d6bd4678f3beca130f16f968281c21c039080c8be6ea967db9af7e83fe4",
+  "source_sha256": "ecc314fa6645db40c2d81e27a73d782695bdbb86e6931107c435a79d41d9f0bb",
+  "ordinary_object_sha256": "cc88380a2277b062fc587bd7a4528560a4b2d73556fd7d5e25d9e13e18042365",
+  "marker_object_sha256": "7c77c283a56a7920543228ccf79c0f3dd5d507612d8fedd9806446c117776ce6",
+  "baseline_marker_sha256": "1eaadd9b58adb46ceeb0640711bd26b381ce86cc97c1d8a4e0264411939427fb",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "palrepl.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "954a97db8b5cddba5999e47d0272aaf654bda934fe986de6032102695f2b2168",
+  "baseline_report_sha256": "b04b12e98239222ba1a1511c8af74e51225a52d5500cf45537c9002ced8dc389",
+  "updated_report_sha256": "1cde6602b813508cfa0361a6abfb67e6f40fc4b34e021ce01440659d8fc0a47a",
+  "publics": [
+    {
+      "symbol": "write_palette_entry_",
+      "offset": 0,
+      "raw_offset": 617943,
+      "bytes": 213,
+      "previous_inline": 93,
+      "inline_bytes": 18,
+      "inline_offsets": [
+        [
+          130,
+          134
+        ],
+        [
+          147,
+          151
+        ],
+        [
+          164,
+          168
+        ],
+        [
+          202,
+          208
+        ]
+      ]
+    },
+    {
+      "symbol": "read_palette_entry_",
+      "offset": 213,
+      "raw_offset": 618156,
+      "bytes": 67,
+      "previous_inline": 14,
+      "inline_bytes": 8,
+      "inline_offsets": [
+        [
+          41,
+          47
+        ],
+        [
+          53,
+          55
+        ]
+      ]
+    }
+  ]
+}

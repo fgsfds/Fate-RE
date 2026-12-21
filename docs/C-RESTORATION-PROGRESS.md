@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+[Palette reads and writes](../src/runtime/replace_graphics_palette.c) now
+use C to split RGB channels, pack DAC requests and build the EGA color
+and index. Watcom generates another 81 instruction bytes. The
+[48 palette checks](../tools/check_palette_bios.py) cover register
+preservation, DAC replies, legacy color searches and unsupported adapters.
+BIOS calls, three 16-bit shifts and the original byte-register operations
+remain inline.
+
 [Hercules setup and text clearing](../src/runtime/set_standard_text_rows.c)
 now use C for the controller arguments, BIOS fields, text page address
 and blank character. Watcom generates another 68 and 41 bytes respectively.
@@ -1258,12 +1266,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 369,731 | 89.169% |
+| Compiler-generated instructions | 369,812 | 89.189% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 17,343 | 4.183% |
+| Inline assembly in C objects | 17,262 | 4.163% |
 | Standalone assembly, tables and alignment | 22,795 | 5.498% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 40,138 | 9.680% |
+| **Known assembly including inline assembly** | 40,057 | 9.661% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

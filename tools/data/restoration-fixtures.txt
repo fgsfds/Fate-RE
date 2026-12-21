@@ -4,6 +4,7 @@ check_move_memory {exe} {build}/rtmemmv.obj | rtmemmv
 check_text_window {exe} {build}/txtout.obj | txtout
 check_text_rows {exe} {build}/txtrows.obj --frame-object {build}/txframe.obj | txtrows txframe
 check_bios_display {exe} {build}/stdrows.obj | stdrows
+check_palette_bios {exe} {build}/palrepl.obj | palrepl
 check_loadtile {exe} {build}/loadart.obj | loadart
 check_video_shutdown {exe} {build}/vidshut.obj | vidshut
 check_permanent_tile {exe} {build}/loadart.obj | loadart

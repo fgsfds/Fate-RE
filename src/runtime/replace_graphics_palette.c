@@ -91,21 +91,25 @@ extern long incoming_palette_value(void);
 #pragma aux incoming_palette_value = value [ebx] modify exact [];
 extern long palette_value_in_ebx(long value);
 #pragma aux palette_value_in_ebx = "" parm [ebx] value [ebx] modify exact [];
-extern long read_dac_color(int service, short index);
-#pragma aux read_dac_color = "push ebp" "int 10h" "pop ebp" "xchg ch,cl" "movzx eax,cx" "shl eax,8" 0x8a 0xc6 parm [eax] [ebx] value [eax] modify exact [eax ebx ecx edx];
+extern unsigned short read_dac_pair(int service, short index);
+#pragma aux read_dac_pair = "push ebp" "int 10h" "pop ebp" "xchg ch,cl" parm [eax] [ebx] value [cx] modify exact [eax ebx ecx edx];
+/* DH still holds red after the BIOS call. Keep the original MOV AL,DH
+ * direction bit since Watcom's assembler selects the other encoding. */
+extern long pack_dac_red(long pair);
+#pragma aux pack_dac_red = 0x8a 0xc6 parm [eax] value [eax] modify exact [eax];
 
 long read_palette_entry(short index)
 {
     long rgb;
     unsigned short adapter;
 
-    rgb = incoming_palette_value();
+    rgb = palette_value_in_ebx(incoming_palette_value());
     adapter = (unsigned short)adapter_class;
     switch (adapter) {
     case 4:
     case 6:
     case 7:
-        rgb = read_dac_color(0x1015, index);
+        rgb = pack_dac_red((long)read_dac_pair(0x1015, index) << 8);
         break;
     case 5:
         rgb = 0;
@@ -114,49 +118,68 @@ long read_palette_entry(short index)
     return palette_value_in_ebx(rgb);
 }
 
-/* The BIOS consumes separate DAC components in SI, DI, and DX. */
-extern unsigned short unpack_palette_components(int index, long packed_rgb);
-#pragma aux unpack_palette_components = "mov ecx,eax" "mov eax,edx" "mov edi,edx" "xor dl,dl" "movzx edx,dx" "mov bx,word ptr [adapter_class]" "sar edx,8" "and edi,0ff0000h" "mov esi,edx" "mov edx,eax" "shr edi,10h" "xor dh,dh" parm [eax] [edx] value [bx] modify exact [eax ebx ecx edx esi edi];
+/* The empty pragmas bind C values to registers without adding instructions.
+ * Keep RGB in EAX for the legacy search and index in ECX across both paths.
+ * DX, SI and DI carry red, green and blue until the BIOS request is known. */
+extern int index_in_ecx(int n);
+#pragma aux index_in_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern unsigned short word_in_bx(unsigned short value);
+#pragma aux word_in_bx = "" parm [bx] value [bx] modify exact [];
+extern unsigned short palette_channels(unsigned short red, unsigned short green, unsigned int blue,
+                                       unsigned short adapter, long original, int index);
+#pragma aux palette_channels = "" parm [dx] [si] [edi] [bx] [eax] [ecx] value [bx] modify exact [eax ebx ecx edx esi edi];
 extern long packed_palette_rgb(void);
 #pragma aux packed_palette_rgb = value [eax] modify exact [];
-extern unsigned short palette_video_mode(void);
-#pragma aux palette_video_mode = "mov bx,word ptr [video_mode]" value [bx] modify exact [ebx];
 extern const unsigned char ega_component_bits[];
 
-extern void set_ecx(unsigned long);
-#pragma aux set_ecx = "" parm [ecx] modify exact [];
-extern unsigned long get_edi(void);
-#pragma aux get_edi = "" value [edi] modify exact [];
-extern void prepare_dac_color(unsigned long);
-#pragma aux prepare_dac_color = "shl esi,8" "shl edx,8" "add edi,esi" "mov ebx,ecx" parm [eax] modify exact [eax ebx ecx edx esi edi];
-extern void prepare_ega_color(short color);
-#pragma aux prepare_ega_color = "mov ebx,eax" "xor edx,edx" "shl ebx,8" parm [ax] modify exact [ebx edx];
-extern void finish_ega_color(unsigned long);
-#pragma aux finish_ega_color = "add ebx,ecx" "xor ecx,ecx" parm [eax] modify exact [ebx ecx];
+extern void dac_pair_to_cx(unsigned pair);
+#pragma aux dac_pair_to_cx = "" parm [ecx] modify exact [];
+extern unsigned dac_pair(void);
+#pragma aux dac_pair = "" value [edi] modify exact [];
+extern unsigned dac_green(void);
+#pragma aux dac_green = "" value [esi] modify exact [];
+extern unsigned dac_red(void);
+#pragma aux dac_red = "" value [edx] modify exact [];
+extern int palette_index(void);
+#pragma aux palette_index = "" value [ecx] modify exact [];
+extern unsigned dac_pair_in_edi(unsigned value);
+#pragma aux dac_pair_in_edi = "" parm [edi] value [edi] modify exact [];
+extern void prepare_dac_color(unsigned red, unsigned green_blue, int index, unsigned service);
+#pragma aux prepare_dac_color = "" parm [edx] [edi] [ebx] [eax] modify exact [eax ebx ecx edx esi edi];
+
+extern unsigned ega_color_word(short color);
+#pragma aux ega_color_word = "" parm [ax] value [eax] modify exact [];
+extern unsigned color_in_bx(unsigned word);
+#pragma aux color_in_bx = "" parm [ebx] value [ebx] modify exact [];
+extern void prepare_ega_color(unsigned service, unsigned packed, unsigned dx, unsigned cx);
+#pragma aux prepare_ega_color = "" parm [eax] [ebx] [edx] [ecx] modify exact [eax ebx];
+
 extern void write_bios_palette(void);
 #pragma aux write_bios_palette = "push bp" "int 10h" "pop bp" modify exact [eax ebx ecx edx];
 
-/* The EGA lookup leaves the green contribution in AX while BX accumulates it. */
-extern short prior_ega_level(void);
-#pragma aux prior_ega_level = value [ax] modify exact [];
-extern int green_nibble(void);
-#pragma aux green_nibble = "shr si,4" "movzx eax,si" value [eax] modify exact [eax esi];
+/* EGA uses the high nibble of each component. The original shifts only
+ * the low words before the C expressions widen the indices. */
 extern void shift_blue_nibble(void);
 #pragma aux shift_blue_nibble = "shr di,4" modify exact [edi];
-extern int blue_nibble(void);
-#pragma aux blue_nibble = "movzx eax,di" value [eax] modify exact [eax];
 extern void shift_red_nibble(void);
 #pragma aux shift_red_nibble = "shr dx,4" modify exact [edx];
-extern int red_nibble(void);
-#pragma aux red_nibble = "movzx eax,dx" value [eax] modify exact [eax];
-extern short green_component_accumulator(short green);
-#pragma aux green_component_accumulator = "mov ebx,eax" parm [ax] value [bx] modify exact [ebx];
+extern unsigned short green_nibble(void);
+#pragma aux green_nibble = "shr si,4" value [si] modify exact [esi];
+extern unsigned component_index(unsigned i);
+#pragma aux component_index = "" parm [eax] value [eax] modify exact [];
+extern unsigned short blue_nibble(void);
+#pragma aux blue_nibble = "" value [di] modify exact [];
+extern unsigned short red_nibble(void);
+#pragma aux red_nibble = "" value [dx] modify exact [];
+
 void write_palette_entry(int index, long rgb)
 {
     unsigned short adapter, mode;
     short color;
 
-    adapter = unpack_palette_components(index, rgb);
+    adapter = palette_channels(rgb & 255, (unsigned short)(rgb & 0xff00) >> 8,
+                               dac_pair_in_edi((rgb & 0xff0000UL) >> 16),
+                               adapter_class, rgb, index_in_ecx(index));
 
     if (adapter >= 5) {
         if (adapter <= 5)
@@ -168,29 +191,34 @@ void write_palette_entry(int index, long rgb)
     if (adapter != 4)
         goto done;
 dac:
-    prepare_dac_color(0x1010UL);
-    set_ecx(get_edi());
+    /* INT 10h/1010h takes red in DH, green in CH and blue in CL. */
+    prepare_dac_color(dac_red() << 8,
+                      dac_pair_in_edi(dac_pair() + (dac_green() << 8)),
+                      palette_index(), 0x1010UL);
+    dac_pair_to_cx(dac_pair());
     goto bios_write;
 ega:
-    mode = palette_video_mode();
+    mode = word_in_bx(video_mode);
     if (mode == 0xd || mode == 0xe) {
         color = find_legacy_palette_index(packed_palette_rgb());
         if (color > 7)
             color |= 0x10;
     } else {
         unsigned short green, blue, red, color_pair;
-        green = ega_component_bits[green_nibble()];
-        color_pair = green_component_accumulator(green);
+        green = ega_component_bits[component_index(green_nibble())];
+        color_pair = word_in_bx(green);
         shift_blue_nibble();
-        color_pair += prior_ega_level();
-        blue = ega_component_bits[blue_nibble()];
+        color_pair += green;
+        blue = ega_component_bits[component_index(blue_nibble())];
         shift_red_nibble();
         color_pair += blue;
-        red = ega_component_bits[red_nibble()];
+        red = ega_component_bits[component_index(red_nibble())];
         color = (red << 2) + color_pair;
     }
-    prepare_ega_color(color);
-    finish_ega_color(0x1000UL);
+    /* INT 10h/1000h takes the EGA color in BH and the palette index in BL. */
+    prepare_ega_color(0x1000UL,
+                      color_in_bx(color_in_bx(ega_color_word(color)) << 8)
+                      + palette_index(), 0, 0);
 bios_write:
     write_bios_palette();
 done:
