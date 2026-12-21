@@ -1,5 +1,12 @@
 {
   "helpers": {
+    "chainblit": {
+      "bytes": 74,
+      "sha256": "ff0c76d224d6f4aa0f895dea8fd5372cdb839e140a4b5bf304c53dcbe47b60e1",
+      "sites": {
+        "nextpage": ["0x7ec0", "0x7f21", "0x7f84", "0x7fe7"]
+      }
+    },
     "clearbufbyte": {
       "bytes": 61,
       "sha256": "ab76896585e9eace4d3f742f8f91cba3432a5b37d15377fc2a44fc2cbd47e776",
@@ -267,6 +274,15 @@
         "wallmost": ["0x1b227", "0x1b234", "0x1b3bc", "0x1b3c9"]
       }
     },
+    "krecipasm": {
+      "bytes": 55,
+      "sha256": "6e474605a1cfab203e8cb9597f7338ea702b194062e9b120763cb4f9b83f0438",
+      "sites": {
+        "drawsprite": ["0xaded", "0xae63", "0xb1fe"],
+        "grouscan": ["0x1bbcd", "0x1c40b", "0x1c48c", "0x1c58b", "0x1c5f1"],
+        "krecip": ["0x9266"]
+      }
+    },
     "ksgn": {
       "bytes": 8,
       "sha256": "46616a6e7232185c8a7fd54e082d3abad590da6b2295136e77e74449b7403db1",
@@ -286,6 +302,13 @@
         "getzsofslope": ["0x1a8e1"],
         "hitscan": ["0xd7ef", "0xdac5"],
         "ksqrt": ["0x9231"]
+      }
+    },
+    "limitrate": {
+      "bytes": 14,
+      "sha256": "32fcad5338bd65b0b6b0712e5fcb89ec7c2a2d8a72bf12c08fca91a64f99d10c",
+      "sites": {
+        "nextpage": ["0x7e6a", "0x826b", "0x8291"]
       }
     },
     "mulscale10": {
@@ -353,6 +376,7 @@
       "sites": {
         "fillpolygon": ["0x188ff", "0x18962", "0x189cb", "0x189e4"],
         "getzrange": ["0x13127", "0x1313b", "0x13149", "0x1315b", "0x133a4", "0x133b0", "0x133ce", "0x133f9"],
+        "grouscan": ["0x1c227", "0x1c291", "0x1c2fa", "0x1c51f"],
         "hitscan": ["0xe21b", "0xe231", "0xe247", "0xe255", "0xe5e0", "0xe5f2", "0xe606", "0xe628"],
         "makepalookup": ["0x15cf4", "0x15d16", "0x15d35"],
         "prepwall": ["0x3def"],
@@ -511,6 +535,13 @@
       "sha256": "bf64b499c1f7467dd42f6e9b8111e0f52bd1aeea52181adc214402512aa681f2",
       "sites": {
         "getmousevalues": ["0x10c42"]
+      }
+    },
+    "redblueblit": {
+      "bytes": 24,
+      "sha256": "c617957dd460deb1d96dab3ee7b4e771e7191c5217663368a68a56ad44ad2d30",
+      "sites": {
+        "nextpage": ["0x7d26"]
       }
     },
     "setcolor16": {

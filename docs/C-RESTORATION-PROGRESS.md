@@ -3,6 +3,15 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The optional [Watcom 10.0a EGA text function](../src/engine/print_text_16.c)
+supplies 638 compiler bytes and 52 inline bytes. There are 17 port
+instructions, eight two-byte latch reads, eight two-byte pixel writes
+and a three-byte frame release. The [bundled C function](../src/engine/draw_ega_text.c)
+keeps its 551 compiler bytes and 139 inline bytes. It uses volatile C
+accesses for those same 32 pixel bytes. The historical version recovers
+119 other bytes as compiler output, a net gain of 87. The [test](../tools/check_draw_ega_text.py)
+checks both implementations against the same controller model.
+
 [Vertical movement, Z integration and pose](../src/fate/player_vertical_pose.c)
 and [wall use and activation](../src/fate/player_activation_motion.c) cover
 2,573 consecutive bytes before weapon handling. Watcom 10.5 and 10.0a

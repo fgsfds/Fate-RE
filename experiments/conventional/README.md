@@ -167,7 +167,7 @@ typed prototype shortened the ceiling span by nine bytes. The brightness
 loop also needs its shift and byte indexing expressed separately.
 
 Two clean stages produced identical loose objects. The CODE digest was
-`922abd9954f8b582a16b911b01f911eba3334154dee64ffd171f569bb0b5b62d`.
+`6328e0f6112275663995ed13e7d6f0e39ba726dda49babee0bf8ad24870de24c`.
 Missing intervening functions still change branch distances. The original
 public following `transmaskvline2_` also has a 32-byte switch table before
 its entry. Its eight CODE pointers target `initengine_`. Keep them outside

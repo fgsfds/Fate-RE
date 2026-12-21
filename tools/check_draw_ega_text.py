@@ -97,10 +97,10 @@ def model(small, text, x, y, foreground, background, mode):
     return events
 
 
-def check_case(code, tail, small, text, x, y, foreground, background, mode):
+def check_case(code, tail, small, text, x, y, foreground, background, mode, *, start=ENTRY):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
-    machine.mem_write(ENTRY, code)
+    machine.mem_write(start, code)
     machine.mem_write(TAIL, tail)
     machine.mem_write(TEXT - 4, b'left' + text + b'\0edge')
     machine.mem_write(DATA['textfont'], FONTS[0])
@@ -143,7 +143,7 @@ def check_case(code, tail, small, text, x, y, foreground, background, mode):
         machine.reg_write(reg, value & 0xffffffff)
     machine.reg_write(UC_X86_REG_ESP, STACK)
     machine.mem_write(STACK, pack('<IIi', STOP, TEXT, small))
-    machine.emu_start(ENTRY, STOP, count=24000)
+    machine.emu_start(start, STOP, count=24000)
 
     expected_events = model(small, text, x, y, foreground, background, mode)
     assert events == expected_events
@@ -157,6 +157,38 @@ def check_case(code, tail, small, text, x, y, foreground, background, mode):
     assert machine.reg_read(UC_X86_REG_EIP) == STOP
     assert machine.reg_read(UC_X86_REG_ESP) == STACK + 12
     assert [machine.reg_read(reg) for reg in SAVED] == [0x123400 + i for i in range(len(SAVED))]
+
+
+def check_ega_fields(body, data, pointers, calls, start, loaded):
+    bias = DS if loaded else 0
+    assert len(body) == LEAVES[SYMBOL][1] and not pointers
+    assert data == {0x3f: bias + DATA_OFFSETS['_smalltextfont'],
+                    0x53: bias + DATA_OFFSETS['_textfont'],
+                    0x90: bias + DATA_OFFSETS['_pow2char']}
+    assert calls == {0x2ae: TAIL}
+    assert body[-8:-4] == bytes.fromhex('83 c4 2c e9')
+    assert start + len(body) + int.from_bytes(body[-4:], 'little', signed=True) == TAIL
+
+
+def check_generated(module, blob):
+    check_ega_fields(*module.bind(blob), ENTRY, False)
+
+
+def check_linked(module, blob, executable):
+    memory = image(executable)
+    tail = memory[TAIL:TAIL + 6]
+    assert tail == bytes.fromhex('5d 5f 5e c2 08 00')
+    for start in (ENTRY, 0x330000):
+        fields = module.bind(blob, base=start, loaded=True)
+        check_ega_fields(*fields, start, True)
+        body = fields[0]
+        if start == ENTRY:
+            assert body == memory[ENTRY:ENTRY + len(body)]
+        for case in CASES:
+            try:
+                check_case(body, tail, *case, start=start)
+            except AssertionError as error:
+                raise AssertionError(f'10.0a EGA text at {start:#x} failed for {case}') from error
 
 
 def check(executable, obj):

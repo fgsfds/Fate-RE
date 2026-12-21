@@ -31,6 +31,8 @@ REVIEWED_COUNTS = {
     ('copybufbyte', 'completemirror'): (3, 2),   # Two early paths and a later linear-only variant.
     ('copybufreverse', 'completemirror'): (3, 2),
     ('fillscreen16', 'clear2dscreen'): (3, 1),  # One shared tail for all three sizes.
+    ('mulscale16', 'grouscan'): (6, 4),  # The original uses two shifts before the view scaling revision.
+    ('redblueblit', 'nextpage'): (2, 1),  # One call in each mutually exclusive stereo path.
     ('mulscale14', 'draw2dgrid'): (11, 6),  # Five calls in mutually exclusive alternatives.
 }
 
@@ -51,20 +53,20 @@ def witness(header):
     # The first copy is the earlier arithmetic ABI and pre-March byte copy.
     source = header.decode('ascii').replace('\r', '')
     declarations = {}
-    for m in re.finditer(r'^#pragma aux (\w+) =\\\n(.*?)(?=\n\n)', source, re.M | re.S):
+    for m in re.finditer(r'^#pragma aux (\w+) = *\\\n(.*?)(?=\n\n)', source, re.M | re.S):
         name = m[1]
         if re.fullmatch(r'([dt]?mulscale|divscale)\d*|clearbufbyte|copybufbyte|copybufreverse|'
-                        r'qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
+                        r'chainblit|redblueblit|limitrate|qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
                         r'drawpixel16|fillscreen16|swap(char2?|short|long)|readmousexy', name):
             declarations.setdefault(name, m.group().rstrip('\\'))
     fragments = []
     for name, pragma in declarations.items():
         parameters = re.search(r'parm (?:nomemory )?((?:\[\w+\])+)', pragma)
-        if not parameters:
+        if not parameters and name != 'limitrate':
             raise ValueError('Check parameters for ' + name)
-        n = parameters[1].count('[')
+        n = parameters[1].count('[') if parameters else 0
         args = [f'a{i}' for i in range(n)]
-        params = ', '.join('long ' + a for a in args)
+        params = ', '.join('long ' + a for a in args) or 'void'
         returns = name.startswith(('mul', 'dmul', 'tmul', 'div', 'klabs', 'ksgn'))
         kind, op = ('long', 'return ') if returns else ('void', '')
         fragments.append(f'extern {kind} {name}({params});\n{pragma};\n'
@@ -168,15 +170,15 @@ def engine_calls(source, name):
     return calls(early_scan(source, name) if name in EARLY_SCANS else source, name)
 
 
-RELOCATED = ('setgotpic', 'nsqrtasm', 'ksqrtasm')
+RELOCATED = ('setgotpic', 'nsqrtasm', 'ksqrtasm', 'krecipasm')
 
 
 def relocated_witness(source):
     from mark_watcom_aux import instrument
     pieces = ['extern unsigned char walock[], gotpic[], pow2char[];',
-              'extern unsigned short sqrtable[];', 'extern long fpuasm;']
+              'extern unsigned short sqrtable[];', 'extern long fpuasm, reciptable[];']
     for name, arg, result, op in (('setgotpic', 'short', 'void', ''), ('nsqrtasm', 'long', 'long', 'return '),
-                                  ('ksqrtasm', 'long', 'long', 'return ')):
+                                  ('ksqrtasm', 'long', 'long', 'return '), ('krecipasm', 'long', 'long', 'return ')):
         # The first nsqrtasm is the original x87 version.
         start = source.index('#pragma aux ' + name + ' =')
         pragma = source[start:source.index('\n\n', start)].rstrip('\\')
@@ -185,7 +187,7 @@ def relocated_witness(source):
     normal = '\n'.join(pieces)+'\n'
     marked, count = instrument(normal)
     if count != len(RELOCATED):
-        raise ValueError('Expected three engine helpers')
+        raise ValueError('Unexpected engine helper count')
     return normal, marked
 
 
@@ -267,7 +269,7 @@ def relocated_sites(source, engine, obj, rekit):
             raise ValueError('Incorrect witness fixup signature for ' + name)
         sites = {}
         hits = row['candidates'] + row['scope_changes']
-        if len(hits) != {'setgotpic': 10, 'nsqrtasm': 8, 'ksqrtasm': 9}[name]:
+        if len(hits) != {'setgotpic': 10, 'nsqrtasm': 8, 'ksqrtasm': 9, 'krecipasm': 9}[name]:
             raise ValueError('Incomplete helper site list for ' + name)
         for hit in hits:
             if 'local_references' in hit:
@@ -312,7 +314,7 @@ def generate(directory, obj, rekit=None):
     if len(code) != SIZE:
         raise ValueError('Wrong engine CODE extent')
     helpers = compile_helpers(header)
-    if len(helpers) != 148 or len(set(helpers.values())) != len(helpers):
+    if len(helpers) != 151 or len(set(helpers.values())) != len(helpers):
         raise ValueError('Ambiguous or incomplete helper set')
     sites = match_sites(helpers, code, publics, fixups)
     table = {}
@@ -465,7 +467,7 @@ if __name__ == '__main__':
     if args.rekit is None:
         for name in RELOCATED:
             del expected['helpers'][name]
-        print('SKIPPED: supply --rekit to verify the three relocated helpers')
+        print('SKIPPED: supply --rekit to verify the relocated helpers')
     if result != expected:
         raise ValueError('Historical helper evidence differs from the reviewed ledger')
     print(f'PASS: {len(result["helpers"])} historical Build helpers')

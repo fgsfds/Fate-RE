@@ -2688,6 +2688,7 @@ FUNCTION_ADDRESSES.update({
     'insertsprite_': 0x508b8,
     'finish_load_map_': 0x4918a,
     'finish_screen_text_': 0x4918a,
+    'draw_ega_text_': LEAVES['draw_ega_text_'][0] - 0x25600,
     'finish_ega_text_': 0x4918a,
     'split_ega_row_start_': 0x55f7e,
     'split_ega_row_check_': 0x560a3,

@@ -25,8 +25,9 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <!-- code-attribution:end -->
 
 The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
-also matches the demo. It compiles twenty-seven complete functions in
-twenty-four units, including [opaque and masked walls](src/engine/wall_columns.c),
+also matches the demo. It compiles twenty-eight complete functions in
+twenty-five units, including [opaque and masked walls](src/engine/wall_columns.c),
+[planar text](src/engine/print_text_16.c),
 [packet reception](src/fate/receive_packets.c),
 [frame presentation](src/engine/nextpage.c),
 [ray tracing](src/engine/hitscan.c), [tagged object search](src/engine/neartag.c),
@@ -37,7 +38,7 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 10.665% known assembly, including 4.722% inline.
+The historical build has 10.644% known assembly, including 4.701% inline.
 The percentages above describe the bundled build.
 
 The `assembly` branch preserves the earlier assembly reconstruction.

@@ -61,6 +61,18 @@ class HistoricalModules(unittest.TestCase):
         self.assertEqual((module.raw - 0x25600, module.instructions, module.prefix), (0x2d51a, 3097, 0))
         self.assertEqual(len(set(module.data)), len(module.data))
 
+    def test_ega_text_keeps_the_external_wall_return(self):
+        from restoration_registry import fixtures
+        module = alt.ega_text()
+        self.assertIn(module, alt.MODULES)
+        self.assertEqual((module.raw, module.instructions, module.prefix), (0x7b42c, 690, 0))
+        self.assertEqual(module.regions, ((0, 690, 'draw_ega_text_'),))
+        self.assertEqual(module.replaces, ('egatext.obj',))
+        self.assertEqual(module.data, ('_smalltextfont', '_textfont', '_pow2char'))
+        self.assertEqual(module.calls, ('finish_ega_text_',))
+        watch = next(f.objects for f in fixtures() if f.script == module.fixture)
+        self.assertIn('egatext', watch)
+
     def test_whole_packet_reader(self):
         from restoration_registry import fixtures
         module = alt.packet_reader()

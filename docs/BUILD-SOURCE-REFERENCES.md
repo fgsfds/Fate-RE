@@ -54,23 +54,23 @@ python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.O
 
 The [audit](../tools/build_inline_evidence.py) verifies all three inputs and
 compiles ordinary and marked probes with Watcom 10.5. The first pass
-tests 148 definitions from `PRAGMAS.H`. It keeps complete expansions of at
+tests 151 definitions from `PRAGMAS.H`. It keeps complete expansions of at
 least six bytes, rejects relocated operands and public boundary crossings,
 and checks longer sequences first. The 27-byte VGA fill starts with the
 same instructions as setting the color. Only the full fill is counted there.
 
 Use matching-decomp 2.5.157 or later with Capstone for the second pass.
-It compiles the three relocated helpers from `ENGINE.C`. The plugin compares
+It compiles the four relocated helpers from `ENGINE.C`. The plugin compares
 their complete instruction bytes and named OMF fixups in the pinned object.
 It reports the local square-root table separately. The audit checks both
 references in each root helper against four independent BSS symbols. Without `--rekit` the
-command explicitly skips these three helpers. The regular build only reads
+command explicitly skips these four helpers. The regular build only reads
 the reviewed ledger.
 
 Each expansion needs a named call in the historical source function.
 For `ceilscan`, `florscan` and `grouscan` the audit selects the early
 short-sector declarations and their pre-March 1996 paths. It rejects
-unreviewed revision guards. `REVIEWED_COUNTS` records eight other count
+unreviewed revision guards. `REVIEWED_COUNTS` records ten other count
 differences. Four functions have additional paths using `clearbufbyte`.
 Three fill sizes share one tail in `clear2dscreen`. Five of the eleven
 `mulscale14` calls in `draw2dgrid` belong to mutually exclusive source
@@ -80,14 +80,39 @@ third call in the released source belongs to the later linear-only path.
 The early `getcliplines` square root corresponds to the unique clip
 radius expression now inside `clipmove`.
 
-There are 477 expansions of 63 helpers covering 7,532 bytes. The latest
-13 sites comprise nine `ksqrtasm` expansions and the four mirror copies.
+There are 498 expansions of 67 helpers covering 8,413 bytes.
+Nine 55-byte `krecipasm` expansions contain the x87 conversion and
+reciprocal table lookup. One occurs in `krecip`, three in `drawsprite`
+and five in `grouscan`. The slope scan also has four `mulscale16`
+expansions. Two other source calls scale by the reciprocal viewing range,
+where the earlier object simply shifts sine and cosine left four places.
+In `nextpage`, four `chainblit`, three `limitrate` and one `redblueblit`
+expansions cover 362 bytes. Lines 3909 and 4045 select mutually exclusive
+stereo paths. The earlier object contains one red and blue copy.
+The 881 new bytes document provenance. Their C or assembly classification
+still depends on the compiler output of each build.
 At `cb45e624` the previous 464 expansions of 61 helpers covered 6,977
 bytes. Those ranges included 4,513 assembly bytes in the bundled build and 5,171
 in the optional build. Of the 1,373 bytes added by the scan and relocation
 checks, 760 are assembly in the bundled build and 1,012 in the optional build.
 Existing C keeps its credit in both. The planner preserves only the measured
 assembly in these ranges.
+
+### Planar text
+
+[Planar text](../src/engine/print_text_16.c) adapts `printext16` from
+`ENGINE.C` lines 8422–8511. The entry in the pinned `ENGINE.OBJ` is
+at CODE+0x12622. Its two font addresses and mask lookup have fixups at
++0x3f, +0x53 and +0x90. The backing memory for the eight masks includes
+the following byte. The aligned case reads index eight before branching.
+
+With Watcom 10.0a the separate load of `name[z]` followed by `z++`
+reproduces the original instruction order. Combining them into a
+postincrement lengthens this version by 14 bytes. The old-style port
+and pixel declarations preserve the integer promotions in `PRAGMAS.H`.
+The compiler generates the frame, both loops, masks and address arithmetic.
+The standalone unit releases 44 local bytes explicitly before the transfer
+to `wallscan_`. The original object shares that epilogue at `wallscan_`+3076.
 
 ### Slope heights
 

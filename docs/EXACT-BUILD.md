@@ -254,6 +254,15 @@ run the linked helper and its shared six-byte return with the caller
 at 0x51fc1 and again at 0x330000. Use `python tools/restore.py context neartag_`
 to inspect the five bundled objects and the historical alternative.
 
+The twenty-fifth module builds [planar EGA text](../src/engine/print_text_16.c).
+It covers all 690 bytes with three DATA fields and one external jump
+to the six-byte return in `wallscan_`. The [controller tests](../tools/check_draw_ega_text.py)
+run 44 cases each at 0x55e2c and 0x330000. They check both font sizes,
+all eight horizontal alignments, transparent and opaque backgrounds,
+port events, latch reads, video writes, saved registers and stack cleanup.
+The bundled [compiler-specific version](../src/engine/draw_ega_text.c)
+remains in the default build.
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

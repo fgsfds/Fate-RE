@@ -384,6 +384,12 @@ def packet_reader():
     return Module(unit, 'receive_packets_', 916, 0, data, 'check_game_receive_packets', calls)
 
 
+def ega_text():
+    return Module(Unit('engine/print_text_16', 'ega100'), 'draw_ega_text_', 690, 0,
+                  ('_smalltextfont', '_textfont', '_pow2char'), 'check_draw_ega_text',
+                  ('finish_ega_text_',), marker_name='egamark')
+
+
 def wall_columns():
     data = (
         '_bufplce', '_chainplace', '_chainstat', '_frameplace', '_globalhoriz', '_globalpal',
@@ -423,6 +429,7 @@ MODULES = (
     wall_push(),
     packet_reader(),
     wall_columns(),
+    ega_text(),
 )
 
 

@@ -190,11 +190,17 @@ ceilscan (long x1, long x2, long sectnum)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (63, 477, 7532))
-        for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8), ('ksqrtasm', 47, 9)):
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (67, 498, 8413))
+        counts = {k: len(v) for k, v in doc['helpers']['krecipasm']['sites'].items()}
+        self.assertEqual(counts, {'grouscan': 5, 'drawsprite': 3, 'krecip': 1})
+        for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8),
+                                  ('ksqrtasm', 47, 9), ('krecipasm', 55, 9)):
             row = doc['helpers'][name]
             self.assertEqual((row['bytes'], sum(map(len, row['sites'].values()))), (size, count))
         for symbol in ('ceilscan', 'florscan'):
             sizes = [e['bytes'] for e in doc['helpers'].values() for _ in e['sites'].get(symbol, ())]
             self.assertEqual((len(sizes), sum(sizes)), (9, 188))
+        for name, size, count in (('chainblit', 74, 4), ('limitrate', 14, 3), ('redblueblit', 24, 1)):
+            row = doc['helpers'][name]
+            self.assertEqual((row['bytes'], len(row['sites']['nextpage'])), (size, count))
         self.assertEqual(sites.count(61), 20)
