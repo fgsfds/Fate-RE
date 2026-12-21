@@ -1163,22 +1163,8 @@ LEAVES.update(zip(SPRITE_PATH_BOARDS[15:], SPRITE_PATH_VARIANTS))
 FUNCTION_ADDRESSES.update({name: LEAVES[name][0] - 0x25600 for name in SPRITE_PATH_BOARDS})
 FUNCTION_ADDRESSES['resolve_route_sectors_'] = 0x1d727
 FUNCTION_ADDRESSES['route_find_actor_sprite_'] = 0x1d7f6
-LEAVES.update({
-    'route_find_actor_sprite_': (0x42df6, 77),
-    'route_read_bounds_': (0x42e43, 126),
-    'route_check_bounds_index_': (0x42ec1, 16),
-    'route_read_zone_route_': (0x42f3d, 118),
-    'route_cross_zone_': (0x42fb3, 201),
-    'route_move_to_zone_exit_': (0x4307c, 96),
-    'route_choose_actor_target_': (0x42ed1, 108),
-    'route_select_target_tail_': (0x430dc, 12),
-})
+LEAVES['route_find_actor_sprite_'] = (0x42df6, 754)
 FUNCTION_ADDRESSES.update({
-    'route_read_bounds_': 0x1d843,
-    'route_check_bounds_index_': 0x1d8c1,
-    'finish_actor_route_': 0x1dae1,
-    'route_move_to_zone_exit_': 0x1da7c,
-    'route_select_target_tail_': 0x1dadc,
     'select_sprite_path_target_': 0x19c7d,
     'format_route_error_': 0x601f3,
     'report_route_error_': 0x26a03,

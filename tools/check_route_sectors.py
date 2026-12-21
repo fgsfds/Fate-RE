@@ -15,10 +15,16 @@ from le_fixups import read_le_fixups
 from verify_c_leaf import (
     DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
 )
-from verify_c_suite import ROUTE_BOUNDS_ENTRIES, ROUTE_CROSSING_ENTRIES, ROUTE_PATH_ENTRIES
 
 START = FUNCTION_ADDRESSES['resolve_route_sectors_']
-STOP = FUNCTION_ADDRESSES['route_find_actor_sprite_']
+TAIL = 'route_find_actor_sprite_'
+STOP = FUNCTION_ADDRESSES[TAIL]
+# Internal points for isolated emulator checks. The compiler now emits one
+# continuation, so none of these points require a symbol or a placement.
+CHOOSE = STOP + 219
+CROSS = CHOOSE + 108
+EXIT = CROSS + 319
+RESTORE = STOP + LEAVES[TAIL][1] - 7
 FORMAT = FUNCTION_ADDRESSES['format_route_error_']
 REPORT = FUNCTION_ADDRESSES['report_route_error_']
 UPDATE = FUNCTION_ADDRESSES['updatesector_']
@@ -91,7 +97,7 @@ def zone_selection(code, actor, destination, bounds, expected, *, scripted=False
     emulator.mem_write(DATA_OFFSETS['_route_zone_bounds'], pack('<I', WAYPOINTS))
     emulator.mem_write(DATA_OFFSETS['_route_last_zone'], pack('<h', len(bounds) - 1))
     emulator.mem_write(WAYPOINTS, b''.join(pack('<iiii', *row) for row in bounds))
-    end = FUNCTION_ADDRESSES['finish_actor_route_'] if scripted else STOP + len(code)
+    end = RESTORE if scripted else CHOOSE
     emulator.emu_start(STOP, end, count=1000)
     assert emulator.reg_read(UC_X86_REG_EIP) == end
     assert emulator.reg_read(UC_X86_REG_ESP) == STACK
@@ -103,16 +109,13 @@ def zone_selection(code, actor, destination, bounds, expected, *, scripted=False
         assert emulator.mem_read(STACK + 0x38, 1) == b'\x19'
 
 
-def zone_crossing(code, x, y, expected):
-    entry = LEAVES['route_read_zone_route_'][0] - 0x25600
-    exit_route = FUNCTION_ADDRESSES['route_move_to_zone_exit_']
-    restore = FUNCTION_ADDRESSES['finish_actor_route_']
+def zone_crossing(code, x, y, expected, *, point_index=0):
     abs_long = FUNCTION_ADDRESSES['absolute_long_']
     change_sector = FUNCTION_ADDRESSES['changespritesect_']
     emulator = Uc(UC_ARCH_X86, UC_MODE_32)
     emulator.mem_map(0, 0x300000)
     emulator.mem_map(STACK - 0x1000, 0x2000)
-    emulator.mem_write(entry, code)
+    emulator.mem_write(STOP, code)
     for routine in (abs_long, change_sector):
         emulator.mem_write(routine, b'\xc3')
     emulator.reg_write(UC_X86_REG_ESP, STACK)
@@ -124,19 +127,25 @@ def zone_crossing(code, x, y, expected):
     data = DATA_OFFSETS
     route_table = WAYPOINTS + 0x400
     emulator.mem_write(data['_route_zone_routes'], pack('<I', route_table))
-    emulator.mem_write(route_table + 3, bytes((1, 2, 1)))
+    emulator.mem_write(route_table + 3, bytes((1, 2, point_index + 1)))
     emulator.mem_write(data['_route_last_zone'], pack('<h', 1))
-    for zone, point in enumerate(((400, 500), (1000, 1100))):
-        waypoints = WAYPOINTS + zone * 32
-        sectors = SECTORS + zone * 32
-        emulator.mem_write(waypoints, pack('<ii', *point))
-        emulator.mem_write(sectors, pack('<h', 7))
-        emulator.mem_write(data['_route_records'] + zone * 22, pack('<II', waypoints, sectors))
+    # The destination's point list has stride eight but its sectors have
+    # stride two. Index zero alone would accept both an incorrect scale
+    # and a lookup that ignored the point index entirely.
+    destinations = ((1000, 1100, 7, 8000), (-290, 340, 19, 1200), (1750, -910, 23, 4000))
+    dest_x, dest_y, dest_sector, floor = destinations[point_index]
+    emulator.mem_write(WAYPOINTS, pack('<ii', 400, 500))
+    emulator.mem_write(SECTORS, pack('<h', 3))
+    emulator.mem_write(data['_route_records'], pack('<II', WAYPOINTS, SECTORS))
+    emulator.mem_write(data['_route_records'] + 22, pack('<II', WAYPOINTS + 32, SECTORS + 32))
+    for index, (px, py, sector, height) in enumerate(destinations):
+        emulator.mem_write(WAYPOINTS + 32 + index * 8, pack('<ii', px, py))
+        emulator.mem_write(SECTORS + 32 + index * 2, pack('<h', sector))
+        emulator.mem_write(data['_route_sector_floor_z'] + sector * 40, pack('<i', height))
     sprite = 3 * 44
     emulator.mem_write(data['_route_sprite_x'] + sprite, pack('<iii', x, y, 780))
     emulator.mem_write(data['_route_sprite_sector'] + sprite, pack('<h', 3))
-    for index, floor in ((3, 4000), (7, 8000)):
-        emulator.mem_write(data['_route_sector_floor_z'] + index * 40, pack('<i', floor))
+    emulator.mem_write(data['_route_sector_floor_z'] + 3 * 40, pack('<i', 4000))
     cache = data['_actor_route_cache'] + 2 * 8
     emulator.mem_write(cache, pack('<ii', 23, 25))
     changes = []
@@ -151,26 +160,23 @@ def zone_crossing(code, x, y, expected):
 
     emulator.hook_add(UC_HOOK_CODE, get_absolute, begin=abs_long, end=abs_long)
     emulator.hook_add(UC_HOOK_CODE, set_sector, begin=change_sector, end=change_sector)
-    end = restore if expected else exit_route
-    emulator.emu_start(entry, end, count=500)
+    end = RESTORE if expected else EXIT
+    emulator.emu_start(CROSS, end, count=500)
     assert emulator.reg_read(UC_X86_REG_EIP) == end
     assert emulator.reg_read(UC_X86_REG_ESP) == STACK
-    assert changes == ([(3, 7)] if expected else [])
-    expected_position = (1000, 1100, 4780) if expected else (x, y, 780)
+    assert changes == ([(3, dest_sector)] if expected else [])
+    expected_position = (dest_x, dest_y, 780 + floor - 4000) if expected else (x, y, 780)
     assert unpack_from('<iii', emulator.mem_read(data['_route_sprite_x'] + sprite, 12)) == expected_position
     assert unpack_from('<ii', emulator.mem_read(cache, 8)) == ((-1, 25) if expected else (23, 25))
 
 
-def path_arguments(same_zone, exit_path, *, same):
-    same_entry = LEAVES['route_choose_actor_target_'][0] - 0x25600
-    exit_entry = FUNCTION_ADDRESSES['route_move_to_zone_exit_']
+def path_arguments(code, *, same):
     select = FUNCTION_ADDRESSES['select_sprite_path_target_']
     return_address = 0x22000
     emulator = Uc(UC_ARCH_X86, UC_MODE_32)
     emulator.mem_map(0, 0x110000)
     emulator.mem_map(STACK - 0x1000, 0x2000)
-    emulator.mem_write(same_entry, same_zone)
-    emulator.mem_write(exit_entry, exit_path)
+    emulator.mem_write(STOP, code)
     emulator.mem_write(select, bytes((0xc2, 36, 0)))
     emulator.reg_write(UC_X86_REG_ESP, STACK)
     slots = (
@@ -190,7 +196,7 @@ def path_arguments(same_zone, exit_path, *, same):
                          unpack_from('<9i', cpu.mem_read(cpu.reg_read(UC_X86_REG_ESP) + 4, 36))))
 
     emulator.hook_add(UC_HOOK_CODE, record_args, begin=select, end=select)
-    emulator.emu_start(same_entry if same else exit_entry, return_address, count=150)
+    emulator.emu_start(CHOOSE if same else EXIT, return_address, count=150)
     expected = (-1 if same else 6, WAYPOINTS, SECTORS, SECTORS + 512, 8, 440, 380,
                 19, DATA_OFFSETS['_actor_route_cache'] + 16)
     assert captured == [((3, 32, 92, 8), expected)]
@@ -201,27 +207,14 @@ def path_arguments(same_zone, exit_path, *, same):
     )
 
 
-def bind_blocks(executable, obj, symbols):
-
-    original, restored = bytearray(), bytearray()
-    pointers = read_le_fixups(executable)['pointers']
-    sites = 0
-    start = LEAVES[symbols[0]][0] - 0x25600
-    for symbol in symbols:
-        raw, size = LEAVES[symbol]
-        entry = raw - 0x25600
-        assert entry == start + len(original)
-        expected = executable[raw:raw + size]
-        code, bindings = bind_leaf_details(
-            obj, symbol, DATA_OFFSETS, address=entry, functions=FUNCTION_ADDRESSES,
-        )
-        assert code == expected, symbol
-        verify_leaf_relocations(code, bindings, pointers, entry)
-        original.extend(expected)
-        restored.extend(code)
-        sites += len(bindings)
-
-    return bytes(original), bytes(restored), sites
+def bind_tail(executable, obj):
+    raw, size = LEAVES[TAIL]
+    assert raw == STOP + 0x25600
+    expected = executable[raw:raw + size]
+    code, bindings = bind_leaf_details(obj, TAIL, DATA_OFFSETS, address=STOP, functions=FUNCTION_ADDRESSES)
+    assert code == expected
+    verify_leaf_relocations(code, bindings, read_le_fixups(executable)['pointers'], STOP)
+    return expected, code, len(bindings)
 
 
 def run_route(code, *, cached, scripted):
@@ -289,20 +282,16 @@ def run_route(code, *, cached, scripted):
 def check_frame(executable, tail_obj, prefix_obj):
     """Compare LE relocation with OMF binding across the two compiler inputs."""
     raw = routes.BASE + 0x25600
-    size = routes.SIZE + 754
+    size = routes.SIZE + LEAVES[TAIL][1]
     original = bytearray(executable[raw:raw + size])
     pointers = read_le_fixups(executable)['pointers']
     for address, value in pointers.between(routes.BASE, routes.BASE + size):
         pack_into('<I', original, address - routes.BASE, value)
     loaded, *_ = routes.bind(prefix_obj, loaded=True)
     values = {key: offset + 0x80000 for key, offset in DATA_OFFSETS.items()}
-    symbols = ROUTE_BOUNDS_ENTRIES + ROUTE_PATH_ENTRIES + ROUTE_CROSSING_ENTRIES
-    reconstructed = bytearray(loaded)
-    for symbol in sorted(symbols, key=LEAVES.get):
-        assert raw + len(reconstructed) == LEAVES[symbol][0]
-        code, _ = bind_leaf_details(tail_obj, symbol, values, address=routes.BASE + len(reconstructed),
-                                    functions=FUNCTION_ADDRESSES)
-        reconstructed.extend(code)
+    assert routes.BASE + len(loaded) == STOP
+    tail, _ = bind_leaf_details(tail_obj, TAIL, values, address=STOP, functions=FUNCTION_ADDRESSES)
+    reconstructed = loaded + tail
     assert reconstructed == original
     for code in (bytes(original), bytes(reconstructed)):
         for cached in (False, True):
@@ -326,29 +315,49 @@ def check(executable, obj, prefix_obj):
         assert calls == [(i, 1) for i in range(51)]
         assert logs == [(DATA_OFFSETS['_route_missing_terminator'], 0)]
         assert output == [tuple(range(1, 52)) + (-3,)]
-    old_bounds, new_bounds, bounds_sites = bind_blocks(executable, obj, ROUTE_BOUNDS_ENTRIES)
+    old_tail, new_tail, tail_sites = bind_tail(executable, obj)
     bounds = [(10, 10, 0, 0), (7, 7, 20, 20)]
-    for body in (old_bounds, new_bounds):
+    low, high = -(1 << 31), (1 << 31) - 1
+    wide = [(high, -9, low, 9)]
+    for body in (old_tail, new_tail):
         zone_selection(body, (1, 1), (15, 15), bounds, (0, 1))
         zone_selection(body, (8, 8), (10, 10), bounds, (1, 1))
         zone_selection(body, (-1, 0), (2, -1), bounds, (-1, -1))
         zone_selection(body, (1, 1), (15, 15), bounds, (-1, -1), scripted=True)
-    old_crossing, new_crossing, crossing_sites = bind_blocks(executable, obj, ROUTE_CROSSING_ENTRIES)
-    for body in (old_crossing, new_crossing):
+        zone_selection(body, (low, 0), (high, 0), wide, (0, 0))
+        zone_selection(body, (-2, high), (2, low), [(-2, high, 2, low)], (0, 0))
+        zone_selection(body, (-7, 8), (-7, 7), [(-7, 8, -7, 8)], (0, -1))
+        zone_selection(body, (3, 4), (4, 3), [], (-1, -1))
         zone_crossing(body, 145, 755, True)
         zone_crossing(body, 144, 500, False)
         zone_crossing(body, 400, 756, False)
-    old_same, new_same, same_sites = bind_blocks(executable, obj, ('route_choose_actor_target_',))
-    old_exit, new_exit, exit_sites = bind_blocks(
-        executable, obj, ('route_move_to_zone_exit_', 'route_select_target_tail_'),
-    )
-    for same_body, exit_body in ((old_same, old_exit), (new_same, new_exit)):
-        path_arguments(same_body, exit_body, same=True)
-        path_arguments(same_body, exit_body, same=False)
+        zone_crossing(body, 400, 500, True, point_index=1)
+        zone_crossing(body, 655, 245, True, point_index=2)
+        path_arguments(body, same=True)
+        path_arguments(body, same=False)
+    # Check that unsigned bounds and incorrect X/sector strides cannot pass.
+    for offset, address, wrong in (
+        (0x62, b'\x7d', 0x73),
+        (CROSS - STOP + 0xb5, b'\x8b\x34\xdf', 0x9f),
+        (CROSS - STOP + 0xc5, b'\x66\x8b\x04\x50', 0x10),
+    ):
+        altered = bytearray(new_tail)
+        assert altered[offset:offset + len(address)] == address
+        altered[offset + len(address) - 1] = wrong
+        try:
+            if offset < CHOOSE - STOP:
+                zone_selection(bytes(altered), (low, 0), (high, 0), wide, (0, 0))
+            else:
+                zone_crossing(bytes(altered), 400, 500, True, point_index=1)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError(f'Route mutation at {offset:#x} escaped')
     check_frame(executable, obj, prefix_obj)
-    size = len(original) + len(old_bounds) + len(old_crossing) + len(old_same) + len(old_exit)
-    print(f'PASS: {size} exact bytes, {sites + bounds_sites + crossing_sites + same_sites + exit_sites} LE relocations, '
-          '12 isolated cases and 4 complete routing calls on both original and restored code')
+    size = len(original) + len(old_tail)
+    print(f'PASS: {size} exact bytes, {sites + tail_sites} LE relocations, '
+          '18 isolated cases and 4 complete routing calls on both original and restored code, '
+          '3 rejected mutations')
 
 
 def main():

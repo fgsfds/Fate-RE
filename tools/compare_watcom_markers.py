@@ -26,7 +26,6 @@ FIXED_SHORT_BRANCHES = {
                             23: bytes.fromhex('73 13'), 28: bytes.fromhex('73 07')},
     # The signed wrapper tail-transfers to the adjacent unsigned entry.
     'i32_to_float_': {2: bytes.fromhex('79 d1')},
-    'route_cross_zone_': {199: b'\xeb\x65'},
     'env_scan_strings_': {19: b'\x74\x13'},
     'env_allocate_and_copy_': {43: b'\x74\x54', 64: b'\x74\x1a'},
     'env_finish_vector_': {35: b'\xeb\x07'},

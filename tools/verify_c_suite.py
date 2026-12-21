@@ -202,21 +202,7 @@ PAN_ENTRIES = (
     'pan_ceiling_y_normal_',
 )
 OBJECT_NAMES.update(dict.fromkeys(PAN_ENTRIES, 'sectpan'))
-ROUTE_BOUNDS_ENTRIES = (
-    'route_find_actor_sprite_',
-    'route_read_bounds_',
-    'route_check_bounds_index_',
-)
-ROUTE_CROSSING_ENTRIES = ('route_read_zone_route_', 'route_cross_zone_')
-ROUTE_PATH_ENTRIES = (
-    'route_move_to_zone_exit_',
-    'route_choose_actor_target_',
-    'route_select_target_tail_',
-)
-# The conditional exit to the next zone is now compiler-generated. Verify
-# every continuation at its final offset, including the fall-through edges.
-ROUTE_ENTRIES = tuple(sorted(ROUTE_BOUNDS_ENTRIES + ROUTE_CROSSING_ENTRIES + ROUTE_PATH_ENTRIES,
-                             key=lambda name: LEAVES[name][0]))
+ROUTE_ENTRIES = ('route_find_actor_sprite_',)
 OBJECT_NAMES.update(dict.fromkeys(ROUTE_ENTRIES, 'routesec'))
 OBJECT_NAMES.update(dict.fromkeys(('ceilscan_', 'florscan_'), 'planes'))
 OBJECT_NAMES['prepwall_'] = 'prepwall'
