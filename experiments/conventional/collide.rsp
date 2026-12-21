@@ -1,0 +1,9 @@
+system dos4g
+name collide.exe
+option verbose
+option map=collide.map
+file mvhost.obj
+file returns.obj
+file keepret.obj
+library movement.lib
+library collide.lib

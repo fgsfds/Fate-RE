@@ -475,6 +475,24 @@ gave a 39-byte caller with a unique placement under the same checks.
 Two clean links agreed. Final storage layout, object order and startup
 for the complete demo remain open.
 
+## Movement and collision queries
+
+The [collision trial](../experiments/conventional/README.md#linked-movement-and-collision-queries)
+links 15 engine functions from two source-built libraries. Watcom 10.0a
+compiled the complete hitscan unit, including both intersection helpers.
+WLINK pulled all seven collision members to satisfy the movement unit.
+Their map order differs from the physical archive order. The 7,780-byte
+movement unit still places `getzrange` directly after `getcliplines`.
+The demo has intervening functions, so the final jump to the shared
+`clipmove` exit has a different displacement.
+
+The link adds 15,359 distinct CODE bytes to WLINK coverage after excluding
+the 823-byte slope module. Of these bytes, 7,780 from movement and 225
+from `clipinsideboxline` already had WLIB coverage. The net WMAKE gain is
+7,354 bytes. Neither the test state nor the three temporary exit labels
+receive credit. Recover their real owners and preserve function order
+before using this layout for the full image.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

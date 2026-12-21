@@ -1,5 +1,5 @@
 """Post-link checks shared by the WMAKE subsystem archives."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import PureWindowsPath
 import re
@@ -14,9 +14,10 @@ class Archive:
     name: str
     units: dict  # physical order, with CODE size, public count, two binding counts and demo address
     crt: tuple
-    support: dict  # loose object, CODE size and address
+    support: dict  # loose object or single-member archive, CODE size and address
     coverage: tuple  # supported placements, public names and referenced names
     experimental: tuple = ()  # no exact-build counterpart
+    control_paths: dict = field(default_factory=dict)  # overrides relative to controls
 
 
 LEGACY = '8241274ed4fd62f81b1524025cf0207245690241a340ba7388624145518a3eca'
@@ -50,7 +51,9 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
             host, = data['matches']
             pos, = host['placements']
             require(pos['wlink']['supported'] and (host['segment']['size'], pos['address']) == expected,
-                    f'{name} link harness placement')
+                    f'{name} support placement')
+            if name.endswith('.lib') and check_bindings:
+                check_bindings(PureWindowsPath(host['member']['name']).stem.lower(), pos, False)
     positions = {}
     for match in info['inputs'][0]['matches']:
         member = match['member']
@@ -74,7 +77,7 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
                 f'{unit} archive publics')
         compare_code(rekit, obj, lib, '--actual-member', str(member['ordinal']))
         if controls and unit not in trial.experimental:
-            control = controls / obj.name
+            control = controls / trial.control_paths.get(unit, obj.name)
             check = report(rekit, 'omf-layout', control, '--segment', 'CODE')['layout']
             require(check == layout, f'{unit} exact build layout')
             compare_code(rekit, obj, control)

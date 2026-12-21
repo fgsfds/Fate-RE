@@ -11,6 +11,8 @@ fourteen complete game objects in demo order. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
 [defaults target](#linked-board-and-sequence-initializers) links the board
 actor and object sequence initializers. The
+[collision target](#linked-movement-and-collision-queries) links movement,
+height queries and collision detection from two archives. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -248,6 +250,49 @@ unit. The split object must refer to `clipmove_return_`. The optional
 `--historical <ENGINE.OBJ>` comparison checks the same return owner,
 offset and instructions in the original object. Intervening functions
 still affect the distance of the jump. This experiment stops at WLIB.
+
+### Linked movement and collision queries
+
+The `collide` target links `movement.lib` and seven more whole objects from
+`collide.lib`. Use the 10.5 WMAKE, WLIB and WASM tools with the 10.0a DOS
+compiler, linker, DOS/4G stub and runtime. All eight engine members use
+`/4r /s /or /bt=dos`. The compiler builds the full [hitscan unit](../../src/engine/hitscan.c)
+without the masks-only definition used by the default 10.5 build.
+
+```powershell
+$old = 'C:\WATCOM100A'
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target collide -Watcom100a $old
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target collide -Watcom100a $old
+python experiments/conventional/check_collide.py $a $rekit --repeat $b --reference work/reference.exe
+```
+
+Pass `--controls <exact-build-dir>` to also compare all loose objects.
+Build the optional 10.0a profile there first for `wat100a/hit100.obj`.
+The [verifier](check_collide.py) checks the movement unit against its
+split controls, including the shared return described above. It locates
+the other seven members independently in the demo and the trial.
+
+| Member | CODE bytes | DATA references | Relative branches |
+| --- | ---: | ---: | ---: |
+| `moveunit` | 7,780 | 162 | 29 |
+| `raytrace` | 520 | 5 | 0 |
+| `keepaway` | 167 | 4 | 1 |
+| `inside` | 189 | 6 | 0 |
+| `slphgt` | 823 | 33 | 5 |
+| `hit100` | 6,413 | 58 | 6 |
+| `clipadd` | 65 | 7 | 0 |
+| `clipline` | 225 | 0 | 0 |
+| **Total** | **16,182** | **275** | **41** |
+
+The [caller](mvhost.c) provides 23 state symbols. [Two slope exits](returns.asm)
+and [one keepaway exit](keepret.asm) stand in for returns in `inside`,
+`drawline256` and `ceilscan`. WLINK resolves every call and jump through
+the two libraries and these support objects. WLINK generated 325 LE
+relocation sites across the complete trial. The two executables have SHA-256
+`87c7c3097217052e4a64be48c587fcb894e8f89c44b2b80cb1ac840628427369`.
+All eight WLIB members differed only in their timestamps between trials.
+The first 10,832 bytes match the demo. Final object order, shared exit
+ownership and placement of game state remain open.
 
 ### Watcom 10.0a walls and EGA text
 

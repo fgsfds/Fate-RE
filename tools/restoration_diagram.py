@@ -3,7 +3,8 @@ from html import escape
 
 
 # Distinct demo CODE bytes added by each trial. The three baseline link
-# orders count once. The slope trial reuses the baseline slphgt object.
+# orders count once. Slopes and collision reuse the baseline slphgt
+# object. Collision also links clipline from the shared returns trial.
 # See experiments/conventional/README.md for the verification commands.
 LINKED = (
     ('Interpolation and engine primitives', 1226),
@@ -12,10 +13,10 @@ LINKED = (
     ('Slope renderer', 4303 - 823),
     ('PCM mixer', 10408),
     ('Board actors and object sequences', 32303 + 18114),
+    ('Movement and collision queries', 16182 - 823),
 )
 ARCHIVED = (
-    ('Shared engine returns', 15718),
-    ('Movement and height queries', 7780),
+    ('Shared engine returns', 15718 - 225),
     ('Walls and EGA text', 6909),
     ('Startup and gameplay', 4497),
 )
@@ -125,8 +126,10 @@ def trial_details(total):
         *rows,
         '',
         'Each demo byte counts once. The three interpolation link orders use the same',
-        'objects. The slope renderer reuses the 823-byte height query module from',
-        'the first trial. The counts exclude test callers, support code and runtime',
+        'objects. The slope renderer and collision trial reuse the 823-byte',
+        'height query module from the first trial. The 225 bytes of',
+        '`clipinsideboxline` count under collision once linked. The counts',
+        'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
         'for the commands and verification results.',
         '',

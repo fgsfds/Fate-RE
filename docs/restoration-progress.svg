@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 512" width="960" height="512"
      role="img" aria-labelledby="title desc">
   <title id="title">Fate-RE source restoration and conventional build coverage</title>
-  <desc id="desc">Of 414,639 CODE bytes, C generated 370,665 instruction bytes. Assembly accounts for 39,204 bytes, including 16,409 inline and 10,282 precompiled. Compiler tables and alignment use 4,770 bytes. 0 bytes remain unclassified. WMAKE trials cover 108,964 bytes, including 74,060 linked by WLINK.</desc>
+  <desc id="desc">Of 414,639 CODE bytes, C generated 370,665 instruction bytes. Assembly accounts for 39,204 bytes, including 16,409 inline and 10,282 precompiled. Compiler tables and alignment use 4,770 bytes. 0 bytes remain unclassified. WMAKE trials cover 116,318 bytes, including 89,419 linked by WLINK.</desc>
   <rect width="960" height="512" rx="16" fill="#101b2b"/>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="36" y="45" fill="#f4f8fc" font-size="26" font-weight="700">Source restoration</text>
@@ -35,15 +35,15 @@
     <text x="36" y="407" fill="#75bdff" font-size="18" font-weight="700">WMAKE</text>
     <text x="152" y="407" fill="#b1c1d3" font-size="17" font-weight="400">10 trials</text>
     <rect x="243.00" y="395" width="426.00" height="10" fill="#304056"/>
-    <rect x="243.00" y="395" width="111.95" height="10" fill="#75bdff"/>
-    <text x="804" y="407" fill="#f4f8fc" font-size="18" font-weight="400" text-anchor="end">108,964 B</text>
-    <text x="924" y="407" fill="#75bdff" font-size="18" font-weight="700" text-anchor="end">26.279%</text>
+    <rect x="243.00" y="395" width="119.51" height="10" fill="#75bdff"/>
+    <text x="804" y="407" fill="#f4f8fc" font-size="18" font-weight="400" text-anchor="end">116,318 B</text>
+    <text x="924" y="407" fill="#75bdff" font-size="18" font-weight="700" text-anchor="end">28.053%</text>
     <text x="36" y="447" fill="#67e5c2" font-size="18" font-weight="700">WLINK</text>
-    <text x="152" y="447" fill="#b1c1d3" font-size="17" font-weight="400">6 trials</text>
+    <text x="152" y="447" fill="#b1c1d3" font-size="17" font-weight="400">7 trials</text>
     <rect x="243.00" y="435" width="426.00" height="10" fill="#304056"/>
-    <rect x="243.00" y="435" width="76.09" height="10" fill="#67e5c2"/>
-    <text x="804" y="447" fill="#f4f8fc" font-size="18" font-weight="400" text-anchor="end">74,060 B</text>
-    <text x="924" y="447" fill="#67e5c2" font-size="18" font-weight="700" text-anchor="end">17.861%</text>
+    <rect x="243.00" y="435" width="91.87" height="10" fill="#67e5c2"/>
+    <text x="804" y="447" fill="#f4f8fc" font-size="18" font-weight="400" text-anchor="end">89,419 B</text>
+    <text x="924" y="447" fill="#67e5c2" font-size="18" font-weight="700" text-anchor="end">21.566%</text>
     <text x="36" y="489" fill="#b1c1d3" font-size="16" font-weight="400">WMAKE coverage includes the WLINK trials. The full demo still uses the custom packer.</text>
   </g>
 </svg>

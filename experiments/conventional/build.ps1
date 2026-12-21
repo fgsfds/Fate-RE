@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'collide')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -13,11 +13,11 @@ $unit = switch ($Target) {
     'movement' { 'moveunit' }
 }
 $archiveOnly = $unit -or $Target -eq 'gamecore'
-if ($Target -in 'walls', 'editor' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
+if ($Target -in 'walls', 'editor', 'collide' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement, editor, palette, slopes and gamecore targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'collide' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement, editor, palette, slopes, gamecore and collide targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -45,10 +45,10 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'slopes' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'slopes', 'collide' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
-        !($Target -eq 'slopes' -and $path -eq 'binw/wasm.exe')) { continue }
+        !($Target -in 'slopes', 'collide' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -224,13 +224,29 @@ if ($Target -eq 'gamecore') {
         'experiments/conventional/gamecore.lst' = 'gamecore.lst'
     }
 }
-if ($Target -eq 'movement') {
+if ($Target -in 'movement', 'collide') {
     $sources = @{
         'src/engine/bgeom.h' = 'bgeom.h'
         'src/engine/bsprite.h' = 'bsprite.h'
         'src/engine/clip_lines.c' = 'cliplins.c'
         'src/engine/vertical_range.c' = 'zrange.c'
         'experiments/conventional/moveunit.c' = 'moveunit.c'
+    }
+}
+if ($Target -eq 'collide') {
+    $sources += @{
+        'src/engine/slpsqrt.h' = 'slpsqrt.h'
+        'src/engine/slope_height.c' = 'slphgt.c'
+        'src/engine/raytrace.c' = 'raytrace.c'
+        'src/engine/keepaway.c' = 'keepaway.c'
+        'src/engine/clipadd.c' = 'clipadd.c'
+        'src/engine/hitscan.c' = 'hit100.c'
+        'src/engine/inside.c' = 'inside.c'
+        'src/engine/clipinsideboxline.c' = 'clipline.c'
+        'experiments/conventional/mvhost.c' = 'mvhost.c'
+        'experiments/conventional/returns.asm' = 'returns.asm'
+        'experiments/conventional/keepret.asm' = 'keepret.asm'
+        'experiments/conventional/collide.rsp' = 'collide.rsp'
     }
 }
 if ($Target -eq 'walls') {
@@ -246,9 +262,10 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'collide'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if (($archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults') -and $item -ne 'makefile') { continue }
+    if ($isolated -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -296,7 +313,7 @@ function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
         throw "$Name.obj prerequisites differ from its staged sources"
     }
 }
-if ($archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults') {
+if ($isolated) {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
     if ($Target -eq 'palette') {
         foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
@@ -308,6 +325,10 @@ if ($archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults
         }
     } elseif ($Target -eq 'pcm') {
         foreach ($object in 'pcminput', 'pcmaudio', 'pcmhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'collide') {
+        foreach ($object in 'moveunit', 'slphgt', 'raytrace', 'keepaway', 'clipadd', 'hit100', 'inside', 'clipline', 'mvhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'slopes') {
@@ -416,6 +437,9 @@ $required = switch ($Target) {
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'gamecore' { 'gamecore.lib'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
+    'collide' { 'collide.exe', 'collide.map', 'collide.lib', 'movement.lib', 'mvhost.obj', 'moveunit.obj',
+                'returns.obj', 'keepret.obj', 'slphgt.obj', 'raytrace.obj', 'keepaway.obj', 'clipadd.obj',
+                'hit100.obj', 'inside.obj', 'clipline.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
 foreach ($name in $required) {

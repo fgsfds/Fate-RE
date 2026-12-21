@@ -34,8 +34,8 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 108,964 distinct CODE bytes (26.279%).
-WLINK placed 74,060 of those bytes (17.861% of demo CODE)
+WMAKE built 116,318 distinct CODE bytes (28.053%).
+WLINK placed 89,419 of those bytes (21.566% of demo CODE)
 in isolated DOS/4G executables with native LE relocations. The other
 trials stop at source-built WLIB archives.
 
@@ -47,14 +47,16 @@ trials stop at source-built WLIB archives.
 | Slope renderer | WLINK | 3,480 |
 | PCM mixer | WLINK | 10,408 |
 | Board actors and object sequences | WLINK | 50,417 |
-| Shared engine returns | WLIB | 15,718 |
-| Movement and height queries | WLIB | 7,780 |
+| Movement and collision queries | WLINK | 15,359 |
+| Shared engine returns | WLIB | 15,493 |
 | Walls and EGA text | WLIB | 6,909 |
 | Startup and gameplay | WLIB | 4,497 |
 
 Each demo byte counts once. The three interpolation link orders use the same
-objects. The slope renderer reuses the 823-byte height query module from
-the first trial. The counts exclude test callers, support code and runtime
+objects. The slope renderer and collision trial reuse the 823-byte
+height query module from the first trial. The 225 bytes of
+`clipinsideboxline` count under collision once linked. The counts
+exclude test callers, temporary return stubs and runtime
 libraries. See the [build experiments](experiments/conventional/README.md)
 for the commands and verification results.
 

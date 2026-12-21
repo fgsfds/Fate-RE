@@ -140,6 +140,26 @@ editor.lib : editunit.obj
 editor.exe : edhost.obj editor.lib editor.rsp
     $(LD) @editor.rsp
 
+# The collision trial uses the 10.0a compiler for all engine sources.
+# Movement stays in its own archive to preserve the shared compiler return.
+collide : collide.exe .SYMBOLIC
+
+hit100.obj : hit100.c bgeom.h bsprite.h
+inside.obj : inside.c
+clipline.obj : clipline.c
+clipadd.obj : clipadd.c
+keepaway.obj : keepaway.c
+raytrace.obj : raytrace.c
+
+mvhost.obj : mvhost.c bgeom.h bsprite.h
+    $(CC) mvhost.c $(HOSTFLAGS) /fo=$@
+
+collide.lib : slphgt.obj raytrace.obj keepaway.obj clipadd.obj hit100.obj inside.obj clipline.obj
+    $(AR) collide.lib /n /b +slphgt.obj +raytrace.obj +keepaway.obj +clipadd.obj +hit100.obj +inside.obj +clipline.obj
+
+collide.exe : mvhost.obj returns.obj keepret.obj movement.lib collide.lib collide.rsp
+    $(LD) @collide.rsp
+
 movement : movement.lib .SYMBOLIC
 
 moveunit.obj : moveunit.c bgeom.h bsprite.h cliplins.c zrange.c

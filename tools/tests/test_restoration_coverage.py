@@ -66,16 +66,20 @@ class CoverageRendering(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Invalid standalone transfer evidence'):
                 restoration_coverage.read_attribution_audit()
 
-    def test_trial_coverage_counts_shared_slope_code_once(self):
+    def test_trial_coverage_counts_shared_modules_once(self):
         compiled, linked = scope_bytes()
-        self.assertEqual(linked, 1226 + 6593 + 1936 + 4303 + 10408 + 32303 + 18114 - 823)
-        self.assertEqual(compiled - linked, 15718 + 7780 + 6909 + 4497)
+        other_links = 1226 + 6593 + 1936 + 4303 + 10408 + 32303 + 18114 - 823
+        collision = 7780 + 520 + 167 + 189 + 823 + 6413 + 65 + 225
+        self.assertEqual(linked, other_links + collision - 823)
+        self.assertEqual(compiled - linked, 15718 - 225 + 6909 + 4497)
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('26.279%).\nWLINK placed', details)
-        self.assertIn('17.861% of demo CODE', details)
+        self.assertIn('28.053%).\nWLINK placed', details)
+        self.assertIn('21.566% of demo CODE', details)
         self.assertIn('| Board actors and object sequences | WLINK | 50,417 |', details)
+        self.assertIn('| Movement and collision queries | WLINK | 15,359 |', details)
+        self.assertIn('| Shared engine returns | WLIB | 15,493 |', details)
 
     def test_library_selections_require_disjoint_assembly_ownership(self):
         assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]
