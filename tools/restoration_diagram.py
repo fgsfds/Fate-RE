@@ -14,6 +14,7 @@ LINKED = (
     ('PCM mixer', 10408),
     ('Board actors and object sequences', 32303 + 18114),
     ('Movement and collision queries', 16182 - 823),
+    ('Board path initializers', 13259),
 )
 ARCHIVED = (
     ('Shared engine returns', 15718 - 225),

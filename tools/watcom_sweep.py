@@ -38,6 +38,8 @@ def configure(command):
                          help='Report rejected sources separately in research batches and still exit 1')
     command.add_argument('--patience', type=int, default=32, help='Consecutive repeated outputs before stopping, 0 disables')
     command.add_argument('--control', type=Path, help='Compare complete OMF CODE against this control object')
+    command.add_argument('--all-code', action='store_true',
+                         help='Group all CODE segments for per-function output such as /zm')
     command.add_argument('--include-bss', action='store_true',
                          help='Group by CODE and uninitialized storage layout, including for --control')
     command.add_argument('--symbol', help='Whole function public for a pinned executable comparison')
@@ -149,12 +151,16 @@ def compile_chunk(build, jobs, kit, *, trials=None):
         return rejected
 
 
-def group_signature(signature, include_bss):
-    if not include_bss:
+def group_signature(signature, include_bss, all_code=False):
+    if not (include_bss or all_code):
         return signature
-    if 'include_bss' not in inspect.signature(signature).parameters:
-        raise ValueError('--include-bss requires matching-decomp 2.5.161 or newer')
-    return partial(signature, include_bss=True)
+    options = {}
+    for key, enabled, version in (('include_bss', include_bss, '2.5.161'), ('all_code', all_code, '2.5.197')):
+        if enabled:
+            if key not in inspect.signature(signature).parameters:
+                raise ValueError(f'--{key.replace("_", "-")} requires matching-decomp {version} or newer')
+            options[key] = True
+    return partial(signature, **options)
 
 
 def comparison(args, signature):
@@ -167,6 +173,8 @@ def comparison(args, signature):
         control = signature(raw)
         field = 'same_code_and_bss' if args.include_bss else 'same_code_scope'
         return dict(control_sha256=sha256(raw).hexdigest()), lambda blob, key: {field: key == control}
+    if getattr(args, 'all_code', False):
+        raise ValueError('--all-code accepts an object control, not a single reference range')
     if (args.control or any(x is None for x in fields) or not args.symbol or args.size <= 0
             or not 0x35600 <= args.raw_offset < args.raw_offset + args.size <= 0x35600 + 414639):
         raise ValueError('Use --control alone or --reference --symbol --raw-offset --size for a whole CODE unit')
@@ -283,8 +291,8 @@ def run(args):
         raise ValueError('Use matching-decomp 2.5.45 or newer with omf-groups')
     sys.path.insert(0, str(root.parent))
     from probe_groups import omf_signature, OutputGroups
-    signature = group_signature(omf_signature, args.include_bss)
-    scope = 'CODE+BSS' if args.include_bss else 'CODE'
+    signature = group_signature(omf_signature, args.include_bss, args.all_code)
+    scope = ('all CODE' if args.all_code else 'CODE') + ('+BSS' if args.include_bss else '')
     if args.keep_going:
         try:
             from dos_results import watcom_trials
@@ -301,7 +309,7 @@ def run(args):
     args.build.mkdir(exist_ok=True, parents=True)
     state = dict(kind='watcom-sweep', status='pending', production_qualified=False, target=target,
                  sources=sum(map(len, sources.values())), distinct_inputs=len(sources), source_paths=sources,
-                 flags=args.flags, include_bss=args.include_bss,
+                 flags=args.flags, include_bss=args.include_bss, all_code=args.all_code,
                  chunk=args.chunk, patience=args.patience, keep_going=args.keep_going, profiles=[])
     rb.write_json(report, state)
     for kit in compiler_kits(args):

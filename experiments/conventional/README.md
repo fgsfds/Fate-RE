@@ -13,6 +13,8 @@ fourteen complete game objects in demo order. The
 actor and object sequence initializers. The
 [collision target](#linked-movement-and-collision-queries) links movement,
 height queries and collision detection from two archives. The
+[paths target](#linked-board-paths) links all 25 board paths and their
+navigation data. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -638,3 +640,34 @@ boundaries. Both executables have SHA-256
 `17e96dbabc6e4fa023a4aab4d1d67723aa9ded39a4571599757e53de02bb6bdb`.
 The strict archive comparison found only two WLIB timestamp differences.
 The [verifier](check_defaults.py) reports those differences separately.
+
+## Linked board paths
+
+The `paths` target compiles all 25 board initializers in
+[one C unit](../../src/fate/sprite_path_initializers.c) with
+`/4r /s /zm /bt=dos`. WLIB packs its object and the
+[56,008-byte navigation table](../../src/fate/sprite_navigation_data.c).
+The [test caller](pathhost.c) supplies the writable sector workspace.
+WLINK places the entries in demo order with no return stubs or post-link
+changes. WMAKE reads [the linker response](paths.rsp) after the archive
+and caller are up to date.
+
+Build two fresh stages. Verification uses matching-decomp 2.5.197 or newer.
+The reference and exact build objects are optional inputs to the checker.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths
+python experiments/conventional/check_paths.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
+```
+
+Both stages reproduced the same three objects and 91,017-byte executable
+with SHA-256 `6d197d73b2e5d8ecbcea5eb2f55229193adbce0f69f6089ca41e6b2abff4a67d`.
+Only the WLIB member timestamps and their checksums differed. The linker
+generated 916 LE records for 915 sites across 18 pages in two objects.
+The verifier checks every segment against its map entry, each absolute
+pointer against the correct table or workspace, and the data member
+against the linked image. With both optional inputs it also compares
+all 25 independent objects, their ordered fixups, and the demo placements.
+The [behavior test](../../tools/check_sprite_path_initializers.py) checks all
+263 route records separately.

@@ -181,6 +181,10 @@ python $rekit omf-groups work/previous-objects --segment CODE --summary
   public at offset zero and verifies LE sites, classes and targets when the
   length matches. By default the OMF control compares CODE only. Neither
   comparison qualifies production or proves source quality.
+- With matching-decomp 2.5.197 or later, use `--all-code` for Watcom
+  `/zm` sweeps. The group key keeps each nonempty CODE segment, its
+  publics and its ordered fixups. Use `--control` for another whole
+  object. Verify LE placements separately with the WLINK map.
 - With matching-decomp 2.5.161 or later, add `--include-bss` when testing
   uninitialized storage. This separates objects with identical CODE but
   different BSS segments or public offsets. With `--control` the report

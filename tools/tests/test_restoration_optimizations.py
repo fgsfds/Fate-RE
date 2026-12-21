@@ -214,6 +214,8 @@ class Sweeps(unittest.TestCase):
         sweep.configure(parser)
         base = ['input.c', '--rekit', 'rekit.py']
         kit = Path('pinned')
+        self.assertFalse(parser.parse_args(base).all_code)
+        self.assertTrue(parser.parse_args(base + ['--all-code']).all_code)
         self.assertFalse(parser.parse_args(base).include_bss)
         self.assertTrue(parser.parse_args(base + ['--include-bss']).include_bss)
         for flags, expected in (([], (None,)), (['--watcom100a', str(kit)], (kit, None)),
@@ -221,6 +223,18 @@ class Sweeps(unittest.TestCase):
             self.assertEqual(sweep.compiler_kits(parser.parse_args(base + flags)), expected)
         with self.assertRaises(argparse.ArgumentError):
             parser.parse_args(base + ['--watcom100a', 'old', '--watcom100a-only', 'other'])
+
+    def test_multiple_code_segments_require_compatible_evidence(self):
+        def sign(blob, *, include_bss=False, all_code=False):
+            return blob, all_code, include_bss
+
+        self.assertEqual(sweep.group_signature(sign, True, True)(b'AB'), (b'AB', True, True))
+        with self.assertRaisesRegex(ValueError, '2.5.197'):
+            sweep.group_signature(lambda blob: blob, False, True)
+        args = SimpleNamespace(all_code=True, reference='test.exe', symbol='probe_',
+                               raw_offset=0x35600, size=32, control=None)
+        with self.assertRaisesRegex(ValueError, 'object control'):
+            sweep.comparison(args, sign)
 
     def test_control_uses_the_selected_scope_for_both_objects(self):
         def sign(blob, *, include_bss=False):

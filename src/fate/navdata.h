@@ -4,6 +4,15 @@
 #pragma pack(push, 1)
 
 typedef struct {
+    unsigned char *waypoints;
+    unsigned char *sector_workspace;
+    unsigned char *next_hops;
+    short width;
+    long ceiling_trace;
+    long floor_trace;
+} RouteRecord;
+
+typedef struct {
     long zone_bounds[36];
     unsigned char zone_transitions[243];
     long zone_01_waypoints[22];
@@ -308,6 +317,8 @@ struct BoardNavigationLayouts {
     NavigationBoard25 board_25;
 };
 #pragma pack(pop)
+
+typedef char RouteRecordSize[sizeof(RouteRecord) == 22 ? 1 : -1];
 
 typedef char BoardNavigationDataSize[sizeof(struct BoardNavigationLayouts) == 56008 ? 1 : -1];
 

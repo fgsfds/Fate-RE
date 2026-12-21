@@ -1,0 +1,6 @@
+system dos4g
+name paths.exe
+option verbose
+option map=paths.map
+file pathhost.obj
+library paths.lib

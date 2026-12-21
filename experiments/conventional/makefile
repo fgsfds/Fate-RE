@@ -58,6 +58,23 @@ gamecore.lib : startgrp.obj levrest.obj levsave.obj proxupd.obj sprseq.obj &
                blast.obj event.obj reclook.obj spawn.obj gamecore.lst
     $(AR) gamecore.lib /n /b @gamecore.lst
 
+paths : paths.exe .SYMBOLIC
+
+# Keep each board entry intact without coalescing common instruction tails.
+brdpath.obj : brdpath.c navdata.h
+    $(CC) brdpath.c /4r /s /zm /bt=dos /fo=$@
+
+navdata.obj : navdata.c navdata.h
+
+pathhost.obj : pathhost.c navdata.h
+    $(CC) pathhost.c $(HOSTFLAGS) /fo=$@
+
+paths.lib : brdpath.obj navdata.obj
+    $(AR) paths.lib /n /b +navdata.obj +brdpath.obj
+
+paths.exe : pathhost.obj paths.lib paths.rsp
+    $(LD) @paths.rsp
+
 defaults : defaults.exe .SYMBOLIC
 
 actinit.obj : actinit.c boardini.h

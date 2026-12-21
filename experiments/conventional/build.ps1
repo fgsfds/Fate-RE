@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'collide')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'paths', 'collide')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -184,6 +184,15 @@ if ($Target -eq 'slopes') {
         'experiments/conventional/slopes.rsp' = 'slopes.rsp'
     }
 }
+if ($Target -eq 'paths') {
+    $sources = @{
+        'src/fate/sprite_path_initializers.c' = 'brdpath.c'
+        'src/fate/sprite_navigation_data.c' = 'navdata.c'
+        'src/fate/navdata.h' = 'navdata.h'
+        'experiments/conventional/pathhost.c' = 'pathhost.c'
+        'experiments/conventional/paths.rsp' = 'paths.rsp'
+    }
+}
 if ($Target -eq 'defaults') {
     $sources = @{
         'src/fate/initialize_board_actors.c' = 'actinit.c'
@@ -263,7 +272,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'collide'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'collide'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -318,6 +327,10 @@ if ($isolated) {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
     if ($Target -eq 'palette') {
         foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'paths') {
+        foreach ($object in 'brdpath', 'navdata', 'pathhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'defaults') {
@@ -434,6 +447,7 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
+    'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib', 'inithost.obj', 'actinit.obj', 'initseq.obj' }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'gamecore' { 'gamecore.lib'; $objects }

@@ -493,6 +493,27 @@ from `clipinsideboxline` already had WLIB coverage. The net WMAKE gain is
 receive credit. Recover their real owners and preserve function order
 before using this layout for the full image.
 
+## Board route initializers
+
+The 25 [board initializers](../src/fate/sprite_path_initializers.c) form
+a contiguous 13,259-byte group. A single 10.5 compilation with
+`/4r /s /bt=dos` shared common tails and shrank the group to 12,812 bytes.
+Adding `/ot` preserved each function body but inserted 124 bytes of
+alignment instructions. With `/zm`, WCC386 emitted a separate nonempty
+CODE segment for each board. The first trial put board 25 first.
+Reversing the C definitions gave WLINK the desired order from 1 to 25.
+The exact build still selects each board separately for comparison.
+
+The [paths trial](../experiments/conventional/README.md#linked-board-paths)
+places the group at `0x1006d` instead of the demo's `0x19fbf`. All 839
+absolute references resolve to the navigation data or the writable sector
+array. Repeated literal sequences alone admit 161 possible placements
+in the trial. The WLINK map confirms exactly one per board. Verification
+against the demo checks the named function addresses and both data bases.
+The caller, runtime, workspace and 56,008 initialized data bytes receive
+no CODE credit. This trial establishes the layout of this group with
+Watcom 10.5. The original build's compiler switches remain unknown.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,
