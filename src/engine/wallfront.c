@@ -1,12 +1,7 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 
-/* The renderer reads x, y and the next wall from each 32-byte record. */
-typedef struct {
-    long x, y;
-    short point2;
-    unsigned char reserved[22];
-} Wall;
-extern Wall wall[];
+#include "bgeom.h"
+
 extern short scan_wall_index[];
 extern long camera_x, camera_y;
 
@@ -16,6 +11,7 @@ extern long dmulscale2(long a, long b, long c, long d);
     "add eax, esi" "adc edx, ebx" "shrd eax, edx, 2" \
     parm nomemory [eax] [ebx] [esi] [edi] modify exact [eax ebx edx esi] value [eax];
 
+#ifndef FATE_ENGINE_UNIT
 /* Drop locals and use the register restore tail shared with ceilings. */
 extern void finish_wallfront(int result);
 extern void ceiling_sprite_restore_registers(void);
@@ -36,15 +32,21 @@ void wallfront(void)
     save_wallfront_registers();
 }
 
+#endif
+
 /* BUILD performs these coordinate differences modulo 2^32. */
 #define WALL_DELTA(a, b) ((long)((unsigned long)(a) - (unsigned long)(b)))
 
+#ifdef FATE_ENGINE_UNIT
+long wallfront(long l1, long l2)
+#else
 void wallfront_geometry(int l1, int l2);
 #pragma aux wallfront_geometry aborts;
 
 void wallfront_geometry(int l1, int l2)
+#endif
 {
-    const Wall *endpoint;
+    const walltype *endpoint;
     long x11, y11, x21, y21, x12, y12, x22, y22;
     long dx, dy, first, second;
     int result;
@@ -105,5 +107,9 @@ collinear:
     result = -2;
 
 done:
+#ifdef FATE_ENGINE_UNIT
+    return result;
+#else
     finish_wallfront(result);
+#endif
 }

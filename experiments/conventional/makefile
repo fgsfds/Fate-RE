@@ -125,7 +125,7 @@ walls.lib : wallunit.obj
     $(AR) walls.lib /n /b +wallunit.obj
 
 engunit.obj : engunit.c bgeom.h dmul14.h scale4.h bufbyte.h &
-             planes.c transcol.c loadart.c clipline.c scrncap.c maskdraw.c &
+             walfrnt.c planes.c transcol.c loadart.c clipline.c scrncap.c maskdraw.c &
              ceilspr.c ceilscan.c ceilhl.c rotpoint.c &
              palinit.c setbrigh.c fillpoly.c tilecopy.c pushmove.c
 

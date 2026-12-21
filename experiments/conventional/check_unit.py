@@ -13,6 +13,7 @@ from verify import CRT, DEMO, report, require
 
 
 GROUPS = {
+    'walfrnt': ('wallfront_',),
     'planes': ('ceilscan_', 'florscan_'),
     'transcol': ('transmaskvline_', 'transmaskvline2_'),
     'loadart': ('loadtile_', 'allocatepermanenttile_', 'load_art_files_'),
@@ -28,8 +29,8 @@ GROUPS = {
     'fillpoly': ('fillpolygon_',),
 }
 
-CODE_SHA = '2c234472960ef9c68bd47a0b008c5ec798e1e77b8ff66991b5fff1b66106a97d'
-FIXUPS_SHA = '255917cc81d2e50e4bcd0f938f9645408a20059e4938c509989054758c14189d'
+CODE_SHA = 'a26dd5de3625be4540b99d6fdccd7bcb64ea12a8cdb0c5afb6dc37eb79d6cf38'
+FIXUPS_SHA = 'd9ce6d29b13f62092a68b818747d3b3f05a0ec6d8f1322d31a54b57ad3e1e5bd'
 ENGINE_SHA = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
 RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfastcolorlookup_',
            'draw_ega_text_': 'printext16_'}
@@ -49,7 +50,7 @@ class Trial:
     fixups_sha: str
 
 
-NATIVE = Trial('engunit', 'native.lib', GROUPS, 15186, 907, 108, 22, 16, CODE_SHA, FIXUPS_SHA)
+NATIVE = Trial('engunit', 'native.lib', GROUPS, 15718, 917, 108, 23, 17, CODE_SHA, FIXUPS_SHA)
 MOVEMENT = Trial('moveunit', 'movement.lib',
                  {'cliplins': ('clipmove_', 'getcliplines_'), 'zrange': ('getzrange_',)},
                  7780, 162, 29, 2, 1,
@@ -85,13 +86,20 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
     for unit, names in trial.groups.items():
         control = directory / (unit + '.obj')
         layout = report(rekit, 'omf-layout', control, '--segment', 'CODE')['layout']
-        require(tuple(p['name'] for p in layout['publics']) == names and
+        split = ('wallfront_', 'wallfront_geometry_') if unit == 'walfrnt' else names
+        require(tuple(p['name'] for p in layout['publics']) == split and
                 layout['publics'][0]['offset'] == 0, f'{unit} split layout')
         limit = base + layout['size']
         extra = {s for s in remaining if base <= s < limit}
-        options = [option for name in names for option in ('--public', name)]
-        result = compare(rekit, obj, control, *options, different=bool(extra))
-        require(result.get('public_offsets_equal', True), f'{unit} moved public')
+        options = [option for name in split for option in ('--public', name)]
+        if unit == 'walfrnt':
+            # The control separates its five register saves from the geometry.
+            result = compare(rekit, control, obj, *options, '--merged-public', names[0], different=True)
+            require(layout['size'] == 532 and layout['publics'][1]['offset'] == 5
+                    and result['scope'] == 'omf_merged_public' and extra == {528}, 'Wall ordering layout')
+        else:
+            result = compare(rekit, obj, control, *options, different=bool(extra))
+            require(result.get('public_offsets_equal', True), f'{unit} moved public')
         require(result['expected_size'] == result['actual_size'] == layout['size'], f'{unit} extent')
         allowed = {s - base + off for s in extra for off in range(4)}
         changed = {i for lo, hi in result['ranges'] for i in range(lo, hi)}
@@ -104,6 +112,9 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
                         and field['stored'] == '00000000' and field['addend'] == 0
                         and field['frame'].get('name') == 'FLAT' and field['target'].get('external'),
                         f'{unit} return operand')
+                if unit == 'walfrnt':
+                    require(field['target']['external'] == 'ceiling_sprite_restore_registers_',
+                            'Wall ordering external return')
                 if unit == 'zrange':
                     require(field['target']['external'] == 'clipmove_return_', 'Height query external return')
                 if unit == 'pushmove':
@@ -133,6 +144,9 @@ def check_historical(rekit, original, obj, exits):
         for jump in evidence['jumps']:
             site = result['extents'][1]['start'] + jump['site']
             require(exits.get(site) == (name, jump['owner'], jump['owner_offset']), name)
+            if name == 'wallfront_':
+                require((jump['owner'], jump['owner_offset'], jump['site']) == ('ceilspritescan_', 214, 528)
+                        and jump['return_bytes'] == '5d5f5e595bc3', 'Wrong wall ordering return')
             if name == 'rotatepoint_':
                 require((jump['owner'], jump['owner_offset']) == ('clipinsideboxline_', 216)
                         and jump.get('stack_release_bytes') == jump.get('callee_cleanup_bytes') == 12,
@@ -212,6 +226,48 @@ def check_editor(stage, rekit, controls, historical, reference):
                 host=sha256((stage / 'edhost.obj').read_bytes()).hexdigest())
 
 
+def check_wall_ordering(obj, reference, public_layout):
+    """Exercise the ordinary C entry and real shared exit from the combined object."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+    import check_wallfront as wall
+    from verify_c_leaf import bind_leaf_details, DATA_OFFSETS, FUNCTION_ADDRESSES
+
+    original = reference.read_bytes()
+    require(sha256(original).hexdigest() == DEMO, 'Unknown reference')
+    image = wall.image(original)
+    offsets = {p['name']: p['offset'] for p in public_layout}
+    data = {name: wall.DS + value for name, value in DATA_OFFSETS.items()}
+    blob = obj.read_bytes()
+    for base in (wall.ENTRY, 0x330000):
+        owner = base + offsets['ceilspritescan_']
+        code, fields = bind_leaf_details(blob, 'wallfront_', data, address=base, functions=FUNCTION_ADDRESSES)
+        scan, _ = bind_leaf_details(blob, 'ceilspritescan_', data, address=owner, functions=FUNCTION_ADDRESSES)
+        restore = owner + 214
+        tail = scan[214:]
+        require(len(code) == wall.SIZE and len(fields) == 10
+                and code[:-4] == image[wall.ENTRY:wall.ENTRY + wall.SIZE - 4]
+                and base + len(code) + int.from_bytes(code[-4:], 'little', signed=True) == restore
+                and tail == image[wall.RESTORE:wall.RESTORE + 6], 'Wall ordering code or destination')
+        for name, second, camera, expected in wall.CASES:
+            require(wall.run_case(code, tail, second, camera, entry=base, restore=restore) == expected, name)
+
+
+def check_native_returns(scan, jumps, exits):
+    require(scan['decoded_publics'] == 21 and not any(scan[k] for k in
+            ('omitted', 'ambiguous_or_empty', 'incomplete_publics')), 'Incomplete engine return scan')
+    # One branch enters the timer call *before* the register restores.
+    calls = [j for j in jumps if j['target_mnemonic'] == 'call']
+    require(len(calls) == 1 and calls[0]['site'] == 3794 and calls[0]['target'] == 2142
+            and calls[0]['mnemonic'] == 'jge', 'Wrong floor scan handoff')
+    expected = {(j['site'], j['target']) for j in jumps if j['target_mnemonic'] != 'call'}
+    require(len(expected) == 22 and expected == {(r['instruction'], r['destination']) for r in scan['jumps']},
+            'Return scan differs from full instruction decode')
+    require(exits.get(528) == ('wallfront_', 'ceilspritescan_', 214), 'Wrong wall ordering return owner')
+    wall, = [row for row in scan['jumps'] if row['caller'] == 'wallfront_']
+    require(wall['return_bytes'] == '5d5f5e595bc3' and wall['destination'] == 10318
+            and wall['callee_cleanup_bytes'] == wall['stack_release_bytes'] == 0, 'Wall register restore')
+
+
 def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, reference=None):
     obj, archive = stage / (trial.unit + '.obj'), stage / trial.archive
     members = report(rekit, 'relocs', archive, '--members')
@@ -225,6 +281,8 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, referen
     require(len(fields) == trial.absolute + trial.relative and sum(f['relative'] for f in fields) == trial.relative
             and digest == trial.fixups_sha, 'Ordered OMF fixups differ')
     options = ['--segment', 'CODE', '--slice', '0', str(trial.size), '--x86-32-from', '0']
+    if trial == NATIVE:
+        options.append('--x86-32-returns')
     layout = report(rekit, 'omf-layout', obj, *options)
     packed = report(rekit, 'omf-layout', archive, '--member', '1', *options)
     member = packed.pop('member')
@@ -243,6 +301,8 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, referen
             require(jump['immediate_width'] == 4, 'Unexpected branch width')
             exits[jump['next_site'] - 4] = (source, owner, jump['target_public']['delta'])
     require(len(jumps) == trial.jumps and len(exits) == trial.exits, 'Unexpected cross-public jumps')
+    if trial == NATIVE:
+        check_native_returns(layout['shared_return_candidates'], jumps, exits)
     if trial == MOVEMENT:
         require([(j['next_site'], j['target_public']['delta']) for j in jumps] == [(4814, 867), (7780, 867)]
                 and exits == {7776: ('getzrange_', 'clipmove_', 867)}, 'Wrong movement return sites')
@@ -257,7 +317,9 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, referen
         result['shared_returns'] = len(jumps)
         result['owners'] = Counter(j['target_public']['names'][0] for j in jumps)
     else:
-        require(reference is None, '--reference requires --editor')
+        if reference:
+            require(trial == NATIVE, '--reference requires --editor or the native engine trial')
+            check_wall_ordering(obj, reference, layout['layout']['publics'])
         if controls:
             check_controls(rekit, obj, controls, fields, exits, trial)
         if historical:
@@ -274,7 +336,7 @@ if __name__ == '__main__':
                       help='Check the shared movement and height query return')
     mode.add_argument('--editor', action='store_const', dest='trial', const=EDITOR,
                       help='Check the linked 10.0a editor stage')
-    parser.add_argument('--reference', type=Path, help='Verify the editor archive against the pinned demo')
+    parser.add_argument('--reference', type=Path, help='Verify native wall ordering or the editor archive against the pinned demo')
     mode.add_argument('--walls', action='store_const', dest='trial', const=WALLS,
                       help='Check the 10.0a walls stage')
     parser.add_argument('--controls', type=Path, help='Split objects directory (wat100a for --walls)')

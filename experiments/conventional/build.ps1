@@ -138,6 +138,7 @@ if ($Target -eq 'native') {
         'src/engine/drawmaskwall.c' = 'maskdraw.c'
         'src/engine/clipinsideboxline.c' = 'clipline.c'
         'src/engine/rotatepoint.c' = 'rotpoint.c'
+        'src/engine/wallfront.c' = 'walfrnt.c'
         'src/engine/plane_scan.c' = 'planes.c'
         'src/engine/transcol.c' = 'transcol.c'
         'src/engine/load_art_files.c' = 'loadart.c'

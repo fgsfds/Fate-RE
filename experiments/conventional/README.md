@@ -130,7 +130,7 @@ under `/4r /s /or /bt=dos` and places it in `native.lib`. Only WMAKE,
 WCC386 with W32RUN and WLIB enter this DOS tool stage. No linker,
 libraries, harness, exit stubs or other build artifacts are inputs.
 This target tests compiler behavior before linking. Run the optional
-[object verifier](check_unit.py) with matching-decomp 2.5.177 or later.
+[object verifier](check_unit.py) with matching-decomp 2.5.191 or later.
 
 ```powershell
 $c = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
@@ -138,10 +138,13 @@ $d = .\experiments\conventional\build.ps1 -Watcom $watcom -Target native
 python experiments/conventional/check_unit.py $c $rekit --repeat $d
 ```
 
-Add `--controls <exact-build-dir>` to compare the thirteen accepted split
+Add `--controls <exact-build-dir>` to compare the fourteen accepted split
 objects, or `--historical <path-to-ENGINE.OBJ>` to confirm the shared
 returns in the [pinned comparison object](../../docs/BINARY-DEPENDENCIES.md#direct-use-of-build-objects).
-Both checks can run together after compilation. The verifier checks the
+Add `--reference work/reference.exe` with the project Python dependencies
+to run ten wall-ordering cases at both 0x45313 and 0x330000. The cases use
+the new object's five register saves, geometry and compiled shared return.
+All three checks can run together after compilation. The verifier checks the
 archive member, public order, CODE digest and ordered symbolic fixups.
 It also decodes jumps and checks public offsets inside the WLIB member.
 A control archive with only a renamed public passed the segment and
@@ -151,22 +154,34 @@ when comparing split controls. The historical comparison checks the
 eleven functions using these exits and allows the known two differing
 bytes of the tile reader's debug string reference.
 
-WCC386 emitted 15,186 CODE bytes in 20 functions. All 907 absolute and
+WCC386 emitted 15,718 CODE bytes in 21 functions. All 917 absolute and
 108 relative fixups stayed in order. Six branches between functions were
 already local to the split objects. Compiling the sources together turned
-another 16 external jumps into local ones, with no additional CODE bytes.
+another 17 external jumps into local ones, with no additional CODE bytes.
 
 | Caller | Jumps | Shared cleanup |
 | --- | ---: | --- |
 | `loadtile` and `load_art_files` | 5 | `transmaskvline_+0x196` |
 | `readpixel16` | 1 | `transmaskvline_+0x197` |
-| `screencapture` | 1 | `ceilspritescan_+0xd6` |
+| `wallfront` and `screencapture` | 2 | `ceilspritescan_+0xd6` |
 | `drawmaskwall` and `fillpolygon` | 2 | `transmaskvline_+0x196` |
 | `pushmove` | 1 | `copytilepiece_+0x14a` |
 | `rotatepoint` | 1 | `clipinsideboxline_+0xd8` |
 | `initialize_color_lookup` | 1 | `allocatepermanenttile_+0xb0` |
 | `getclosestcol` | 2 | `ceilscan_+0x64f` |
 | `setbrightness` | 2 | `ceilspritescan_+0xd3` |
+
+[Wall ordering](../../src/engine/wallfront.c) now starts the group.
+A normal C return generates the original five saves and 40-byte stack
+release. In the combined unit the jump at offset 527 reaches the last
+six bytes of `ceilspritescan` at 10,318. The original `ENGINE.OBJ`
+reaches the same return with more code in between. Compiling only `wallfront`
+followed by the ceiling scan puts the return in `wallfront`. Separate named
+CODE segments produce a private return for each function.
+
+The single-object `--x86-32-returns` check identifies 22 shared returns.
+The full instruction decode also finds a conditional branch from
+`florscan` to a timer call in `ceilscan`. The verifier checks it separately.
 
 `drawmaskwall` releases its 20 local bytes and uses the same
 six-register return as `transmaskvline2`. At the end of this unit
@@ -193,7 +208,7 @@ typed prototype shortened the ceiling span by nine bytes. The brightness
 loop also needs its shift and byte indexing expressed separately.
 
 Two clean stages produced identical loose objects. The CODE digest was
-`2c234472960ef9c68bd47a0b008c5ec798e1e77b8ff66991b5fff1b66106a97d`.
+`a26dd5de3625be4540b99d6fdccd7bcb64ea12a8cdb0c5afb6dc37eb79d6cf38`.
 Missing intervening functions still change branch distances. The original
 public following `transmaskvline2_` also has a 32-byte switch table before
 its entry. Its eight CODE pointers target `initengine_`. Keep them outside

@@ -34,11 +34,11 @@ CASES = (
 )
 
 
-def run_case(code, tail, second_wall, camera):
+def run_case(code, tail, second_wall, camera, *, entry=ENTRY, restore=RESTORE):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3F0000)
-    cpu.mem_write(ENTRY, code)
-    cpu.mem_write(RESTORE, tail)
+    cpu.mem_write(entry, code)
+    cpu.mem_write(restore, tail)
     walls = ((0, 0), (100, 0)) + second_wall
     for index, (x, y) in enumerate(walls):
         cpu.mem_write(DS + DATA_OFFSETS['_wall'] + 32 * index,
@@ -62,8 +62,8 @@ def run_case(code, tail, second_wall, camera):
     def record_restore(machine, _address, _size, _user_data):
         tail_stack.append(machine.reg_read(UC_X86_REG_ESP))
 
-    cpu.hook_add(UC_HOOK_CODE, record_restore, begin=RESTORE, end=RESTORE)
-    cpu.emu_start(ENTRY, RETURN, count=2000)
+    cpu.hook_add(UC_HOOK_CODE, record_restore, begin=restore, end=restore)
+    cpu.emu_start(entry, RETURN, count=2000)
     assert tail_stack == [STACK - 20], 'shared restore entry or saved frame differs'
     assert cpu.reg_read(UC_X86_REG_EIP) == RETURN, 'routine did not return through shared restore'
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4, 'stack cleanup differs'

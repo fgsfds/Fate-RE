@@ -1,6 +1,7 @@
 /* Ordered subset of the original engine. WCC386 can share returns
  * across these public functions without any external exit helpers. */
 #define FATE_ENGINE_UNIT
+#include "walfrnt.c"
 #include "planes.c"
 #undef min
 #undef max
