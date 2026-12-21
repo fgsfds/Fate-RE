@@ -3,7 +3,7 @@
  * At weight w, mix v toward the selected primary (64) or black (0)
  * using v + (target - v) * w / 8. Always read the original palette.
  */
-extern unsigned char palette_red_fade[], palette_green_fade[], palette_blue_fade[], saved_palette[];
+#include "palfade.h"
 
 /* The updater enters the same six-register return after the local frame
  * has been released. Keep the spills in their original 20-byte layout. */

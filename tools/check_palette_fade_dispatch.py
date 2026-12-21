@@ -9,7 +9,7 @@ from differential import Contract, Machine, Region
 from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
 
-BASE, END = 0x3658e, 0x366dd
+UNIT, BASE, END = 0x36305, 0x3658e, 0x366dd
 STACK, STOP = 0x3ff000, 0x3fff00
 # Watcom puts 64 bytes of loop code after the dimmed test's single-byte return.
 PUBLICS = {
@@ -37,6 +37,8 @@ PRESERVED = ('ebx', 'ecx', 'edx', 'ebp', 'esi', 'edi')
 def bind(obj, base, *, loaded=False, offsets=OFFSETS):
     targets = {name: value + (DS if loaded else 0) for name, value in offsets.items()}
     functions = {**FUNCTIONS, **{k: base + addr - BASE for k, (addr, _) in PUBLICS.items()}}
+    for key in ('build_palette_fade_tables_', 'update_palette_fade_'):
+        functions[key] += base - BASE
     code = bytearray()
     refs = {}
     for name, (addr, count) in PUBLICS.items():
@@ -92,7 +94,7 @@ def exercise(base, code, entry, level, state, inputs, playing=True):
     set_state(state)
     machine.stub(FUNCTIONS['presentation_reset_'], lambda m: m.record('reset'))
     machine.stub(FUNCTIONS['presentation_input_'], poll)
-    machine.stub(FUNCTIONS['update_palette_fade_'], update)
+    machine.stub(FUNCTIONS['update_palette_fade_'] + base - BASE, update)
     result = machine.run({'eax': 17, **{name: 0xa000 + i for i, name in enumerate(PRESERVED)}})
     assert next(answers, None) is None
     if entry == 'palette_is_dimmed_':
@@ -156,7 +158,7 @@ def check(executable, obj):
     # Shared return, both tail jumps, the out wrapper and the loop back edge.
     for address in (0x365ed, 0x3661c, 0x3662c, 0x36667, 0x366c1):
         site = address - BASE
-        reject(mutate_code(obj, site, original[site] ^ 1))
+        reject(mutate_code(obj, address - UNIT, original[site] ^ 1))
     reject(obj, dict(OFFSETS, _fade_in_active=OFFSETS['_fade_out_active']))
     print(f'PASS: {END - BASE} exact palette bytes, 26 LE references, '
           f'{len(cases)} cases at {len(placements)} placements, 6 negatives')

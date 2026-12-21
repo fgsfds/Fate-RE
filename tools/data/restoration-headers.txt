@@ -17,6 +17,7 @@ fate/levmods.h
 fate/menucall.h
 fate/menurec.h
 fate/navdata.h
+fate/palfade.h
 fate/plgeom.h
 fate/saveio.h
 fate/seqctx.h

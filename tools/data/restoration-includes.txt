@@ -14,6 +14,9 @@ fate/network_shutdown netstop
 network/ipxctx ipxctx
 network/serialin serialin
 fate/draw_small_tile_text drawsml
+fate/palette_fade_tables fadetab
+fate/palette_adjust paladj
+fate/update_palette_fade fadeupd
 fate/run_palette_fade fadeloop
 fate/wait_vertical_retrace waitret
 fate/palette_fade_start palstart

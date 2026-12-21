@@ -3,6 +3,18 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [palette fade unit](../src/fate/palette_fade.c) combines 15 functions
+from four objects. Both Watcom 10.0a and 10.5 reproduce the 1,605 bytes
+with 91 absolute fields and 17 relative references. The scaler now declares
+that it preserves EDX. In the combined unit the compiler shares the table
+builder's six-register return with the updater, eliminating the external
+return label.
+
+[The combined test](../tools/check_palette_pipeline.py) follows each timer
+through table selection and the actual DAC loop. The entry at raw
+`0x5bce4` drives green and the one at `0x5bceb` drives blue. Correcting the
+two provisional names leaves both addresses and all code bytes unchanged.
+
 The [VGA wait](../src/fate/wait_vertical_retrace.c) and
 [DAC upload](../src/fate/write_vga_palette.c) share one 50-byte object and
 [register declarations](../src/fate/vgapal.h) with the fade caller.

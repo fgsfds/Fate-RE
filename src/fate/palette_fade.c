@@ -1,13 +1,14 @@
-enum { PALETTE_BYTES = 256 * 3 };
-#define FULL_BRIGHTNESS 255L
+/* Keep the table builder, fade transitions, color timers and display
+   update together. Watcom shares the loop and the return paths. */
+#include "palfade.h"
 
-extern unsigned char saved_palette[PALETTE_BYTES];
-extern unsigned char brightness_palette[PALETTE_BYTES];
-extern long fade_level, fade_last_tick, totalclock;
-extern long fade_in_active, fade_out_active, fade_speed;
+#ifdef FATE_DOS_SHORT_NAMES
+#include "fadetab.c"
+#else
+#include "palette_fade_tables.c"
+#endif
 
 extern void *memmove(void *destination, const void *source, unsigned count);
-extern void build_palette_fade_tables(void);
 
 void capture_fade_palette(void)
 {
@@ -46,4 +47,21 @@ int palette_is_dimmed(void)
 void reset_palette_fade(void)
 {
     fade_speed = fade_in_active = fade_out_active = 0;
+}
+
+#ifdef FATE_DOS_SHORT_NAMES
+#include "paladj.c"
+#else
+#include "palette_adjust.c"
+#endif
+
+#ifdef FATE_DOS_SHORT_NAMES
+#include "fadeupd.c"
+#else
+#include "update_palette_fade.c"
+#endif
+
+void reset_palette_color_scales(void)
+{
+    palette_green_ticks = palette_blue_ticks = palette_red_ticks = 1;
 }

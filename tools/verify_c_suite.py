@@ -93,11 +93,12 @@ OBJECT_NAMES.update({symbol: 'cacheunt' for symbol, _ in CACHE_PUBLICS})
 
 AUDIO_LEVELS = ('get_audio_level_a_', 'set_audio_level_a_',
                 'get_audio_level_b_', 'set_audio_level_b_')
-PALETTE_ADJUST = ('adjust_palette_red_', 'adjust_palette_blue_', 'adjust_palette_green_',
-                  'reset_palette_color_scales_')
-PALETTE_FADE = ('capture_fade_palette_', 'scale_fade_palette_', 'palette_is_dimmed_',
-                'start_fade_out_', 'palette_fade_out_entry_', 'start_fade_in_',
-                'palette_fade_in_entry_', 'run_palette_fade_', 'reset_palette_fade_')
+PALETTE_FADE = (
+    'build_palette_fade_tables_', 'capture_fade_palette_', 'scale_fade_palette_', 'palette_is_dimmed_',
+    'start_fade_out_', 'palette_fade_out_entry_', 'start_fade_in_', 'palette_fade_in_entry_',
+    'run_palette_fade_', 'reset_palette_fade_', 'adjust_palette_red_', 'adjust_palette_green_',
+    'adjust_palette_blue_', 'update_palette_fade_', 'reset_palette_color_scales_',
+)
 FRAME_TIMING = ('reset_frame_timing_', 'print_frame_rate_')
 HELP_PAGES = ('run_help_page_menu_', 'run_first_help_pages_', 'run_second_help_pages_',
               'run_help_submenu_')
@@ -145,7 +146,6 @@ MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initial
                 'initialize_control_limits_menu_', 'initialize_help_menus_',
                 'initialize_mouse_menus_', 'initialize_key_menu_', 'reset_key_bindings_')
 OBJECT_NAMES.update({symbol: 'audlevel' for symbol in AUDIO_LEVELS})
-OBJECT_NAMES.update({symbol: 'paladj' for symbol in PALETTE_ADJUST})
 OBJECT_NAMES.update({symbol: 'palfade' for symbol in PALETTE_FADE})
 OBJECT_NAMES['tolower_'] = 'asciilow'
 OBJECT_NAMES.update({'float_positive_zero_': 'fltedge', 'float_largest_finite_': 'fltedge'})
@@ -468,8 +468,6 @@ OBJECT_NAMES['teleport_sprite_'] = 'telepspr'
 OBJECT_NAMES['restore_board_actor_sprites_'] = 'boardact'
 OBJECT_NAMES['update_projectiles_'] = 'projup'
 OBJECT_NAMES['apply_sprite_blast_'] = 'blast'
-OBJECT_NAMES['build_palette_fade_tables_'] = 'fadetab'
-OBJECT_NAMES['update_palette_fade_'] = 'fadeupd'
 OBJECT_NAMES['run_recorded_session_'] = 'playrec'
 OBJECT_NAMES['synchronize_network_players_'] = 'netrsync'
 OBJECT_NAMES['rotate_network_lead_player_'] = 'netlead'
@@ -4449,8 +4447,7 @@ GROUPS = {
     'gfxavail': (72, GRAPHICS_AVAILABILITY),
     'vpbits': (64, ('viewport_bitmap_size_',)),
     'audlevel': (92, AUDIO_LEVELS),
-    'paladj': (47, PALETTE_ADJUST),
-    'palfade': (335, PALETTE_FADE),
+    'palfade': (1605, PALETTE_FADE),
     'asciilow': (14, ('tolower_',)),
     'fltedge': (14, ('float_positive_zero_', 'float_largest_finite_')),
     'frmtime': (145, FRAME_TIMING),
@@ -4645,7 +4642,6 @@ GROUPS = {
     'boardact': (698, ('restore_board_actor_sprites_',)),
     'projup': (651, ('update_projectiles_',)),
     'blast': (532, ('apply_sprite_blast_',)),
-    'fadeupd': (574, ('update_palette_fade_',)),
     'playrec': (475, ('run_recorded_session_',)),
     'netrsync': (335, ('synchronize_network_players_',)),
     'netlead': (457, ('rotate_network_lead_player_',)),

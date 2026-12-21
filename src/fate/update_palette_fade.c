@@ -1,18 +1,8 @@
 /* Advance palette fades and flash timers, then display the current palette. */
 #include "vgapal.h"
+#include "palfade.h"
 
-extern long fade_level, qsetmode;
-extern volatile long totalclock;
-extern long palette_fade_up, palette_fade_down, palette_fade_step, palette_fade_last_tick;
-extern long palette_tint_a_ticks, palette_tint_b_ticks, palette_tint_c_ticks;
-extern unsigned char palette_tint_a[], palette_tint_b[], palette_tint_c[], brightness_palette[];
-
-extern void scale_fade_palette(long);
-#pragma aux scale_fade_palette parm [eax] modify exact [eax edx];
-
-/* All exits share the register restore at the end of the fade table builder. */
-extern void palette_fade_shared_return(void);
-#pragma aux palette_fade_shared_return aborts modify exact [];
+extern long qsetmode;
 
 void update_palette_fade(void)
 {
@@ -23,58 +13,58 @@ void update_palette_fade(void)
     green = 0;
     blue = 0;
     changed = 0;
-    elapsed = totalclock - palette_fade_last_tick;
+    elapsed = totalclock - fade_last_tick;
 
-    palette_fade_last_tick = totalclock;
+    fade_last_tick = totalclock;
 
     /* Display the current level before advancing either direction. */
-    if (palette_fade_down) {
+    if (fade_out_active) {
         scale_fade_palette(fade_level);
         if (fade_level == 0)
-            palette_fade_down = 0;
+            fade_out_active = 0;
         else {
-            fade_level -= palette_fade_step * elapsed;
+            fade_level -= fade_speed * elapsed;
             if (fade_level < 0)
                 fade_level = 0;
         }
         changed = 1;
-    } else if (palette_fade_up) {
+    } else if (fade_in_active) {
         scale_fade_palette(fade_level);
         if (fade_level == 255)
-            palette_fade_up = 0;
+            fade_in_active = 0;
         else {
-            fade_level += palette_fade_step * elapsed;
+            fade_level += fade_speed * elapsed;
             if (fade_level > 255)
                 fade_level = 255;
         }
         changed = 1;
     }
 
-    if (!changed && palette_tint_a_ticks <= 0 && palette_tint_b_ticks <= 0 && palette_tint_c_ticks <= 0)
-        palette_fade_shared_return();
+    if (!changed && palette_red_ticks <= 0 && palette_green_ticks <= 0 && palette_blue_ticks <= 0)
+        return;
 
     /* One tint row per ten ticks. The fourth row is the strongest. */
-    if (palette_tint_a_ticks > 0) {
-        palette_tint_a_ticks -= elapsed;
-        if (palette_tint_a_ticks < 0)
-            palette_tint_a_ticks = 0;
-        red = palette_tint_a_ticks / 10;
+    if (palette_red_ticks > 0) {
+        palette_red_ticks -= elapsed;
+        if (palette_red_ticks < 0)
+            palette_red_ticks = 0;
+        red = palette_red_ticks / 10;
         if (red >= 4)
             red = 3;
     }
-    if (palette_tint_b_ticks > 0) {
-        palette_tint_b_ticks -= elapsed;
-        if (palette_tint_b_ticks < 0)
-            palette_tint_b_ticks = 0;
-        green = palette_tint_b_ticks / 10;
+    if (palette_green_ticks > 0) {
+        palette_green_ticks -= elapsed;
+        if (palette_green_ticks < 0)
+            palette_green_ticks = 0;
+        green = palette_green_ticks / 10;
         if (green >= 4)
             green = 3;
     }
-    if (palette_tint_c_ticks > 0) {
-        palette_tint_c_ticks -= elapsed;
-        if (palette_tint_c_ticks < 0)
-            palette_tint_c_ticks = 0;
-        blue = palette_tint_c_ticks / 10;
+    if (palette_blue_ticks > 0) {
+        palette_blue_ticks -= elapsed;
+        if (palette_blue_ticks < 0)
+            palette_blue_ticks = 0;
+        blue = palette_blue_ticks / 10;
         if (blue >= 4)
             blue = 3;
     }
@@ -82,16 +72,15 @@ void update_palette_fade(void)
     /* Prefer red, then green, then blue when multiple tints are active. */
     if (red > 0 && qsetmode == 200) {
         wait_vertical_retrace(1);
-        write_vga_palette(palette_tint_a + 768 * red);
+        write_vga_palette(palette_red_fade + PALETTE_BYTES * red);
     } else if (green > 0 && qsetmode == 200) {
         wait_vertical_retrace(1);
-        write_vga_palette(palette_tint_b + 768 * green);
+        write_vga_palette(palette_green_fade + PALETTE_BYTES * green);
     } else if (blue > 0 && qsetmode == 200) {
         wait_vertical_retrace(1);
-        write_vga_palette(palette_tint_c + 768 * blue);
+        write_vga_palette(palette_blue_fade + PALETTE_BYTES * blue);
     } else if (qsetmode == 200) {
         wait_vertical_retrace(1);
         write_vga_palette(brightness_palette);
     }
-    palette_fade_shared_return();
 }

@@ -1,7 +1,6 @@
-extern long dispatch_play;
-extern void update_palette_fade(void);
-#pragma aux update_palette_fade modify exact [eax];
+#include "palfade.h"
 
+extern long dispatch_play;
 extern void start_fade_out(long);
 extern void start_fade_in(long);
 extern int presentation_input(void);

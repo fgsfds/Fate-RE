@@ -12,10 +12,11 @@ check_setviewback {exe} {build}/viewback.obj | viewback
 check_setviewtotile {exe} {build} | viewtile
 check_square_tile_rotation {exe} {build}/tilerot.obj | tilerot
 check_start_hook {exe} --output {build}/start-hook.json | startgrp
-check_palette_fade_tables {exe} {build}/fadetab.obj | fadetab
+check_palette_fade_tables {exe} {build}/palfade.obj | palfade
 check_palette_fade_dispatch {exe} {build}/palfade.obj | palfade
-check_update_palette_fade {exe} {build}/fadeupd.obj | fadeupd
+check_update_palette_fade {exe} {build}/palfade.obj | palfade
 check_vga_palette {exe} {build}/vgapal.obj | vgapal
+check_palette_pipeline {exe} {build}/palfade.obj {build}/vgapal.obj | palfade vgapal
 check_audio_sample_controls {exe} | audctrl
 check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput pcmbfld
 check_vga_modes {exe} {build}/setxmode.obj {build}/vgavtime.obj | setxmode vgavtime

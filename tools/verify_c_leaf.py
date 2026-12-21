@@ -912,18 +912,6 @@ DATA_OFFSETS.update({
     '_force_vertical': 0x104,
 })
 LEAVES['update_palette_fade_'] = (0x5bcf2, 574)
-DATA_OFFSETS.update({
-    '_palette_fade_up': 0x173d14,
-    '_palette_fade_down': 0x173d18,
-    '_palette_tint_a_ticks': 0x173d1c,
-    '_palette_tint_b_ticks': 0x173d28,
-    '_palette_tint_c_ticks': 0x173d20,
-    '_palette_fade_step': 0x173d24,
-    '_palette_fade_last_tick': 0x173d2c,
-    '_palette_tint_a': 0x171614,
-    '_palette_tint_b': 0x172214,
-    '_palette_tint_c': 0x173114,
-})
 LEAVES['run_recorded_session_'] = (0x53950, 475)
 LEAVES['synchronize_network_players_'] = (0x590f0, 335)
 LEAVES['rotate_network_lead_player_'] = (0x54635, 457)
@@ -1242,8 +1230,8 @@ LEAVES.update({
     'get_audio_level_b_': (0x5ad04, 6),
     'set_audio_level_b_': (0x5ad0a, 40),
     'adjust_palette_red_': (0x5bcdd, 7),
-    'adjust_palette_blue_': (0x5bce4, 7),
-    'adjust_palette_green_': (0x5bceb, 7),
+    'adjust_palette_green_': (0x5bce4, 7),
+    'adjust_palette_blue_': (0x5bceb, 7),
     'request_menu_redraw_': (0x5de00, 8),
     'capture_fade_palette_': (0x5bb8e, 40),
     'scale_fade_palette_': (0x5bbb6, 37),
@@ -1771,9 +1759,9 @@ LEAVES.update(DISABLED_MENU_HOOKS)
 DATA_OFFSETS.update({
     '_audio_level_a': 0x12cdc,
     '_audio_level_b': 0x12ce0,
-    '_palette_red_scale': 0x173d1c,
-    '_palette_blue_scale': 0x173d28,
-    '_palette_green_scale': 0x173d20,
+    '_palette_red_ticks': 0x173d1c,
+    '_palette_green_ticks': 0x173d28,
+    '_palette_blue_ticks': 0x173d20,
     '_menu_redraw_pending': 0x1314f,
     '_saved_palette': 0x172e14,
     '_brightness_palette': 0x27c0a0,
@@ -2494,7 +2482,6 @@ FUNCTION_ADDRESSES.update({
     'build_palette_fade_tables_': 0x36305,
     'update_palette_fade_': 0x366f2,
     'scale_fade_palette_': 0x365b6,
-    'palette_fade_shared_return_': 0x36587,
     'wait_vertical_retrace_': 0x40b82,
     'write_vga_palette_': 0x40b99,
     'updatesector_': 0x542c4,
