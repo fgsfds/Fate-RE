@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 from test_match_objects import record
 from verify_c_leaf import (
-    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, LEAVES, LEAF_ENTRY_PREFIXES, LEAF_ENTRY_PREFIX_FIXUPS, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
+    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
     bind_leaf, bind_leaf_details, verify_leaf_relocations,
 )
 
@@ -161,60 +161,44 @@ class CompiledLeaf(unittest.TestCase):
         self.assertEqual(LEAVES['float_positive_zero_'], (0x995da, 3))
         self.assertEqual(LEAVES['float_largest_finite_'], (0x995dd, 11))
 
-    def test_retained_entry_prefix_keeps_relative_call_address(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 2}):
-            obj = fixture(bytes.fromhex('a4 03 16 01 01'), b'\x90\x90\xe8' + bytes(4))
-            code, refs = bind_leaf_details(obj, 'leaf', {}, address=0x100, functions={'global': 0x200})
-            self.assertEqual(code, b'\xe8' + (0xfb).to_bytes(4, 'little'))
-            self.assertEqual(refs, {})
+    def test_controllers_use_entire_publics(self):
+        from verify_c_leaf import leaf_code_bounds
+        from verify_c_suite import OBJECT_NAMES
+        for name, obj, raw, size in (('draw_status_panel_', 'statpan', 0x35c7a, 692),
+                                     ('update_gameplay_', 'gamup', 0x39733, 1245)):
+            with self.subTest(public=name):
+                self.assertEqual(OBJECT_NAMES[name], obj)
+                self.assertEqual(LEAVES[name], (raw, size))
+                self.assertEqual(leaf_code_bounds(name, size), (0, size))
+                self.assertFalse(any(row[0] == name for row in LEAF_CODE_SLICES.values()))
 
-    def test_retained_entry_prefix_rejects_fixups(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 2}):
-            obj = fixture(code=bytes(5))
-            with self.assertRaisesRegex(ValueError, 'Relocation in retained assembly prefix'):
-                bind_leaf_details(obj, 'leaf', {'global': 0x200})
+    def test_whole_public_rejects_empty_body(self):
+        from verify_c_leaf import leaf_code_bounds
+        for length in (0, -1):
+            with self.subTest(length=length), self.assertRaisesRegex(ValueError, 'Empty compiler public'):
+                leaf_code_bounds('leaf', length)
 
-    def test_allowlisted_prefix_data_fixup_is_bound_then_excluded(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 4}), patch.dict(
-                LEAF_ENTRY_PREFIX_FIXUPS, {'leaf': {0: ('global', False)}}):
-            obj = fixture(bytes.fromhex('e4 00 16 01 01'), code=bytes(4) + b'\xc3')
-            code, refs = bind_leaf_details(obj, 'leaf', {'global': 0x200})
-            self.assertEqual((code, refs), (b'\xc3', {}))
-            with self.assertRaisesRegex(ValueError, 'Unbound leaf symbol'):
-                bind_leaf_details(obj, 'leaf', {})
+    def test_whole_public_binds_first_data_field_and_final_call(self):
+        obj = fixture(bytes.fromhex('e4 00 16 01 01 a4 05 16 01 01'),
+                      bytes(4) + b'\xe8' + bytes(4))
+        code, refs = bind_leaf_details(obj, 'leaf', {'global': 0x201}, address=0x100,
+                                       functions={'global': 0x300})
+        self.assertEqual(code, (0x201).to_bytes(4, 'little') + b'\xe8' + (0x1f7).to_bytes(4, 'little'))
+        self.assertEqual(refs, {0: 0x201})
 
-    def test_allowlisted_prefix_relative_call_is_excluded(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 5}), patch.dict(
-                LEAF_ENTRY_PREFIX_FIXUPS, {'leaf': {1: ('global', True)}}):
-            obj = fixture(bytes.fromhex('a4 01 16 01 01'), b'\xe8' + bytes(4) + b'\xc3')
-            code, refs = bind_leaf_details(obj, 'leaf', {}, address=0x100,
-                                           functions={'global': 0x200})
-            self.assertEqual((code, refs), (b'\xc3', {}))
+    def test_whole_public_cannot_hide_unbound_entry_data(self):
+        obj = fixture(bytes.fromhex('e4 00 16 01 01'), bytes(4) + b'\xc3')
+        with self.assertRaisesRegex(ValueError, 'Unbound leaf symbol'):
+            bind_leaf_details(obj, 'leaf', {})
 
-    def test_prefix_fixup_cannot_cross_kept_body_boundary(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 2}), patch.dict(
-                LEAF_ENTRY_PREFIX_FIXUPS, {'leaf': {0: ('global', False)}}):
-            with self.assertRaisesRegex(ValueError, 'crosses retained assembly prefix'):
-                bind_leaf_details(fixture(bytes.fromhex('e4 00 16 01 01'), code=bytes(5)), 'leaf', {'global': 0x200})
-
-    def test_prefix_fixup_identity_and_completeness_are_checked(self):
-        for expected in ({0: ('other', False)}, {0: ('global', True)}):
-            with self.subTest(expected=expected), patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 4}), patch.dict(
-                    LEAF_ENTRY_PREFIX_FIXUPS, {'leaf': expected}):
-                with self.assertRaisesRegex(ValueError, 'Unexpected retained assembly prefix'):
-                    bind_leaf_details(fixture(bytes.fromhex('e4 00 16 01 01'), code=bytes(4) + b'\xc3'), 'leaf', {'global': 0x200})
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 4}), patch.dict(
-                LEAF_ENTRY_PREFIX_FIXUPS, {'leaf': {0: ('global', False)}}):
-            with self.assertRaisesRegex(ValueError, 'Missing retained assembly prefix'):
-                bind_leaf_details(fixture(b'', bytes(4) + b'\xc3'), 'leaf', {'global': 0x200})
-
-    def test_prefix_code_pointer_metadata_has_no_negative_sites(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'leaf': 4}), patch.dict(
-                LEAF_ENTRY_PREFIX_FIXUPS, {'leaf': {0: ('global', False)}}):
-            metadata = {}
-            code, refs = bind_leaf_details(fixture(bytes.fromhex('e4 00 16 01 01'), code=bytes(4) + b'\xc3'), 'leaf', {},
-                                           absolute_code={'global': 0x200}, code_bindings=metadata)
-            self.assertEqual((code, refs, metadata), (b'\xc3', {}, {}))
+    def test_whole_public_keeps_first_code_pointer_metadata(self):
+        obj = fixture(bytes.fromhex('e4 00 16 01 01'), bytes(4) + b'\xc3')
+        metadata = {}
+        code, refs = bind_leaf_details(obj, 'leaf', {}, absolute_code={'global': 0x200},
+                                       code_bindings=metadata)
+        self.assertEqual(code, (0x200).to_bytes(4, 'little') + b'\xc3')
+        self.assertEqual(refs, {0: 0x200})
+        self.assertEqual(set(metadata), {0})
 
     def test_code_slices_bind_one_public_at_its_original_address(self):
         obj = fixture(bytes.fromhex('e4 01 16 01 01 a4 07 16 01 01'),
@@ -252,12 +236,6 @@ class CompiledLeaf(unittest.TestCase):
                     LEAF_CODE_SLICES, {'view': ('leaf', start, end, 6)}):
                 with self.assertRaisesRegex(ValueError, 'Relocation crosses selected leaf boundary'):
                     bind_leaf_details(obj, 'view', {'global': 0x200})
-
-    def test_code_slice_cannot_silently_combine_with_an_entry_prefix(self):
-        with patch.dict(LEAF_CODE_SLICES, {'view': ('leaf', 1, 5, 5)}), patch.dict(
-                LEAF_ENTRY_PREFIXES, {'view': 1}):
-            with self.assertRaisesRegex(ValueError, 'cannot also retain an entry prefix'):
-                bind_leaf_details(fixture(b'', bytes(5)), 'view', {})
 
     def test_internal_jump_between_discontiguous_leaves(self):
         for relative, error in ((-6, None), (-7, 'Unexpected internal leaf jump target')):

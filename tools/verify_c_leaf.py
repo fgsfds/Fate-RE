@@ -3369,8 +3369,8 @@ INTERNAL_EPILOGUE_ALIASES = {
 }
 
 
-# Status-panel body; its 84-byte entry remains separately verified assembly.
-LEAVES['draw_status_panel_'] = (0x35cce, 608)
+# The whole status panel is one compiler public.
+LEAVES['draw_status_panel_'] = (0x35c7a, 692)
 FUNCTION_ADDRESSES.update({'draw_status_panel_': 0x1067a,
                            'draw_tile_': 0x57181, 'draw_number_text_': 0x385f4})
 DATA_OFFSETS.update({
@@ -3384,29 +3384,16 @@ DATA_OFFSETS.update({
 })
 
 
-# Gameplay-controller compiler sections; calls enter the original public address.
+# Packet compiler sections and the complete gameplay controller.
 LEAVES.update({'getpacket_head_': (0x67f85, 914), 'getpacket_tail_': (0x6831b, 511),
                'getpacket_length_order_': (0x68317, 4)})
 DATA_OFFSETS.update({'_syncstate': 81116, '_netincnt': 1600824, '_comescape': 1637884, '_comreset': 1637932, '_syncbufleng': 1637944, '_syncbuf_backing': 1638496, '_getmess': 1637952, '_myconnectnum': 1637936, '_otherconnectnum': 1637896, '_inbuf': 1637924, '_inbufplc': 1637820, '_inbufend': 1637872, '_outbufplc': 1637848, '_comresend': 1637876, '_comerror': 1637916, '_incnt': 1637888, '_netinbuf': 1637812, '_netinbufplc': 1637816, '_netinbufend': 1637800})
-LEAVES.update({'update_gameplay_head_': (0x39733, 550),
-               'update_gameplay_tail_': (0x3996b, 677)})
+LEAVES['update_gameplay_'] = (0x39733, 1245)
 FUNCTION_ADDRESSES.update({'select_item_': 229592, 'refresh_inventory_': 169035, 'check_teleport_terminals_': 81311, 'absolute_long_': 393923, 'activate_sector_': 165648, 'update_sector_events_': 171220, 'update_periodic_sequences_': 74710, 'update_proximity_sprites_': 66250, 'update_float_sprites_': 79535, 'update_moving_sprite_physics_': 79968, 'update_projectiles_': 78391, 'update_sector_panning_': 73358, 'update_fall_triggers_': 68495, 'update_level_effects_': 263778, 'save_level_and_load_board_': 81645, 'initialize_destination_': 158250, 'update_actor_states_': 124848, 'update_gameplay_': 82227})
 DATA_OFFSETS['_door_sound'] = 0x504
 DATA_OFFSETS.update({'_inventory_override_request': 424318, '_inventory_override': 19732, '_previous_override': 19734, '_status_right_tenths': 405916, '_saved_status_right': 19736, '_item_enabled': 8807, '_item_stock': 8823, '_item_alternate_stock': 8839, '_saved_item_enabled': 522574, '_saved_item_stock': 522558, '_saved_item_alternate_stock': 522542, '_left_icon': 8248, '_middle_icon': 8250, '_right_icon': 8252, '_effect_count': 8797, '_status_flag': 8801, '_saved_left_icon': 522540, '_saved_middle_icon': 522538, '_saved_right_icon': 522536, '_saved_effect_count': 522534, '_saved_status_flag': 522532, '_game_clock': 2653832, '_last_step_clock': 502160, '_advance_clock': 8859, '_level_sector_ids': 484252, '_level_sector_active': 484254, '_sector_hitag': 2606020, '_level_sector_x': 477596, '_level_sector_y': 477600, '_player_x': 372124, '_player_y': 372060, '_actor_active': 519350, '_actor_level': 518849, '_actor_sprite': 514744, '_sprite_x': 2113696, '_sprite_y': 2113700, '_current_level': 522366, '_level_sector_count': 502332, '_player_sector': 371964, '_special_sector': 515812, '_last_sequence_clock': 8240, '_destination_level': 8256, '_loaded_level': 522365, '_level_left_icon': 502176, '_level_middle_icon': 502178, '_level_right_icon': 502180, '_modified_levels': 515746, '_mod_extension': 720, '_destination_entry': 515822, '_destination_x': 502168, '_destination_y': 502172})
 
-# These main-public entries are supplied separately: menu-loop assembly and
-# status-panel compiler contexts. Keep their original main-public tails.
-LEAF_ENTRY_PREFIXES = {'draw_status_panel_': 84}
 LEAF_PRIVATE_PREFIXES = {}
-# Only these compiler-prefix references may be excluded from the main-public
-# tail. Independently verified entry suppliers own the production operands.
-LEAF_ENTRY_PREFIX_FIXUPS = {
-    'draw_status_panel_': {
-        16: ('_window_bottom', False), 23: ('_window_right', False),
-        30: ('_window_top', False), 37: ('_window_left', False),
-        58: ('_panel_top', False), 80: ('draw_tile_', True),
-    },
-}
 
 
 # Unchanged compiler sections surrounding a separately verified assembly island.
@@ -3499,8 +3486,6 @@ LEAF_CODE_SLICES = {
 
     'getpacket_head_': ('getpacket_', 0, 914, 1429),
     'getpacket_tail_': ('getpacket_', 918, 1429, 1429),
-    'update_gameplay_head_': ('update_gameplay_', 0, 550, 1245),
-    'update_gameplay_tail_': ('update_gameplay_', 568, 1245, 1245),
 }
 
 GRAPHICS_LINE_COPY_ALIASES = tuple(
@@ -3836,16 +3821,13 @@ def private_code_start(public_name, segment, start, publics):
 
 def leaf_code_bounds(symbol, public_size):
     if symbol in LEAF_CODE_SLICES:
-        if symbol in LEAF_ENTRY_PREFIXES or symbol in LEAF_ENTRY_PREFIX_FIXUPS:
-            raise ValueError('A sliced leaf cannot also retain an entry prefix')
         _, start, end, expected_size = LEAF_CODE_SLICES[symbol]
         if public_size != expected_size or not 0 <= start < end <= public_size:
             raise ValueError('Compiler public extent differs from registered leaf slice')
         return start, end
-    prefix = LEAF_ENTRY_PREFIXES.get(symbol, 0)
-    if not 0 <= prefix < public_size:
-        raise ValueError('Retained assembly prefix exceeds the compiler public')
-    return prefix, public_size
+    if public_size <= 0:
+        raise ValueError('Empty compiler public')
+    return 0, public_size
 
 
 @lru_cache(maxsize=512)
@@ -4010,11 +3992,8 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         if len(observed) != len(literal_sites) or set(observed) != set(literal_sites):
             raise ValueError('Compiler literal fixup inventory differs')
     kept_start, kept_end = leaf_code_bounds(symbol, len(code))
-    prefix = LEAF_ENTRY_PREFIXES.get(symbol, 0)
     if address is not None:
         address -= kept_start
-    prefix_fixups = LEAF_ENTRY_PREFIX_FIXUPS.get(symbol, {})
-    seen_prefix_fixups = set()
     fields = set()
     literal_instructions = {byte for site in literal_sites for byte in range(site-1, site+4)}
     bindings = {}
@@ -4023,11 +4002,6 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         if fix.segment != seg or not start <= fix.offset < end:
             continue
         offset = fix.offset - start
-        if offset < prefix:
-            if offset not in prefix_fixups:
-                raise ValueError('Relocation in retained assembly prefix')
-            if offset + 4 > prefix:
-                raise ValueError('Relocation crosses retained assembly prefix boundary')
         if symbol in LEAF_CODE_SLICES and any(
                 0 < boundary < len(code) and offset < boundary < offset + 4
                 for boundary in (kept_start, kept_end)):
@@ -4073,10 +4047,6 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         if not 0 < fix.target[1] < len(externals):
             raise ValueError('External index outside table')
         name = externals[fix.target[1]]
-        if offset < prefix:
-            if prefix_fixups[offset] != (name, fix.relative):
-                raise ValueError('Unexpected retained assembly prefix relocation')
-            seen_prefix_fixups.add(offset)
         is_code_pointer = not fix.relative and name in (absolute_code or {})
         data_name, opcode = SMALL_MODEL_DATA_REFERENCES.get(public_name, {}).get(offset, (None, b''))
         small_model_data = (fix.frame == (5, None) and not fix.relative
@@ -4138,8 +4108,6 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         code[operand:instruction_end] = displacement.to_bytes(4, 'little', signed=True)
     if symbol in LEAF_CODE_SLICES:
         bind_section_branches(code, public_name, address, functions, fields, kept_start, kept_end)
-    if seen_prefix_fixups != set(prefix_fixups):
-        raise ValueError('Missing retained assembly prefix relocation')
     if code_bindings is not None:
         code_bindings.update((site - kept_start, ref) for site, ref in generated_code_bindings.items()
                              if kept_start <= site < kept_end)
@@ -5032,9 +5000,8 @@ DATA_OFFSETS.update({'_save_restore_words': 0x1a234, '_save_status_length': 0x7f
                      '_player_count': 0x13ce0, '_local_player': 0x13ce2,
                      '_first_player': 0x19028a, '_next_player': 0x18fd78,
                      '_player_x': 0x5ad9c, '_player_y': 0x5ad5c})
-CONTROLLER_PREFIX_LAYOUT = json.loads((Path(__file__).parent/'data/controller-prefix-layout.json').read_text(encoding='utf-8'))
-COMPILER_CONTEXT_OBJECTS = SAVE_DYNAMIC_LAYOUT['objects'] + CONTROLLER_PREFIX_LAYOUT['objects']
-COMPILER_CONTEXT_PHASES = SAVE_DYNAMIC_LAYOUT['phases'] + CONTROLLER_PREFIX_LAYOUT['phases']
+COMPILER_CONTEXT_OBJECTS = SAVE_DYNAMIC_LAYOUT['objects']
+COMPILER_CONTEXT_PHASES = SAVE_DYNAMIC_LAYOUT['phases']
 for _object in COMPILER_CONTEXT_OBJECTS:
     for _context in _object['contexts']:
         LEAF_CONTEXT_SHA256[_context['public']] = _context['sha256']

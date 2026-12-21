@@ -3,6 +3,22 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [status panel](../src/fate/status_panel.c) and
+[gameplay update](../src/fate/gameplay_update.c) each compile as a
+complete public with Watcom 10.0a and 10.5. Assigning `panel_top` before
+the first tile call restores the original instruction schedule. A
+zero-byte constraint on the sector column keeps the row offset in EBP.
+Together these two objects supply 1,937 C bytes, 154 data references
+and 33 calls. They replace eleven placed fragments, including the last
+separately supplied public entry. The two superseded helper sources
+and controller placement file are retired. No restored bytes move to
+assembly or gain duplicate credit.
+
+The [panel fixture](../tools/check_status_panel.py) runs 40 cases and
+the [gameplay fixture](../tools/check_gameplay_update.py) runs 32 cases
+plus 128 register checks on the actual sector lookup. Both also reject
+mutations in the complete objects.
+
 [Mouse scaling](../src/fate/mouse_scale.c) uses one compound assignment
 per axis. Watcom 10.0a and 10.5 generate all 61 bytes, including the
 eight x87 bytes previously supplied inline. The [test](../tools/check_mouse_scale.py)

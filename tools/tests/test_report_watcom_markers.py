@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 from report_watcom_markers import placed_measurement
-from verify_c_leaf import LEAF_CODE_SLICES, LEAF_ENTRY_PREFIXES
+from verify_c_leaf import LEAF_CODE_SLICES
 
 
 class PlacedMarkerMeasurements(unittest.TestCase):
@@ -65,12 +65,17 @@ class PlacedMarkerMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Inventory extent'):
                 placed_measurement('view', 3, (8, 0, [], [], 0))
 
-    def test_retained_prefix_still_rebases_and_rejects_hidden_markers(self):
-        with patch.dict(LEAF_ENTRY_PREFIXES, {'view': 2}):
-            self.assertEqual(placed_measurement('view', 6, (8, 1, [(3, 4)], [(5, 2, 6)], 1)),
-                             (6, 1, [(1, 2)], [(3, 2, 6)], 1))
-            with self.assertRaisesRegex(ValueError, 'retained prefix'):
-                placed_measurement('view', 6, (8, 1, [(1, 2)], [], 1))
+    def test_whole_public_keeps_entry_markers_at_their_real_offsets(self):
+        full = (8, 1, [(0, 1)], [(5, 2, 6)], 1)
+        self.assertEqual(placed_measurement('whole', 8, full), full)
+        with self.assertRaisesRegex(ValueError, 'Inventory extent'):
+            placed_measurement('whole', 6, full)
+
+    def test_whole_public_rejects_markers_outside_the_object(self):
+        for ranges, widths in (([(-1, 1)], []), ([(7, 9)], []), ([(4, 4)], []),
+                               ([], [(-1, 2, 6)]), ([], [(8, 2, 6)])):
+            with self.subTest(ranges=ranges, widths=widths), self.assertRaisesRegex(ValueError, 'outside'):
+                placed_measurement('whole', 8, (8, 1, ranges, widths, 1))
 
 
 class GuardedPartialInline(unittest.TestCase):

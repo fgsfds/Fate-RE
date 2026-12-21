@@ -1,5 +1,3 @@
-/* The matching 608-byte tail and initial top store supply production C
- * phases. The entry setup comes from status_panel_entry.c. */
 /* Draw the fixed status panel and its numeric fields and optional icons. */
 extern const char number_format[];
 extern short show_left_icon, show_middle_icon, show_right_icon;
@@ -14,9 +12,6 @@ extern void draw_number_text(long, long, long, const char *, long);
 #pragma aux draw_number_text parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 extern void draw_tile(long, long, long, long, long, long, long, long, long, long, long, long);
 #pragma aux draw_tile parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-
-extern long initial_panel_top(long);
-#pragma aux initial_panel_top = "" parm nomemory [edx] value [edx] modify exact [];
 
 #define PANEL_Y(extra) ((long)(((unsigned long)panel_top + (extra)) << 16))
 #define CLIP window_left, window_top, window_right, window_bottom
@@ -33,11 +28,11 @@ void draw_status_panel(void)
 {
     /* Normal status fields have at most three digits, plus the terminator. */
     char text[4];
-    long value, first_top;
+    long value;
 
-    first_top = initial_panel_top(4);
+    panel_top = 4;
     draw_tile(0x50000L, 0x40000L, 0x10000L, 0,
-              (panel_top = first_top, 0x828), 0, 0, 0x82, CLIP);
+              0x828, 0, 0, 0x82, CLIP);
     draw_tile(0x1060000L, PANEL_Y(0), 0x10000L, 0,
               0x82c, 0, 0, 0x82, CLIP);
     NUMBER(status_left_value, -1, 27, 13);

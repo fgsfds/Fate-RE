@@ -1,14 +1,18 @@
-/* Two unchanged compiler sections surround the C row setup from
- * gameplay_row.c. Every byte of the production controller comes from C. */
 /* Apply inventory overrides, advance gameplay, and carry out level transitions. */
 typedef unsigned long GameplayWord;
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct { short value, active; } GameplaySectorWord;
 typedef struct { GameplayWord value, y; } GameplaySectorCoordinate;
 typedef struct { short value; unsigned char gap[38]; } GameplayHitag;
 typedef struct { GameplayWord value; unsigned char gap[40]; } GameplaySpriteCoordinate;
 typedef struct { short value; unsigned char gap[4]; } GameplayLevelIcon;
-#pragma pack(pop)
+#pragma pack()
+
+typedef char sector_word_size[sizeof(GameplaySectorWord) == 4 ? 1 : -1];
+typedef char coordinate_size[sizeof(GameplaySectorCoordinate) == 8 ? 1 : -1];
+typedef char sector_hitag_stride[sizeof(GameplayHitag) == 40 ? 1 : -1];
+typedef char sprite_stride[sizeof(GameplaySpriteCoordinate) == 44 ? 1 : -1];
+typedef char level_icon_stride[sizeof(GameplayLevelIcon) == 6 ? 1 : -1];
 
 extern unsigned char inventory_override_request;
 extern short inventory_override, previous_override;
@@ -75,6 +79,11 @@ extern unsigned gameplay_edx(unsigned);
 
 extern unsigned gameplay_ecx(unsigned);
 #pragma aux gameplay_ecx = "" parm nomemory [ecx] value [ecx] modify exact [];
+
+/* Keep the row offset live in EBP through the column lookup. Watcom
+ * reserves EBX at this use. The identity emits no instructions. */
+extern int sector_column(int);
+#pragma aux sector_column = "" parm nomemory [eax] value [eax] modify exact [ebx];
 
 void update_gameplay(void);
 #pragma aux update_gameplay modify exact [eax];
@@ -163,9 +172,8 @@ void update_gameplay(void)
     index = 1;
     goto check_sector_count;
 check_sector_trigger:
-    trigger_y = stock;
-    column = (int)gameplay_ecx((unsigned)(int)index);
-    sector = level_sector_ids[(unsigned)trigger_y][gameplay_eax(column)].value;
+    column = gameplay_ecx(index);
+    sector = level_sector_ids[stock][sector_column(column)].value;
     trigger_y = (GameplayWord)(long)sector;
     tag = sector_hitag[(long)trigger_y].value;
     tag &= 255;

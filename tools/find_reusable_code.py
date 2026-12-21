@@ -15,7 +15,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from restoration_build import ROOT, assert_fresh, load_units
-from verify_c_leaf import parsed_leaf_object, leaf_public_name, LEAF_CODE_SLICES, LEAF_ENTRY_PREFIXES
+from verify_c_leaf import parsed_leaf_object, leaf_public_name, LEAF_CODE_SLICES
 
 
 def instruction_windows(data, blocked, minimum=8, maximum=32):
@@ -72,7 +72,7 @@ def native_ranges(rows, publics, segments, fixups, image):
         if public not in entries:
             continue
         seg, offset = entries[public]
-        start = LEAF_CODE_SLICES.get(symbol, (public, LEAF_ENTRY_PREFIXES.get(symbol, 0)))[1]
+        start = LEAF_CODE_SLICES.get(symbol, (public, 0))[1]
         offset += start
         size = row['bytes']
         data = segments[seg]['data'][offset:offset + size]

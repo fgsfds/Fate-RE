@@ -10,7 +10,7 @@ import re
 from build_object_images import CODE_RAW, CODE_SIZE
 from compare_exe import TARGET_SHA256
 from compare_watcom_markers import compare
-from verify_c_leaf import (LEAF_ENTRY_PREFIXES, LEAF_CODE_SLICES,
+from verify_c_leaf import (LEAF_CODE_SLICES,
                            leaf_public_name, leaf_code_bounds)
 from match_objects import read_object
 from le_fixups import read_le_fixups
@@ -209,10 +209,10 @@ def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, i
         return (length, inline_bytes, placed,
                 [(site - start, *details) for site, *details in widths if start <= site < end],
                 len(selected))
-    if any(a < start for a, _ in ranges) or any(site < start for site, *_ in widths):
-        raise ValueError('Cannot attribute a marker or changed branch in the retained prefix')
-    return (length, inline, [(a - start, b - start) for a, b in ranges],
-            [(site - start, *details) for site, *details in widths], invocations)
+    if (any(not 0 <= a < b <= size for a, b in ranges)
+            or any(not 0 <= site < size for site, *_ in widths)):
+        raise ValueError('Marker or changed branch outside the compiler public')
+    return measurement
 
 
 # Diagnostic objects never run. A literal short jump can skip over a
