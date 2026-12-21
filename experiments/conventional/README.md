@@ -2,10 +2,13 @@
 
 The `all` target uses WMAKE to build five complete C objects and link
 three DOS/4G images. A separate [editor target](#linked-map-editor)
-links seven consecutive functions from one archive member. The [exact game build](../../docs/EXACT-BUILD.md)
-remains the default. These small images exercise symbol resolution.
-**Do not run them.** The caller, BSS storage and two shared exits are
-test support, with no game logic or initialization behind them.
+links seven consecutive functions from one archive member. The
+[palette target](#linked-palette-and-input) links 21 functions across four
+archive members with either of two runtimes. The
+[exact game build](../../docs/EXACT-BUILD.md) remains the default.
+
+**Do not run these small images.** They test symbol resolution. The callers
+and storage are test support. Some targets also supply temporary shared exits.
 
 ## Build on Windows
 
@@ -310,22 +313,85 @@ The editor uses Build's original planar pixel assembly. The default
 pipeline retains its existing C pixel operations. This trial changes
 neither the default executable nor the restoration totals.
 
+## Linked palette and input
+
+The `palette` target compiles the palette fades, presentation input, VGA
+output and Build mouse reader from the same sources as the exact build.
+The [caller](palhost.c) supplies storage and requests one palette reset.
+[WLINK](palette.rsp) gets the rest by demand from `palette.lib` and DOS
+`CLIB3R.LIB`. This target uses no assembly exit substitutes. The VGA loop
+and mouse driver interrupts remain inline in the restored sources.
+
+Use `-Watcom $watcom` alone for the 10.5 control. For the older trial,
+point `$legacy` at a matching 10.0a installation containing `BIN`, `BINB`
+and `LIB386`. WMAKE and WLIB stay at 10.5. This target switches WCC386,
+WLINK 10.0, the linker configuration, stub and runtime together. The
+stage script checks each input by digest. The wrapper stages DOS names
+for long includes and checks each object's transitive dependencies against
+its makefile rule. Only `vgapal.obj` and the caller use `/os` here.
+
+```powershell
+$legacy = 'C:\WAT100A'
+$old = .\experiments\conventional\build.ps1 -Watcom $watcom -Target palette -Watcom100a $legacy
+$again = .\experiments\conventional\build.ps1 -Watcom $watcom -Target palette -Watcom100a $legacy
+$new = .\experiments\conventional\build.ps1 -Watcom $watcom -Target palette
+```
+
+Run the optional [verifier](check_palette.py) after linking with
+matching-decomp 2.5.185 or later. Use `--controls` with a completed
+exact build directory to compare each loose object. The demo and exact
+build outputs are optional verification inputs.
+
+```powershell
+python experiments/conventional/check_palette.py $old $rekit --repeat $again
+python experiments/conventional/check_palette.py $old $rekit --reference work/reference.exe --controls work/exact
+python experiments/conventional/check_palette.py $new $rekit --reference work/reference.exe
+```
+
+| Member in physical order | Public functions | CODE bytes | Absolute fields | Relative fields |
+| --- | ---: | ---: | ---: | ---: |
+| `mouse` | 2 | 90 | 2 | 0 |
+| `vgapal` | 2 | 50 | 0 | 0 |
+| `palfade` | 15 | 1,605 | 91 | 17 |
+| `presinp` | 2 | 191 | 14 | 3 |
+| Total | 21 | 1,936 | 107 | 20 |
+
+WLINK places the four units in the order `palfade`, `presinp`, `vgapal`,
+`mouse`. Both profiles reproduce the released CODE segments with their
+OMF bindings. The separate 51-byte caller and twelve runtime members
+are excluded from the table. The verifier checks the provider list
+and tests complete `_TEXT` placements for `cstrt386`, `memmove` and
+`__stos` independently.
+
+| Linker | LE header offset | File bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| 10.0 | 10,832 | 16,477 | `e1738a7fe6b5988fec2a0be2d9da18ab08abaf5e0e4a17588eb2b42e4725e524` |
+| 10.5 | 11,392 | 16,989 | `bfa19ad9f07971bf791ac9bcb192d2f834fb19a7db8cb508f62ad3b45b8e4034` |
+
+Both trials produced two objects, two pages and 161 native LE records at
+161 sites. Repeated clean builds of each profile had identical loose
+objects and executables. WLIB timestamps and their checksums varied.
+The verifier reports the strict archive comparison separately and
+rejects any unexplained difference. See the
+[historical controls](../../docs/HISTORICAL-LINKING.md#palette-link-and-dos-prefix)
+for the runtime and stub evidence.
+
 ## Provenance and open work
 
 The bundled DOS WCC386 uses `/4r /s /or /bt=dos` for restored sources.
-Only the test caller uses `/os`. WASM 10.5 assembles the two temporary
+In `all` only the test caller uses `/os`. WASM 10.5 assembles the two temporary
 symbolic returns. The linker resolves them in each trial without fixup
 patches. The test assembler and exits do not establish the original
 assembler or the owners of the shared epilogues.
 
 [Common link options](common.rsp) select `system dos4g` through the
 pinned `WLINK.LNK` and `WLSYSTEM.LNK`. WLINK uses the supplied `WSTUB.EXE`.
-The bundled `CLIB3R.LIB` supplies ten members including `cstrt386` and
+For `all` the bundled `CLIB3R.LIB` supplies ten members including `cstrt386` and
 `cmain386`. The exact member list is checked by the verifier. WLINK 10.5
 warned 1008 and still produced output when `MATH387R.LIB` was absent.
 The clean trial stages it and `EMU387.LIB`. Neither supplies a selected
 member in these maps.
 
 The full game still needs its own source and data boundaries, startup,
-shared returns, subsystem order, alignment, stub and relocation stream.
+shared returns, subsystem order, alignment and relocation stream.
 See the [promotion criteria](../../docs/HISTORICAL-LINKING.md#default-build-acceptance).

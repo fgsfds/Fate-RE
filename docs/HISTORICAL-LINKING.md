@@ -338,6 +338,24 @@ It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client
 object flags include 0x40, absent from Fate, and the data base differs.
 
+## Palette link and DOS prefix
+
+The [conventional palette build](../experiments/conventional/README.md#linked-palette-and-input)
+repeats the vendor stub result with ordinary WMAKE, WLIB and WLINK.
+WLINK 10.0 binds the supplied 10,822-byte `WSTUB.EXE`. The resulting
+10,830-byte MZ image, six MZ relocations and two padding bytes match
+Fate up to its LE header at 10,832. The 10.5 control starts LE at 11,392.
+The released executable enters only the optional verification step.
+
+The four source members cover 1,936 CODE bytes with 127 OMF fields.
+Both profiles resolve them without a patch. The 10.0a DOS library's
+727-byte startup and 76-byte `memmove` match at `0x5ff08` and `0x62d49`.
+The 10.5 library has a different startup and a 77-byte `memmove`.
+Both libraries match the 163-byte `__stos` at `0x62de0`. The older
+runtime is the stronger candidate for this group. These are vendor
+members and contribute no recovered source. The matching DOS prefix
+does not establish the full game's LE layout or entry configuration.
+
 ## Startup actor arrays under ordinary WLINK
 
 [probe_startup.py](../experiments/probe_startup.py) compiles the production
@@ -418,7 +436,8 @@ trial and the game.
 1. Test adjacent game units and additional library members. Change one ordering,
    segment alignment or grouping choice at a time. Compare SEGDEF, GRPDEF,
    PUBDEF, EXTDEF and FIXUPP with maps and linker padding. Record failures.
-2. Recover startup, runtime, stub, stack and extender configuration. Test
+2. Keep the verified DOS prefix and test full-game startup, runtime, stack
+   and extender configuration. Vary
    DOS4G responses and compare headers, objects, page maps and encoded
    relocation streams. Rebuild libraries where source is available and
    follow the [binary dependency policy](BINARY-DEPENDENCIES.md).

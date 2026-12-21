@@ -24,6 +24,27 @@ engine : engine.lib .SYMBOLIC
 # Compile the shared-return trial independently of the three link targets.
 native : native.lib .SYMBOLIC
 
+palette : palette.exe .SYMBOLIC
+
+palfade.obj : palfade.c palfade.h fadetab.c fadeloop.c palstart.c &
+              fadeinen.c paladj.c fadeupd.c vgapal.h
+    $(CC) palfade.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+vgapal.obj : vgapal.c vgapal.h waitret.c
+    $(CC) vgapal.c $(CFLAGS) /os /dFATE_DOS_SHORT_NAMES /fo=$@
+
+presinp.obj : presinp.c bmouse.h
+mouse.obj : mouse.c bmouse.h
+
+palhost.obj : palhost.c palfade.h
+    $(CC) palhost.c $(HOSTFLAGS) /fo=$@
+
+palette.lib : presinp.obj palfade.obj vgapal.obj mouse.obj
+    $(AR) palette.lib /n /b +presinp.obj +palfade.obj +vgapal.obj +mouse.obj
+
+palette.exe : palhost.obj palette.lib palette.rsp
+    $(LD) @palette.rsp
+
 editor : editor.exe .SYMBOLIC
 
 editunit.obj : editunit.c line256.c line16.c modes16.c clear2d.c grid2d.c &
@@ -67,7 +88,7 @@ native.lib : engunit.obj
 .asm.obj :
     $(AS) -3r -fo=$@ $<
 
-# Only the harness opts for size. Keep the recovered modules on their own flags.
+# Keep the link harness on separate flags.
 host.obj : host.c
     $(CC) host.c $(HOSTFLAGS) /fo=$@
 

@@ -1,0 +1,6 @@
+system dos4g
+name palette.exe
+option verbose
+option map=palette.map
+file palhost.obj
+library palette.lib

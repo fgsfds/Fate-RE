@@ -1,9 +1,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette')]
     [string]$Target = 'all',
-    [string]$Watcom100a
+    [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
 # Stage an isolated DOS filesystem. WMAKE owns compilation, archiving and linking.
 $ErrorActionPreference = 'Stop'
@@ -15,8 +15,8 @@ $unit = switch ($Target) {
 if ($Target -in 'walls', 'editor' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement and editor targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement, editor and palette targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -44,8 +44,9 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
+$legacyPalette = $Target -eq 'palette' -and $Watcom100a
 foreach ($path in $external.Keys) {
-    if ($unit -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe') { continue }
+    if (($unit -or $legacyPalette) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe') { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -70,7 +71,24 @@ if ($Watcom100a) {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
 }
-if (!$unit) {
+if ($legacyPalette) {
+    # DOS WLINK 10.0 reads WLSYSTEM.LNK from BINB. Keep WMAKE and WLIB
+    # on 10.5 and select the compiler, libraries and linker as a group.
+    New-Item -ItemType Directory -Path (Join-Path $stage 'binb') | Out-Null
+    $legacy = @{
+        'bin/wlink.exe' = '33379379fe3034b0083c4455b61600a841c7e97d9bd2dbb016176fd4536fb797'
+        'bin/wlink.lnk' = 'f312c29d7fadd5823c0c64746ebc71845fa83198b591f8f3aae763deec990145'
+        'binb/wlsystem.lnk' = '7efebd9bc495b68c1edcb4674e8d6fb188cbcdf355df8cd91f193a9a752c7bb9'
+        'binb/wstub.exe' = '304f5f20b24894489363228d30ea8756025922eb9aecd929f10c2e3ac3e319f3'
+        'lib386/dos/clib3r.lib' = '8241274ed4fd62f81b1524025cf0207245690241a340ba7388624145518a3eca'
+        'lib386/dos/emu387.lib' = $bundled['watcom/lib386/dos/emu387.lib']
+        'lib386/math387r.lib' = '0317ecaae6a4f993f991885466a15277c966c0b7e2be64ff9b0fc9812617a889'
+    }
+    foreach ($path in $legacy.Keys) {
+        $dest = $path -replace '^bin/', 'binw/'
+        Copy-PinnedInput (Join-Path $Watcom100a $path) $dest $legacy[$path]
+    }
+} elseif (!$unit) {
     foreach ($path in 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
@@ -88,6 +106,26 @@ $sources = @{
     'src/engine/slpsqrt.h' = 'slpsqrt.h'
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
+}
+if ($Target -eq 'palette') {
+    $sources = @{
+        'src/engine/bmouse.h' = 'bmouse.h'
+        'src/engine/getmousevalues.c' = 'mouse.c'
+        'src/fate/presentation_input.c' = 'presinp.c'
+        'src/fate/palette_fade.c' = 'palfade.c'
+        'src/fate/palfade.h' = 'palfade.h'
+        'src/fate/palette_fade_tables.c' = 'fadetab.c'
+        'src/fate/run_palette_fade.c' = 'fadeloop.c'
+        'src/fate/palette_fade_start.c' = 'palstart.c'
+        'src/fate/palette_fade_in_entry.c' = 'fadeinen.c'
+        'src/fate/palette_adjust.c' = 'paladj.c'
+        'src/fate/update_palette_fade.c' = 'fadeupd.c'
+        'src/fate/vgapal.h' = 'vgapal.h'
+        'src/fate/wait_vertical_retrace.c' = 'waitret.c'
+        'src/fate/write_vga_palette.c' = 'vgapal.c'
+        'experiments/conventional/palhost.c' = 'palhost.c'
+        'experiments/conventional/palette.rsp' = 'palette.rsp'
+    }
 }
 if ($Target -eq 'native') {
     $sources = @{
@@ -152,7 +190,7 @@ foreach ($source in $sources.Keys) {
 }
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
-    if (($unit -or $Target -eq 'editor') -and $item -ne 'makefile') { continue }
+    if (($unit -or $Target -in 'editor', 'palette') -and $item -ne 'makefile') { continue }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $item) -Destination $stage
 }
 # Check literal local includes at every depth in this flat stage. Read only
@@ -161,13 +199,37 @@ $files = Get-ChildItem -LiteralPath $stage -File | Where-Object { $_.Extension -
 # WCC386 records local DOS file times in OMF dependency comments.
 # Normalize only these fresh source copies. Incremental edits keep their times.
 $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
+# The DOS build selects short include names. The alternate long forms in
+# those same sources must map to the very same staged files.
+$aliases = @{}
+if ($Target -eq 'palette') {
+    foreach ($path in $sources.Keys) {
+        $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
+    }
+}
+$includes = @{}
 foreach ($file in $files) {
     $file.LastWriteTime = $sourceTime
+    $includes[$file.Name] = @()
     foreach ($line in Get-Content -LiteralPath $file.FullName) {
-        if ($line -match '^\s*#\s*include\s*"([^"]+)"' -and $Matches[1] -notin $files.Name) {
-            throw "$($file.Name) includes missing staged file $($Matches[1])"
-        }
+        if ($line -notmatch '^\s*#\s*include\s*"([^"]+)"') { continue }
+        $name = $Matches[1]
+        if ($name -notin $files.Name -and $aliases.ContainsKey($name)) { $name = $aliases[$name] }
+        if ($name -notin $files.Name) { throw "$($file.Name) includes missing staged file $name" }
+        $includes[$file.Name] += $name
     }
+}
+function Get-UnitInputs([string]$Source) {
+    $seen = @{}
+    $queue = [Collections.Generic.Queue[string]]::new()
+    $queue.Enqueue($Source)
+    while ($queue.Count) {
+        $name = $queue.Dequeue()
+        if ($seen.ContainsKey($name)) { continue }
+        $seen[$name] = $true
+        foreach ($child in $includes[$name]) { $queue.Enqueue($child) }
+    }
+    $seen.Keys
 }
 function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
     if ($rules -notmatch "(?mi)^$Name\.obj\s*:\s*([^\r\n]+)") { throw "Missing $Name.obj rule" }
@@ -176,19 +238,24 @@ function Assert-UnitInputs([string]$Name, [string[]]$Expected) {
         throw "$Name.obj prerequisites differ from its staged sources"
     }
 }
-if ($unit -or $Target -eq 'editor') {
+if ($unit -or $Target -in 'editor', 'palette') {
     $rules = (Get-Content -LiteralPath (Join-Path $stage 'makefile') -Raw) -replace '&\r?\n', ' '
-    if ($Target -eq 'editor') {
+    if ($Target -eq 'palette') {
+        foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'editor') {
         Assert-UnitInputs 'editunit' ($files.Name -ne 'edhost.c')
         Assert-UnitInputs 'edhost' @('edhost.c', 'bgeom.h', 'bsprite.h')
     } else {
         Assert-UnitInputs $unit $files.Name
     }
 }
+$dosPath = if ($legacyPalette) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
 @"
 @echo off
 set WATCOM=C:
-set PATH=C:\BINW;Z:\
+set PATH=$dosPath
 wmake $Target > build.log
 if errorlevel 1 goto end
 echo PASS > done.txt
@@ -253,6 +320,7 @@ $required = switch ($Target) {
     'direct'  { 'direct/trial.exe', 'direct/trial.map' }
     'archive' { 'archive/trial.exe', 'archive/trial.map', 'engine.lib' }
     'engine'  { 'engine.lib' }
+    'palette' { 'palette.exe', 'palette.map', 'palette.lib', 'palhost.obj', 'palfade.obj', 'vgapal.obj', 'presinp.obj', 'mouse.obj' }
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
