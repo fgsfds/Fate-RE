@@ -581,13 +581,16 @@ before repeating a matrix.
   the map coordinates. The [input fixture](../tools/check_collect_input.py)
   catches variants which reverse those writes. All five earlier C contexts
   remain in use.
-- **Counted effect:** /3r /s /or /oa reorders seven-argument motion staging and
-  uses CWDE rather than SI-to-ESI. A store under a hidden pending push uses
-  ESP instead of ESP+4. Model the whole call. `work/peffspn-next/`.
-- **Actor range/routes:** X subtraction stages EBX; turning state stages DL
-  rather than immediate store. Y bounds load ECX from stack; whole crossing hits
-  E1119 and reduced form expands parallel indexed loads. Preserve direct
-  operands and shared record index.
+- **Counted effect** — The split motion call hid three pending pushes.
+  Watcom 10.5 with `/3r /s /or /oa /bt=dos` reproduces the original
+  ESP+4, ESP+12 and ESP+16 operands when all seven arguments are visible
+  in one call. Bind the sprite conversion to SI after masking the angle.
+  Check the buffer contents as well as the arguments and caller's stack.
+- **Actor range and routes** — Earlier range and turning trials changed
+  the subtraction register and immediate store. The eight zone-routing
+  fragments now compile together. Use one index for the 8-byte point
+  and 2-byte sector arrays. Keep actor X and the signed zone limit
+  live across the direct-path decision. The board prefix remains separate.
 - **Teleport sound/destination:** argument setup moves ECX coordinate reload
   and LE sites; destination widens DI instead of DX and adds a copy at +0x7f.
   Recover cross-call lifetimes. `work/terminal-native-next/prep.c`.

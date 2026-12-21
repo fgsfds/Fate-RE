@@ -55,7 +55,7 @@ def exercise(memory, code, count, angle, speed):
 
     launch, motion, listed = (FUNCTION_ADDRESSES[name] for name in
                               ('spawn_sprite_at_position_', 'set_sprite_motion_', 'add_listed_sprite_'))
-    calls = []
+    calls, positions = [], []
 
     def stub(engine, address, _size, _data):
         calls.append(address)
@@ -65,9 +65,17 @@ def exercise(memory, code, count, angle, speed):
             assert eax == 36 and ebx == SECTOR
             assert unpack('<3i', engine.mem_read(edx, 12)) == (*COORDINATES[:2], COORDINATES[2] + 4000)
             assert read('_effect_count', '<h') == count - 1
-            engine.reg_write(UC_X86_REG_EAX, EFFECT)
+            positions.append(edx)
+            # Only the low word carries the sprite ID. Leaving a nonzero
+            # upper half catches a lost sign extension before the motion call.
+            engine.reg_write(UC_X86_REG_EAX, 0x72340000 | EFFECT)
         elif address == motion:
-            stack_args = unpack('<3I', engine.mem_read(engine.reg_read(UC_X86_REG_ESP) + 4, 12))
+            arguments = engine.reg_read(UC_X86_REG_ESP) + 4
+            stack_args = unpack('<3I', engine.mem_read(arguments, 12))
+            # The two launch components overwrite the old position while
+            # three push instructions move the stack pointer below it.
+            assert positions == [arguments + 12]
+            assert unpack('<3I', engine.mem_read(positions[0], 12)) == (edx, ebx, COORDINATES[2] + 4000)
             assert eax == EFFECT and ecx == 0 and stack_args == (1024, 1024, 0)
             assert edx == (sine(angle + 212) << 8) & 0xffffffff
             assert ebx == (sine(angle - 300) << 8) & 0xffffffff
@@ -106,6 +114,22 @@ if __name__ == '__main__':
                                     address=ENTRY, functions=FUNCTION_ADDRESSES)
     memory = image(exe)
     for body in (memory[ENTRY:ENTRY + SIZE], restored):
-        for case in ((0, 0, 0), (-1, 0, 0), (1, 0, 0), (5, 2047, 65535)):
+        for case in ((0, 0, 0), (-1, 0, 0), (1, 0, 0), (5, 2047, 65535),
+                     (3, -213, 32768), (2, 299, 8191), (32767, 300, 65534)):
             exercise(memory, body, *case)
-    print('PASS: 374 bytes, 27 LE relocations, four counted effect scenarios for original and C')
+    for offset, before, after in (
+        (0x77, b'\x89\x44\x24\x04', b'\x89\x44\x24\x00'),  # Write X over the flag.
+        (0x8b, b'\x0f\xbf\xf6', b'\x90\x90\x90'),           # Skip SI sign extension.
+        (0x9e, b'\x8b\x54\x24\x0c', b'\x8b\x54\x24\x10'),  # Read Y in place of X.
+        (0xa2, b'\x89\x44\x24\x10', b'\x89\x44\x24\x14'),  # Write Y over Z.
+    ):
+        assert restored[offset:offset + len(before)] == before
+        altered = bytearray(restored)
+        altered[offset:offset + len(before)] = after
+        try:
+            exercise(memory, bytes(altered), 5, 2047, 65535)
+        except AssertionError:
+            continue
+        raise AssertionError(f'Undetected effect argument mutation at {offset:#x}')
+    print('PASS: 374 bytes, 27 LE relocations, seven counted effect scenarios for both bodies, '
+          'four rejected mutations')

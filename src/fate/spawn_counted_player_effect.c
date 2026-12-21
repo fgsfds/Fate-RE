@@ -7,7 +7,7 @@ extern int spawn_sprite_at_position(int, const long *, int);
 extern void add_listed_sprite(int);
 #pragma aux add_listed_sprite parm [eax] modify exact [eax];
 
-/* Keep C expressions in the registers used by the remaining motion stub. */
+/* Keep the launch parameters and velocity calculations in their original registers. */
 extern long effect_eax(long);
 #pragma aux effect_eax = "" parm [eax] value [eax] modify exact [];
 extern long effect_ebx(long);
@@ -54,58 +54,47 @@ extern long *position_in_edx(long *);
 extern long *current_position(void);
 #pragma aux current_position = "" value [edx] modify exact [];
 #pragma aux spawn_sprite_at_position parm [eax] [edx] [ebx] modify exact [eax ebx edx];
-/* These stack arguments are consumed by the final motion call. */
-extern void stash_first_motion(long component, int stack_flag);
-#pragma aux stash_first_motion = "mov [esp+4],eax" parm routine [eax] [] modify exact [];
-
-extern void retain_second_motion_angle(long);
-#pragma aux retain_second_motion_angle = "" parm [eax] modify exact [esi];
-extern long retain_second_motion_component(long);
-#pragma aux retain_second_motion_component = "" parm [eax] value [eax] modify exact [];
 extern short motion_sprite_id(void);
 #pragma aux motion_sprite_id = "" value [si] modify exact [];
-extern void retain_motion_sprite_order(long);
-#pragma aux retain_motion_sprite_order = "" parm [eax] modify exact [esi];
-/* Push a motion scale without changing the staged value in EAX. */
-extern long push_motion_scale(long component, int scale);
-#pragma aux push_motion_scale = "" parm routine [eax] [] value [eax] modify exact [eax];
-
+extern void stage_y_index(long);
+#pragma aux stage_y_index = "" parm [eax] modify exact [esi];
 extern unsigned char effect_bh(unsigned char);
 #pragma aux effect_bh = "" parm [bh] value [bh] modify exact [];
 extern unsigned char bh_value(void);
 #pragma aux bh_value = "" value [bh] modify exact [];
-extern long effect_speed_in_edx(void);
-#pragma aux effect_speed_in_edx = value [edx] modify exact [];
+extern long edx_value(void);
+#pragma aux edx_value = value [edx] modify exact [];
 
 extern void finish_effect_velocity_store(void);
 #pragma aux finish_effect_velocity_store = "" modify exact [eax];
 extern long x_direction_in_eax(long);
 #pragma aux x_direction_in_eax = parm [eax] value [eax] modify exact [];
 
-/* The motion call consumes the three arguments assembled on the stack. */
-extern void leave_first_motion_on_stack(long);
-#pragma aux leave_first_motion_on_stack = "mov edx,[esp+12]" "mov [esp+16],eax" parm [eax] modify exact [edx];
-extern void call_prepared_effect_motion(long sprite, long second_component);
-#pragma aux call_prepared_effect_motion "set_sprite_motion_" parm [eax] [ebx] modify exact [eax ebx ecx edx];
-
 extern void keep_zero_argument_immediate(long);
 #pragma aux keep_zero_argument_immediate = "" parm [eax] modify exact [ecx];
+
+extern void finish_motion_store(void);
+#pragma aux finish_motion_store = "" modify exact [ebx];
+extern void set_sprite_motion(int, long, long, long, int, int, int);
+#pragma aux set_sprite_motion parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+
+typedef struct {
+    volatile long x, y, z;
+} EffectPosition;
 
 extern void spawn_counted_player_effect(void);
 #pragma aux spawn_counted_player_effect parm caller [] modify exact [eax];
 
 void spawn_counted_player_effect(void)
 {
-    struct {
-        volatile long x, y, z;
-    } position;
+    EffectPosition position;
     short remaining = effect_dx(effect_count);
     long direction;
 
     if (remaining <= 0)
         goto done;
     effect_eax(player_x);
-    effect_ebx(effect_speed_in_edx());
+    effect_ebx(edx_value());
     position_in_edx((long *)&position);
     position.x = eax_value();
     effect_eax(player_y);
@@ -119,26 +108,28 @@ void spawn_counted_player_effect(void)
     effect_eax(spawn_sprite_at_position(36, current_position(), ebx_value()));
     effect_edx(player_angle);
     effect_esi(eax_value());
-    effect_eax((effect_speed_in_edx() + 212) & 2047);
-    effect_eax(sintable[eax_value()]);
+    effect_eax(sintable[(edx_value() + 212) & 2047]);
     effect_ecx(0);
-    effect_eax((unsigned long)eax_value() << 8);
-    keep_zero_argument_immediate(eax_value());
-    stash_first_motion(eax_value(), 0);
-    effect_eax(effect_speed_in_edx() - 300);
-    retain_second_motion_angle(eax_value());
-    effect_eax(push_motion_scale(eax_value(), 1024));
-    effect_eax(eax_value() & 2047);
-    /* Sign-extend the spawned sprite index after masking the angle. */
-    retain_motion_sprite_order(eax_value());
-    effect_esi(motion_sprite_id());
-    effect_eax(sintable[eax_value()]);
-    effect_eax(push_motion_scale(eax_value(), 1024));
-    effect_eax((unsigned long)retain_second_motion_component(eax_value()) << 8);
-    leave_first_motion_on_stack(eax_value());
-    effect_ebx(eax_value());
-    effect_eax(esi_value());
-    call_prepared_effect_motion(eax_value(), ebx_value());
+    keep_zero_argument_immediate((unsigned long)eax_value() << 8);
+    /* This call depends on WCC386 argument ordering. It pushes the flag
+     * first, then the two distances. Save X before the first distance,
+     * index the second direction before the next, then reload X and
+     * store Y. A single call lets WCC386 adjust all three stack offsets. */
+    set_sprite_motion(esi_value(), edx_value(),
+        (effect_eax((unsigned long)eax_value() << 8),
+         effect_edx(position.x),
+         position.y = eax_value(),
+         finish_motion_store(),
+         eax_value()),
+        ecx_value(),
+        (stage_y_index(eax_value() & 2047),
+         effect_esi(motion_sprite_id()),
+         effect_eax(sintable[eax_value()]),
+         1024),
+        (position.x = eax_value(),
+         effect_eax(edx_value() - 300),
+         1024),
+        0);
 
     /* Horizontal speed uses the player heading and the effect's unsigned speed word. */
     effect_eax(player_angle);
@@ -147,32 +138,32 @@ void spawn_counted_player_effect(void)
     effect_eax(sintable[eax_value()]);
     set_speed_low(effect_speed);
     direction = effect_eax(eax_value() >> 3);
-    effect_ebx(effect_eax(effect_speed_in_edx() * x_direction_in_eax(direction)));
+    effect_ebx(effect_eax(edx_value() * x_direction_in_eax(direction)));
     effect_eax(esi_value() * 44);
     VELOCITY(x, eax_value()) = bx_value();
     effect_bx(player_angle);
     effect_bh(bh_value() & 7);
     effect_ebx(bx_value());
     effect_ebx(sintable[ebx_value()]);
-    direction = effect_ebx(ebx_value() >> 3);
-    VELOCITY(y, eax_value()) = (short)effect_edx(effect_speed_in_edx() * direction);
+    effect_ebx(ebx_value() >> 3);
+    VELOCITY(y, eax_value()) = (short)effect_edx(edx_value() * ebx_value());
 
     /* Add the player's momentum, with 16-bit velocity truncation. */
     effect_edx(player_sprite);
-    effect_edx(effect_speed_in_edx() * 44);
+    effect_edx(edx_value() * 44);
     VELOCITY(z, eax_value()) = -1000;
-    effect_bx(VELOCITY(x, effect_speed_in_edx()));
+    effect_bx(VELOCITY(x, edx_value()));
     effect_di(VELOCITY(x, eax_value()));
     effect_ebx((unsigned long)ebx_value() << 3);
     VELOCITY(x, eax_value()) = (short)effect_edi(edi_value() + ebx_value());
-    effect_bx(VELOCITY(y, effect_speed_in_edx()));
+    effect_bx(VELOCITY(y, edx_value()));
     effect_cx(VELOCITY(y, eax_value()));
     effect_ebx((unsigned long)ebx_value() << 3);
     VELOCITY(y, eax_value()) = (short)effect_ecx(ecx_value() + ebx_value());
-    effect_dx(VELOCITY(z, effect_speed_in_edx()));
+    effect_dx(VELOCITY(z, edx_value()));
     effect_di(VELOCITY(z, eax_value()));
-    effect_edx((unsigned long)effect_speed_in_edx() << 3);
-    VELOCITY(z, eax_value()) = (short)effect_edi(edi_value() + effect_speed_in_edx());
+    effect_edx((unsigned long)edx_value() << 3);
+    VELOCITY(z, eax_value()) = (short)effect_edi(edi_value() + edx_value());
     finish_effect_velocity_store();
     add_listed_sprite(effect_eax(esi_value()));
 done:

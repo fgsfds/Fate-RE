@@ -3,6 +3,18 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [counted player effect](../src/fate/spawn_counted_player_effect.c)
+now supplies all 374 bytes from C under Watcom 10.5. A single seven-argument
+motion call lets the compiler track the position buffer across three
+pushes. The two stores and the reload now cost zero inline bytes. This
+form depends on Watcom's argument order and register bindings.
+
+The [fixture](../tools/check_counted_player_effect.py) checks seven
+scenarios on the original and restored routines. It verifies the reused
+position buffer, the sprite ID with nonzero upper bits on return from
+the spawner, all 27 LE sites and the exit stack. Three incorrect slot
+displacements and a missing sign extension are rejected.
+
 The [actor route continuation](../src/fate/route_sectors.c) now compiles
 as one 754-byte public in Watcom 10.5. Its eight former fragments used
 96 inline bytes. Only the seven-byte return that unwinds the shared
@@ -1175,12 +1187,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 368,994 | 88.992% |
+| Compiler-generated instructions | 369,006 | 88.995% |
 | Compiler tables and alignment | 2,722 | 0.656% |
-| Inline assembly in C objects | 18,080 | 4.360% |
+| Inline assembly in C objects | 18,068 | 4.358% |
 | Standalone assembly, tables and alignment | 24,843 | 5.991% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 42,923 | 10.352% |
+| **Known assembly including inline assembly** | 42,911 | 10.349% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
