@@ -72,6 +72,7 @@ check_spawn_environment {exe} | spenv
 check_environment_copy {exe} {build}/envcopy.obj | envcopy
 check_spawn_process {exe} | spawnve
 check_sprite_sequence_state {exe} {build}/sprseq.obj | sprseq
+check_editor_video {exe} {build} | editor16 stereo
 check_clearallviews {exe} {build}/clrviews.obj {build}/pagefill.obj | clrviews pagefill
 check_clearview {exe} {build}/clrview.obj {build}/viewfill.obj | clrview viewfill
 check_hline {exe} {build}/hline.obj | hline

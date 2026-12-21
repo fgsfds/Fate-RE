@@ -2,6 +2,8 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
+#include "vgaport.h"
+
 extern long ydim16, pageoffset;
 
 #pragma aux scale =\
@@ -23,11 +25,6 @@ extern long ydim16, pageoffset;
 	"out dx, ax",\
 	parm [eax]\
 	modify exact [eax edx]\
-
-#pragma aux koutpw =\
-	"out dx, ax",\
-	parm [edx][eax]\
-	modify exact \
 
 #pragma aux koutp =\
 	"out dx, al",\
@@ -135,7 +132,7 @@ drawline16(long x1, long y1, long x2, long y2, char col)
 	if (x1 == x2)
 	{
 		if (y2 < y1) i = y1, y1 = y2, y2 = i;
-		koutpw(0x3ce,0x8+(256<<(x1&7^7)));  //bit mask
+		outpw(0x3ce,0x8+(256<<(x1&7^7)));  //bit mask
 		vlin16((((mul5(y1)<<7)+x1+pageoffset)>>3)+0xa0000,y2-y1+1);
 		return;
 	}
@@ -150,13 +147,13 @@ drawline16(long x1, long y1, long x2, long y2, char col)
 		dx = (x2>>3)-(x1>>3);
 		if (dx == 0)
 		{
-			koutpw(0x3ce,0x8+((lmask&rmask)<<8)); drawpixel(p,readpixel(p));
+			outpw(0x3ce,0x8+((lmask&rmask)<<8)); drawpixel(p,readpixel(p));
 			return;
 		}
 
 		dx--;
 
-		koutpw(0x3ce,0x8+(lmask<<8)); drawpixel(p,readpixel(p)); p++;
+		outpw(0x3ce,0x8+(lmask<<8)); drawpixel(p,readpixel(p)); p++;
 		if (dx > 0) { koutp(0x3cf,0xff); clearbufbyte(p,dx,0L); p += dx; }
 		koutp(0x3cf,rmask); drawpixel(p,readpixel(p));
 		return;

@@ -13,17 +13,6 @@ extern void clearbuf(long, long, unsigned long);
     modify exact [edi ecx];
 
 #include "bufbyte.h"
-
-extern void koutp(long, long);
-#pragma aux koutp = \
-    "out dx, al", \
-    parm [edx][eax] \
-    modify exact [];
-
-extern void koutpw(long, long);
-#pragma aux koutpw = \
-    "out dx, ax", \
-    parm [edx][eax] \
-    modify exact [];
+#include "vgaport.h"
 
 #endif

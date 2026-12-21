@@ -1,0 +1,133 @@
+{
+  "bytes": 273,
+  "previous_inline": 20,
+  "transferred_ranges": [
+    [
+      42,
+      43
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      75,
+      76
+    ],
+    [
+      86,
+      87
+    ],
+    [
+      95,
+      96
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      156,
+      157
+    ],
+    [
+      172,
+      173
+    ],
+    [
+      208,
+      209
+    ],
+    [
+      222,
+      223
+    ],
+    [
+      245,
+      246
+    ],
+    [
+      265,
+      266
+    ]
+  ],
+  "inline_bytes": 6,
+  "inline_offsets": [
+    [
+      92,
+      93
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      223,
+      225
+    ],
+    [
+      266,
+      268
+    ]
+  ],
+  "before_source_sha256": "bbb72673f21ec53656618b6e5fe69406d66b71518fdae4ec66f05ccd97845acd",
+  "source_sha256": "ad58c71eeb50f74eb35a3906cd25f842ef8d33fbba65890ef353bd5d92307f39",
+  "ordinary_object_sha256": "8441f20f3725afb24d614adf7cc6dce4659cb743f03f10b80add0d2b229dc273",
+  "marker_object_sha256": "4de7489d55444694130c1f7ba84ba349dc8516abfa077cfc656f3c7509ec6774",
+  "baseline_marker_sha256": "b08283f3c7229bd6c8fb04451c2cee97a47cd7b907ae7df113e7067c9c147b49",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "stereo.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "baseline_report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "updated_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "publics": [
+    {
+      "symbol": "stereoinit_",
+      "offset": 0,
+      "raw_offset": 520010,
+      "bytes": 123,
+      "previous_inline": 10,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          92,
+          93
+        ],
+        [
+          112,
+          113
+        ]
+      ]
+    },
+    {
+      "symbol": "stereoblit_",
+      "offset": 123,
+      "raw_offset": 520536,
+      "bytes": 150,
+      "previous_inline": 10,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          100,
+          102
+        ],
+        [
+          143,
+          145
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

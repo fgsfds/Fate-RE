@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "c258322cc50562ee3055bbc8da8a9ab34bbc39f14cd125cfbc1573b8f3779135",
-  "report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "build_inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 371356,
+  "compiler_instructions": 371457,
   "compiler_tables_and_alignment": 4770,
-  "inline_assembly": 15718,
+  "inline_assembly": 15617,
   "standalone_assembly": 22795,
   "unattributed": 0,
   "measured_routines": 9655,
@@ -448,6 +448,36 @@
       "source": "src/runtime/graphics_planar_drawing.c",
       "evidence": "tools/data/watcom-vga-planar-transfer.json",
       "sha256": "aa615702a10a7f9fb86d77f16dd3c2bcee8c3a1d1a590852238370cfd4a70aa5"
+    },
+    {
+      "source": "src/engine/stereo.c",
+      "evidence": "tools/data/watcom-stereo-ports-transfer.json",
+      "sha256": "a1ee1acb7499a7c72513e92748498fca1ea68f87dcb9b7f4988eb584011c715f"
+    },
+    {
+      "source": "src/engine/clear_display_pages.c",
+      "evidence": "tools/data/watcom-clear-display-ports-transfer.json",
+      "sha256": "d530be45636053a275fd432f3ec9d8d7b6d3d64920e00d0637bef8a2777c9865"
+    },
+    {
+      "source": "src/engine/clear_viewport.c",
+      "evidence": "tools/data/watcom-viewport-ports-transfer.json",
+      "sha256": "90f520d00c62f5a17446accaf5f48247b92cee285f7edc5d99c09be87b1c530a"
+    },
+    {
+      "source": "src/engine/draw_ega_text.c",
+      "evidence": "tools/data/watcom-ega-ports-transfer.json",
+      "sha256": "4c941ee755aa2ed86d346ded9f25c995238176acadb36ec80133990d3fb7b7b0"
+    },
+    {
+      "source": "src/engine/nextpage.c",
+      "evidence": "tools/data/watcom-page-ports-transfer.json",
+      "sha256": "7b08777bd9cd2d377207307d0a38b078dae8c7d3a939550ab405e6a553348b38"
+    },
+    {
+      "source": "src/engine/editor16.c",
+      "evidence": "tools/data/watcom-editor-ports-transfer.json",
+      "sha256": "1be57c391167f350387c0e60200ef85c7139702d5a2cc0470bdebb5e3ce76b24"
     }
   ],
   "standalone_transfers": [

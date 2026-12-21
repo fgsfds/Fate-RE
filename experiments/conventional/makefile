@@ -146,7 +146,7 @@ slopes.exe : slhost.obj returns.obj slopes.lib slopes.rsp
 editor : editor.exe .SYMBOLIC
 
 editunit.obj : editunit.c line256.c line16.c modes16.c clear2d.c grid2d.c &
-               screen2d.c bgeom.h bsprite.h
+               screen2d.c bgeom.h bsprite.h vgaport.h
 
 edhost.obj : edhost.c bgeom.h bsprite.h
     $(CC) edhost.c $(HOSTFLAGS) /fo=$@

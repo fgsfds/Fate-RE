@@ -162,6 +162,7 @@ if ($Target -eq 'editor') {
         'src/engine/drawline256.c' = 'line256.c'
         'src/engine/drawline16.c' = 'line16.c'
         'src/engine/modes16.c' = 'modes16.c'
+        'src/engine/vgaport.h' = 'vgaport.h'
         'src/engine/clear2dscreen.c' = 'clear2d.c'
         'src/engine/draw2dgrid.c' = 'grid2d.c'
         'src/engine/draw_2d_screen.c' = 'screen2d.c'

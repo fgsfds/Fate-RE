@@ -1,0 +1,357 @@
+{
+  "bytes": 1620,
+  "previous_inline": 320,
+  "transferred_ranges": [
+    [
+      567,
+      569
+    ],
+    [
+      757,
+      759
+    ],
+    [
+      793,
+      795
+    ],
+    [
+      1296,
+      1298
+    ],
+    [
+      1313,
+      1315
+    ],
+    [
+      1322,
+      1324
+    ],
+    [
+      1425,
+      1427
+    ],
+    [
+      1432,
+      1433
+    ],
+    [
+      1446,
+      1447
+    ],
+    [
+      1457,
+      1458
+    ],
+    [
+      1474,
+      1475
+    ],
+    [
+      1491,
+      1493
+    ],
+    [
+      1505,
+      1507
+    ],
+    [
+      1514,
+      1516
+    ]
+  ],
+  "inline_bytes": 296,
+  "inline_offsets": [
+    [
+      91,
+      95
+    ],
+    [
+      141,
+      145
+    ],
+    [
+      201,
+      205
+    ],
+    [
+      247,
+      251
+    ],
+    [
+      317,
+      321
+    ],
+    [
+      372,
+      376
+    ],
+    [
+      441,
+      445
+    ],
+    [
+      483,
+      487
+    ],
+    [
+      503,
+      513
+    ],
+    [
+      575,
+      578
+    ],
+    [
+      603,
+      615
+    ],
+    [
+      684,
+      687
+    ],
+    [
+      759,
+      763
+    ],
+    [
+      795,
+      799
+    ],
+    [
+      813,
+      814
+    ],
+    [
+      820,
+      881
+    ],
+    [
+      896,
+      897
+    ],
+    [
+      909,
+      915
+    ],
+    [
+      924,
+      930
+    ],
+    [
+      969,
+      972
+    ],
+    [
+      1021,
+      1051
+    ],
+    [
+      1102,
+      1105
+    ],
+    [
+      1154,
+      1184
+    ],
+    [
+      1275,
+      1277
+    ],
+    [
+      1326,
+      1353
+    ],
+    [
+      1418,
+      1420
+    ],
+    [
+      1438,
+      1439
+    ],
+    [
+      1463,
+      1464
+    ],
+    [
+      1521,
+      1548
+    ],
+    [
+      1565,
+      1592
+    ]
+  ],
+  "before_source_sha256": "88fc337b556961633f372365c43681b850211208b6ed936d435a524cc03581f5",
+  "source_sha256": "88fc337b556961633f372365c43681b850211208b6ed936d435a524cc03581f5",
+  "ordinary_object_sha256": "cbe704293077645654a6784df45520b2e0aad93e3845f592430281cd764dede6",
+  "marker_object_sha256": "60690b582b9fdcde9e703284d61332c4874ba795518beaef5cfec28d3eea1d1e",
+  "baseline_marker_sha256": "81061ad2151e425a486180d8a2b757e7829dbf58897be9f75651ab9a93417ada",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "editor16.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "baseline_report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "updated_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "publics": [
+    {
+      "symbol": "drawline16_",
+      "offset": 0,
+      "raw_offset": 499406,
+      "bytes": 1225,
+      "previous_inline": 215,
+      "inline_bytes": 209,
+      "inline_offsets": [
+        [
+          91,
+          95
+        ],
+        [
+          141,
+          145
+        ],
+        [
+          201,
+          205
+        ],
+        [
+          247,
+          251
+        ],
+        [
+          317,
+          321
+        ],
+        [
+          372,
+          376
+        ],
+        [
+          441,
+          445
+        ],
+        [
+          483,
+          487
+        ],
+        [
+          503,
+          513
+        ],
+        [
+          575,
+          578
+        ],
+        [
+          603,
+          615
+        ],
+        [
+          684,
+          687
+        ],
+        [
+          759,
+          763
+        ],
+        [
+          795,
+          799
+        ],
+        [
+          813,
+          814
+        ],
+        [
+          820,
+          881
+        ],
+        [
+          896,
+          897
+        ],
+        [
+          909,
+          915
+        ],
+        [
+          924,
+          930
+        ],
+        [
+          969,
+          972
+        ],
+        [
+          1021,
+          1051
+        ],
+        [
+          1102,
+          1105
+        ],
+        [
+          1154,
+          1184
+        ]
+      ]
+    },
+    {
+      "symbol": "qsetmode640350_",
+      "offset": 1225,
+      "raw_offset": 500631,
+      "bytes": 143,
+      "previous_inline": 35,
+      "inline_bytes": 29,
+      "inline_offsets": [
+        [
+          50,
+          52
+        ],
+        [
+          101,
+          128
+        ]
+      ]
+    },
+    {
+      "symbol": "qsetmode640480_",
+      "offset": 1368,
+      "raw_offset": 500774,
+      "bytes": 252,
+      "previous_inline": 70,
+      "inline_bytes": 58,
+      "inline_offsets": [
+        [
+          50,
+          52
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          95,
+          96
+        ],
+        [
+          153,
+          180
+        ],
+        [
+          197,
+          224
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/clear2dscreen.c": "6debf81191723b1b5b3974ae383b3df11a762db17e9f5269f2abbca4de274f4d",
+    "src/engine/draw2dgrid.c": "15719e49bce456d6741f293cfabc4ef09ce41ab514dbd113fd3091bdcd02e739",
+    "src/engine/drawline16.c": "7a525e399029d32cff6a54f3f98ec630abfcbf2d4dab0c08880f5ac20c47e4e4",
+    "src/engine/drawline256.c": "6d9d8307bf685bdf35407016ee0708076be1e135045e5fe3e12f3fcb24f169ae",
+    "src/engine/lines.c": "e981373fbc5bba9227b3d61530b223229291e2f060f984a0adb7d4374c3c2322",
+    "src/engine/modes16.c": "1c96d8a2d77d11661e77cb8383b20bac7a2595877150f0393e80a5b8ad6d9a51",
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

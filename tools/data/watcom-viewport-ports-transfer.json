@@ -1,0 +1,85 @@
+{
+  "bytes": 751,
+  "previous_inline": 248,
+  "transferred_ranges": [
+    [
+      316,
+      317
+    ],
+    [
+      352,
+      353
+    ],
+    [
+      430,
+      431
+    ],
+    [
+      508,
+      509
+    ]
+  ],
+  "inline_bytes": 244,
+  "inline_offsets": [
+    [
+      122,
+      183
+    ],
+    [
+      194,
+      255
+    ],
+    [
+      547,
+      608
+    ],
+    [
+      663,
+      724
+    ]
+  ],
+  "before_source_sha256": "2e2b2b6df64486dcfe54beb3113d4d1ed49535c28f7f5f75dc2a0dd97a226f65",
+  "source_sha256": "ffd195d6a7eeb6399da23aa87a5a0dbdfd49dd6728e22de465dc4f34411843c1",
+  "ordinary_object_sha256": "446259d94230d58047f0754fa4a228050f94be9381f9f327cc8948aeb3f544f8",
+  "marker_object_sha256": "a6cac37c87d91f774ee73e0d49d206308f6eceb3b0f6e27efbe0db1b0e9cd308",
+  "baseline_marker_sha256": "b0e426395af677278aba3306af7f9649d293cb2ea95cc8faff05228013e023ed",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "viewfill.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "baseline_report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "updated_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "publics": [
+    {
+      "symbol": "clearview_",
+      "offset": 0,
+      "raw_offset": 533401,
+      "bytes": 751,
+      "previous_inline": 248,
+      "inline_bytes": 244,
+      "inline_offsets": [
+        [
+          122,
+          183
+        ],
+        [
+          194,
+          255
+        ],
+        [
+          547,
+          608
+        ],
+        [
+          663,
+          724
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/bufbyte.h": "c78a118daee606803d8d041e6680d80d8774908a47d7ff64d1dfc8f735aea0ea",
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd",
+    "src/engine/viewfill.h": "1548cc840290c81b809611e3d4ee63775ad9a6e51af6d0019fe4e018d83d3c21"
+  }
+}

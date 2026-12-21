@@ -30,7 +30,7 @@ void clearallviews(unsigned long dacol)
         {
             for (i = 0; i < 4; i++)
             {
-                koutpw(0x3d4, 0x35 + (i << 8));
+                outpw(0x3d4, 0x35 + (i << 8));
                 clearbuf(0xa0000, 65536 >> 2, 0L);
             }
         }
@@ -41,7 +41,7 @@ void clearallviews(unsigned long dacol)
         switch (video_backend)
         {
         case 0:
-            koutpw(0x3c4, 0x0f02);
+            outpw(0x3c4, 0x0f02);
             clearbuf(0xa0000, 65536L >> 2, 0L);
             break;
         case 1:
@@ -57,21 +57,21 @@ void clearallviews(unsigned long dacol)
         case 3:
             for (i = 0; i < 4; i++)
             {
-                koutp(0x3cd, i);
+                outp(0x3cd, vga_index(i));
                 clearbuf(0xa0000, 16000L, 0L);
             }
             break;
         case 4:
             for (i = 0; i < 4; i++)
             {
-                koutpw(0x3ce, 9 + (i << 12));
+                outpw(0x3ce, 9 + (i << 12));
                 clearbuf(0xa0000, 16000L, 0L);
             }
             break;
         case 5:
             for (i = 0; i < 4; i++)
             {
-                koutpw(0x3d4, 0x35 + (i << 8));
+                outpw(0x3d4, 0x35 + (i << 8));
                 clearbuf(0xa0000, 16000L, 0L);
             }
             break;

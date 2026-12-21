@@ -1,0 +1,271 @@
+{
+  "bytes": 690,
+  "previous_inline": 139,
+  "transferred_ranges": [
+    [
+      24,
+      30
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      45,
+      51
+    ],
+    [
+      224,
+      225
+    ],
+    [
+      237,
+      238
+    ],
+    [
+      280,
+      281
+    ],
+    [
+      296,
+      297
+    ],
+    [
+      366,
+      367
+    ],
+    [
+      411,
+      412
+    ],
+    [
+      439,
+      440
+    ],
+    [
+      537,
+      538
+    ],
+    [
+      593,
+      594
+    ],
+    [
+      614,
+      615
+    ],
+    [
+      664,
+      675
+    ],
+    [
+      681,
+      682
+    ]
+  ],
+  "inline_bytes": 104,
+  "inline_offsets": [
+    [
+      0,
+      19
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      100,
+      102
+    ],
+    [
+      178,
+      180
+    ],
+    [
+      182,
+      192
+    ],
+    [
+      201,
+      203
+    ],
+    [
+      247,
+      252
+    ],
+    [
+      256,
+      263
+    ],
+    [
+      305,
+      309
+    ],
+    [
+      311,
+      312
+    ],
+    [
+      331,
+      338
+    ],
+    [
+      347,
+      350
+    ],
+    [
+      402,
+      411
+    ],
+    [
+      435,
+      437
+    ],
+    [
+      453,
+      457
+    ],
+    [
+      492,
+      495
+    ],
+    [
+      516,
+      522
+    ],
+    [
+      554,
+      556
+    ],
+    [
+      584,
+      593
+    ],
+    [
+      610,
+      612
+    ],
+    [
+      675,
+      676
+    ],
+    [
+      682,
+      685
+    ]
+  ],
+  "before_source_sha256": "3e751eee02acb2a42fec78ed752f91f2d23af547d2fb383c50d9fa09da86736e",
+  "source_sha256": "ea397b1a27e23ac0735b46c1bbb9062fa7d4c09644005f8e99c7818aac2aa545",
+  "ordinary_object_sha256": "06cd3e06a94d9ff8f3949903aaa92766e43210d9a00557241268a2aeaab49b51",
+  "marker_object_sha256": "64005c306e57c7ad236861f41b8bbbd1ad64a4643347a5b64b18a9124cda5bd5",
+  "baseline_marker_sha256": "f4b0e0768e70acd3a293b91fce7f3873dba450ef37dc7d9d8f2a732677b1db0f",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "egatext.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "baseline_report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "updated_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "publics": [
+    {
+      "symbol": "draw_ega_text_",
+      "offset": 0,
+      "raw_offset": 504876,
+      "bytes": 690,
+      "previous_inline": 139,
+      "inline_bytes": 104,
+      "inline_offsets": [
+        [
+          0,
+          19
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          100,
+          102
+        ],
+        [
+          178,
+          180
+        ],
+        [
+          182,
+          192
+        ],
+        [
+          201,
+          203
+        ],
+        [
+          247,
+          252
+        ],
+        [
+          256,
+          263
+        ],
+        [
+          305,
+          309
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          331,
+          338
+        ],
+        [
+          347,
+          350
+        ],
+        [
+          402,
+          411
+        ],
+        [
+          435,
+          437
+        ],
+        [
+          453,
+          457
+        ],
+        [
+          492,
+          495
+        ],
+        [
+          516,
+          522
+        ],
+        [
+          554,
+          556
+        ],
+        [
+          584,
+          593
+        ],
+        [
+          610,
+          612
+        ],
+        [
+          675,
+          676
+        ],
+        [
+          682,
+          685
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

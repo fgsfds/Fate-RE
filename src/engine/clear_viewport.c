@@ -40,17 +40,17 @@ void clearview(unsigned long dacol)
         /* Mask partial groups of four pixels at the viewport edges. */
         x1 = windowx1;
         x2 = windowx2 + 1;
-        koutp(0x3c4, 2);
+        outp(0x3c4, vga_index(2));
         if ((x1 & 3) != 0)
         {
-            koutp(0x3c5, 0x10 - pow2char[x1 & 3]);
+            outp(0x3c5, 0x10 - pow2char[x1 & 3]);
             ptr = (char *)(chainplace + (x1 >> 2));
             for (y = windowy1; y <= windowy2; y++)
                 ptr[ylookup[y]] = (char)dacol;
         }
         if ((x2 & 3) != 0)
         {
-            koutp(0x3c5, pow2char[x2 & 3] - 1);
+            outp(0x3c5, pow2char[x2 & 3] - 1);
             ptr = (char *)(chainplace + (x2 >> 2));
             for (y = windowy1; y <= windowy2; y++)
                 ptr[ylookup[y]] = (char)dacol;
@@ -59,7 +59,7 @@ void clearview(unsigned long dacol)
         x2 = x2 >> 2;
         if (x1 < x2)
         {
-            koutp(0x3c5, 0xf);
+            outp(0x3c5, vga_index(0xf));
             dx = x2 - x1;
             p = chainplace + ylookup[windowy1] + x1;
             for (y = windowy1; y <= windowy2; y++)

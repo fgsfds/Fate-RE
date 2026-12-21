@@ -4,6 +4,8 @@
 // This file has been modified from Ken Silverman's original release.
 /* Frame presentation. See docs/BUILD-SOURCE-REFERENCES.md for the
  * historical ENGINE.C and PRAGMAS.H controls. */
+#include "vgaport.h"
+
 #define MAXPERMS 512
 typedef unsigned char Byte;
 #pragma pack(1)
@@ -36,7 +38,6 @@ extern void select_vesa_draw_page(long);
 extern void faketimerhandler(void);
 extern void agecache(void);
 extern void koutp(long, long);
-extern void koutpw(long, long);
 extern void limitrate(void);
 extern void chainblit(Byte *, Byte *, long);
 extern void redblueblit(Byte *, Byte *, long);
@@ -45,11 +46,6 @@ extern void copybuf(Byte *, Byte *, long);
 /* The port, retrace and pixel loops follow the Build PRAGMAS.H helpers. */
 #pragma aux koutp = \
     "out dx, al" \
-    parm [edx][eax] \
-    modify exact [];
-
-#pragma aux koutpw = \
-    "out dx, ax" \
     parm [edx][eax] \
     modify exact [];
 
@@ -163,7 +159,7 @@ extern Byte in_al(Byte);
 #endif
 
 #define FLIP_PAGE() do { \
-    koutpw(0x3d4, START_REGISTER); \
+    outpw(0x3d4, START_REGISTER); \
     page = (page + 1) & 3; \
 } while (0)
 
@@ -220,7 +216,7 @@ void nextpage(void)
 #endif
         case 0:
             if (chainstat) {
-                koutpw(0x3d4, 12 + (chainplace & 0xff00));
+                outpw(0x3d4, 12 + (chainplace & 0xff00));
                 chainplace += chainsiz;
                 if (chainplace + chainsiz >= 0xb0000)
                     chainplace = 0xa0000;
@@ -264,25 +260,25 @@ void nextpage(void)
 #ifndef PAGE_GUARD
         case 3:
             FLIP_PAGE();
-            koutp(0x3cd, page + (page << 4));
+            outp(0x3cd, page + (page << 4));
             break;
         case 4:
             FLIP_PAGE();
-            koutpw(0x3ce, 9 + (page << 12));
+            outpw(0x3ce, 9 + (page << 12));
             break;
 #endif
         case 5:
             FLIP_PAGE();
-            koutpw(0x3d4, 0x35 + (page << 8));
+            outpw(0x3d4, 0x35 + (page << 8));
             break;
 #ifdef PAGE_GUARD
         case 3:
         case 4:
             FLIP_PAGE();
             if (video_backend == 3)
-                koutp(0x3cd, page + (page << 4));
+                outp(0x3cd, page + (page << 4));
             else
-                koutpw(0x3ce, 9 + (page << 12));
+                outpw(0x3ce, 9 + (page << 12));
             break;
 #endif
         }
@@ -299,12 +295,12 @@ void nextpage(void)
         }
         break;
     case 350:
-        koutpw(0x3d4, 12 + ((pageoffset >> 11) << 8));
+        outpw(0x3d4, 12 + ((pageoffset >> 11) << 8));
         limitrate();
         pageoffset = 225280 - pageoffset;
         break;
     case 480:
-        koutpw(0x3d4, 12 + ((pageoffset >> 11) << 8));
+        outpw(0x3d4, 12 + ((pageoffset >> 11) << 8));
         limitrate();
         pageoffset = 399360 - pageoffset;
         break;

@@ -178,7 +178,7 @@ def page_presentation():
     calls = ('stereoblit_', 'draw_rotated_sprite_', 'faketimerhandler_', 'present_regions_',
              'select_vesa_draw_page_', 'agecache_', 'finish_page_')
     return Module(Unit('engine/nextpage', 'page100'), 'nextpage_', 1655, 24, data,
-                  'check_nextpage', calls, marker_name='pgmark')
+                  'check_nextpage', calls, marker_name='pgmark', headers=('vgaport.h',))
 
 
 def hitscan():
@@ -476,6 +476,7 @@ def measure_inline(module, stage):
 # Only declaration-only headers belong here. A header with an inline
 # helper would need its own instrumented copy for the marker compilation.
 DECLARATIONS = {
+    'vgaport.h': 'b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd',
     'bgeom.h': '10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44',
     'bsprite.h': '9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813',
 }

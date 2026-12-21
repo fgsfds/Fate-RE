@@ -1,0 +1,105 @@
+{
+  "bytes": 413,
+  "previous_inline": 80,
+  "transferred_ranges": [
+    [
+      81,
+      83
+    ],
+    [
+      159,
+      161
+    ],
+    [
+      310,
+      311
+    ],
+    [
+      350,
+      352
+    ],
+    [
+      391,
+      393
+    ]
+  ],
+  "inline_bytes": 71,
+  "inline_offsets": [
+    [
+      86,
+      88
+    ],
+    [
+      106,
+      108
+    ],
+    [
+      190,
+      251
+    ],
+    [
+      313,
+      315
+    ],
+    [
+      355,
+      357
+    ],
+    [
+      396,
+      398
+    ]
+  ],
+  "before_source_sha256": "eec1e8cbcea6214c932bc6d27a269387f2bcb41a146b4836186a6bfda245e0fa",
+  "source_sha256": "06c6fd30429350e24cc571288d435a3e20ae019d77badc313e16d430d15bf0ac",
+  "ordinary_object_sha256": "5d89803a851354122120c232d9e1cc3212fd3da9541ab52e2165d5b2c3808ef0",
+  "marker_object_sha256": "40614eff08b3911c10406e179263265689530716b006ec360c72653e0b7364d1",
+  "baseline_marker_sha256": "de5089621f021a103b8f48b7b4e4acc4cc60513bbd27c1b7d8b4559d4940dd92",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "pagefill.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "baseline_report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "updated_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "publics": [
+    {
+      "symbol": "clearallviews_",
+      "offset": 0,
+      "raw_offset": 534186,
+      "bytes": 413,
+      "previous_inline": 80,
+      "inline_bytes": 71,
+      "inline_offsets": [
+        [
+          86,
+          88
+        ],
+        [
+          106,
+          108
+        ],
+        [
+          190,
+          251
+        ],
+        [
+          313,
+          315
+        ],
+        [
+          355,
+          357
+        ],
+        [
+          396,
+          398
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/bufbyte.h": "c78a118daee606803d8d041e6680d80d8774908a47d7ff64d1dfc8f735aea0ea",
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd",
+    "src/engine/viewfill.h": "1548cc840290c81b809611e3d4ee63775ad9a6e51af6d0019fe4e018d83d3c21"
+  }
+}

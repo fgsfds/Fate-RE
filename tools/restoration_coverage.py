@@ -26,10 +26,15 @@ def check_standalone_revision(transfer, source, changes):
     if not changes:
         raise ValueError('Invalid standalone transfer evidence')
     first = changes[0]
+    # A source may supply multiple units built with different switches.
+    # Use the baseline for the object named by the follow-up measurement.
+    baseline = transfer
+    if 'objects' in transfer:
+        baseline = transfer['objects'].get(first.get('object'), {})
     if (first.get('before_source_sha256') != transfer['source_sha256']
             or first.get('target_sha256') != transfer['target_sha256']
-            or not transfer.get('marker_object_sha256')
-            or first.get('baseline_marker_sha256') != transfer['marker_object_sha256']):
+            or not baseline.get('marker_object_sha256')
+            or first.get('baseline_marker_sha256') != baseline['marker_object_sha256']):
         raise ValueError('Invalid standalone transfer baseline')
 
     # Changes in another public of the same source need not repeat this one.
@@ -44,7 +49,8 @@ def check_standalone_revision(transfer, source, changes):
         kept = {i for a, b in public['inline_offsets'] for i in range(a, b)}
         removed = {i - start for a, b in first['transferred_ranges']
                    for i in range(max(a, start), min(b, start + size))}
-        if (row['raw_offset'] != public['raw_offset'] or size != row['bytes']
+        if (row.get('object', first.get('object')) != first.get('object')
+                or row['raw_offset'] != public['raw_offset'] or size != row['bytes']
                 or row['inline_bytes'] != public['previous_inline']
                 or kept & removed or kept | removed != old):
             raise ValueError('Standalone transfer inline ranges differ')

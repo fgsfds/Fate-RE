@@ -1,0 +1,127 @@
+{
+  "bytes": 472,
+  "previous_inline": 60,
+  "transferred_ranges": [
+    [
+      35,
+      37
+    ],
+    [
+      240,
+      242
+    ],
+    [
+      272,
+      273
+    ],
+    [
+      280,
+      282
+    ],
+    [
+      314,
+      316
+    ],
+    [
+      336,
+      338
+    ],
+    [
+      405,
+      407
+    ],
+    [
+      443,
+      445
+    ]
+  ],
+  "inline_bytes": 45,
+  "inline_offsets": [
+    [
+      88,
+      102
+    ],
+    [
+      127,
+      128
+    ],
+    [
+      231,
+      233
+    ],
+    [
+      407,
+      421
+    ],
+    [
+      445,
+      459
+    ]
+  ],
+  "before_source_sha256": "9aa6b8e337151833408db42c33458a84bfc94e5690692d63fcf16f71ce286d3a",
+  "source_sha256": "cc1f007e7e133c75e0282788d0e77c3311153a28d68cad04e76df71bd01e7b9a",
+  "ordinary_object_sha256": "9b3deac6b777418dcc3835fdfa93dc85a83e079cef98ebdd30fa6956e4cc425f",
+  "marker_object_sha256": "dee3b4a54310a683c3b8fc46974e7cdf0f86d49566b693661f6f7a732ecea6ba",
+  "baseline_marker_sha256": "6bc1504960ac24d5a76282d95ebe72cb9a0f520b01d6329b3c80bd4233c8bd97",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "pgshow.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "8fead0828ecf820f727aa3d588d3c75f0ba4f08dcd6fe2369bf4aff848039e90",
+  "baseline_report_sha256": "98364649bd27441e901b73b23e9df5dca874802ec64e2ba5072d8098191858b7",
+  "updated_report_sha256": "c3a5934317e78fee4301599f52b90ed256d7672386b8a3f6afc1b52bb26f32aa",
+  "publics": [
+    {
+      "symbol": "page_display_186_",
+      "offset": 0,
+      "raw_offset": 461852,
+      "bytes": 152,
+      "previous_inline": 17,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          88,
+          102
+        ],
+        [
+          127,
+          128
+        ]
+      ]
+    },
+    {
+      "symbol": "page_display_40a_",
+      "offset": 152,
+      "raw_offset": 462496,
+      "bytes": 197,
+      "previous_inline": 11,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          79,
+          81
+        ]
+      ]
+    },
+    {
+      "symbol": "page_display_5a5_",
+      "offset": 349,
+      "raw_offset": 462907,
+      "bytes": 123,
+      "previous_inline": 32,
+      "inline_bytes": 28,
+      "inline_offsets": [
+        [
+          58,
+          72
+        ],
+        [
+          96,
+          110
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

@@ -68,6 +68,14 @@ class CoverageRendering(unittest.TestCase):
         check = restoration_coverage.check_standalone_revision
         check(previous, b'original', [])
         check(previous, b'revised', [first])
+        split = dict(target_sha256='target', source_sha256=previous['source_sha256'],
+                     objects={'a.obj': dict(marker_object_sha256='probe'),
+                              'b.obj': dict(marker_object_sha256='other')},
+                     transfers=[dict(previous, object='a.obj')])
+        check(split, b'revised', [dict(first, object='a.obj')])
+        for name, marker in (('b.obj', 'probe'), ('b.obj', 'other'), ('unknown.obj', 'probe')):
+            with self.subTest(name=name, marker=marker), self.assertRaises(ValueError):
+                check(split, b'revised', [dict(first, object=name, baseline_marker_sha256=marker)])
         with self.assertRaises(ValueError):
             check(previous, b'revised', [])
         for bad in (dict(before_source_sha256='wrong'), dict(target_sha256='wrong'),

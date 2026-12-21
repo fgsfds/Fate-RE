@@ -1,5 +1,7 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 
+#include "vgaport.h"
+
 /* The frame starts at ESP after begin_ega_frame. The two stack
  * arguments follow the saved registers and return address. */
 struct ega_frame {
@@ -33,12 +35,9 @@ extern void begin_ega_frame(long x, long y, long foreground, long background);
 #pragma aux begin_ega_frame = "push esi" "push edi" "push ebp" "sub esp,24h" \
     "push edx" "push ebx" "mov esi,ecx" "mov edx,3ceh" "mov [esp+20h],eax" \
     parm [eax] [edx] [ebx] [ecx] modify exact [esi edx];
-extern void write_ega_controller(long value);
-#pragma aux write_ega_controller = "out dx,al" parm [eax] modify exact [];
-extern long read_ega_controller(void);
-#pragma aux read_ega_controller = "mov edx,3cfh" "in al,dx" value [eax] modify exact [eax edx];
-extern void select_ega_controller(long index);
-#pragma aux select_ega_controller = "mov edx,3ceh" "out dx,al" parm [eax] modify exact [edx];
+/* Only the low byte changes on these EGA reads. */
+extern long read_ega_controller(unsigned port);
+#pragma aux read_ega_controller = "in al,dx" parm [edx] value [eax] modify exact [eax];
 extern void restore_ega_text_frame(void);
 #pragma aux restore_ega_text_frame = "add esp,2ch" modify exact [];
 extern void finish_ega_text(void);
@@ -109,8 +108,6 @@ extern volatile unsigned char *ega_destination(unsigned char *);
 #pragma aux ega_destination = parm [edi] value [edi] modify exact [edi];
 extern long data_port(long);
 #pragma aux data_port = parm [edx] value [edx] modify exact [];
-extern void output_mask(long, long);
-#pragma aux output_mask = "out dx,al" parm [edx] [eax] modify exact [];
 extern void prime_latch(unsigned char);
 #pragma aux prime_latch = parm [al] modify exact [];
 extern long ega_accumulator(long);
@@ -179,9 +176,9 @@ void draw_ega_text(long x, long y, long foreground, long background,
 
     /* Switch the controller to write mode 2 until the text ends. */
     begin_ega_frame(x, y, foreground, background);
-    write_ega_controller(5);
-    write_ega_controller((read_ega_controller() & 0xfc) + 2);
-    select_ega_controller(8);
+    outp(current_edx(), ega_accumulator(5));
+    outp(0x3cf, (read_ega_controller(0x3cf) & 0xfc) + 2);
+    outp(0x3ce, ega_accumulator(8));
     if (ega_accumulator(frame.small_font) == 1) {
         unsigned char *font = bind_font_ecx(smalltextfont);
         long width = bind_edi(4);
@@ -233,9 +230,9 @@ aligned_row:
         volatile unsigned char *pixel;
         long fill = ega_accumulator(255);
         long port = data_port(0x3cf);
-        output_mask(port, fill);
+        outp(port, fill);
         if (frame.width == 4)
-            output_mask(current_edx(), 0x7c);
+            outp(current_edx(), ega_accumulator(0x7c));
         pixel = ega_destination(left_byte());
         prime_latch(*pixel);
         *pixel = (unsigned char)ega_accumulator(ega_background());
@@ -250,11 +247,11 @@ aligned_row:
         port = data_port(0x3cf);
         bits = ega_accumulator(current_accumulator() & 255);
         width = bind_edi(frame.width);
-        output_mask(port, bits);
+        outp(port, bits);
         if (width == 4) {
             set_mask_byte(*glyph_pointer());
             set_mask_byte(glyph_alignment() & 0x7c);
-            output_mask(current_edx(), current_accumulator() & 255);
+            outp(current_edx(), current_accumulator() & 255);
         }
         pixel = ega_destination(left_byte());
         prime_latch(*pixel);
@@ -287,7 +284,7 @@ split:
             port = data_port(0x3cf);
             set_mask_byte(left_mask());
             pixel = ega_destination(left_byte());
-            output_mask(port, current_accumulator());
+            outp(port, current_accumulator());
             prime_latch(*pixel);
             *pixel = (unsigned char)ega_accumulator(ega_background());
             keep_accumulator(~(long)left_mask());
@@ -302,7 +299,7 @@ split:
             mask = start_left_mask(0x7c, count);
             port = current_edx();
             pixel = current_pixel();
-            output_mask(port, mask);
+            outp(port, mask);
             prime_latch(*pixel);
             *pixel = (unsigned char)ega_accumulator(ega_background());
             count = shift_bits((unsigned char)ega_accumulator(ega_accumulator(8) - frame.scratch));
@@ -311,7 +308,7 @@ split:
         }
         {
             volatile unsigned char *pixel = ega_destination(right_byte());
-            output_mask(current_edx(), current_accumulator());
+            outp(current_edx(), current_accumulator());
             prime_latch(*pixel);
             *pixel = (unsigned char)ega_accumulator(ega_background());
         }
@@ -354,7 +351,7 @@ split:
         keep_accumulator(bits & mask);
         set_edx(0x3cf);
         count = shift_bits((unsigned char)frame.shift);
-        output_mask(current_edx(), current_accumulator());
+        outp(current_edx(), current_accumulator());
         prime_latch(*pixel);
         color = ega_accumulator(frame.foreground);
         bits = expanded_glyph(frame.scratch);
@@ -375,7 +372,7 @@ split:
         frame.mask = mask;
         mask = start_left_mask(mask, count);
         pixel = current_pixel();
-        output_mask(current_edx(), mask);
+        outp(current_edx(), mask);
         prime_latch(*pixel);
         color = ega_accumulator(frame.foreground);
         count = shift_bits((unsigned char)frame.shift);
@@ -384,7 +381,7 @@ split:
     }
     {
         volatile unsigned char *pixel = ega_destination(right_byte());
-        output_mask(current_edx(), current_accumulator());
+        outp(current_edx(), current_accumulator());
         prime_latch(*pixel);
         *pixel = (unsigned char)ega_accumulator(frame.foreground);
         carry_row(frame.row + 1);
@@ -399,8 +396,8 @@ advance:
     goto next_character;
 
 done:
-    select_ega_controller(5);
-    write_ega_controller(read_ega_controller() & 0xfc);
+    outp(0x3ce, ega_accumulator(5));
+    outp(0x3cf, read_ega_controller(0x3cf) & 0xfc);
     restore_ega_text_frame();
     finish_ega_text();
 }
