@@ -49,6 +49,10 @@ def mixed_routine(selector):
         if layout is None:
             return None
         entry, size = layout.ENTRY, layout.LENGTH
+    elif Path(name).stem in ('draw2dscreen', 'draw_2d_screen', 'draw_2d_map'):
+        from editor_map import ENTRY, SIZE
+        name = 'draw2dscreen'
+        entry, size = ENTRY, SIZE
     elif name == 'collect_input':
         from verify_c_leaf import INPUT_SELECTION_LAYOUT as layout
         entry, size = layout['original_address'], layout['original_size']

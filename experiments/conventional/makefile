@@ -165,8 +165,9 @@ geometry.exe : geohost.obj returns.obj mirret.obj cmpmir.obj &
 
 editor : editor.exe .SYMBOLIC
 
-editunit.obj : editunit.c line256.c line16.c modes16.c clear2d.c grid2d.c &
-               screen2d.c bgeom.h bsprite.h vgaport.h
+editunit.obj : editunit.c edvideo.c lines.c line256.c line16.c modes16.c &
+               clear2d.c grid2d.c screen2d.c bgeom.h bsprite.h vgaport.h
+    $(CC) editunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
 
 edhost.obj : edhost.c bgeom.h bsprite.h
     $(CC) edhost.c $(HOSTFLAGS) /fo=$@

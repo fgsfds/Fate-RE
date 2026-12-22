@@ -215,7 +215,7 @@ def check_editor(stage, rekit, controls, historical, reference):
     # and the demo. No substituted return operands are needed.
     pairs = [(historical, prefix + last, EDITOR.size)]
     if controls:
-        pairs.append((controls / 'editor16.obj', prefix, 3516))
+        pairs.append((controls / 'editor16.obj', prefix + last, EDITOR.size))
     for source, names, size in pairs:
         if source:
             args = [a for name in names for a in ('--public', name)]
@@ -335,7 +335,7 @@ if __name__ == '__main__':
     mode.add_argument('--movement', action='store_const', dest='trial', const=MOVEMENT,
                       help='Check the shared movement and height query return')
     mode.add_argument('--editor', action='store_const', dest='trial', const=EDITOR,
-                      help='Check the linked 10.0a editor stage')
+                      help='Check the linked editor stage with either compiler')
     parser.add_argument('--reference', type=Path, help='Verify native wall ordering or the editor archive against the pinned demo')
     mode.add_argument('--walls', action='store_const', dest='trial', const=WALLS,
                       help='Check the 10.0a walls stage')

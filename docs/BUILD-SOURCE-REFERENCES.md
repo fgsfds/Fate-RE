@@ -136,7 +136,7 @@ C return.
 
 ### Editor map
 
-The experimental [map renderer](../src/engine/draw_2d_screen.c)
+The [map renderer](../src/engine/draw_2d_screen.c)
 uses lines 5895 through 6072 of the pinned `SRC/ENGINE.C`. The editor
 unit reuses the earlier `drawline16` and grid pragmas for VGA access,
 register assignments and fixed-point scaling. In particular,
@@ -147,7 +147,11 @@ The seven editor routines occupy `0x10c61` through `0x12622`
 (end exclusive) in the pinned historical CODE segment. The
 [WMAKE trial](../experiments/conventional/README.md#linked-map-editor)
 compares the group in one pass with no displaced jumps or skipped fields.
-Keep the existing C pixel operations in the exact build.
+Both compilers now emit the entire [editor group](../src/engine/editor_group.c).
+WCC386 10.5 needs explicit long promotions on the masked status fields
+and the comparisons with editor mode one. Widening the zero tests changes
+register allocation. The exact build keeps the matching
+[C pixel and magnitude operations](../src/engine/editor_pixels.c).
 
 ### Planar text
 

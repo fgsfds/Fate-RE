@@ -27,7 +27,7 @@ cache/kopen4load kopen4
 cache/kread kread
 cache/initgroupfile initgr
 cache/reportandexit report
-engine/editor16 editor16 /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+engine/editor_group editor16 /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/clippoly4 clippoly
 cache/cacheprefix cacheprf /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 cache/cachelayout cachelay /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
@@ -743,11 +743,7 @@ engine/clippoly_stitch clipjnr /4r /s /or /bt=dos /dSTITCH_EDGE=2
 engine/clippoly_stitch clipjnb /4r /s /or /bt=dos /dSTITCH_EDGE=3
 engine/clippoly_stitch_fragments clpstfr /4r /s /or /bt=dos
 engine/fillpolygon fillpoly
-engine/draw_2d_map_visibility mapvis
-engine/draw_2d_map_wall_lines maplines
-engine/draw_2d_map_wall_markers mapmark
-engine/draw_2d_map_sprite_markers mapsmark
-engine/draw_2d_map_arrow_crosshair maparrow
+engine/editor_pixels edpixels /3r /s /bt=dos
 engine/drawrooms rooms
 engine/sector_scan scanfull
 engine/grouscan_columns gcolrast

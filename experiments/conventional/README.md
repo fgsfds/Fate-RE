@@ -331,27 +331,27 @@ helper or external return remains in the combined object.
 
 ## Linked map editor
 
-Use the same DOS compiler kit as the walls trial. WCC386 10.0a builds
-the objects. WMAKE, WLIB, WLINK, WSTUB and the selected CLIB3R members
-use the 10.5 trial configuration. Each run starts a separate hidden
+Use the bundled compiler or pass `-Watcom100a work/historical-kit`
+to both commands for the older compiler. WMAKE, WLIB, WLINK, WSTUB
+and the selected CLIB3R members use the 10.5 trial configuration. Each run starts a separate hidden
 DOSBox process and waits for it to exit.
 
 ```powershell
-$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target editor -Watcom100a work/historical-kit
-$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target editor -Watcom100a work/historical-kit
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target editor
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target editor
 python experiments/conventional/check_unit.py $a $rekit --editor --repeat $b
 ```
 
 The optional verifier uses matching-decomp 2.5.177 or newer and Capstone.
 Add `--controls work/exact` with the path to your own exact build directory
-to compare the first six functions with `editor16.obj`. Add
+to compare all seven functions with `editor16.obj`. Add
 `--historical <path-to-ENGINE.OBJ>` to check the complete historical
 sequence or `--reference work/reference.exe` to locate the archive member
 and check all of its fixups in the demo. None of those files enters WMAKE.
 
 The [driver](edhost.c) requests `draw2dscreen_` from `editor.lib`.
 It supplies test storage and an empty timer callback. Do not run it.
-[WLINK](editor.rsp) selects the [editor unit](editunit.c) at CODE
+[WLINK](editor.rsp) selects the [editor unit](../../src/engine/editor_group.c) at CODE
 offset 54. Its seven functions occupy 6,593 consecutive bytes.
 
 | Function | Member offset | Bytes |
@@ -368,8 +368,8 @@ The line, grid and map routines all jump to `drawline256_`+1117.
 WCC386 generated the three jumps with their exact original distances.
 The seven bodies, 124 absolute fields and 19 relative calls agree with
 the historical object and match the demo at `0x5446b` after binding.
-The bundled 10.5 compiler also matches the first six functions, then
-allocates four fewer stack bytes and produces a 3,076-byte renderer.
+The bundled 10.5 compiler matches all seven functions with explicit
+long promotions on selected word tests in the map renderer.
 
 Clean runs reproduced both loose objects and `editor.exe`. The
 21,597-byte image has three pages, two objects, 175 native LE records
@@ -379,9 +379,9 @@ The only archive differences observed were the WLIB member time and
 its checksum. The verifier compares CODE and ordered fixups in addition
 to checking the selected providers and the linked file.
 
-The editor uses Build's original planar pixel assembly. The default
-pipeline retains its existing C pixel operations. This trial changes
-neither the default executable nor the restoration totals.
+The archive uses Build's original inline planar pixel operations.
+The exact build verifies the complete object and keeps the existing
+C primitives at their original instruction boundaries.
 
 ## Linked palette and input
 

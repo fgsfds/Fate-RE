@@ -15,6 +15,14 @@ extern void faketimerhandler(void);
 #pragma aux mulscale11 = "imul ebx" "shrd eax,edx,11" \
     parm nomemory [eax][ebx] modify exact [eax edx];
 
+/* Watcom 10.5 narrows these comparisons unless the promotion is
+ * explicit. Leave the initial editstatus == 0 checks at word width. */
+#if __WATCOMC__ >= 1050
+#define EDITOR_TEST(value) ((long)(value))
+#else
+#define EDITOR_TEST(value) (value)
+#endif
+
 void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
 {
     walltype *wal;
@@ -57,7 +65,7 @@ void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
         else
         {
             col = 4;
-            if ((wal->cstat&1) != 0) col = 5;
+            if (EDITOR_TEST(wal->cstat & 1) != 0) col = 5;
             if ((i == linehighlight) || ((linehighlight >= 0) && (i == wall[linehighlight].nextwall)))
                 col += ((numframes&2)<<2);
         }
@@ -67,7 +75,7 @@ void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
         xp2 = mulscale14(wall[wal->point2].x-posxe,zoome);
         yp2 = mulscale14(wall[wal->point2].y-posye,zoome);
 
-        if ((wal->cstat&64) > 0)
+        if (EDITOR_TEST(wal->cstat & 64) > 0)
         {
             if (klabs(xp2-xp1) >= klabs(yp2-yp1))
             {
@@ -83,13 +91,13 @@ void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
         }
         drawline16(320+xp1,200+yp1,320+xp2,200+yp2,col);
 
-        if ((zoome >= 256) && (editstatus == 1))
+        if ((zoome >= 256) && (EDITOR_TEST(editstatus) == 1))
             if (((320+xp1) >= 2) && ((320+xp1) <= 637))
                 if (((200+yp1) >= 2) && ((200+yp1) <= ydim16-3))
                 {
                     col = 2;
                     if (i == pointhighlight) col += ((numframes&2)<<2);
-                    else if ((highlightcnt > 0) && (editstatus == 1))
+                    else if ((highlightcnt > 0) && (EDITOR_TEST(editstatus) == 1))
                     {
                         if (show2dwall[i>>3]&pow2char[i&7])
                             col += ((numframes&2)<<2);
@@ -124,15 +132,15 @@ void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
     if ((zoome >= 256) || (editstatus == 0))
         for(i=0;i<numsectors;i++)
             for(j=headspritesect[i];j>=0;j=nextspritesect[j])
-                if ((editstatus == 1) || (show2dsprite[j>>3]&pow2char[j&7]))
+                if ((EDITOR_TEST(editstatus) == 1) || (show2dsprite[j>>3]&pow2char[j&7]))
                 {
                     col = 3;
-                    if ((sprite[j].cstat&1) > 0) col = 5;
-                    if (editstatus == 1)
+                    if (EDITOR_TEST(sprite[j].cstat & 1) > 0) col = 5;
+                    if (EDITOR_TEST(editstatus) == 1)
                     {
                         if (j+16384 == pointhighlight)
                             col += ((numframes&2)<<2);
-                        else if ((highlightcnt > 0) && (editstatus == 1))
+                        else if ((highlightcnt > 0) && (EDITOR_TEST(editstatus) == 1))
                         {
                             if (show2dsprite[j>>3]&pow2char[j&7])
                                 col += ((numframes&2)<<2);
@@ -170,7 +178,7 @@ void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
                             xp2 = mulscale11(sintable[(sprite[j].ang+2560)&2047],zoome) / 768;
                             yp2 = mulscale11(sintable[(sprite[j].ang+2048)&2047],zoome) / 768;
 
-                            if ((sprite[j].cstat&256) > 0)
+                            if (EDITOR_TEST(sprite[j].cstat & 256) > 0)
                             {
                                 if (((sprite[j].ang+256)&512) == 0)
                                 {
@@ -196,3 +204,5 @@ void draw2dscreen(long posxe, long posye, short ange, long zoome, short gride)
     drawline16(320+xp1,200+yp1,320+yp1,200-xp1,15);
     drawline16(320+xp1,200+yp1,320-yp1,200+xp1,15);
 }
+
+#undef EDITOR_TEST

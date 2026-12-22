@@ -704,9 +704,15 @@ class HorizontalLineSetupLeaf(unittest.TestCase):
                          (0x74282, 2))
         self.assertEqual(LEAVES['drawsprite_wall_cross_prepare_divide_x_'],
                          (0x74288, 4))
-        from verify_c_leaf import LEAF_CONTEXT_SHA256
-        self.assertEqual(LEAF_CONTEXT_SHA256['map_portal_wall_is_already_visible_'],
-                         'c492b1d74288365b10a643d3f3ee6af7cbe7386247eda5f6a45439bb892eb99f')
+
+    def test_editor_wall_visibility_uses_complete_map_and_records(self):
+        from verify_c_leaf import LEAF_CONTEXT_SHA256, LEAF_CONTEXT_RECORD_SHA256
+        self.assertEqual(LEAF_CODE_SLICES['editor_map_000_'], ('draw2dscreen_', 0, 0x1e0, 3077))
+        self.assertEqual(LEAF_CONTEXT_SHA256['draw2dscreen_'],
+                         'b2199c82956507f7d9dee1a8041ba862217049af112c3fa912add96646e7c991')
+        self.assertEqual(LEAF_CONTEXT_RECORD_SHA256['draw2dscreen_'],
+                         'afdea8da58d468a4d052f931934469b8b0f4b47ffaeb87b7e06f1744e2b468c2')
+
 
 class FreeRestorationCoverage(unittest.TestCase):
     def test_free_is_compiler_generated_and_leaves_no_assembly_span(self):

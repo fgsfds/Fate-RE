@@ -8,6 +8,8 @@ engine/lines lines
 engine/modes16 modes16
 engine/clear2dscreen clear2d
 engine/draw2dgrid grid2d
+engine/editor16 edvideo
+engine/draw_2d_screen screen2d
 network/getpkt getpkt
 network/netctrl netctrl
 fate/network_shutdown netstop

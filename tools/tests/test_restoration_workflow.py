@@ -157,6 +157,20 @@ class Registrations(unittest.TestCase):
                          len({row['object'] for row in rows}))
         self.assertNotIn(symbol.rstrip('_')+'_',registrations())
 
+    def test_editor_map_and_primitives_are_verified_together(self):
+        from restore import mixed_routine
+        for selector in ('draw2dscreen_', 'src/engine/draw_2d_screen.c', 'draw_2d_map'):
+            row = mixed_routine(selector)
+            self.assertEqual((row['loaded_address'], row['bytes'], row['assembly_bytes']),
+                             ('0x55227', 3077, 0))
+            self.assertEqual({u.name for u in resolve_units(selector)}, {'editor16', 'edpixels'})
+
+    def test_editor_rejects_duplicate_primitive_offsets(self):
+        import editor_map
+        with patch.object(editor_map, 'SPRITE', editor_map.WALL):
+            with self.assertRaisesRegex(ValueError, 'Invalid editor primitive'):
+                list(editor_map.placements())
+
     def test_context_uses_complete_historical_public_boundaries(self):
         from build_watcom100a import MODULES
         from restore import mixed_routine

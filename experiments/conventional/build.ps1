@@ -13,7 +13,7 @@ $unit = switch ($Target) {
     'movement' { 'moveunit' }
 }
 $archiveOnly = $unit -or $Target -eq 'gamecore'
-if ($Target -in 'walls', 'editor', 'collide' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
+if ($Target -in 'walls', 'collide' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
 if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'collide' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
@@ -166,7 +166,9 @@ if ($Target -eq 'editor') {
         'src/engine/clear2dscreen.c' = 'clear2d.c'
         'src/engine/draw2dgrid.c' = 'grid2d.c'
         'src/engine/draw_2d_screen.c' = 'screen2d.c'
-        'experiments/conventional/editunit.c' = 'editunit.c'
+        'src/engine/editor_group.c' = 'editunit.c'
+        'src/engine/editor16.c' = 'edvideo.c'
+        'src/engine/lines.c' = 'lines.c'
         'experiments/conventional/edhost.c' = 'edhost.c'
         'experiments/conventional/editor.rsp' = 'editor.rsp'
     }
@@ -300,7 +302,7 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'gamecore') {
+if ($Target -in 'palette', 'gamecore', 'editor') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -385,8 +387,9 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'editor') {
-        Assert-UnitInputs 'editunit' ($files.Name -ne 'edhost.c')
-        Assert-UnitInputs 'edhost' @('edhost.c', 'bgeom.h', 'bsprite.h')
+        foreach ($object in 'editunit', 'edhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
     } else {
         Assert-UnitInputs $unit $files.Name
     }

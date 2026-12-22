@@ -3,6 +3,15 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [map editor](../src/engine/editor_group.c) now compiles as one
+6,593-byte unit with both Watcom versions. The 3,077-byte map shares
+its exit with the line renderer. This retires five fragment sources
+and 427 bytes of standalone assembly. Of those bytes, 285 are compiler
+instructions and 142 come from Build inline helpers. The exact build
+continues to use 916 bytes of C for the planar operations and absolute
+values. The [whole-map check](../tools/check_editor_map.py) verifies
+all 817 instructions, 51 DATA fields, 18 calls and the shared exit.
+
 The [whole slope renderer](../src/engine/grouscan.c) supplies 114 bytes
 of control flow, register setup and the return sequence at 34 original
 offsets. The [fixture](../tools/check_slope_flow.py) compares the entire
@@ -1389,12 +1398,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 372,148 | 89.752% |
+| Compiler-generated instructions | 372,433 | 89.821% |
 | Compiler tables and alignment | 4,770 | 1.150% |
-| Inline assembly in C objects | 15,184 | 3.662% |
-| Standalone assembly, tables and alignment | 22,537 | 5.435% |
+| Inline assembly in C objects | 15,326 | 3.696% |
+| Standalone assembly, tables and alignment | 22,110 | 5.332% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 37,721 | 9.097% |
+| **Known assembly including inline assembly** | 37,436 | 9.029% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -380,11 +380,12 @@ check_fillpolygon_spans --exe {exe} --output {build}/fillpolygon-spans-behavior.
 check_fillpolygon_opaque --exe {exe} --output {build}/fillpolygon-opaque-behavior.json | fillpoly
 check_fillpolygon_masked --exe {exe} --output {build}/fillpolygon-masked-behavior.json | fillpoly
 check_fillpolygon_planar_masked --exe {exe} --output {build}/fillpolygon-planar-masked-behavior.json | fillpoly
-check_draw_2d_map_visibility --exe {exe} --output {build}/draw-2d-map-visibility-behavior.json | mapvis
-check_draw_2d_map_wall_lines --exe {exe} --output {build}/draw-2d-map-wall-lines-behavior.json | maplines mapvis
-check_draw_2d_map_wall_markers --exe {exe} --output {build}/draw-2d-map-wall-markers-behavior.json | mapmark maplines mapvis
-check_draw_2d_map_sprite_markers --exe {exe} --output {build}/draw-2d-map-sprite-markers-behavior.json | mapsmark mapmark mapvis
-check_draw_2d_map_crosshair --exe {exe} --output {build}/draw-2d-map-crosshair-behavior.json | maparrow mapsmark maplines mapvis
+check_editor_map {exe} {build}/editor16.obj {build}/edpixels.obj | editor16 edpixels
+check_draw_2d_map_visibility --exe {exe} --output {build}/draw-2d-map-visibility-behavior.json | editor16 edpixels
+check_draw_2d_map_wall_lines --exe {exe} --output {build}/draw-2d-map-wall-lines-behavior.json | editor16 edpixels
+check_draw_2d_map_wall_markers --exe {exe} --output {build}/draw-2d-map-wall-markers-behavior.json | editor16 edpixels
+check_draw_2d_map_sprite_markers --exe {exe} --output {build}/draw-2d-map-sprite-markers-behavior.json | editor16 edpixels
+check_draw_2d_map_crosshair --exe {exe} --output {build}/draw-2d-map-crosshair-behavior.json | editor16 edpixels
 check_drawrooms_view --exe {exe} --output {build}/drawrooms-view-behavior.json | rooms
 check_drawrooms_scan --exe {exe} --output {build}/drawrooms-scan-behavior.json --object {build}/rooms.obj | rooms
 check_scansector_entry --exe {exe} --output {build}/scansector-entry-behavior.json | scanfull
