@@ -390,6 +390,7 @@ def targeted(args, names):
     # Byte/LE verification needs only stdlib; install/reuse emulator dependencies
     # only when fixtures are requested and this object has a registered fixture.
     checks = []
+    cache = None
     if selected:
         dependencies = ensure_dependencies(args.dependencies)
         print(f'Dependencies: {dependencies}')
@@ -397,11 +398,18 @@ def targeted(args, names):
         if any('{asm}' in arg for fixture in selected for arg in fixture.arguments):
             runner.python('targeted-assembly', TOOLS / 'build_assembly.py',
                           TOOLS / 'inputs/nasm/nasm.exe', args.build / 'asm', '--incremental')
-        checks = run_fixtures(runner, args.reference, set(names), args.jobs)
+        if getattr(args, 'reuse_checks', False):
+            from development_cache import FixtureCache
+            from validation_workflow import dependency_files
+            cache = FixtureCache(args.build, args.reference, snapshot, dependency_files(dependencies))
+        checks = run_fixtures(runner, args.reference, set(names), args.jobs, cache=cache)
     assert_fresh(args.build, build_names)
     if validation_inputs() != snapshot:
         raise ValueError('Sources or validation tools changed during the probe; rerun it')
+    if cache is not None:
+        cache.commit()
     report = dict(
+        reused_fixtures=sorted(cache.hits) if cache else [],
         status='passed', mode='targeted', whole_image_verified=False,
         reference_sha256=TARGET_SHA256, routines=rows, fixtures=checks,
         fixtures_requested=args.fixtures, compile=result,
@@ -449,6 +457,8 @@ def behavior(args):
 def whole_build(args):
     options = ['--resume'] if args.build.exists() and not args.clean else []
     options.append('--full' if args.full else '--exact')
+    if getattr(args, 'reuse_checks', False):
+        options.append('--reuse-checks')
     if args.reference:
         options.extend(('--reference', str(args.reference.resolve())))
     if args.watcom100a:
@@ -519,7 +529,14 @@ def main():
                              help='Pinned original or a previously verified FATE.EXE (required for probes)')
         command.add_argument('--dependencies', type=Path)
         command.add_argument('--jobs', type=int, choices=range(1, 9), default=1)
+    for command in (batch_check, validate):
+        command.add_argument('--reuse-checks', action='store_true',
+                             help='Development only: reuse verified results in a focused batch or resumed validation')
     args = parser.parse_args()
+    if getattr(args, 'reuse_checks', False) and (getattr(args, 'finish', False)
+            or getattr(args, 'clean', False) or getattr(args, 'smoke', False)
+            or getattr(args, 'changed', False)):
+        parser.error('--reuse-checks is for development only, not finish, clean, smoke or changed')
     try:
         if sys.flags.optimize:
             raise ValueError('Validation requires assertions; do not use Python -O')

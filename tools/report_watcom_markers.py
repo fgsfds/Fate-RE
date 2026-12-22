@@ -376,7 +376,47 @@ def verified_assembly_entries(inventory, image):
     return entries
 
 
-def report(build, marker_dir, retry_dir=None):
+class ComparisonCache:
+    """Reuse comparisons only. Always recheck actual placements and linked handoffs."""
+    def __init__(self, build):
+        from development_cache import fingerprint, read_record
+        from restoration_build import digest, TOOLS
+        import capstone
+        import sys
+        self.path = build / 'marker-comparisons.json'
+        self.version = fingerprint([sys.version, capstone.cs_version(), capstone.__version__,
+                                    {p.name: digest(p) for p in TOOLS.glob('*.py')},
+                                    {p.name: digest(p) for p in (TOOLS / 'data').glob('*.json')}])
+        self.old = read_record(self.path)
+        self.rows = {}
+        self.hits = 0
+
+    def measure(self, original, marked, public, tables, handoff):
+        from development_cache import fingerprint
+        key = fingerprint([self.version, sha256(original).hexdigest(),
+                           sha256(marked).hexdigest(), public, tables, handoff])
+        row = self.old.get(key)
+        if isinstance(row, dict) and row.get('digest') == fingerprint([key, row.get('data')]):
+            self.hits += 1
+            self.rows[key] = row
+            # JSON arrays lose tuple identity. Mode X checks these ranges
+            # against the exact (start, end) pairs decoded from the object.
+            result, invocations = row['data']
+            return result, [tuple(span) for span in invocations]
+        invocations = []
+        result = compare(original, marked, public, tables, invocation_ranges=invocations, **handoff)
+        data = [result, invocations]
+        self.rows[key] = dict(data=data, digest=fingerprint([key, data]))
+        return data
+
+    def save(self):
+        from restoration_build import write_json
+        write_json(self.path, self.rows)
+        print(f'Marker comparisons reused: {self.hits} of {len(self.rows)}')
+
+
+def report(build, marker_dir, retry_dir=None, *, incremental=False):
+    cache = ComparisonCache(build) if incremental else None
     inventory_file = build / 'c.json'
     inventory = json.loads(inventory_file.read_text(encoding='utf-8'))
     image = (build / 'FATE.EXE').read_bytes()
@@ -463,13 +503,13 @@ def report(build, marker_dir, retry_dir=None):
                     handoff.update(linked_branches(
                         original, marked_files[path], public, filename,
                         inventory, assembly, image, context_pointers))
-                invocation_ranges = []
-                size, inline, ranges, widths, invocations = compare(
-                    original, marked_files[path], public, table_contexts[filename],
-                    invocation_ranges=invocation_ranges, **handoff)
-                public_measurements[key] = (
-                    (size, inline, tuple(ranges), tuple(widths), invocations),
-                    tuple(invocation_ranges))
+                args = original, marked_files[path], public, table_contexts[filename]
+                if cache is not None and not handoff and not table_contexts[filename]:
+                    public_measurements[key] = cache.measure(*args, handoff)
+                else:
+                    invocation_ranges = []
+                    measured = compare(*args, invocation_ranges=invocation_ranges, **handoff)
+                    public_measurements[key] = measured, invocation_ranges
             measurement, invocation_ranges = public_measurements[key]
             if symbol == 'setxmode_':
                 from measure_port_markers import verify_mode_x
@@ -542,6 +582,8 @@ def report(build, marker_dir, retry_dir=None):
     }
     if sum(categories.values()) != CODE_SIZE:
         raise ValueError('Classification does not cover the CODE segment')
+    if cache is not None:
+        cache.save()
     return {
         'code_segment': {key: {'bytes': count, 'percent': 100 * count / CODE_SIZE}
                          for key, count in categories.items()},
@@ -560,8 +602,9 @@ if __name__ == '__main__':
     parser.add_argument('output', type=Path)
     parser.add_argument('--retry-marker-dir', type=Path,
                         help='Retry failures with a targeted distinct-end build')
+    parser.add_argument('--incremental', action='store_true', help='Reuse unchanged object comparisons locally')
     args = parser.parse_args()
-    result = report(args.build, args.marker_dir, args.retry_marker_dir)
+    result = report(args.build, args.marker_dir, args.retry_marker_dir, incremental=args.incremental)
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
     for section in ('code_segment', 'totals', 'unknown_by_reason'):
         print(json.dumps(result[section], indent=2))

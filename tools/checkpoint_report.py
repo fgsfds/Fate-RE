@@ -1,0 +1,58 @@
+"""Produce both ownership inventories and a small summary from one full checkpoint."""
+import argparse
+import json
+from pathlib import Path
+
+from compare_exe import TARGET_SHA256
+from component_inventory import CODE, CODE_END, inventory
+from restoration_build import digest, write_json
+from restoration_diagram import scope_bytes, linked_sites, DEMO_CODE_SITES
+from validation_workflow import validation_inputs
+
+
+def breakdown(counts):
+    standalone = counts['standalone assembly'] + counts.get('assembly table or alignment', 0)
+    inline = counts['inline assembly']
+    total = CODE_END - CODE
+    if (counts['compiler instructions'] + counts['compiler table or alignment']
+            + standalone + inline != total or any(n < 0 for n in counts.values())):
+        raise ValueError('Incomplete CODE attribution')
+    return {name: dict(bytes=n, percent=round(n * 100 / total, 3))
+            for name, n in [('compiler', counts['compiler instructions']),
+                            ('standalone', standalone), ('inline', inline),
+                            ('combined', standalone + inline)]}
+
+
+def checkpoint(build, markers):
+    receipt = json.loads((build / 'validation.json').read_bytes())
+    if (receipt.get('mode') != 'full' or receipt.get('status') != 'passed'
+            or not receipt.get('whole_image_verified') or not receipt.get('reference_compared')
+            or receipt.get('executable_sha256') != TARGET_SHA256
+            or receipt.get('validation_inputs') != validation_inputs()):
+        raise ValueError('Expected current full validation with independent reference')
+    artifacts = receipt['artifact_hashes']
+    if (artifacts.get('FATE.EXE') != TARGET_SHA256
+            or any(digest(build / path) != expected for path, expected in artifacts.items())):
+        raise ValueError('Changed checkpoint artifacts')
+    if json.loads(markers.read_bytes())['totals']['unknown_bytes']:
+        raise ValueError('Resolve unknown marker bytes first')
+    compiled, linked = scope_bytes()
+    summary = dict(sha256=TARGET_SHA256, fixtures=len(receipt['fixtures']),
+                   smoke=receipt['game_smoke'], wmake_bytes=compiled, wlink_bytes=linked,
+                   linked_sites=linked_sites(), code_sites=DEMO_CODE_SITES, profiles={})
+    for name, old in [('bundled', False), ('historical', True)]:
+        if old and 'wat100a/FATE.EXE' not in artifacts:
+            continue
+        data = inventory(build, markers, watcom100a=old)
+        summary['profiles'][name] = breakdown(data['implementation']['CODE'])
+        write_json(build / (name + '-ownership.json'), data)
+    write_json(build / 'checkpoint.json', summary)
+    return summary
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('markers', type=Path)
+    args = parser.parse_args()
+    print(json.dumps(checkpoint(args.build.resolve(), args.markers), indent=2))

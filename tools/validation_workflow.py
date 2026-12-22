@@ -104,7 +104,8 @@ class StageRunner:
             with self.lock:
                 self.rows.append(dict(stage=name, seconds=seconds, status=status,
                                       command=[str(arg) for arg in command], log=str(path)))
-                write_json(self.build / 'stages.json', self.rows)
+                if not quiet or status == 'failed' or len(self.rows) % 32 == 0:
+                    write_json(self.build / 'stages.json', self.rows)
         if not quiet:
             print(f'{name}: PASS ({seconds:.2f}s)', flush=True)
 
@@ -119,25 +120,38 @@ class StageRunner:
 EXCLUSIVE_FIXTURES = frozenset({'check_sendpacket'})
 
 
-def run_fixtures(runner, executable, objects=None, jobs=1):
+def run_fixtures(runner, executable, objects=None, jobs=1, cache=None):
     if not 1 <= jobs <= 8:
         raise ValueError('Fixture jobs must be between 1 and 8')
     selected = fixtures(objects)
     start = time.perf_counter()
 
     def run(fixture):
-        runner.call(fixture.script, [sys.executable, *fixture.command(executable, runner.build)],
-                    quiet=True)
+        def execute():
+            runner.call(fixture.script, [sys.executable, *fixture.command(executable, runner.build)],
+                        quiet=True)
+        if cache is None:
+            execute()
+        else:
+            cache.run(fixture, execute)
 
-    if jobs == 1:
-        for fixture in selected:
-            run(fixture)
-    else:
-        parallel = [fixture for fixture in selected if fixture.script not in EXCLUSIVE_FIXTURES]
-        exclusive = [fixture for fixture in selected if fixture.script in EXCLUSIVE_FIXTURES]
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            list(pool.map(run, parallel))
-        for fixture in exclusive:
-            run(fixture)
+    def schedule():
+        if jobs == 1:
+            for fixture in selected:
+                run(fixture)
+        else:
+            parallel = [fixture for fixture in selected if fixture.script not in EXCLUSIVE_FIXTURES]
+            exclusive = [fixture for fixture in selected if fixture.script in EXCLUSIVE_FIXTURES]
+            with ThreadPoolExecutor(max_workers=jobs) as pool:
+                list(pool.map(run, parallel))
+            for fixture in exclusive:
+                run(fixture)
+    try:
+        schedule()
+    finally:
+        if isinstance(runner, StageRunner):
+            write_json(runner.build / 'stages.json', runner.rows)
+    if cache is not None:
+        print(f'Cached fixtures: {len(cache.hits)} of {len(selected)}')
     print(f'Fixtures: {len(selected)} passed ({time.perf_counter()-start:.2f}s, {jobs} workers)')
     return [fixture.script for fixture in selected]

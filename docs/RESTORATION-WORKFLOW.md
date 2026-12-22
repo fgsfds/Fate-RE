@@ -96,16 +96,18 @@ Select work from a [measured component inventory](BINARY-DEPENDENCIES.md#compone
 Use the latest verified build and its paired marker report. Include `--watcom100a`
 only for an accepted second image. Without it, the queue describes the bundled
 build and can include routines already restored under the historical compiler.
-Use your active plugin path for `$rekit` (2.5.45 or later).
+For two profiles, use the active matching-decomp release (2.5.201 or later).
+Generate both inventories once after full validation and a fresh marker audit.
+Swap the inventory arguments to find opportunities in the other direction.
+The comparison prioritizes assembly ranges with compiler evidence in the
+other profile. Verify the source and ABI before claiming any recovery.
+For one profile, omit `--compare-profile` and its path.
 
 ```powershell
-$cache = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp"
-$release = Get-ChildItem -LiteralPath $cache -Directory |
-    Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } |
-    Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
-$rekit = Join-Path $release.FullName 'scripts/rekit.py'
-python tools/component_inventory.py work/restoration-build --markers work/inline-final.json --watcom100a --output work/measured-components.json
-python $rekit plan work/reference.exe work/measured-components.json --step "review for C restoration" --lane Fate --lane Build --minutes 26 --gap-seconds 10 --limit 8
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.201/scripts/rekit.py"
+$b = "work/restoration-build"
+python tools/checkpoint_report.py $b "$b/markers.json"
+python $rekit plan work/reference.exe "$b/bundled-ownership.json" --compare-profile "$b/historical-ownership.json" --step "review for C restoration" --lane Fate --lane Build --minutes 26 --gap-seconds 10 --limit 8
 python tools/restore.py context src/engine/nextpage.c
 python tools/restore.py context nextpage_ --reference work/reference.exe --dependencies work/deps
 ```
@@ -307,9 +309,10 @@ refresh before the production gate; await each successful result:
 ```powershell
 python tools/restoration_build.py work/<batch> --incremental
 python tools/refresh_code_inventory.py work/<batch> <verified-reference.exe>
-python tools/restore.py validate --build work/<batch>
-# Tooling changes or broad checkpoints:
-python tools/restore.py validate --full --jobs 4 --build work/<batch>
+# Optional development check after refresh, when more edits are likely
+python tools/restore.py validate --reuse-checks --build work/<batch> --reference <verified-reference.exe>
+# For tooling changes without an open batch, run the full gate directly
+python tools/restore.py validate --full --jobs 4 --build work/<batch> --reference <verified-reference.exe>
 python tools/restore.py doctor --build work/<batch>
 ```
 
@@ -343,7 +346,19 @@ python tools/verify_c_suite.py <verified.exe> work/<batch> --output work/<batch>
 python tools/verify_assembly_suite.py <verified.exe> work/<batch>/asm work/<batch>/c.json --output work/<batch>/assembly.json
 ```
 
+After an authorized push, run `python tools/watch_push.py <full-pushed-sha>`
+in a separate terminal while doing independent work. Confirm success for
+that commit before the next push. A timeout or network error leaves CI
+unconfirmed. Inspect the run or restart the watcher for the same SHA.
+Use `checkpoint.json` for fixture counts, link coverage and percentages of
+CODE in standalone, inline and combined assembly for each verified profile.
+
 ### Check several changes together
+
+Use one checkpoint for several successful integrations. Aim for 500–1,000
+new compiler bytes, one coherent module or linker milestone, or 60–90 minutes
+of productive work. These are planning guides. Close sooner for risky edits,
+owner requests or a quota boundary. Avoid repeated full checks between edits.
 
 Use the same build directory and reference throughout a batch. Each focused
 command rechecks the union of selected units and runs their registered
@@ -353,10 +368,26 @@ as `inp100` to check that module directly. For a bundled-only run, omit
 `--watcom100a` and historical-only names throughout.
 
 ```powershell
-$common = @('--build', 'work/restoration-build', '--reference', 'work/reference.exe', '--jobs', '6', '--watcom100a', 'work/historical-kit')
-python tools/restore.py batch numboard wallproj @common
-python tools/restore.py batch heldspr heldproj helddx inp100 @common
+$common = @('--build', 'work/restoration-build', '--reference', 'work/reference.exe', '--jobs', '4', '--watcom100a', 'work/historical-kit')
+python tools/restore.py batch numboard wallproj --reuse-checks @common
+python tools/restore.py batch heldspr heldproj helddx inp100 --reuse-checks @common
 ```
+
+Start with four host workers. Two 48-fixture samples per setting on the
+development PC took 40–49 seconds with four, 44–45 with six and 36–47 with
+eight. Keep exclusive fixtures serial and keep DOSBox launches serialized.
+
+`--reuse-checks` is optional for focused checks and resumed validation.
+The local fixture cache checks the validation snapshot, environment, image,
+arguments, object dependencies, logs and declared outputs. Ambiguous inputs
+run again. Changes to tracked validation inputs invalidate the entire set.
+A matching link from inventory refresh or development validation can skip
+another link after checking build inputs and the pinned executable hash.
+Even with `--full`, this mode writes only `iteration.json` for validation.
+Never use it for publication. Finish, ordinary full validation and clean CI
+run the link and fixtures afresh. Resumed builds can reuse historical compiler
+objects and logs with matching input and output hashes. Clean builds bypass
+that cache. Historical binding and image checks still run.
 
 Each link, C verification or focused check uses a fresh [binder](../tools/leaf_batch.py).
 For eligible single-public actor objects it validates the complete object

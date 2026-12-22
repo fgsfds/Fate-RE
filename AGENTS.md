@@ -6,8 +6,14 @@
 - Follow the [build workflow](docs/RESTORATION-WORKFLOW.md). Serialize pinned
   windowless DOSBox launches in this checkout. Skip gameplay smoke.
 - [Plan a batch](docs/RESTORATION-WORKFLOW.md#plan-a-batch) across Fate and Build.
-  Try whole units first. Use `restore.py batch` for focused checks and
-  `batch --finish` for full validation. Group plugin fixes by checkpoint.
+  Try whole units first. Compare both measured profiles when available.
+  Run focused `restore.py batch <units> --reuse-checks` while iterating.
+  Group several integrations into one checkpoint. Aim for 500–1,000 new
+  compiler bytes, a coherent module or linker milestone, or 60–90 productive
+  minutes. Stop earlier for risk, owner direction or a quota boundary.
+  Run `batch --finish` once with fresh checks. Group plugin fixes by checkpoint.
+  After an authorized push, watch the exact SHA alongside independent work.
+  Resolve failures before publishing again.
 - Prefer readable C. Require exact bytes and LE sites, classes and targets.
   Freeze inputs before acceptance. For a single exact check use
   `python tools/restore.py validate --build work/<batch>`.

@@ -73,6 +73,9 @@ def refresh(build, reference):
 
     c_bytes = c["unique_code_bytes"]
     run("restoration_coverage.py", "--write")
+    from development_cache import save_link
+    from validation_workflow import validation_inputs
+    save_link(build, validation_inputs())
     asm_bytes = asm["unique_code_bytes"]
     print(f'{c["routines"]} C routines, {c_bytes:,} of {c_bytes + asm_bytes:,} CODE bytes '
           f'({c_bytes / (c_bytes + asm_bytes):.2%})')

@@ -117,7 +117,11 @@ def main():
     parser.add_argument('--smoke', action='store_true',
                         help='Opt into DOSBox game smoke (requires --full)')
     parser.add_argument('--smoke-only', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--reuse-checks', action='store_true',
+                        help='Development only: store an iteration receipt instead of acceptance')
     args = parser.parse_args()
+    if args.reuse_checks and (not args.resume or args.smoke or args.smoke_only):
+        parser.error('--reuse-checks requires --resume and excludes smoke')
     if args.smoke and not args.full:
         parser.error('--smoke requires --full')
     build = args.build.resolve()
@@ -132,8 +136,9 @@ def main():
     expected = reference_bytes(args.reference, executable)
     build.mkdir(parents=True, exist_ok=args.resume)
     # Never leave a prior whole-build PASS behind after a failed resumed run.
-    mode = 'full' if args.full else 'exact'
-    write_json(build / 'validation.json', dict(status='pending', mode=mode))
+    receipt = build / ('iteration.json' if args.reuse_checks else 'validation.json')
+    mode = 'iteration' if args.reuse_checks else ('full' if args.full else 'exact')
+    write_json(receipt, dict(status='pending', mode=mode))
     verify_inputs()
     snapshot = validation_inputs()
     dependencies = ensure_dependencies(args.dependencies, capstone_only=not args.full)
@@ -154,14 +159,22 @@ def main():
     assembly = build / 'asm'
     runner.python('assemble', TOOLS / 'build_assembly.py', INPUTS / 'nasm/nasm.exe', assembly,
                   *(['--incremental'] if args.resume else []))
-    runner.python('link', TOOLS / 'build_fate_exe.py', build, assembly,
-                  INPUTS / 'demo/dos-stub.bin', executable, '--graph-library', ROOT / GRAPH_LIBRARY)
+    from development_cache import matches_link, save_link, FixtureCache
+    reused_link = args.reuse_checks and matches_link(build, snapshot)
+    if reused_link:
+        print('Reused pinned exact link for development')
+    else:
+        runner.python('link', TOOLS / 'build_fate_exe.py', build, assembly,
+                      INPUTS / 'demo/dos-stub.bin', executable, '--graph-library', ROOT / GRAPH_LIBRARY)
+        if args.reuse_checks:
+            save_link(build, snapshot)
     # build_fate_exe.py is the single mandatory whole-image hash gate. A supplied
     # original is additionally compared byte for byte, never silently ignored.
     if expected is not None and executable.read_bytes() != expected:
         raise ValueError('Linked executable differs from the pinned reference')
     extra_artifacts = []
     checks = []
+    cache = None
     if args.full:
         c_report, assembly_report = build / 'c.json', build / 'assembly.json'
         runner.python('verify-c', TOOLS / 'verify_c_suite.py', executable, build, '--output', c_report)
@@ -178,13 +191,17 @@ def main():
         runner.python('components', TOOLS / 'component_inventory.py', build,
                       '--output', build / 'components.json')
         runner.python('coverage-docs', TOOLS / 'restoration_coverage.py', '--check')
-        checks = run_fixtures(runner, executable, jobs=args.jobs)
+        if args.reuse_checks:
+            from validation_workflow import dependency_files
+            cache = FixtureCache(build, executable, snapshot, dependency_files(dependencies))
+        checks = run_fixtures(runner, executable, jobs=args.jobs, cache=cache)
         extra_artifacts = ['c.json', 'assembly.json', 'initialized.json', 'fonts.json',
                            'components.json', 'watcom-idioms/report.json']
     if args.watcom100a:
         from build_watcom100a import artifacts
         runner.python('watcom100a', TOOLS / 'build_watcom100a.py', build, args.watcom100a.resolve(),
-                      *(['--fixtures'] if args.full else []))
+                      *(['--fixtures'] if args.full else []),
+                      *(['--incremental'] if args.resume else []))
         alternate = build / 'wat100a/FATE.EXE'
         if alternate.read_bytes() != executable.read_bytes():
             raise ValueError('Watcom 10.0a image differs from the exact build')
@@ -195,7 +212,10 @@ def main():
     verify_inputs()
     if validation_inputs() != snapshot:
         raise ValueError('Sources or validation tools changed during the build; rerun validation')
-    write_json(build / 'validation.json', dict(
+    if cache is not None:
+        cache.commit()
+    write_json(receipt, dict(
+        reused_link=reused_link, reused_fixtures=sorted(cache.hits) if cache else [],
         status='passed', mode=mode, whole_image_verified=True,
         executable_sha256=sha256(executable.read_bytes()).hexdigest(),
         reference=str(args.reference.resolve()) if args.reference else None,
@@ -210,7 +230,7 @@ def main():
         units={name: row['key'] for name, row in read_provenance(build)['units'].items()},
         stages=runner.rows))
     print(f'PASS: {mode} build and validation; game smoke '
-          f'{"passed" if args.smoke else "SKIPPED"}; {build / "validation.json"}')
+          f'{"passed" if args.smoke else "SKIPPED"}; {receipt}')
 
 
 if __name__ == '__main__':

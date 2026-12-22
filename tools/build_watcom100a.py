@@ -517,7 +517,49 @@ def needs_review(text, headers=()):
     return bool(re.search(r'^\s*#\s*include|\b_*(?:asm|emit)\b', literal.sub('', code), re.I | re.M))
 
 
-def compile_modules(kit, stage, modules=MODULES):
+def compile_historical(stage, units, pins, dosbox, cache):
+    """Cache only compiled inputs. The binder, marker comparison and fixtures still run."""
+    from development_cache import fingerprint, read_record
+    from restoration_build import dependencies
+    sources = {p.name: p for p in stage.iterdir() if p.suffix.lower() in ('.c', '.h')}
+    tools = [pins, digest(dosbox), digest(Path(__file__)), digest(TOOLS / 'restoration_build.py')]
+    pending, entries = [], {}
+    for unit in units:
+        inputs = dependencies(stage / unit.filename, sources, root=stage)
+        if any(re.search(rb'__(?:DATE|TIME|TIMESTAMP)__', (stage / name).read_bytes())
+               for name in inputs):
+            pending.append(unit)
+            continue
+        key = fingerprint([tools, unit.command, inputs])
+        directory = cache / key
+        outputs = [unit.name + ext for ext in ('.obj', '.log')]
+        row = read_record(directory / 'entry.json')
+        if (row.get('key') == key and all((directory / name).is_file()
+                and digest(directory / name) == row.get(name) for name in outputs)):
+            for name in outputs:
+                shutil.copyfile(directory / name, stage / name)
+                if digest(stage / name) != row[name]:
+                    raise ValueError('Historical cache changed during copy')
+        else:
+            pending.append(unit)
+            entries[key] = outputs
+    if pending:
+        run_compiler_batch(stage, pending, dosbox)
+    print(f'Historical compiler: {len(pending)} compiled, {len(units)-len(pending)} reused')
+    return entries
+
+
+def save_historical(stage, cache, entries):
+    for key, names in entries.items():
+        directory = cache / key
+        directory.mkdir(parents=True, exist_ok=True)
+        hashes = {name: digest(stage / name) for name in names}
+        for name in names:
+            shutil.copyfile(stage / name, directory / name)
+        write_json(directory / 'entry.json', dict(key=key, **hashes))
+
+
+def compile_modules(kit, stage, modules=MODULES, *, incremental=False):
     pins = stage_compiler(kit, stage)
     rows = {}
     units = []
@@ -540,7 +582,12 @@ def compile_modules(kit, stage, modules=MODULES):
             rows[module.name]['headers'] = header_digests(module, source, stage)
     if len({unit.name for unit in units}) != len(units):
         raise ValueError('Duplicate historical object name')
-    run_compiler_batch(stage, units, TOOLS / 'inputs/dosbox/DOSBox.exe')
+    dosbox = TOOLS / 'inputs/dosbox/DOSBox.exe'
+    cache = ROOT / 'work/cache/wat100a'
+    if incremental:
+        entries = compile_historical(stage, units, pins, dosbox, cache)
+    else:
+        run_compiler_batch(stage, units, dosbox)
     for unit in units:
         log = (stage / (unit.name + '.log')).read_text(encoding='ascii')
         if 'Version 10.0a' not in log or not re.search(r',\s*0 errors', log) or 'Error!' in log:
@@ -548,6 +595,8 @@ def compile_modules(kit, stage, modules=MODULES):
     for module in modules:
         rows[module.name]['object_sha256'] = digest(stage / module.name)
         rows[module.name].update(measure_inline(module, stage))
+    if incremental:
+        save_historical(stage, cache, entries)
     return dict(compiler=pins, modules=rows)
 
 
@@ -627,7 +676,7 @@ def probe_modules(reference, kit, modules):
     verify_inputs()
     with TemporaryDirectory(prefix='probe100-', dir=ROOT / 'work') as tmp:
         stage = Path(tmp)
-        rows = compile_modules(kit, stage, modules)['modules']
+        rows = compile_modules(kit, stage, modules, incremental=True)['modules']
         objects = {m: (stage / m.name).read_bytes() for m in modules}
         image = reference.read_bytes()
         verify(image, {m: m.bind(blob) for m, blob in objects.items()}, rows)
@@ -637,7 +686,7 @@ def probe_modules(reference, kit, modules):
         return rows
 
 
-def rebuild(build, kit, fixtures):
+def rebuild(build, kit, fixtures, *, incremental=False):
     from verify_ci_build import verify_inputs
     verify_inputs()
     out = build / 'wat100a'
@@ -645,7 +694,7 @@ def rebuild(build, kit, fixtures):
     write_json(out / 'report.json', dict(status='pending'))
     with TemporaryDirectory(prefix='w100-', dir=ROOT / 'work') as tmp:
         stage = Path(tmp)
-        report = compile_modules(kit, stage)
+        report = compile_modules(kit, stage, incremental=incremental)
         alternatives = {m: m.bind((stage / m.name).read_bytes()) for m in MODULES}
         image = link(build, alternatives)
         verify(image, alternatives, report['modules'])
@@ -668,8 +717,9 @@ if __name__ == '__main__':
     parser.add_argument('build', type=Path)
     parser.add_argument('kit', type=Path)
     parser.add_argument('--fixtures', action='store_true')
+    parser.add_argument('--incremental', action='store_true')
     args = parser.parse_args()
     build = args.build.resolve()
     if sys.flags.optimize or build.parent != ROOT / 'work' or not build.is_dir():
         parser.error('Use a named work/ build and enable Python assertions')
-    rebuild(build, args.kit.resolve(), args.fixtures)
+    rebuild(build, args.kit.resolve(), args.fixtures, incremental=args.incremental)

@@ -117,6 +117,11 @@ and damaged pairs. Omit `--reuse-from` for a fresh build. The complete
 against the current production objects. These marked objects are for
 measurement only.
 
+During exploration, add `--incremental` to `report_watcom_markers.py` to
+reuse unchanged object comparisons in the build directory. Marker compilation
+has a separate `--reuse-from` option. Recompute the final report without
+`--incremental` and check the inventory against the verified image.
+
 The first command compiles a disposable source copy with markers around
 instruction-emitting Watcom auxiliaries. The report counts original bytes
 after checking aligned instructions, branch targets, and relocation operands
