@@ -185,6 +185,8 @@ if ($Target -in 'slopes', 'geometry') {
     }
     if ($Target -eq 'geometry') {
         $sources += @{
+            'src/engine/completemirror.c' = 'cmpmir.c'
+            'experiments/conventional/mirret.asm' = 'mirret.asm'
             'src/engine/sectorofwall.c' = 'sectwall.c'
             'src/engine/alignslopes.c' = 'align.c'
             'src/engine/wall_projection.c' = 'wallproj.c'
@@ -359,7 +361,7 @@ if ($isolated) {
     } elseif ($Target -in 'slopes', 'geometry') {
         $members = 'grouscan', 'pallook', 'animate', 'slphgt'
         if ($Target -eq 'geometry') {
-            $members += 'geohost', 'sectwall', 'align', 'wallproj'
+            $members += 'geohost', 'cmpmir', 'sectwall', 'align', 'wallproj'
         } else {
             $members += 'slhost'
         }
@@ -462,7 +464,7 @@ $required = switch ($Target) {
     'slopes' { 'slopes.exe', 'slopes.map', 'slopes.lib', 'slhost.obj', 'returns.obj',
                'grouscan.obj', 'pallook.obj', 'animate.obj', 'slphgt.obj' }
     'geometry' { 'geometry.exe', 'geometry.map', 'geometry.lib', 'geohost.obj', 'returns.obj',
-                 'sectwall.obj', 'slphgt.obj', 'align.obj', 'wallproj.obj', 'grouscan.obj',
+                 'mirret.obj', 'cmpmir.obj', 'sectwall.obj', 'slphgt.obj', 'align.obj', 'wallproj.obj', 'grouscan.obj',
                  'pallook.obj', 'animate.obj' }
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }

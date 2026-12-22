@@ -4,6 +4,8 @@ option verbose
 option map=geometry.map
 file geohost.obj
 file returns.obj
+file mirret.obj
+file cmpmir.obj
 file sectwall.obj
 file slphgt.obj
 file align.obj

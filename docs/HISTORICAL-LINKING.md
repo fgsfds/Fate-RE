@@ -517,21 +517,26 @@ Watcom 10.5. The original build's compiler switches remain unknown.
 ## Linking wall projection to the slope renderer
 
 The [geometry trial](../experiments/conventional/README.md#linked-wall-and-slope-geometry)
-places `sectwall`, `slphgt`, `align`, `wallproj` and `grouscan` consecutively
-from `0x10036` to `0x12147` (exclusive). The demo run starts at `0x5ddc6`
-and ends at `0x5fed7`. The same 8,465 bytes include 468 absolute fields
-and 15 relative transfers. WLINK selects both utility members from
+places `cmpmir`, `sectwall`, `slphgt`, `align`, `wallproj` and `grouscan` consecutively
+from `0x10042` to `0x125fb` (exclusive). The demo run starts at `0x5d91e`
+and ends at `0x5fed7`. The same 9,657 bytes include 524 absolute fields
+and 21 relative transfers. WLINK selects both utility members from
 `geometry.lib`. Five explicit aliases bind the projection names for the
 camera and view vector to the renderer globals. Each name resolves to
 one map provider with the same inferred base as its peer.
 
 Switching the DOS compiler, linker, stub and C library from 10.5 to
-10.0a preserved all nine input objects. WMAKE, WLIB and WASM remained
-at 10.5. Each image has 524 native LE records at 523 sites. The 10.0a
+10.0a preserved all eleven input objects. WMAKE, WLIB and WASM remained
+at 10.5. Each image has 579 native LE records at 579 sites. The 10.0a
 prefix matches the demo up to the LE header. The full executable still
 needs real shared exits, callers and data providers. This trial adds
-4,347 distinct CODE bytes and 186 demo relocation sites after removing
+5,539 distinct CODE bytes and 242 demo relocation sites after removing
 overlap with the earlier slope and interpolation links.
+
+The four mirror exits reach the shared epilogue in `transcol` at
+`0x4abbb` in the demo. The isolated link uses a ten-byte WASM stand-in.
+The verifier checks all four destinations and both timer calls against
+the respective providers in each image. Neither stand-in earns coverage.
 
 ## Next controls and acceptance
 

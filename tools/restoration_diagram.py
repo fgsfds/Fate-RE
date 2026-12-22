@@ -18,7 +18,7 @@ LINKED = (
     ('Board actors and object sequences', 32303 + 18114, 4535),
     ('Movement and collision queries', 16182 - 823, 242),
     ('Board path initializers', 13259, 839),
-    ('Wall and slope geometry', 170 + 425 + 3752, 186),
+    ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
 )
 ARCHIVED = (
     ('Shared engine returns', 15718 - 225),

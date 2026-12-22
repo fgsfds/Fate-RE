@@ -47,8 +47,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
         self.assertIn('7,000 B', labels)
-        self.assertIn('6,994 / 22,549', labels)
-        self.assertIn('31.017%', labels)
+        self.assertIn('7,050 / 22,549', labels)
+        self.assertIn('31.265%', labels)
         self.assertNotIn('Unclassified', labels)
         with self.assertRaises(ValueError):
             progress_svg(audit, [('Oversized', 28001)])
@@ -143,19 +143,19 @@ class CoverageRendering(unittest.TestCase):
         compiled, linked = scope_bytes()
         other_links = 1226 + 6593 + 1936 + 4303 + 10408 + 32303 + 18114 - 823
         collision = 7780 + 520 + 167 + 189 + 823 + 6413 + 65 + 225
-        self.assertEqual(linked, other_links + collision - 823 + 13259 + 170 + 425 + 3752)
+        self.assertEqual(linked, other_links + collision - 823 + 13259 + 1192 + 170 + 425 + 3752)
         self.assertEqual(compiled - linked, 15718 - 225 + 6909 + 4497)
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('32.299%).\nWLINK placed', details)
-        self.assertIn('25.812% of demo CODE', details)
+        self.assertIn('32.586%).\nWLINK placed', details)
+        self.assertIn('26.099% of demo CODE', details)
         self.assertIn('| Board actors and object sequences | WLINK | 50,417 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 15,359 |', details)
         self.assertIn('| Board path initializers | WLINK | 13,259 | 839 |', details)
-        self.assertIn('| Wall and slope geometry | WLINK | 4,347 | 186 |', details)
-        self.assertIn('6,994 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (31.017%)', details)
+        self.assertIn('| Wall and slope geometry | WLINK | 5,539 | 242 |', details)
+        self.assertIn('7,050 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (31.265%)', details)
         self.assertIn('| Shared engine returns | WLIB | 15,493 |', details)
 
     def test_library_selections_require_disjoint_assembly_ownership(self):

@@ -34,13 +34,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 133,924 distinct CODE bytes (32.299%).
-WLINK placed 107,025 of those bytes (25.812% of demo CODE)
+WMAKE built 135,116 distinct CODE bytes (32.586%).
+WLINK placed 108,217 of those bytes (26.099% of demo CODE)
 in isolated DOS/4G executables with native LE relocations. The other
 trials stop at source-built WLIB archives.
 
-The linked ranges contain **6,994 of 22,549 unique LE relocation
-sites in demo CODE (31.017%)**. This measures the
+The linked ranges contain **7,050 of 22,549 unique LE relocation
+sites in demo CODE (31.265%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -55,7 +55,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Board actors and object sequences | WLINK | 50,417 | 4,535 |
 | Movement and collision queries | WLINK | 15,359 | 242 |
 | Board path initializers | WLINK | 13,259 | 839 |
-| Wall and slope geometry | WLINK | 4,347 | 186 |
+| Wall and slope geometry | WLINK | 5,539 | 242 |
 | Shared engine returns | WLIB | 15,493 | — |
 | Walls and EGA text | WLIB | 6,909 | — |
 | Startup and gameplay | WLIB | 4,497 | — |

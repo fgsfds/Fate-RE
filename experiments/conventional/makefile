@@ -147,6 +147,7 @@ slopes.exe : slhost.obj returns.obj slopes.lib slopes.rsp
 # members can be pulled from their library on demand.
 geometry : geometry.exe .SYMBOLIC
 
+cmpmir.obj : cmpmir.c
 sectwall.obj : sectwall.c
 align.obj : align.c
 wallproj.obj : wallproj.c
@@ -157,7 +158,8 @@ geohost.obj : geohost.c slhost.c bgeom.h
 geometry.lib : pallook.obj animate.obj
     $(AR) geometry.lib /n /b +pallook.obj +animate.obj
 
-geometry.exe : geohost.obj returns.obj sectwall.obj slphgt.obj align.obj &
+geometry.exe : geohost.obj returns.obj mirret.obj cmpmir.obj &
+               sectwall.obj slphgt.obj align.obj &
                wallproj.obj grouscan.obj geometry.lib geometry.rsp
     $(LD) @geometry.rsp
 

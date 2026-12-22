@@ -9,8 +9,9 @@ from check_slopes import SLOPES, historical_diff
 from verify import CRT, DEMO, report, require
 
 
-# The five contiguous objects must appear in this order in both images.
+# The six contiguous objects must appear in this order in both images.
 BLOCK = {
+    'cmpmir': (1192, 1, 56, 6, 0x5d91e),
     'sectwall': (170, 1, 8, 0, 0x5ddc6),
     'slphgt': SLOPES.units['slphgt'],
     'align': (425, 2, 26, 0, 0x5e1a7),
@@ -23,16 +24,17 @@ ALIASES = {
 }
 GEOMETRY = Archive(
     'geometry', {key: SLOPES.units[key] for key in ('animate', 'pallook')}, CRT,
-    {'geohost.obj': (23, 0x10010), 'returns.obj': (14, 0x10028)}, (9, 18, 83),
+    {'geohost.obj': (23, 0x10010), 'returns.obj': (14, 0x10028),
+     'mirret.obj': (10, 0x10038)}, (11, 20, 93),
     experimental=('grouscan',), control_paths={'align': 'slopes.obj'}, direct=BLOCK, aliases=ALIASES)
 IMAGES = {
-    CLIB105: (11392, '721ef0846e9e5b997c76064b312bf6d4ab6ff45970383e2a52abcad39402fa57'),
-    LEGACY: (10832, '298963f719935b66addae50538e71f0c2a6fc8067d4a3915848593c00f4b96ac'),
+    CLIB105: (11392, '7d48bde00e9aa42a5f6afa1f47d8e5c8a48bf722559042f5ec44b11b22ab2be5'),
+    LEGACY: (10832, 'cfd4aa339150a5e18e9a718848f9e5d74b54450201588bd69a938a6b565fa1c6'),
 }
 
 
-def check_block(positions, fields):
-    start = cursor = positions['sectwall']
+def check_block(positions, fields, demo):
+    start = cursor = positions['cmpmir']
     absolute = relative = 0
     data = {}
     for name, (size, _, _, _, _) in BLOCK.items():
@@ -48,15 +50,30 @@ def check_block(positions, fields):
             base = binding['inferred_base']
             require(data.setdefault(symbol, base) == base, f'Conflicting bases for {symbol}')
             absolute += 1
-    require((cursor - start, absolute, relative) == (8465, 468, 15), 'Geometry span or fixup totals')
+    require((cursor - start, absolute, relative) == (9657, 524, 21), 'Geometry span or fixup totals')
     for alias, provider in ALIASES.items():
         require(data[alias] == data[provider], f'{alias} does not share {provider}')
     require(len({data[k] for k in ALIASES}) == len(ALIASES), 'Camera state aliases overlap')
-    for name, target in (('wallproj', 'owallmost_'), ('slphgt', 'getceilzofslope_'),
-                         ('animate', 'animateoffs_'), ('pallook', 'getpalookup_')):
+    # The demo shares transcol's epilogue. The trial uses a separate assembly exit.
+    restore, timer = (0x4abbb, 0x31ec4) if demo else (0x10038, 0x10010)
+    for symbol, address, count in (('completemirror_restore_', restore, 4),
+                                   ('faketimerhandler_', timer, 2)):
+        calls = [b for b in fields['cmpmir'] if b['target']['external'] == symbol]
+        require(len(calls) == count and all(b['relative'] and b['offset'] + 0x10000 == address
+                                            for b in calls), f'Unexpected mirror target {symbol}')
+    # The renderer tests the same animation flags that the archive helper reads.
+    for unit in ('grouscan', 'animate'):
+        flags = [b for b in fields[unit] if b['target'].get('external') == '_picanm']
+        require(flags and all(not b['relative'] and b['object'] == 2
+                              and b['inferred_base'] == data['_picanm'] for b in flags),
+                f'{unit} does not share the animation table')
+    # The floor query is the second public in the slope-height object.
+    for name, target, entry in (('wallproj', 'owallmost_', 0), ('slphgt', 'getceilzofslope_', 0),
+                                ('slphgt', 'getflorzofslope_', 261), ('animate', 'animateoffs_', 0),
+                                ('pallook', 'getpalookup_', 0)):
         sites = [b for unit in BLOCK for b in fields[unit] if b['target']['external'] == target]
-        require(sites and all(b['relative'] and b['offset'] + 0x10000 == positions[name] for b in sites),
-                f'Unexpected destination for {target}')
+        require(sites and all(b['relative'] and b['offset'] + 0x10000 == positions[name] + entry
+                              for b in sites), f'Unexpected destination for {target}')
     return dict(start=start, bytes=cursor-start, absolute=absolute, relative=relative, aliases=len(ALIASES))
 
 
@@ -68,7 +85,7 @@ def verify(stage, rekit, reference=None, controls=None, historical=None):
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == expected and le['header_offset'] == header
             and (le['objects'], le['pages'], le['records'], le['unique_sites'], le['cross_page_sites'])
-            == (2, 4, 524, 523, 1), 'Unexpected LE image')
+            == (2, 4, 579, 579, 0), 'Unexpected LE image')
 
     def inspect(path, demo=False):
         fields = {}
@@ -77,7 +94,7 @@ def verify(stage, rekit, reference=None, controls=None, historical=None):
             fields[name] = pos['bindings']
 
         positions = check_units(GEOMETRY, rekit, stage, path, controls, demo=demo, check_bindings=collect)
-        return check_block(positions, fields)
+        return check_block(positions, fields, demo)
 
     result = dict(sha256=expected, records=le['records'], header=header, geometry=inspect(image))
     if reference:

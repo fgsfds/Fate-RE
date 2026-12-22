@@ -676,13 +676,15 @@ The [behavior test](../../tools/check_sprite_path_initializers.py) checks all
 
 ## Linked wall and slope geometry
 
-The `geometry` target links five ordered objects for sector lookup, slope
-heights, slope alignment, wall projection and sloped-plane drawing. It
-pulls animation and palette helpers from a source-built WLIB archive.
+The `geometry` target links six ordered objects for mirror completion,
+sector lookup, slope heights, slope alignment, wall projection and
+sloped-plane drawing. It pulls animation and palette helpers from a
+source-built WLIB archive.
 Five [WLINK aliases](geometry.rsp) let projection and drawing use the
 same camera coordinates and view vector without changing either C API.
-The [caller](geohost.c) still supplies test storage and callbacks. Two
-shared exits are temporary assembly stubs.
+The [caller](geohost.c) still supplies test storage and callbacks. Three
+shared exits are temporary assembly stubs, including the [mirror
+exit](mirret.asm) shared with `transcol` in the demo.
 
 Use matching-decomp **2.5.199** or later to check the aliases. The
 `--controls` argument takes a completed exact build. Omit it or
@@ -697,19 +699,21 @@ python experiments/conventional/check_geometry.py $a $rekit --repeat $b --refere
 ```
 
 The [verifier](check_geometry.py) checks membership, the map, all five
-aliases, shared data bases, direct call destinations and the uninterrupted
-8,465-byte run. Add `--historical` with the path to the October 1995
-`ENGINE.OBJ` for a separate comparison of the slope renderer. No historical
-game object is linked.
+aliases and the uninterrupted 9,657-byte run. It checks the mirror exits,
+timer calls and both slope-height entry points. The renderer and the
+animation archive member must read
+the same `picanm` table in each image. Add `--historical` with the path
+to the October 1995 `ENGINE.OBJ` for a separate comparison of the slope
+renderer. No historical game object is linked.
 
 | DOS linker and runtime | Image bytes | LE records | Unique sites | SHA-256 |
 | --- | ---: | ---: | ---: | --- |
-| 10.5 | 28,765 | 524 | 523 | `721ef0846e9e5b997c76064b312bf6d4ab6ff45970383e2a52abcad39402fa57` |
-| 10.0a | 28,253 | 524 | 523 | `298963f719935b66addae50538e71f0c2a6fc8067d4a3915848593c00f4b96ac` |
+| 10.5 | 29,277 | 579 | 579 | `7d48bde00e9aa42a5f6afa1f47d8e5c8a48bf722559042f5ec44b11b22ab2be5` |
+| 10.0a | 28,765 | 579 | 579 | `cfd4aa339150a5e18e9a718848f9e5d74b54450201588bd69a938a6b565fa1c6` |
 
-Two clean runs per toolchain reproduced all nine object files and each
+Two clean runs per toolchain reproduced all eleven object files and each
 executable. Only the WLIB timestamps and corresponding checksums differed.
-One pointer crosses a page boundary in each image. The 10.0a image also
+No pointer crosses a page boundary in either image. The 10.0a image also
 matches all 10,832 bytes before the demo LE header.
 
 ## Recounting the linked ranges
