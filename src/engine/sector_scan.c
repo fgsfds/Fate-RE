@@ -62,10 +62,12 @@ extern long scale(long, long, long);
     parm nomemory [eax][ebx][ecx] \
     modify exact [eax edx];
 
-/* Both exits reuse the end of drawrooms, which releases the 56-byte
- * local frame before restoring the six saved registers. */
+#ifndef FATE_ENGINE_UNIT
+/* Both exits use the 56-byte cleanup in present_regions. The next
+ * jump reaches the register restore in transmaskvline. */
 extern void finish_scansector(void);
 #pragma aux finish_scansector aborts modify exact [];
+#endif
 
 void scansector(short sectnum)
 {
@@ -203,5 +205,9 @@ skipitaddwall:
         }
     } while (scan_sector_depth > 0);
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     finish_scansector();
+#endif
 }

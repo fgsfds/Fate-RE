@@ -1,0 +1,51 @@
+/* October engine paths in original relative order. Grouping lets WCC386
+ * share the presentation, wall, column and ceiling return sequences.
+ * All includes are staged directly from the engine sources. */
+#define FATE_ENGINE_UNIT
+#define FATE_WALL_UNIT
+
+#include "presregs.c"
+#include "rooms.c"
+#include "scanfull.c"
+#include "walfrnt.c"
+#include "sprfront.c"
+#include "bfront.c"
+#include "wallbnch.c"
+#undef min
+#undef max
+#include "prepwall.c"
+#include "planes.c"
+#undef min
+#undef max
+#include "wcols.c"
+#undef min
+#undef max
+#undef umost
+#undef dmost
+#include "transwal.c"
+#include "hline.c"
+#include "transcol.c"
+#undef min
+#undef max
+
+#include "loadart.c"
+#include "clipline.c"
+#include "scrncap.c"
+#include "tilecopy.c"
+#include "drawproj.c"
+#include "maskdraw.c"
+#undef min
+#undef max
+#include "spr100.c"
+#undef min
+#undef max
+#include "ceilspr.c"
+
+#include "pushmove.c"
+#include "rotpoint.c"
+#include "text16.c"
+#include "setbrigh.c"
+#include "fillpoly.c"
+#undef min
+#undef max
+#include "cmpmir.c"

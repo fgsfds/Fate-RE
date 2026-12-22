@@ -6,8 +6,9 @@ from html import escape
 # Recount with experiments/conventional/check_scope.py. The baseline link
 # orders count once. Slopes and collision reuse the baseline slphgt
 # object. Collision also links clipline from the shared returns trial.
-# Geometry also reuses the four slope objects. Archived-only bytes below
-# are excluded from the linked relocation count.
+# The renderer links clipline, the geometry and slope group, inside
+# and animate again. Among its library members only getangle, updsect
+# and clbox are new. Exclude archive-only bytes from relocation counts.
 DEMO_CODE_SITES = 22549
 LINKED = (
     ('Interpolation and engine primitives', 1226, 67),
@@ -19,10 +20,10 @@ LINKED = (
     ('Movement and collision queries', 16182 - 823, 242),
     ('Board path initializers', 13259, 839),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
+    ('Room and sprite renderer', 49719 - 225 - 1192 + 236 + 184 + 235, 2980 - 56 + 2 + 5 + 2),
 )
 ARCHIVED = (
-    ('Shared engine returns', 15718 - 225),
-    ('Walls and EGA text', 6909),
+    ('Color lookup', 968),
     ('Startup and gameplay', 4497),
 )
 
@@ -106,8 +107,8 @@ def progress_svg(audit, libraries):
     label(36, 365, 'Conventional build trials', 24, weight=700)
     label(924, 364, 'Share of demo CODE', 17, muted, end=True)
     for y, name, detail, n, base, units, color in (
-        (407, 'WMAKE', f'{len(LINKED + ARCHIVED)} trials', compiled, total, f'{compiled:,} B', blue),
-        (447, 'WLINK', f'{len(LINKED)} trials', linked, total, f'{linked:,} B', mint),
+        (407, 'WMAKE', f'{len(LINKED + ARCHIVED)} groups', compiled, total, f'{compiled:,} B', blue),
+        (447, 'WLINK', f'{len(LINKED)} groups', linked, total, f'{linked:,} B', mint),
         (487, 'LE sites', 'covered', linked_sites(), DEMO_CODE_SITES,
          f'{linked_sites():,} / {DEMO_CODE_SITES:,}', lilac),
     ):
@@ -133,8 +134,8 @@ def trial_details(total):
         '',
         f'WMAKE built {compiled:,} distinct CODE bytes ({100 * compiled / total:.3f}%).',
         f'WLINK placed {linked:,} of those bytes ({100 * linked / total:.3f}% of demo CODE)',
-        'in isolated DOS/4G executables with native LE relocations. The other',
-        'trials stop at source-built WLIB archives.',
+        'in isolated DOS/4G executables with native LE relocations. The remaining',
+        'groups have only been built into WLIB archives.',
         '',
         f'The linked ranges contain **{linked_sites():,} of {DEMO_CODE_SITES:,} unique LE relocation',
         f'sites in demo CODE ({100 * linked_sites() / DEMO_CODE_SITES:.3f}%)**. This measures the',
@@ -146,9 +147,9 @@ def trial_details(total):
         '',
         'Each demo byte counts once. The three interpolation link orders use the same',
         'objects. The slope, collision and geometry trials reuse the 823-byte',
-        'height query module. Geometry also reuses the renderer and its two',
-        'support functions. The 225 bytes of',
-        '`clipinsideboxline` count under collision once linked. The counts',
+        'height query module. The room and sprite link reuses the geometry and',
+        'slope modules, `inside` and `clipinsideboxline`. Its new library members',
+        'are `getangle`, `updatesector` and `clipinsidebox`. The counts',
         'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
         'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',

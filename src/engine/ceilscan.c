@@ -6,7 +6,7 @@ extern short uwall[], dwall[];
 extern long lastx[];
 extern void ceilspritehline(long,long), faketimerhandler(void);
 
-ceilspritescan (long x1, long x2)
+void ceilspritescan (long x1, long x2)
 {
 	long x, y1, y2, twall, bwall;
 

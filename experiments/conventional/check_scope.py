@@ -10,6 +10,7 @@ from check_defaults import DEFAULTS
 from check_geometry import BLOCK, GEOMETRY
 from check_palette import PALETTE
 from check_pcm import PCM
+import check_render
 from check_slopes import SLOPES
 from check_unit import EDITOR, MOVEMENT
 from verify import DEMO, require
@@ -43,6 +44,8 @@ def trials():
     yield movement + units(COLLIDE.units)
     yield leaves(SPRITE_PATH_BOARDS)
     yield units(BLOCK) + units(GEOMETRY.units)
+    renderer = [(start, size, absolute) for start, size, absolute, _ in check_render.PARTS.values()]
+    yield renderer + units(check_render.GEOMETRY) + units(check_render.LIBRARY)
 
 
 def verify(image):

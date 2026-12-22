@@ -3,10 +3,10 @@
  * 05ba48edb2da5b3256736039b03a853e1ea0ceef. ABI-only pragma, no inline code. */
 extern short bunchfirst[], bunchlast[], p2[];
 extern long xb1[], xb2[];
-extern int wallfront(long, long);
+extern long wallfront(long, long);
 #pragma aux wallfront modify exact [eax edx];
 
-int bunchfront(long b1, long b2)
+long bunchfront(long b1, long b2)
 {
     long x1b1, x2b1, x1b2, x2b2, b1f, b2f, i;
 

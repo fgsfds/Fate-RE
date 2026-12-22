@@ -5,14 +5,24 @@
 
 extern short globalpicnum, globalshiftval;
 extern short tilesizx[], tilesizy[], startumost[], startdmost[];
+#ifndef FATE_ENGINE_UNIT
 extern unsigned char walock[], gotpic[], pow2char[], chainstat;
 extern unsigned char *waloff[];
 extern long windowx1, viewoffset;
 
 extern void loadtile(long tile);
 #pragma aux loadtile parm [eax] modify exact [eax];
+#else
+extern unsigned char walock[];
+extern char gotpic[], pow2char[], chainstat;
+extern long waloff[], windowx1, viewoffset;
+extern void loadtile(short);
+#endif
 extern void setuptvlineasm(long shift);
 #pragma aux setuptvlineasm parm [eax] modify exact [eax];
+#ifdef FATE_ENGINE_UNIT
+extern void transmaskvline(long), transmaskvline2(long), faketimerhandler(void);
+#else
 extern void transmaskvline(long column);
 #pragma aux transmaskvline parm [eax] modify exact [eax];
 extern void transmaskvline2(long column);
@@ -25,6 +35,7 @@ extern void ceiling_sprite_restore_registers(void);
 /* The shared tail restores registers after we release the two columns. */
 extern void release_columns(void);
 #pragma aux release_columns = "add esp,8" modify exact [];
+#endif
 
 /* The cache update uses only the low bytes of two index registers. */
 extern void warm_translucent_tile(void);
@@ -49,8 +60,8 @@ extern void in_bx(long value);
 
 extern short tile_number(short);
 #pragma aux tile_number = "" parm [ax] value [ax] modify exact [eax ebx ecx edx];
-extern void koutp(long, long);
-#pragma aux koutp = "out dx, al" parm [edx] [eax] modify exact [];
+extern void trans_out(long, long);
+#pragma aux trans_out = "out dx, al" parm [edx] [eax] modify exact [];
 extern void koutpw(long, long);
 #pragma aux koutpw = "out dx, ax" parm [edx] [eax] modify exact [];
 extern unsigned char view_low(unsigned char);
@@ -87,7 +98,7 @@ void transmaskwallscan(long left, long right)
             stop_plane = (right + 1 + offset) & 3;
         start = left;
         do {
-            koutp(0x3c5, pow2char[plane]);
+            trans_out(0x3c5, pow2char[plane]);
             koutpw(0x3ce, 4 + (((short)plane & 3) << 8));
             x = start;
             while (startumost[x + windowx1] > startdmost[x + windowx1] && x <= right)
@@ -126,6 +137,10 @@ void transmaskwallscan(long left, long right)
     }
     faketimerhandler();
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     release_columns();
     ceiling_sprite_restore_registers();
+#endif
 }

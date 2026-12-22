@@ -8,10 +8,12 @@ extern long globalhoriz, horizycent, *horizlookup2;
 extern long globalzd, globalx1, globalx2, globaly1, globaly2;
 extern long globalxpanning, globalypanning, globalshade, globvis;
 extern long asm1, asm2;
-extern unsigned char chainstat, pow2char[];
+extern char chainstat, pow2char[];
 
+#ifndef FATE_ENGINE_UNIT
 extern void wallfront_return(void);
 #pragma aux wallfront_return aborts modify exact [];
+#endif
 extern long setuphlineasm4(long, long);
 #pragma aux setuphlineasm4 parm [eax] [ebx];
 extern long hlineasm4(long, long, long, long, long, long);
@@ -30,8 +32,8 @@ extern long mulscale18(long, long);
 extern long klabs(long);
 #pragma aux klabs = "test eax, eax" "jns positive" "neg eax" "positive:" \
     parm nomemory [eax] value [eax] modify exact [eax];
-extern void koutp(long, long);
-#pragma aux koutp = "out dx, al" parm [edx] [eax] modify exact [];
+extern void hline_out(long, long);
+#pragma aux hline_out = "out dx, al" parm [edx] [eax] modify exact [];
 
 /* One textured horizontal span. The three exits use the 40-byte
  * cleanup shared with wallfront and prepwall. */
@@ -67,7 +69,7 @@ void hline(long right, long row)
     dest = ylookup[row] + chainplace;
     setuphlineasm4(asm1, asm2);
     while (left < distance) {
-        koutp(0x3c5, pow2char[(left + viewoffset) & 3]);
+        hline_out(0x3c5, pow2char[(left + viewoffset) & 3]);
         hlineasm4((right - left) >> 2, -1L, shade, y, x,
                   dest + ((left + viewoffset) >> 2));
         x += step_x;
@@ -75,5 +77,9 @@ void hline(long right, long row)
         left++;
     }
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     wallfront_return();
+#endif
 }

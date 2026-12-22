@@ -8,7 +8,8 @@ extern long globalposx, globalposy, globalposz, globalhoriz, xdimenscale, xdimsc
 extern long globaluclip, globaldclip, xdimen, ydimen, parallaxvisibility, visibility;
 extern long globalpisibility, globalvisibility, globalhisibility, globalcisibility, xyaspect;
 extern long totalclocklock, totalclock, cosglobalang, singlobalang;
-extern long stereofps, stereopage, stereowidth, ooption0, screen, frameplace, chainnumpages;
+extern long stereofps, stereopage, stereowidth, ooption0, frameplace, chainnumpages;
+extern unsigned long screen;
 extern short numsectors, globalang, globalcursectnum, sintable[], startumost[], startdmost[];
 extern short umost[], dmost[], numhits, numscans, numbunches, maskwallcnt, smostcnt;
 extern short bunchfirst[], bunchlast[], thewall[], p2[];
@@ -22,9 +23,11 @@ extern long bunchfront(long, long);
 extern void drawalls(long);
 extern int printf(const char *, ...);
 extern void exit(int);
+#ifndef FATE_ENGINE_UNIT
 /* The shared return restores EBP, EDI and ESI and discards two arguments. */
 extern void drawrooms_return(void);
 #pragma aux drawrooms_return aborts modify exact [];
+#endif
 
 /* Fixed-point products and machine operations from the Build sources. */
 extern long mulscale8(long, long);
@@ -38,8 +41,8 @@ extern long mulscale24(long, long);
     parm nomemory [eax] [ebx] modify exact [eax edx] value [eax];
 extern void clearbuf(long, long, long);
 #pragma aux clearbuf = "rep stosd" parm [edi] [ecx] [eax] modify exact [edi ecx];
-extern void koutp(long, long);
-#pragma aux koutp = "out dx, al" parm [edx] [eax] modify exact [];
+extern void room_koutp(long, long);
+#pragma aux room_koutp = "out dx, al" parm [edx] [eax] modify exact [];
 extern void setvmode(long);
 #pragma aux setvmode = "int 0x10" parm [eax];
 extern unsigned long getkensmessagecrc(long);
@@ -86,7 +89,7 @@ void drawrooms(long x, long y, long z, short angle, long horizon, short sector)
         }
     }
     if (chainnumpages > 0)
-        koutp(0x3c4, 2);
+        room_koutp(0x3c4, 2);
 
     clearbuf((long)gotsector, (numsectors + 31) >> 5, 0L);
     upper = &startumost[windowx1];
@@ -155,5 +158,7 @@ void drawrooms(long x, long y, long z, short angle, long horizon, short sector)
         bunchfirst[closest] = bunchfirst[numbunches];
         bunchlast[closest] = bunchlast[numbunches];
     }
+#ifndef FATE_ENGINE_UNIT
     drawrooms_return();
+#endif
 }

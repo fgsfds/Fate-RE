@@ -16,7 +16,8 @@ extern long windowx1, windowy1, ydimen, viewoffset, frameplace, chainplace;
 extern short tilesizx[], tilesizy[], room_upper_clip[], room_lower_clip[], startumost[], startdmost[];
 extern long vplce[4], vince[4], palookupoffse[4], bufplce[4], ylookup[];
 extern long waloff[], pow2long[];
-extern char chainstat, pow2char[], walock[], gotpic[], picsiz[], *palookup[];
+extern char chainstat, pow2char[], gotpic[], *palookup[];
+extern unsigned char walock[], picsiz[];
 #define umost room_upper_clip
 #define dmost room_lower_clip
 

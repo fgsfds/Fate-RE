@@ -6,17 +6,8 @@
  * Watcom emits the full function. The shared exit restores the same stack
  * frame as the paired translucent column renderer.
  */
-#pragma pack(1)
-typedef struct {
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    char pal, clipdist, filler;
-    unsigned char xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum, ang, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} spritetype;
-#pragma pack()
+#include "bsprite.h"
+
 extern spritetype tsprite[], tempsprite;
 extern long vidoption, spritesortcnt, globalposx, globalposy, globalposz;
 extern long cosglobalang, singlobalang, xdimen;
@@ -27,6 +18,8 @@ extern void drawsprite(long), drawmaskwall(short);
 /* The normal Watcom clobber set also permits EAX here. */
 extern void copybufbyte(const void *, void *, long);
 
+extern long dmulscale6(long, long, long, long);
+extern long scale(long, long, long);
 #pragma aux dmulscale6 = \
     "imul ebx" "xchg esi, eax" "mov ebx, edx" "imul edi" \
     "add eax, esi" "adc edx, ebx" "shrd eax, edx, 6" \
@@ -43,9 +36,11 @@ extern void copybufbyte(const void *, void *, long);
  * This temporary constraint emits no instructions. */
 extern long pair_index(long);
 #pragma aux pair_index = "" parm nomemory [eax] value [eax] modify exact nomemory [];
+#ifndef FATE_ENGINE_UNIT
 /* WCC386 emits a conditional near branch to this external shared exit. */
 extern void finish_mask_draw(void);
 #pragma aux finish_mask_draw aborts modify exact [];
+#endif
 
 void drawmasks(void)
 {
@@ -149,5 +144,7 @@ void drawmasks(void)
     }
     while (spritesortcnt > 0) drawsprite(--spritesortcnt);
     while (maskwallcnt > 0) drawmaskwall(--maskwallcnt);
+#ifndef FATE_ENGINE_UNIT
     finish_mask_draw();
+#endif
 }

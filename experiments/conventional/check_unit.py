@@ -39,7 +39,7 @@ RENAMES = {'load_art_files_': 'loadpics_', 'initialize_color_lookup_': 'initfast
 @dataclass(frozen=True)
 class Trial:
     unit: str
-    archive: str
+    archive: str | None
     groups: dict
     size: int
     absolute: int
@@ -78,7 +78,7 @@ def compare(rekit, first, second, *options, different):
     return json.loads(result.stdout)
 
 
-def check_controls(rekit, obj, directory, fields, exits, trial):
+def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None):
     """Compare full consecutive objects. Only externalized return operands may differ."""
     base = 0
     retained = []
@@ -96,7 +96,7 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
             # The control separates its five register saves from the geometry.
             result = compare(rekit, control, obj, *options, '--merged-public', names[0], different=True)
             require(layout['size'] == 532 and layout['publics'][1]['offset'] == 5
-                    and result['scope'] == 'omf_merged_public' and extra == {528}, 'Wall ordering layout')
+                    and result['scope'] == 'omf_merged_public' and extra == {base + 528}, 'Wall ordering layout')
         else:
             result = compare(rekit, obj, control, *options, different=bool(extra))
             require(result.get('public_offsets_equal', True), f'{unit} moved public')
@@ -112,6 +112,8 @@ def check_controls(rekit, obj, directory, fields, exits, trial):
                         and field['stored'] == '00000000' and field['addend'] == 0
                         and field['frame'].get('name') == 'FLAT' and field['target'].get('external'),
                         f'{unit} return operand')
+                if check_exit is not None:
+                    check_exit(site, field['target']['external'])
                 if unit == 'walfrnt':
                     require(field['target']['external'] == 'ceiling_sprite_restore_registers_',
                             'Wall ordering external return')
@@ -268,6 +270,24 @@ def check_native_returns(scan, jumps, exits):
             and wall['callee_cleanup_bytes'] == wall['stack_release_bytes'] == 0, 'Wall register restore')
 
 
+def split_exits(layout, trial):
+    """Separate compiler-local branches between formerly independent objects."""
+    group = {name: unit for unit, names in trial.groups.items() for name in names}
+    require(layout['layout']['size'] == trial.size and [p['name'] for p in layout['layout']['publics']]
+            == list(group), 'Public order')
+    jumps = [j for j in layout['slice']['x86_32']['jumps'] if j.get('cross_public')]
+    exits = {}
+    for jump in jumps:
+        source, = jump['source_public']['names']
+        owner, = jump['target_public']['names']
+        require(jump['boundary'] == 'start', 'Shared jump misses an instruction boundary')
+        if group[source] != group[owner]:
+            require(jump['immediate_width'] == 4, 'Unexpected branch width')
+            exits[jump['next_site'] - 4] = (source, owner, jump['target_public']['delta'])
+    require(len(jumps) == trial.jumps and len(exits) == trial.exits, 'Unexpected cross-public jumps')
+    return jumps, exits
+
+
 def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, reference=None):
     obj, archive = stage / (trial.unit + '.obj'), stage / trial.archive
     members = report(rekit, 'relocs', archive, '--members')
@@ -288,19 +308,7 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, referen
     member = packed.pop('member')
     require(member.pop('library_sha256') == sha256(archive.read_bytes()).hexdigest()
             and member == members[0] and packed == layout, 'Archive layout differs from loose object')
-    group = {name: unit for unit, names in trial.groups.items() for name in names}
-    require(layout['layout']['size'] == trial.size and [p['name'] for p in layout['layout']['publics']]
-            == list(group), 'Public order')
-    jumps = [j for j in layout['slice']['x86_32']['jumps'] if j.get('cross_public')]
-    exits = {}
-    for jump in jumps:
-        source, = jump['source_public']['names']
-        owner, = jump['target_public']['names']
-        require(jump['boundary'] == 'start', 'Shared jump misses an instruction boundary')
-        if group[source] != group[owner]:
-            require(jump['immediate_width'] == 4, 'Unexpected branch width')
-            exits[jump['next_site'] - 4] = (source, owner, jump['target_public']['delta'])
-    require(len(jumps) == trial.jumps and len(exits) == trial.exits, 'Unexpected cross-public jumps')
+    jumps, exits = split_exits(layout, trial)
     if trial == NATIVE:
         check_native_returns(layout['shared_return_candidates'], jumps, exits)
     if trial == MOVEMENT:

@@ -3,46 +3,8 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Face, wall and floor sprites. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
-
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-typedef struct
-{
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    char pal, clipdist, filler;
-    unsigned char xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum;
-    short ang, owner, xvel, yvel, zvel;
-    short lotag, hitag, extra;
-} spritetype;
-
-#pragma pack()
+#include "bgeom.h"
+#include "bsprite.h"
 
 /* The historical compiler emits one complete function. Three bundled
  * builds use the same algorithm with different promotion and reload
@@ -75,7 +37,8 @@ extern spritetype tsprite[];
 
 extern long spritesx[], spritesy[], picanm[], waloff[], pow2long[];
 extern short tilesizx[], tilesizy[], sintable[], thewall[], startumost[], startdmost[];
-extern char automapping, show2dsprite[], gotpic[], walock[], picsiz[], pow2char[];
+extern char automapping, show2dsprite[], gotpic[], pow2char[];
+extern unsigned char walock[], picsiz[];
 
 extern long rx1[], ry1[], rx2[], ry2[], xb1[], xb2[], scan_left_depth[], scan_right_depth[];
 extern long rxi[], ryi[], rzi[], rxi2[], ryi2[], rzi2[], xsi[], ysi[];
@@ -525,12 +488,14 @@ extern void setgotpic(short);
     parm [eax] \
     modify exact [eax ebx ecx edx];
 
+#ifndef FATE_ENGINE_UNIT
 /* The engine shares its six-register return sequence with the masked
  * column renderer. Expose that jump to the linker as a named call. */
 extern void finish_drawsprite(void);
 #pragma aux finish_drawsprite aborts modify exact [];
 extern void release_sprite_frame(void);
 #pragma aux release_sprite_frame = "add esp,200" modify exact [];
+#endif
 
 void drawsprite(long snum)
 {
@@ -1293,6 +1258,10 @@ void drawsprite(long snum)
     }
 
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     release_sprite_frame();
     finish_drawsprite();
+#endif
 }

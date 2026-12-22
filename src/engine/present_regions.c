@@ -30,8 +30,8 @@ extern int dpmi_real_mode_interrupt(int, const BiosRegisters *, BiosRegisters *)
  * register contract as the other Build byte-copy sites. */
 extern void wait_horizontal_blank(void);
 #pragma aux wait_horizontal_blank = "mov dx, 3dah" "poll: in al, dx" "test al, 1" "jnz poll" modify exact [eax edx];
-extern void copybufbyte(unsigned long, unsigned long, long);
-#pragma aux copybufbyte = \
+extern void copy_screen_bytes(unsigned long, unsigned long, long);
+#pragma aux copy_screen_bytes = \
     "test cl, 1" "jz skip1" "movsb" "skip1: shr ecx, 2" \
     "jnc skip2" "movsw" "skip2: rep movsd" \
     parm [esi][edi][ecx] modify [ecx esi edi]
@@ -42,7 +42,7 @@ extern void copybufbyte(unsigned long, unsigned long, long);
 #define COPY_SPAN(row, end) do { \
     if (((row) & 31) == 0) faketimerhandler(); \
     offset = source + ylookup[row] + source_rows[row]; \
-    copybufbyte(offset, offset + delta, (end) - source_rows[row]); \
+    copy_screen_bytes(offset, offset + delta, (end) - source_rows[row]); \
 } while (0)
 
 #define SELECT_BANK(bank) do { \
@@ -60,10 +60,12 @@ extern void copybufbyte(unsigned long, unsigned long, long);
     faketimerhandler(); \
 } while (0)
 
+#ifndef FATE_ENGINE_UNIT
 /* The common six-register restore expects the 52 local bytes and
  * saved page argument to be released by the caller. */
 extern void finish_restored_view(void);
 #pragma aux finish_restored_view aborts modify exact [];
+#endif
 extern void release_present_frame(void);
 #pragma aux release_present_frame = "add esp, 38h" modify exact [];
 
@@ -136,7 +138,7 @@ void present_regions(long page)
                 source = screen + (x1 + ylookup[y1]);
                 delta = linear_page_addresses[page] - screen;
                 for (y = y1; y <= clip.last_row; y++) {
-                    copybufbyte(source, source + delta, width);
+                    copy_screen_bytes(source, source + delta, width);
                     source += ylookup[1];
                     if ((y & 31) == 0) faketimerhandler();
                 }
@@ -150,11 +152,11 @@ void present_regions(long page)
                 offset = (source & 65535) + width - 65536;
 
                 if (offset <= 0)
-                    copybufbyte(source + screen, 0xa0000 + (source & 65535), width);
+                    copy_screen_bytes(source + screen, 0xa0000 + (source & 65535), width);
                 else {
-                    copybufbyte(source + screen, 0xb0000 - (width - offset), width - offset);
+                    copy_screen_bytes(source + screen, 0xb0000 - (width - offset), width - offset);
                     SELECT_BANK((source + width - 1) >> 16);
-                    copybufbyte(screen + (source + (width - offset)), 0xa0000, offset);
+                    copy_screen_bytes(screen + (source + (width - offset)), 0xa0000, offset);
                 }
                 source += ylookup[1];
             }
@@ -179,6 +181,8 @@ void present_regions(long page)
         }
         faketimerhandler();
     }
+#ifndef FATE_ENGINE_UNIT
     release_present_frame();
     finish_restored_view();
+#endif
 }

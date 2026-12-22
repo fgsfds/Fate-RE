@@ -297,7 +297,8 @@ def world_sprite():
         'spritewallfront_', 'transmaskwallscan_', 'tsethlineshift_',
     )
     return Module(Unit('engine/world_sprite', 'spr100'), 'drawsprite_', 11175, 0, data,
-                  'check_world_sprite', calls, marker_name='sprmark')
+                  'check_world_sprite', calls, marker_name='sprmark',
+                  headers=('bgeom.h', 'bsprite.h'))
 
 
 def sector_scan():
@@ -336,7 +337,8 @@ def wall_bunch():
         'scansector_', 'wallmost_', 'wallscan_',
     )
     return Module(Unit('engine/wall_bunch', 'wall100'), 'drawalls_', 7950, 0, data,
-                  'check_wall_bunch', calls, marker_name='wallmark')
+                  'check_wall_bunch', calls, marker_name='wallmark',
+                  headers=('bgeom.h',))
 
 
 def gameplay_frame():

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'paths', 'geometry', 'collide')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -13,11 +13,11 @@ $unit = switch ($Target) {
     'movement' { 'moveunit' }
 }
 $archiveOnly = $unit -or $Target -eq 'gamecore'
-if ($Target -in 'walls', 'collide' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
+if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'collide' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement, editor, palette, slopes, geometry, gamecore and collide targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw 'Only the walls, movement, editor, palette, slopes, geometry, gamecore, collide and render targets accept -Watcom100a.'
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -45,10 +45,10 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'slopes', 'geometry', 'collide' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'slopes', 'geometry', 'collide', 'render' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
-        !($Target -in 'slopes', 'geometry', 'collide' -and $path -eq 'binw/wasm.exe')) { continue }
+        !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -274,6 +274,61 @@ if ($Target -eq 'collide') {
         'experiments/conventional/collide.rsp' = 'collide.rsp'
     }
 }
+if ($Target -eq 'render') {
+    $sources = @{
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'src/engine/scale4.h' = 'scale4.h'
+        'src/engine/bufbyte.h' = 'bufbyte.h'
+        'src/engine/vgaport.h' = 'vgaport.h'
+        'src/engine/dmul14.h' = 'dmul14.h'
+        'src/engine/slpsqrt.h' = 'slpsqrt.h'
+        'src/engine/present_regions.c' = 'presregs.c'
+        'src/engine/drawrooms.c' = 'rooms.c'
+        'src/engine/sector_scan.c' = 'scanfull.c'
+        'src/engine/wallfront.c' = 'walfrnt.c'
+        'src/engine/spritewallfront.c' = 'sprfront.c'
+        'src/engine/bunchfront.c' = 'bfront.c'
+        'src/engine/wall_bunch.c' = 'wallbnch.c'
+        'src/engine/prepwall.c' = 'prepwall.c'
+        'src/engine/plane_scan.c' = 'planes.c'
+        'src/engine/wall_columns.c' = 'wcols.c'
+        'src/engine/transmaskwallscan.c' = 'transwal.c'
+        'src/engine/hline.c' = 'hline.c'
+        'src/engine/transcol.c' = 'transcol.c'
+        'src/engine/load_art_files.c' = 'loadart.c'
+        'src/engine/clipinsideboxline.c' = 'clipline.c'
+        'src/engine/screencapture.c' = 'scrncap.c'
+        'src/engine/copytilepiece.c' = 'tilecopy.c'
+        'src/engine/drawmasks_projection.c' = 'drawproj.c'
+        'src/engine/drawmaskwall.c' = 'maskdraw.c'
+        'src/engine/world_sprite.c' = 'spr100.c'
+        'src/engine/ceilspr.c' = 'ceilspr.c'
+        'src/engine/wall_push.c' = 'pushmove.c'
+        'src/engine/rotatepoint.c' = 'rotpoint.c'
+        'src/engine/setbrightness.c' = 'setbrigh.c'
+        'src/engine/print_text_16.c' = 'text16.c'
+        'src/engine/completemirror.c' = 'cmpmir.c'
+        'src/engine/fillpolygon.c' = 'fillpoly.c'
+        'src/engine/wall_projection.c' = 'wallproj.c'
+        'src/engine/slope_height.c' = 'slphgt.c'
+        'src/engine/grouscan.c' = 'grouscan.c'
+        'src/engine/animateoffs.c' = 'animate.c'
+        'src/engine/pallook.c' = 'pallook.c'
+        'src/engine/clipinsidebox.c' = 'clbox.c'
+        'src/engine/inside.c' = 'inside.c'
+        'src/engine/updatesector.c' = 'updsect.c'
+        'src/engine/getangle.c' = 'getangle.c'
+        'src/engine/ceilscan.c' = 'ceilscan.c'
+        'src/engine/ceilhl.c' = 'ceilhl.c'
+        'experiments/conventional/render.c' = 'render.c'
+        'experiments/conventional/rndhost.c' = 'rndhost.c'
+        'experiments/conventional/returns.asm' = 'returns.asm'
+        'src/engine/sectorofwall.c' = 'sectwall.c'
+        'src/engine/alignslopes.c' = 'align.c'
+        'experiments/conventional/render.rsp' = 'render.rsp'
+    }
+}
 if ($Target -eq 'walls') {
     $sources = @{
         'src/engine/wall_columns.c' = 'wcols.c'
@@ -287,7 +342,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -354,6 +409,10 @@ if ($isolated) {
         }
     } elseif ($Target -eq 'pcm') {
         foreach ($object in 'pcminput', 'pcmaudio', 'pcmhost') {
+            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+        }
+    } elseif ($Target -eq 'render') {
+        foreach ($object in 'rndhost', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'collide') {
@@ -477,6 +536,9 @@ $required = switch ($Target) {
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'gamecore' { 'gamecore.lib'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
+    'render' { 'render.exe', 'render.map', 'render.lib', 'rndhost.obj', 'returns.obj', 'render.obj',
+               'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',
+               'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }
     'collide' { 'collide.exe', 'collide.map', 'collide.lib', 'movement.lib', 'mvhost.obj', 'moveunit.obj',
                 'returns.obj', 'keepret.obj', 'slphgt.obj', 'raytrace.obj', 'keepaway.obj', 'clipadd.obj',
                 'hit100.obj', 'inside.obj', 'clipline.obj' }

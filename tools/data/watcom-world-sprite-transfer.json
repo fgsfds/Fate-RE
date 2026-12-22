@@ -1,18 +1,18 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "34079dd92d22ee95c3181224c1f088886e94c34328aa7a05ced85b53d8021665",
+  "source_sha256": "6ba461084db0cd1cc563fe3975163493dd094bf77c9d04bfea88ef54b3fefcf2",
   "objects": {
     "sprbody.obj": {
-      "object_sha256": "f99c0faae194c8ca7adbff77aa852264282c55e657238fcc1d80abb1630e7325",
-      "marker_object_sha256": "31632395e41878cdfedc41269d9e0ddc96a86943e944e5b2332740fda8fe42e9"
+      "object_sha256": "67d5366c57ac47679f60dce59d3020d08edc44e067e1ddf94c4569c497bb27a9",
+      "marker_object_sha256": "ffd92bae6f55053697fe4ab4e4bfbef8c3642bb51a4e09a5f227984d0459387a"
     },
     "sprproj.obj": {
-      "object_sha256": "dccaa670c30d9f77ba3ea29d62b000e603626843dd3c072720cb20f67836e59c",
-      "marker_object_sha256": "e8a6147e67070419337b3661c238cee220b91500db8fa96c96c01bac739a505c"
+      "object_sha256": "f2734720c9d499bd6a855bac9f4dfee8db435ee54ec1bbf8bedfd4b197fbcf26",
+      "marker_object_sha256": "635892b52a996b1b4a82b06a6d61b4b10365b82eba318c14053d2684c89997be"
     },
     "sprclip.obj": {
-      "object_sha256": "edba5702a5c7253161b87ed1470cec4a3a716c5281737a36c3bd529af0404a3d",
-      "marker_object_sha256": "90e4fb35a6951bbb88230fb2d7dff22ab4eab929fc0ec6699a2f232231d7b00d"
+      "object_sha256": "6ca5ee4f815fccf2496009ac8a319348e3ce5281eebb193aa765faad90dd5ba8",
+      "marker_object_sha256": "19b9160c43ca9b18273d45eb97614695a98fe388efad7d0542540631364949c5"
     }
   },
   "transfers": [
@@ -5966,5 +5966,9 @@
       ],
       "compiler_public_bytes": 11181
     }
-  ]
+  ],
+  "source_headers": {
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bsprite.h": "9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813"
+  }
 }

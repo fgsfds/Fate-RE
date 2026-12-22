@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "c99ffe3773344fc6557e133e0f96015375d51ab2dbef506c87a6631d474630dd",
-  "report_sha256": "418d83e591132222b66f53be8b50e8df2cc2f354c9457cfe6bf183309a9f2d61",
+  "build_inventory_sha256": "f018c13a76ec6b43b79b61c1c5c1c062eb66bf35fe2f62e2ea7e65beb15ca6a9",
+  "report_sha256": "112e765f3906e26f3b8e520703df8efeb75b3f1ab6da2e1246026acef52807a1",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
   "compiler_instructions": 372433,
@@ -1169,12 +1169,12 @@
     {
       "source": "src/engine/drawmasks_projection.c",
       "evidence": "tools/data/watcom-drawmasks-transfer.json",
-      "sha256": "6fb75454015708b22db0850927dc985c1723a75f55d1f8000b83c8199702e584"
+      "sha256": "80ee6a737ea34b3da9756f14ade9d0ce7ee7afe7de50bc88bd20cde0a645435c"
     },
     {
       "source": "src/engine/present_regions.c",
       "evidence": "tools/data/watcom-present-regions-transfer.json",
-      "sha256": "230d1fd0b91c9ba0aa3035b43ef1249160d687f8cd2786fe484fac6a27deb307"
+      "sha256": "d6157a2e1906d25a4b320402ac5d51b0658fd8582cc597df531d405374008164"
     },
     {
       "source": "src/fate/keyboard_interrupt.c",
@@ -1234,7 +1234,7 @@
     {
       "source": "src/engine/world_sprite.c",
       "evidence": "tools/data/watcom-world-sprite-transfer.json",
-      "sha256": "41b7840db4e63473b40fed68bcfc7edb5aac2b887c32c768d1402ae6232cc632"
+      "sha256": "4c1ee22c072be1144f52426f7965dd8fae31742c6e8703e94d4beb0abe378c7c"
     },
     {
       "source": "src/fate/initialize_board_actors.c",

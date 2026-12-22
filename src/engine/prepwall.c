@@ -3,17 +3,7 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Wall projection. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
-#pragma pack(1)
-
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
+#include "bgeom.h"
 
 extern long rx1[], ry1[], rx2[], ry2[], xb1[], xb2[];
 extern long halfxdimen, xdimen, xdimscale, swall[], lwall[];
@@ -45,8 +35,13 @@ extern long divscale12(long, long);
     parm nomemory [eax] [ebx] modify exact [eax edx] value [eax];
 
 /* Both exits use the renderer's shared 40-byte frame cleanup. */
+#ifdef FATE_ENGINE_UNIT
+#define finish_prepwall() return
+#else
 extern void wallfront_return(void);
 #pragma aux wallfront_return aborts modify exact [];
+#define finish_prepwall() wallfront_return()
+#endif
 
 void prepwall(long scan, walltype *wall)
 {
@@ -120,10 +115,10 @@ void prepwall(long scan, walltype *wall)
     if (lwall[xb2[scan]] >= repeat && repeat)
         lwall[xb2[scan]] = repeat - 1;
     if ((long)(short)(wall->cstat & 8) == 0)
-        wallfront_return();
+        finish_prepwall();
 
     repeat--;
     for (x = xb1[scan]; x <= xb2[scan]; x++)
         lwall[x] = repeat - lwall[x];
-    wallfront_return();
+    finish_prepwall();
 }

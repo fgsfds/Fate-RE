@@ -538,6 +538,33 @@ The four mirror exits reach the shared epilogue in `transcol` at
 The verifier checks all four destinations and both timer calls against
 the respective providers in each image. Neither stand-in earns coverage.
 
+## Shared returns in the room and sprite renderer
+
+The [renderer trial](../experiments/conventional/README.md#linked-room-and-sprite-renderer)
+compiles the room, wall and sprite passes together with their shared
+return sequences. In the original order the section from `drawrooms`
+through `transmaskwallscan` spans 22,515 consecutive bytes at
+`0x44796..0x49f89` (exclusive end). A second run from `completemirror`
+through the palette lookup spans 9,703 bytes at `0x5d91e..0x5ff05`.
+The 10.0a compiler now emits the mirror branches without the separate
+geometry trial's temporary exit.
+
+The position of the shared cleanup depends on later functions as well
+as the save set. Omitting `setbrightness` changes the cleanup shared
+with `ceilspritescan` at offset 211. Without `completemirror` the return
+at `transmaskvline` offset 403 changes. Include both and use ordinary
+C returns. The separate controls preserve their explicit external exits.
+The verifier compares all 33 formerly external operands independently
+of the image digest.
+
+The new coverage is 48,957 bytes and 2,933 demo LE sites. Deduct
+`clipinsideboxline` and `completemirror` from the renderer and count
+only the three new archive members. The five library members, six
+other engine modules and all aliases are checked even where coverage
+overlaps. The host still supplies the raster, cache, file and timer
+interfaces. Resolve them against the engine and game before treating
+this as a runtime configuration.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

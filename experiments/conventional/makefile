@@ -147,7 +147,7 @@ slopes.exe : slhost.obj returns.obj slopes.lib slopes.rsp
 # members can be pulled from their library on demand.
 geometry : geometry.exe .SYMBOLIC
 
-cmpmir.obj : cmpmir.c
+cmpmir.obj : cmpmir.c bgeom.h
 sectwall.obj : sectwall.c
 align.obj : align.c
 wallproj.obj : wallproj.c
@@ -177,6 +177,30 @@ editor.lib : editunit.obj
 
 editor.exe : edhost.obj editor.lib editor.rsp
     $(LD) @editor.rsp
+
+# The 10.0a compiler chooses the shared exits across the ordered renderer.
+render : render.exe .SYMBOLIC
+
+render.obj : render.c presregs.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
+             wallbnch.c prepwall.c planes.c wcols.c transwal.c hline.c &
+             transcol.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
+             maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c &
+             setbrigh.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &
+             bsprite.h scale4.h bufbyte.h vgaport.h dmul14.h
+
+rndhost.obj : rndhost.c bgeom.h bsprite.h
+    $(CC) rndhost.c $(HOSTFLAGS) /fo=$@
+
+clbox.obj : clbox.c
+updsect.obj : updsect.c
+getangle.obj : getangle.c
+
+render.lib : animate.obj clbox.obj inside.obj updsect.obj getangle.obj
+    $(AR) render.lib /n /b +animate.obj +clbox.obj +inside.obj +updsect.obj +getangle.obj
+
+render.exe : rndhost.obj returns.obj render.obj sectwall.obj slphgt.obj align.obj &
+             wallproj.obj grouscan.obj pallook.obj render.lib render.rsp
+    $(LD) @render.rsp
 
 # The collision trial uses the 10.0a compiler for all engine sources.
 # Movement stays in its own archive to preserve the shared compiler return.

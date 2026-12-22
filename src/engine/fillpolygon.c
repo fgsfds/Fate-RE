@@ -22,8 +22,8 @@ extern long setuphlineasm4(long, long);
 extern long hlineasm4(long, long, long, long, long, long);
 #pragma aux hlineasm4 parm [eax][ebx][ecx][edx][esi][edi];
 
-extern long divscale16(long, long);
-#pragma aux divscale16 = \
+extern long poly_divscale16(long, long);
+#pragma aux poly_divscale16 = \
     "mov edx, eax" "sar edx, 16" "shl eax, 16" "idiv ebx" \
     parm nomemory [eax][ebx] modify exact [eax edx];
 
@@ -87,7 +87,7 @@ void fillpolygon(long npoints)
         if (day1 != day2) {
             x1 = rx1[z];
             x2 = rx1[zz];
-            xinc = divscale16(x2 - x1, y2 - y1);
+            xinc = poly_divscale16(x2 - x1, y2 - y1);
             if (day2 > day1) {
                 x1 += mulscale16((day1 << 16) + 65535 - y1, xinc);
                 for (y = day1; y < day2; y++) {

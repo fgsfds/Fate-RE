@@ -190,9 +190,12 @@ Two further 10.0a modules cover [sector scanning](../src/engine/sector_scan.c)
 and [wall rendering](../src/engine/wall_bunch.c). Both builds compile
 each as one complete function. The scanner's 112 absolute DATA
 references and two relative exits come from its own object. Both exits
-reach the 56-byte frame release in `drawrooms`. The renderer has 622 DATA
-references, 33 calls and one jump to the register restore in the page routine.
-It releases its own 92-byte frame first.
+reach the 56-byte frame release in `present_regions` at `0x44764`, then
+the six-register restore in `transmaskvline` at `0x4abbe`. The renderer
+has 622 DATA references, 33 calls and one jump to the same register
+restore after releasing its own 92-byte frame. The
+[combined renderer](../experiments/conventional/README.md#linked-room-and-sprite-renderer)
+reproduces these branches directly in C.
 
 [Sector tests](../tools/check_sector_scan.py) exercise sprite filtering,
 portal traversal and wall projection in 26 scenes. [Wall tests](../tools/check_wall_bunch.py)

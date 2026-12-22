@@ -25,8 +25,8 @@ extern void restore_ega_text_frame(void);
 
 extern long kinp();
 #pragma aux kinp = "in al,dx" parm nomemory [edx] modify exact [eax];
-extern void readpixel();
-#pragma aux readpixel = "mov al,byte ptr [edi]" parm nomemory [edi] modify exact [eax];
+extern void read_ega_latch();
+#pragma aux read_ega_latch = "mov al,byte ptr [edi]" parm nomemory [edi] modify exact [eax];
 extern void drawpixel();
 #pragma aux drawpixel = "mov byte ptr [edi],al" parm [edi][eax] modify exact [];
 
@@ -62,13 +62,13 @@ void draw_ega_text(long xpos, long ypos, short col, short backcol, const char *n
                     koutp(0x3cf, 0xff);
                     if (charxsiz == 4)
                         koutp(0x3cf, 0x7c);
-                    readpixel(p);
+                    read_ega_latch(p);
                     drawpixel(p, (long)backcol);
                 }
                 koutp(0x3cf, fontptr[((long)ch << 3) + zz]);
                 if (charxsiz == 4)
                     koutp(0x3cf, 0x7c & fontptr[((long)ch << 3) + zz]);
-                readpixel(p);
+                read_ega_latch(p);
                 drawpixel(p, col);
                 p += 80;
             }
@@ -78,34 +78,34 @@ void draw_ega_text(long xpos, long ypos, short col, short backcol, const char *n
                 if (backcol >= 0) {
                     if (charxsiz == 8) {
                         koutp(0x3cf, mask);
-                        readpixel(p);
+                        read_ega_latch(p);
                         drawpixel(p, backcol);
                         koutp(0x3cf, ~mask);
-                        readpixel(p + 1);
+                        read_ega_latch(p + 1);
                         drawpixel(p + 1, backcol);
                     } else {
                         koutp(0x3cf, 0x7c >> (daxpos & 7));
-                        readpixel(p);
+                        read_ega_latch(p);
                         drawpixel(p, backcol);
                         koutp(0x3cf, 0x7c << (8 - (daxpos & 7)));
-                        readpixel(p + 1);
+                        read_ega_latch(p + 1);
                         drawpixel(p + 1, backcol);
                     }
                 }
                 dat = fontptr[((long)ch << 3) + zz];
                 if (charxsiz == 8) {
                     koutp(0x3cf, mask & (dat >> (daxpos & 7)));
-                    readpixel(p);
+                    read_ega_latch(p);
                     drawpixel(p, col);
                     koutp(0x3cf, (~mask) & (dat << (8 - (daxpos & 7))));
-                    readpixel(p + 1);
+                    read_ega_latch(p + 1);
                     drawpixel(p + 1, col);
                 } else {
                     koutp(0x3cf, (0x7c & dat) >> (daxpos & 7));
-                    readpixel(p);
+                    read_ega_latch(p);
                     drawpixel(p, col);
                     koutp(0x3cf, (0x7c & dat) << (8 - (daxpos & 7)));
-                    readpixel(p + 1);
+                    read_ega_latch(p + 1);
                     drawpixel(p + 1, col);
                 }
                 p += 80;

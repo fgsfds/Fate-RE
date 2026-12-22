@@ -5,32 +5,7 @@
 /* Draw a bunch of visible walls, the adjoining ceiling and floor, and sky.
  * See docs/BUILD-SOURCE-REFERENCES.md for source and version notes. */
 
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
-
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-#pragma pack()
+#include "bgeom.h"
 
 #define MAXTILES 4096
 #define MAXYSAVES 51200
@@ -49,7 +24,8 @@ extern short room_upper_clip[], room_lower_clip[], uwall[], dwall[], uplc[], dpl
 extern short sintable[], tilesizy[], globalshiftval, globalpicnum;
 extern short pskyoff[], pskybits_fate, column_angles[], globalang;
 extern short searchit, searchsector, searchstat, searchwall;
-extern char parallaxtype, picsiz[];
+extern char parallaxtype;
+extern unsigned char picsiz[];
 extern long pow2long[], picanm[], picking_x, searchy;
 extern long globalvisibility, parallax_visibility, globalhoriz, globalposz;
 extern long globalorientation, globalpal, globalshade, globalypanning, globalxpanning;
@@ -68,8 +44,8 @@ extern void scansector(short);
 extern void clearbuf(long, long, long);
 #pragma aux clearbuf = "rep stosd" parm [edi][ecx][eax] modify exact [edi ecx];
 
-extern void copybufbyte(long, long, long);
-#pragma aux copybufbyte = \
+extern void wall_copybufbyte(long, long, long);
+#pragma aux wall_copybufbyte = \
     "test cl,1" "jz skipbyte" "movsb" \
     "skipbyte: shr ecx,2" "jnc skipword" "movsw" \
     "skipword: rep movsd" \
@@ -82,8 +58,8 @@ extern long mulscale4(long, long);
     parm nomemory [eax][ebx] \
     modify exact [eax edx];
 
-extern long mulscale14(short, long);
-#pragma aux mulscale14 = \
+extern long wall_mulscale14(short, long);
+#pragma aux wall_mulscale14 = \
     "imul ebx" \
     "shrd eax, edx, 14" \
     parm nomemory [eax][ebx] \
@@ -103,12 +79,14 @@ extern long mulscale23(long, long);
     parm nomemory [eax][ebx] \
     modify exact [eax edx];
 
-/* Watcom shares the register restore in the page routine. Both the
+#ifndef FATE_ENGINE_UNIT
+/* Watcom shares the register restore in transmaskvline. Both the
  * no-columns exit and the normal end first release our own 92-byte frame. */
 extern void finish_page(void);
 #pragma aux finish_page aborts modify exact [];
 extern void release_drawalls(void);
 #pragma aux release_drawalls = "add esp,92" modify exact [];
+#endif
 
 /* The hidden-portal rollback writes this external twice, once before
  * restoring the mask count and once after recording the opaque wall.
@@ -205,7 +183,7 @@ void drawalls(long bunch)
                     {
                         n = xdimscale;
                         for (j=xb1[z];j<=xb2[z];j++)
-                            sky_values[j] = mulscale14(sintable[((long)column_angles[j]+512)&2047],xdimscale);
+                            sky_values[j] = wall_mulscale14(sintable[((long)column_angles[j]+512)&2047],xdimscale);
                     }
                     else
                         clearbuf((long)(&sky_values[xb1[z]]),xb2[z]-xb1[z]+1,xdimscale);
@@ -336,7 +314,7 @@ void drawalls(long bunch)
                     {
                         n = xdimscale;
                         for (j=xb1[z];j<=xb2[z];j++)
-                            sky_values[j] = mulscale14(sintable[((long)column_angles[j]+512)&2047],xdimscale);
+                            sky_values[j] = wall_mulscale14(sintable[((long)column_angles[j]+512)&2047],xdimscale);
                     }
                     else
                         clearbuf((long)(&sky_values[xb1[z]]),xb2[z]-xb1[z]+1,xdimscale);
@@ -528,7 +506,7 @@ void drawalls(long bunch)
                             smostwall[smostwallcnt] = z;
                             smostwalltype[smostwallcnt] = 1;   //1 for room_upper_clip
                             smostwallcnt++;
-                            copybufbyte((long)&room_upper_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
+                            wall_copybufbyte((long)&room_upper_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
                             room_mask_count += i;
                         }
                     }
@@ -591,7 +569,7 @@ void drawalls(long bunch)
                             smostwall[smostwallcnt] = z;
                             smostwalltype[smostwallcnt] = 1;   //1 for room_upper_clip
                             smostwallcnt++;
-                            copybufbyte((long)&room_upper_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
+                            wall_copybufbyte((long)&room_upper_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
                             room_mask_count += i;
                         }
                     }
@@ -618,7 +596,7 @@ void drawalls(long bunch)
                             smostwall[smostwallcnt] = z;
                             smostwalltype[smostwallcnt] = 2;   //2 for room_lower_clip
                             smostwallcnt++;
-                            copybufbyte((long)&room_lower_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
+                            wall_copybufbyte((long)&room_lower_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
                             room_mask_count += i;
                         }
                     }
@@ -698,7 +676,7 @@ void drawalls(long bunch)
                             smostwall[smostwallcnt] = z;
                             smostwalltype[smostwallcnt] = 2;   //2 for room_lower_clip
                             smostwallcnt++;
-                            copybufbyte((long)&room_lower_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
+                            wall_copybufbyte((long)&room_lower_clip[x1],(long)&smost[room_mask_count],i*sizeof(smost[0]));
                             room_mask_count += i;
                         }
                     }
@@ -778,6 +756,10 @@ void drawalls(long bunch)
             }
     }
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
     release_drawalls();
     finish_page();
+#endif
 }

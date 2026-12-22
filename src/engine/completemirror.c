@@ -3,38 +3,21 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Mirror completion. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
+#include "bgeom.h"
 
-#pragma pack(4)
-
-extern sectortype sector[];
-extern unsigned char chainstat, pow2char[], tempbuf[];
+extern char chainstat, pow2char[], tempbuf[];
 extern long chainplace, frameplace, ylookup[], transarea;
 extern long window_left, window_top, window_right, window_bottom;
 extern long mirror_row, mirror_z;
 extern short mirror_sector;
 
-#pragma aux koutp =\
+#pragma aux mirror_port =\
 	"out dx, al",\
 	parm [edx][eax]\
 	modify exact \
 
 #define min(a, b) ((a)<(b)?(a):(b))
-#pragma aux copybufbyte =\
+#pragma aux mirror_copybufbyte =\
 	"test cl, 1",\
 	"jz skip1",\
 	"movsb",\
@@ -71,8 +54,10 @@ extern short mirror_sector;
 	parm [esi][edi][ecx]\
 
 extern void faketimerhandler(void);
+#ifndef FATE_ENGINE_UNIT
 extern void completemirror_restore(void);
 #pragma aux completemirror_restore aborts modify exact [];
+#endif
 
 void completemirror(void)
 {
@@ -84,20 +69,20 @@ void completemirror(void)
 	if (chainstat)
 	{
 		/* Find the visible area between the two runs of horizon markers. */
-		koutp(0x3ce, 4); koutp(0x3c4, 2);
+		mirror_port(0x3ce, 4); mirror_port(0x3c4, 2);
 		x1 = window_left; x2 = window_right;
 		if ((mirror_z > sector[mirror_sector].ceilingz) && (mirror_z < sector[mirror_sector].floorz))
 		{
 			while (x2 >= x1)
 			{
-				koutp(0x3cf, x1&3);
+				mirror_port(0x3cf, x1&3);
 				ptr = (char *)chainplace+ylookup[mirror_row]+(x1>>2);
 				if ((long)ptr[0] != 255) break;
 				x1++;
 			}
 			while (x2 >= x1)
 			{
-				koutp(0x3cf, x2&3);
+				mirror_port(0x3cf, x2&3);
 				ptr = (char *)chainplace+ylookup[mirror_row]+(x2>>2);
 				if ((long)ptr[0] != 255) break;
 				x2--;
@@ -117,9 +102,9 @@ void completemirror(void)
 				{
 					j = ((x2+1-(x1+l)+3)>>2);
 					templong = x1+l;
-					koutp(0x3cf, templong&3);
+					mirror_port(0x3cf, templong&3);
 					ptr = (char *)chainplace+ylookup[dy]+(templong>>2);
-					copybufbyte(ptr, &tempbuf[k], j);
+					mirror_copybufbyte(ptr, &tempbuf[k], j);
 					k += j;
 				}
 				k = 0;
@@ -127,7 +112,7 @@ void completemirror(void)
 				{
 					j = ((x2+1-(x1+l)+3)>>2);
 					templong = window_left+window_right-(x1+l)-((j-1)<<2);
-					koutp(0x3c5, pow2char[templong&3]);
+					mirror_port(0x3c5, pow2char[templong&3]);
 					ptr = (char *)chainplace+ylookup[dy]+(templong>>2);
 					copybufreverse(&tempbuf[k+j-1], ptr, j);
 					k += j;
@@ -159,7 +144,7 @@ void completemirror(void)
 			y1 = window_right-window_left-x2; x2 -= x1; y2 = x2+1;
 			for (dy=window_bottom-window_top;dy>=0;dy--)
 			{
-				copybufbyte(&ptr[x1+1], &tempbuf[0], y2);
+				mirror_copybufbyte(&ptr[x1+1], &tempbuf[0], y2);
 				tempbuf[x2] = tempbuf[x2-1];
 				copybufreverse(&tempbuf[x2], &ptr[y1], y2);
 				ptr += ylookup[1];
@@ -167,5 +152,7 @@ void completemirror(void)
 			}
 		}
 	}
+#ifndef FATE_ENGINE_UNIT
 	completemirror_restore();
+#endif
 }

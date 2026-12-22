@@ -34,13 +34,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 135,116 distinct CODE bytes (32.586%).
-WLINK placed 108,217 of those bytes (26.099% of demo CODE)
-in isolated DOS/4G executables with native LE relocations. The other
-trials stop at source-built WLIB archives.
+WMAKE built 162,639 distinct CODE bytes (39.224%).
+WLINK placed 157,174 of those bytes (37.906% of demo CODE)
+in isolated DOS/4G executables with native LE relocations. The remaining
+groups have only been built into WLIB archives.
 
-The linked ranges contain **7,050 of 22,549 unique LE relocation
-sites in demo CODE (31.265%)**. This measures the
+The linked ranges contain **9,983 of 22,549 unique LE relocation
+sites in demo CODE (44.272%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -56,15 +56,15 @@ count once per site. The 801 sites outside CODE are excluded.
 | Movement and collision queries | WLINK | 15,359 | 242 |
 | Board path initializers | WLINK | 13,259 | 839 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
-| Shared engine returns | WLIB | 15,493 | — |
-| Walls and EGA text | WLIB | 6,909 | — |
+| Room and sprite renderer | WLINK | 48,957 | 2,933 |
+| Color lookup | WLIB | 968 | — |
 | Startup and gameplay | WLIB | 4,497 | — |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
-height query module. Geometry also reuses the renderer and its two
-support functions. The 225 bytes of
-`clipinsideboxline` count under collision once linked. The counts
+height query module. The room and sprite link reuses the geometry and
+slope modules, `inside` and `clipinsideboxline`. Its new library members
+are `getangle`, `updatesector` and `clipinsidebox`. The counts
 exclude test callers, temporary return stubs and runtime
 libraries. See the [build experiments](experiments/conventional/README.md)
 for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).
@@ -86,7 +86,8 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 9.283% known assembly, including 3.956% inline.
+The historical build has 38,208 assembly bytes (9.215%), including
+21,663 standalone (5.225%) and 16,545 inline (3.990%).
 The chart's source breakdown describes the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.

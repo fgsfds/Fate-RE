@@ -482,9 +482,11 @@ The plugin located it with `omf-candidates --public drawrooms_`.
 Of the 119 original references, 118 agree directly by site, type and
 symbol, including 25 sites where local bindings became global. At +0x2ab,
 the reference to CONST+237 becomes the external `_engine_signature_failure`.
-Two branches that were internal now refer to the shared exit at 0x4918a.
-The verifier checks both before accepting the linked bytes and 112 LE
-pointers.
+Two branches in the separate object now refer to the shared exit at
+`0x4918a`. The verifier checks both before accepting the linked bytes
+and 112 LE pointers. In the [combined renderer](../experiments/conventional/render.c)
+WCC386 branches directly to `wallscan` offset 3076. Both drawing exits
+and the EGA text routine use the same register pops and `ret 8`.
 
 ### Wall projection
 
