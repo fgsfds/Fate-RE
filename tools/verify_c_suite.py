@@ -5678,10 +5678,11 @@ import sprite_motion_layout as _path_motion
 import inventory_panel_layout as _panel_runs
 import input_collection_layout as _input_runs
 import actor_patrol_layout as _patrols
+import slope_flow as _slope_flow
 import frame_layout as _frame
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _frame, _menu_rows, *_patrols.CONTEXTS):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         _table = getattr(_ranged, 'TABLE_OFFSETS', {}).get(_unit, 0)

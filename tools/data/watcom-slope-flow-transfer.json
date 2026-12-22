@@ -1,0 +1,526 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "d865f7b18b8c06abfc5ed08ed7a668568b4626be4a9f3be2f34ef3cc5fff52f2",
+  "source_headers": {
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/scale4.h": "758cf338d25c83eb6763efc30538ea5141c51eba1fb59995f8b5a15dfddcf03b"
+  },
+  "objects": {
+    "grflow.obj": {
+      "object_sha256": "a615b034ec7e55f86c0b6bd3f605567537d1d694c2d336da3413d8b32d5dec44",
+      "marker_object_sha256": "ea01fa76c4a2d092c6ee2a001c00d01a8b4db94a29eb0b096627a694090e9687"
+    }
+  },
+  "transfers": [
+    {
+      "symbol": "slope_flow_383_",
+      "object": "grflow.obj",
+      "raw_offset": 543611,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        899,
+        905
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_531_",
+      "object": "grflow.obj",
+      "raw_offset": 544041,
+      "bytes": 10,
+      "compiler_bytes": 10,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1329,
+        1339
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_55e_",
+      "object": "grflow.obj",
+      "raw_offset": 544086,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1374,
+        1376
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_5bc_",
+      "object": "grflow.obj",
+      "raw_offset": 544180,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1468,
+        1470
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_5e0_",
+      "object": "grflow.obj",
+      "raw_offset": 544216,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1504,
+        1506
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_613_",
+      "object": "grflow.obj",
+      "raw_offset": 544267,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1555,
+        1557
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_710_",
+      "object": "grflow.obj",
+      "raw_offset": 544520,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1808,
+        1810
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_78e_",
+      "object": "grflow.obj",
+      "raw_offset": 544646,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1934,
+        1936
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_7b7_",
+      "object": "grflow.obj",
+      "raw_offset": 544687,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        1975,
+        1977
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_805_",
+      "object": "grflow.obj",
+      "raw_offset": 544765,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2053,
+        2055
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_8af_",
+      "object": "grflow.obj",
+      "raw_offset": 544935,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2223,
+        2225
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_8b9_",
+      "object": "grflow.obj",
+      "raw_offset": 544945,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2233,
+        2235
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_8d9_",
+      "object": "grflow.obj",
+      "raw_offset": 544977,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2265,
+        2267
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_8e2_",
+      "object": "grflow.obj",
+      "raw_offset": 544986,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2274,
+        2276
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_8f5_",
+      "object": "grflow.obj",
+      "raw_offset": 545005,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2293,
+        2295
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_8f9_",
+      "object": "grflow.obj",
+      "raw_offset": 545009,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2297,
+        2299
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_931_",
+      "object": "grflow.obj",
+      "raw_offset": 545065,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2353,
+        2355
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_937_",
+      "object": "grflow.obj",
+      "raw_offset": 545071,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2359,
+        2361
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_96d_",
+      "object": "grflow.obj",
+      "raw_offset": 545125,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2413,
+        2418
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_97a_",
+      "object": "grflow.obj",
+      "raw_offset": 545138,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2426,
+        2428
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_998_",
+      "object": "grflow.obj",
+      "raw_offset": 545168,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2456,
+        2458
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_99c_",
+      "object": "grflow.obj",
+      "raw_offset": 545172,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2460,
+        2462
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_9a1_",
+      "object": "grflow.obj",
+      "raw_offset": 545177,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2465,
+        2467
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_9b4_",
+      "object": "grflow.obj",
+      "raw_offset": 545196,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2484,
+        2486
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_9b8_",
+      "object": "grflow.obj",
+      "raw_offset": 545200,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2488,
+        2490
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_9dc_",
+      "object": "grflow.obj",
+      "raw_offset": 545236,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2524,
+        2530
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_a0b_",
+      "object": "grflow.obj",
+      "raw_offset": 545283,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2571,
+        2573
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_a7e_",
+      "object": "grflow.obj",
+      "raw_offset": 545398,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2686,
+        2688
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_a88_",
+      "object": "grflow.obj",
+      "raw_offset": 545408,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2696,
+        2702
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_b08_",
+      "object": "grflow.obj",
+      "raw_offset": 545536,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2824,
+        2829
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_b65_",
+      "object": "grflow.obj",
+      "raw_offset": 545629,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        2917,
+        2923
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_bed_",
+      "object": "grflow.obj",
+      "raw_offset": 545765,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        3053,
+        3055
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_c6f_",
+      "object": "grflow.obj",
+      "raw_offset": 545895,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        3183,
+        3190
+      ],
+      "compiler_public_bytes": 3295
+    },
+    {
+      "symbol": "slope_flow_cd2_",
+      "object": "grflow.obj",
+      "raw_offset": 545994,
+      "bytes": 13,
+      "compiler_bytes": 13,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "slope_control_flow_",
+      "compiler_slice": [
+        3282,
+        3295
+      ],
+      "compiler_public_bytes": 3295
+    }
+  ]
+}

@@ -413,6 +413,7 @@ engine/load_art_files loadart
 engine/completemirror cmpmir
 engine/wall_projection wallproj
 engine/plane_scan planes
+engine/grouscan grflow /4r /s /or /bt=dos /dgrouscan=slope_control_flow
 engine/grouscan_geometry grougeom
 engine/grouscan_entry grouentr
 engine/hline hline

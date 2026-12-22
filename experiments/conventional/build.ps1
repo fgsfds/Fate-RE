@@ -179,7 +179,7 @@ if ($Target -in 'slopes', 'geometry') {
         'src/engine/slope_height.c' = 'slphgt.c'
         'src/engine/pallook.c' = 'pallook.c'
         'src/engine/animateoffs.c' = 'animate.c'
-        'experiments/conventional/grouscan.c' = 'grouscan.c'
+        'src/engine/grouscan.c' = 'grouscan.c'
         'experiments/conventional/returns.asm' = 'returns.asm'
         'experiments/conventional/slhost.c' = 'slhost.c'
     }

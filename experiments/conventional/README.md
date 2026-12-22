@@ -448,7 +448,7 @@ for the runtime and stub evidence.
 
 ## Linked slope renderer
 
-The `slopes` target builds [grouscan.c](grouscan.c) as one translation
+The `slopes` target builds [grouscan.c](../../src/engine/grouscan.c) as one translation
 unit. It also compiles the same height queries, tile animation and palette
 lookup as the exact build. WMAKE uses the shared C flags for all four
 members. Only the [driver](slhost.c) uses `/os`. The [response file](slopes.rsp)
@@ -491,8 +491,9 @@ The [shared checks](check_library.py) retain the strict library comparison
 result and reject any unexplained change.
 
 The [source comparison](../../docs/BUILD-SOURCE-REFERENCES.md#whole-slope-renderer)
-explains the four visibility differences and the 59-byte increase in
-inline plus standalone assembly. Keep the default slope sources intact.
+explains the four visibility differences. The exact build uses the same
+source for 34 control-flow ranges while keeping the earlier C placements.
+The conventional build links the entire object.
 
 ## Startup and gameplay archive
 

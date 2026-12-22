@@ -3,6 +3,14 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [whole slope renderer](../src/engine/grouscan.c) supplies 114 bytes
+of control flow, register setup and the return sequence at 34 original
+offsets. The [fixture](../tools/check_slope_flow.py) compares the entire
+3,295-byte routine and all 249 DATA fields against the linked image.
+Earlier C placements and 282 bytes of standalone arithmetic helpers
+remain in place. The [marker audit](../tools/data/watcom-slope-flow-transfer.json)
+found no inline instructions in the new ranges.
+
 The x87 memory handlers now share the [emulator frame](../src/runtime/emuframe.h).
 C computes both temporary addresses in 32 arithmetic and comparison
 handlers, plus the left stack address in 24 of them. That accounts for
@@ -1381,12 +1389,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 372,034 | 89.725% |
+| Compiler-generated instructions | 372,148 | 89.752% |
 | Compiler tables and alignment | 4,770 | 1.150% |
 | Inline assembly in C objects | 15,184 | 3.662% |
-| Standalone assembly, tables and alignment | 22,651 | 5.463% |
+| Standalone assembly, tables and alignment | 22,537 | 5.435% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 37,835 | 9.125% |
+| **Known assembly including inline assembly** | 37,721 | 9.097% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

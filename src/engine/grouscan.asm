@@ -62,37 +62,6 @@ grouscan_raster_body_:
 ; Retained branches use the original virtual targets across sections.
 .branch_40a equ 0x5f602
 .branch_421 equ 0x5f619
-.branch_557 equ 0x5f74f
-.branch_5d9 equ 0x5f7d1
-.branch_60c equ 0x5f804
-.branch_63d equ 0x5f835
-.branch_720 equ 0x5f918
-.branch_7b9 equ 0x5f9b1
-.branch_7df equ 0x5f9d7
-.branch_81f equ 0x5fa17
-.branch_8bb equ 0x5fab3
-.branch_8cd equ 0x5fac5
-.branch_8e4 equ 0x5fadc
-.branch_8fb equ 0x5faf3
-.branch_8fd equ 0x5faf5
-.branch_8fe equ 0x5faf6
-.branch_939 equ 0x5fb31
-.branch_93d equ 0x5fb35
-.branch_972 equ 0x5fb6a
-.branch_99e equ 0x5fb96
-.branch_9a0 equ 0x5fb98
-.branch_9a3 equ 0x5fb9b
-.branch_9ba equ 0x5fbb2
-.branch_9bc equ 0x5fbb4
-.branch_9cd equ 0x5fbc5
-.branch_a09 equ 0x5fc01
-.branch_a80 equ 0x5fc78
-.branch_b0d equ 0x5fd05
-.branch_bef equ 0x5fde7
-.branch_c54 equ 0x5fe4c
-.branch_c7b equ 0x5fe73
-.branch_cc7 equ 0x5febf
-.restore_stack equ 0x5fed0
 
 section .grouscan_5f4b5 align=1 vstart=0x5f4b5 follows=.grouscan_start
     imul ebx
@@ -124,10 +93,7 @@ section .grouscan_5f554 align=1 vstart=0x5f554 follows=.grouscan_5f525
     adc edx, ebx
     shrd eax, edx, 0x19
 
-section .grouscan_5f57b align=1 vstart=0x5f57b follows=.grouscan_5f554
-    je near .branch_557
-
-section .grouscan_5f59c align=1 vstart=0x5f59c follows=.grouscan_5f57b
+section .grouscan_5f59c align=1 vstart=0x5f59c follows=.grouscan_5f554
     imul ebx
     shrd eax, edx, 0xe
 
@@ -195,10 +161,7 @@ section .grouscan_5f711 align=1 vstart=0x5f711 follows=.grouscan_5f6ea
     adc edx, ebx
     shrd eax, edx, 0x10
 
-section .grouscan_5f729 align=1 vstart=0x5f729 follows=.grouscan_5f711
-    mov eax, dword [esp + 8]
-    mov ebx, dword [esp + 0xc]
-    neg eax
+section .grouscan_5f733 align=1 vstart=0x5f733 follows=.grouscan_5f711
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -207,23 +170,11 @@ section .grouscan_5f729 align=1 vstart=0x5f729 follows=.grouscan_5f711
     adc edx, ebx
     shrd eax, edx, 0x10
 
-section .grouscan_5f744 align=1 vstart=0x5f744 follows=.grouscan_5f729
+section .grouscan_5f744 align=1 vstart=0x5f744 follows=.grouscan_5f733
     imul ebx
     shrd eax, edx, 0xc
 
-section .grouscan_5f756 align=1 vstart=0x5f756 follows=.grouscan_5f744
-    je short .branch_5d9
-
-section .grouscan_5f7b4 align=1 vstart=0x5f7b4 follows=.grouscan_5f756
-    mov edx, eax
-
-section .grouscan_5f7d8 align=1 vstart=0x5f7d8 follows=.grouscan_5f7b4
-    je short .branch_60c
-
-section .grouscan_5f80b align=1 vstart=0x5f80b follows=.grouscan_5f7d8
-    je short .branch_63d
-
-section .grouscan_5f86a align=1 vstart=0x5f86a follows=.grouscan_5f80b
+section .grouscan_5f86a align=1 vstart=0x5f86a follows=.grouscan_5f744
     imul ebx
     xchg esi, eax
     mov ebx, edx
@@ -248,19 +199,7 @@ section .grouscan_5f8ba align=1 vstart=0x5f8ba follows=.grouscan_5f8aa
     imul ebx
     shrd eax, edx, 0x1c
 
-section .grouscan_5f908 align=1 vstart=0x5f908 follows=.grouscan_5f8ba
-    je short .branch_720
-
-section .grouscan_5f986 align=1 vstart=0x5f986 follows=.grouscan_5f908
-    jne short .branch_7b9
-
-section .grouscan_5f9af align=1 vstart=0x5f9af follows=.grouscan_5f986
-    jmp short .branch_7df
-
-section .grouscan_5f9fd align=1 vstart=0x5f9fd follows=.grouscan_5f9af
-    je short .branch_81f
-
-section .grouscan_5fa0c align=1 vstart=0x5fa0c follows=.grouscan_5f9fd
+section .grouscan_5fa0c align=1 vstart=0x5fa0c follows=.grouscan_5f8ba
     imul ebx
     shrd eax, edx, 4
 
@@ -276,62 +215,11 @@ section .grouscan_5fa9b align=1 vstart=0x5fa9b follows=.grouscan_5fa31
     imul ebx
     shrd eax, edx, 0x10
 
-section .grouscan_5faa7 align=1 vstart=0x5faa7 follows=.grouscan_5fa9b
-    jle short .branch_8bb
-
-section .grouscan_5fab1 align=1 vstart=0x5fab1 follows=.grouscan_5faa7
-    jmp short .branch_8cd
-
-section .grouscan_5fad1 align=1 vstart=0x5fad1 follows=.grouscan_5fab1
-    jne short .branch_8e4
-
-section .grouscan_5fada align=1 vstart=0x5fada follows=.grouscan_5fad1
-    jmp short .branch_8fe
-
-section .grouscan_5faed align=1 vstart=0x5faed follows=.grouscan_5fada
-    jle short .branch_8fb
-
-section .grouscan_5faf1 align=1 vstart=0x5faf1 follows=.grouscan_5faed
-    jmp short .branch_8fd
-
-section .grouscan_5fb04 align=1 vstart=0x5fb04 follows=.grouscan_5faf1
+section .grouscan_5fb04 align=1 vstart=0x5fb04 follows=.grouscan_5fa9b
     imul ebx
     shrd eax, edx, 0x10
 
-section .grouscan_5fb29 align=1 vstart=0x5fb29 follows=.grouscan_5fb04
-    jle short .branch_939
-
-section .grouscan_5fb2f align=1 vstart=0x5fb2f follows=.grouscan_5fb29
-    jmp short .branch_93d
-
-section .grouscan_5fb65 align=1 vstart=0x5fb65 follows=.grouscan_5fb2f
-    jmp near .branch_cc7
-
-section .grouscan_5fb72 align=1 vstart=0x5fb72 follows=.grouscan_5fb65
-    jne short .branch_9a3
-
-section .grouscan_5fb90 align=1 vstart=0x5fb90 follows=.grouscan_5fb72
-    jge short .branch_99e
-
-section .grouscan_5fb94 align=1 vstart=0x5fb94 follows=.grouscan_5fb90
-    jmp short .branch_9a0
-
-section .grouscan_5fb99 align=1 vstart=0x5fb99 follows=.grouscan_5fb94
-    jmp short .branch_9cd
-
-section .grouscan_5fbac align=1 vstart=0x5fbac follows=.grouscan_5fb99
-    jle short .branch_9ba
-
-section .grouscan_5fbb0 align=1 vstart=0x5fbb0 follows=.grouscan_5fbac
-    jmp short .branch_9bc
-
-section .grouscan_5fbd4 align=1 vstart=0x5fbd4 follows=.grouscan_5fbb0
-    jg near .branch_c7b
-
-section .grouscan_5fc03 align=1 vstart=0x5fc03 follows=.grouscan_5fbd4
-    ja short .branch_a80
-
-section .grouscan_5fc20 align=1 vstart=0x5fc20 follows=.grouscan_5fc03
+section .grouscan_5fc20 align=1 vstart=0x5fc20 follows=.grouscan_5fb04
     add eax, eax
 
 section .grouscan_5fc28 align=1 vstart=0x5fc28 follows=.grouscan_5fc20
@@ -341,13 +229,7 @@ section .grouscan_5fc4e align=1 vstart=0x5fc4e follows=.grouscan_5fc28
     imul ebx
     shrd eax, edx, 0x18
 
-section .grouscan_5fc76 align=1 vstart=0x5fc76 follows=.grouscan_5fc4e
-    jmp short .branch_a09
-
-section .grouscan_5fc80 align=1 vstart=0x5fc80 follows=.grouscan_5fc76
-    jb near .branch_b0d
-
-section .grouscan_5fca1 align=1 vstart=0x5fca1 follows=.grouscan_5fc80
+section .grouscan_5fca1 align=1 vstart=0x5fca1 follows=.grouscan_5fc4e
     add eax, eax
 
 section .grouscan_5fca9 align=1 vstart=0x5fca9 follows=.grouscan_5fca1
@@ -357,39 +239,18 @@ section .grouscan_5fccf align=1 vstart=0x5fccf follows=.grouscan_5fca9
     imul ebx
     shrd eax, edx, 0x18
 
-section .grouscan_5fd00 align=1 vstart=0x5fd00 follows=.grouscan_5fccf
-    jmp near .branch_a80
-
-section .grouscan_5fd29 align=1 vstart=0x5fd29 follows=.grouscan_5fd00
+section .grouscan_5fd29 align=1 vstart=0x5fd29 follows=.grouscan_5fccf
     imul ebx
     shrd eax, edx, 0x10
 
-section .grouscan_5fd5d align=1 vstart=0x5fd5d follows=.grouscan_5fd29
-    je near .branch_bef
-
-section .grouscan_5fda0 align=1 vstart=0x5fda0 follows=.grouscan_5fd5d
+section .grouscan_5fda0 align=1 vstart=0x5fda0 follows=.grouscan_5fd29
     add eax, eax
 
 section .grouscan_5fda8 align=1 vstart=0x5fda8 follows=.grouscan_5fda0
     sbb ebx, ebx
 
-section .grouscan_5fde5 align=1 vstart=0x5fde5 follows=.grouscan_5fda8
-    jmp short .branch_c54
-
-section .grouscan_5fe06 align=1 vstart=0x5fe06 follows=.grouscan_5fde5
+section .grouscan_5fe06 align=1 vstart=0x5fe06 follows=.grouscan_5fda8
     add eax, eax
 
 section .grouscan_5fe0e align=1 vstart=0x5fe0e follows=.grouscan_5fe06
     sbb ebx, ebx
-
-section .grouscan_5fe67 align=1 vstart=0x5fe67 follows=.grouscan_5fe0e
-    test byte [esp + 0x48], 0xf
-    jne short .branch_c7b
-
-section .grouscan_5feca align=1 vstart=0x5feca follows=.grouscan_5fe67
-    jle near .branch_972
-    add esp, 0x68
-    pop ebp
-    pop edi
-    pop esi
-    ret
