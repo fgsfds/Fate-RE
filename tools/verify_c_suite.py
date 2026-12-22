@@ -18,7 +18,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES,
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
-                           SPRITE_PATH_BOARDS, X87_POP_GROUPS,
+                           SPRITE_PATH_BOARDS, X87_POP_GROUPS, X87_D9_HANDLERS,
                            verify_leaf_relocations)
 from leaf_batch import production_binder
 
@@ -610,10 +610,7 @@ OBJECT_NAMES['cosine_extended'] = 'cosine'
 OBJECT_NAMES['tangent_extended'] = 'tanext'
 OBJECT_NAMES['extend_single_store_'] = 'expstr'
 OBJECT_NAMES.update(dict.fromkeys(('partial_remainder_extended_store_', 'trig_reduce_extended_store_', 'polynomial_in_place_extended_store_'), 'expstr'))
-OBJECT_NAMES.update(dict.fromkeys(('store_d9_l2t_', 'store_d9_l2e_', 'store_d9_lg2_', 'store_d9_ln2_'), 'expstr'))
-OBJECT_NAMES['store_d9_pi_'] = 'd9pi'
-OBJECT_NAMES['store_d9_unity_'] = 'd9pi'
-OBJECT_NAMES.update(dict.fromkeys(('fld1_unity_store_', 'fptan_unity_store_'), 'd9pi'))
+OBJECT_NAMES.update(dict.fromkeys(X87_D9_HANDLERS, 'fpud9reg'))
 OBJECT_NAMES.update(dict.fromkeys((
     'exp2_division_result_store_', 'exp2_product_store_',
     'log2_multiply_result_store_', 'log2_lower_reduction_store_',
@@ -626,7 +623,7 @@ OBJECT_NAMES.update(dict.fromkeys((
     'add_extended_result_store_', 'add_extended_stack_result_store_',
 ), 'expstr'))
 OBJECT_NAMES.update(dict.fromkeys((
-    'extend_integer_exponent_store_', 'exp2_fraction_store_', 'fldz_zero_store_',
+    'extend_integer_exponent_store_', 'exp2_fraction_store_',
     'partial_remainder_store_',
 ), 'expstr'))
 OBJECT_NAMES['round_single_store_'] = 'rndsst'
@@ -3988,16 +3985,13 @@ OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 COMPILER_GROUP_PUBLIC_LAYOUTS = {
     'expstr': (
         ('store_extended_value', 0), ('store_extended_value_ecx', 10),
-        ('store_d9_l2t_', 20), ('store_d9_l2e_', 40),
-        ('store_d9_lg2_', 60), ('store_d9_ln2_', 80),
-        ('store_extended_value_edi_', 100),
-        ('store_extended_value_ebx_esi_', 110),
-        ('store_extended_value_ebx_ecx_', 120),
-        ('store_extended_value_edi_ebx_', 130),
-        ('store_extended_value_esi_eax_', 140),
-        ('store_extended_value_eax_edx_', 150),
+        ('store_extended_value_edi_', 20),
+        ('store_extended_value_ebx_esi_', 30),
+        ('store_extended_value_ebx_ecx_', 40),
+        ('store_extended_value_edi_ebx_', 50),
+        ('store_extended_value_esi_eax_', 60),
+        ('store_extended_value_eax_edx_', 70),
     ),
-    'd9pi': (('store_d9_pi_', 0), ('store_d9_unity_', 20)),
     'rndsst': (('round_single_store', 0), ('round_double_overflow_mask', 10)),
     'rtthunk': (
         ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
@@ -4113,8 +4107,7 @@ GROUPS = {
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
     'tanext': (13, ('tangent_extended',)),
-    'expstr': (160, ('extend_single_store_',)),
-    'd9pi': (36, ('store_d9_pi_',)),
+    'expstr': (80, ('extend_single_store_',)),
     'rndsst': (24, ('round_single_store_', 'round_double_overflow_mask_')),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
@@ -4449,8 +4442,25 @@ def verify_group_layout(blob, size, layout):
         raise ValueError('Group must keep non-code data external')
 
 
+def verify_d9_layout(blob):
+    """Require one complete segment per handler and no unowned data."""
+    segments, publics = read_object(blob)
+    if tuple(name for _, _, name in publics) != tuple(X87_D9_HANDLERS):
+        raise ValueError('D9 public order differs')
+    seen = set()
+    for seg, start, name in publics:
+        if (seg in seen or start or segments[seg]['cls'] != 'CODE'
+                or len(segments[seg]['data']) != X87_D9_HANDLERS[name][1]):
+            raise ValueError('Invalid D9 segment for ' + name)
+        seen.add(seg)
+    if any(s and s['data'] and i not in seen for i, s in enumerate(segments)):
+        raise ValueError('D9 handler object has unowned bytes')
+
+
 def verify_compiler_groups(exe, directory, names=None):
     selected = lambda name: names is None or name in names
+    if selected('fpud9reg'):
+        verify_d9_layout((directory / 'fpud9reg.obj').read_bytes())
     for name, (size, symbols) in GROUPS.items():
         if not selected(name):
             continue
@@ -6258,12 +6268,10 @@ if __name__ == '__main__':
             sha256=hashlib.sha256(table).hexdigest(), le_pointers=len(codes)))
 
     # Bind the near x87 handler pointers through their OMF relocations.
-    from bind_x87_dispatch import bind_x87_dispatch
+    from bind_x87_dispatch import DISPATCH_TABLES, bind_x87_dispatch
     dispatch_blob = read_blob('fpudisp.obj')
     dispatch_code, dispatch_bindings = bind_x87_dispatch(dispatch_blob)
-    for label, start, address, size in (
-            ('address', 0, 0x67afc, 192), ('memory', 192, 0x67bbc, 256),
-            ('register', 448, 0x67cbc, 256)):
+    for label, start, address, size in DISPATCH_TABLES:
         table = dispatch_code[start:start+size]
         raw = address + 0x25600
         if len(table) != size or table != exe[raw:raw+size]:

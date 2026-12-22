@@ -103,7 +103,6 @@ runtime/fpu_address_absolute absaddr /4r /s /or /bt=dos
 runtime/cosine_extended cosine /4r /s /or /os /bt=dos
 runtime/tangent_extended tanext /4r /s /or /os /bt=dos
 runtime/extend_single_store expstr /4r /s /or /os /bt=dos
-runtime/fpu_d9_constant_pi d9pi /4r /s /or /bt=dos
 runtime/fpu_round_single_store rndsst /4r /s /or /os /bt=dos
 runtime/uppercase_strings rtstr
 runtime/string_format_helpers strmore
@@ -1016,6 +1015,7 @@ fate/board_setup bsheight /4r /s /or /bt=dos /dSETUP_HEIGHT
 fate/board_setup bsangle /4r /s /or /bt=dos /dSETUP_ANGLE
 fate/sprite_interaction pickup
 runtime/fpu_register_handlers fpuentr /3r /s /bt=dos
+runtime/fpu_d9_register fpud9reg /3r /s /zm /bt=dos
 runtime/fpu_add_mul_pop fpuamp /3r /s /bt=dos
 runtime/fpu_sub_div_pop fpusdp /3r /s /bt=dos
 runtime/fpu_status_store fpuwmem

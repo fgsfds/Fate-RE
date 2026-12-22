@@ -2,6 +2,18 @@
 from functools import lru_cache
 import struct
 
+# Label, OMF offset, image address and extent of each near pointer array.
+DISPATCH_TABLES = (
+    ('address', 0, 0x67afc, 192),
+    ('memory', 192, 0x67bbc, 256),
+    ('register', 448, 0x67cbc, 256),
+    ('sign_test', 704, 0x68ad0, 32),
+    ('constant', 736, 0x68b51, 32),
+    ('d9_stack', 768, 0x68d6c, 32),
+    ('d9_math', 800, 0x68e76, 32),
+)
+DISPATCH_SIZE = sum(size for _, _, _, size in DISPATCH_TABLES)
+
 
 @lru_cache(maxsize=1)
 def target_addresses():
@@ -24,13 +36,13 @@ def target_addresses():
 def bind_x87_dispatch(blob):
     from verify_c_leaf import parsed_leaf_object
     segments, publics, externals, groups, fixups = parsed_leaf_object(blob)
-    if publics != ((6, 0, '_x87_address_dispatch'), (6, 192, '_x87_memory_dispatch'),
-                   (6, 448, '_x87_register_dispatch')):
+    layout = tuple((6, start, f'_x87_{name}_dispatch') for name, start, _, _ in DISPATCH_TABLES)
+    if publics != layout:
         raise ValueError('Unexpected x87 dispatch public layout')
-    if (segments[6]['cls'].upper() != 'CODE' or len(segments[6]['data']) != 704
+    if (segments[6]['cls'].upper() != 'CODE' or len(segments[6]['data']) != DISPATCH_SIZE
             or any(s and s['data'] for i, s in enumerate(segments) if i != 6)):
         raise ValueError('Unexpected x87 dispatch segments')
-    if len(fixups) != 176:
+    if len(fixups) != DISPATCH_SIZE // 4:
         raise ValueError('Incomplete x87 dispatch fixups')
     code = bytearray(segments[6]['data'])
     addresses = target_addresses()

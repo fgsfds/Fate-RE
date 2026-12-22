@@ -154,4 +154,61 @@ const X87Handler x87_register_dispatch[64] = {
     x87_target_fdivr_st0_sti, x87_target_dispatch_d9_math, x87_target_skip_register_operation, x87_target_skip_register_operation, x87_target_fdiv_sti_st0, x87_target_skip_register_operation, x87_target_fdivp, x87_target_skip_register_operation
 };
 
+/* Secondary D9 dispatch uses the low three bits of the mod/rm byte. */
+extern void x87_target_fchs(void);
+extern void x87_target_fabs(void);
+extern void x87_target_ftst(void);
+extern void x87_target_fxam(void);
+extern void x87_target_fld1(void);
+extern void x87_target_fldl2t(void);
+extern void x87_target_fldl2e(void);
+extern void x87_target_fldpi(void);
+extern void x87_target_fldlg2(void);
+extern void x87_target_fldln2(void);
+extern void x87_target_fldz(void);
+extern void x87_target_f2xm1(void);
+extern void x87_target_fyl2x(void);
+extern void x87_target_fptan(void);
+extern void x87_target_fpatan(void);
+extern void x87_target_fxtract(void);
+extern void x87_target_fprem1(void);
+extern void x87_target_fdecstp(void);
+extern void x87_target_fincstp(void);
+extern void x87_target_fprem(void);
+extern void x87_target_fyl2xp1(void);
+extern void x87_target_fsqrt(void);
+extern void x87_target_fsincos(void);
+extern void x87_target_frndint(void);
+extern void x87_target_fscale(void);
+extern void x87_target_fsin(void);
+extern void x87_target_fcos(void);
+
+const X87Handler x87_sign_test_dispatch[8] = {
+    x87_target_fchs, x87_target_fabs,
+    x87_target_skip_register_operation, x87_target_skip_register_operation,
+    x87_target_ftst, x87_target_fxam,
+    x87_target_skip_register_operation, x87_target_skip_register_operation
+};
+
+const X87Handler x87_constant_dispatch[8] = {
+    x87_target_fld1, x87_target_fldl2t,
+    x87_target_fldl2e, x87_target_fldpi,
+    x87_target_fldlg2, x87_target_fldln2,
+    x87_target_fldz, x87_target_skip_register_operation
+};
+
+const X87Handler x87_d9_stack_dispatch[8] = {
+    x87_target_f2xm1, x87_target_fyl2x,
+    x87_target_fptan, x87_target_fpatan,
+    x87_target_fxtract, x87_target_fprem1,
+    x87_target_fdecstp, x87_target_fincstp
+};
+
+const X87Handler x87_d9_math_dispatch[8] = {
+    x87_target_fprem, x87_target_fyl2xp1,
+    x87_target_fsqrt, x87_target_fsincos,
+    x87_target_frndint, x87_target_fscale,
+    x87_target_fsin, x87_target_fcos
+};
+
 #pragma data_seg()

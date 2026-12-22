@@ -13,13 +13,6 @@ PLACEMENTS = (
     (0x8e036, 'slot', 'ebx'),
     (0x8e047, 'slot', 'edx'),
     (0x8e04b, 'slot', 'ebx'),
-    (0x8e12a, 'slot', 'eax'),
-    (0x8e3d3, 'slot', 'edx'),
-    (0x8e49a, 'source', 'edx'),
-    (0x8e4fa, 'slot', 'edx'),
-    (0x8e520, 'slot', 'eax'),
-    (0x8e552, 'slot', 'ebx'),
-    (0x8e55e, 'slot', 'eax'),
     (0x8e601, 'slot', 'edx'),
     (0x8e893, 'slot', 'edx'),
     (0x8ea2f, 'slot', 'eax'),
@@ -30,13 +23,5 @@ PLACEMENTS = (
 )
 
 PLACEMENTS += (
-    (0x8e19a, 'slot', 'esi'),
-    (0x8e1dd, 'slot', 'esi'),
-    (0x8e222, 'slot', 'esi'),
-    (0x8e267, 'slot', 'esi'),
-    (0x8e2ac, 'slot', 'esi'),
-    (0x8e2f1, 'slot', 'esi'),
-    (0x8e336, 'slot', 'esi'),
-    (0x8e412, 'slot', 'esi'),
     (0x8ea3e, 'slot', 'esi'),
 )

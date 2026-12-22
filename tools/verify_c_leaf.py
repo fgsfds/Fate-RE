@@ -21118,34 +21118,31 @@ LEAF_CODE_SLICES['initialize_vesa_mode_'] = ('initialize_vesa_mode_', 0, 0x42b, 
 LEAF_CONTEXT_SHA256['initialize_vesa_mode_'] = 'afb2462ca0309fda4b44a7a47eab257e28f2d81a874d4a7c425ba1f877d98d69'
 LEAF_CONTEXT_RECORD_SHA256['initialize_vesa_mode_'] = '21af0678eaff399c630cdf25cb7a7e944240fe50fb6b51a496100e4b24ddcd51'
 
-# D9 constant handlers enter through an assembly ABI prefix, then execute the
-# verified Watcom C writeback before returning to an assembly continuation.
-_D9_CONSTANT_STORES = {
-    'store_d9_l2t_': (0x68be1, 0x8e1e1),
-    'store_d9_l2e_': (0x68c26, 0x8e226),
-    'store_d9_pi_': (0x68c6b, 0x8e26b),
-    'store_d9_lg2_': (0x68cb0, 0x8e2b0),
-    'store_d9_ln2_': (0x68cf5, 0x8e2f5),
+# /zm keeps each D9 operation in its own CODE segment. Watcom otherwise
+# folds common constants, pushes and rotations into other operations.
+X87_D9_HANDLERS = {
+    'x87_target_ftst_': (0x68b0a, 49),
+    'x87_target_fld1_': (0x68b71, 67),
+    'x87_target_fldl2t_': (0x68bb4, 69),
+    'x87_target_fldl2e_': (0x68bf9, 69),
+    'x87_target_fldpi_': (0x68c3e, 69),
+    'x87_target_fldlg2_': (0x68c83, 69),
+    'x87_target_fldln2_': (0x68cc8, 69),
+    'x87_target_fldz_': (0x68d0d, 87),
+    'x87_target_fyl2x_': (0x68d99, 71),
+    'x87_target_fptan_': (0x68de0, 76),
+    'x87_target_fdecstp_': (0x68e2c, 33),
+    'x87_target_fincstp_': (0x68e4d, 33),
+    'x87_target_fprem_': (0x68e96, 42),
+    'x87_target_fyl2xp1_': (0x68ec0, 71),
+    'x87_target_fsincos_': (0x68f14, 88),
 }
-for _symbol, (_loaded, _raw) in _D9_CONSTANT_STORES.items():
-    FUNCTION_ADDRESSES[_symbol] = _loaded
-    CODE_OFFSETS[_symbol] = _raw
-    LEAVES[_symbol] = (_raw, 19)
-    LEAF_CODE_SLICES[_symbol] = (_symbol, 0, 19, 20)
-    LEAF_CONTEXT_SUFFIXES[_symbol] = b'\xc3'
-    LEAF_CONTEXT_FIXUPS[_symbol] = {}
+for _public, (_address, _size) in X87_D9_HANDLERS.items():
+    LEAVES[_public] = (_address + 0x25600, _size)
 
-_UNITY_STORE_SITES = {
-    'fld1_unity_store_': (0x68ba0, 0x8e1a0),
-    'fptan_unity_store_': (0x68e18, 0x8e418),
-}
-LEAF_CONTEXT_SUFFIXES['store_d9_unity_'] = b'\xc3'
-LEAF_CONTEXT_FIXUPS['store_d9_unity_'] = {}
-for _symbol, (_loaded, _raw) in _UNITY_STORE_SITES.items():
-    FUNCTION_ADDRESSES[_symbol] = _loaded
-    CODE_OFFSETS[_symbol] = _raw
-    LEAVES[_symbol] = (_raw, 15)
-    LEAF_CODE_SLICES[_symbol] = ('store_d9_unity_', 0, 15, 16)
+CODE_OFFSETS.update({'_x87_positive_zero': 0x57a44, '_x87_status_high_bytes': 0x57aee})
+FUNCTION_ADDRESSES.update({'log2_multiply': 0x6a3f1, 'log1p_multiply': 0x6a3d8,
+                           'tangent': 0x6a8da, 'partial_remainder': 0x6a209})
 
 LEAVES['address_esp_disp32_'] = (0x8d748, 11)
 CODE_OFFSETS['address_esp_disp32_'] = 0x68148
@@ -21194,7 +21191,6 @@ for _symbol, (_loaded, _raw) in _EBX_EXTENDED_STORE_SITES.items():
 _OTHER_EXTENDED_STORE_SITES = {
     'extend_integer_exponent_store_': (0x69bcc, 0x8f1cc, 'store_extended_value_ebx_ecx_'),
     'exp2_fraction_store_': (0x6a98f, 0x8ff8f, 'store_extended_value_edi_ebx_'),
-    'fldz_zero_store_': (0x68d3c, 0x8e33c, 'store_extended_value_esi_eax_'),
     'partial_remainder_store_': (0x6a232, 0x8f832, 'store_extended_value_eax_edx_'),
 }
 for _symbol, (_loaded, _raw, _public) in _OTHER_EXTENDED_STORE_SITES.items():
@@ -23926,11 +23922,6 @@ _X87_EXTRA_ADDRESSES = (
     (0x8e004, 'slot_address_eax_'),
     (0x8e02e, 'slot_address_eax_'),
     (0x8e0a0, 'slot_address_ebx_'),
-    (0x8e399, 'slot_address_eax_'),
-    (0x8e3e0, 'slot_address_eax_'),
-    (0x8e496, 'slot_address_eax_'),
-    (0x8e4c0, 'slot_address_eax_'),
-    (0x8e514, 'slot_address_ebx_'),
     (0x8e9f5, 'slot_address_edx_'),
     (0x8eaa3, 'slot_address_eax_'),
 )
