@@ -35,9 +35,6 @@ cache/cacheunit cacheunt /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/add_listed_sprite add
 fate/move_listed_sprite movelist
 engine/stereo stereo
-network/initcrc initcrc
-network/convalloc32 convallo
-network/uninstallbicomhandlers uninstbc
 engine/raytrace raytrace
 engine/clipadd clipadd
 engine/ceilscan ceilscan
@@ -423,16 +420,12 @@ fate/main_cleanup maincln
 fate/startup_group startgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/nearby_force_constants forcecon
 fate/apply_nearby_force force
-network/installbicomhandlers instbico
-network/getcrc getcrc
 network/comsend comsend
 network/startcom startcom
 network/output_queue_depth outqueue
 network/comhandler comhandl
-network/simulateint simint
 network/defaults netdefs
-network/netinitconnection netinitc
-network/netuninitconnection netuninc
+network/netinitconnection netinitc /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/lookup_type_index type
 engine/transcol transcol
 engine/pallook pallook
@@ -479,7 +472,6 @@ fate/checksum_gameplay_state gamesum /4r /s /or /bt=dos
 fate/status_panel statpan
 fate/gameplay_update gamup
 network/netsend netsend
-network/sendpacket sendpack
 fate/receive_packets recvpkt
 fate/receive_checksums recvcrc
 fate/receive_parity recvpar
@@ -487,7 +479,6 @@ fate/receive_button_high recvhigh
 fate/receive_ready_head recvhead
 fate/receive_ready_send recvsend
 fate/receive_fragments recvfrag
-network/recvlen recvlen
 fate/sector_activation actsect
 fate/sector_activation actframe /4r /s /or /bt=dos /dACTIVATION_FRAME
 fate/level_sector_puzzle sectpuz

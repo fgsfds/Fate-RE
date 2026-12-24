@@ -1,6 +1,6 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9258,
+  "routines": 9256,
   "unique_code_bytes": 393688,
   "le_pointers": 22084,
   "non_routine_code_spans": [
@@ -32894,7 +32894,7 @@
     {
       "symbol": "netinitconnection_",
       "object": "netinitc.obj",
-      "object_sha256": "38356128be7169a12e5e0a13196538c539944df1e6edeb178bcb02d8b5fe9085",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "6cb72f1bbbe8dde11494843ff02494143e7d11386b5fd7a271e2858235a400b9",
       "raw_offset": "0x67919",
       "loaded_address": "0x42319",
@@ -32903,8 +32903,8 @@
     },
     {
       "symbol": "netuninitconnection_",
-      "object": "netuninc.obj",
-      "object_sha256": "f5b27dc5fdb90934f61a0a423206ec2cd4ceeba054ff1630fc6df2d06e91fe71",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "d23ca8bb191caac5f2425ed9814a62df3b8847da8f76c9fb35f7c516d280a79f",
       "raw_offset": "0x67a8f",
       "loaded_address": "0x4248f",
@@ -32913,8 +32913,8 @@
     },
     {
       "symbol": "sendpacket_",
-      "object": "sendpack.obj",
-      "object_sha256": "8967df3485bb97476cc179371fbd03a97d594e21dcdd61459b727a22c87cffe4",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "652092bed8a5c79e7875066caa1612df8d61f45c28b77b0f71a0b7c53d4f9f54",
       "raw_offset": "0x67aec",
       "loaded_address": "0x424ec",
@@ -32922,39 +32922,19 @@
       "le_pointers": 62
     },
     {
-      "symbol": "getpacket_head_",
+      "symbol": "getpacket_",
       "object": "netinitc.obj",
-      "object_sha256": "782b29b9111302f76d4aec741b91f09bda334342adeb8d37863afcca60c02f42",
-      "sha256": "d562da8d708f84df3f7f9271b94942efd93a70dea6422aa2793c8dc739b4c733",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
+      "sha256": "b2cec89e519d9924da1e5b69ac5a5166f4c2980073581c73f0ee6526bd538de5",
       "raw_offset": "0x67f85",
       "loaded_address": "0x42985",
-      "bytes": 914,
-      "le_pointers": 57
-    },
-    {
-      "symbol": "getpacket_length_order_",
-      "object": "recvlen.obj",
-      "object_sha256": "ba419e270ec3e70d6c58a85562e20be247a0b7f50bfd33d5dd6afcf5b08d6578",
-      "sha256": "5d51e6893cd8480da51396c851c814e87af0a62f6505b8c1da35538a7892643e",
-      "raw_offset": "0x68317",
-      "loaded_address": "0x42d17",
-      "bytes": 4,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "getpacket_tail_",
-      "object": "netinitc.obj",
-      "object_sha256": "782b29b9111302f76d4aec741b91f09bda334342adeb8d37863afcca60c02f42",
-      "sha256": "cbf6612facefa85ca1b50cc72d99b64dddcbc5e03956d0ddb53930f3a5da54ee",
-      "raw_offset": "0x6831b",
-      "loaded_address": "0x42d1b",
-      "bytes": 511,
-      "le_pointers": 23
+      "bytes": 1429,
+      "le_pointers": 80
     },
     {
       "symbol": "initcrc_",
-      "object": "initcrc.obj",
-      "object_sha256": "6cb1b1082c2eb250f6367105cfc71d149cfb1c7d5860a6805d3cd7aacbc83151",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "5a1a7509fce10e4970c9dcb56d00ae82afa89d0ed87dbcfefe9a57f7fc37610a",
       "raw_offset": "0x6851a",
       "loaded_address": "0x42f1a",
@@ -32963,8 +32943,8 @@
     },
     {
       "symbol": "getcrc_",
-      "object": "getcrc.obj",
-      "object_sha256": "c0905eeb2cbaddd88d75512e51a37d8b5c33c0aeded764f2b49a594a6749a987",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "a1b93ec27912608f3cf292f6742740aa7f23746b91c47af7aca4a94951e8e96b",
       "raw_offset": "0x68573",
       "loaded_address": "0x42f73",
@@ -32973,8 +32953,8 @@
     },
     {
       "symbol": "convalloc32_",
-      "object": "convallo.obj",
-      "object_sha256": "f1068f92c3fd1555b1bb98eaa28cfd6c49380011f4d48e6152b8a0ec26b6c719",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "c52ed94b45c3364345dafd78ba93254f8aed8a38d02f196c5f8adfa2644952bb",
       "raw_offset": "0x685bb",
       "loaded_address": "0x42fbb",
@@ -32983,8 +32963,8 @@
     },
     {
       "symbol": "simulateint_",
-      "object": "simint.obj",
-      "object_sha256": "527fbc17a1721721a50f1c2726855fe07d107243e0d19590c7cf077497cc11e9",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "893f9e44f7661ba6428bf7c817270079ab63503bfee27142f587b1a02422626c",
       "raw_offset": "0x685fc",
       "loaded_address": "0x42ffc",
@@ -32993,8 +32973,8 @@
     },
     {
       "symbol": "installbicomhandlers_",
-      "object": "instbico.obj",
-      "object_sha256": "cd0d368b326ca1d89e50d84eef20f3068b862aa43d11dc5d896aefa70adcbeb5",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "76a4f69a7134d89dc906c5f0c94cdcbac21c5b53b2d21de6fadfb4508bf60956",
       "raw_offset": "0x686cc",
       "loaded_address": "0x430cc",
@@ -33003,8 +32983,8 @@
     },
     {
       "symbol": "uninstallbicomhandlers_",
-      "object": "uninstbc.obj",
-      "object_sha256": "2b5ad5423e867f448fa874f2b63bfd6ef27c2948f4ea1421481cdd5fc4704718",
+      "object": "netinitc.obj",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "e3007bc7f5eb3c81dcf1c9c8f99559f1256b0bcb826691e818f6cec67f679592",
       "raw_offset": "0x68843",
       "loaded_address": "0x43243",
@@ -33014,7 +32994,7 @@
     {
       "symbol": "processreservedmessage_",
       "object": "netinitc.obj",
-      "object_sha256": "75fa1212039ad07cc7dccf7546b027b3e92096b5ffac18c7bc3337b11ad26446",
+      "object_sha256": "0ff43f80378bdde1f8b2898dabc6e47ce901402c301da880cba87eab9eff5b27",
       "sha256": "06ca736f48991869366382c97cb1cd325e2257823da17b02a6c75ff1f4617255",
       "raw_offset": "0x688c1",
       "loaded_address": "0x432c1",

@@ -12,6 +12,14 @@ engine/editor16 edvideo
 engine/draw_2d_screen screen2d
 network/getpkt getpkt
 network/netctrl netctrl
+network/netuninitconnection netuninc
+network/sendpacket sendpack
+network/initcrc initcrc
+network/getcrc getcrc
+network/convalloc32 convallo
+network/simulateint simint
+network/installbicomhandlers instbico
+network/uninstallbicomhandlers uninstbc
 fate/network_shutdown netstop
 network/ipxctx ipxctx
 network/serialin serialin

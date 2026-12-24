@@ -2,11 +2,11 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "../engine/BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
-#define MAXPLAYERS 16
+#include "netpkt.h"
 extern long connectnum[MAXPLAYERS];
 extern short numplayers, connecthead, connectpoint2[MAXPLAYERS];
 
-netuninitconnection(short goneindex)
+void netuninitconnection(short goneindex)
 {
 	long i, j, k;
 

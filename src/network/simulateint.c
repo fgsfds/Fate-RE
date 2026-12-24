@@ -2,25 +2,15 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "../engine/BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
-union REGS {
-    struct { unsigned int eax, ebx, ecx, edx, esi, edi, cflag; } x;
-    struct { unsigned short ax, pad1, bx, pad2, cx, pad3; } w;
-    struct { unsigned char al, ah; unsigned short pad1;
-             unsigned char bl, bh; unsigned short pad2; } h;
-};
-struct SREGS { unsigned short es, cs, ss, ds, fs, gs; };
-int int386x(int number, union REGS *input, union REGS *output, struct SREGS *segments);
+#include "netregs.h"
 void *memset(void *destination, int value, unsigned int count);
-#define FP_OFF(p) ((unsigned)(p))
-unsigned short FP_SEG(const void __far *);
-#pragma aux FP_SEG = parm caller [eax dx] value [dx];
 #pragma aux fixregistersaftersimulate = "cld", "mov ax, ds", "mov es, ax"
-#pragma pack(push,1)
+#pragma pack(1)
 struct rminfo {
     long EDI, ESI, EBP, ESP, EBX, EDX, ECX, EAX;
     short flags, ES, DS, FS, GS, IP, CS, SP, SS;
 };
-#pragma pack(pop)
+#pragma pack()
 extern struct rminfo RMI;
 extern long rmoffset32, rmsegment16;
 

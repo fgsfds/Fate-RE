@@ -7,17 +7,11 @@
  * contain local; otherwise the historical parser reads an uninitialized j.
  * Two prefix bytes back truncated serial CRC reads; they overlap getmess's
  * final bytes in the target-linked DS image. Watcom plain char is unsigned. */
-#define MAXPLAYERS 16
-#define NETBACKPACKETS 4
-#define MAXIPXSIZ 546
-#define COMBUFSIZ 16384
-#define ESC1 0x83
-#define ESC2 0x8f
-#define updatecrc16(crc,dat) crc = (((((unsigned long)(unsigned short)crc)<<8)&65535)^crctable[((((unsigned short)crc)>>8)&65535)^dat])
+#include "netpkt.h"
 extern char multioption, comrateoption, syncstate;
 extern short myconnectindex, connecthead, connectpoint2[MAXPLAYERS];
 extern long comescape, comreset, syncbufleng, outcnt, outbufindex[128];
-extern long myconnectnum, otherconnectnum, crctable[256];
+extern long myconnectnum, otherconnectnum;
 extern volatile unsigned char *inbuf, *comresend, *comerror, *incnt;
 extern volatile short *inbufplc, *inbufend, *outbufplc;
 extern char syncbuf_backing[MAXIPXSIZ+2];
@@ -25,10 +19,6 @@ extern char syncbuf_backing[MAXIPXSIZ+2];
 extern char getmess[MAXIPXSIZ], netincnt[MAXPLAYERS];
 extern volatile char *netinbuf;
 extern volatile short *netinbufplc, *netinbufend;
-extern void startcom(void);
-#pragma aux startcom modify exact [eax];
-extern long getcrc(char *, short);
-#pragma aux getcrc modify exact [eax edx];
 extern void processreservedmessage(short, char *);
 #pragma aux processreservedmessage modify exact [eax edx];
 short getpacket(short *, char *);
@@ -90,7 +80,8 @@ short getpacket (short *otherconnectindex, char *bufptr)
 			if ((long)(unsigned char)(comrateoption&15) > 0)
 			{
 				i = getcrc(bufptr,messleng);
-				updatecrc16(i,syncbuf[0]);
+				i = (((unsigned long)(unsigned short)i << 8) & 65535) ^
+					crctable[(((unsigned short)i >> 8) & 65535) ^ syncbuf[0]];
 				if (((unsigned short)i) != ((long)syncbuf[syncbufleng-2])+((long)syncbuf[syncbufleng-1]<<8))
 					bad |= 2;   //CRC error
 			}
@@ -128,8 +119,16 @@ short getpacket (short *otherconnectindex, char *bufptr)
 	{
 		if (*netinbufplc == *netinbufend) return(0);
 
-		messleng = (short)netinbuf[*netinbufplc] + (((short)netinbuf[((*netinbufplc)+1)&(COMBUFSIZ-1)])<<8);
-		for(i=0;i<messleng;i++)
+		/* Read the high byte first, including when the length wraps around
+		 * the ring. The cursor is volatile and is read for each byte. */
+		{
+			unsigned short low, high;
+			high = (short)netinbuf[(*netinbufplc + 1) & (COMBUFSIZ - 1)] << 8;
+			low = (short)netinbuf[*netinbufplc];
+			i = 0;
+			messleng = (short)(low + high);
+		}
+		for (; i < messleng; i++)
 			getmess[i] = netinbuf[((*netinbufplc)+i+2)&(COMBUFSIZ-1)];
 
 		k = 0; *otherconnectindex = getmess[k++];

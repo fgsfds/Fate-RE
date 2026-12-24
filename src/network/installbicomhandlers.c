@@ -2,25 +2,14 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "../engine/BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
-/* Minimal Watcom 386 interrupt-register ABI; byte BL is at offset four. */
-union REGS {
-    struct { unsigned int eax, ebx, ecx, edx, esi, edi, cflag; } x;
-    struct { unsigned char al, ah; unsigned short pad1;
-             unsigned char bl, bh; unsigned short pad2; } h;
-};
-struct SREGS { unsigned short es, cs, ss, ds, fs, gs; };
-int int386(int number, union REGS *input, union REGS *output);
-int int386x(int number, union REGS *input, union REGS *output, struct SREGS *segments);
+#include "netregs.h"
+#include "netpkt.h"
 extern long comvect;
 extern unsigned short orig_pm_sel, orig_rm_seg, orig_rm_off;
 extern unsigned long orig_pm_off;
 
 #define COMCODEBYTES 384
-#define COMBUFSIZ 16384
 #define COMCODEOFFS 14
-#define FP_OFF(p) ((unsigned)(p))
-unsigned short FP_SEG(const void __far *);
-#pragma aux FP_SEG = parm caller [eax dx] value [dx];
 void __interrupt __far comhandler(void);
 extern volatile short *inbufplc, *inbufend, *outbufplc, *outbufend, *comport;
 extern volatile unsigned char *comtype, *comerror, *comresend, *incnt, *inbuf, *outbuf;

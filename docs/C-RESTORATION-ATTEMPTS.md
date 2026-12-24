@@ -861,3 +861,18 @@ bytes against the 182-byte target. No new unowned instruction run of at least
 three bytes matched after binding DATA references and excluding control flow.
 The existing 12 verified slices remain unchanged. The next useful experiment
 is to isolate the coordinate register lifetimes around the device callback.
+
+## Packet reader and network driver
+
+Watcom emits the original ring length read when the high byte is read first,
+the two parts are held in unsigned short locals and the copy index is cleared
+before the sum is narrowed to a signed short. Preserve both volatile cursor
+reads and the wrap mask. The transmitter uses a long CRC accumulator and the
+receiver uses a signed short. A shared expression that narrowed both before
+shifting changed the instruction schedule.
+
+The 11 functions from `netinitconnection` through `processreservedmessage`
+now occupy one 4,727-byte object. Keeping them in order lets Watcom emit all
+15 branches to the shared return without adjustment. The receiver fixture
+compares the entire 1,429-byte public and its 80 LE fields. The earlier
+four-byte probe in `recvlen.c` is retained only for comparison.

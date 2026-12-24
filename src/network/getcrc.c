@@ -2,9 +2,9 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "../engine/BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
-extern long crctable[256];
+#include "netpkt.h"
 
-getcrc(char *buffer, short bufleng)
+long getcrc(char *buffer, short bufleng)
 {
 	long i, j;
 

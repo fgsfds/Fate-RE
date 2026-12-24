@@ -2,11 +2,9 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "../engine/BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
-/* Watcom 386 REGS ABI: six unsigned 32-bit registers and carry flag. */
-union REGS { struct { unsigned int eax, ebx, ecx, edx, esi, edi, cflag; } x; };
-int int386(int interrupt_number, union REGS *input, union REGS *output);
+#include "netregs.h"
 
-convalloc32 (long size)
+long convalloc32 (long size)
 {
 	union REGS r;
 

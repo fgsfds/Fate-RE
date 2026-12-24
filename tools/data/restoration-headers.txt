@@ -37,3 +37,5 @@ runtime/emupop.h
 runtime/emutbl.h
 runtime/emureg.h
 runtime/rtstream.h
+network/netregs.h
+network/netpkt.h

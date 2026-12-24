@@ -6,15 +6,10 @@
  * DS data (not separately allocated C objects), including omessnum[12..15]
  * as omessleng[-1]. Keep those physical aliases when modeling broadcasts.
  * Watcom uses unsigned char and 32-bit long for this translation unit. */
-#define MAXPLAYERS 16
-#define NETBACKPACKETS 4
-#define MAXIPXSIZ 546
-#define COMBUFSIZ 16384
-#define ESC2 0x8f
-#define updatecrc16(crc,dat) crc = (((crc<<8)&65535)^crctable[((((unsigned short)crc)>>8)&65535)^dat])
+#include "netpkt.h"
 extern char multioption, comrateoption;
 extern short myconnectindex, connecthead, connectpoint2[MAXPLAYERS];
-extern long outbufindex[128], outcnt, crctable[256];
+extern long outbufindex[128], outcnt;
 extern volatile unsigned char *outbuf;
 extern volatile short *outbufend;
 extern char *ecbput, *messout;
@@ -32,10 +27,6 @@ extern short omessnum_backing[MAXPLAYERS+1];
 #define omessnum (omessnum_backing+1)
 extern void comsend(char);
 #pragma aux comsend modify exact [eax];
-extern void startcom(void);
-#pragma aux startcom modify exact [eax];
-extern long getcrc(char *, short);
-#pragma aux getcrc modify exact [eax edx];
 extern void netsend(short, short);
 #pragma aux netsend modify exact [eax edx];
 void sendpacket(short, char *, short);
@@ -57,7 +48,8 @@ void sendpacket (short otherconnectindex, char *bufptr, short messleng)
 		if ((long)(unsigned char)(comrateoption&15) > 0)
 		{
 			i = getcrc(bufptr,messleng);
-			updatecrc16(i,((messleng&1)<<7)+outcnt);
+			i = ((i << 8) & 65535) ^
+				crctable[(((unsigned short)i >> 8) & 65535) ^ (((messleng & 1) << 7) + outcnt)];
 			comsend(i&255); comsend(i>>8);
 		}
 		outbuf[*outbufend] = ESC2, *outbufend = (((*outbufend)+1)&(COMBUFSIZ-1));  //Not raw

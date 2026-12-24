@@ -32,8 +32,7 @@ A = dict(multioption=0x13cde, comrateoption=0x13cdf, syncstate=0x13cdc,
     netinbufend=0x18fda8)
 BINDINGS = {'_'+name: offset for name,offset in A.items()}
 BINDINGS['_syncbuf_backing'] = A['syncbuf']-2
-F = dict(startcom_=0x4204f, getcrc_=0x42f73, processreservedmessage_=0x432c1,
-    netinitconnection_=0x42319)
+F = dict(startcom_=0x4204f, getcrc_=0x42f73, processreservedmessage_=0x432c1)
 CONTRACT = Contract(ENTRY, STOP, STACK, 4,
     preserved=('ebx','ecx','esi','edi','ebp'),results=('eax',),
     instruction_limit=300000)
@@ -400,24 +399,14 @@ def reference_body(exe):
     return original,bytes(body),refs
 
 
-def production_body(exe,obj,fragment,reference):
-    """Verify the two original C sections and the actual four-byte C fragment."""
-    middle_reference,middle,middle_sites=bind_bodies(exe,fragment,'getpacket_length_order_',ENTRY+914,4,
-        BINDINGS,F,data_base=DS)
-    assert len(middle)==4 and middle_sites==0,'unexpected length fragment shape or relocation'
-    pointers=read_le_fixups(exe)['pointers']
-    gap_sites=pointer_range(pointers,ENTRY+914,4)
-    assert not gap_sites,'unexpected length fragment relocation'
-    head_reference,head,head_sites=bind_bodies(exe,obj,'getpacket_head_',ENTRY,914,
-        BINDINGS,F,data_base=DS)
-    tail_reference,tail,tail_sites=bind_bodies(exe,obj,'getpacket_tail_',ENTRY+918,511,
-        BINDINGS,F,data_base=DS)
-    assert len(head)==914 and len(tail)==511
-    assert head_sites+tail_sites==80,'combined C LE count differs'
-    assert head_reference+middle_reference+tail_reference==reference
-    result=head+middle+tail
-    assert result==reference,'actual production packet body differs'
-    return result,dict(head=head_sites,length=middle_sites,tail=tail_sites)
+def production_body(exe,obj,reference):
+    """Validate the complete receiver, including the ring length read."""
+    expected,body,sites=bind_bodies(exe,obj,'getpacket_',ENTRY,SIZE,BINDINGS,F,data_base=DS)
+    assert len(body)==SIZE and sites==80,'unexpected receiver size or LE count'
+    assert not pointer_range(read_le_fixups(exe)['pointers'],ENTRY+914,4),'unexpected length relocation'
+    assert expected==reference==body,'actual production packet body differs'
+    return body,sites
+
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -425,11 +414,8 @@ def main():
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--production-object',type=Path,help='Actual built netinitc.obj; exact acceptance mode')
     mode.add_argument('--original-only',action='store_true')
-    parser.add_argument('--fragment-object',type=Path,help='Actual built recvlen.obj; four-byte C section')
     parser.add_argument('--output',type=Path)
     args=parser.parse_args()
-    if bool(args.production_object)!=bool(args.fragment_object):
-        parser.error('Use --production-object and --fragment-object together')
     exe=args.exe.read_bytes()
     raw,reference,refs=reference_body(exe)
     report=dict(fixture='receive-game-packet',status='FAIL',inventory_eligible=False,
@@ -446,13 +432,11 @@ def main():
         candidates={}
         if args.production_object:
             obj=args.production_object.read_bytes()
-            fragment=args.fragment_object.read_bytes()
-            production,fixups=production_body(exe,obj,fragment,reference)
+            production,fixups=production_body(exe,obj,reference)
             candidates={'production':production}
             report.update(exact_verified=True,candidate_object_sha256=sha(obj),
-                fragment_object_sha256=sha(fragment),retained_asm_bytes=0,restored_c_bytes=1429,
+                retained_asm_bytes=0,restored_c_bytes=SIZE,
                 production_object=str(args.production_object.resolve()),
-                fragment_object=str(args.fragment_object.resolve()),
                 candidate_bytes=len(production),candidate_absolute_fixups=fixups,
                 production_body_sha256=sha(production))
         report['high_crc_frame_exercised']=True

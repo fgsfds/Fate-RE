@@ -5,7 +5,7 @@
 void *memcpy(void *destination, const void *source, unsigned int count);
 /* memcpy preserves GS; keep the historical parameter-register clobbers. */
 #pragma aux memcpy modify exact [eax ebx edx];
-#define MAXPLAYERS 16
+#include "netpkt.h"
 extern long connectnum[MAXPLAYERS], myconnectnum;
 extern short numplayers, socket, connecthead, connectpoint2[MAXPLAYERS], myconnectindex;
 extern char compaddr[MAXPLAYERS][12];
@@ -57,7 +57,27 @@ netinitconnection (long newconnectnum, char *newcompaddr)
 	return(1);
 }
 
-/* Shared compilation preserves the receive routine's common return jump. */
+/* Keep the entire packet group in physical order. Watcom directs the
+ * receive and reserved-message exits into netinitconnection's epilogue. */
+#ifdef FATE_DOS_SHORT_NAMES
+#include "netuninc.c"
+#include "sendpack.c"
+#else
+#include "netuninitconnection.c"
+#include "sendpacket.c"
+#endif
 #include "getpkt.c"
-
+#include "initcrc.c"
+#include "getcrc.c"
+#ifdef FATE_DOS_SHORT_NAMES
+#include "convallo.c"
+#include "simint.c"
+#include "instbico.c"
+#include "uninstbc.c"
+#else
+#include "convalloc32.c"
+#include "simulateint.c"
+#include "installbicomhandlers.c"
+#include "uninstallbicomhandlers.c"
+#endif
 #include "netctrl.c"

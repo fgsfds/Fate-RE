@@ -3286,18 +3286,6 @@ def flat_frame_groups(blob):
 # Watcom resolves these direct jumps in the object without an OMF fixup.
 # The public entries retain their original, nonadjacent executable spans.
 INTERNAL_LEAF_JUMPS = {
-    'processreservedmessage_': {
-        **dict.fromkeys((32, 171, 515, 534, 603, 714), ('netinitconnection_', 365)),
-        39: ('netinitconnection_', 365, 0x85),
-        176: ('netinitconnection_', 365, 0x8c),
-        226: ('netinitconnection_', 365, 0x84),
-        270: ('netinitconnection_', 365, 0x85),
-        293: ('netinitconnection_', 365, 0x85),
-        608: ('netinitconnection_', 365, 0x8c),
-        624: ('netinitconnection_', 365, 0x8d),
-        698: ('netinitconnection_', 365, 0x8c),
-    },
-    'getpacket_': {1424: ('netinitconnection_', 368)},
     'deletespritesect_': {0x1f: ('insertspritesect_', 0x96), 0xce: ('insertspritesect_', 0x96)},
     'deletespritestat_': {0x1f: ('insertspritesect_', 0x96), 0xce: ('insertspritesect_', 0x96)},
     'read_configuration_line_': {141: ('find_configuration_key_', 0xaa)},
@@ -3331,9 +3319,8 @@ DATA_OFFSETS.update({
 })
 
 
-# Packet compiler sections and the complete gameplay controller.
-LEAVES.update({'getpacket_head_': (0x67f85, 914), 'getpacket_tail_': (0x6831b, 511),
-               'getpacket_length_order_': (0x68317, 4)})
+# Complete packet receiver and gameplay controller.
+LEAVES['getpacket_'] = (0x67f85, 1429)
 DATA_OFFSETS.update({'_syncstate': 81116, '_netincnt': 1600824, '_comescape': 1637884, '_comreset': 1637932, '_syncbufleng': 1637944, '_syncbuf_backing': 1638496, '_getmess': 1637952, '_myconnectnum': 1637936, '_otherconnectnum': 1637896, '_inbuf': 1637924, '_inbufplc': 1637820, '_inbufend': 1637872, '_outbufplc': 1637848, '_comresend': 1637876, '_comerror': 1637916, '_incnt': 1637888, '_netinbuf': 1637812, '_netinbufplc': 1637816, '_netinbufend': 1637800})
 LEAVES['update_gameplay_'] = (0x39733, 1245)
 FUNCTION_ADDRESSES.update({'select_item_': 229592, 'refresh_inventory_': 169035, 'check_teleport_terminals_': 81311, 'absolute_long_': 393923, 'activate_sector_': 165648, 'update_sector_events_': 171220, 'update_periodic_sequences_': 74710, 'update_proximity_sprites_': 66250, 'update_float_sprites_': 79535, 'update_moving_sprite_physics_': 79968, 'update_projectiles_': 78391, 'update_sector_panning_': 73358, 'update_fall_triggers_': 68495, 'update_level_effects_': 263778, 'save_level_and_load_board_': 81645, 'initialize_destination_': 158250, 'update_actor_states_': 124848, 'update_gameplay_': 82227})
@@ -3346,7 +3333,6 @@ LEAF_PRIVATE_PREFIXES = {}
 # Unchanged compiler sections surrounding a separately verified assembly island.
 # Each row names the real OMF public, kept bounds, and required full public size.
 LEAF_CONTEXT_SUFFIXES = {
-    'getpacket_length_copy_': b'\xc3',
     'receive_button_low_': b'\xc3',
     'receive_checksum_order_': b'\xc3',
     'receive_message_delta_': b'\xc3',
@@ -3392,7 +3378,6 @@ LEAF_CODE_SLICES = {
     'polynomial_in_place_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'round_single_store_': ('round_single_store', 0, 9, 10),
     'round_double_overflow_mask_': ('round_double_overflow_mask', 0, 13, 14),
-    'getpacket_length_order_': ('getpacket_length_copy_', 0, 4, 54),
     'receive_packets_button_low_': ('receive_button_low_', 0, 17, 28),
     'receive_packets_crc_order_': ('receive_checksum_order_', 0, 3, 24),
     'receive_packets_message_delta_': ('receive_message_delta_', 0, 10, 11),
@@ -3411,9 +3396,6 @@ LEAF_CODE_SLICES = {
     'receive_packets_ready_test_': ('receive_packets_', 801, 820, 910),
     'receive_packets_poll_': ('receive_packets_', 833, 874, 910),
     'receive_packets_finish_': ('receive_packets_', 876, 910, 910),
-
-    'getpacket_head_': ('getpacket_', 0, 914, 1429),
-    'getpacket_tail_': ('getpacket_', 918, 1429, 1429),
 }
 
 GRAPHICS_LINE_COPY_ALIASES = tuple(

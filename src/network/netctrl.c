@@ -7,9 +7,6 @@
  * byte is shifted unsigned, so every signed addition remains representable.
  * These callees preserve GS as verified in the pinned code. */
 #pragma aux netinitconnection modify exact [eax edx];
-extern void sendpacket(short, char *, short);
-#pragma aux sendpacket modify exact [eax ebx edx];
-extern int netuninitconnection(short);
 #pragma aux netuninitconnection modify exact [eax];
 void processreservedmessage(short tempbufleng, char *datempbuf)
 {

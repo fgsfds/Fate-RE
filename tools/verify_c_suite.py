@@ -23,7 +23,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
 from leaf_batch import production_binder
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -54,10 +54,8 @@ OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'ceilspritehline_': 'ceilspr',
  'advance_sequences_': 'advance',
  'addclipline_': 'clipadd',
- 'installbicomhandlers_': 'instbico',
  'append_sprite_event_': 'event',
  'comhandler_': 'comhandl',
- 'simulateint_': 'simint',
  'activate_initial_crushers_': 'crdisp',
  'find_crush_sector_': 'crdisp',
  'getanimationgoal_': 'anim',
@@ -908,8 +906,19 @@ OBJECT_NAMES.update({
     'receive_packets_finish_': 'recvpkt',
 })
 
-OBJECT_NAMES.update({'getpacket_length_order_': 'recvlen',
-                     'receive_packets_button_low_': 'recvfrag',
+# Whole packet and driver unit. Direct jumps to the shared return already
+# have their final displacements in the compiler output.
+NETWORK_PACKET_GROUP = (
+    ('netinitconnection_', 0), ('netuninitconnection_', 374),
+    ('sendpacket_', 467), ('getpacket_', 1644),
+    ('initcrc_', 3073), ('getcrc_', 3162),
+    ('convalloc32_', 3234), ('simulateint_', 3299),
+    ('installbicomhandlers_', 3507), ('uninstallbicomhandlers_', 3882),
+    ('processreservedmessage_', 4008),
+)
+OBJECT_NAMES.update({symbol: 'netinitc' for symbol, _ in NETWORK_PACKET_GROUP})
+
+OBJECT_NAMES.update({'receive_packets_button_low_': 'recvfrag',
                      'receive_packets_crc_order_': 'recvfrag',
                      'receive_packets_message_delta_': 'recvfrag',
                      'receive_packets_message_clock_': 'recvfrag',
@@ -4680,8 +4689,8 @@ def verify_compiler_groups(exe, directory, names=None):
         verify_group_layout((directory/'inpclamp.obj').read_bytes(),context['size'],[(context['public'],0)])
     if selected('encexit'):
         verify_group_layout((directory/'encexit.obj').read_bytes(), 1385, [('encounter_exit_context_', 160)])
-    if selected('recvlen'):
-        verify_group_layout((directory/'recvlen.obj').read_bytes(), 54, [('getpacket_length_copy_', 0)])
+    if selected('netinitc'):
+        verify_group_layout((directory/'netinitc.obj').read_bytes(), 4727, list(NETWORK_PACKET_GROUP))
     if selected('recvfrag'):
         verify_group_layout((directory/'recvfrag.obj').read_bytes(), 84, [
             ('receive_button_low_', 0), ('receive_checksum_order_', 28),
