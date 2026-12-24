@@ -67,6 +67,11 @@ class HistoricalRuntime(TestCase):
             address, code = crt.bind_members(member)[0]
             self.assertEqual(address, 0x11000 + crt.RAW_BIAS)
             self.assertEqual(struct.unpack('<II', code), (0x1020, 0x18))
+            row['slices'] = [[0, 4]]
+            self.assertEqual(crt.bind_members(member), [(address, code[:4])])
+            self.assertEqual(list(crt.bound_member_images(member, crt.sha(member), [row])),
+                             [(row, code)])
+            # Keep validating the relative call outside the selected range.
             expected[1]['target'] = [0, 2]
             with self.assertRaisesRegex(ValueError, 'fixup differs'):
                 crt.bind_members(member)

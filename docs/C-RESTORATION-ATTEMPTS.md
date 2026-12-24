@@ -1,5 +1,16 @@
 # Unresolved C restoration attempts
 
+## Stack allocation and interrupt state
+
+Bind an incoming stack pointer with `value [esp]`. For `stackavail`, omit
+`/or` to avoid saving a temporary before reading ESP. With a compiler-owned
+frame, use the Watcom 386 allocation convention in `c_runtime_main.c`.
+The ESP clobber lets Watcom save and restore EBP and copy the new stack
+pointer. In `spawnve` the explicit frame already owns both allocations.
+Declaring an additional compiler-managed frame expands 766 bytes to 921.
+For interrupt enable, both 10.5 and 10.0a add CLD to the intrinsic.
+Keep STI to preserve the direction flag.
+
 ## Sequence startup and sector panning
 
 Watcom 10.5 emits a 1,017-byte `start_sequence` body. At offset `0x355`
@@ -470,6 +481,10 @@ before repeating a matrix.
 - **Audio byte-copy/command setup:** copies choose 88 /r instead of 8A /r;
   literals cross LFS. Preserve encoding and segment-load order with real
   lifetimes/clobbers. `work/byte-stage-next/`, `work/literal-stage-next/`.
+- **PCM input and output** — Both complete members now match the
+  [SOS assembly survey](BINARY-DEPENDENCIES.md#reproducing-the-library-survey).
+  Keep the restored C and the original register operations. Skip further
+  instruction selection searches for the hand-written mixer bodies.
 - **PCM input** — Use `/3r /s /bt=dos` for the entire mixer. Read the incoming
   short into a union and constrain its replacement byte to AH or BH.
   Convert the sample to `unsigned short` before passing it to a full-width

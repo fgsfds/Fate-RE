@@ -1,0 +1,40 @@
+{
+  "symbol": "move_graphics_rows_",
+  "bytes": 303,
+  "previous_inline": 13,
+  "transferred_ranges": [
+    [
+      34,
+      36
+    ],
+    [
+      76,
+      78
+    ]
+  ],
+  "inline_bytes": 9,
+  "inline_offsets": [
+    [
+      74,
+      76
+    ],
+    [
+      160,
+      163
+    ],
+    [
+      193,
+      195
+    ],
+    [
+      238,
+      240
+    ]
+  ],
+  "before_source_sha256": "9e6530f532b9ee0812bfff8f281c483cad09faff65e563a81d1bf68ec031d21f",
+  "source_sha256": "c5c1dec668ef289d58b156c53cce5166e5d78eb99c218b7cd4a39a2d1abbff1d",
+  "ordinary_object_sha256": "b23ee0745308c3814c79122eb303f1d4a0f2f7c0a9750ba16dd8734a94ad12fc",
+  "marker_object_sha256": "694bbf13a54cb89c0cb785e7d9a3a2f816ade64b0b093656fd814eb69b81ae1a",
+  "baseline_marker_sha256": "d91720bc22b18ddff00a57bce53260fe2a1513eb6ead668939f7982e0b013057",
+  "method": "Measured transfer; object equivalence verified separately"
+}

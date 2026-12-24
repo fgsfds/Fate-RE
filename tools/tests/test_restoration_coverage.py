@@ -46,12 +46,16 @@ class CoverageRendering(unittest.TestCase):
              patch.object(restoration_coverage, 'UNATTRIBUTED_BYTES', 400), \
              patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 1000):
             text = restoration_coverage.readme_attribution_text(
-                20000, [('First', 200), ('Second', 800)], 500)
+                20000, [('First', 200), ('Second', 800)], 500, 2200)
         self.assertIn('391,239 instruction bytes', text)
         self.assertIn('20,000 standalone', text)
         self.assertIn('2,000 inline', text)
         self.assertIn('First (200), Second (800)', text)
         self.assertIn('500 bytes of font data outside CODE', text)
+        self.assertIn('match 2,200 CODE bytes', text)
+        self.assertIn('source supplies the other 1,200 bytes', text)
+        with self.assertRaisesRegex(ValueError, 'complete library'):
+            restoration_coverage.readme_attribution_text(20000, [('First', 200)], 500, 199)
 
     def test_chart_uses_distinct_code_and_site_denominators(self):
         audit = dict(code_bytes=200000, compiler_instructions=150000,

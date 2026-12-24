@@ -3,12 +3,23 @@ import json
 import re
 from shutil import copy2
 
-from restoration_build import dependencies, digest, write_json
+from restoration_build import dependencies, digest, load_units, staged_sources, write_json
 
 MANIFEST = 'marker-cache.json'
 COMMAND = re.compile(r'wcc386 (\w{1,8}\.c) (.+) /fo=(\w{1,8})\.obj > \3\.log', re.I)
 # Accept the pinned compiler's ordinary switches and explicit -d definitions.
-FLAGS = re.compile(r'(?:/(?:[345]r|s|r|ms|fpc|fpi87|o[a-z]+|bt=dos|d\w+(?:=[-\w]+)?)\s*)+', re.I)
+FLAGS = re.compile(r'(?:/(?:[345]r|s|r|ms|zm|fpc|fpi87|o[a-z]+|bt=dos|d\w+(?:=[-\w]+)?)\s*)+', re.I)
+
+
+def long_includes(sources):
+    """Map inactive long spellings to actual staged files, never to the source tree."""
+    choices = {}
+    for short, original in staged_sources(load_units()).items():
+        if short in sources and original.name.lower() not in sources:
+            # The same file can be both an include and a standalone compilation.
+            # Prefer the registered include. Reject ambiguous source basenames.
+            choices.setdefault(original.name, {}).setdefault(original, sources[short])
+    return {name: next(iter(files.values())) for name, files in choices.items() if len(files) == 1}
 
 
 def marker_inputs(directory, dosbox, commands):
@@ -20,13 +31,15 @@ def marker_inputs(directory, dosbox, commands):
     tools['config'] = config.replace(f'mount c "{directory.as_posix()}"', 'mount c "<stage>"')
     sources = {p.name.lower(): p for p in directory.iterdir()
                if p.suffix.lower() in ('.c', '.h', '.inc') and p.is_file()}
-    # Dynamic macros and nonliteral includes must not accidentally turn into
-    # stable keys. An unresolved inactive branch also means a fresh compile.
+    # Dynamic macros and nonliteral includes must not become stable keys.
     unsafe = {name for name, path in sources.items()
               if re.search(rb'__(?:DATE|TIME|TIMESTAMP)__|#\s*include\b(?![ \t]+["<])',
                            path.read_bytes())}
     keys = {}
     seen = set()
+    # A containing conditional can also exclude both branches. Hash both
+    # spellings and the complete command instead of interpreting #ifdef.
+    extended = {**sources, **long_includes(sources)}
     for command in commands:
         match = COMMAND.fullmatch(command)
         if not match:
@@ -38,13 +51,20 @@ def marker_inputs(directory, dosbox, commands):
         seen.add(name)
         if not FLAGS.fullmatch(flags):
             continue
+        used = {}
         try:
-            files = dependencies(sources[source.lower()], sources, root=directory)
+            files = dependencies(sources[source.lower()], extended, aliases=used, root=directory)
         except (ValueError, KeyError):
             continue
         if any(path.lower() in unsafe for path in files):
             continue
+        aliases = {key: value for key, value in used.items() if key not in sources}
+        # Require the companion short include in this very same dependency graph.
+        if any(path.lower() not in used for path in aliases.values()):
+            continue
         keys[name] = {'command': command, 'files': files}
+        if aliases:
+            keys[name]['aliases'] = aliases
     return {'schema': 1, 'tools': tools, 'keys': keys}
 
 

@@ -33,6 +33,28 @@ def inputs(args):
         yield short, args.objects / file, digest, ROLES[short], 'Witchaven II SRC'
 
 
+def dispatch_table(segment, placement):
+    """Verify all table entries, including the variant with contiguous LEDATA."""
+    offset, size = 1, 1024
+    first = offset + size
+    entries = [b for b in placement['bindings'] if offset <= b['site'] < first]
+    require(entries and all(b['site'] == offset + 4 * i and b['object'] == 1 and not b['relative']
+                            and b['target'].get('segment') == segment['segment']
+                            and b['inferred_base'] == placement['offset']
+                            and first <= b['addend'] < segment['size'] - 1
+                            for i, b in enumerate(entries)), 'Unexpected SOS dispatch target')
+    require(len({b['addend'] for b in entries}) == len(entries), 'Duplicate SOS dispatch target')
+    result = dict(offset=offset, size=size, entries=len(entries))
+    if 'lidata_overlays' in segment:
+        table, = segment['lidata_overlays']
+        writes = table['writes']
+        require(table['offset'] == offset and table['size'] == size and len(writes) == len(entries)
+                and all(w['offset'] == b['site'] and w['size'] == 4 for w, b in zip(writes, entries)),
+                'Unexpected SOS dispatch writes')
+        result['overlay'] = True
+    return result
+
+
 def survey(args):
     reference = args.executable.read_bytes()
     require(sha(reference) == TARGET_SHA256, 'Unknown verification target')
@@ -40,8 +62,11 @@ def survey(args):
     for key, path, pin, role, origin in inputs(args):
         require(sha(path.read_bytes()) == pin, f'Wrong input {key}')
         selector = '_TEXT' if key == 'crt' else 'CODE'
+        # The SOS assembler initializes a zero table before emitting its entries.
+        options = ['--lidata-overlays'] if key in ('sos40', 'sosrr') else []
         result = report(args.rekit, 'omf-candidates', args.executable, path, '--companions',
-                        '--segment', selector)
+                        '--segment', selector, *options)
+        require(not options or result.get('lidata_overlays'), 'Missing LIDATA overlay evidence')
         source, = result['inputs']
         require(source['sha256'] == pin and result['image_sha256'] == TARGET_SHA256, 'Scan input drift')
         packages[key] = dict(origin=origin, file=path.name.lower(), role=role, sha256=pin,
@@ -67,6 +92,10 @@ def survey(args):
             item = dict(package=key, ordinal=info.get('ordinal'), member=member, member_sha256=match['sha256'],
                         address=hex(placement['address']), size=match['segment']['size'],
                         references=len(placement['bindings']), status=status)
+            if options and member.lower() in ('mixmix.asm', 'mixxfer.asm'):
+                item['dispatch_table'] = dispatch_table(match['segment'], placement)
+            else:
+                require('lidata_overlays' not in match['segment'], 'Unexpected LIDATA overlay')
             if companions:
                 item['companions'] = [
                     dict(name=s['segment']['name'], size=s['segment']['size'], status=s['status'],

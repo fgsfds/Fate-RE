@@ -483,6 +483,17 @@ places both complete members in LE object 1, with 480 references to state
 in object 2. The same 640 symbolic fields match the demo at `0x6bdb9` and
 `0x6dcfd`. The two builds use different addresses for the mixer globals.
 
+With the same host, WLINK 10.5 selected the original input and output
+members from either pinned SOSW1CR.LIB. Both archives produced the same
+29,277-byte executable twice. Its SHA-256 was
+`6604948ce1c04f6a4a5ad94e02a2a24bb8f3344e3ad34ca635bdc96bdb32448c`.
+At offsets 0x2c and 0x1f70 the two members each begin with a one-byte
+RET. Each also ends with RET. WLINK inserted two zeros between the
+members for four-byte alignment, reproducing the four-byte gap between
+the two source ranges. Both C objects match inside that link at 0x1002d
+and 0x11f71 with all 640 fields intact. The source-only image still uses
+consecutive objects. The chart counts the same 10,408 source bytes once.
+
 ## Board actors and object sequences
 
 The [defaults trial](../experiments/conventional/README.md#linked-board-and-sequence-initializers)

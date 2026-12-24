@@ -42,9 +42,15 @@ def bind_members(library):
 
 
 def bind_pinned_members(library, expected_sha, rows):
+    return [(row['address'] + RAW_BIAS + start, code[start:start + length])
+            for row, code in bound_member_images(library, expected_sha, rows)
+            for start, length in selected_ranges(row)]
+
+
+def bound_member_images(library, expected_sha, rows):
+    """Rebind complete members once, before selecting production ranges."""
     if sha(library) != expected_sha:
         raise ValueError('pinned historical library hash differs')
-    result = []
     for row in rows:
         member = library[row['member_offset']:row['member_offset'] + row['member_size']]
         if sha(member) != row['sha256']:
@@ -78,9 +84,7 @@ def bind_pinned_members(library, expected_sha, rows):
             if f.relative:
                 value -= row['address'] - CODE_BASE + f.offset + 4
             struct.pack_into('<I', code, f.offset, value & 0xffffffff)
-        for start, length in selected_ranges(row):
-            result.append((row['address'] + RAW_BIAS + start, bytes(code[start:start + length])))
-    return result
+        yield row, bytes(code)
 
 
 def report():

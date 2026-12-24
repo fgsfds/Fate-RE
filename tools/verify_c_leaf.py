@@ -3773,6 +3773,12 @@ def context_record_digest(records):
     return hashlib.sha256(data).hexdigest()
 
 
+@lru_cache(maxsize=128)
+def parsed_record_digest(externals, flat_groups, fixups):
+    """Only immutable OMF records are shared across slices, never bound addresses."""
+    return context_record_digest(context_records(externals, flat_groups, fixups))
+
+
 def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                       absolute_code=None, code_bindings=None):
     """Return unchanged (code, all_absolute_bindings), plus optional CODE metadata.
@@ -3858,11 +3864,11 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     if public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256:
         expected_records = LEAF_CONTEXT_RECORDS.get(public_name)
         record_digest = LEAF_CONTEXT_RECORD_SHA256.get(public_name)
-        actual = context_records(externals, flat_groups, fixups)
-        if expected_records is not None and any(
-                actual[key] != expected_records[key] for key in ('fixups', 'flat_groups')):
-            raise ValueError('Compiler context fixup records differ')
-        if record_digest is not None and context_record_digest(actual) != record_digest:
+        if expected_records is not None:
+            actual = context_records(externals, flat_groups, fixups)
+            if any(actual[key] != expected_records[key] for key in ('fixups', 'flat_groups')):
+                raise ValueError('Compiler context fixup records differ')
+        if record_digest is not None and parsed_record_digest(externals, flat_groups, fixups) != record_digest:
             raise ValueError('Compiler context fixup records differ')
     if public_name in LEAF_SWITCH_PREFIXES:
         from switch_context import bind_slice

@@ -1,5 +1,5 @@
 extern void *allocate_row(unsigned);
-#pragma aux allocate_row = "sub esp,eax" "mov eax,esp" parm [eax] value [eax] modify exact [eax];
+#pragma aux allocate_row = "sub esp,eax" parm nomemory [eax] value [esp] modify exact nomemory [esp];
 /* The row measurement routine returns its full result in EAX. */
 extern int measure_row(int);
 #pragma aux measure_row "bitmap_row_bytes_" modify exact [eax];
@@ -16,7 +16,9 @@ extern unsigned short pixel_selector;
 extern unsigned long pixel_address;
 extern struct RowDevice *video_device;
 extern unsigned long current_stack_pointer(void);
-#pragma aux current_stack_pointer = "mov eax,esp" value [eax] modify exact [eax];
+#pragma aux current_stack_pointer = value [esp] modify exact [];
+extern unsigned long in_result(unsigned long);
+#pragma aux in_result = parm [eax] value [eax] modify exact [];
 extern unsigned short data_selector(void);
 #pragma aux data_selector = "mov ax,ds" value [ax] modify exact [ax];
 extern unsigned short extra_selector(void);
@@ -61,7 +63,7 @@ void move_graphics_rows(int source, int destination, int step, int count,
     width = last_column - first_column + 1;
     frame.width = width;
     bytes = (measure_row((short)width) + 3) & ~3;
-    if (current_stack_pointer() - graphics_stack_limit() - (short)bytes <= 0x100) {
+    if (in_result(current_stack_pointer()) - graphics_stack_limit() - (short)bytes <= 0x100) {
         graphics_error = -5;
         return;
     }

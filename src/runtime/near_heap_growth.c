@@ -51,8 +51,8 @@ extern void finish_expand_short(void);
 extern void check_memory_limit(void);
 #pragma aux check_memory_limit = "cmp dword ptr [memory_limit],0fffffffeh" "db 74h, 0f3h" modify exact [];
 
-extern unsigned long stack_in_eax(void);
-#pragma aux stack_in_eax = "mov eax,esp" value [eax] modify exact [eax];
+extern unsigned long current_stack_pointer(void);
+#pragma aux current_stack_pointer = value [esp] modify exact [];
 
 extern void require_round_result(void);
 #pragma aux require_round_result = "test eax,eax" "db 74h, 0d0h" modify exact [];
@@ -77,16 +77,16 @@ extern void dos_allocate_block(void);
     "mov ecx,[esp]" "sub ecx,4" "mov edx,eax" "mov [esp],ecx" modify exact [eax ebx ecx edx];
 
 extern void check_block_result(void);
-#pragma aux check_block_result = "test edx,edx" "db 74h, 0a9h" /* marker-rel8 -11,-10 */ modify exact [];
+#pragma aux check_block_result = "test edx,edx" "db 74h, 0a9h" /* marker-rel8 -10,-9 */ modify exact [];
 
 extern void request_in_si(void);
 #pragma aux request_in_si = "mov esi,[esp]" modify exact [esi];
 
 extern void require_block_bounds(void);
-#pragma aux require_block_bounds = "sub eax,4" "cmp eax,esi" "db 77h, 9ch" /* marker-rel8 -14,-13 widen-jcc */ modify exact [];
+#pragma aux require_block_bounds = "sub eax,4" "cmp eax,esi" "db 77h, 9ch" /* marker-rel8 -13,-12 widen-jcc */ modify exact [];
 
 extern void require_min_size(void);
-#pragma aux require_min_size = "cmp eax,38h" "db 72h, 94h" /* marker-rel8 -16,-15 widen-jcc */ modify exact [];
+#pragma aux require_min_size = "cmp eax,38h" "db 72h, 94h" /* marker-rel8 -15,-14 widen-jcc */ modify exact [];
 
 extern void store_marked_size(void);
 #pragma aux store_marked_size = "mov [ebx],eax" modify exact [];
@@ -140,7 +140,7 @@ void expand_return_zero(void)
 void expand_check_limit(void)
 {
     check_memory_limit();
-    in_ax(stack_in_eax());
+    in_ax(current_stack_pointer());
     round_heap_request((unsigned long *)from_ax());
     require_round_result();
     check_extender_type();

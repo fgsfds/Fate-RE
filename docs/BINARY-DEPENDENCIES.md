@@ -130,6 +130,29 @@ the default link from the optional 10.0a link, which uses assembly fallbacks.
 The assembly source stays visible in both profiles. The default selection
 earns no C credit.
 
+### Complete library matches
+
+The auditor also compares the full CODE of each pinned member against
+both rebuilt images. It verifies the archive and member hashes, public
+symbols, OMF fields and rebound bytes, then checks LE sites, object classes
+and targets. Relative calls must match the image and have no LE pointer.
+The `library_match` field records this evidence without changing the source
+owner. The `library_matches` totals overlap the production selections.
+
+| Archive | Members | Matched CODE | Precompiled in default | Supplied by source | OMF fields | LE sites |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GRAPH.LIB | 7 | 4,456 | 3,035 | 1,421 | 140 | 122 |
+| CLIB3R.LIB | 5 | 1,648 | 1,172 | 476 | 3 | 2 |
+| EMU387.LIB | 1 | 12,838 | 4,877 | 7,961 | 692 | 400 |
+| Total | 13 | 18,942 | 9,084 | 9,858 | 835 | 524 |
+
+Of the 9,858 bytes built from source, 6,777 are compiler instructions,
+1,732 are compiler tables or alignment and 1,349 are inline assembly.
+Keep the existing C when investigating how to link the original libraries.
+Matching CODE alone does not establish which historical release was used.
+
+### Stored regions
+
 | Stored region | File offset | Bytes | How produced |
 | --- | ---: | ---: | --- |
 | Prepared DOS stub | 0 | 10,832 | Pinned binary, reproduced by the 10.0a control |
@@ -795,7 +818,7 @@ comparisons remain separate. These checks add no source credit.
 
 ## Reproducing the library survey
 
-Use the same plugin for this optional verification. Each binary
+Use matching-decomp 2.5.212 or newer for this optional verification. Each binary
 path is local. Neither the survey nor the four Build OBJs are production
 link inputs.
 
@@ -807,25 +830,36 @@ python experiments/survey_members.py work/reference.exe $rekit C:\WATCOM100A C:\
 Use `--output work/new-survey.json` to create a separate comparison. The
 ledger records archive and member hashes, ordinals, sizes, CODE starts,
 FIXUPP counts, companion-segment results and excluded candidates. The nine
-inputs yield 189 candidates before exclusions. Reject three 18-byte
+inputs yield 199 candidates before exclusions. Reject three 18-byte
 graphics routines whose inferred globals disagree with setvideor, and
-the nomem member whose associated constant differs. The remaining 185
-entries cover 189,590 unique CODE bytes including startup BEGTEXT, and
+the nomem member whose associated constant differs. The remaining 195
+entries cover 202,048 unique CODE bytes including startup BEGTEXT, and
 3,628 stored data bytes. They overlap current source owners. The ledger
 also retains competing explanations such as atoi and atol and four
 floating-point helpers present in multiple archives.
 
 - The DOS subset of Watcom 10.0a gives 110 CLIB3R.LIB results with the
-  _TEXT selector, 47 GRAPH.LIB results and two MATH387R.LIB results.
+  _TEXT selector, 54 GRAPH.LIB results and two MATH387R.LIB results.
+  All seven complete 10.5 graphics matches also occur in 10.0a at the
+  same CODE offsets with the same 140 fields. The member hashes differ.
   The GA archive fails both the startup and grownear member checks.
   A CODE-class scan of the 10.5 CLIB3R.LIB gives 45 and its stack ABI
   counterpart gives ten. A common member cannot establish the compiler
   used for the game. Preserve varying selectors, skipped members and
   patch evidence when comparing counts.
 - The local Corridor 8 SOS40 tree has HMI headers and the register
-  archive SOSW1CR.LIB. Fourteen of its members fit whole CODE segments.
+  archive SOSW1CR.LIB. Sixteen of its members fit whole CODE segments.
   The [Redneck Rampage archive](https://github.com/NBlood/Redneck-Rampage-RE/blob/main/sos/SOSW1CR.LIB)
-  yields twelve. Ten coincide. The union covers 19,294 CODE bytes.
+  yields thirteen. Twelve coincide. The union covers 27,296 CODE bytes.
+  Both contain the 8,002-byte input mixer at 0x6bdb8 and the 2,410-byte
+  output mixer at 0x6dcfc. They match all 608 and 32 fields respectively.
+  The survey enables `--lidata-overlays` for these two libraries. A zero
+  LIDATA record reserves 1,024 bytes after the initial RET. Later LEDATA
+  writes fill 128 input or 32 output pointers. The Redneck Rampage output
+  mixer stores the pointers directly and repeats zeros only in the tail.
+  Each entry targets a distinct routine inside the same member. The existing
+  C implementations remain in the build. Both assembly variants explain
+  the remaining inline work without adding a binary dependency.
   The exact original HMI release, rights, driver versions and remaining
   initializer bindings are open. A header or matching member alone
   cannot identify the precise package. Keep both external.

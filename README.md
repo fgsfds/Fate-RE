@@ -16,17 +16,19 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.771%** of 414,639 CODE bytes.
+**Known assembly remaining 8.766%** of 414,639 CODE bytes.
 This includes 20,951 standalone bytes (5.053%, including tables and alignment)
-and 15,418 inline bytes (3.718%).
+and 15,398 inline bytes (3.714%).
 
-C generated **373,077 instruction bytes (89.976%)**.
+C generated **373,097 instruction bytes (89.981%)**.
 Compiler tables and alignment account for 5,193 more bytes.
 All CODE bytes are now accounted for.
 
 The default build uses **9,084 bytes (2.191%)** of precompiled CODE
 from Watcom GRAPH.LIB (3,035), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,877).
 These bytes are included in the standalone total and receive no C credit.
+The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match 18,942 CODE bytes.
+Our source supplies the other 9,858 bytes of those members.
 GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 
 </details>

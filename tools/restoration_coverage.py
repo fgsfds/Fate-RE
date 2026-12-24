@@ -374,8 +374,10 @@ def default_library_counts(directory):
     )
     rows = [(label, json.loads((directory / (name + '.json')).read_text(encoding='utf-8')))
             for label, name in libraries]
-    library_code_bytes([row for _, members in rows for row in members], spans)
-    return [(label, library_code_bytes(members, spans)) for label, members in rows]
+    complete = [row for _, members in rows for row in members]
+    library_code_bytes(complete, spans)
+    selected = [(label, library_code_bytes(members, spans)) for label, members in rows]
+    return selected, sum(row['size'] for row in complete)
 
 
 def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES,
@@ -410,11 +412,13 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
     return '\n'.join((*result, ATTR_END))
 
 
-def readme_attribution_text(asm_bytes, libraries, font_bytes):
+def readme_attribution_text(asm_bytes, libraries, font_bytes, matched):
     total = AUDIT['code_bytes']
     known = asm_bytes + INLINE_BYTES
     compiler = total - known - UNATTRIBUTED_BYTES - COMPILER_TABLE_BYTES
     reused = sum(n for _, n in libraries)
+    if not reused <= matched <= total:
+        raise ValueError('Invalid complete library match size')
     members = ', '.join(f'{label} ({size:,})' for label, size in libraries)
     return '\n'.join((ATTR_START,
         '![Restored C instructions, assembly and conventional build coverage](docs/restoration-progress.svg)',
@@ -434,6 +438,8 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes):
         f'The default build uses **{reused:,} bytes ({100*reused/total:.3f}%)** of precompiled CODE',
         f'from {members}.',
         'These bytes are included in the standalone total and receive no C credit.',
+        f'The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match {matched:,} CODE bytes.',
+        f'Our source supplies the other {matched-reused:,} bytes of those members.',
         f'GRAPH.LIB also supplies {font_bytes:,} bytes of font data outside CODE.',
         '',
         '</details>',
@@ -496,10 +502,10 @@ def main():
     inventory = ROOT / 'tools/data'
     c = json.loads((inventory / 'matching-routines.json').read_text(encoding='utf-8'))
     asm = json.loads((inventory / 'matching-assembly.json').read_text(encoding='utf-8'))
-    libraries = default_library_counts(inventory)
+    libraries, matched = default_library_counts(inventory)
     attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'], libraries=libraries)
     fonts = json.loads((inventory / 'matching-graphics-font-dependency.json').read_bytes())
-    readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'])
+    readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'], matched)
     chart = ROOT / 'docs/restoration-progress.svg'
     for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
                  ROOT / 'docs/C-RESTORATION-PROGRESS.md', chart):

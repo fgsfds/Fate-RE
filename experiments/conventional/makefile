@@ -102,6 +102,11 @@ defaults.exe : inithost.obj defaults.lib defaults.rsp
 
 pcm : pcm.exe .SYMBOLIC
 
+pcmpair : pcm.exe pcmsos.exe .SYMBOLIC
+
+pcmsos.exe : pcmhost.obj sosw1cr.lib pcmsos.rsp
+    $(LD) @pcmsos.rsp
+
 pcminput.obj : pcminput.c
     $(CC) pcminput.c /3r /s /bt=dos /fo=$@
 

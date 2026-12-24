@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 from marker_reuse import MANIFEST, compile_markers
 
@@ -108,6 +109,48 @@ class MarkerReuse(TestCase):
             receipt = self.build(current, self.first)
             self.assertNotIn('a', receipt['keys'])
             self.assertEqual(self.calls.pop(), ['a.c'])
+
+    def test_short_and_long_names_use_the_same_staged_dependency(self):
+        def prepare(name, short=True, flag=True):
+            directory = self.stage(name)
+            plan = directory / 'count.bat'
+            flags = '/zm /dFATE_DOS_SHORT_NAMES' if flag else '/zm'
+            plan.write_text(plan.read_text().replace('/or', flags))
+            (directory / 'a.c').write_text('#ifdef FATE_DOS_SHORT_NAMES\n'
+                                           + ('#include "helper.c"\n' if short else '')
+                                           + '#else\n#include "long_helper.c"\n#endif\n')
+            return directory
+
+        names = {'helper.c': Path('runtime/long_helper.c')}
+        with patch('marker_reuse.staged_sources', return_value=names):
+            first = prepare('aliases')
+            saved = self.build(first)
+            self.assertEqual(saved['keys']['a']['aliases'], {'long_helper.c': 'helper.c'})
+            self.calls.clear()
+            self.build(prepare('unchanged'), first)
+            self.assertEqual(self.calls, [])
+            changed = prepare('changed')
+            (changed / 'x.h').write_text('#define VALUE 2\n')
+            self.build(changed, first)
+            self.assertEqual(self.calls.pop(), ['a.c'])
+            self.assertNotIn('a', self.build(prepare('no-short', short=False), first)['keys'])
+            self.assertEqual(self.calls.pop(), ['a.c'])
+            self.build(prepare('no-flag', flag=False), first)
+            self.assertEqual(self.calls.pop(), ['a.c', 'b.c'])
+            shadow = prepare('shadow')
+            (shadow / 'long_helper.c').write_text('int different;\n')
+            self.assertNotIn('aliases', self.build(shadow, first)['keys']['a'])
+            self.assertEqual(self.calls.pop(), ['a.c'])
+            names['b.c'] = Path('engine/long_helper.c')
+            self.assertNotIn('a', self.build(prepare('ambiguous'), first)['keys'])
+            self.assertEqual(self.calls.pop(), ['a.c'])
+
+    def test_unsupported_switch_still_forces_a_fresh_marker(self):
+        current = self.stage('unsupported')
+        plan = current / 'count.bat'
+        plan.write_text(plan.read_text().replace('/or', '/zmx', 1))
+        self.assertNotIn('a', self.build(current, self.first)['keys'])
+        self.assertEqual(self.calls, [['a.c']])
 
     def test_duplicate_commands_rejected(self):
         current = self.stage('duplicate')

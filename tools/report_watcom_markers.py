@@ -106,7 +106,7 @@ def runtime_boundaries(original, public, filename, inventory, image, pointers):
     return frozenset(base.positions)
 
 
-def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
+def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers, *, public_contexts=None):
     public=leaf_public_name(symbol)
     if public not in PARTIAL_INLINE_CONTEXTS or public in RUNTIME_PARTIALS:
         return None
@@ -142,15 +142,25 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers):
     if not all(public in guard for guard in guards):
         raise ValueError('Complete context guards required for partial inline attribution')
     address = layout.ENTRY if layout else FUNCTION_ADDRESSES[public]
-    codes = {}
-    code,refs=bind_leaf_details(blob,public,DATA_OFFSETS,address=address,
-                               functions=FUNCTION_ADDRESSES,code_bindings=codes)
+    # Within this report every slice of the same public shares the same
+    # full context. The actual placement and its bindings remain independent.
+    context = (blob, public, address)
+    if layout and public_contexts is not None and context in public_contexts:
+        code, placements = public_contexts[context]
+    else:
+        codes = {}
+        code, refs = bind_leaf_details(blob, public, DATA_OFFSETS, address=address,
+                                       functions=FUNCTION_ADDRESSES, code_bindings=codes)
+        if layout:
+            placements = frozenset(layout.placements())
+            if public_contexts is not None:
+                public_contexts[context] = bytes(code), placements
     start, end = leaf_code_bounds(symbol, len(code))
     if layout:
         # Bind the exact placement as well as the pinned public. A partial
         # helper can only reuse instructions unchanged in the final image.
         key = (symbol, layout.OWNER, raw_offset - layout.ENTRY - 0x25600, start, end - start)
-        if key not in layout.placements():
+        if key not in placements:
             raise ValueError('Unknown partial inline placement')
         placed_at = raw_offset - 0x25600
         local = {}
@@ -442,8 +452,13 @@ def report(build, marker_dir, retry_dir=None, *, incremental=False):
 
     files = {}
     marked_files = {}
+    by_object = defaultdict(lambda: {'spans': [], 'non_routine_code_spans': []})
+    for kind in ('spans', 'non_routine_code_spans'):
+        for entry in inventory[kind]:
+            by_object[entry['object']][kind].append(entry)
     table_contexts = {}
     public_measurements = {}
+    public_contexts = {}
     runtime_checked = {}
     result = []
     spans = []
@@ -472,10 +487,11 @@ def report(build, marker_dir, retry_dir=None, *, incremental=False):
         def measure(directory):
             nonlocal context_pointers
             path = directory / filename
-            log_path = directory / (Path(filename).stem + '.log')
-            if not log_path.is_file():
-                raise ValueError('No diagnostic compiler log')
-            log = log_path.read_text(encoding='ascii', errors='replace')
+            # Recheck the diagnostic on every placement, even on a public cache hit.
+            try:
+                log = path.with_suffix('.log').read_text(encoding='ascii', errors='replace')
+            except FileNotFoundError as exc:
+                raise ValueError('No diagnostic compiler log') from exc
             if re.search(r'\bError!', log) or not re.search(r',\s*0 errors', log):
                 detail = next((line.strip() for line in log.splitlines() if 'Error!' in line), log[:120])
                 raise ValueError('Diagnostic compile failed: '+detail)
@@ -484,7 +500,7 @@ def report(build, marker_dir, retry_dir=None, *, incremental=False):
             # Inputs are immutable report-local snapshots. Cache successful
             # full-public checks only; per-placement checks still run below.
             if filename not in table_contexts:
-                table_contexts[filename] = verified_switch_tables(inventory, filename, original)
+                table_contexts[filename] = verified_switch_tables(by_object[filename], filename, original)
             public = leaf_public_name(symbol)
             if public in PLANAR_STEPS:
                 if symbol != public or length != 7 or table_contexts[filename]:
@@ -530,7 +546,8 @@ def report(build, marker_dir, retry_dir=None, *, incremental=False):
                             original, public, filename, inventory, image, context_pointers)
                     boundaries = runtime_checked[context]
                 else:
-                    boundaries = checked_slice_boundaries(original, symbol, image, offset, context_pointers)
+                    boundaries = checked_slice_boundaries(original, symbol, image, offset, context_pointers,
+                                                          public_contexts=public_contexts)
             return placed_measurement(symbol, length, measurement, invocation_ranges,
                                       instruction_boundaries=boundaries)
 

@@ -12,9 +12,9 @@ void disable_interrupts(void)
     _disable();
 }
 
-/* Re-enable interrupts: the original routine is a lone STI followed by RET. */
+/* Watcom's _enable intrinsic would also clear the direction flag. */
 extern void _enable_body(void);
-#pragma aux _enable_body = 0xfb modify exact [];
+#pragma aux _enable_body = "sti" modify exact [];
 
 void enable_interrupts(void);
 #pragma aux enable_interrupts "_enable_";

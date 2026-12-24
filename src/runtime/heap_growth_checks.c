@@ -5,7 +5,7 @@ extern void zero_result(unsigned);
 extern void expand_dgroup_return(void);
 #pragma aux expand_dgroup_return modify exact [] aborts;
 extern unsigned *stack_request(void);
-#pragma aux stack_request = "mov eax,esp" value [eax] modify exact [eax];
+#pragma aux stack_request = value [esp] modify exact [];
 extern unsigned round_heap_request(unsigned *);
 #pragma aux round_heap_request parm [eax] value [eax] modify exact [eax];
 extern unsigned char type_in_bl(unsigned char);

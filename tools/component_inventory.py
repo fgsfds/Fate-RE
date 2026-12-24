@@ -455,6 +455,21 @@ def source_inputs(build):
     return compiled, assembled
 
 
+def library_owners(rows, starts, start, end, member):
+    """Each range must cover an unbroken sequence of whole CODE owners."""
+    index = bisect_right(starts, start) - 1
+    cursor = start
+    while cursor < end:
+        require(0 <= index < len(rows) and starts[index] == cursor,
+                'Historical library crosses an owner boundary: ' + member)
+        row = rows[index]
+        cursor += row['bytes']
+        require(row['bytes'] > 0 and cursor <= end and row['region'] == 'CODE',
+                'Invalid historical library owner: ' + member)
+        yield row
+        index += 1
+
+
 def mark_library_code(rows, image, selections, *, watcom100a=False):
     """Keep the assembly fallback visible, independently tracking the default provider."""
     starts = [number(row['raw_offset']) for row in rows]
@@ -463,21 +478,55 @@ def mark_library_code(rows, image, selections, *, watcom100a=False):
         end = start + len(data)
         require(data and CODE <= start < end <= CODE_END and image[start:end] == data,
                 'Historical library payload differs: ' + member)
-        index = bisect_right(starts, start) - 1
-        cursor = start
-        while cursor < end:
-            require(0 <= index < len(rows) and starts[index] == cursor,
-                    'Historical library crosses an owner boundary')
-            row = rows[index]
-            cursor += row['bytes']
-            require(row['bytes'] > 0 and cursor <= end and row['region'] == 'CODE'
-                    and row['implementation'] in ('standalone assembly', 'assembly table or alignment')
+        for row in library_owners(rows, starts, start, end, member):
+            require(row['implementation'] in ('standalone assembly', 'assembly table or alignment')
                     and 'library_provider' not in row, 'Stale or overlapping historical library owner')
             # The optional link uses the verified NASM fallbacks for this code.
             row.update(library_provider=kind, library_member=member,
                        library_role='alternative' if watcom100a else 'default')
             totals[kind] += row['bytes']
-            index += 1
+    return totals
+
+
+def match_library_members(rows, image, pointers, members):
+    """Corroborate provenance without transferring ownership to the library."""
+    from historical_crt import RAW_BIAS
+    from verify_c_leaf import verify_leaf_relocations
+
+    starts = [number(row['raw_offset']) for row in rows]
+    totals = {}
+    for kind, member, code in members:
+        name, address = member['name'], member['address']
+        start = address + RAW_BIAS
+        end = start + len(code)
+        require(code and len(code) == member['size'] and CODE <= start < end <= CODE_END
+                and image[start:end] == code, 'Full library CODE differs: ' + name)
+        fields, targets = {}, {}
+        last = 0
+        for fix in sorted(member['fixups'], key=lambda item: item['site']):
+            site = fix['site']
+            require(last <= site and site + 4 <= len(code), 'Overlapping or out-of-range field: ' + name)
+            last = site + 4
+            if not fix['relative']:
+                fields[site] = fix['offset']
+                if fix['object'] == 1:
+                    targets[site] = fix['offset']
+        require(not any(address - i in pointers for i in range(1, 4)), 'Split LE pointer: ' + name)
+        verify_leaf_relocations(code, fields, pointers, address, code_bindings=targets)
+
+        counts = totals.setdefault(kind, dict(members=0, code_bytes=0, fields=0, le_sites=0,
+                                             implementations=Counter()))
+        counts['members'] += 1
+        counts['code_bytes'] += len(code)
+        counts['fields'] += len(member['fixups'])
+        counts['le_sites'] += len(fields)
+        for row in library_owners(rows, starts, start, end, name):
+            require('library_match' not in row, 'Overlapping library match: ' + name)
+            if 'library_provider' in row:
+                require((row['library_provider'], row['library_member']) == (kind, name),
+                        'Library match disagrees with selected member: ' + name)
+            row['library_match'] = dict(package=kind, member=name)
+            counts['implementations'][row['implementation']] += row['bytes']
     return totals
 
 
@@ -488,7 +537,8 @@ def next_step(row):
         return 'retain verified dependency'
     if row.get('historical_assembly'):
         return 'preserve original assembly'
-    if row.get('library_role') == 'alternative':
+    if row.get('library_role') == 'alternative' or (
+            'library_match' in row and kind in ('inline assembly', 'standalone assembly')):
         return 'qualify historical library'
     if kind in ('historical library data', 'prepared vendor stub'):
         return 'retain verified dependency'
@@ -600,8 +650,9 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     rows.sort(key=lambda r: r['raw_offset'])
     check_cover(rows, 0, END)
     # Tag fallback owners before optional C modules replace any of them.
-    from historical_vendor import default_code
-    default_bytes = mark_library_code(rows, image, default_code(), watcom100a=watcom100a)
+    from historical_vendor import bundled_members, default_code
+    members = tuple(bundled_members())
+    default_bytes = mark_library_code(rows, image, default_code(members), watcom100a=watcom100a)
     if watcom100a:
         from build_watcom100a import inventory_modules
         rows = replace_owners(rows, inventory_modules(build))
@@ -614,6 +665,8 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     helpers.motion_evidence(final, image, helper_ledger)
     helpers.game_evidence(final, image, helper_ledger)
     check_cover(final, 0, END)
+    from le_fixups import read_le_fixups
+    matches = match_library_members(final, image, read_le_fixups(image)['pointers'], members)
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)
     methods = defaultdict(Counter)
@@ -632,6 +685,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
             original_helpers[row['historical_helper']] += n
     return dict(target_sha256=TARGET_SHA256, image_bytes=END, implementation=totals,
                 roles=roles, provenance=methods, default_library_code=default_bytes,
+                library_matches=matches,
                 original_assembly_evidence=hand,
                 historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),
                 marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,

@@ -146,14 +146,18 @@ For subsequent audits, choose a fresh output directory and add
 retry directory for a retry stage. Reuse requires a completed local build
 and a matching `marker-cache.json` receipt. The driver checks DOSBox,
 compiler, runner, configuration, flags, instrumented sources, transitive
-includes and both output digests. It recompiles unrecognized dependencies
-and damaged pairs. Omit `--reuse-from` for a fresh build. The complete
+includes and both output digests. It records both spellings of a staged C
+include when the same graph uses its registered DOS alias. Ambiguous
+basenames, missing dependencies and damaged pairs force a recompile.
+An unchanged stage can reuse all outputs without starting DOSBox.
+Omit `--reuse-from` for a fresh build. The complete
 `count.bat` plan stays in the directory and the comparison always runs
 against the current production objects. These marked objects are for
 measurement only.
 
 During exploration, add `--incremental` to `report_watcom_markers.py` to
-reuse unchanged object comparisons in the build directory. Marker compilation
+reuse unchanged object comparisons in the build directory. Every slice
+still checks its placement and current diagnostic log. Marker compilation
 has a separate `--reuse-from` option. Recompute the final report without
 `--incremental` and check the inventory against the verified image.
 

@@ -5,6 +5,40 @@ from verify_c_leaf import LEAF_CODE_SLICES
 
 
 class PlacedMarkerMeasurements(unittest.TestCase):
+    def test_shared_context_keeps_independent_bytes_addresses_and_relocations(self):
+        import map_view_layout as layout
+        import report_watcom_markers as markers
+        import verify_c_leaf as leaf
+        raw = layout.ENTRY + 0x25600
+        code = b'\x90\x40\x48\xc3'
+        image = bytes(raw) + code
+        calls, contexts = [], {}
+
+        def bind(blob, symbol, values, *, address, functions, code_bindings):
+            calls.append((blob, symbol, address))
+            if symbol == 'map_view_':
+                return code, {}
+            return code[address - layout.ENTRY:address - layout.ENTRY + 2], {}
+
+        def check(symbol, start, data=image, pointers=None, blob=b'unit'):
+            return markers.checked_slice_boundaries(blob, symbol, data, raw + start, pointers or {},
+                                                     public_contexts=contexts)
+
+        with patch.dict(LEAF_CODE_SLICES, {'left': ('map_view_', 0, 2, 4), 'right': ('map_view_', 2, 4, 4)}), \
+             patch.object(layout, 'placements', return_value=[('left', layout.OWNER, 0, 0, 2),
+                                                              ('right', layout.OWNER, 2, 2, 2)]), \
+             patch.object(leaf, 'bind_leaf_details', side_effect=bind):
+            self.assertEqual(check('left', 0), check('right', 2))
+            self.assertEqual([name for _, name, _ in calls], ['map_view_', 'left', 'right'])
+            with self.assertRaisesRegex(ValueError, 'placement'):
+                check('right', 1)
+            with self.assertRaisesRegex(ValueError, 'differs'):
+                check('right', 2, image[:-1] + b'X')
+            with self.assertRaisesRegex(ValueError, 'relocation'):
+                check('right', 2, pointers={layout.ENTRY + 2: 0x80000})
+            check('left', 0, blob=b'other')
+            self.assertEqual(calls[-2], (b'other', 'map_view_', layout.ENTRY))
+
     def test_whole_public_requires_layout_and_rebinding(self):
         from hashlib import sha256
         from compare_watcom_markers import compare, decode
@@ -322,6 +356,8 @@ class ReportContextCache(unittest.TestCase):
             stack,tables,compared=self.mocks(digest)
             with stack:result=audit.report(build,primary)
             self.assertEqual((tables.call_count,compared.call_count),(2,2))
+            self.assertEqual([[r['object'] for r in args[0]['spans']]
+                              for args, _ in tables.call_args_list], [['unit.obj'], ['second.obj']])
             self.assertEqual(result['totals']['unknown_routines'],0)
 
     def test_new_report_rechecks_changed_context_instead_of_reusing_success(self):

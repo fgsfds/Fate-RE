@@ -101,8 +101,10 @@ extern void *value_in_ecx(void);
 extern void *value_in_edx(void);
 #pragma aux value_in_edx = value [edx] modify exact [];
 
+/* The explicit EBP frame owns both allocations until finish_spawn.
+   ESP returns each new buffer. No compiler stack slots are live here. */
 extern void *stack_buffer(unsigned);
-#pragma aux stack_buffer = "sub esp,eax" "mov eax,esp" parm [eax] value [eax] modify exact [eax];
+#pragma aux stack_buffer = "sub esp,eax" parm [eax] value [esp] modify exact [];
 extern int int_in_eax(void);
 #pragma aux int_in_eax = value [eax] modify exact [];
 extern const char *extension_in_eax(void);
@@ -182,7 +184,7 @@ return_failure:
     capacity = stackavail();
     if (bytes >= capacity)
         goto fail_stack_path;
-    stack_buffer((unsigned)value_in_ebx());
+    pointer_in_eax(stack_buffer((unsigned)value_in_ebx()));
     goto check_stack_path;
 fail_stack_path:
     size_in_eax(0);
@@ -217,7 +219,7 @@ split_executable_path:
     capacity = stackavail();
     if (bytes >= capacity)
         goto fail_stack_tail;
-    stack_buffer(size_in_eax(spawn_frame()->tail_size + 3) & ~3U);
+    pointer_in_eax(stack_buffer(size_in_eax(spawn_frame()->tail_size + 3) & ~3U));
     goto check_stack_tail;
 fail_stack_tail:
     size_in_eax(0);

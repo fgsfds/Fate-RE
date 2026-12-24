@@ -23,10 +23,10 @@
       "selector": "CODE",
       "counts": {
         "modules": 257,
-        "compared": 232,
-        "candidates": 47,
-        "placements": 47,
-        "skipped": 25
+        "compared": 240,
+        "candidates": 54,
+        "placements": 54,
+        "skipped": 17
       }
     },
     "math": {
@@ -51,10 +51,10 @@
       "selector": "CODE",
       "counts": {
         "modules": 42,
-        "compared": 38,
-        "skipped": 4,
-        "candidates": 14,
-        "placements": 14
+        "compared": 40,
+        "skipped": 2,
+        "candidates": 16,
+        "placements": 16
       }
     },
     "sosrr": {
@@ -65,10 +65,10 @@
       "selector": "CODE",
       "counts": {
         "modules": 42,
-        "compared": 39,
-        "skipped": 3,
-        "candidates": 12,
-        "placements": 12
+        "compared": 40,
+        "skipped": 2,
+        "candidates": 13,
+        "placements": 13
       }
     },
     "cache1d": {
@@ -254,7 +254,10 @@
     {"package": "sosrr", "ordinal": 32, "member": "sosdetec.c", "member_sha256": "133ff5b410fff422bfd31805a8f531a9e3f1d58ca9cb751b2bd3f0cfe0c13153", "address": "0x6b0ea", "size": 3193, "references": 244, "status": "candidate", "companions": [{"name": "CONST", "size": 11, "status": "bytes_equal", "object": 2, "offset": "0x1ef0"}]},
     {"package": "sos40", "ordinal": 33, "member": "SOSERR.C", "member_sha256": "6b06a231f996e8bedfcfd267e9d0b69d0a1492ae645a1c47ead2b07f8e581d95", "address": "0x6bd63", "size": 84, "references": 1, "status": "candidate"},
     {"package": "sosrr", "ordinal": 33, "member": "soserr.c", "member_sha256": "ba026c75df663be5a08a51366285e132142421a1a584a61b17553aed31571ba1", "address": "0x6bd63", "size": 84, "references": 1, "status": "candidate"},
-    {"package": "sosrr", "ordinal": 30, "member": "mixxfer.ASM", "member_sha256": "9d559ee4aaa6544e74013f356127e1937507ddcf37d320bf6345a61a923071b7", "address": "0x6dcfc", "size": 2410, "references": 32, "status": "candidate"},
+    {"package": "sos40", "ordinal": 31, "member": "mixmix.asm", "member_sha256": "bfe7cc7860a1dd6e43470df751d9de0a4a7b00ca6bbe9003f61941cf6169ab9c", "address": "0x6bdb8", "size": 8002, "references": 608, "status": "candidate", "dispatch_table": {"offset": 1, "size": 1024, "entries": 128, "overlay": true}},
+    {"package": "sosrr", "ordinal": 31, "member": "mixmix.ASM", "member_sha256": "91b974ee16468757d9d3edb42b2c6579ef884aa78e357068241cb7c45cc8194d", "address": "0x6bdb8", "size": 8002, "references": 608, "status": "candidate", "dispatch_table": {"offset": 1, "size": 1024, "entries": 128, "overlay": true}},
+    {"package": "sos40", "ordinal": 30, "member": "mixxfer.asm", "member_sha256": "b8d59876c4e54e9f6544820d337e687c70f6c28aa4a836579445aa0e6cd89c9f", "address": "0x6dcfc", "size": 2410, "references": 32, "status": "candidate", "dispatch_table": {"offset": 1, "size": 1024, "entries": 32, "overlay": true}},
+    {"package": "sosrr", "ordinal": 30, "member": "mixxfer.ASM", "member_sha256": "9d559ee4aaa6544e74013f356127e1937507ddcf37d320bf6345a61a923071b7", "address": "0x6dcfc", "size": 2410, "references": 32, "status": "candidate", "dispatch_table": {"offset": 1, "size": 1024, "entries": 32}},
     {"package": "crt", "ordinal": 30, "member": "io386", "member_sha256": "70cb93ecb3ddba255ac26323ecec7d4396f24ef964a09e95e5878d3fbabf3b59", "address": "0x6e666", "size": 49, "references": 1, "status": "candidate"},
     {"package": "crt", "ordinal": 208, "member": "xmsg", "member_sha256": "6cd2db10758e394cdde518a7818291f46437dd7b773060e947c91b9b50fcbbb7", "address": "0x6e697", "size": 34, "references": 3, "status": "candidate"},
     {"package": "crt", "ordinal": 354, "member": "setenvp", "member_sha256": "6ef0aa62ab28bd9e43342ff5dbdb858858d81f8b0b5024f1852a780d9968d6fc", "address": "0x6e6b9", "size": 212, "references": 11, "status": "candidate"},
@@ -297,15 +300,22 @@
     {"package": "graphics", "ordinal": 132, "member": "imagesizr", "member_sha256": "5dc91a30efb3ec098ff2c29be09b3719408ca5178909668bfdb9eb751b601a05", "address": "0x71acb", "size": 187, "references": 10, "status": "candidate"},
     {"package": "graphics", "ordinal": 68, "member": "seginitr", "member_sha256": "a74291461fd36e28c53475c3265c1108fa4bdc4c95ec88ddf52e9965bbd7bbe5", "address": "0x71b8c", "size": 151, "references": 16, "status": "candidate"},
     {"package": "graphics", "ordinal": 124, "member": "l1liner", "member_sha256": "0de00cad7521003d4a86a99ce7d418dfa125a03ddd609ddb9ad19110578ccc54", "address": "0x71c23", "size": 417, "references": 16, "status": "candidate"},
+    {"package": "graphics", "ordinal": 65, "member": "cgautils", "member_sha256": "a1d1d8f75cb2004ce8607014da7ce2104b536b8ad36a0f6178c8ce33f47383a9", "address": "0x71dc4", "size": 882, "references": 23, "status": "candidate"},
     {"package": "graphics", "ordinal": 51, "member": "setmoder", "member_sha256": "e9b238d0037c0d44c9642b0b9160baa5d54fb54b21d53bab226fb74c35e5c641", "address": "0x72136", "size": 193, "references": 7, "status": "candidate", "companions": [{"name": "_DATA", "size": 74, "status": "bytes_equal", "object": 2, "offset": "0x1995c"}]},
+    {"package": "graphics", "ordinal": 60, "member": "hgcutils", "member_sha256": "ff7ad00da59846c52d6e74707fe4fc542d36cd4c80b5a93b84ad337da92d04e2", "address": "0x721f7", "size": 36, "references": 0, "status": "candidate"},
+    {"package": "graphics", "ordinal": 63, "member": "egautils", "member_sha256": "311ed8a775662a711e0983310832ed55a86e7098ba4478149834d9f3f3f9e49c", "address": "0x7221b", "size": 1353, "references": 7, "status": "candidate"},
+    {"package": "graphics", "ordinal": 58, "member": "vgautils", "member_sha256": "5453dee6d7d3a0ac8e25ffc0ed6a08a3249121156c1f0cf1d0c853a89f5049ff", "address": "0x72764", "size": 262, "references": 12, "status": "candidate"},
+    {"package": "graphics", "ordinal": 59, "member": "svgautil", "member_sha256": "c2d6a67a1582c0eec33762963a009c4bd956402c7edb9882462272b502184bbd", "address": "0x7286a", "size": 1107, "references": 68, "status": "candidate"},
     {"package": "graphics", "ordinal": 62, "member": "fast256r", "member_sha256": "ca380f84ebe0c39d153e800d88914ac6899b893f11e77b923de1e2de37ad5e4f", "address": "0x72cbd", "size": 533, "references": 10, "status": "candidate"},
     {"package": "graphics", "ordinal": 50, "member": "svgainfor", "member_sha256": "97307bd5bf6705fc8c878db0ea5b0a6127ff88790af195df1e62e4531c9520a9", "address": "0x72ed2", "size": 920, "references": 20, "status": "candidate", "companions": [{"name": "CONST", "size": 27, "status": "bytes_equal", "object": 2, "offset": "0x1efc"}]},
     {"package": "graphics", "ordinal": 92, "member": "windfuncr", "member_sha256": "364616b4f86f1847eb147fa8b74888d90a51b8f0c4cc41fb15abe18d4ce8114a", "address": "0x7326a", "size": 858, "references": 94, "status": "candidate", "companions": [{"name": "_BSS", "size": 16, "status": "virtual_reservation", "object": 2, "offset": "0x2892e0"}]},
     {"package": "graphics", "ordinal": 71, "member": "l1fillr", "member_sha256": "7bc4525c9fdcaa5b103848c1d975249f86d05b6b09733bef7b9bce9aac8d130f", "address": "0x735c4", "size": 251, "references": 17, "status": "candidate"},
     {"package": "graphics", "ordinal": 130, "member": "l1clipr", "member_sha256": "ece41c8479e844b304a79387879995edc118c562479258e297b1bdbbe802e4cc", "address": "0x736bf", "size": 713, "references": 27, "status": "candidate"},
     {"package": "graphics", "ordinal": 73, "member": "l0drwlinr", "member_sha256": "479e0d93b3fce7154fc2b472936a8cecf67fc723848fbec657f2a84142965322", "address": "0x73988", "size": 448, "references": 2, "status": "candidate"},
+    {"package": "graphics", "ordinal": 75, "member": "bit", "member_sha256": "d6e8e3f2dc4cbc5b226e65bf3121caf683944808c872f3012fec4ef49c24da04", "address": "0x73b48", "size": 386, "references": 23, "status": "candidate", "companions": [{"name": "_DATA", "size": 8, "status": "needs_binding", "object": 2, "offset": "0x199ac"}]},
     {"package": "crt", "ordinal": 45, "member": "fdfs386", "member_sha256": "294ab28d4742dc141b47f234e4d8342d2e271cfd72e001c4e4e25b5354e4f8b0", "address": "0x73cca", "size": 76, "references": 0, "status": "candidate"},
     {"package": "graphics", "ordinal": 6, "member": "fdfs386", "member_sha256": "984c988e0b066e8dfd14bfb7a6976fe1979faea49cf0ad4deb634113ea64e86f", "address": "0x73cca", "size": 76, "references": 0, "status": "candidate"},
+    {"package": "graphics", "ordinal": 47, "member": "grmath", "member_sha256": "66768aa655832bb3552e4dfcf33116480d73e44b697224baba1c2e0868da4f39", "address": "0x73d16", "size": 430, "references": 7, "status": "candidate"},
     {"package": "crt", "ordinal": 51, "member": "fsi386", "member_sha256": "212182b17ca87f954559c368011a53f3aa7be3fba35adbe014793318b66cbc58", "address": "0x73ec4", "size": 132, "references": 0, "status": "candidate"},
     {"package": "graphics", "ordinal": 3, "member": "fsi386", "member_sha256": "3a8b88a4315391a2c27e123cbaf47145aed7764a246ed886207f17ab5950a279", "address": "0x73ec4", "size": 132, "references": 0, "status": "candidate"},
     {"package": "crt", "ordinal": 54, "member": "ifs386", "member_sha256": "8eece6bd44a1f996ae7554bbfed92ea2884933a91b3fd8124d2545852e4e5883", "address": "0x73f48", "size": 60, "references": 0, "status": "candidate"},

@@ -663,6 +663,24 @@ The trial links the members consecutively. The demo has four bytes
 between them for two lock-range markers and alignment. The full image
 still needs its surrounding modules and historical link layout.
 
+To test the spacing independently, set `$sos` to an authorized local copy
+of either [pinned SOSW1CR.LIB](../../docs/BINARY-DEPENDENCIES.md#reproducing-the-library-survey).
+Use matching-decomp 2.5.212 or newer for this optional comparison.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target pcm -SosLibrary $sos
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target pcm -SosLibrary $sos
+python experiments/conventional/check_pcm.py $a $rekit --repeat $b --controls work/restoration-build --reference work/reference.exe
+```
+
+The `pcmpair` target builds the same source executable and a separate
+`pcmsos.exe`. [WLINK](pcmsos.rsp) resolves the host's table names and
+six state aliases against the original archive. The verifier checks the
+selected members, all eight aliases and the original lock markers. It
+then locates the two restored C objects inside the vendor executable
+and compares all 640 relocation sites and targets. Neither the source
+target nor the exact build needs an SOS archive.
+
 ## Linked board and sequence initializers
 
 `defaults` compiles two complete C files under `/4r /s /or /bt=dos`.

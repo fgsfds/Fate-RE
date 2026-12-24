@@ -155,7 +155,7 @@ runtime/call_float_formatter rtfmtfp
 runtime/probe_executable rtexepr /4r /s /or /os /bt=dos
 runtime/prepare_spawn rtprep /4r /s /or /os /bt=dos
 runtime/build_command_tail rtdostl /4r /s /or /os /bt=dos
-runtime/stack_available rtstack
+runtime/stack_available rtstack /4r /s /bt=dos
 runtime/c_runtime_main rtcmain
 runtime/format_sprintf fmtsp
 runtime/parse_format_flags fmtflags /4r /s /or /os /bt=dos

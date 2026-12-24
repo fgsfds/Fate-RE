@@ -1,7 +1,7 @@
 """Pinned optional Watcom library members, with existing C owners preserved."""
 import json
 from pathlib import Path
-from historical_crt import bind_pinned_members, selected_ranges, RAW_BIAS
+from historical_crt import bind_pinned_members, bound_member_images, selected_ranges, RAW_BIAS
 
 PACKAGES = {
     'emu387': ('Watcom DOS EMU387.LIB', '5b150d1cdca625eb27747b7ac182e36f5a66571e4441ccc19caccc6fbf773b5c'),
@@ -22,17 +22,22 @@ def bind_members(kind, library):
     return bind_pinned_members(library, PACKAGES[kind][1], inventory(kind))
 
 
-def default_code():
-    """Yield independently rebound bytes and member identities for the default link."""
+def bundled_members():
+    """Yield rebound CODE for comparison, including ranges supplied by source."""
     directory = Path(__file__).parent / 'inputs/watcom/lib386/dos'
     for kind, filename in (('graphics105', 'GRAPH.LIB'), ('clib105', 'CLIB3R.LIB'), ('emu387', 'EMU387.LIB')):
-        rows = inventory(kind)
-        parts = bind_pinned_members((directory / filename).read_bytes(), PACKAGES[kind][1], rows)
-        expected = ((r, offset, size) for r in rows for offset, size in selected_ranges(r))
-        for (raw, data), (row, offset, size) in zip(parts, expected, strict=True):
-            if raw != row['address'] + RAW_BIAS + offset or len(data) != size:
-                raise ValueError('Unexpected library member extent: ' + row['name'])
-            yield raw, data, kind, row['name']
+        archive = (directory / filename).read_bytes()
+        for row, code in bound_member_images(archive, PACKAGES[kind][1], inventory(kind)):
+            yield kind, row, code
+
+
+def default_code(members=None):
+    """Only the selected slices are dependencies of the default build."""
+    if members is None:
+        members = bundled_members()
+    for kind, row, code in members:
+        for offset, size in selected_ranges(row):
+            yield row['address'] + RAW_BIAS + offset, code[offset:offset + size], kind, row['name']
 
 
 def report(kind):

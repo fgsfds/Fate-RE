@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)][string]$Watcom,
     [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
-    [ValidateNotNullOrEmpty()][string]$Watcom100a
+    [ValidateNotNullOrEmpty()][string]$Watcom100a,
+    [ValidateNotNullOrEmpty()][string]$SosLibrary
 )
 # Stage an isolated DOS filesystem. WMAKE owns compilation, archiving and linking.
 $ErrorActionPreference = 'Stop'
@@ -13,6 +14,9 @@ $unit = switch ($Target) {
     'movement' { 'moveunit' }
 }
 $archiveOnly = $unit -or $Target -eq 'gamecore'
+if ($SosLibrary -and $Target -ne 'pcm') {
+    throw 'Only the PCM comparison accepts -SosLibrary.'
+}
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
@@ -373,6 +377,15 @@ if ($Target -eq 'pcm') {
         'experiments/conventional/pcmhost.c' = 'pcmhost.c'
         'experiments/conventional/pcm.rsp' = 'pcm.rsp'
     }
+    if ($SosLibrary) {
+        $hash = (Get-FileHash -LiteralPath $SosLibrary -Algorithm SHA256).Hash
+        if ($hash -notin '284d392503609b21753b74c78d0ca5cee6ecf14694d55a8e9f0c239c5d164aa3',
+                        '9b6aa90d6e3eee26678bf10c2403ac42ed54aab3a401f60aefaf8427c151b161') {
+            throw 'Unrecognized SOSW1CR.LIB for the optional mixer comparison.'
+        }
+        Copy-PinnedInput $SosLibrary 'sosw1cr.lib' $hash
+        $sources['experiments/conventional/pcmsos.rsp'] = 'pcmsos.rsp'
+    }
 }
 if ($Target -in 'gamecore', 'startup') {
     $sources = @{
@@ -626,11 +639,12 @@ if ($isolated) {
     }
 }
 $dosPath = if ($legacyLink) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
+$makeTarget = if ($SosLibrary) { 'pcmpair' } else { $Target }
 @"
 @echo off
 set WATCOM=C:
 set PATH=$dosPath
-wmake $Target > build.log
+wmake $makeTarget > build.log
 if errorlevel 1 goto end
 echo PASS > done.txt
 :end
@@ -720,6 +734,7 @@ $required = switch ($Target) {
                 'hit100.obj', 'inside.obj', 'clipline.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
+if ($SosLibrary) { $required += 'pcmsos.exe', 'pcmsos.map' }
 foreach ($name in $required) {
     if (!(Get-Item -LiteralPath (Join-Path $stage $name)).Length) { throw "Empty build output $name" }
 }

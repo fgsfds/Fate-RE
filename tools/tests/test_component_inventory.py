@@ -29,6 +29,43 @@ class ComponentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.mark_library_code([dict(first, implementation=kind), second.copy()], image, [selection])
 
+    def test_complete_member_checks_source_ranges_without_taking_ownership(self):
+        from historical_vendor import default_code
+        raw, address = audit.CODE, 0x10000
+        code = b'\x20\0\0\0\x44\0\0\0\xc3'
+        image = bytes(raw) + code
+        pointers = {address: 0x10020, address + 4: 0x80044}
+        fixups = [dict(site=0, object=1, offset=0x20, relative=False),
+                  dict(site=4, object=2, offset=0x44, relative=False)]
+        member = dict(name='test', address=address, size=len(code), slices=[[0, 4]], fixups=fixups)
+        members = [('lib', member, code)]
+        first = dict(raw_offset=hex(raw), region='CODE', bytes=4, component='unidentified',
+                     implementation='standalone assembly', source='fallback.asm')
+        rows = [first, dict(first, raw_offset=hex(raw+4), implementation='compiler instructions',
+                            source='src.c'),
+                dict(first, raw_offset=hex(raw+8), bytes=1, implementation='inline assembly',
+                     source='src.c')]
+        self.assertEqual(audit.mark_library_code(rows, image, default_code(members)), {'lib': 4})
+        before = [r.copy() for r in rows]
+        counts = audit.match_library_members(rows, image, pointers, members)['lib']
+        self.assertEqual((counts['members'], counts['code_bytes'], counts['fields'], counts['le_sites']),
+                         (1, 9, 2, 2))
+        self.assertEqual(counts['implementations']['compiler instructions'], 4)
+        self.assertEqual(rows, [dict(r, library_match=dict(package='lib', member='test')) for r in before])
+        self.assertEqual(audit.next_step(rows[0]), 'retain verified dependency')
+        self.assertEqual(audit.next_step(rows[2]), 'qualify historical library')
+        for invalid in ({address: 0x10020}, {**pointers, address: 0x80020},
+                        {**pointers, address+4: 0x10044}, {**pointers, address+4: 0x80045},
+                        {**pointers, address+8: 0x80044}, {**pointers, address-1: 0x10020}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                audit.match_library_members([r.copy() for r in before], image, invalid, members)
+        with self.assertRaisesRegex(ValueError, 'CODE differs'):
+            audit.match_library_members(before, image[:-1] + b'X', pointers, members)
+        for bad in (rows, before[:-1], [*before[:-1], dict(before[-1], bytes=2)],
+                    [dict(before[0], library_member='other'), *before[1:]]):
+            with self.assertRaises(ValueError):
+                audit.match_library_members([r.copy() for r in bad], image, pointers, members)
+
     def test_partition_refuses_same_size_different_coverage(self):
         audit.check_cover([dict(raw_offset=0, bytes=2), dict(raw_offset='0x2', bytes=1)], 0, 3)
         for bad in (1, 3):
@@ -81,3 +118,20 @@ class ComponentTests(unittest.TestCase):
                              if lo < audit.DATA and rows[0][1].startswith('Build ')), 132731)
         self.assertEqual(sum(hi - lo for (lo, hi), rows in claims.items()
                              if lo >= audit.DATA and rows[0][1].startswith('Build ')), 2688)
+
+    def test_mixer_candidates_cover_whole_members_once(self):
+        evidence = audit.read(audit.HISTORY)
+        claims, _, _ = audit.candidate_ranges(evidence)
+        for address, size, count, fields in ((0x6bdb8, 8002, 128, 608), (0x6dcfc, 2410, 32, 32)):
+            raw = address + audit.CODE - 0x10000
+            owners = claims[raw, raw + size]
+            self.assertEqual({key.split('/')[0] for key, _, _ in owners}, {'sos40', 'sosrr'})
+            matches = [m for m in evidence['members'] if audit.number(m['address']) == address]
+            self.assertEqual(len(matches), 2)
+            for m in matches:
+                table = m['dispatch_table']
+                self.assertEqual((table['offset'], table['size'], table['entries']), (1, 1024, count))
+                self.assertEqual((m['size'], m['references']), (size, fields))
+                self.assertEqual(table.get('overlay', False), count == 128 or m['package'] == 'sos40')
+        self.assertEqual(sum(hi - lo for (lo, hi), owners in claims.items()
+                             if lo < audit.DATA and owners[0][1] == 'HMI audio'), 27296)

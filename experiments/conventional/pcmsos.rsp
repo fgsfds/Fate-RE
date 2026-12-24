@@ -1,0 +1,14 @@
+system dos4g
+name pcmsos.exe
+option verbose
+option map=pcmsos.map
+file pcmhost.obj
+library sosw1cr.lib
+alias _audio_input_dispatch=_hmiMIXERRoutines
+alias _audio_output_dispatch=_hmiXFERRoutines
+alias _pMixingBufferEnd=_pcm_mix_end
+alias _wMixingSampleEnd=_pcm_sample_end
+alias _wMixingSampleFraction=_pcm_fractional_step
+alias _wMixingSampleWhole=_pcm_source_step
+alias _wVolumeLeft=_pcm_left_gain
+alias _wVolumeRight=_pcm_right_gain

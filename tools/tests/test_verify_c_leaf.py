@@ -15,12 +15,28 @@ def fixture(fixup=bytes.fromhex('e4 00 14 01 01'), code=b'\x04\x00\x00\x00',
     blob += record(0x8c, bytes((len(external),)) + external + b'\x00')
     blob += record(0xa1, b'\x01' + bytes(4) + code)
     blob += record(0x91, b'\x00\x01' + bytes((len(name),)) + name + bytes(5))
-    # Use an explicit external target, not a segment target.
+    # The default selects segment 1. Target method 2 selects the external.
     blob += record(0x9d, fixup)
     return blob
 
 
 class CompiledLeaf(unittest.TestCase):
+    def test_record_digest_reuse_preserves_names_frames_and_sites(self):
+        from dataclasses import replace
+        import verify_c_leaf as leaf
+        _, _, externals, groups, fields = leaf.parsed_leaf_object(fixture(bytes.fromhex('e4 00 16 01 01')))
+        digest = leaf.parsed_record_digest
+        digest.cache_clear()
+        self.addCleanup(digest.cache_clear)
+        baseline = leaf.context_record_digest(leaf.context_records(externals, groups, fields))
+        for _ in range(2):
+            self.assertEqual(digest(externals, groups, fields), baseline)
+        self.assertEqual(digest.cache_info().hits, 1)
+        self.assertNotEqual(digest(externals[:-1] + ('other',), groups, fields), baseline)
+        self.assertNotEqual(digest(externals, groups | {99}, fields), baseline)
+        for change in (dict(offset=1), dict(relative=True), dict(displacement=4), dict(frame=(5, None))):
+            self.assertNotEqual(digest(externals, groups, (replace(fields[0], **change),)), baseline)
+
     def test_private_prefix_requires_first_public_at_pinned_offset(self):
         from verify_c_leaf import private_code_start
 

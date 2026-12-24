@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "5dd1e356ee9ed5af862562f4f45ab7659a5d89ddefcb611eba0593d0237cd4e6",
-  "report_sha256": "325c80e561b88a875ae353bbbf3064056572709ae7a04bbe446eb96371ace862",
+  "build_inventory_sha256": "d676069039bd57fc2255dd1455ec47eefbfbeedd83af195007f13104837e3c6d",
+  "report_sha256": "f99ea0ab3cc4a4cac2454f0327f1e586a8cfeb64f1b44c194d207569bd5bc52e",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373077,
+  "compiler_instructions": 373097,
   "compiler_tables_and_alignment": 5193,
-  "inline_assembly": 15418,
+  "inline_assembly": 15398,
   "standalone_assembly": 20951,
   "unattributed": 0,
   "measured_routines": 9256,
@@ -693,6 +693,11 @@
       "source": "src/engine/draw_ega_text.c",
       "evidence": "tools/data/watcom-ega-loop-transfer.json",
       "sha256": "642d6b52d33ad5948b858a4044a7dbcaa55053462aec6fbecf67948aeed897e4"
+    },
+    {
+      "source": "src/runtime/graphics_move_rows.c",
+      "evidence": "tools/data/watcom-row-stack-transfer.json",
+      "sha256": "8fc9a60edb0a43df554754b1da5aac56c4f6304c3808be91c61bee021b4ba23c"
     }
   ],
   "standalone_transfers": [
