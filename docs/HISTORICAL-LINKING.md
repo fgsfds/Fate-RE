@@ -13,12 +13,13 @@ Continue matching C when linking is blocked. Carry verified compiler or
 layout findings back into source work early.
 
 The [menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
-ties four pairs of names to their common symbols in source. Both WLINK
-versions place the twelve menu members without the three bytes of
-alignment in the demo. The next source experiment should let WCC386 see
-the marker and selection returns alongside their callers. Seven branches
-enter those epilogues. Keep the current 47 verified internal targets as
-controls while testing ordinary returns and compiler-generated alignment.
+now preserves the original three switch-table alignments and six jumps
+into the selection return. Both WCC386 versions generate them when the
+clock reset starts the unit and the dialogs stage BX before their other
+arguments. The tile cache still needs `menu_return_`. A plain C return
+chooses the nearer RET in the selection routine and shortens the branch
+by four bytes. Keep the marker's RET as the control. The frame and loop
+also return into the earlier small-text renderer outside this unit.
 
 - Prefer credible declarations, named fields, ordinary expressions, symbolic
   calls and relocatable OMF symbols. Preserve FIXUPP records. Check natural

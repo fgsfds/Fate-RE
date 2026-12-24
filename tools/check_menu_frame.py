@@ -4,6 +4,7 @@ from pathlib import Path
 from struct import pack, unpack
 
 from check_start_hook import image
+from bind_menus import BASE as UNIT
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from differential import Contract, Machine
 from le_fixups import read_le_fixups
@@ -120,7 +121,7 @@ def check(executable, obj):
         raise AssertionError('Menu frame mutation accepted')
 
     for offset in (0, SIZE - 8, SIZE - 5):
-        reject(mutate_code(obj, offset, original[offset] ^ 1))
+        reject(mutate_code(obj, ENTRY - UNIT + offset, original[offset] ^ 1))
     reject(mutate_external(obj, b'small_text_return_', b'small_text_returx_'))
     reject(obj, dict(OFFSETS, _save_slot_menu_rows=OFFSETS['_save_slot_menu_rows'] + 4))
     print(f'PASS: {SIZE} exact menu frame bytes, 8 LE targets, 6 calls and shared return, '

@@ -6,7 +6,8 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 from check_map_overlay_traversal import DS, STACK, engine, image
 from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from bind_menus import BASE as UNIT, bind, function_view
+from verify_c_leaf import verify_leaf_relocations
 from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
@@ -28,17 +29,19 @@ def signed(value, bits=32):
 def scaled(value, scale):
     return (signed(value) * signed(scale) >> 16) & 0xffffffff
 
-def check(memory, case, entry=ENTRY, body=None, visited=None):
+def check(memory, case, entry=ENTRY, group=None, visited=None):
     enabled, scale, tile = case
     cpu = engine(memory)
-    if body is not None:
-        cpu.mem_write(entry, body)
+    shared_return = RETURN + entry - ENTRY
+    if group is not None:
+        # Exercise the compiler's actual shared epilogue at both load bases.
+        cpu.mem_write(UNIT + entry - ENTRY, group)
     if visited is not None:
         def observe(guest, pc, size, context):
             if entry <= pc < entry + SIZE:
                 visited.add(pc - entry)
             else:
-                assert RETURN <= pc < RETURN + 7 or pc in {address for _, address in CALLS}
+                assert shared_return <= pc < shared_return + 7 or pc in {address for _, address in CALLS[:-1]}
         cpu.hook_add(UC_HOOK_CODE, observe)
     listener, sprite, sector, slot = 1, 13, 2, 3
     descriptor = DS + 0x180000
@@ -115,35 +118,34 @@ def check(memory, case, entry=ENTRY, body=None, visited=None):
 
 
 def verify(executable, blob):
-    def bind(origin, values):
-        return bind_leaf_details(blob, 'render_save_slot_preview_', values,
-                                 address=origin, functions=FUNCTION_ADDRESSES)
-
     memory = image(executable)
-    code, refs = bind(ENTRY, DATA_OFFSETS)
+    name = 'render_save_slot_preview_'
+    code, refs, local, _ = function_view(bind(blob), name)
+    assert not local
     raw = ENTRY + 0x25600
     assert len(code) == SIZE and code == executable[raw:raw + SIZE] and len(refs) == 51
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    addresses = {name: DS + value for name, value in DATA_OFFSETS.items()}
     original = memory[ENTRY:ENTRY + SIZE]
     assert memory[RETURN:RETURN + 7] == bytes.fromhex('5d 5f 5e 5a 59 5b c3')
     offsets = {pc for pc, _, _, _ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(original, 0)}
     assert len(offsets) == 127
-    relative = {i for offset, _ in CALLS for i in range(offset + 1, offset + 5)}
+    relative = {i for offset, _ in CALLS[:-1] for i in range(offset + 1, offset + 5)}
     for entry in (ENTRY, 0x340000):
-        body, fields = bind(entry, addresses)
+        group = bind(blob, loaded=True, base=UNIT + entry - ENTRY)
+        body, fields, _, _ = function_view(group, name)
+        assert group[0][RETURN-UNIT:RETURN-UNIT+7] == memory[RETURN:RETURN+7]
         assert fields == {k: DS + value for k, value in refs.items()}
         assert len(body) == SIZE
         assert all(x == y or i in relative for i, (x, y) in enumerate(zip(original, body)))
         for offset, target in CALLS:
             assert body[offset] == (0xe9 if target == RETURN else 0xe8)
             delta, = unpack('<i', body[offset + 1:offset + 5])
-            assert entry + offset + 5 + delta == target
+            assert entry + offset + 5 + delta == target + (entry - ENTRY if target == RETURN else 0)
         if entry == ENTRY:
             assert body == original
         visited = set()
         for case in CASES:
-            assert check(memory, case, entry, body, visited), (hex(entry), case)
+            assert check(memory, case, entry, group[0], visited), (hex(entry), case)
         assert visited == offsets, (offsets - visited, visited - offsets)
     for address, before, after in ((0x39a1b, 0x40, 0x41), (0x39c3a, 0x60, 0x61), (0x39b44, 0x07, 0x03)):
         assert memory[address] == before, (hex(address), memory[address])

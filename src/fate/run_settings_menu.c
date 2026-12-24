@@ -1,5 +1,9 @@
 #include "menucall.h"
 
+/* Stage the tile before the row table and title in these three dialogs. */
+extern short dialog_tile(int);
+#pragma aux dialog_tile = "" parm [ebx] value [bx] modify exact [eax edx ecx];
+
 extern MenuRecord *settings_entries[];
 extern unsigned settings_selection;
 extern const char settings_menu_title[];
@@ -29,7 +33,7 @@ save_settings:
 
 check_menu:
     while (running) {
-        short tile = keep_menu_tile(0x820);
+        short tile = dialog_tile(0x820);
         if (!(running = keep_menu_running(run_menu_loop(
                 &settings_selection, 5,
                 keep_menu_tile_after_arguments(tile, &settings_selection, 5, settings_menu_title),
@@ -88,7 +92,7 @@ save_options:
 
 check_menu:
     while (running) {
-        short tile = keep_menu_tile(0x820);
+        short tile = dialog_tile(0x820);
         if (!(running = keep_menu_running(run_menu_loop(
                 &options_selection, 6,
                 keep_menu_tile_after_arguments(tile, &options_selection, 6, options_menu_title),

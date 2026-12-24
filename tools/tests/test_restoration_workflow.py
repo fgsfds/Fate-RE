@@ -63,7 +63,10 @@ class Registrations(unittest.TestCase):
             for argument in entry.arguments:
                 if argument.endswith('.obj'):
                     self.assertIn(Path(argument).stem, entry.objects)
-        self.assertEqual([row.script for row in fixtures({'menuloop'})], ['check_run_menu_loop'])
+        menus = [row.script for row in fixtures({'menuunit'})]
+        self.assertEqual(len(menus), 9)
+        self.assertIn('check_run_menu_loop', menus)
+        self.assertIn('check_save_slot_preview', menus)
         self.assertEqual(fixtures({'krand'}), [])
 
     def test_switch_group_spans_partition_binder_extents(self):
@@ -75,8 +78,8 @@ class Registrations(unittest.TestCase):
 
     def test_context_is_bounded_and_finds_attempts(self):
         context = routine_context('run_menu_loop')
-        self.assertEqual(context['units'][0]['object'], 'menuloop.obj')
-        self.assertEqual(context['fixtures'], ['check_run_menu_loop'])
+        self.assertEqual(context['units'][0]['object'], 'menuunit.obj')
+        self.assertEqual(context['fixtures'], [row.script for row in fixtures({'menuunit'})])
         self.assertTrue(context['attempts']['lines'])
         self.assertLess(len(json.dumps(context)), 10000)
 
@@ -525,9 +528,9 @@ class StageLogging(unittest.TestCase):
         with TemporaryDirectory() as temporary, redirect_stdout(StringIO()):
             runner = StageRunner(Path(temporary), {})
             with patch.object(runner, 'call') as call:
-                self.assertEqual(run_fixtures(runner, Path('reference.exe'), {'menuloop'}, jobs=2),
-                                 ['check_run_menu_loop'])
-                self.assertEqual(call.call_count, 1)
+                self.assertEqual(run_fixtures(runner, Path('reference.exe'), {'menuunit'}, jobs=2),
+                                 [row.script for row in fixtures({'menuunit'})])
+                self.assertEqual(call.call_count, 9)
             with self.assertRaisesRegex(ValueError, 'between 1 and 8'):
                 run_fixtures(runner, Path('reference.exe'), jobs=0)
 

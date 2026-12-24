@@ -31,42 +31,34 @@ extern FrameInput weapon_input[];
 extern FrameSector sector[];
 
 extern void setviewtotile(short, long, long);
+#pragma aux setviewtotile modify exact [eax edx ebx ecx];
 extern void setviewback(void);
+#pragma aux setviewback modify exact [eax edx ebx ecx];
 extern void drawrooms(long, long, long, short, long, short);
+#pragma aux drawrooms modify exact [eax edx ebx ecx];
 extern void drawmasks(void);
+#pragma aux drawmasks modify exact [eax edx ebx ecx];
 extern void draw_weapon_overlay(long, int, int, int, int, int);
-
-/* The original jumps into update_menu_selection's six-pop return.
- * The compiler allocates two local slots for X and the horizon. */
-extern void restore_saved_registers(void);
-#pragma aux restore_saved_registers aborts modify exact [eax];
-extern void release_preview(void);
-#pragma aux release_preview = "add esp,8" modify exact [];
+#pragma aux draw_weapon_overlay modify exact [eax edx ebx ecx];
 
 extern long mulscale16(long, long);
 #pragma aux mulscale16 = "imul ebx" "shrd eax,edx,16" \
     parm nomemory [eax] [ebx] modify exact [eax edx];
 
-extern long presentation_width, presentation_height;
 extern unsigned char save_preview_lock;
 extern char save_preview_filename[];
 extern const char save_preview_format[];
 extern int preview_sprintf(char *destination, const char *format, ...);
 #pragma aux preview_sprintf "sprintf_" parm caller [] modify exact [eax edx];
-extern void rotatesprite(long, long, long, short, short, signed char, unsigned char,
-                         unsigned char, long, long, long, long);
-
-extern void *memset(void *, int, unsigned);
-#pragma aux memset modify exact [eax ebx edx];
-/* Return through the shared epilogue for the menu's five saved registers. */
-extern void menu_restore_without_ebp(void);
-#pragma aux menu_restore_without_ebp aborts modify exact [];
 
 /* The preview buffer test and the cache lock use separate registers. */
 extern unsigned long keep_preview_pixels(unsigned long);
 #pragma aux keep_preview_pixels = parm [edx] value [edx] modify exact [];
 extern unsigned long keep_preview_lock(unsigned long);
 #pragma aux keep_preview_lock = parm [esi] value [esi] modify exact [];
+
+void render_save_slot_preview(short);
+#pragma aux render_save_slot_preview modify exact [eax];
 
 void render_save_slot_preview(short slot)
 {
@@ -111,8 +103,7 @@ void render_save_slot_preview(short slot)
     save_slot_menu_rows[slot]->detail.preview.tile = 4094;
     save_slot_menu_rows[slot]->detail.preview.scale = 24576;
 done:
-    release_preview();
-    restore_saved_registers();
+    return;
 }
 
 void draw_save_slot_preview(void)
@@ -121,6 +112,9 @@ void draw_save_slot_preview(void)
         rotatesprite(14L << 16, 24L << 16, 28000, 512, 4094, 0, 0, 22,
                      0, 0, presentation_width - 1, presentation_height - 1);
 }
+
+void write_save_slot_preview(int);
+#pragma aux write_save_slot_preview modify exact [eax];
 
 void write_save_slot_preview(int slot)
 {
@@ -153,7 +147,7 @@ void read_save_slot_preview(int slot)
     if (!available) {
         available = keep_preview_lock(save_preview_lock);
         if (available != 255)
-            menu_restore_without_ebp();
+            return;
     }
 
     pixels = save_preview_pixels;
@@ -164,8 +158,7 @@ void read_save_slot_preview(int slot)
         if (!read(file, pixels, 320 * 200U))
             memset(pixels, 0, 320 * 200U);
         close(file);
-        menu_restore_without_ebp();
+        return;
     }
     memset(pixels, 0, 320 * 200U);
-    menu_restore_without_ebp();
 }

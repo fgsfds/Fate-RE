@@ -1,5 +1,6 @@
-extern long totalclock;
-extern unsigned long menu_animation_clock;
+extern int advance_menu_animation(void);
+#pragma aux advance_menu_animation modify exact [eax];
+extern volatile long totalclock;
 extern long menu_tile_frame, menu_color_frame;
 extern long dispatch_period(long);
 #pragma aux dispatch_period modify exact [eax];

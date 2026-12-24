@@ -5,7 +5,8 @@ from struct import pack, unpack
 
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from bind_menus import BASE as UNIT, bind, function_view
+from verify_c_leaf import verify_leaf_relocations
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
@@ -29,9 +30,12 @@ def exercise(body, shared_tail, rows, start, updates, *, origin=ADDRESS, row_cou
     engine = Uc(UC_ARCH_X86, UC_MODE_32)
     engine.mem_map(0, 0x400000)
     engine.mem_write(origin, bytes(body))
+    # The internal calls move with the menu translation unit.
+    delta = origin - ADDRESS
+    frame, update, preview = FRAME + delta, UPDATE + delta, PREVIEW + delta
     engine.mem_write(TAIL, bytes(shared_tail))
-    for target, instruction in ((RESET, b'\xc3'), (FRAME, b'\xc2\x04\x00'),
-                                (UPDATE, b'\xc3'), (PREVIEW, b'\xc3')):
+    for target, instruction in ((RESET, b'\xc3'), (frame, b'\xc2\x04\x00'),
+                                (update, b'\xc3'), (preview, b'\xc3')):
         engine.mem_write(target, instruction)
 
     def read_dword(address):
@@ -59,24 +63,24 @@ def exercise(body, shared_tail, rows, start, updates, *, origin=ADDRESS, row_cou
             assert unpack(f'<{row_count}I', cpu.mem_read(DATA_BASE + ACTIVE_ROWS, row_count * 4)) == entry_pointers
             events.append(('reset',))
             cpu.reg_write(UC_X86_REG_EAX, 0x11111111)
-        elif address == FRAME:
+        elif address == frame:
             selection, count, tile, title = (cpu.reg_read(reg) for reg in VOLATILE_ARGS)
             assert count == row_count and title == TITLE
             assert read_dword(cpu.reg_read(UC_X86_REG_ESP) + 4) == rows
             events.append(('frame', selection, tile))
             for reg in VOLATILE_ARGS:
                 cpu.reg_write(reg, 0x22222222)
-        elif address == UPDATE:
+        elif address == update:
             selection, state, preview_enabled = next(input_events)
             write_data(SELECTION, selection)
             write_data(STATE, state)
             cpu.mem_write(DATA_BASE + PREVIEW_ENABLED, bytes([preview_enabled]))
             cpu.reg_write(UC_X86_REG_EAX, 0x33333333)
-        elif address == PREVIEW:
+        elif address == preview:
             events.append(('preview', cpu.reg_read(UC_X86_REG_EAX)))
             cpu.reg_write(UC_X86_REG_EAX, 0x44444444)
 
-    for target in (RESET, FRAME, UPDATE, PREVIEW):
+    for target in (RESET, frame, update, preview):
         engine.hook_add(UC_HOOK_CODE, hook, begin=target, end=target)
 
     incoming = dict(zip(SAVED_REGS, (0x9abc0001, 0x9abc0002, 0x9abc0003)))
@@ -102,16 +106,16 @@ def main():
 
     executable = args.executable.read_bytes()
     obj = args.object.read_bytes()
-    unrelocated, refs = bind_leaf_details(
-        obj, 'run_menu_loop_', DATA_OFFSETS, address=ADDRESS, functions=FUNCTION_ADDRESSES)
+    unrelocated, refs, local, _ = function_view(bind(obj), 'run_menu_loop_')
+    assert not local
     verify_leaf_relocations(unrelocated, refs, read_le_fixups(executable)['pointers'], ADDRESS)
     assert len(unrelocated) == SIZE and len(refs) == 19
     assert unrelocated == executable[0x25600 + ADDRESS:0x25600 + ADDRESS + SIZE]
     linked = image(executable)
-    data = {name: DATA_BASE + offset for name, offset in DATA_OFFSETS.items()}
     placements = [(ADDRESS, bytes(linked[ADDRESS:ADDRESS + SIZE]))]
     for origin in (ADDRESS, 0x350000):
-        compiled, _ = bind_leaf_details(obj, 'run_menu_loop_', data, address=origin, functions=FUNCTION_ADDRESSES)
+        group = bind(obj, loaded=True, base=UNIT + origin - ADDRESS)
+        compiled = function_view(group, 'run_menu_loop_')[0]
         if origin == ADDRESS:
             assert compiled == placements[0][1]
         placements.append((origin, compiled))

@@ -116,6 +116,7 @@ $sources = @{
 }
 if ($Target -eq 'menus') {
     $sources = @{
+        'src/fate/menus.c' = 'menuunit.c'
         'src/fate/advance_menu_animation.c' = 'menuanim.c'
         'src/fate/draw_menu_selection_marker.c' = 'mkrdraw.c'
         'src/fate/update_menu_selection.c' = 'menusel.c'

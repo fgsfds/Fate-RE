@@ -66,13 +66,11 @@ def switch_groups():
                                      (32, None, 'melee_trigger_', None, 17)], (16, 9, 11)),
         ('crushini', 'bind_crush_init_group', [(0, 60, None, table, 15),
                                              (60, None, 'init_crush_bank_', None, 19)], (18, 16, 4)),
-        ('mainmenu', 'bind_main_menu', [(0, 32, None, table, 8),
-                                        (32, None, 'dispatch_main_menu_', None, 30)], (29, 9, 18)),
+        ('menuunit', 'bind_menus', None, (278, 22, 105)),
         ('diffmenu', 'bind_difficulty_group', [(0, 16, None, table, 4),
                                               (16, None, 'run_difficulty_menu_', None, 8)], (7, 5, 1)),
         ('helpmenu', 'bind_help_menu_group', [(0, 16, None, table, 4),
                                              (16, None, 'run_help_menu_', None, 5)], (4, 5, 4)),
-        ('setmenu', 'bind_settings_menu', None, (16, 13, 9)),
         ('audmenu', 'bind_audio_menu', [(0, 20, None, table, 5),
                                        (20, None, 'run_audio_menu_', None, 17)], (16, 6, 9)),
         ('initnet', 'bind_network_init', [
@@ -105,11 +103,7 @@ def switch_groups():
     for name, module_name, parts, counts in specs:
         module = import_module(module_name)
         if parts is None:
-            parts = [(0, 20, None, table, 5),
-                     (20, module.SETTINGS_END, 'run_settings_menu_', None, 6),
-                     (module.SETTINGS_END, module.OPTIONS_TABLE, None, 'compiler alignment', 0),
-                     (module.OPTIONS_TABLE, module.OPTIONS_ENTRY, None, table, 6),
-                     (module.OPTIONS_ENTRY, module.SIZE, 'run_options_menu_', None, 12)]
+            parts = list(module.PARTS)
         # Function ends are defined by the binder, not duplicated here.
         parts[-1] = (parts[-1][0], module.SIZE, *parts[-1][2:])
         rows[name + '.obj'] = (module.bind, module.BASE, module.SIZE, parts, counts)

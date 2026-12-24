@@ -153,10 +153,12 @@ class GuardedPartialInline(unittest.TestCase):
 class WholeEditorAttribution(unittest.TestCase):
     def test_editor_has_one_full_public(self):
         from report_watcom_markers import PARTIAL_INLINE_CONTEXTS
-        from verify_c_leaf import LEAVES
+        from restoration_registry import switch_groups
 
         name = 'edit_save_slot_name_'
-        self.assertEqual(LEAVES[name], (0x5ee90, 370))
+        _, base, _, parts, _ = switch_groups()['menuunit.obj']
+        row, = (row for row in parts if row[2] == name)
+        self.assertEqual((base + 0x25600 + row[0], row[1] - row[0]), (0x5ee90, 370))
         self.assertNotIn(name, PARTIAL_INLINE_CONTEXTS)
         self.assertNotIn(name, LEAF_CODE_SLICES)
         whole = (370, 0, [], [], 0)

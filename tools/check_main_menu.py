@@ -6,7 +6,8 @@ import json
 import struct
 from pathlib import Path
 
-from bind_main_menu import BASE, DATA as D, ENTRY, FUNCTIONS, SIZE, bind
+from bind_main_menu import BASE, DATA as D, ENTRY, FUNCTIONS, SIZE
+from bind_menus import bind, function_view
 from check_start_hook import DS, image
 from fixture_guest import FixtureGuest
 from le_fixups import read_le_fixups
@@ -138,10 +139,10 @@ def cases():
 def bind_fixture(exe_bytes, object_bytes):
     if hashlib.sha256(exe_bytes).hexdigest() != PINNED_SHA256:
         raise ValueError('Unsupported pinned FATE.EXE hash')
-    code, data, refs, calls = bind(object_bytes)
+    code, data, refs, calls = function_view(bind(object_bytes), 'dispatch_main_menu_')
     pointers = read_le_fixups(exe_bytes)['pointers']
     verify_leaf_relocations(code, data | refs, pointers, BASE, code_bindings=refs)
-    group, _, _, loaded_calls = bind(object_bytes, loaded=True)
+    group, _, _, loaded_calls = function_view(bind(object_bytes, loaded=True), 'dispatch_main_menu_')
     memory = image(exe_bytes)
     if group != memory[BASE:BASE + SIZE] or calls != loaded_calls:
         raise ValueError('Complete main menu differs from the loaded demo')
@@ -175,13 +176,13 @@ def negative_controls(memory, group):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--exe', required=True, help='Pinned source-built FATE.EXE')
-    parser.add_argument('--build', required=True, help='mainmenu.obj or its build directory')
+    parser.add_argument('--build', required=True, help='menuunit.obj or its build directory')
     parser.add_argument('--output', required=True, help='JSON report destination')
     args = parser.parse_args()
     exe_bytes = Path(args.exe).read_bytes()
     object_path = Path(args.build)
     if object_path.is_dir():
-        object_path /= 'mainmenu.obj'
+        object_path /= 'menuunit.obj'
     obj = object_path.read_bytes()
     memory, group, le_sites = bind_fixture(exe_bytes, obj)
     negative_controls(memory, group)

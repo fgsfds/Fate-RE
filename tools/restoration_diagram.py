@@ -23,7 +23,7 @@ LINKED = (
     ('Room and sprite renderer', 49719 - 225 - 1192 + 236 + 184 + 235, 2980 - 56 + 2 + 5 + 2),
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 7569, 261),
-    ('Menus and save slots', 4731, 299),
+    ('Menus and save slots', 4745, 300),
 )
 ARCHIVED = (
     ('Color lookup', 968),
@@ -153,8 +153,8 @@ def trial_details(total):
         'slope modules, `inside` and `clipinsideboxline`. Its new library members',
         'are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses',
         'interpolation, input, palette and four loose objects. The menu trial',
-        'omits three alignment bytes and uses temporary targets for seven',
-        'branches into shared return paths. The counts',
+        'preserves switch alignment and six shared exits. The cache still uses',
+        'a temporary target for the marker return. The counts',
         'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
         'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',

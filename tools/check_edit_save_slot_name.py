@@ -5,7 +5,7 @@ from struct import pack, unpack
 
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from bind_melee_group import bind_switch_group
+from bind_menus import BASE as UNIT, bind, function_view
 from verify_c_leaf import verify_leaf_relocations
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
@@ -40,6 +40,7 @@ SAVED = {
 
 
 def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
+    draw = DRAW + entry - ENTRY
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(entry, body)
@@ -82,7 +83,7 @@ def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
         elif address == RESET:
             assert not editing
             events.append(('reset',))
-        elif address == DRAW:
+        elif address == draw:
             assert editing == 1
             assert (eax, edx, ebx, ecx) == (SLOT, 10, 0xfffffffe, TITLE)
             assert unpack('<I', machine.mem_read(esp + 4, 4))[0] == DATA['_save_slot_menu_rows']
@@ -96,8 +97,9 @@ def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
             assert 1 <= eax <= 255
             machine.reg_write(UC_X86_REG_EAX, bytes([eax]).upper()[0])
 
-    for address in FUNCTIONS.values():
-        cpu.mem_write(address, b'\xc2\x04\x00' if address == DRAW else b'\xc3')
+    for target in FUNCTIONS.values():
+        address = draw if target == DRAW else target
+        cpu.mem_write(address, b'\xc2\x04\x00' if address == draw else b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, hook, begin=address, end=address)
     cpu.mem_write(DATA['_save_slot_menu_rows'] + 4 * SLOT, pack('<I', ROW))
     cpu.mem_write(ROW + 3, pack('<I', TEXT))
@@ -151,10 +153,10 @@ def expected(keys, original_name=ORIGINAL_NAME):
 
 
 def bind_editor(obj, *, base=ENTRY, loaded=False, offsets=OFFSETS):
-    body, refs, local, calls = bind_switch_group(
-        obj, base=base, loaded=loaded, symbol='edit_save_slot_name_', prefix_size=0,
-        data_targets=offsets, call_targets=FUNCTIONS)
-    expected_calls = [COPY, COPY, TRIM, FILL, FORMAT, RESET, DRAW, INPUT, COPY, FORMAT, UPPER, FORMAT]
+    delta = base - ENTRY
+    group = bind(obj, base=UNIT + delta, loaded=loaded, offsets=offsets)
+    body, refs, local, calls = function_view(group, 'edit_save_slot_name_')
+    expected_calls = [COPY, COPY, TRIM, FILL, FORMAT, RESET, DRAW + delta, INPUT, COPY, FORMAT, UPPER, FORMAT]
     if local or len(refs) != 17 or [calls[site] for site in sorted(calls)] != expected_calls:
         raise ValueError('Editor references or calls differ')
     return body, refs
@@ -200,9 +202,11 @@ def check(executable, obj):
 
     # Check the prologue, length clamp, former refresh boundary and return.
     for offset in (0, 0x13a, 0x142, SIZE - 1):
-        reject(mutate_code(obj, offset, original[offset] ^ 1), 'Editor bytes differ')
+        reject(mutate_code(obj, ENTRY - UNIT + offset, original[offset] ^ 1), 'Editor bytes differ')
     for name, other in ((b'strcpy_', b'strcat_'), (b'toupper_', b'tolower_')):
-        reject(mutate_external(obj, name, other), 'Unbound switch-group call')
+        # Both substitutes exist in the wider program. Check the exact call
+        # sequence even when the symbol resolves successfully.
+        reject(mutate_external(obj, name, other), 'Editor references or calls differ')
     wrong = dict(OFFSETS)
     wrong['_save_slot_name_format'] += 1
     reject(obj, 'Original LE relocation sites or targets differ', wrong)

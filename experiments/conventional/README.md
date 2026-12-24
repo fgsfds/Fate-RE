@@ -848,16 +848,16 @@ earlier trials, leaving 7,569 new CODE bytes and 261 new LE sites.
 
 ## Linked menus and save slots
 
-The `menus` target builds twelve whole C objects with WCC386. The two
-menu dispatch tables in `setmenu` and the confirmation routine in `cfmact`
-need `/4r /s /bt=dos`. The other members also use `/or`. WLIB reads
-[menus.lst](menus.lst) in reverse physical order. WLINK reads
-[menus.rsp](menus.rsp) and selects 57 CLIB3R members. The [harness](menuhost.c)
-supplies temporary storage, callbacks and return targets. **Never run this image.**
+WCC386 builds [the menu unit](../../src/fate/menus.c) in one pass with
+`/4r /s /or /bt=dos`. WLIB archives it with [menus.lst](menus.lst).
+WLINK reads [menus.rsp](menus.rsp) and selects 57 CLIB3R members. The
+[harness](menuhost.c) supplies storage, callbacks and two return labels.
+**Never run this image.**
 
-Use matching-decomp 2.5.206 or newer. Add `-Watcom100a work/historical-kit`
-to both builds for the older compiler, linker and CRT. Only the verifier
-uses the demo and the loose exact-build objects.
+Use matching-decomp 2.5.208 or newer and a Python environment with
+Capstone for verification. Add `-Watcom100a work/historical-kit` to
+both builds for the older compiler, linker and CRT. Only the verifier
+uses the demo and the loose exact-build object.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target menus
@@ -865,23 +865,24 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target menus
 python experiments/conventional/check_menus.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
 ```
 
-Both links place 4,731 bytes at `[0x10010, 0x1128b)` with 17 publics,
-299 absolute fields and 111 relative branches. The [verifier](check_menus.py)
-checks 141 distinct external names against their mapped providers.
-All 22 internal pointers and 25 branches reach the expected member and
-offset. Seven other branches enter the marker and selection epilogues
-in the demo. These still use four distinct temporary targets here.
-The demo also has two alignment bytes before the settings table and one
-before the main menu table. WLINK packs the members without those bytes.
+Both links place 4,745 bytes at `[0x10010, 0x11299)` with 18 publics,
+300 absolute fields and 105 relative fields. The [verifier](check_menus.py)
+checks all 138 external names, 22 internal pointers and 26 internal calls.
+WCC386 supplies the switch alignment and six more direct jumps into
+`update_menu_selection`. The main menu enters at `MOV EAX,ESI`. The
+preview and save menus enter at the following register restores.
+One cache branch still needs a temporary target in place of the marker's
+last RET. Two more branches lead to the small-text renderer outside this
+unit. Only these return labels remain in the harness.
 
 | Compiler and linker | Unique LE sites in trial image | Repeat executable SHA-256 |
 | --- | ---: | --- |
-| 10.5 | 465 | `6a383a37bb285458b77a8ca448fcac712355e9fc0139380079dd98b997a1c2bd` |
-| 10.0a and 10.0 | 464 | `aec6a22da41119ed0bbaaa6aa8db684645d77693113a4afc882e99ed3f5f10fd` |
+| 10.5 | 466 | `0915080510f5c3ea3b79af28dec1af312e82f4f7d018f2c0a83d5cdfaef6a7db` |
+| 10.0a and 10.0 | 465 | `cd18ad62dcc9ba4b189d033be225a9e34096b7fe318b17fb3d971c2b30f31911` |
 
-No field crosses a page in either image. Each pair of clean stages gave
-identical objects and executable bytes. The library differed only in the
-twelve member timestamps. The older link matches the first 10,832 demo bytes.
+No field crosses a page. Each pair of clean stages gave identical
+objects and executable bytes. Only the WLIB member timestamp changed.
+The older link also matches the first 10,832 demo bytes.
 
 ## Recounting the linked ranges
 

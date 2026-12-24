@@ -274,10 +274,11 @@ def decode(blob, symbol, marked, tables=()):
     if not raw or raw[-1].address + raw[-1].size != len(body):
         raise ValueError(f'Could not decode complete routine {symbol}')
 
+    external_tail = False
     if table_stop < stop:
         # Watcom inserts NOP or MOV EAX,EAX alignment before the next table.
-        # Skip only these decoded terminal alignment bytes after a RET and
-        # its optional closing marker. The inventory still checks base size.
+        # Only discard these instructions after a checked transfer.
+        # The inventory still checks the full extent and alignment bytes.
         padding = 0
         while raw and bytes(raw[-1].bytes) in (b'\x90', b'\x8b\xc0'):
             padding += raw[-1].size
@@ -290,7 +291,11 @@ def decode(blob, symbol, marked, tables=()):
                   and direct_branch(raw[-1]) and 0 <= start + raw[-1].operands[0].imm - (1 << 32) < start
                   and any(t.target_frame and t.segment == segment and t.offset == table_stop
                           for t in tables))
-        if len(raw) < -end or padding > 3 or (raw[end].mnemonic not in ('ret', 'retf') and not shared):
+        # A shared epilogue outside the unit can also precede padding.
+        # Require its operand to be a complete external FIXUPP below.
+        external_tail = bool(raw and end == -1 and bytes(raw[-1].bytes) == b'\xe9' + bytes(4))
+        if (len(raw) < -end or padding > 3 or
+                (raw[end].mnemonic not in ('ret', 'retf') and not shared and not external_tail)):
             raise ValueError('Unexpected alignment before a switch table')
         stop = table_stop - padding
         if padding and any(fix.segment == segment and fix.offset < table_stop and fix.offset + fix.width > stop
@@ -371,6 +376,11 @@ def decode(blob, symbol, marked, tables=()):
                    item.frame, target, item.displacement)
         references.setdefault(index, []).append(details)
 
+    if external_tail:
+        refs = references.get(len(instructions) - 1, ())
+        if (not flat_external_transfer(instructions[-1], refs, blob, blob)
+                or not refs[0][5] or refs[0][6]):
+            raise ValueError('Unverified external jump before switch alignment')
     segment_publics = tuple(sorted((off, name) for seg, off, name in publics if seg == segment))
     return Span(instructions, positions, inline, references, invocations,
                 start, segment_publics, frozenset(overrides))

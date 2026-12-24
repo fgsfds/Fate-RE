@@ -8,7 +8,7 @@ int confirm_menu_action(void)
     int running = 1;
     int confirmed = 0;
     while (running) {
-        short tile = keep_menu_tile(0x820);
+        short tile = dialog_tile(0x820);
         if (!(running = run_menu_loop(
                 &confirm_selection, 2,
                 keep_menu_tile_after_arguments(tile, &confirm_selection, 2, confirm_menu_title),

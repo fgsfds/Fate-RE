@@ -4,6 +4,7 @@ from pathlib import Path
 from struct import pack, unpack
 
 from check_start_hook import image
+from bind_menus import BASE as UNIT
 from check_runtime_copy_interiors import mutate_code
 from differential import Contract, Machine
 from le_fixups import read_le_fixups
@@ -113,7 +114,7 @@ def check(executable, obj):
         raise AssertionError('Selection marker mutation accepted')
 
     for offset in (0, 0x75, SIZE - 1):
-        reject(mutate_code(obj, offset, original[offset] ^ 1))
+        reject(mutate_code(obj, ENTRY - UNIT + offset, original[offset] ^ 1))
     reject(obj, dict(OFFSETS, _menu_tile_frame=OFFSETS['_menu_tile_frame'] + 2))
     print(f'PASS: {SIZE} exact marker bytes, 9 LE targets, two draw calls, '
           f'{len(cases)} cases at {len(placements)} placements, 4 negatives')

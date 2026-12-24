@@ -3,25 +3,22 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
-The [main menu](../src/fate/mainmenu.c) now builds as one 541-byte object
-with both Watcom 10.5 and 10.0a. A volatile timer read preserves the order
-of the clock snapshots. The compiler supplies all eight switch entries
-and the two-byte jump shared by the resume choices. This replaces ten
-partial placements and removes 34 assembly bytes. The [menu check](../tools/check_main_menu.py)
-binds the whole object, verifies 29 DATA references, nine CODE references
-and 18 relative branches, then exercises 1,442 cases. The confirmation
-menu still needs a different optimization profile. Combining both functions
-also produces three alignment bytes where the demo has one.
+Both Watcom compilers now build the [menu unit](../src/fate/menus.c) as
+one 4,745-byte contribution. It starts with the animation clock reset and
+ends with the main menu dispatcher. The 18 functions share a [21-byte
+row](../src/fate/menurec.h) and three compiler-generated jump tables.
+The [exact build](../tools/bind_menus.py) checks all 278 DATA fields,
+22 CODE fields and 105 relative references. The [WLINK trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
+uses the same source, order and flags.
 
-The [21-byte row](../src/fate/menurec.h) gives the editor, sliders, key
-bindings and save previews one packed definition. The slider value and
-limit occupy the same bytes as the preview tile and scale. The [save
-menus](../src/fate/save_menus.c) and [preview routines](../src/fate/save_slot_preview.c)
-now use two whole objects in place of five. The editor, both menus and
-all four preview functions preserve 2,110 bytes and 196 OMF fields.
-Across all 26 affected objects both compiler profiles reproduce 8,194
-bytes, 41 public definitions and 692 ordered fields. The [menu link](../experiments/conventional/README.md#linked-menus-and-save-slots)
-tests 12 of those objects with WLIB and WLINK.
+Watcom emits both alignment gaps that used to require assembly and the
+three-byte stack release in [preview rendering](../src/fate/save_slot_preview.c).
+The preview, save and main menus now use ordinary C returns. Six branches
+reach three different points in the selection epilogue. The [main menu
+fixture](../tools/check_main_menu.py) still verifies all 1,442 cases.
+Nine fixtures cover this unit, including relocated menu loops, save-name
+editing and rendering. This consolidation saves eleven C compilations
+and two NASM invocations per clean build.
 
 The [configuration reader and writer](../src/fate/configuration.c) now
 compile together in 2,836 bytes with 20 public functions. Sharing the
@@ -1469,12 +1466,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 372,897 | 89.933% |
-| Compiler tables and alignment | 5,158 | 1.244% |
-| Inline assembly in C objects | 15,598 | 3.762% |
-| Standalone assembly, tables and alignment | 20,986 | 5.061% |
+| Compiler-generated instructions | 372,900 | 89.934% |
+| Compiler tables and alignment | 5,161 | 1.245% |
+| Inline assembly in C objects | 15,595 | 3.761% |
+| Standalone assembly, tables and alignment | 20,983 | 5.061% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 36,584 | 8.823% |
+| **Known assembly including inline assembly** | 36,578 | 8.822% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

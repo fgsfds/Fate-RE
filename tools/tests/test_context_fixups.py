@@ -90,8 +90,15 @@ class PrivateContextFixups(unittest.TestCase):
 class CompleteMenu(unittest.TestCase):
     def test_menu_is_one_switch_group(self):
         from restoration_registry import switch_groups
-        _, _, size, parts, counts = switch_groups()['mainmenu.obj']
-        self.assertEqual((size, counts), (541, (29, 9, 18)))
-        self.assertEqual([part[2] for part in parts], [None, 'dispatch_main_menu_'])
+        _, _, size, parts, counts = switch_groups()['menuunit.obj']
+        self.assertEqual((size, counts), (4745, (278, 22, 105)))
+        self.assertEqual([part[2] for part in parts[-2:]], [None, 'dispatch_main_menu_'])
+        symbols = [s for _, _, s, _, _ in parts if s]
+        self.assertEqual(len(symbols), 18)
+        self.assertFalse(set(symbols) & leaf.LEAVES.keys())
+        self.assertEqual([end - start for start, end, _, kind, _ in parts
+                          if kind == 'compiler alignment'], [2, 1, 1])
+        self.assertEqual([n for _, _, _, kind, n in parts
+                          if kind == 'compiler-generated jump table'], [5, 6, 8])
         self.assertNotIn('main_menu_caption_', leaf.LEAVES)
         self.assertNotIn('main_menu_selection_', leaf.LEAVES)

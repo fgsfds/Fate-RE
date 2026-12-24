@@ -61,3 +61,15 @@ fate/audio_flags audflags
 fate/audio_levels audlevel
 fate/load_video_settings vidload
 fate/video_settings_save vidset
+fate/advance_menu_animation menuanim
+fate/draw_menu_selection_marker mkrdraw
+fate/update_menu_selection menusel
+fate/cache_menu_tiles ctile
+fate/draw_menu_frame mnuframe
+fate/run_menu_loop menuloop
+fate/run_settings_menu setmenu
+fate/edit_save_slot_name savename
+fate/save_slot_preview svprev
+fate/save_menus savmenu
+fate/confirm_menu_action cfmact
+fate/mainmenu mainmenu

@@ -1,13 +1,14 @@
 """Exercise whole-menu CODE, switch relocations and the shared tail transfer."""
 import unittest
 
-from bind_main_menu import BASE, DATA, FUNCTIONS, SIZE, bind
+from bind_main_menu import BASE, DATA, FUNCTIONS, SHARED_RETURN, SIZE, verify_dispatch
+from bind_melee_group import bind_switch_group
 from test_match_objects import record
 
 
 def object_fixture(*, mutate=None, missing=None, public_offset=32, size=SIZE):
     """Use synthetic case offsets and fields, independent of the real instruction stream."""
-    names = ('_game_in_progress', 'nextpage_', 'menu_selection_return_')
+    names = ('_game_in_progress', 'nextpage_')
     code = bytearray(size)
     fields = bytearray()
 
@@ -27,7 +28,7 @@ def object_fixture(*, mutate=None, missing=None, public_offset=32, size=SIZE):
         code[site-1] = 0xe8
         field(site, True, names[1])
     code[-5] = 0xe9
-    field(size-4, True, names[2])
+    code[-4:] = (SHARED_RETURN - BASE - size).to_bytes(4, 'little', signed=True)
     if mutate:
         mutate(code)
     blob = record(0x96, b'\x05_TEXT\x04CODE\x04FLAT')
@@ -40,15 +41,24 @@ def object_fixture(*, mutate=None, missing=None, public_offset=32, size=SIZE):
     return blob + record(0x9d, fields)
 
 
+def bind(blob, loaded=False, base=BASE):
+    # A minimal dispatch public isolates table and branch mutations. Its
+    # shared tail carries a resolved displacement, without an external.
+    result = bind_switch_group(blob, base=base, loaded=loaded, symbol='dispatch_main_menu_',
+                               prefix_size=32, data_targets=DATA, call_targets=FUNCTIONS)
+    verify_dispatch(*result, base)
+    return result
+
+
 class MainMenu(unittest.TestCase):
     def test_whole_group_and_shared_return(self):
         code, data, refs, calls = bind(object_fixture())
-        self.assertEqual((len(code), len(data), len(refs), len(calls)), (541, 29, 9, 18))
+        self.assertEqual((len(code), len(data), len(refs), len(calls)), (541, 29, 9, 17))
         self.assertEqual(refs[20], refs[24])
         self.assertEqual(refs[40], BASE - 0x10000)
         self.assertEqual(data[160], DATA['_game_in_progress'])
-        self.assertEqual(calls[SIZE-4], FUNCTIONS['menu_selection_return_'])
-        self.assertEqual(int.from_bytes(code[-4:], 'little', signed=True), calls[SIZE-4] - BASE - SIZE)
+        self.assertNotIn(SIZE-4, calls)
+        self.assertEqual(int.from_bytes(code[-4:], 'little', signed=True), SHARED_RETURN - BASE - SIZE)
 
     def test_loaded_object_bases(self):
         obj = object_fixture()
@@ -68,7 +78,7 @@ class MainMenu(unittest.TestCase):
         self.assertEqual(calls[300], FUNCTIONS['nextpage_'])
 
     def test_rejects_removed_fixups(self):
-        for site in (0, 24, 40, 160, 300, SIZE-4):
+        for site in (0, 24, 40, 160, 300):
             with self.subTest(site=site), self.assertRaises(ValueError):
                 bind(object_fixture(missing=site))
 
@@ -95,9 +105,10 @@ class MainMenu(unittest.TestCase):
             bind(object_fixture(mutate=lambda code: code.__setitem__(-5, 0xe8)))
 
     def test_rejects_branches_into_the_middle_of_a_function(self):
-        for site in (300, SIZE-4):
-            with self.subTest(site=site), self.assertRaisesRegex(ValueError, 'function entry'):
-                bind(object_fixture(mutate=lambda code: code.__setitem__(site, 1)))
+        with self.assertRaisesRegex(ValueError, 'function entry'):
+            bind(object_fixture(mutate=lambda code: code.__setitem__(300, 1)))
+        with self.assertRaisesRegex(ValueError, 'shared return destination'):
+            bind(object_fixture(mutate=lambda code: code.__setitem__(-4, 1)))
 
     def test_rejects_jump_instead_of_call(self):
         with self.assertRaisesRegex(ValueError, 'call'):

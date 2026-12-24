@@ -17,7 +17,7 @@ from omf_fixups import Reader, read_externals, read_fixups
 from le_fixups import read_le_fixups, pointer_range
 from verification_diagnostics import code_mismatch, relocation_mismatch
 
-LEAVES = {'processreservedmessage_': (0x688c1, 719), 'sendpacket_': (0x67aec, 1177), 'netsend_': (0x67359, 629), 'checksum_gameplay_state_': (0x5923f, 1490), 'process_gameplay_frame_': (0x5283e, 732), 'update_menu_selection_': (0x5e835, 595), 'dispatch_actor_update_': (0x39c10, 647), 'update_actor_common_': (0x39e97, 697), 'clipinsideboxline_': (0x717b2, 225), 'inside_': (0x71e8f, 189),
+LEAVES = {'processreservedmessage_': (0x688c1, 719), 'sendpacket_': (0x67aec, 1177), 'netsend_': (0x67359, 629), 'checksum_gameplay_state_': (0x5923f, 1490), 'process_gameplay_frame_': (0x5283e, 732), 'dispatch_actor_update_': (0x39c10, 647), 'update_actor_common_': (0x39e97, 697), 'clipinsideboxline_': (0x717b2, 225), 'inside_': (0x71e8f, 189),
           'animateoffs_': (0x75d58, 139), 'krand_': (0x7b8e5, 20),
           'getmousevalues_': (0x79a24, 68),
           'clipinsidebox_': (0x716c7, 235), 'lastwall_': (0x77ecf, 80),
@@ -768,7 +768,6 @@ LEAVES['prepwall_'] = (0x6cb1e, 919)
 LEAVES['transmaskwallscan_'] = (0x6f3d1, 440)
 LEAVES['completemirror_'] = (0x82f1e, 1192)
 LEAVES.update({'init_fpu_callbacks_': (0x89c00, 49), 'check_fpu_callbacks_': (0x89c31, 10)})
-LEAVES['run_menu_loop_'] = (0x5ec3b, 283)
 LEAVES['wallfront_'] = (0x6a913, 5)
 LEAVES['wallfront_geometry_'] = (0x6a918, 527)
 LEAVES['cansee_'] = (0x76333, 482)
@@ -861,9 +860,7 @@ LEAVES.update({
     'env_free_strings_': (0x93d7d, 7),
     'env_restore_registers_': (0x93d84, 9),
 })
-LEAVES['advance_menu_animation_'] = (0x5e6c7, 124)
 LEAVES['select_vesa_draw_page_'] = (0x6977c, 164)
-LEAVES['cache_menu_tiles_'] = (0x5ea88, 137)
 LEAVES['draw_weapon_overlay_'] = (0x5d595, 169)
 LEAVES['teleport_sprite_'] = (0x53fec, 182)
 LEAVES['restore_board_actor_sprites_'] = (0x4bd49, 698)
@@ -990,7 +987,6 @@ DATA_OFFSETS.update({
 })
 LEAVES['sectors_share_portal_'] = (0x549ce, 157)
 LEAVES['preload_game_tiles_'] = (0x6074b, 295)
-LEAVES['confirm_menu_action_'] = (0x5f6ce, 89)
 LEAVES['confirm_reset_key_bindings_'] = (0x5fa43, 79)
 LEAVES['run_mouse_settings_'] = (0x603e2, 98)
 LEAVES['run_keyboard_settings_'] = (0x5fc5c, 98)
@@ -1672,7 +1668,6 @@ LEAVES.update({
     'get_audio_flag_a_': (0x5ac83, 16),
     'get_audio_flag_b_': (0x5ac93, 9),
     'video_mode_name_': (0x5c1f4, 8),
-    'reset_menu_animation_clock_': (0x5e6bc, 11),
     'write_crusher_state_': (0x6592e, 38),
     'read_crusher_state_': (0x65954, 38),
     'is_first_player_sprite_': (0x6597a, 16),
@@ -1699,9 +1694,6 @@ LEAVES.update({
     'restore_text_video_mode_': (0x5c0c2, 29),
     'reset_vesa_state_': (0x69d6c, 32),
     'save_video_settings_': (0x5c016, 172),
-    'draw_save_slot_preview_': (0x5f245, 70),
-    'write_save_slot_preview_': (0x5f28b, 111),
-    'read_save_slot_preview_': (0x5f2fa, 155),
     'load_game_configuration_': (0x5d78c, 261),
     'save_game_configuration_': (0x5d891, 271),
     'stop_cd_music_': (0x5d3ee, 24),
@@ -4243,10 +4235,6 @@ LEAVES.update({
     'allocate_audio_buffer_': (0x87480, 201),
     'allocate_dpmi_audio_buffer_': (0x87549, 284),
     'release_dpmi_audio_buffer_': (0x87665, 113),
-    'draw_menu_frame_': (0x5eb11, 298),
-    'edit_save_slot_name_': (0x5ee90, 370),
-    'run_save_game_menu_': (0x5f395, 394),
-    'run_load_game_menu_': (0x5f51f, 431),
     'load_audio_driver_image_': (0x8b510, 482),
     'unload_audio_driver_image_': (0x8b6f2, 198),
     'audio_detection_noop_': (0x906ea, 21),
@@ -4287,7 +4275,6 @@ LEAVES.update({
     'int386x_': (0x8869a, 25),
     'int386_': (0x886b3, 27),
     'dragpoint_': (0x77e22, 173),
-    'draw_menu_selection_marker_': (0x5e743, 242),
     'service_audio_driver_0_': (0x876d6, 35),
     'service_audio_driver_1_': (0x876f9, 35),
     'service_audio_driver_2_': (0x8771c, 35),
@@ -19279,7 +19266,6 @@ DATA_OFFSETS.update({
 FUNCTION_ADDRESSES.update({
     'draw_weapon_overlay_': 0x37f95,
 })
-LEAVES['render_save_slot_preview_'] = (0x5f002, 579)
 
 
 DATA_OFFSETS.update({

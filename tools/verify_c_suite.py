@@ -23,7 +23,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
 from leaf_batch import production_binder
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -133,7 +133,7 @@ GRAPHICS_STATE = (
     'replace_drawing_color_',
     'get_background_color_',
 )
-MENU_STATE = ('reset_menu_animation_clock_', 'video_mode_name_')
+MENU_STATE = ('video_mode_name_',)
 CRUSHER_SAVE = ('write_crusher_state_', 'read_crusher_state_', 'is_first_player_sprite_')
 MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initialize_audio_menu_',
                 'initialize_control_limits_menu_', 'initialize_help_menus_',
@@ -241,10 +241,6 @@ OBJECT_NAMES['update_board_7_script_'] = 'board7'
 OBJECT_NAMES['update_board_5_script_'] = 'board5'
 OBJECT_NAMES['save_build_map_'] = 'savemap'
 OBJECT_NAMES['load_build_map_'] = 'loadmap'
-OBJECT_NAMES['edit_save_slot_name_'] = 'savename'
-OBJECT_NAMES['run_menu_loop_'] = 'menuloop'
-OBJECT_NAMES['run_save_game_menu_'] = 'savmenu'
-OBJECT_NAMES['run_load_game_menu_'] = 'savmenu'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
@@ -260,7 +256,6 @@ OBJECT_NAMES['audio_driver_shutdown_'] = 'hmibuf'
 OBJECT_NAMES['allocate_audio_buffer_'] = 'hmibuf'
 OBJECT_NAMES['allocate_dpmi_audio_buffer_'] = 'hmidpmi'
 OBJECT_NAMES['release_dpmi_audio_buffer_'] = 'hmidpmi'
-OBJECT_NAMES['draw_menu_frame_'] = 'mnuframe'
 OBJECT_NAMES['draw_menu_text_'] = 'menutext'
 OBJECT_NAMES['audio_driver_init_'] = 'drvinit'
 OBJECT_NAMES['initialize_audio_backend_'] = 'hmilock'
@@ -273,7 +268,6 @@ HMI_SCAN_ROUTINES = (
 )
 OBJECT_NAMES.update(dict.fromkeys(HMI_SCAN_ROUTINES, 'hmiscan'))
 OBJECT_NAMES['unload_audio_driver_image_'] = 'hmiimage'
-OBJECT_NAMES['draw_menu_selection_marker_'] = 'mkrdraw'
 HMINDET_ROUTINES = (
     'audio_detection_noop_',
     'open_audio_detector_',
@@ -420,10 +414,8 @@ OBJECT_NAMES['dispatch_hit_event_'] = 'hitdisp'
 OBJECT_NAMES['check_crushed_sprites_'] = 'crushspr'
 OBJECT_NAMES['play_crusher_sound_'] = 'crushsnd'
 OBJECT_NAMES['trigger_tagged_crushers_'] = 'crushtag'
-OBJECT_NAMES['advance_menu_animation_'] = 'menuanim'
 OBJECT_NAMES['select_vesa_draw_page_'] = 'vesapage'
 OBJECT_NAMES['update_level_effects_'] = 'crushupd'
-OBJECT_NAMES['cache_menu_tiles_'] = 'ctile'
 OBJECT_NAMES['draw_weapon_overlay_'] = 'weapover'
 OBJECT_NAMES['teleport_sprite_'] = 'telepspr'
 OBJECT_NAMES['restore_board_actor_sprites_'] = 'boardact'
@@ -439,7 +431,6 @@ OBJECT_NAMES['sectors_share_portal_'] = 'sectport'
 OBJECT_NAMES['draw_status_banner_'] = 'statusbn'
 OBJECT_NAMES['draw_small_tile_text_'] = 'menutext'
 OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
-OBJECT_NAMES['confirm_menu_action_'] = 'cfmact'
 OBJECT_NAMES['confirm_reset_key_bindings_'] = 'cfmreset'
 OBJECT_NAMES['run_mouse_settings_'] = 'mouseset'
 OBJECT_NAMES['run_keyboard_settings_'] = 'keyset'
@@ -459,10 +450,7 @@ OBJECT_NAMES.update(dict.fromkeys(CONFIGURATION, 'cfgunit'))
 TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_', 'reset_vesa_state_')
 OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
 GAME_CONFIG = ('load_game_configuration_', 'save_game_configuration_')
-SAVE_PREVIEW = ('render_save_slot_preview_', 'draw_save_slot_preview_',
-                'write_save_slot_preview_', 'read_save_slot_preview_')
 OBJECT_NAMES.update({symbol: 'gamecfg' for symbol in GAME_CONFIG})
-OBJECT_NAMES.update(dict.fromkeys(SAVE_PREVIEW, 'svprev'))
 DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_')
 OBJECT_NAMES.update({symbol: 'devices' for symbol in DEVICE_STATE})
 GAME_TIMER = ('initialize_game_timer_', 'shutdown_game_timer_')
@@ -4204,7 +4192,6 @@ GROUPS = {
     'setbrigh': (318, ('setbrightness_',)),
     'prjhit': (290, ('apply_projectile_hit_',)),
     'actmove': (326, ('move_actor_',)),
-    'savename': (370, ('edit_save_slot_name_',)),
     'proxupd': (361, ('update_proximity_sprites_',)),
     'sprseq': (477, ('update_sprite_sequence_state_',)),
     'peffspn': (374, ('spawn_counted_player_effect_',)),
@@ -4213,7 +4200,6 @@ GROUPS = {
     'board5': (435, ('update_board_5_script_',)),
     'savemap': (378, ('save_build_map_',)),
     'loadmap': (401, ('load_build_map_',)),
-    'savmenu': (825, ('run_save_game_menu_', 'run_load_game_menu_')),
     'slphgt': (823, ('getceilzofslope_', 'getflorzofslope_', 'getzsofslope_')),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'tilerot': (180, ('squarerotatetile_',)),
@@ -4222,13 +4208,11 @@ GROUPS = {
     'keepaway': (167, ('keepaway_',)),
     'bfront': (154, ('bunchfront_',)),
     'dragpt': (173, ('dragpoint_',)),
-    'mkrdraw': (242, ('draw_menu_selection_marker_',)),
     'audctrl': (2492, AUDIO_SAMPLE_ROUTINES),
     'hmindet': (1166, HMINDET_ROUTINES),
     'hmiimage': (680, ('load_audio_driver_image_', 'unload_audio_driver_image_')),
     'hmibuf': (678, ('audio_driver_shutdown_', 'allocate_audio_buffer_')),
     'hmidpmi': (397, ('allocate_dpmi_audio_buffer_', 'release_dpmi_audio_buffer_')),
-    'mnuframe': (298, ('draw_menu_frame_',)),
     'menutext': (524, ('draw_small_tile_text_', 'draw_menu_text_')),
     'drvinit': (1123, ('audio_driver_init_',)),
     'timercb': (1858, TIMER_CALLBACK_ROUTINES),
@@ -4296,7 +4280,7 @@ GROUPS = {
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
     'crushply': (170, ('check_crushed_player_',)),
-    'state': (19, MENU_STATE),
+    'state': (8, MENU_STATE),
     'cfgunit': (2836, CONFIGURATION),
     'audset': (175, AUDIO_SETTINGS),
     'crushio': (92, CRUSHER_SAVE),
@@ -4314,9 +4298,7 @@ GROUPS = {
     'crushsnd': (89, ('play_crusher_sound_',)),
     'crushupd': (487, ('update_level_effects_',)),
     'crushtag': (170, ('trigger_tagged_crushers_',)),
-    'menuanim': (124, ('advance_menu_animation_',)),
     'vesapage': (164, ('select_vesa_draw_page_',)),
-    'ctile': (137, ('cache_menu_tiles_',)),
     'weapover': (169, ('draw_weapon_overlay_',)),
     'telepspr': (182, ('teleport_sprite_',)),
     'boardact': (698, ('restore_board_actor_sprites_',)),
@@ -4331,7 +4313,6 @@ GROUPS = {
     'sectport': (157, ('sectors_share_portal_',)),
     'statusbn': (230, ('draw_status_banner_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
-    'cfmact': (89, ('confirm_menu_action_',)),
     'cfmreset': (79, ('confirm_reset_key_bindings_',)),
     'mouseset': (98, ('run_mouse_settings_',)),
     'keyset': (98, ('run_keyboard_settings_',)),
@@ -4339,7 +4320,6 @@ GROUPS = {
     'gamemenu': (199, ('initialize_game_menus_',)),
     'textvid': (111, TEXT_VIDEO),
     'gamecfg': (532, GAME_CONFIG),
-    'svprev': (915, SAVE_PREVIEW),
     'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),

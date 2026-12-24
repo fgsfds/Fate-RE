@@ -130,11 +130,11 @@ check_nextpage {exe} {build} | pgshow pgcheck pgindex nppairs nprb nptail nptfrm
 check_sector_panning {exe} {build}/sectpan.obj | sectpan
 check_update_level_effects {exe} {build}/crushupd.obj | crushupd
 check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
-check_edit_save_slot_name {exe} {build}/savename.obj | savename
-check_run_save_game_menu {exe} {build}/savmenu.obj | savmenu
-check_run_load_game_menu {exe} {build}/savmenu.obj | savmenu
+check_edit_save_slot_name {exe} {build}/menuunit.obj | menuunit
+check_run_save_game_menu {exe} {build}/menuunit.obj | menuunit
+check_run_load_game_menu {exe} {build}/menuunit.obj | menuunit
 check_run_key_binding_menu {exe} {build}/keybind.obj | keybind
-check_run_menu_loop {exe} {build}/menuloop.obj | menuloop
+check_run_menu_loop {exe} {build}/menuunit.obj | menuunit
 check_save_build_map {exe} {build}/savemap.obj | savemap
 check_load_build_map {exe} {build}/loadmap.obj | loadmap
 check_teleport_terminals {exe} {build}/telterm.obj | telterm
@@ -148,8 +148,8 @@ check_rotatesprite {exe} {build}/rotspr.obj | rotspr
 check_rotation {exe} {build} | rotpair rotbasis rotdisp rotentry rotfin rotfour rotgedge rotgtail rotscan rotspr rotsweep rotvert
 check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
 check_menu_text {exe} {build}/menutext.obj | menutext
-check_menu_marker {exe} {build}/mkrdraw.obj | mkrdraw
-check_menu_frame {exe} {build}/mnuframe.obj | mnuframe
+check_menu_marker {exe} {build}/menuunit.obj | menuunit
+check_menu_frame {exe} {build}/menuunit.obj | menuunit
 check_draw_ega_text {exe} {build}/egatext.obj | egatext
 check_rotate_network_lead_player {exe} {build}/netlead.obj | netlead
 check_synchronize_network_players {exe} {build}/netrsync.obj | netrsync
@@ -161,7 +161,7 @@ check_actor_dispatch {exe} {build}/actdisp.obj | actdisp
 check_actor_profile_one {exe} {build} | act1m1 act1turn act1time act1tile act1strf act1sid
 check_actor_profile_two_movement {exe} {build} | act2m1 act2side act2clk act2walk act2ang
 check_actor_profile_one_ranged {exe} {build} | act1m2 act1step act1aim
-check_menu_selection {exe} {build}/menusel.obj | menusel
+check_menu_selection {exe} {build}/menuunit.obj | menuunit
 check_gameplay_frame {exe} {build}/procfram.obj | procfram
 check_gameplay_checksum {exe} {build}/gamesum.obj | gamesum
 
@@ -176,7 +176,7 @@ check_netctrl --exe {exe} --object {build}/netinitc.obj --output {build}/netctrl
 check_network_init --exe {exe} --build {build} --output {build}/network-init-behavior.json | initnet
 check_serial_init --exe {exe} --build {build} --output {build}/serial-init-behavior.json | initnet
 check_game_receive_packets --exe {exe} --build {build} --output {build}/game-receive-behavior.json | recvpkt recvcrc recvpar recvhigh recvhead recvsend recvfrag
-check_main_menu --exe {exe} --build {build} --output {build}/main-menu-behavior.json | mainmenu
+check_main_menu --exe {exe} --build {build} --output {build}/main-menu-behavior.json | menuunit
 check_sector_puzzle --exe {exe} --build {build} --output {build}/sector-puzzle-behavior.json | sectpuz puzact
 check_encounter_exit --exe {exe} --build {build} --output {build}/encounter-exit-behavior.json | encexit
 check_encounter_latch --exe {exe} --build {build} --output {build}/encounter-latch-behavior.json | enclatch
@@ -425,7 +425,7 @@ check_inventory_panel_grid --exe {exe} | invgrid invdraw
 check_inventory_panel_render --exe {exe} | invdraw
 check_inventory_panel_drop --exe {exe} | invdrop
 check_inventory_panel_pickup --exe {exe} | invpick invdrop invdraw
-check_save_slot_preview --exe {exe} --object {build}/svprev.obj | svprev menusel
+check_save_slot_preview --exe {exe} --object {build}/menuunit.obj | menuunit
 check_sprite_path_target --exe {exe} --build {build} | pathtarg ptrace preload pcache ptidx
 check_waypoint_index_sign_extension {exe} {build}/ptidx.obj | ptidx
 check_sprite_path_motion --exe {exe} --build {build} | pathmove mvlimit mvprobe mvturn movrej movsec movcmp movcwde mvoff

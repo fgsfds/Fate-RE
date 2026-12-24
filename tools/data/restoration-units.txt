@@ -279,21 +279,18 @@ engine/sprite_column_setup sprsetup
 engine/reverse_span_setup revspan
 engine/translucency_mode transmod /4r /s /os /bt=dos
 fate/menu_entries menuinit
-fate/advance_menu_animation menuanim
+fate/menus menuunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/update_level_effects crushupd
 fate/select_vesa_draw_page vesapage
-fate/cache_menu_tiles ctile
 fate/draw_weapon_overlay weapover
 fate/draw_status_banner statusbn
 fate/preload_game_tiles pretiles
 fate/validate_key_binding keyvalid
 fate/run_difficulty_menu diffmenu
 fate/run_help_menu helpmenu /4r /s /bt=dos
-fate/confirm_menu_action cfmact /4r /s /bt=dos
 fate/confirm_reset_key_bindings cfmreset /4r /s /bt=dos
 fate/run_mouse_settings mouseset /4r /s /bt=dos
 fate/run_keyboard_settings keyset /4r /s /bt=dos
-fate/run_settings_menu setmenu /4r /s /bt=dos
 fate/run_audio_menu audmenu /4r /s /bt=dos
 fate/run_control_limits_menu ctlmenu /4r /s /bt=dos
 fate/run_mouse_sensitivity_menu mousesen /4r /s /bt=dos
@@ -366,9 +363,6 @@ fate/level_script_board_5 board5 /4r /s /or /oa /bt=dos
 fate/save_build_map savemap
 fate/load_build_map loadmap
 fate/level_script_dispatch brdsp
-fate/edit_save_slot_name savename
-fate/run_menu_loop menuloop
-fate/save_menus savmenu
 engine/slope_height slphgt
 engine/shutdown_video_engine vidshut
 engine/squarerotatetile tilerot
@@ -406,12 +400,10 @@ runtime/audio_detector_scan hmiscan /3r /s /od /bt=dos
 runtime/audio_driver_image hmiimage /3r /s /od /bt=dos
 runtime/audio_driver_buffers hmibuf /3r /s /od /bt=dos
 runtime/audio_dpmi_buffers hmidpmi /3r /s /od /bt=dos
-fate/draw_menu_frame mnuframe
 runtime/audio_workspace hmiwork /3r /s /od /bt=dos
 runtime/audio_driver_control hmictrl /3r /s /od /bt=dos
 runtime/audio_range_markers hmimark
 engine/dragpoint dragpt
-fate/draw_menu_selection_marker mkrdraw
 runtime/dos_interrupt dosint
 runtime/segread segread
 engine/getangle getangle
@@ -479,7 +471,6 @@ fate/actor_patrol ptim24 /4r /s /or /bt=dos /dPROFILE=2 /dMODE=4 /dPATROL_TIMER
 fate/actor_patrol ptrl25 /4r /s /or /bt=dos /dPROFILE=2 /dMODE=5 /dPATROL_105
 fate/actor_common actcomm /4r /s /bt=dos
 fate/actor_dispatch actdisp /4r /s /bt=dos
-fate/update_menu_selection menusel /4r /s /or /bt=dos
 fate/process_gameplay_frame procfram /4r /s /or /bt=dos
 fate/checksum_gameplay_state gamesum /4r /s /or /bt=dos
 
@@ -495,7 +486,6 @@ fate/receive_ready_head recvhead
 fate/receive_ready_send recvsend
 fate/receive_fragments recvfrag
 network/recvlen recvlen
-fate/mainmenu mainmenu
 fate/sector_activation actsect
 fate/sector_activation actframe /4r /s /or /bt=dos /dACTIVATION_FRAME
 fate/level_sector_puzzle sectpuz
@@ -745,7 +735,6 @@ fate/inventory_panel_grid invgrid
 fate/inventory_panel_render invdraw
 fate/inventory_panel_drop invdrop
 fate/inventory_panel_pickup invpick
-fate/save_slot_preview svprev
 fate/sprite_path_target pathtarg
 fate/sprite_path_target ptrace /4r /s /or /bt=dos /dPATH_TRACE=1
 fate/sprite_path_target preload /4r /s /or /bt=dos /dPATH_TRACE=2

@@ -4,21 +4,13 @@
 typedef MenuRecord **MenuRows;
 
 extern long game_in_progress;
-extern long presentation_height, presentation_width;
 
-extern int advance_menu_animation(void);
-#pragma aux advance_menu_animation modify exact [eax];
 extern void draw_menu_entries(long, long, long, const void *, MenuRows);
 #pragma aux draw_menu_entries parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void draw_menu_selection_marker(long, long, MenuRows);
-#pragma aux draw_menu_selection_marker parm routine [eax] [edx] [ebx] modify exact [eax ebx edx];
 extern void draw_save_slot_preview(void);
 #pragma aux draw_save_slot_preview modify exact [eax];
 extern void nextpage(void);
 #pragma aux nextpage modify exact [eax];
-extern void rotatesprite(long, long, long, long, long, long, long, long,
-                         long, long, long, long);
-#pragma aux rotatesprite parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 
 /* The shared return in draw_small_tile_text restores EBP, EDI and ESI.
  * Drop this function's local highlight slot before the tail jump. */

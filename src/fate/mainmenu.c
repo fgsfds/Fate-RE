@@ -3,42 +3,32 @@
 /* The clock advances in the timer callback. Preserve the two snapshots
  * across the menu and return through the shared selection epilogue. */
 #include "menurec.h"
-extern volatile long totalclock;
+
 extern long menu_saved_tick;
-extern long menu_animation_clock;
-extern long game_in_progress, menu_dispatch_active, loaded_game_ready, menu_loop_state;
+
+extern long game_in_progress, menu_dispatch_active, loaded_game_ready;
 extern unsigned main_menu_selection;
 extern short new_game_requested, difficulty_divisor;
-extern long presentation_width, presentation_height, loading_caption_columns;
+extern long loading_caption_columns;
 extern const unsigned char main_menu_title[], loading_caption[];
 extern MenuRecord *main_entries[], *pause_entries[];
-extern void reset_menu_animation_clock(void), cache_menu_tiles(void);
-#pragma aux reset_menu_animation_clock modify exact [eax];
-#pragma aux cache_menu_tiles modify exact [eax];
-extern int run_menu_loop(unsigned *,int,short,const char *,MenuRecord **);
-#pragma aux run_menu_loop parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+
 extern int run_options_menu(void), confirm_menu_action(void);
-extern int run_save_game_menu(void), run_load_game_menu(void), run_help_menu(void);
+extern int run_help_menu(void);
 extern int new_game_disabled(void), run_difficulty_menu(void);
 extern void preload_game_tiles(void);
 #pragma aux run_options_menu modify exact [eax];
 #pragma aux confirm_menu_action modify exact [eax];
-#pragma aux run_save_game_menu modify exact [eax];
-#pragma aux run_load_game_menu modify exact [eax];
+
 #pragma aux run_help_menu modify exact [eax];
 #pragma aux new_game_disabled modify exact [eax];
 #pragma aux run_difficulty_menu modify exact [eax];
 #pragma aux preload_game_tiles modify exact [eax];
 extern void menu_clearview(int colour);
 #pragma aux menu_clearview "clearview_" parm [eax] modify exact [eax];
-extern void rotatesprite(long,long,long,short,short,signed char,unsigned char,unsigned char,long,long,long,long);
-#pragma aux rotatesprite modify exact [eax ebx ecx edx];
+
 extern void draw_menu_text(long,long,long,const unsigned char *,int);
 #pragma aux draw_menu_text parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern void nextpage(void);
-#pragma aux nextpage modify exact [eax];
-extern int return_main_menu(int result);
-#pragma aux return_main_menu "menu_selection_return_" parm [esi] aborts modify exact [eax];
 extern long main_clock_in_edi(long);
 #pragma aux main_clock_in_edi = "" parm [edi] value [edi] modify exact [];
 extern long main_flag_in_eax(long);
@@ -52,7 +42,7 @@ int dispatch_main_menu(void)
     int result, accepted;
     long saved_clock, saved_tick;
     result = 1;
-    saved_clock = totalclock;
+    saved_clock = main_clock_in_edi(totalclock);
     saved_tick = menu_saved_tick;
 
     reset_menu_animation_clock();
@@ -132,5 +122,5 @@ clear_result:
 done:
     totalclock = saved_clock;
     menu_saved_tick = saved_tick;
-    return return_main_menu(result);
+    return result;
 }

@@ -819,10 +819,6 @@ NON_ROUTINE_UNITS = [
      {}),
     ('help_dispatch_alignment', 'fate/run_help_menu.asm', 'run_help_menu.bin', 0x3a8ab, 1,
      {}),
-    ('main_menu_alignment', 'fate/dispatch_main_menu.asm', 'main_menu_table.bin', 0x3a127, 1,
-     {}),
-    ('settings_dispatch_alignment', 'fate/run_settings_menu.asm', 'run_settings_menu.bin', 0x39756, 2,
-     {}),
     ('apply_video_mode_alignment', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x370ec, 2,
      {}),
     ('parse_video_mode_alignment', 'fate/parse_video_mode.asm', 'parse_video_mode.bin', 0x36bfc, 2,
@@ -915,8 +911,6 @@ PUBLIC_ENTRIES = {
     'step_cga_up_alternate': 0x71e28,
 }
 NON_ROUTINE_KINDS['apply_video_mode_alignment'] = 'alignment before dispatch table'
-NON_ROUTINE_KINDS['settings_dispatch_alignment'] = 'alignment before dispatch table'
-NON_ROUTINE_KINDS['main_menu_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['help_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['difficulty_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['audio_dispatch_alignment'] = 'alignment before dispatch table'
@@ -999,8 +993,6 @@ GROUP_SLICES = {
     'difficulty_dispatch_alignment': (0, 1),
     'audio_dispatch_alignment': (0, 1),
     'help_dispatch_alignment': (0, 1),
-    'main_menu_alignment': (0, 1),
-    'settings_dispatch_alignment': (0, 2),
     'quadrant_view_dispatch': (0, 465),
     'grid_view_dispatch': (16, 465),
     'level_encounter_spawn_positions': (0, 759),

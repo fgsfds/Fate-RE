@@ -1,21 +1,12 @@
 #include "menucall.h"
 #include "saverow.h"
 
-extern unsigned *menu_selection_storage;
-extern unsigned menu_selection;
-extern long menu_entry_count;
-extern unsigned long enabled_menu_entries;
-extern MenuRecord *active_menu_entries[];
 extern MenuRecord *demo_entries[];
-extern long menu_loop_state;
 extern unsigned char save_slot_preview_enabled;
 
 extern void presentation_reset(void);
 #pragma aux presentation_reset modify exact [eax];
-extern void draw_menu_frame(unsigned, long, short, const char *, MenuRecord **);
-#pragma aux draw_menu_frame parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
-extern unsigned update_menu_selection(void);
-#pragma aux update_menu_selection modify exact [eax];
+
 extern void read_save_slot_preview(int);
 #pragma aux read_save_slot_preview modify exact [eax];
 

@@ -425,6 +425,32 @@ class SwitchAlignmentTests(unittest.TestCase):
         self.assertEqual([bytes(ins.bytes) for ins in span.instructions], [b'\xc3'])
         self.assertEqual(span.positions, {0: 0, 1: 1})
 
+    def test_external_tail_before_table_requires_the_whole_flat_relative_field(self):
+        def before_table(*, prefix=b'', field=0xa4, flat=b'FLAT', opcode=0xe9,
+                         pad=b'\x8b\xc0', addend=0):
+            body = prefix + bytes([opcode]) + addend.to_bytes(4, 'little') + pad
+            table = JumpTable(1, len(body), 0, (len(body) + 4,))
+            code = body + bytes(4) + b'\xc3'
+            blob = record(0x96, b'\x05_TEXT\x04CODE\x04' + flat)
+            blob += record(0x99, b'\x69' + len(code).to_bytes(4, 'little') + b'\x01\x02\x00')
+            blob += record(0x9a, b'\x03') + record(0x8c, b'\x04tail\0')
+            blob += record(0xa1, b'\x01' + bytes(4) + code)
+            if field:
+                blob += record(0x9d, bytes((field, len(prefix) + 1, 0x16, 1, 1)))
+            blob += record(0x91, b'\x00\x01\x04test' + bytes(5))
+            return decode(blob, 'test', bool(prefix), (table,))
+
+        for pad in (b'', b'\x90', b'\x8b\xc0', b'\x90\x8b\xc0'):
+            span = before_table(pad=pad)
+            self.assertEqual(len(span.instructions), 1)
+            self.assertEqual(span.references[0][0][5], 'tail')
+        marked = before_table(prefix=b'\xf1\x83\xc4\x08\xf4')
+        self.assertEqual(marked.inline, [True, False])
+        for options in (dict(field=None), dict(field=0xe4), dict(flat=b'FALT'),
+                        dict(opcode=0xe8), dict(pad=b'\x90' * 4), dict(addend=1)):
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, 'alignment'):
+                before_table(**options)
+
     def test_alignment_requires_return_and_at_most_three_bytes(self):
         for body in (b'\x40\x90\x8b\xc0', b'\xc3\x8b\xc0\x8b\xc0',
                      b'\xc3\x90\x31\xc0'):

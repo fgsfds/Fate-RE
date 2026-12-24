@@ -30,12 +30,9 @@ long preview_scale, waloff[4096];
 short listener_index, weapon_tile, weapon_x_offset, weapon_y_offset, tilesizy[4096];
 unsigned char sprite[44 * 32], sector[40 * 32], weapon_input[5 * 16];
 
-/* The original return paths branch into other functions. Keep each
- * distinct pending a link that exports the actual internal labels. */
-void menu_restore_without_ebp(void) {}
+/* The tile cache and frame code still use these two return labels.
+ * Watcom resolves the six jumps into update_menu_selection itself. */
 void menu_return(void) {}
-void menu_selection_return(void) {}
-void restore_saved_registers(void) {}
 void small_text_return(void) {}
 
 /* External subsystems are outside this trial. */
@@ -55,7 +52,6 @@ void preload_game_tiles(void) {}
 void presentation_input(void) {}
 void presentation_reset(void) {}
 void report_game_error(void) {}
-void reset_menu_animation_clock(void) {}
 void rotatesprite(void) {}
 void run_audio_menu(void) {}
 void run_control_limits_menu(void) {}

@@ -2,7 +2,6 @@
  * The menu record must point to a terminated name when the editor opens. */
 #include "saverow.h"
 
-
 extern char save_slot_name_format[];
 extern unsigned char save_name_key_ascii[];
 extern unsigned char editing_save_slot_name;
@@ -15,15 +14,15 @@ extern int sprintf(char *, const char *, ...);
 extern void trim_and_uppercase(char *);
 #pragma aux trim_and_uppercase modify exact [eax];
 
-extern void presentation_reset(void);
-extern long presentation_input(void);
-extern void draw_menu_frame(long, long, long, const void *, MenuRecord **);
-#pragma aux draw_menu_frame parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 extern int toupper(int);
+#pragma aux toupper modify exact [eax edx ebx ecx];
 
 /* Bind the first loaded row to EAX. The declaration emits no instructions. */
 extern MenuRecord *initial_row_in_eax(MenuRecord *);
 #pragma aux initial_row_in_eax = parm [eax] value [eax] modify exact [];
+
+extern int edit_save_slot_name(int, const char *);
+#pragma aux edit_save_slot_name parm [eax] [edx] modify exact [eax edx];
 
 int edit_save_slot_name(int background, const char *title)
 {

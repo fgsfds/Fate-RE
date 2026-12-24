@@ -1,3 +1,5 @@
+extern void cache_menu_tiles(void);
+#pragma aux cache_menu_tiles modify exact [eax];
 extern long waloff[];
 extern void loadtile(int);
 #pragma aux loadtile modify exact [eax];

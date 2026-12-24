@@ -1,9 +1,9 @@
-"""Bind the whole main menu and its eight compiler-generated case labels."""
-from bind_melee_group import bind_switch_group
+"""Verify the dispatch table, calls and shared return inside the menu unit."""
 
 
 BASE, SIZE, PREFIX = 0x3a128, 541, 32
 ENTRY = BASE + PREFIX
+SHARED_RETURN = 0x3947f
 DATA = {
     '_difficulty_divisor': 0x7deec,
     '_game_in_progress': 0x772b8,
@@ -28,7 +28,6 @@ FUNCTIONS = {
     'clearview_': 0x5cd99,
     'confirm_menu_action_': 0x3a0ce,
     'draw_menu_text_': 0x386d3,
-    'menu_selection_return_': 0x3947f,
     'new_game_disabled_': 0x3a6e5,
     'nextpage_': 0x4b496,
     'preload_game_tiles_': 0x3b14b,
@@ -43,19 +42,20 @@ FUNCTIONS = {
 }
 
 
-def bind(blob, loaded=False, base=BASE):
-    code, data, refs, calls = bind_switch_group(
-        blob, base=base, loaded=loaded, symbol='dispatch_main_menu_',
-        prefix_size=PREFIX, data_targets=DATA, call_targets=FUNCTIONS)
-    if (len(code), len(data), len(refs), len(calls)) != (SIZE, 29, 9, 18):
+def verify_dispatch(code, data, refs, calls, base):
+    if (len(code), len(data), len(refs), len(calls)) != (SIZE, 29, 9, 17):
         raise ValueError('Unexpected main menu extent or fixup counts')
     if refs[20] != refs[24] or len(set(refs[k] for k in range(0, PREFIX, 4))) != 7:
         raise ValueError('The two resume choices must share one case')
     for site, destination in calls.items():
-        tail = destination == FUNCTIONS['menu_selection_return_']
-        if code[site - 1] != (0xe9 if tail else 0xe8) or tail != (site == SIZE - 4):
-            raise ValueError('Unexpected main menu call or shared return')
+        if code[site - 1] != 0xe8:
+            raise ValueError('Unexpected main menu call')
         displacement = int.from_bytes(code[site:site+4], 'little', signed=True)
         if base + site + 4 + displacement != destination:
             raise ValueError('Main menu branch must target the function entry')
-    return code, data, refs, calls
+    # WCC emits the relative jump itself. Moving the complete translation
+    # unit preserves its displacement to update_menu_selection's epilogue.
+    if code[-5] != 0xe9:
+        raise ValueError('Unexpected main menu shared return')
+    if BASE + SIZE + int.from_bytes(code[-4:], 'little', signed=True) != SHARED_RETURN:
+        raise ValueError('Wrong main menu shared return destination')

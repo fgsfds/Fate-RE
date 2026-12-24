@@ -2,42 +2,18 @@
 #include "saverow.h"
 
 extern const char save_menu_title[], load_menu_title[];
-extern const char save_names_filename[], save_names_open_error[], save_preview_format[];
-extern char save_preview_filename[], save_names[10][17];
+extern const char save_names_filename[], save_names_open_error[];
+extern char save_names[10][17];
 extern MenuRecord save_menu_records[];
-extern unsigned char save_preview_lock, save_slot_preview_enabled;
-extern unsigned char *save_preview_pixels;
 
 extern int open(const char *, int, ...);
 #pragma aux open parm caller [] modify exact [eax];
-extern long lseek(int, long, int);
-#pragma aux lseek parm [eax] [edx] [ebx] modify exact [eax];
-extern int read(int, void *, unsigned);
-#pragma aux read parm [eax] [edx] [ebx] modify exact [eax];
-extern int write(int, const void *, unsigned);
-#pragma aux write parm [eax] [edx] [ebx] modify exact [eax];
-extern int close(int);
-#pragma aux close parm [eax] modify exact [eax];
-extern int sprintf(char *, const char *, ...);
-#pragma aux sprintf parm caller [] modify exact [eax];
 extern int access(const char *, int);
 #pragma aux access parm [eax] [edx] modify exact [eax];
 extern void report_game_error(const char *);
 #pragma aux report_game_error parm [eax] modify exact [eax];
 extern void allocache(unsigned char **, long, unsigned char *);
 #pragma aux allocache parm [eax] [edx] [ebx] modify exact [eax];
-extern void render_save_slot_preview(short);
-#pragma aux render_save_slot_preview parm [eax] modify exact [eax];
-extern int edit_save_slot_name(int, const char *);
-#pragma aux edit_save_slot_name parm [eax] [edx] modify exact [eax edx];
-extern void write_save_slot_preview(int);
-#pragma aux write_save_slot_preview parm [eax] modify exact [eax];
-extern void read_save_slot_preview(int);
-#pragma aux read_save_slot_preview parm [eax] modify exact [eax];
-extern void setviewtotile(short, long, long);
-#pragma aux setviewtotile parm [eax] [edx] [ebx] modify exact [eax];
-extern void setviewback(void);
-#pragma aux setviewback modify exact [eax];
 
 extern int save_row_index(void);
 #pragma aux save_row_index = value [edx] modify exact [];
@@ -46,6 +22,8 @@ extern MenuRecord *save_row_in_ebx(MenuRecord *);
 extern MenuRecord *save_row_in_eax(MenuRecord *);
 #pragma aux save_row_in_eax = parm [eax] value [eax] modify exact [];
 
+extern int menu_save_result(int);
+#pragma aux menu_save_result = "" parm [eax] value [eax] modify exact [];
 extern int menu_running(void);
 #pragma aux menu_running = value [ecx] modify exact [];
 
@@ -69,8 +47,6 @@ extern void row_value_in_edx(int);
 #pragma aux row_value_in_edx = "" parm [edx] modify exact [];
 extern unsigned char unlock_in_dl(unsigned char);
 #pragma aux unlock_in_dl = parm [dl] value [dl] modify exact [];
-extern int finish_save_game_menu(int);
-#pragma aux finish_save_game_menu "menu_restore_without_ebp_" aborts parm [eax] modify exact [eax];
 
 /* Loading keeps the name base in ECX in place of the save loop's ESI. */
 extern char *save_name_in_ecx(char *);
@@ -175,7 +151,7 @@ int run_save_game_menu(void)
     }
     close(writer);
     save_preview_lock = unlock_in_dl(1);
-    return finish_save_game_menu(menu_running());
+    return menu_save_result(menu_running());
 }
 
 int run_load_game_menu(void)

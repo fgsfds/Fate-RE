@@ -2,7 +2,7 @@
 
 #include "menurec.h"
 
-extern short menu_tile_frame, tilesizy[];
+extern short tilesizy[];
 extern long menu_marker_scale[];
 extern long presentation_width, presentation_height;
 extern void rotatesprite(long, long, long, short, short, signed char, unsigned char,
@@ -48,9 +48,9 @@ void draw_menu_selection_marker(int selected, int ignored, MenuRecord **items)
     } else {
         y = hold_marker_y(y);
         rotatesprite(32 * 65536L, (unsigned long)y << 16, menu_marker_scale[entry->marker_scale],
-                     0, MENU_MARKER_TILE + menu_tile_frame, 0, 0, 2, 0, 0, right, bottom);
+                     0, MENU_MARKER_TILE + (short)menu_tile_frame, 0, 0, 2, 0, 0, right, bottom);
         rotatesprite(288 * 65536L, (unsigned long)y << 16, menu_marker_scale[(*row)->marker_scale],
-                     0, MENU_MARKER_TILE + menu_tile_frame, 0, 0, 2, 0, 0,
+                     0, MENU_MARKER_TILE + (short)menu_tile_frame, 0, 0, 2, 0, 0,
                      presentation_width - 1, presentation_height - 1);
     }
 }
