@@ -127,7 +127,8 @@ def exercise(body,c):
                 machine.write(DS+c['ecb']+8,b'\x00')
         elif address == 0x41d7c:
             machine.record('busy_wait',visits)
-    hook = machine.cpu.hook_add(UC_HOOK_CODE,busy_hook)
+    hooks = [machine.cpu.hook_add(UC_HOOK_CODE, busy_hook, begin=pc, end=pc)
+             for pc in (0x41d6f, 0x41d7c)]
     def memcpy(m):
         dst,src,count = (m.register(r) for r in ('eax','edx','ebx'))
         assert count in (4,6,12), 'unbounded memcpy'
@@ -151,9 +152,10 @@ def exercise(body,c):
         return machine.run(dict(eax=c['high_peer']|(c['peer']&65535),
             edx=c['high_length']|(c['length']&65535),ebx=0x12345678,
             ecx=0x87654321,esi=0x23456789,edi=0x3456789a,
-            ebp=0x456789ab,eflags=0x202))
+            ebp=0x456789ab,eflags=0x202), boundary_hooks=True)
     finally:
-        machine.cpu.hook_del(hook)
+        for hook in hooks:
+            machine.cpu.hook_del(hook)
 
 
 def reference_body(exe):

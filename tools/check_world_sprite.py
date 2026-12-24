@@ -13,6 +13,7 @@ from unicorn import x86_const as reg
 
 from check_drawsprite_entry import MASK, STACK
 from check_start_hook import DS, image
+from fixture_guest import TraceGuest
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 ENTRY, SIZE = 0x4d6ca, 11175
@@ -41,15 +42,13 @@ def tables():
             bytes(1 << i for i in range(8)))
 
 
-def run(code, base, seen, *, flags=128, x=400, y=0, z=0, angle=0, repeat=(64, 64),
+def run(guest, *, flags=128, x=400, y=0, z=0, angle=0, repeat=(64, 64),
         tile=(16, 16), offsets=(0, 0), animate=False, depth=None, column=W//2,
         bounds=(0, H), planes=(-16384, 16384), plane_flags=0, visibility=0,
         pick=(W//2, H//2), cached=False, lock=0, mapping=1, owner=OWNER,
         occlusion=None, wall=(250, -70, 250, 70), next_sector=SECTOR, front=0,
         draw=None, invalid_tile=False):
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0, 0x400000)
-    cpu.mem_write(base, bytes(code))
+    cpu = guest.reset()
     slot = addr('tsprite') + N * 44
     sector = addr('sector') + SECTOR * 40
     # In the fallback cases, size data just past the tile limit is
@@ -158,16 +157,12 @@ def run(code, base, seen, *, flags=128, x=400, y=0, z=0, angle=0, repeat=(64, 64
         uc.reg_write(reg.UC_X86_REG_ESP, sp + (12 if count == 6 else 4))
         uc.reg_write(reg.UC_X86_REG_EIP, get(sp))
 
-    for name in CALLS:
-        pc = FUNCTION_ADDRESSES[name + '_']
-        cpu.hook_add(UC_HOOK_CODE, callback, name, pc, pc)
-    cpu.hook_add(UC_HOOK_CODE, lambda uc, pc, size, _: seen.add(pc-base), None, base, base+len(code)-1)
     cpu.reg_write(reg.UC_X86_REG_EAX, N)
     cpu.reg_write(reg.UC_X86_REG_ESP, STACK)
     saved = tuple(0x110000 + r for r in SAVED)
     for r, value in zip(SAVED, saved):
         cpu.reg_write(r, value)
-    cpu.emu_start(base, EXIT, count=90000)
+    guest.execute(EXIT, 90000, callback)
     assert cpu.reg_read(reg.UC_X86_REG_EIP) == EXIT
     assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK - 24
     assert unpack('<6I', cpu.mem_read(STACK - 24, 24)) == saved[::-1]
@@ -307,10 +302,12 @@ def exercise(base, code, unit=None):
         size = layout.PUBLICS[unit][1]
         instructions, starts = layout.COVERAGE[unit]
     seen = set()
+    calls = {FUNCTION_ADDRESSES[name + '_']: name for name in CALLS}
+    guest = TraceGuest(base, code, calls, seen=seen)
     fingerprint = sha256()
     for count, params in enumerate(cases(), 1):
         try:
-            trace, selected, arrays, state = run(code, base, seen, **params)
+            trace, selected, arrays, state = run(guest, **params)
         except Exception as exc:
             raise AssertionError((base, count, params, exc)) from exc
         fingerprint.update(pack('<II8i', len(trace), selected, *state))

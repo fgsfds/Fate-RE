@@ -44,7 +44,9 @@ def exercise(code,initial,stubs,cleanup=0,clobber_final=False,clobber_activation
    assert machine.mem_read(STACK,28)==b'\x93'*4+b'\xff'*4+b'\x93'*20
    handoff.append(1)
   if address==STOP:machine.emu_stop()
- cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,access);cpu.hook_add(UC_HOOK_CODE,instruction)
+ cpu.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,access)
+ for pc in (*RETURNS,BODY_END,STOP):
+  cpu.hook_add(UC_HOOK_CODE,instruction,begin=pc,end=pc)
  cpu.emu_start(BASE,0,count=500000)
  if actual!=trace:
   for index,(a,b) in enumerate(zip(actual,trace)):

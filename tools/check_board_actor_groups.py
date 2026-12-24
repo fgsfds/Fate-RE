@@ -105,7 +105,13 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
         delta = address - group.LAYOUT['original_address']
     assert stack_bytes in (24,28) and (stack_bytes == 24 or function)
     assert borrowed_stack in (0,24) and not (function and borrowed_stack)
-    if replay is None:
+    fresh = None
+    if replay is None and not (function or full or borrowed_stack or watch is not None) and address + len(body) <= DS:
+        # Mutated slices still get a new CPU and private image every time.
+        # Mapping the copy avoids another 4 MiB transfer through mem_write.
+        fresh = FixtureGuest(memory, (address, body))
+        cpu = fresh.cpu
+    elif replay is None:
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         cpu.mem_map(0,0x400000)
         cpu.mem_write(0,bytes(memory))
@@ -145,7 +151,12 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
     assert cpu.reg_read(UC_X86_REG_ESP) == SP+(4 if function else -borrowed_stack)
     assert bytes(cpu.mem_read(SP+4,64)) == bytes([0xa7])*64
     assert bytes(cpu.mem_read(SP-128,128-stack_bytes)) == bytes([0xa7])*(128-stack_bytes)
-    observed = replay.finish(writes) if replay is not None else bytes(cpu.mem_read(DS, DATA_SIZE))
+    if replay is not None:
+        observed = replay.finish(writes)
+    elif fresh is not None:
+        observed = bytes(fresh.ram[:DATA_SIZE])
+    else:
+        observed = bytes(cpu.mem_read(DS, DATA_SIZE))
     result = (observed,writes,
             tuple(cpu.reg_read(r) for r in REGS),cpu.reg_read(UC_X86_REG_EFLAGS),SP-lowest,visited)
     return result+(bytes(cpu.mem_read(SP-borrowed_stack,borrowed_stack)),) if borrowed_stack else result

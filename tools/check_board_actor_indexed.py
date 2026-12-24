@@ -252,16 +252,16 @@ def model(memory, operation, *, unchanged=None):
     assert len(operation['fields']) == len(operation['writes'])
     if unchanged is not None and not operation['writes']:
         return unchanged, []
-    memory = bytearray(memory)
+    data = bytearray(memoryview(memory)[DS:DS+base.DATA_SIZE])
     writes = []
     for field,(_,recorded_address,recorded_width,value) in zip(operation['fields'],operation['writes']):
         origin,stride,width = FIELDS[field]
         address = origin+stride*operation['slot']
         assert (address,width) == (recorded_address,recorded_width)
         value &= (1 << (width*8))-1
-        memory[DS+address:DS+address+width] = value.to_bytes(width,'little')
+        data[address:address+width] = value.to_bytes(width,'little')
         writes.append((DS+address,width,value))
-    return bytes(memory[DS:DS+base.DATA_SIZE]),writes
+    return data,writes
 
 
 def assert_computed_registers(operation, result):

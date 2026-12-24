@@ -47,6 +47,50 @@ class FixtureGuest:
         return self.cpu
 
 
+class TraceGuest(FixtureGuest):
+    """Keep translated instructions for one immutable program and load address."""
+
+    def __init__(self, address, body, calls, *, memory=None, prefix=0, seen=None):
+        from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ
+        seed = bytearray(0x400000 if memory is None else memory)
+        end = address + len(body)
+        if not 0 <= address < end <= len(seed) or not 0 <= prefix < len(body):
+            raise ValueError('Invalid trace program')
+        if any(address <= pc < end for pc in calls):
+            raise ValueError('Call stub overlaps trace program')
+        seed[address:end] = body
+        super().__init__(seed)
+        if end > DS:
+            # An alternate load address may be in the normal writable area.
+            page = max(DS, address & ~4095)
+            self.cpu.mem_protect(page, ((end + 4095) & ~4095) - page, UC_PROT_READ | UC_PROT_EXEC)
+        self.entry = address + prefix
+        self.end = end
+        self.calls = dict(calls)
+        self.seen = seen
+        self.callback = None
+        if seen is None:
+            for pc in calls:
+                self.cpu.hook_add(UC_HOOK_CODE, self._step, begin=pc, end=pc)
+        else:
+            self.cpu.hook_add(UC_HOOK_CODE, self._step)
+
+    def _step(self, cpu, pc, size, _):
+        if self.entry <= pc < self.end:
+            self.seen.add(pc - self.entry)
+        else:
+            self.callback(cpu, pc, size, self.calls[pc])
+
+    def execute(self, stop, count, callback):
+        # Every case gets new modeled calls. Never retain a prior case's
+        # trace, expected arguments or guest references through a hook.
+        self.callback = callback
+        try:
+            self.cpu.emu_start(self.entry, stop, count=count)
+        finally:
+            self.callback = None
+
+
 def initial_spans(initial):
     """Pack ordered writes once for every guest given the same model input."""
     runs = []

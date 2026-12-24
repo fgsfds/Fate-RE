@@ -151,6 +151,13 @@ def main():
     accumulators=('keyboard_forward','keyboard_strafe','keyboard_turn')
     packed=('input_forward','input_strafe','input_turn');mouse=('mouse_dx','mouse_dy','mouse_buttons')
     fields=('mouse_buttons',*accumulators,*packed)
+    write_fields = {names[n]: n for n in fields}
+    outcomes = {off: set() for lo, hi, _, _ in ranges for off, ins in old.items()
+                if lo <= off < hi and branch(ins) is not None}
+    # The branch report needs each branch and its two possible successors.
+    # Keep the end sentinel in the path even when there is no next instruction.
+    watched = {START + pc for off in outcomes
+               for pc in (off, branch(old[off]), off + old[off].size)}
     from differential import execution_guard_ranges
     from fixture_guest import prepare_snapshots
 
@@ -163,13 +170,15 @@ def main():
             self.cpu.mem_write(START,code)
             for target in (GET,SCALE):self.cpu.mem_write(target,b'\xc3')
             self.read_registers = prepare_snapshots(self.cpu)
-            # Only the reference needs a full path for the branch coverage
-            # report. Keep full tracing for mutations, and guard every possible
-            # escape, cross-boundary instruction and callback in both copies.
-            if trace:
+            # Mutations get a full trace. All normal paths still guard every
+            # possible escape, cross-boundary instruction and callback.
+            if trace is True:
                 self.cpu.hook_add(UC_HOOK_CODE,self.on_pc)
             else:
-                for lo, hi in execution_guard_ranges([(self.begin,self.end)], {GET,SCALE}):
+                sites = {GET, SCALE}
+                if trace == 'branches':
+                    sites.update(watched)
+                for lo, hi in execution_guard_ranges([(self.begin,self.end)], sites):
                     self.cpu.hook_add(UC_HOOK_CODE,self.on_pc,begin=lo,end=hi)
             self.cpu.hook_add(UC_HOOK_MEM_WRITE,self.on_write)
 
@@ -178,7 +187,8 @@ def main():
         def on_write(self,cpu,access,address,size,value,user):
             if address==STACK-4:
                 assert size==4;self.stack_writes.append(value);return
-            field=next(n for n in fields if names[n]==address)
+            field = write_fields.get(address)
+            assert field is not None, 'unexpected mouse store'
             assert size==(2 if field=='mouse_buttons' else 1 if field in packed else 4)
             self.writes.append((field,size,value))
 
@@ -222,10 +232,10 @@ def main():
             registers = self.read_registers()
             return (memory,tuple(self.writes),tuple(self.calls)),registers[:7],registers[-1]&0x8c5
 
-    orig=Replay(relocated(original,sites))
+    orig=Replay(relocated(original,sites),trace='branches')
     production=Replay(relocated(placed,sites),trace=False)
     natural=Replay(relocated(private,private_sites),private=True,trace=False)
-    all_cases=list(cases());outcomes={old_off:set() for lo,hi,_,_ in ranges for old_off,i in old.items() if lo<=old_off<hi and branch(i) is not None}
+    all_cases=list(cases())
     reg_differences=flag_differences=0
     for poison in (0,0xffffffff):
         for case in all_cases:

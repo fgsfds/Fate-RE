@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 from struct import calcsize, pack, unpack
 
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
@@ -14,6 +13,7 @@ from unicorn.x86_const import (
 
 from check_start_hook import DS, image
 from compare_exe import TARGET_SHA256
+from fixture_guest import TraceGuest
 from le_fixups import pointer_range, read_le_fixups
 from verify_c_leaf import (
     DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations,
@@ -70,12 +70,12 @@ CALLS = {
 }
 
 
-def exercise(memory, body, case):
+INPUT_HISTORY = bytes((index * 37 + 19) & 255 for index in range(256 * 80))
+
+
+def exercise(guest, case):
     players, network, read_index, recording_mode, recorded_count, frame_count, mask = case
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0, len(memory))
-    cpu.mem_write(0, memory)
-    cpu.mem_write(ENTRY, body)
+    cpu = guest.reset()
 
     def write(name, data, offset=0):
         cpu.mem_write(DS + ORIGINAL_DATA[name] + offset, data)
@@ -98,7 +98,7 @@ def exercise(memory, body, case):
     put('input_read_index', 'I', read_index)
     put('event_write_index', 'I', 255)
     put('network_enabled', 'B', network)
-    write('input_history', bytes((index * 37 + 19) & 255 for index in range(256 * 80)))
+    write('input_history', INPUT_HISTORY)
     write('board_state_5ac8c', b'\xa5' * 80)
     put('frame_state_3cd6', 'i', recording_mode)
     put('recorded_frame_count', 'i', recorded_count)
@@ -130,10 +130,7 @@ def exercise(memory, body, case):
 
     trace = []
 
-    def hook(engine, address, size, data):
-        name = CALLS.get(address)
-        if name is None:
-            return
+    def hook(engine, address, size, name):
         arguments = ()
         result = 0
         if name == 'checksum_gameplay_state':
@@ -153,20 +150,19 @@ def exercise(memory, body, case):
         engine.reg_write(UC_X86_REG_ESP, sp + 4)
         engine.reg_write(UC_X86_REG_EIP, target)
 
-    cpu.hook_add(UC_HOOK_CODE, hook)
     for index, register in enumerate(SAVED):
         cpu.reg_write(register, 0xabcd1230 + index)
     cpu.reg_write(UC_X86_REG_EAX, 0xdead1234)
     sentinel = b'\x5a' * 16
     cpu.mem_write(STACK, pack('<I', STOP) + sentinel)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
-    cpu.emu_start(ENTRY, STOP, count=30000)
+    guest.execute(STOP, 30000, hook)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert bytes(cpu.mem_read(STACK + 4, 16)) == sentinel
     assert all(cpu.reg_read(register) == 0xabcd1230 + index
                for index, register in enumerate(SAVED))
-    return trace, bytes(cpu.mem_read(DS, len(memory) - DS - 0x10000))
+    return trace
 
 
 def main():
@@ -194,9 +190,14 @@ def main():
         ((), (0,), (0, 1), (0, 3, 1, 15)),
         (0, 1), (0, 255), (0, 1), (0, 16383), (0, 0xffffffff), (-1, 0, 1, 3, 127),
     ))
+    baseline = TraceGuest(ENTRY, original, CALLS, memory=memory)
+    candidate = TraceGuest(ENTRY, body, CALLS, memory=memory)
     for index, case in enumerate(scenarios):
-        expected, actual = exercise(memory, original, case), exercise(memory, body, case)
-        assert actual == expected, (index, case, expected[0], actual[0], expected[1] == actual[1])
+        expected, actual = exercise(baseline, case), exercise(candidate, case)
+        # Compare exactly the non-stack DATA region without allocating two
+        # multi-megabyte snapshots for every case. Each CPU owns its buffer.
+        same = candidate.memory.startswith(baseline.ram[:-0x10000], DS)
+        assert actual == expected and same, (index, case, expected, actual, same)
     print(json.dumps({'bytes': SIZE, 'le_sites': LE_SITES, 'cases': len(scenarios),
                       'original_and_candidate': 'passed'}))
 

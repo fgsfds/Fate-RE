@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from struct import calcsize, pack, pack_into, unpack, unpack_from
 
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_BLOCK, UC_HOOK_INTR
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_BLOCK, UC_HOOK_CODE, UC_HOOK_INTR
 from unicorn import x86_const as reg
 
 from check_start_hook import DS, image
@@ -47,6 +47,24 @@ def cases(initial):
 
 def d(name):
     return DS + DATA_OFFSETS['_' + name]
+
+
+def watch_loader(cpu, hook, entry, end, blocks):
+    """Keep every external callback and collect instruction coverage once per image."""
+    if not blocks:
+        cpu.hook_add(UC_HOOK_BLOCK, hook)
+        return
+    cpu.hook_add(UC_HOOK_BLOCK, hook, begin=0, end=entry - 1)
+    cpu.hook_add(UC_HOOK_BLOCK, hook, begin=end, end=0xffffffff)
+    # The same sprite clearing loops run thousands of times. Only missing
+    # instructions can extend the union of previously observed blocks.
+    cursor = entry
+    for lo, hi in sorted(blocks):
+        if cursor < lo:
+            cpu.hook_add(UC_HOOK_CODE, hook, begin=cursor, end=lo - 1)
+        cursor = max(cursor, hi)
+    if cursor < end:
+        cpu.hook_add(UC_HOOK_CODE, hook, begin=cursor, end=end - 1)
 
 
 def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=1023, modified=0,
@@ -227,7 +245,7 @@ def scenario(memory, code, names, blocks, entry, number=-1, start=(0, 0), angle=
         calls.append(('text_mode', 3))
 
     cpu.hook_add(UC_HOOK_INTR, bios)
-    cpu.hook_add(UC_HOOK_BLOCK, hook)
+    watch_loader(cpu, hook, entry, entry + len(code), blocks)
     cpu.emu_start(entry, STOP, count=500000)
     if error == 'missing':
         assert tuple(n for n, v in calls) == ('loadboard', *SHUTDOWN, 'text_mode', 'printf', 'exit')

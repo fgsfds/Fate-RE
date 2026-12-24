@@ -3,9 +3,52 @@ import gc
 import unittest
 
 from unicorn import UcError, UC_ERR_WRITE_PROT
-from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_ESP, UC_X86_REG_EFLAGS
+from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_ESP, UC_X86_REG_EFLAGS, UC_X86_REG_EIP
 
-from fixture_guest import DS, FixtureGuest, initial_spans
+from fixture_guest import DS, FixtureGuest, TraceGuest, initial_spans
+
+
+class TraceIsolation(unittest.TestCase):
+    def test_prefix_coverage_callbacks_and_reset_at_both_load_addresses(self):
+        target = 0x1a000
+        for base in (0x31000, 0x330ffc):
+            with self.subTest(base=base):
+                seen, calls = set(), []
+                # A two-byte prefix, CALL stub, INC EAX.
+                code = b'\xcc\xcc\xe8' + (target - base - 7).to_bytes(4, 'little', signed=True) + b'\x40'
+                guest = TraceGuest(base, code, {target: 'stub'}, prefix=2, seen=seen)
+                for value in (4, 123):
+                    cpu = guest.reset()
+                    self.assertEqual(cpu.reg_read(UC_X86_REG_EAX), 0)
+                    self.assertEqual(cpu.mem_read(0x3efffc, 4), bytes(4))
+                    cpu.reg_write(UC_X86_REG_ESP, 0x3f0000)
+
+                    def callback(engine, pc, size, name):
+                        calls.append((pc, name, value))
+                        engine.reg_write(UC_X86_REG_EAX, value)
+                        engine.reg_write(UC_X86_REG_EIP, base + 7)
+
+                    guest.execute(base + len(code), 8, callback)
+                    self.assertEqual(cpu.reg_read(UC_X86_REG_EAX), value + 1)
+                    self.assertEqual(seen, {0, 5})
+                    self.assertIsNone(guest.callback)
+                self.assertEqual(calls, [(target, 'stub', 4), (target, 'stub', 123)])
+
+    def test_protect_relocated_code_and_discard_failed_callback(self):
+        address = 0x330fff
+        program = b'\xa3' + address.to_bytes(4, 'little')
+        guest = TraceGuest(address, program, {}, seen=set())
+        guest.reset()
+        with self.assertRaises(UcError) as error:
+            guest.execute(address + len(program), 2, self.fail)
+        self.assertEqual(error.exception.errno, UC_ERR_WRITE_PROT)
+        self.assertIsNone(guest.callback)
+        self.assertEqual(guest.cpu.mem_read(address, len(program)), program)
+
+    def test_reject_invalid_programs_and_colliding_stubs(self):
+        for start, prefix, calls in ((0, 1, {}), (-1, 0, {}), (0x400000, 0, {}), (150, 0, {150: 'stub'})):
+            with self.subTest(start=start), self.assertRaises(ValueError):
+                TraceGuest(start, b'\x90', calls, prefix=prefix)
 
 
 class GuestIsolation(unittest.TestCase):

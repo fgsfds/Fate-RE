@@ -2,7 +2,7 @@
 import ctypes
 import unittest
 from unicorn import UC_ARCH_X86, UC_MODE_32, Uc, UcError, x86_const as x
-from check_input_actions import prepare_snapshots
+from check_input_actions import Case, DATA, FIELDS, KEYS, Memory, prepare_snapshots
 
 
 REGISTERS = tuple(getattr(x, 'UC_X86_REG_' + name) for name in
@@ -10,6 +10,20 @@ REGISTERS = tuple(getattr(x, 'UC_X86_REG_' + name) for name in
 
 
 class ActionSnapshotTests(unittest.TestCase):
+    def test_key_aliases_share_writes_but_leave_the_seed_unchanged(self):
+        keys = bytes(range(256))
+        case = Case({'key_fifo_read': 17}, {'key_run': 87, 'key_action_11': 87}, keys)
+        state = Memory(case)
+        state.write(KEYS + 87, 1, 256)
+        self.assertEqual((state.key('key_run'), state.key('key_action_11')), (0, 0))
+        self.assertEqual(state.read(KEYS + 86, 2), 86)
+        self.assertEqual(state.writes, [(DATA + KEYS + 87, 1, 0)])
+        self.assertEqual(state.fifo_reads, [])
+        self.assertEqual(state.get('key_fifo_read'), 17)
+        self.assertEqual(state.fifo_reads, [DATA + FIELDS['key_fifo_read'][0]])
+        self.assertEqual(dict(state.initial)[KEYS], keys)
+        self.assertEqual(Memory(case).key('key_run'), 87)
+
     def test_all_registers_live_in_independent_guests(self):
         guests = [Uc(UC_ARCH_X86, UC_MODE_32) for _ in range(2)]
         readers = [prepare_snapshots(cpu) for cpu in guests]

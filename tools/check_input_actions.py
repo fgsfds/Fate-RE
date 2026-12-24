@@ -26,16 +26,28 @@ class Memory:
         self.bytes={};self.writes=[];self.fifo_reads=[];self.calls=[];self.steps=0;self.terminates=True
         for n,value in case.state.items():self.store(n,value,False)
         for n,value in case.indices.items():self.write(KEY_FIELDS[n],1,value,False)
-        for i,value in enumerate(case.keys):self.bytes[KEYS+i]=value
-        self.initial=dict(self.bytes)
+        assert len(case.keys) == 256
+        self.initial = initial_spans(self.bytes) + ((KEYS, bytes(case.keys)),)
+        self.keys = bytearray(case.keys)
     def read(self,address,size):
         if address in (FIELDS['key_fifo_read'][0],FIELDS['key_fifo_write'][0]):self.fifo_reads.append(DATA+address)
+        if size == 1:
+            if KEYS <= address < KEYS + 256:
+                return self.keys[address - KEYS]
+            return self.bytes.get(address, 0xa5)
+        if KEYS <= address < KEYS + 256:
+            assert address + size <= KEYS + 256
+            return int.from_bytes(self.keys[address - KEYS:address - KEYS + size], 'little')
         return int.from_bytes(bytes(self.bytes.get(address+i,0xa5) for i in range(size)),'little')
     def get(self,n):return self.read(*FIELDS[n])
     def key(self,n):return self.read(KEYS+self.read(KEY_FIELDS[n],1),1)
     def write(self,address,size,value,record=True):
         value&=(1<<(8*size))-1
-        for i,b in enumerate(value.to_bytes(size,'little')):self.bytes[address+i]=b
+        if KEYS <= address < KEYS + 256:
+            assert size == 1
+            self.keys[address - KEYS] = value
+        else:
+            for i,b in enumerate(value.to_bytes(size,'little')):self.bytes[address+i]=b
         if record:self.writes.append((DATA+address,size,value))
     def store(self,n,value,record=True):self.write(*FIELDS[n],value,record)
 def model(case,max_steps=64):
@@ -209,6 +221,8 @@ def main():
             result=(result|(value<<bit))&0xffff
         return result
 
+    fifo_read, fifo_write = (DATA + FIELDS[n][0] for n in ('key_fifo_read', 'key_fifo_write'))
+
     class Replay:
         def __init__(self,code):
             self.cpu=Uc(UC_ARCH_X86,UC_MODE_32);self.cpu.mem_map(0,0x410000)
@@ -230,10 +244,14 @@ def main():
             if address==STACK-4:assert size==4;self.call_returns.append(value);return
             assert DATA<=address and address+size<=DATA+0x28a300,'tail DATA/frame write extent'
             self.writes.append((address,size,value))
-            if address==DATA+FIELDS['key_fifo_read'][0]:self.steps+=1
+            if address==fifo_read:self.steps+=1
         def on_read(self,cpu,access,address,size,value,user):
-            if address in (DATA+FIELDS['key_fifo_read'][0],DATA+FIELDS['key_fifo_write'][0]):assert size==1;self.reads.append(address)
-            if STACK<=address<STACK+28:assert size==4;self.frame_reads.append(address)
+            if address == fifo_read or address == fifo_write:
+                assert size == 1
+                self.reads.append(address)
+            elif STACK <= address < STACK + 28:
+                assert size == 4
+                self.frame_reads.append(address)
         def on_pc(self,cpu,pc,size,user):
             if pc==CALL:
                 assert cpu.reg_read(reg['esp'])==STACK-4
@@ -258,19 +276,18 @@ def main():
                 assert cpu.reg_read(reg['ebp'])==self.saved['ebp'] and cpu.reg_read(reg['esp'])==STACK+4,'borrowed five-word frame'
                 self.contracts.add('return_frame')
             if pc==FIFO and self.steps==64:self.cycle=True;cpu.emu_stop()
-        def run(self,case,poison=0,verify_reads=True,oracle=None,initial=None):
-            if initial is None:
-                initial = initial_spans(Memory(case).initial)
+        def run(self,case,poison=0,verify_reads=True,oracle=None):
+            expected_model = oracle if oracle is not None else model(case)
             self.case=case;self.poison=poison;cpu=self.cpu
             for address,size in self.previous:cpu.mem_write(address,b'\xa5'*size)
-            for address, content in initial:
+            for address, content in expected_model.initial:
                 cpu.mem_write(DATA + address, content)
             for i,n in enumerate(general):cpu.reg_write(reg[n],(0x81a3b5c7+i)^poison)
             self.saved={n:(0xc0111111+i*0x111111)^poison for i,n in enumerate(saved_names)}
             frame=b''.join(struct.pack('<I',v) for v in self.saved.values())+struct.pack('<I',STOP)
             cpu.mem_write(STACK-64,b'\x5a'*128);cpu.mem_write(STACK,frame);cpu.reg_write(reg['esp'],STACK);cpu.reg_write(reg['eflags'],0x202)
             self.writes=[];self.reads=[];self.calls=[];self.frame_reads=[];self.call_returns=[];self.boundaries=[];self.contracts=set();self.steps=0;self.cycle=False
-            cpu.emu_start(BEGIN,STOP,count=5000);expected_model=oracle if oracle is not None else model(case)
+            cpu.emu_start(BEGIN,STOP,count=5000)
             assert self.writes==expected_model.writes,'tail ordered writes'
             if verify_reads:assert self.reads==expected_model.fifo_reads,'FIFO volatile read observations'
             assert self.calls==expected_model.calls,'brightness call arguments'
@@ -283,18 +300,19 @@ def main():
             # The ordered trace above checks every store. Read each final range once.
             self.previous = {(address, size) for address, size, _ in self.writes}
             for address, size in self.previous:
+                if DATA + KEYS <= address < DATA + KEYS + 256:
+                    continue  # The entire key array is checked below.
                 expected = bytes(expected_model.bytes.get(address-DATA+i,0xa5) for i in range(size))
                 assert bytes(cpu.mem_read(address,size)) == expected, 'tail final DATA'
-            assert bytes(cpu.mem_read(DATA+KEYS,256))==bytes(expected_model.bytes[KEYS+i] for i in range(256)),'tail complete key array'
+            assert cpu.mem_read(DATA+KEYS,256)==expected_model.keys,'tail complete key array'
             return tuple(self.writes),tuple(self.calls),tuple(self.reads),tuple(self.boundaries),self.snapshot(),self.cycle
     orig=Replay(relocated(original,sites));production=Replay(relocated(placed,sites));all_cases=list(cases())
     contracts=set();cycles=0
     for case in all_cases:
         m=model(case)
-        initial = initial_spans(m.initial)
         for poison in (0,0xffffffff):
-            expected_replay = orig.run(case, poison, oracle=m, initial=initial)
-            actual = production.run(case, poison, oracle=m, initial=initial)
+            expected_replay = orig.run(case, poison, oracle=m)
+            actual = production.run(case, poison, oracle=m)
             assert expected_replay == actual, 'tail original/placed state'
             contracts.update(production.contracts)
             read,write=case.state['key_fifo_read'],case.state['key_fifo_write']

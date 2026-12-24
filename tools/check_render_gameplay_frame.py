@@ -4,11 +4,11 @@ from pathlib import Path
 from struct import pack, unpack
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
-from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn import x86_const as reg
 
 from build_watcom100a import gameplay_frame
 from check_start_hook import DS
+from fixture_guest import TraceGuest
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 ENTRY, PREFIX, SIZE = 0x2c48d, 80, 3376
@@ -56,13 +56,11 @@ def cases():
     yield dict(mode=2, players=4, ripple=False, extras=True)
 
 
-def run(code, base, seen, *, players=1, ratio=31876, mode=3, network=False, backend=0,
+def run(guest, *, players=1, ratio=31876, mode=3, network=False, backend=0,
         movement=0, stale=False, listener=FOCUS, tilt=0, detail=0, cold=False,
         viewing=FIX, window=WINDOW, overlay=False, extras=False, visible=False,
         hit=None, ripple=True, length=0):
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0, 0x400000)
-    cpu.mem_write(base, bytes(code))
+    cpu = guest.reset()
 
     def loc(name):
         return DS + DATA_OFFSETS['_' + name]
@@ -297,9 +295,6 @@ def run(code, base, seen, *, players=1, ratio=31876, mode=3, network=False, back
         emu.reg_write(reg.UC_X86_REG_ESP, sp + 4 + (0 if cdecl else 4 * rest))
         emu.reg_write(reg.UC_X86_REG_EIP, ret)
 
-    for symbol in gameplay_frame().calls:
-        target = FUNCTION_ADDRESSES[symbol]
-        cpu.hook_add(UC_HOOK_CODE, callback, symbol[:-1], target, target)
     cpu.mem_write(STACK - 104 + 64, pack('<I', 7))
     cpu.mem_write(STACK, pack('<I', STOP))
     cpu.reg_write(reg.UC_X86_REG_ESP, STACK)
@@ -307,10 +302,7 @@ def run(code, base, seen, *, players=1, ratio=31876, mode=3, network=False, back
         cpu.reg_write(r, 0xbeef0000 + i)
     cpu.reg_write(ARGS[0], FOCUS)
     cpu.reg_write(ARGS[1], ratio & MASK)
-    entry = base + PREFIX
-    cpu.hook_add(UC_HOOK_CODE, lambda emu, pc, n, _: seen.add(pc - entry),
-                 None, entry, base + len(code) - 1)
-    cpu.emu_start(entry, STOP, count=60000)
+    guest.execute(STOP, 60000, callback)
     assert cpu.reg_read(reg.UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK + 4
     assert all(cpu.reg_read(r) == 0xbeef0000 + i for i, r in enumerate(SAVED))
@@ -337,9 +329,11 @@ def exercise(base, code, unit=None):
     import frame_layout as layout
     expected = layout.INSTRUCTIONS[unit] if unit else 844
     seen = set()
+    calls = {FUNCTION_ADDRESSES[symbol]: symbol[:-1] for symbol in gameplay_frame().calls}
+    guest = TraceGuest(base, code, calls, prefix=PREFIX, seen=seen)
     for index, case in enumerate(cases(), 1):
         try:
-            run(code, base, seen, **case)
+            run(guest, **case)
         except Exception as exc:
             raise AssertionError((index, case, exc)) from exc
     insns = {a: (mn, ops) for a, _, mn, ops in

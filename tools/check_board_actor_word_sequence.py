@@ -87,12 +87,13 @@ def check_private_order(phases):
 
 
 def model(memory, rows):
-    changed = bytearray(memory); writes = []
+    changed = bytearray(memoryview(memory)[DS:DS+base.DATA_SIZE])
+    writes = []
     for slot, field, value in rows:
-        where = DS + FIELDS[field] + slot*2
+        where = FIELDS[field] + slot*2
         changed[where:where+2] = (value & 65535).to_bytes(2, 'little')
-        writes.append((where, 2, value & 65535))
-    return bytes(changed[DS:DS+base.DATA_SIZE]), writes
+        writes.append((DS + where, 2, value & 65535))
+    return changed, writes
 
 
 def main():
@@ -136,6 +137,10 @@ def main():
     assert len(natural) == 990 and len(bindings) == 61
     original = image(exe); pointers = read_le_fixups(exe)['pointers']; cases = []
     by_site = {index: row for row in ROWS for index in row[1:3]}
+    # All 576 positive cases share only their immutable initial image.
+    initial, registers = base.seed(original, 7)
+    seed = bytes(initial)
+    before, after = base.SliceReplay(seed), base.SliceReplay(seed)
     for o in operations:
         slot,index,store,field,value,source,gap = by_site[o['address']]
         address = o['address']; size = o['size']
@@ -147,19 +152,19 @@ def main():
         assert loaded == natural[o['begin']:o['end']]
         for test_slot in ((slot,0x8000,0xffff) if o['piece']=='index' else (slot,0,500)):
             for upper,flags in ((0,0x202),(0xabcd,0xad7)):
-                memory,regs = base.seed(original,7); regs = list(regs)
+                regs = list(registers)
                 regs[0] = upper<<16 | test_slot
                 wanted_regs = regs.copy()
                 if o['piece']=='index':
                     wanted_regs[3] = (test_slot if test_slot<32768 else test_slot-65536)&0xffffffff
-                    wanted = (bytes(memory[DS:DS+base.DATA_SIZE]),[],tuple(wanted_regs),flags)
+                    wanted = (before.data,[],tuple(wanted_regs),flags)
                 else:
                     regs[3] = test_slot; wanted_regs[3] = test_slot
                     r = {'cx':2,'si':4,'di':5}[source]
                     regs[r] = wanted_regs[r] = upper<<16 | value
-                    wanted = (*model(memory,[(test_slot,field,value)]),tuple(wanted_regs),flags)
-                reference = base.execute(memory,tuple(regs),flags,original[address:address+size],address)
-                placed = base.execute(memory,tuple(regs),flags,loaded,address)
+                    wanted = (*model(seed,[(test_slot,field,value)]),tuple(wanted_regs),flags)
+                reference = base.execute(seed,tuple(regs),flags,original[address:address+size],address,replay=before)
+                placed = base.execute(seed,tuple(regs),flags,loaded,address,replay=after)
                 assert reference[:4] == placed[:4] == wanted
                 assert reference[4] == placed[4] == 0
                 cases.append(dict(site=address,slot=test_slot,upper=upper,flags=flags))
