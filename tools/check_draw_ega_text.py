@@ -13,10 +13,11 @@ from unicorn.x86_const import (
     UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EIP,
 )
 
+from bind_melee_group import bind_switch_group
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
+    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, verify_leaf_relocations,
 )
 
 SYMBOL = 'draw_ega_text_'
@@ -175,11 +176,15 @@ def check_generated(module, blob):
 
 
 def check_linked(module, blob, executable):
+    check_placements(module.bind, blob, executable)
+
+
+def check_placements(bind, blob, executable):
     memory = image(executable)
     tail = memory[TAIL:TAIL + 6]
     assert tail == bytes.fromhex('5d 5f 5e c2 08 00')
     for start in (ENTRY, 0x330000):
-        fields = module.bind(blob, base=start, loaded=True)
+        fields = bind(blob, base=start, loaded=True)
         check_ega_fields(*fields, start, True)
         body = fields[0]
         if start == ENTRY:
@@ -188,28 +193,27 @@ def check_linked(module, blob, executable):
             try:
                 check_case(body, tail, *case, start=start)
             except AssertionError as error:
-                raise AssertionError(f'10.0a EGA text at {start:#x} failed for {case}') from error
+                raise AssertionError(f'EGA text at {start:#x} failed for {case}') from error
+
+
+def bind_ega(blob, *, base=ENTRY, loaded=False):
+    return bind_switch_group(blob, symbol=SYMBOL, prefix_size=0, base=base, loaded=loaded,
+                             data_targets={'_' + name: DATA_OFFSETS['_' + name] for name in DATA},
+                             call_targets={'finish_ega_text_': TAIL})
 
 
 def check(executable, obj):
-    original = image(executable)
     raw, size = LEAVES[SYMBOL]
     assert raw - 0x25600 == ENTRY
-    code, bindings = bind_leaf_details(
-        obj, SYMBOL, DATA_OFFSETS, address=ENTRY, functions=FUNCTION_ADDRESSES,
-    )
+    fields = bind_ega(obj)
+    check_ega_fields(*fields, ENTRY, False)
+    code, bindings = fields[:2]
     assert len(code) == size and code == executable[raw:raw + size]
     verify_leaf_relocations(code, bindings, read_le_fixups(executable)['pointers'], ENTRY)
-    restored, _ = bind_leaf_details(
-        obj, SYMBOL, {'_' + name: address for name, address in DATA.items()},
-        address=ENTRY, functions=FUNCTION_ADDRESSES,
-    )
-    for label, source in (('original', original[ENTRY:ENTRY + size]), ('restored', restored)):
-        for case in CASES:
-            try:
-                check_case(source, original[TAIL:TAIL + 8], *case)
-            except AssertionError as error:
-                raise AssertionError(f'{label} EGA text case {case} failed') from error
+    # At ENTRY equality is checked before execution. Replay the same cases
+    # at a different address to catch fixed internal branches instead of
+    # executing the identical image twice at ENTRY.
+    check_placements(bind_ega, obj, executable)
     return size, len(bindings), len(CASES)
 
 
@@ -219,4 +223,4 @@ if __name__ == '__main__':
     parser.add_argument('object', type=Path, help='Watcom object containing draw_ega_text_')
     args = parser.parse_args()
     size, relocations, cases = check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} original and {cases} restored EGA text cases')
+    print(f'PASS: {size} bytes, {relocations} LE relocations, {cases} EGA text cases at each of two addresses')

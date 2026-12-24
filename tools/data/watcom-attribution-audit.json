@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "40ea749a0a85f007ed24671990613c2a37ad07334cae02585ae44a45b496acd0",
-  "report_sha256": "759880260ba1d7987463d773de20fe87acd713a299f918879baa00cc9aaa28b7",
+  "build_inventory_sha256": "0c5918f0d0070127e13562cfee812df8c86eef44970d0dedd5a7ddba23293348",
+  "report_sha256": "8498813393a39374b3db7b0bd499590b187e0f35d377fba9cefd397921395f86",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 372900,
+  "compiler_instructions": 372937,
   "compiler_tables_and_alignment": 5161,
-  "inline_assembly": 15595,
+  "inline_assembly": 15558,
   "standalone_assembly": 20983,
   "unattributed": 0,
   "measured_routines": 9267,
@@ -688,6 +688,11 @@
       "source": "src/runtime/fpu_word_memory_restore.c",
       "evidence": "tools/data/watcom-frame-header-fpwmemc-transfer.json",
       "sha256": "cfba475fb16a54da113ebd78edf8fdda037c278ac708954570c1f9c17144402a"
+    },
+    {
+      "source": "src/engine/draw_ega_text.c",
+      "evidence": "tools/data/watcom-ega-loop-transfer.json",
+      "sha256": "642d6b52d33ad5948b858a4044a7dbcaa55053462aec6fbecf67948aeed897e4"
     }
   ],
   "standalone_transfers": [

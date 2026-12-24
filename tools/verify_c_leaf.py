@@ -2640,8 +2640,6 @@ FUNCTION_ADDRESSES.update({
     'finish_screen_text_': 0x4918a,
     'draw_ega_text_': LEAVES['draw_ega_text_'][0] - 0x25600,
     'finish_ega_text_': 0x4918a,
-    'split_ega_row_start_': 0x55f7e,
-    'split_ega_row_check_': 0x560a3,
     'finish_palookup_': 0x4918a,
     'engine_malloc_': 0x4478c,
     'getclosestcol_': 0x5976c,

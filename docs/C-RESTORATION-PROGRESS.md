@@ -479,10 +479,13 @@ The optional [Watcom 10.0a EGA text function](../src/engine/print_text_16.c)
 supplies 638 compiler bytes and 52 inline bytes. There are 17 port
 instructions, eight two-byte latch reads, eight two-byte pixel writes
 and a three-byte frame release. The [bundled C function](../src/engine/draw_ega_text.c)
-keeps its 551 compiler bytes and 139 inline bytes. It uses volatile C
-accesses for those same 32 pixel bytes. The historical version recovers
-119 other bytes as compiler output, a net gain of 87. The [test](../tools/check_draw_ega_text.py)
-checks both implementations against the same controller model.
+now has 623 compiler bytes and 67 inline bytes. Volatile C accesses
+generate the 32 pixel bytes. Port intrinsics recovered 35 more bytes,
+and [eight measured ranges](../tools/data/watcom-ega-loop-transfer.json)
+account for another 37 in the split-row loop, mask setup and addressing.
+Both builds have three DATA references and a single jump to the shared
+return. The [test](../tools/check_draw_ega_text.py) checks both versions
+against the same controller model at two addresses.
 
 [Keyboard turning](../src/fate/player_turn.c) covers 200 consecutive
 bytes, including all twelve branches and eleven symbolic data references.
@@ -1466,12 +1469,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 372,900 | 89.934% |
+| Compiler-generated instructions | 372,937 | 89.943% |
 | Compiler tables and alignment | 5,161 | 1.245% |
-| Inline assembly in C objects | 15,595 | 3.761% |
+| Inline assembly in C objects | 15,558 | 3.752% |
 | Standalone assembly, tables and alignment | 20,983 | 5.061% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 36,578 | 8.822% |
+| **Known assembly including inline assembly** | 36,541 | 8.813% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

@@ -42,10 +42,6 @@ extern void restore_ega_text_frame(void);
 #pragma aux restore_ega_text_frame = "add esp,2ch" modify exact [];
 extern void finish_ega_text(void);
 #pragma aux finish_ega_text aborts modify exact [];
-extern void split_ega_row_check(void);
-#pragma aux split_ega_row_check aborts modify exact [];
-extern void split_ega_row_start(void);
-#pragma aux split_ega_row_start aborts modify exact [];
 #pragma aux draw_ega_text parm caller [eax] [edx] [ebx] [ecx] aborts modify exact [eax ebx ecx edx esi edi];
 
 /* An aligned glyph reads the byte immediately after the eight-entry table. */
@@ -71,10 +67,8 @@ extern unsigned long bind_ebx(unsigned long);
 #pragma aux bind_ebx = parm [ebx] value [ebx] modify exact [];
 extern long byte_x(long);
 #pragma aux byte_x = parm [edx] value [edx] modify exact [];
-extern void position_ega_glyph(unsigned long);
-#pragma aux position_ega_glyph = "mov dh,[esp+20h]" "lea ebx,[eax+0a0000h]" parm [eax] modify exact [ebx edx];
-extern unsigned long decrement_mask(unsigned long, long);
-#pragma aux decrement_mask = "dec ch" parm [eax] [edx] value [eax] modify exact [ecx];
+extern void set_ega_alignment(unsigned char);
+#pragma aux set_ega_alignment = "" parm [dh] modify exact [dh];
 extern unsigned char ega_glyph_alignment(void);
 #pragma aux ega_glyph_alignment = value [dh] modify exact [];
 extern short ega_background(void);
@@ -126,12 +120,12 @@ extern long current_edx(void);
 #pragma aux current_edx = value [edx] modify exact [];
 
 /* Keep the variable shifts in CL so the live mask in CH survives. */
-extern long start_left_mask(long, unsigned char);
-#pragma aux start_left_mask = "mov edx,3cfh" "sar eax,cl" "mov edi,ebx" parm [eax] [cl] value [eax] modify exact [eax edx edi];
+/* Reserve EDI for the following destination load. On the narrow path
+ * the shift precedes that load, while the wide path already has a pixel. */
+extern long split_mask(long, unsigned char);
+#pragma aux split_mask = "sar eax,cl" parm [eax] [cl] value [eax] modify exact [eax edi];
 extern long right_mask(long, unsigned char);
 #pragma aux right_mask = "shl eax,cl" parm [eax] [cl] value [eax] modify exact [eax];
-extern volatile unsigned char *current_pixel(void);
-#pragma aux current_pixel = value [edi] modify exact [];
 
 extern unsigned char glyph_bits(void);
 #pragma aux glyph_bits = value [dl] modify exact [];
@@ -150,16 +144,12 @@ extern long raw_glyph(void);
 #pragma aux raw_glyph = value [edx] modify exact [];
 extern void set_edx(long);
 #pragma aux set_edx = parm [edx] modify exact [edx];
-extern volatile unsigned char *prepare_wide_pixel(void);
-#pragma aux prepare_wide_pixel = "mov edi,ebx" "mov dl,ch" value [edi] modify exact [edi dl];
 extern long shift_glyph(long, unsigned char);
 #pragma aux shift_glyph = "sar eax,cl" parm [eax] [cl] value [eax] modify exact [eax];
 extern long shift_wide_glyph(long, unsigned char);
 #pragma aux shift_wide_glyph = "shl edx,cl" parm [edx] [cl] value [edx] modify exact [edx];
 
 /* The split path writes each scanline across two adjacent EGA bytes. */
-extern void setup_split_ega_glyph(void);
-#pragma aux setup_split_ega_glyph = "xor edi,edi" "jmp split_ega_row_check" modify exact [edi];
 extern long row_number(void);
 #pragma aux row_number = value [ebp] modify exact [];
 extern void keep_row_bits(unsigned char);
@@ -217,8 +207,10 @@ next_character:
         column = byte_x(frame.x);
         offset = row_offset(offset << 4);
         column = byte_x(column >> 3);
-        offset = decrement_mask(offset, column);
-        position_ega_glyph(offset + column);
+        keep_ega_mask_base(left_mask() - 1);
+        offset = row_offset(offset + column);
+        set_ega_alignment((unsigned char)frame.x);
+        carry_column((unsigned char *)(offset + 0xa0000UL));
     }
     if (ega_glyph_alignment() & 7)
         goto split;
@@ -271,7 +263,9 @@ check_aligned_row:
     goto advance;
 
 split:
-    setup_split_ega_glyph();
+    carry_row(0);
+    goto check_split;
+split_row:
     if (ega_background() >= 0) {
         long width = expanded_glyph(frame.width);
         prepare_right_byte();
@@ -296,9 +290,11 @@ split:
             /* Small glyphs occupy the middle five bits of each font row. */
             frame.scratch = ega_accumulator(frame.x) & 7;
             count = shift_bits((unsigned char)frame.scratch);
-            mask = start_left_mask(0x7c, count);
+            mask = ega_accumulator(0x7c);
+            set_edx(0x3cf);
+            mask = split_mask(mask, count);
+            pixel = ega_destination(left_byte());
             port = current_edx();
-            pixel = current_pixel();
             outp(port, mask);
             prime_latch(*pixel);
             *pixel = (unsigned char)ega_accumulator(ega_background());
@@ -344,7 +340,8 @@ split:
         frame.scratch = bits;
         keep_accumulator(bits);
         set_edx(0);
-        pixel = prepare_wide_pixel();
+        pixel = ega_destination(left_byte());
+        keep_row_bits(left_mask());
         bits = shift_glyph(current_accumulator(), count);
         mask = current_edx();
         frame.mask = mask;
@@ -370,8 +367,10 @@ split:
         mask = expanded_glyph(bits);
         count = shift_bits(glyph_alignment());
         frame.mask = mask;
-        mask = start_left_mask(mask, count);
-        pixel = current_pixel();
+        mask = ega_accumulator(mask);
+        set_edx(0x3cf);
+        mask = split_mask(mask, count);
+        pixel = ega_destination(left_byte());
         outp(current_edx(), mask);
         prime_latch(*pixel);
         color = ega_accumulator(frame.foreground);
@@ -387,9 +386,12 @@ split:
         carry_row(frame.row + 1);
         carry_column(left_byte() + 80);
     }
+check_split:
+    saved_background = background_value();
     frame.row = current_edi();
     if (frame.row < 8)
-        split_ega_row_start();
+        goto split_row;
+    keep_background(saved_background);
 
 advance:
     frame.x += ega_accumulator(frame.width);

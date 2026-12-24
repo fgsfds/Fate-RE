@@ -1,0 +1,222 @@
+{
+  "bytes": 690,
+  "previous_inline": 104,
+  "transferred_ranges": [
+    [
+      178,
+      180
+    ],
+    [
+      182,
+      192
+    ],
+    [
+      331,
+      338
+    ],
+    [
+      402,
+      407
+    ],
+    [
+      409,
+      411
+    ],
+    [
+      516,
+      520
+    ],
+    [
+      584,
+      589
+    ],
+    [
+      591,
+      593
+    ]
+  ],
+  "inline_bytes": 67,
+  "inline_offsets": [
+    [
+      0,
+      19
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      100,
+      102
+    ],
+    [
+      201,
+      203
+    ],
+    [
+      247,
+      252
+    ],
+    [
+      256,
+      263
+    ],
+    [
+      305,
+      309
+    ],
+    [
+      311,
+      312
+    ],
+    [
+      347,
+      350
+    ],
+    [
+      407,
+      409
+    ],
+    [
+      435,
+      437
+    ],
+    [
+      453,
+      457
+    ],
+    [
+      492,
+      495
+    ],
+    [
+      520,
+      522
+    ],
+    [
+      554,
+      556
+    ],
+    [
+      589,
+      591
+    ],
+    [
+      610,
+      612
+    ],
+    [
+      675,
+      676
+    ],
+    [
+      682,
+      685
+    ]
+  ],
+  "before_source_sha256": "ea397b1a27e23ac0735b46c1bbb9062fa7d4c09644005f8e99c7818aac2aa545",
+  "source_sha256": "396b584971bc883b3a55744568013e5954d42b98434f3b66dbbffcbd5067ee99",
+  "ordinary_object_sha256": "db21fc240bea10319e7e97e2b7e2027571fe94d155a41bb48873e1a9614f42b4",
+  "marker_object_sha256": "f25e7206149cb0e279312db6913e0073914e01eff75a57f77ffd3fbfd71e7d65",
+  "baseline_marker_sha256": "e1bfc5e3f0b1a4498b64921211bd995b9dcfef323d1d35dc0ee3f80afd4406a6",
+  "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
+  "object": "egatext.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "inventory_sha256": "0c5918f0d0070127e13562cfee812df8c86eef44970d0dedd5a7ddba23293348",
+  "baseline_report_sha256": "759880260ba1d7987463d773de20fe87acd713a299f918879baa00cc9aaa28b7",
+  "updated_report_sha256": "8498813393a39374b3db7b0bd499590b187e0f35d377fba9cefd397921395f86",
+  "publics": [
+    {
+      "symbol": "draw_ega_text_",
+      "offset": 0,
+      "raw_offset": 504876,
+      "bytes": 690,
+      "previous_inline": 104,
+      "inline_bytes": 67,
+      "inline_offsets": [
+        [
+          0,
+          19
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          100,
+          102
+        ],
+        [
+          201,
+          203
+        ],
+        [
+          247,
+          252
+        ],
+        [
+          256,
+          263
+        ],
+        [
+          305,
+          309
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          347,
+          350
+        ],
+        [
+          407,
+          409
+        ],
+        [
+          435,
+          437
+        ],
+        [
+          453,
+          457
+        ],
+        [
+          492,
+          495
+        ],
+        [
+          520,
+          522
+        ],
+        [
+          554,
+          556
+        ],
+        [
+          589,
+          591
+        ],
+        [
+          610,
+          612
+        ],
+        [
+          675,
+          676
+        ],
+        [
+          682,
+          685
+        ]
+      ]
+    }
+  ],
+  "before_source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  },
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

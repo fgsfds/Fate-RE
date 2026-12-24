@@ -270,7 +270,10 @@ run 44 cases each at 0x55e2c and 0x330000. They check both font sizes,
 all eight horizontal alignments, transparent and opaque backgrounds,
 port events, latch reads, video writes, saved registers and stack cleanup.
 The bundled [compiler-specific version](../src/engine/draw_ega_text.c)
-remains in the default build.
+remains in the default build. Its split-row entry and loop test are
+local labels. Watcom resolves both branches within the object. The
+fixture checks the four OMF fields, pinned bytes and LE relocations
+before replaying the cases at both addresses.
 
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
