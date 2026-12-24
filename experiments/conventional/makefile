@@ -117,6 +117,44 @@ pcm.lib : pcminput.obj pcmaudio.obj
 pcm.exe : pcmhost.obj pcm.lib pcm.rsp
     $(LD) @pcm.rsp
 
+# Consecutive interpolation, presentation, audio, configuration and video.
+frontend : front.exe .SYMBOLIC
+
+interp.obj : interp.c
+intdraw.obj : intdraw.c
+sttext.obj : sttext.c
+viewbdf.obj : viewbdf.c
+presgrp.obj : presgrp.c bsprite.h audatten.c audiocfg.c audiopan.c audshut.c &
+             avol.c cfgabi.h sndstub.c dispres.c distime.c dosio.h &
+             gametime.c audinit.c sndinit.c sndindex.c playsnd.c sndslot.h &
+             sndstop.c updaudio.c
+    $(CC) presgrp.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+dispatch.obj : dispatch.c
+audset.obj : audset.c audflags.c audlevel.c
+    $(CC) audset.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+cfgunit.obj : cfgunit.c cfgins.c cfgapnd.c cfgapval.c cfgabi.h cfgbool.c &
+             cfgclose.c cfgkey.c cfgopen.c cfgread.c cfgrem.c cfgsect.c &
+             cfgcopy.c dosio.h hexdigit.c hexparse.c cfgparse.c cfgline.c &
+             cfgnumb.c cfgvalue.c
+    $(CC) cfgunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+vidcfg.obj : vidcfg.c viddefs.h vidload.c vidset.c dosio.h
+    $(CC) vidcfg.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+fronthst.obj : fronthst.c palhost.c palfade.h sndslot.h bsprite.h
+    $(CC) fronthst.c /4r /s /od /bt=dos /fo=$@
+
+front.lib : interp.obj intdraw.obj sttext.obj viewbdf.obj presgrp.obj &
+           dispatch.obj audset.obj cfgunit.obj presinp.obj palfade.obj &
+           vidcfg.obj front.lst
+    $(AR) front.lib /n /b @front.lst
+
+front.exe : front.lib ksqrt.obj getangle.obj mouse.obj vgapal.obj &
+           fronthst.obj front.rsp
+    $(LD) @front.rsp
+
 palette : palette.exe .SYMBOLIC
 
 palfade.obj : palfade.c palfade.h fadetab.c fadeloop.c palstart.c &

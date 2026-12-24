@@ -1,0 +1,8 @@
+system dos4g
+name front.exe
+option verbose
+option map=front.map
+file front.lib
+file ksqrt.obj,getangle.obj,mouse.obj,vgapal.obj,fronthst.obj
+alias report_timer_error_=report_game_error_
+alias report_audio_config_error_=report_game_error_

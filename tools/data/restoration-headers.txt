@@ -29,6 +29,7 @@ fate/sndslot.h
 fate/svfields.h
 fate/terminal.h
 fate/vgapal.h
+fate/viddefs.h
 runtime/emuframe.h
 runtime/emupush.h
 runtime/emupop.h

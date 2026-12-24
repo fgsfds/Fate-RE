@@ -1,7 +1,3 @@
-#include "cfgabi.h"
-
-int copy_configuration_value(Configuration *, char *, unsigned);
-#pragma aux (config_call) copy_configuration_value;
 int copy_configuration_value(Configuration *config, char *output, unsigned size)
 {
     const unsigned char *cursor;

@@ -2,10 +2,10 @@
 import argparse
 from hashlib import sha256
 import json
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 import re
 
-from check_library import CLIB105, LEGACY, compare_archive, compare_code
+from check_library import CLIB105, LEGACY, batch_scopes, compare_archive
 from verify import DEMO, report, require
 
 
@@ -62,7 +62,7 @@ def check_placements(result, layouts, *, linked=False):
     return dict(start=hex(first), end_exclusive=hex(cursor), bytes=cursor - first, internal_calls=calls)
 
 
-def check_startup(stage, rekit, layouts, demo_layout, comparison, controls):
+def check_startup(stage, rekit, layouts, demo_layout, comparison):
     image = stage / 'startup.exe'
     link_map = stage / 'startup.map'
     library = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
@@ -101,8 +101,6 @@ def check_startup(stage, rekit, layouts, demo_layout, comparison, controls):
         pos, = match['placements']
         require(pos['wlink']['supported'] and (pos['address'], match['segment']['size']) == (start, size),
                 'Unexpected Build or link-only support placement')
-    if controls:
-        compare_code(rekit, stage / 'ksqrt.obj', controls / 'ksqrt.obj')
     return dict(sha256=digest, records=records, runtime_members=count, aliases=len(aliases),
                 external_names=comparison['external_names'], providers=comparison['providers'])
 
@@ -110,26 +108,16 @@ def check_startup(stage, rekit, layouts, demo_layout, comparison, controls):
 def verify(stage, rekit, *, demo=None, controls=None, startup=False):
     require(not startup or demo, 'The startup link check needs --reference for alias evidence')
     lib = stage / 'gamecore.lib'
-    members = report(rekit, 'relocs', lib, '--members')
-    require(tuple(PureWindowsPath(m['name']).stem.lower() for m in members) == UNITS,
-            'Unexpected gamecore.lib members or order')
+    scopes = batch_scopes(rekit, lib, UNITS, controls, direct=('ksqrt',) if startup else ())
     layouts, counts = [], []
     fields = report(rekit, 'relocs', lib)
     # Preserve every symbolic field, including order, target, frame and addend.
     # Use physical ordinals so container timestamps and offsets do not enter the digest.
     for field in fields:
         field['member'] = field['member']['ordinal']
-    for ordinal, unit in enumerate(UNITS, 1):
-        obj = stage / (unit + '.obj')
-        entry = report(rekit, 'omf-layout', lib, '--member', str(ordinal), '--segment', '_TEXT')
-        del entry['member']
+    for unit in UNITS:
+        entry = {k: v for k, v in scopes[unit].items() if k not in ('symbols', 'fields')}
         layouts.append(entry)
-        require(entry == report(rekit, 'omf-layout', obj, '--segment', '_TEXT'), f'{unit} loose layout')
-        compare_code(rekit, obj, lib, '--actual-member', str(ordinal))
-        if controls:
-            control = controls / obj.name
-            require(entry == report(rekit, 'omf-layout', control, '--segment', '_TEXT'), f'{unit} control layout')
-            compare_code(rekit, obj, control)
         counts.append(dict(size=entry['layout']['size'], fields=entry['relocations']))
     signature = sha256(json.dumps([layouts, fields], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     require(signature == SIGNATURE, 'Changed CODE, public layout or ordered fixups')
@@ -146,7 +134,7 @@ def verify(stage, rekit, *, demo=None, controls=None, startup=False):
         result['demo'] = check_placements(reference, counts)
         if startup:
             result['startup'] = check_startup(stage, rekit, counts, result['demo'],
-                                              reference['provider_comparison'], controls)
+                                              reference['provider_comparison'])
     return result
 
 

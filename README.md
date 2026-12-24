@@ -16,12 +16,12 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.833%** of 414,639 CODE bytes.
-This includes 21,028 standalone bytes (5.071%, including tables and alignment)
+**Known assembly remaining 8.831%** of 414,639 CODE bytes.
+This includes 21,020 standalone bytes (5.069%, including tables and alignment)
 and 15,598 inline bytes (3.762%).
 
 C generated **372,895 instruction bytes (89.932%)**.
-Compiler tables and alignment account for 5,118 more bytes.
+Compiler tables and alignment account for 5,126 more bytes.
 All CODE bytes are now accounted for.
 
 The default build uses **9,116 bytes (2.199%)** of precompiled CODE
@@ -34,13 +34,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 162,639 distinct CODE bytes (39.224%).
-WLINK placed 161,671 of those bytes (38.991% of demo CODE)
+WMAKE built 170,208 distinct CODE bytes (41.050%).
+WLINK placed 169,240 of those bytes (40.816% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **10,257 of 22,549 unique LE relocation
-sites in demo CODE (45.488%)**. This measures the
+The linked ranges contain **10,518 of 22,549 unique LE relocation
+sites in demo CODE (46.645%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -58,13 +58,15 @@ count once per site. The 801 sites outside CODE are excluded.
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Room and sprite renderer | WLINK | 48,957 | 2,933 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
+| Presentation, sound and settings | WLINK | 7,569 | 261 |
 | Color lookup | WLIB | 968 | — |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
 height query module. The room and sprite link reuses the geometry and
 slope modules, `inside` and `clipinsideboxline`. Its new library members
-are `getangle`, `updatesector` and `clipinsidebox`. The counts
+are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses
+interpolation, input, palette and four loose objects. The counts
 exclude test callers, temporary return stubs and runtime
 libraries. See the [build experiments](experiments/conventional/README.md)
 for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).

@@ -568,6 +568,22 @@ overlaps. The host still supplies the raster, cache, file and timer
 interfaces. Resolve them against the engine and game before treating
 this as a runtime configuration.
 
+## Presentation and video settings
+
+The [front-end trial](../experiments/conventional/README.md#linked-presentation-sound-and-settings)
+first diverged at `0x3694a`. The end of the palette unit and the start of
+the video settings loader are eight bytes apart in the demo. A word-aligned
+record holds mode zero and the 320 by 200 dimensions. Both WCC386 versions
+place the plain `const` definition in the first `_TEXT` segment, before the
+load and save routines. The three publics have offsets 0, 8 and 204 in the
+376-byte object. Explicit `#pragma data_seg("_TEXT", "CODE")` instead gave
+the record a separate segment with DWORD alignment in both probes.
+
+After the change all eleven members of `front.lib` link in demo order with
+the same spacing on both kits. WLINK generates the cross-page fixup pair.
+The remaining host storage has no claim to the final DATA or BSS layout.
+Replace individual host definitions as their producers become linkable.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -16,7 +16,7 @@ $archiveOnly = $unit -or $Target -eq 'gamecore'
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -45,7 +45,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -114,7 +114,7 @@ $sources = @{
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
 }
-if ($Target -eq 'palette') {
+if ($Target -in 'palette', 'frontend') {
     $sources = @{
         'src/engine/bmouse.h' = 'bmouse.h'
         'src/engine/getmousevalues.c' = 'mouse.c'
@@ -131,7 +131,68 @@ if ($Target -eq 'palette') {
         'src/fate/wait_vertical_retrace.c' = 'waitret.c'
         'src/fate/write_vga_palette.c' = 'vgapal.c'
         'experiments/conventional/palhost.c' = 'palhost.c'
-        'experiments/conventional/palette.rsp' = 'palette.rsp'
+    }
+    if ($Target -eq 'palette') {
+        $sources['experiments/conventional/palette.rsp'] = 'palette.rsp'
+    }
+}
+if ($Target -eq 'frontend') {
+    $sources += @{
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'src/engine/getangle.c' = 'getangle.c'
+        'src/engine/ksqrt.c' = 'ksqrt.c'
+        'src/fate/append_configuration_integer.c' = 'cfgins.c'
+        'src/fate/append_configuration_section.c' = 'cfgapnd.c'
+        'src/fate/append_configuration_value.c' = 'cfgapval.c'
+        'src/fate/audio_attenuation.c' = 'audatten.c'
+        'src/fate/audio_config.c' = 'audiocfg.c'
+        'src/fate/audio_flags.c' = 'audflags.c'
+        'src/fate/audio_levels.c' = 'audlevel.c'
+        'src/fate/audio_pan.c' = 'audiopan.c'
+        'src/fate/audio_settings.c' = 'audset.c'
+        'src/fate/audio_shutdown.c' = 'audshut.c'
+        'src/fate/audio_volume.c' = 'avol.c'
+        'src/fate/cfgabi.h' = 'cfgabi.h'
+        'src/fate/config_boolean_write.c' = 'cfgbool.c'
+        'src/fate/config_close.c' = 'cfgclose.c'
+        'src/fate/config_key.c' = 'cfgkey.c'
+        'src/fate/config_open.c' = 'cfgopen.c'
+        'src/fate/config_read.c' = 'cfgread.c'
+        'src/fate/config_remove.c' = 'cfgrem.c'
+        'src/fate/config_section.c' = 'cfgsect.c'
+        'src/fate/config_value.c' = 'cfgcopy.c'
+        'src/fate/configuration.c' = 'cfgunit.c'
+        'src/fate/disabled_positioned_sound.c' = 'sndstub.c'
+        'src/fate/dispatch_presentation.c' = 'dispres.c'
+        'src/fate/dispatch_timing.c' = 'distime.c'
+        'src/fate/dispatcher.c' = 'dispatch.c'
+        'src/fate/dosio.h' = 'dosio.h'
+        'src/fate/draw_status_text.c' = 'sttext.c'
+        'src/fate/draw_view_border.c' = 'viewbdf.c'
+        'src/fate/game_timer.c' = 'gametime.c'
+        'src/fate/hex_digit.c' = 'hexdigit.c'
+        'src/fate/hex_parse.c' = 'hexparse.c'
+        'src/fate/initialize_game_audio.c' = 'audinit.c'
+        'src/fate/initialize_sound_slots.c' = 'sndinit.c'
+        'src/fate/interpolation.c' = 'interp.c'
+        'src/fate/interpolation_draw.c' = 'intdraw.c'
+        'src/fate/load_sound_archive.c' = 'sndindex.c'
+        'src/fate/load_video_settings.c' = 'vidload.c'
+        'src/fate/parse_configuration_integer.c' = 'cfgparse.c'
+        'src/fate/play_sound.c' = 'playsnd.c'
+        'src/fate/presentation_group.c' = 'presgrp.c'
+        'src/fate/read_configuration_line.c' = 'cfgline.c'
+        'src/fate/replace_configuration_value.c' = 'cfgnumb.c'
+        'src/fate/sndslot.h' = 'sndslot.h'
+        'src/fate/sound_stop.c' = 'sndstop.c'
+        'src/fate/update_audio.c' = 'updaudio.c'
+        'src/fate/video_settings_save.c' = 'vidset.c'
+        'src/fate/video_settings.c' = 'vidcfg.c'
+        'src/fate/viddefs.h' = 'viddefs.h'
+        'src/fate/write_configuration_value.c' = 'cfgvalue.c'
+        'experiments/conventional/fronthst.c' = 'fronthst.c'
+        'experiments/conventional/front.rsp' = 'front.rsp'
+        'experiments/conventional/front.lst' = 'front.lst'
     }
 }
 if ($Target -eq 'native') {
@@ -352,7 +413,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -367,7 +428,7 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'gamecore', 'startup', 'editor') {
+if ($Target -in 'palette', 'frontend', 'gamecore', 'startup', 'editor') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -439,20 +500,25 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup') {
-        if ($rules -notmatch '(?mi)^gamecore\.lib\s*:\s*([^\r\n]+)') { throw 'Missing gamecore.lib rule' }
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend') {
+        $library = if ($Target -eq 'frontend') { 'front' } else { 'gamecore' }
+        if ($rules -notmatch "(?mi)^$library\.lib\s*:\s*([^\r\n]+)") { throw "Missing $library.lib rule" }
         $deps = $Matches[1].Trim() -split '\s+'
-        $members = @(Get-Content -LiteralPath (Join-Path $stage 'gamecore.lst') | ForEach-Object {
+        $members = @(Get-Content -LiteralPath (Join-Path $stage "$library.lst") | ForEach-Object {
             if ($_ -notmatch '^\-\+([a-z0-9_]{1,8})\.obj$') { throw "Invalid WLIB input $_" }
             $Matches[1]
         })
         [array]::Reverse($members)
         $objects = @($members | ForEach-Object { "$_.obj" })
         if (($members | Sort-Object -Unique).Count -ne $members.Count -or
-            ($objects + 'gamecore.lst') -join ' ' -ne ($deps -join ' ')) {
-            throw 'WLIB order differs from the gamecore.lib prerequisites'
+            ($objects + "$library.lst") -join ' ' -ne ($deps -join ' ')) {
+            throw "WLIB order differs from the $library.lib prerequisites"
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'gchost' }
+        if ($Target -eq 'frontend') {
+            $members += 'ksqrt', 'getangle', 'mouse', 'vgapal', 'fronthst'
+            $objects = @($members | ForEach-Object { "$_.obj" })
+        }
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
@@ -545,6 +611,7 @@ $required = switch ($Target) {
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib', 'inithost.obj', 'actinit.obj', 'initseq.obj' }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
+    'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }

@@ -1,6 +1,4 @@
-#include "cfgabi.h"
-
-extern int parse_hexadecimal(const char *);
+extern unsigned long parse_hexadecimal(const char *);
 #pragma aux parse_hexadecimal modify exact [eax];
 extern int configuration_atoi(const char *);
 #pragma aux configuration_atoi "atoi_" modify exact [eax];
@@ -14,8 +12,6 @@ extern void defer_cursor_register_copy(void);
 #pragma aux defer_cursor_register_copy = "" modify exact [eax];
 extern int keep_leading_character(int);
 #pragma aux keep_leading_character = "" parm [edx] value [edx] modify exact [];
-extern int keep_trailing_character(int);
-#pragma aux keep_trailing_character = "" parm [ebx] value [ebx] modify exact [];
 extern unsigned keep_count(unsigned);
 #pragma aux keep_count = "" parm [edx] value [edx] modify exact [];
 extern unsigned char keep_terminator(unsigned char);
@@ -24,9 +20,6 @@ extern int keep_status(int);
 #pragma aux keep_status = "" parm [ebx] value [ebx] modify exact [];
 extern int *keep_out(int *);
 #pragma aux keep_out = "" parm [edx] value [edx] modify exact [];
-
-int parse_configuration_integer(Configuration *, int *);
-#pragma aux (config_call) parse_configuration_integer;
 
 int parse_configuration_integer(Configuration *config, int *value)
 {
@@ -75,7 +68,7 @@ int parse_configuration_integer(Configuration *config, int *value)
         goto empty;
 
     for (;;) {
-        character = keep_trailing_character(*cursor);
+        character = *cursor;
         next = cursor + 1;
         if (character != ' ')
             break;

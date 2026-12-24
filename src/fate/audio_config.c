@@ -1,10 +1,5 @@
 #include "cfgabi.h"
 
-extern int open_configuration(Configuration *configuration, const char *file);
-extern int find_configuration_section(Configuration *configuration, const char *section);
-#pragma aux (config_call) open_configuration;
-#pragma aux (config_call) find_configuration_section;
-
 extern void report_audio_config_error(const char *message);
 extern const char audio_config_filename[], audio_config_open_error[], digital_section[];
 extern const char device_id_key[], device_port_key[], device_dma_key[], device_irq_key[];

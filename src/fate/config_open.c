@@ -1,15 +1,8 @@
-#include "cfgabi.h"
-#include "dosio.h"
-
 extern char *copy_filename(char *, const char *);
 #pragma aux copy_filename "strcpy_" modify exact [eax];
 extern void *allocate_config_buffer(unsigned);
 #pragma aux allocate_config_buffer "malloc_" modify exact [eax];
-extern void release_config_buffer(void *);
-#pragma aux release_config_buffer "free_" modify exact [eax];
 
-int open_configuration(Configuration *, const char *);
-#pragma aux (config_call) open_configuration;
 int open_configuration(Configuration *config, const char *filename)
 {
     int descriptor;
@@ -26,7 +19,7 @@ int open_configuration(Configuration *config, const char *filename)
     }
     if (read(descriptor, config->buffer, config->length) != config->length) {
         close(descriptor);
-        release_config_buffer(config->buffer);
+        free(config->buffer);
         return 0;
     }
     close(descriptor);

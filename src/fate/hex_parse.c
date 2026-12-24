@@ -1,4 +1,3 @@
-extern unsigned strlen(const char *text);
 extern int parse_hex_digits(unsigned char character);
 #pragma aux parse_hex_digits modify exact [eax];
 extern unsigned long hex_place_values[];

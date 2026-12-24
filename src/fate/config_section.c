@@ -1,5 +1,3 @@
-#include "cfgabi.h"
-
 /* Keep the original byte widening and scan pointer registers in Watcom. */
 extern unsigned section_byte(unsigned);
 #pragma aux section_byte = parm [edx] value [edx] modify exact [];
@@ -12,8 +10,6 @@ extern unsigned char *following_byte(unsigned char *);
 extern void keep_scan_position(const unsigned char *);
 #pragma aux keep_scan_position = parm [eax] modify exact [];
 
-int find_configuration_section(Configuration *, const char *);
-#pragma aux (config_call) find_configuration_section;
 int find_configuration_section(Configuration *config, const char *name)
 {
     unsigned char *cursor = config->buffer;

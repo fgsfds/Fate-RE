@@ -1,3 +1,5 @@
+#include "viddefs.h"
+
 struct ResolutionIndices {
     short width;
     short height;
@@ -8,16 +10,6 @@ union DefaultResolution {
     struct ResolutionIndices indices;
 };
 
-/* This initialized record is in CODE at a two-byte-aligned address. */
-#pragma pack(push, 2)
-struct VideoModeDefault {
-    unsigned long mode_index;
-    short width;
-    short height;
-};
-#pragma pack(pop)
-
-extern const volatile struct VideoModeDefault video_mode_default;
 extern const short chain_mode_widths[3], chain_mode_heights[3];
 extern const struct ResolutionIndices chain_resolution_indices[3];
 extern const short vesa_mode_widths[2], vesa_mode_heights[2];

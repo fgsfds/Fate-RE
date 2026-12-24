@@ -133,13 +133,11 @@ GRAPHICS_STATE = (
     'replace_drawing_color_',
     'get_background_color_',
 )
-MENU_STATE = ('get_audio_flag_a_', 'get_audio_flag_b_', 'reset_menu_animation_clock_',
-              'video_mode_name_')
+MENU_STATE = ('reset_menu_animation_clock_', 'video_mode_name_')
 CRUSHER_SAVE = ('write_crusher_state_', 'read_crusher_state_', 'is_first_player_sprite_')
 MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initialize_audio_menu_',
                 'initialize_control_limits_menu_', 'initialize_help_menus_',
                 'initialize_mouse_menus_', 'initialize_key_menu_', 'reset_key_bindings_')
-OBJECT_NAMES.update({symbol: 'audlevel' for symbol in AUDIO_LEVELS})
 OBJECT_NAMES.update({symbol: 'palfade' for symbol in PALETTE_FADE})
 OBJECT_NAMES['tolower_'] = 'asciilow'
 OBJECT_NAMES.update({'float_positive_zero_': 'fltedge', 'float_largest_finite_': 'fltedge'})
@@ -372,12 +370,10 @@ OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
                      'set_vesa_dac_width_': 'dacwidth',
                      'faketimerhandler_': 'faketick',
                      'snapshot_input_': 'inpsnap', 'getoutputcirclesize_': 'outqueue',
-                     'copy_configuration_value_': 'cfgcopy', 'broadcast_network_ready_': 'netready',
-                     'write_configuration_boolean_': 'cfgbool'})
+                     'broadcast_network_ready_': 'netready'})
 OBJECT_NAMES.update({symbol: 'vidtext' for symbol in VIDEO_TEXT})
 OBJECT_NAMES['prompt_video_settings_'] = 'prvset'
 OBJECT_NAMES.update({symbol: 'itemsel' for symbol in TEXT_ARCHIVE})
-OBJECT_NAMES.update({symbol: 'cfgrem' for symbol in CONFIG_REMOVERS})
 OBJECT_NAMES.update({symbol: 'plyrdist' for symbol in PLAYER_DISTANCE})
 CD_REQUESTS = ('prepare_cd_request_buffers_', 'send_cd_driver_request_', 'request_cd_device_status_',
                'request_cd_device_control_', 'request_cd_disk_info_', 'read_cd_track_start_')
@@ -401,8 +397,7 @@ OBJECT_NAMES.update({symbol: 'errno' for symbol in ERROR_SETTERS})
 OBJECT_NAMES.update({symbol: 'gfxstate' for symbol in GRAPHICS_STATE})
 OBJECT_NAMES.update({symbol: 'gfxdev' for symbol in GRAPHICS_DEVICE})
 OBJECT_NAMES.update({'print_runtime_message_': 'rtprint', 'flatten_sprite_': 'flatsp',
-                     'crush_sprite_': 'flatsp',
-                     'open_configuration_': 'cfgopen'})
+                     'crush_sprite_': 'flatsp'})
 OBJECT_NAMES.update({symbol: 'vidhelp' for symbol in VIDEO_SETTINGS_HELP})
 OBJECT_NAMES.update({'setsprite_': 'sprpos',
                      'report_game_error_': 'gamerr',
@@ -412,16 +407,12 @@ OBJECT_NAMES.update({symbol: 'state' for symbol in MENU_STATE})
 OBJECT_NAMES.update({symbol: 'crushio' for symbol in CRUSHER_SAVE})
 OBJECT_NAMES.update({symbol: 'menuinit' for symbol in MENU_ENTRIES})
 OBJECT_NAMES['initialize_board_sprite_state_'] = 'boardvp'
-OBJECT_NAMES['append_configuration_integer_'] = 'cfgins'
 OBJECT_NAMES['initialize_game_subsystems_'] = 'gameinit'
 OBJECT_NAMES['initialize_ripple_tables_'] = 'ripinit'
 OBJECT_NAMES['adjust_status_value_'] = 'statadj'
 OBJECT_NAMES['adjust_player_status_'] = 'adjpstat'
-OBJECT_NAMES['parse_configuration_integer_'] = 'cfgparse'
-OBJECT_NAMES['replace_configuration_value_'] = 'cfgnumb'
-OBJECT_NAMES['load_video_settings_'] = 'vidload'
-OBJECT_NAMES['write_configuration_value_'] = 'cfgvalue'
-OBJECT_NAMES['append_configuration_section_'] = 'cfgapnd'
+VIDEO_SETTINGS = ('load_video_settings_', 'save_video_settings_')
+OBJECT_NAMES.update(dict.fromkeys(VIDEO_SETTINGS, 'vidcfg'))
 OBJECT_NAMES['run_mouse_sensitivity_menu_'] = 'mousesen'
 OBJECT_NAMES['run_mouse_button_menu_'] = 'mousebtn'
 OBJECT_NAMES['run_control_limits_menu_'] = 'ctlmenu'
@@ -456,19 +447,22 @@ OBJECT_NAMES['validate_key_binding_'] = 'keyvalid'
 OBJECT_NAMES['initialize_game_menus_'] = 'gamemenu'
 CONFIG_READERS = ('read_configuration_boolean_', 'read_configuration_integer_',
                   'read_configuration_string_')
-OBJECT_NAMES.update({symbol: 'cfgread' for symbol in CONFIG_READERS})
-OBJECT_NAMES.update({'parse_hex_digits_': 'hexdigit', 'parse_hexadecimal_': 'hexparse'})
+CONFIGURATION = (
+    'open_configuration_', 'close_configuration_', 'find_configuration_section_',
+    'find_configuration_key_', 'parse_configuration_integer_', 'copy_configuration_value_',
+    'read_configuration_line_', 'replace_configuration_value_', 'write_configuration_value_',
+    *CONFIG_READERS, 'write_configuration_boolean_', *CONFIG_REMOVERS,
+    'append_configuration_section_', 'append_configuration_value_', 'append_configuration_integer_',
+    'parse_hexadecimal_', 'parse_hex_digits_',
+)
+OBJECT_NAMES.update(dict.fromkeys(CONFIGURATION, 'cfgunit'))
 TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_', 'reset_vesa_state_')
 OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
-OBJECT_NAMES.update({'find_configuration_key_': 'cfgkey', 'read_configuration_line_': 'cfgkey',
-                     'append_configuration_value_': 'cfgkey',
-                     'close_configuration_': 'cfgclose'})
 GAME_CONFIG = ('load_game_configuration_', 'save_game_configuration_')
 SAVE_PREVIEW = ('draw_save_slot_preview_', 'write_save_slot_preview_')
 OBJECT_NAMES.update({symbol: 'gamecfg' for symbol in GAME_CONFIG})
 OBJECT_NAMES.update({symbol: 'preview' for symbol in SAVE_PREVIEW})
 OBJECT_NAMES['read_save_slot_preview_'] = 'readprev'
-OBJECT_NAMES['save_video_settings_'] = 'vidset'
 DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_')
 OBJECT_NAMES.update({symbol: 'devices' for symbol in DEVICE_STATE})
 GAME_TIMER = ('initialize_game_timer_', 'shutdown_game_timer_')
@@ -642,8 +636,9 @@ OBJECT_NAMES['setupslopevlin_'] = 'slpcfg'
 OBJECT_NAMES['setupslopevlin2_'] = 'slpcfg'
 
 
-AUDIO_FLAGS = ('set_audio_flag_a_', 'set_audio_flag_b_')
-OBJECT_NAMES.update(dict.fromkeys(AUDIO_FLAGS, 'audflags'))
+AUDIO_SETTINGS = ('get_audio_flag_a_', 'get_audio_flag_b_', 'set_audio_flag_a_',
+                  'set_audio_flag_b_', *AUDIO_LEVELS)
+OBJECT_NAMES.update(dict.fromkeys(AUDIO_SETTINGS, 'audset'))
 
 OBJECT_NAMES['restore_keyboard_interrupt_'] = 'kbdrest'
 OBJECT_NAMES['install_keyboard_interrupt_'] = 'kbdinst'
@@ -659,7 +654,6 @@ OBJECT_NAMES['fpu_address_absolute_context_'] = 'absaddr'
 UPPERCASE_STRINGS = ('uppercase_output_', 'strupr_')
 OBJECT_NAMES.update(dict.fromkeys(UPPERCASE_STRINGS, 'rtstr'))
 
-OBJECT_NAMES['find_configuration_section_'] = 'cfgsect'
 
 OBJECT_NAMES['toggle_cd_pause_'] = 'togglect'
 OBJECT_NAMES['shutdown_serial_network_'] = 'serstop'
@@ -4093,7 +4087,6 @@ GROUPS = {
     'levrest': (220, ('restore_level_modifications_',)),
     'levsave': (206, ('save_level_modifications_',)),
     'cdlaunch': (435, ('play_cd_track_',)),
-    'cfgsect': (133, ('find_configuration_section_',)),
     'rtstr': (55, UPPERCASE_STRINGS),
     'intabs': (7, ('abs_',)),
     'absaddr': (6, ('fpu_address_absolute_context_',)),
@@ -4106,7 +4099,6 @@ GROUPS = {
     'kbdrest': (38, ('restore_keyboard_interrupt_',)),
     'kbdinst': (90, ('install_keyboard_interrupt_',)),
     'kbdirq': (336, ('keyboard_interrupt_',)),
-    'audflags': (58, AUDIO_FLAGS),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),
     'gfxlpre': (184, ('dispatch_device_line_prefix_',)),
     'slpcfg': (140, ('setupslopevlin_', 'setupslopevlin2_')),
@@ -4162,7 +4154,6 @@ GROUPS = {
     'erraddr': (12, ('get_errno_address_', 'get_dos_error_address_')),
     'gfxavail': (72, GRAPHICS_AVAILABILITY),
     'vpbits': (64, ('viewport_bitmap_size_',)),
-    'audlevel': (92, AUDIO_LEVELS),
     'palfade': (1605, PALETTE_FADE),
     'asciilow': (14, ('tolower_',)),
     'fltedge': (14, ('float_positive_zero_', 'float_largest_finite_')),
@@ -4287,11 +4278,8 @@ GROUPS = {
     'faketick': (1347, ('faketimerhandler_',)),
     'inpsnap': (129, ('snapshot_input_',)),
     'outqueue': (58, ('getoutputcirclesize_',)),
-    'cfgcopy': (147, ('copy_configuration_value_',)),
     'netready': (126, ('broadcast_network_ready_',)),
     'itemsel': (334, TEXT_ARCHIVE),
-    'cfgbool': (86, ('write_configuration_boolean_',)),
-    'cfgrem': (203, CONFIG_REMOVERS),
     'cddetect': (95, ('detect_cd_drives_',)),
     'cdcmds': (459, CD_REQUESTS),
     'cdplay': (298, CD_PLAYBACK),
@@ -4311,7 +4299,6 @@ GROUPS = {
     'gfxstate': (166, GRAPHICS_STATE),
     'gfxdev': (39, GRAPHICS_DEVICE),
     'flatsp': (387, ('flatten_sprite_', 'crush_sprite_')),
-    'cfgopen': (242, ('open_configuration_',)),
     'rtprint': (34, ('print_runtime_message_',)),
     'exitcb': (55, ('run_exit_callbacks_',)),
     'exitreg': (60, ('register_exit_callback_',)),
@@ -4321,19 +4308,16 @@ GROUPS = {
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
     'crushply': (170, ('check_crushed_player_',)),
-    'state': (44, MENU_STATE),
+    'state': (19, MENU_STATE),
+    'cfgunit': (2836, CONFIGURATION),
+    'audset': (175, AUDIO_SETTINGS),
     'crushio': (92, CRUSHER_SAVE),
     'menuinit': (466, MENU_ENTRIES),
     'boardvp': (209, ('initialize_board_sprite_state_',)),
-    'cfgins': (277, ('append_configuration_integer_',)),
     'gameinit': (219, ('initialize_game_subsystems_',)),
     'ripinit': (181, ('initialize_ripple_tables_',)),
     'statadj': (203, ('adjust_status_value_',)),
-    'cfgparse': (174, ('parse_configuration_integer_',)),
-    'cfgnumb': (253, ('replace_configuration_value_',)),
-    'vidload': (196, ('load_video_settings_',)),
-    'cfgvalue': (196, ('write_configuration_value_',)),
-    'cfgapnd': (164, ('append_configuration_section_',)),
+    'vidcfg': (376, VIDEO_SETTINGS),
     'mousesen': (275, ('run_mouse_sensitivity_menu_',)),
     'mousebtn': (550, ('run_mouse_button_menu_',)),
     'ctlmenu': (240, ('run_control_limits_menu_',)),
@@ -4365,17 +4349,10 @@ GROUPS = {
     'keyset': (98, ('run_keyboard_settings_',)),
     'keyvalid': (124, ('validate_key_binding_',)),
     'gamemenu': (199, ('initialize_game_menus_',)),
-    'cfgread': (191, CONFIG_READERS),
-    'hexdigit': (53, ('parse_hex_digits_',)),
-    'hexparse': (55, ('parse_hexadecimal_',)),
-    'cfgkey': (568, ('find_configuration_key_', 'read_configuration_line_',
-                     'append_configuration_value_')),
-    'cfgclose': (94, ('close_configuration_',)),
     'textvid': (111, TEXT_VIDEO),
     'gamecfg': (532, GAME_CONFIG),
     'preview': (181, SAVE_PREVIEW),
     'readprev': (155, ('read_save_slot_preview_',)),
-    'vidset': (172, ('save_video_settings_',)),
     'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
@@ -4457,6 +4434,9 @@ def verify_compiler_groups(exe, directory, names=None):
         # can place the same functions apart, with other routines between them.
         layout = []
         offset = PRESENTATION_PREFIX if name == 'presgrp' else 0
+        if name == 'vidcfg':
+            layout.append(('_video_mode_default', 0))
+            offset = 8
         if name + '.obj' in PCM_TABLES:
             direction, _ = PCM_TABLES[name + '.obj']
             layout.append((f'_audio_{direction}_dispatch', 0))
@@ -6339,8 +6319,10 @@ if __name__ == '__main__':
             object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=37, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
 
-    # Local array initializers precede the first public in each CODE segment.
+    # These initializers precede the first function in each CODE segment.
     for filename, public, raw_base, arrays in (
+            ('vidcfg.obj', VIDEO_SETTINGS[0], LEAVES[VIDEO_SETTINGS[0]][0] - 8,
+             (('video mode default', 8),)),
             ('encspawn.obj', 'encounter_spawn_context_', 0x1de8e + 0x25600,
              (('encounter spawn_positions', 128), ('encounter spawn_counts', 32))),
             ('presgrp.obj', PRESENTATION[0], presentation_raw(),

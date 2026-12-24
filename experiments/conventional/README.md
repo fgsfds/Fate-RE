@@ -8,6 +8,8 @@ archive members with either of two runtimes. The [slope trial](#linked-slope-ren
 links the entire sloped-plane renderer with three source-built peers. The
 [startup target](#startup-and-gameplay-archive) links the first fourteen
 complete game objects in demo order using the game's own main. The
+[front-end target](#linked-presentation-sound-and-settings) links the
+continuous block from interpolation through video settings. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
 [defaults target](#linked-board-and-sequence-initializers) links the board
 actor and object sequence initializers. The
@@ -557,13 +559,13 @@ The [verifier](check_gamecore.py) compares the complete member CODE and
 public layouts with the loose objects, then checks an aggregate digest
 of ordered layouts, CODE hashes and typed fields. Its repeat check requires
 identical loose objects and permits only explained WLIB timestamp changes.
-Use matching-decomp 2.5.185 or newer for that comparison. For each
+Use matching-decomp 2.5.206 or newer for the batched `omf-layouts` comparison. For each
 compiler, two clean stages produced identical loose objects. Each pair
 of 20,992-byte libraries differed only in fourteen WLIB timestamps.
 
 ### Native startup link
 
-Use matching-decomp 2.5.203 or newer. Run the following in the repository
+Use matching-decomp 2.5.206 or newer. Run the following in the repository
 root after preparing the pinned Watcom kit. Add `-Watcom100a work/historical-kit`
 to both build lines for the historical compiler and linker.
 
@@ -803,6 +805,46 @@ their checksums differed. The first 10,832 bytes match the demo prefix.
 The 18 LE pages have 3,635 records at 3,634 unique sites. The four-byte
 `_chainplace` field starts two bytes before a page boundary and accounts
 for both records at that site.
+
+## Linked presentation, sound and settings
+
+The `frontend` target builds eleven complete objects from C. WLIB reads
+[front.lst](front.lst) in reverse placement order because it prepends each
+member. WLINK reads the archive as a file and places the members in physical
+order. [front.rsp](front.rsp) also names four loose objects for square root,
+angle, mouse and VGA services. [fronthst.c](fronthst.c) supplies link-only
+storage and entry points. **Never run this image.**
+
+With matching-decomp 2.5.206 or newer, repeat the following for each kit.
+Add `-Watcom100a work/historical-kit` to both stage commands to use the
+older compiler, linker and CRT. The control directory holds completed
+exact-build objects. Only the verifier reads those objects and the demo.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
+python experiments/conventional/check_front.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
+```
+
+The demo interval `[0x344e4, 0x36ac2)` moves to `[0x10010, 0x125ee)`.
+All 9,694 bytes retain their relative positions. The archive contains 80
+publics, 396 absolute fields and 180 relative fields. The
+[check](check_front.py) compares all 58 internal calls and six internal
+pointer targets. Both names for timer and audio configuration errors resolve
+to `report_game_error_`. The source objects reference 189 names with 187
+distinct providers in both layouts. Each map selects 64 CLIB3R members.
+
+| Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
+| --- | ---: | ---: | --- |
+| 10.5 | 576 | 575 | `6149506d91d5740e85d68328f8ccbaf96a2c56b2d093302eac7aec393564b11b` |
+| 10.0a and 10.0 | 575 | 574 | `abc18fb55b7158eed3a8765d36a41e2b9a2eb5b27a21f4a23058074f0a322bfa` |
+
+One field crosses a page boundary in each image. Each pair of clean builds
+reproduced every object and the executable. The strict library comparison
+reported eleven different WLIB timestamps and no other differences.
+The historical image also reproduces the demo's 10,832-byte DOS prefix.
+Interpolation, input, palette and all four loose objects were covered by
+earlier trials, leaving 7,569 new CODE bytes and 261 new LE sites.
 
 ## Recounting the linked ranges
 

@@ -31,13 +31,43 @@ def compare_code(rekit, obj, other, *options):
     require(result['bytes_equal'] and result['relocations_equal'], f'Changed CODE in {obj.name}')
 
 
-def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_bindings=None):
+def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT'):
+    """Compare the same segment across all physical members, loose objects and controls."""
+    names = [*units, *direct]
+    require(len(names) == len(set(names)), 'Repeated object name')
+    files = [lib.parent / (name + '.obj') for name in names]
+    if controls:
+        files.extend(controls / (name + '.obj') for name in names)
+    archive, *loose = report(rekit, 'omf-layouts', lib, *files, '--segment', segment)['inputs']
+    require(len(loose) == len(files), 'Missing loose objects')
+    scopes = {}
+    for name, data in zip(names * (2 if controls else 1), loose, strict=True):
+        obj, = data['modules']
+        require(obj['member'] is None, f'Expected loose object for {name}')
+        require(scopes.setdefault(name, obj['scope']) == obj['scope'], f'{name} exact build segment')
+    for ordinal, (name, module) in enumerate(zip(units, archive['modules'], strict=True), 1):
+        info = module['member']
+        require(info and info['ordinal'] == ordinal and PureWindowsPath(info['name']).stem.lower() == name,
+                f'{lib.name} expected {name} at ordinal {ordinal}')
+        require(module['scope'] == scopes[name], f'{name} archive bytes, symbols or fixups')
+    return scopes
+
+
+def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_bindings=None,
+                scopes=None, compare_providers=None):
     lib = stage / (trial.name + '.lib')
-    members = report(rekit, 'relocs', lib, '--members')
-    require(tuple(PureWindowsPath(m['name']).stem.lower() for m in members) == tuple(trial.units),
-            f'{lib.name} archive contents')
+    if scopes is None:
+        members = report(rekit, 'relocs', lib, '--members')
+        require(tuple(PureWindowsPath(m['name']).stem.lower() for m in members) == tuple(trial.units),
+                f'{lib.name} archive contents')
+    else:
+        require(controls is None and tuple(scopes) == (*trial.units, *trial.direct),
+                'Check loose controls in the batch before comparing placements')
     require(not (trial.units.keys() & trial.direct.keys()), 'Duplicate game unit')
     options = [stage / (unit + '.obj') for unit in trial.direct]
+    if compare_providers:
+        require(demo, 'Compare providers against the demo')
+        options.extend(['--compare-providers', stage / (trial.name + '.exe')])
     if not demo:
         link_map = stage / (trial.name + '.map')
         selected = re.findall(r'^Module: .*?clib3r\.lib\(([^)]+)\)', link_map.read_text('ascii'), re.I | re.M)
@@ -49,6 +79,8 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
             options.extend(['--wlink-aliases', stage / (trial.name + '.rsp')])
         options.extend(['--wlink-map', link_map, '--require-clean-map'])
     info = report(rekit, 'omf-candidates', image, lib, *options, '--segment', '_TEXT')
+    if compare_providers:
+        compare_providers(info['provider_comparison'])
     archive, *others = info['inputs']
     loose, support = others[:len(trial.direct)], others[len(trial.direct):]
     if not demo:
@@ -89,6 +121,11 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
             require(pos['address'] == address, f'{unit} demo address')
             continue
         require(pos['wlink']['supported'], f'{unit} map mismatch')
+        if scopes is not None:
+            scope = scopes[unit]
+            require(scope['layout']['size'] == size and scope['relocations'] == len(pos['bindings'])
+                    and scope['symbols'] == match['publics'], f'{unit} archived layout or symbols')
+            continue
         obj = stage / (unit + '.obj')
         layout = report(rekit, 'omf-layout', obj, '--segment', 'CODE')['layout']
         require(layout['publics'] == [dict(name=p['name'], offset=p['offset']) for p in match['publics']],

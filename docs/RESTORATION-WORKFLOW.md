@@ -104,7 +104,7 @@ other profile. Verify the source and ABI before claiming any recovery.
 For one profile, omit `--compare-profile` and its path.
 
 ```powershell
-$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.201/scripts/rekit.py"
+$rekit = "$HOME/.codex/plugins/cache/decomp-tools/matching-decomp/2.5.206/scripts/rekit.py"
 $b = "work/restoration-build"
 python tools/checkpoint_report.py $b "$b/markers.json"
 python $rekit plan work/reference.exe "$b/bundled-ownership.json" --compare-profile "$b/historical-ownership.json" --step "review for C restoration" --lane Fate --lane Build --minutes 26 --gap-seconds 10 --limit 8

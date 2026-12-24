@@ -53,7 +53,7 @@ fate/interpolation_draw intdraw
 fate/restore_keyboard_interrupt kbdrest
 fate/install_keyboard_interrupt kbdinst
 fate/keyboard_interrupt kbdirq
-fate/audio_flags audflags
+fate/audio_settings audset /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/game_error gamerr
 fate/device_state devices
 fate/cd_detect cddetect
@@ -252,7 +252,6 @@ fate/check_crushed_sprites crushspr
 fate/crusher_sound crushsnd
 fate/trigger_tagged_crushers crushtag
 fate/dispatch_hit_event hitdisp
-fate/audio_levels audlevel
 fate/palette_fade palfade /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/frame_timing frmtime
 fate/menu_state state
@@ -265,11 +264,8 @@ fate/video_settings_help vidhelp
 fate/video_text vidtext
 fate/faketimerhandler faketick
 fate/input_snapshot inpsnap
-fate/config_value cfgcopy
-fate/config_open cfgopen
+fate/configuration cfgunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/flatten_sprite flatsp
-fate/config_boolean_write cfgbool
-fate/config_remove cfgrem
 fate/text_selection itemsel
 fate/network_ready netready
 fate/vesa_dac dacwidth
@@ -304,7 +300,6 @@ fate/run_mouse_sensitivity_menu mousesen /4r /s /bt=dos
 fate/run_mouse_button_menu mousebtn
 fate/game_menus gamemenu
 fate/game_config gamecfg
-fate/video_settings_save vidset
 fate/save_preview preview
 fate/read_save_slot_preview readprev
 fate/initialize_game_subsystems gameinit
@@ -318,19 +313,8 @@ fate/player_projectile pptrace /4r /s /or /bt=dos /dPLAYER_SHOT_TRACE=1
 fate/player_projectile ppsector /4r /s /or /bt=dos /dPLAYER_SHOT_SECTOR=1
 fate/player_projectile ppaim /4r /s /or /bt=dos /dPLAYER_SHOT_AIM=1
 fate/initialize_board_sprite_state boardvp
-fate/config_read cfgread
-fate/config_key cfgkey
-fate/config_section cfgsect
-fate/config_close cfgclose
-fate/append_configuration_section cfgapnd
-fate/load_video_settings vidload
-fate/write_configuration_value cfgvalue
-fate/replace_configuration_value cfgnumb
-fate/append_configuration_integer cfgins
-fate/parse_configuration_integer cfgparse
+fate/video_settings vidcfg /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/text_video textvid
-fate/hex_digit hexdigit
-fate/hex_parse hexparse
 fate/crusher_save crushio
 fate/menu_redraw menudraw
 fate/presentation_group presgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES

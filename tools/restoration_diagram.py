@@ -22,6 +22,7 @@ LINKED = (
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
     ('Room and sprite renderer', 49719 - 225 - 1192 + 236 + 184 + 235, 2980 - 56 + 2 + 5 + 2),
     ('Startup and gameplay', 4497, 274),
+    ('Presentation, sound and settings', 7569, 261),
 )
 ARCHIVED = (
     ('Color lookup', 968),
@@ -149,7 +150,8 @@ def trial_details(total):
         'objects. The slope, collision and geometry trials reuse the 823-byte',
         'height query module. The room and sprite link reuses the geometry and',
         'slope modules, `inside` and `clipinsideboxline`. Its new library members',
-        'are `getangle`, `updatesector` and `clipinsidebox`. The counts',
+        'are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses',
+        'interpolation, input, palette and four loose objects. The counts',
         'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
         'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',

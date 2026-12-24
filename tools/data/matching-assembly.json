@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1119,
-  "unique_code_bytes": 21028,
+  "unique_code_bytes": 21020,
   "le_pointers": 473,
   "non_routine_code_spans": [
     {
@@ -783,18 +783,6 @@
       "binary_offset": 0,
       "le_pointers": 0,
       "kind": "alignment before dispatch table"
-    },
-    {
-      "symbol": "video_mode_default",
-      "source": "src/fate/video_mode_default.asm",
-      "binary": "video_mode_default.bin",
-      "sha256": "aa31f36f4f59ff87203ed2d1535c6029129d29065aed2192cc7dd6d54486e951",
-      "bytes": 8,
-      "raw_offset": "0x5bf4a",
-      "loaded_address": "0x3694a",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
     },
     {
       "symbol": "quadrant_view_dispatch",
