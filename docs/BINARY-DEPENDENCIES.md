@@ -938,17 +938,21 @@ replaces these bindings.
 
 ### Watcom x87 emulator
 
-The default build binds 5,389 assembly-owned bytes from the pinned
+The default build binds 4,965 assembly-owned bytes from the pinned
 `EMU387.LIB`, also available in the local Deer-RE tool inputs. The complete
 12,838-byte CODE segment matches after resolving 692 fixups. The inventory in
 `historical-emu387-bindings.json` preserves existing C ownership and records
 the selected ranges. These bytes remain in the assembly total.
 The two source-built register-pop objects replace 144 bytes previously
-selected from the library. Both adjoining dispatch instructions and their
-tables remain covered by the original member.
+selected from the library.
 The [D9 register handlers](../src/runtime/fpu_d9_register.c) and their
 four [pointer tables](../src/runtime/fpu_dispatch_tables.c) replace a further
 510 bytes. The four indexed jumps still use standalone assembly.
+The D8 and DD register groups, full-precision transfers and remaining
+secondary register tables replace another 424 bytes. Of these, 179 are
+compiler instructions, 160 are near pointers and 85 are inline assembly.
+The decoder's indexed jumps remain in the original member. The four
+previously compiled comparisons retain their full 72 compiler bytes.
 
 ### Regenerating historical bindings
 

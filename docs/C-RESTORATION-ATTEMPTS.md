@@ -1,5 +1,28 @@
 # Unresolved C restoration attempts
 
+## Sequence startup and sector panning
+
+Watcom 10.5 emits a 1,017-byte `start_sequence` body. At offset `0x355`
+it moves EBP into EAX before loading EDX from the stack. The target loads
+EDX first. Register accessors, named argument temporaries, volatile reads
+and alternate optimization options did not recover that order. The 10.0a
+body is 1,025 bytes with earlier differences. Keep the exact implementation
+until the whole call sequence matches.
+
+The 310-byte 10.0a sector panning implementation remains the control.
+Hoisting the clock, introducing loop aliases and switching 10.5 optimization
+profiles did not reproduce it. The bundled version still needs 78 inline
+bytes. Check the original calling context before trying more loop rewrites.
+
+## Emulator frame bindings
+
+Watcom 10.5 can print a clean summary and emit an object before reporting
+`E1122` on a pragma that modifies EBP. Discard that object. The working
+[register bindings](../src/runtime/emureg.h) use EBP as a return value and
+preserve each field in EAX or AX during the copy. The in-place address
+calculation in FXCH still becomes two ADDs in C. The indexed LEA and three
+memory exchanges remain inline.
+
 ## Emulator control reset
 
 The Watcom probe rejected EBP as a parameter register. A register accessor

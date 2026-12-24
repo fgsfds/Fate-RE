@@ -1,0 +1,260 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "b0b152b30d4d46257279c95a2e077f5d7848c97228738cab5f93211a6ebefedf",
+  "object": "fpuxfer.obj",
+  "ordinary_object_sha256": "45dc0dca6388ed032a118a0bafbc61c8b10c6804cb5d1f3b6094418cc6df65b0",
+  "marker_object_sha256": "c51ec39fa9dcfcceb0a7bb01668b850a62e093c5994bcd103e13df43943708ad",
+  "baseline_report_sha256": "eb726a078be8faad691a72b4d792d9f21b2ccce8edd54bfcaaeae66229a674f1",
+  "updated_report_sha256": "d8139ab323087456ce40bec4bad4466c3af823b5016f498bb53aa40d71480f2c",
+  "transfers": [
+    {
+      "symbol": "x87_target_fld_m80real_",
+      "raw_offset": 580633,
+      "bytes": 71,
+      "compiler_bytes": 56,
+      "inline_bytes": 15,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          56,
+          57
+        ]
+      ],
+      "absorbs": [
+        "x87_table_top_8dc21_",
+        "x87_top_merge_8dc30_",
+        "x87_table_clear_8dc35_",
+        "x87_tag_clear_8dc3d_"
+      ]
+    },
+    {
+      "symbol": "x87_target_fstp_m80real_",
+      "raw_offset": 580787,
+      "bytes": 30,
+      "compiler_bytes": 27,
+      "inline_bytes": 3,
+      "inline_offsets": [
+        [
+          4,
+          5
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          20,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fld_sti_",
+      "raw_offset": 581720,
+      "bytes": 72,
+      "compiler_bytes": 60,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          0,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          36,
+          37
+        ]
+      ],
+      "absorbs": [
+        "x87_table_top_8e060_",
+        "x87_top_merge_8e06f_",
+        "x87_table_clear_8e074_",
+        "x87_tag_clear_8e07c_"
+      ]
+    },
+    {
+      "symbol": "x87_target_fxch_sti_",
+      "raw_offset": 581792,
+      "bytes": 40,
+      "compiler_bytes": 27,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          4,
+          8
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          27,
+          31
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fucompp_",
+      "raw_offset": 583086,
+      "bytes": 97,
+      "compiler_bytes": 80,
+      "inline_bytes": 17,
+      "inline_offsets": [
+        [
+          4,
+          5
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          68,
+          76
+        ]
+      ],
+      "absorbs": [
+        "x87_table_clear_8e5c8_",
+        "x87_tag_clear_8e5d0_",
+        "x87_table_empty_8e5d5_",
+        "x87_tag_set_8e5dd_",
+        "x87_table_top_8e5ea_",
+        "x87_top_merge_8e5f9_"
+      ]
+    },
+    {
+      "symbol": "x87_target_fcompp_",
+      "raw_offset": 583744,
+      "bytes": 97,
+      "compiler_bytes": 80,
+      "inline_bytes": 17,
+      "inline_offsets": [
+        [
+          4,
+          5
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          68,
+          76
+        ]
+      ],
+      "absorbs": [
+        "x87_table_clear_8e85a_",
+        "x87_tag_clear_8e862_",
+        "x87_table_empty_8e867_",
+        "x87_tag_set_8e86f_",
+        "x87_table_top_8e87c_",
+        "x87_top_merge_8e88b_"
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "02cd736e9ee0c832ff530610caeae76e2b2feabf3ac78df0d34299db6ceaff17",
+    "src/runtime/emupop.h": "2bb877580e70a11bbf2d9101824113b41a12501090c1e7a94f5349fcd6fe73fa",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50",
+    "src/runtime/emutbl.h": "44ccfaf5cbf938a049ad4aa5a04a4ff6d70ee80e75318ef798b79e07040e29e8",
+    "src/runtime/emureg.h": "cd524b95eda7309e70a88121dd5a34db3745dd13be3151fcfc8d7646ceb9704a"
+  }
+}

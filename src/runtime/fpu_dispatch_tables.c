@@ -211,4 +211,37 @@ const X87Handler x87_d9_math_dispatch[8] = {
     x87_target_fsin, x87_target_fcos
 };
 
+/* The low three opcode bits index the secondary register tables.
+ * Reserved encodings take the same skip path as the primary table. */
+extern void x87_target_fnop(void);
+extern void x87_target_fucompp(void);
+extern void x87_target_fnclex(void);
+extern void x87_target_reset_emulator(void);
+extern void x87_target_fcompp(void);
+extern void x87_target_fnstsw_ax(void);
+
+#define SKIP x87_target_skip_register_operation
+
+const X87Handler x87_fnop_dispatch[8] = {
+    x87_target_fnop, SKIP, SKIP, SKIP, SKIP, SKIP, SKIP, SKIP
+};
+
+const X87Handler x87_fucompp_dispatch[8] = {
+    SKIP, x87_target_fucompp, SKIP, SKIP, SKIP, SKIP, SKIP, SKIP
+};
+
+const X87Handler x87_fpu_control_dispatch[8] = {
+    SKIP, SKIP, x87_target_fnclex, x87_target_reset_emulator,
+    SKIP, SKIP, SKIP, SKIP
+};
+
+const X87Handler x87_fcompp_dispatch[8] = {
+    SKIP, x87_target_fcompp, SKIP, SKIP, SKIP, SKIP, SKIP, SKIP
+};
+
+const X87Handler x87_fnstsw_dispatch[8] = {
+    x87_target_fnstsw_ax, SKIP, SKIP, SKIP, SKIP, SKIP, SKIP, SKIP
+};
+
+#undef SKIP
 #pragma data_seg()

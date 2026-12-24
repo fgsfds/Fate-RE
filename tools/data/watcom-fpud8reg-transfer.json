@@ -1,0 +1,124 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "dbc4ad1b47d810bbde70b9a43c1b5024347e5cfa610dab5d289a502612c10cc9",
+  "object": "fpud8reg.obj",
+  "ordinary_object_sha256": "54bd2a3c64b9f70d41c3aa297263b1e8a3cf8a4aa7c220bb07938ce49b916abc",
+  "marker_object_sha256": "5b32b40ca15627e535b792c6b51e15ef0e9372881dc9a96a49c7489abbdc625b",
+  "baseline_report_sha256": "eb726a078be8faad691a72b4d792d9f21b2ccce8edd54bfcaaeae66229a674f1",
+  "updated_report_sha256": "d8139ab323087456ce40bec4bad4466c3af823b5016f498bb53aa40d71480f2c",
+  "transfers": [
+    {
+      "symbol": "x87_target_fadd_st0_sti_",
+      "raw_offset": 581558,
+      "bytes": 21,
+      "compiler_bytes": 17,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fmul_st0_sti_",
+      "raw_offset": 581579,
+      "bytes": 21,
+      "compiler_bytes": 17,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fcom_sti_",
+      "raw_offset": 581600,
+      "bytes": 18,
+      "compiler_bytes": 18,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "consolidates": {
+        "source": "src/runtime/fpu_compare_sti.c",
+        "object": "fcomsti.obj",
+        "symbol": "fcom_sti_",
+        "source_sha256": "f5d46cffb1e43449074c4d2a2da239f9ea66b75035a52e5d19e0a9bea1287a65"
+      }
+    },
+    {
+      "symbol": "x87_target_fcomp_sti_",
+      "raw_offset": 581618,
+      "bytes": 18,
+      "compiler_bytes": 18,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "consolidates": {
+        "source": "src/runtime/fpu_compare_pop_sti.c",
+        "object": "fcpsti.obj",
+        "symbol": "fcomp_sti_",
+        "source_sha256": "e315b0bdbcca5de58769003c198cd02c836be5b7f2fef67a22f01843fabb6c90"
+      }
+    },
+    {
+      "symbol": "x87_target_fsub_st0_sti_",
+      "raw_offset": 581636,
+      "bytes": 21,
+      "compiler_bytes": 17,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fsubr_st0_sti_",
+      "raw_offset": 581657,
+      "bytes": 21,
+      "compiler_bytes": 17,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fdiv_st0_sti_",
+      "raw_offset": 581678,
+      "bytes": 21,
+      "compiler_bytes": 17,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "symbol": "x87_target_fdivr_st0_sti_",
+      "raw_offset": 581699,
+      "bytes": 21,
+      "compiler_bytes": 17,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          17,
+          21
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/runtime/emuframe.h": "02cd736e9ee0c832ff530610caeae76e2b2feabf3ac78df0d34299db6ceaff17",
+    "src/runtime/emupop.h": "2bb877580e70a11bbf2d9101824113b41a12501090c1e7a94f5349fcd6fe73fa",
+    "src/runtime/emupush.h": "ddeffed54025ac6f803d0a1974a9cb6653b106fdb9158285a6c50025334f1d50",
+    "src/runtime/emutbl.h": "44ccfaf5cbf938a049ad4aa5a04a4ff6d70ee80e75318ef798b79e07040e29e8",
+    "src/runtime/emureg.h": "cd524b95eda7309e70a88121dd5a34db3745dd13be3151fcfc8d7646ceb9704a"
+  }
+}

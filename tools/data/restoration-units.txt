@@ -1014,15 +1014,14 @@ fate/board_setup bsmode /4r /s /or /bt=dos /dSETUP_MODE
 fate/board_setup bsheight /4r /s /or /bt=dos /dSETUP_HEIGHT
 fate/board_setup bsangle /4r /s /or /bt=dos /dSETUP_ANGLE
 fate/sprite_interaction pickup
+runtime/fpu_d8_register fpud8reg /3r /s /bt=dos
+runtime/fpu_dd_register fpuddreg /3r /s /bt=dos
+runtime/fpu_extended_transfer fpuxfer /3r /s /zm /bt=dos
 runtime/fpu_register_handlers fpuentr /3r /s /bt=dos
 runtime/fpu_d9_register fpud9reg /3r /s /zm /bt=dos
 runtime/fpu_add_mul_pop fpuamp /3r /s /bt=dos
 runtime/fpu_sub_div_pop fpusdp /3r /s /bt=dos
 runtime/fpu_status_store fpuwmem
-runtime/fpu_compare_sti fcomsti
-runtime/fpu_unordered_compare_sti fucmsti
-runtime/fpu_compare_pop_sti fcpsti
-runtime/fpu_unordered_compare_pop_sti fucpsti
 runtime/compare_nan_pair nanonly /4r /s /or /bt=dos
 runtime/fpu_single_stores fpustor
 runtime/fpu_double_stores fpudstr
@@ -1212,7 +1211,6 @@ runtime/extended_fields extfld
 runtime/floor_extended flrext
 runtime/narrow_fields narfld
 runtime/write_buffer_size wrbufsz
-runtime/fpu_slot_fields fpuslot
 runtime/fpu_slot_addresses slotaddr /4r /s /ot /bt=dos
 runtime/integer_word_ops wordops /4r /s /or /bt=dos
 runtime/exponent_constants expbias /4r /s /or /bt=dos

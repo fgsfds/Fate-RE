@@ -21,6 +21,7 @@ from verification_diagnostics import code_mismatch
 def registrations():
     # Import the suite too: it supplies additional observed timer entries.
     from verify_c_suite import LEAVES, OBJECT_NAMES
+    from bind_x87_dispatch import DISPATCH_TABLES
     result = {}
     for symbol, (offset, size) in LEAVES.items():
         name = OBJECT_NAMES.get(symbol, symbol[:-1])
@@ -30,6 +31,9 @@ def registrations():
             if symbol:
                 result[symbol] = dict(object=Path(filename).stem,
                                       raw_offset=base + 0x25600 + start, bytes=end - start)
+    for label, _, address, size in DISPATCH_TABLES:
+        result[f'_x87_{label}_dispatch'] = dict(object='fpudisp', raw_offset=address + 0x25600,
+                                                bytes=size)
     return result
 
 
@@ -328,7 +332,10 @@ def verify_objects(reference, build, names):
         if not selected:
             raise ValueError(f'{name}: no exact CODE registration; use full validation for DATA-only '
                              'objects, or supply --symbol, --raw-offset and --size for a research probe')
-        if name + '.obj' in groups:
+        if name == 'fpudisp':
+            from bind_x87_dispatch import verify_dispatch_tables
+            verify_dispatch_tables(blob, exe, pointers)
+        elif name + '.obj' in groups:
             binder, base, size, _, counts = groups[name + '.obj']
             code, data_refs, code_refs, calls = binder(blob)
             if (len(data_refs), len(code_refs), len(calls)) != counts:

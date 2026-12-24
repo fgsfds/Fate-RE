@@ -1,59 +1,35 @@
 """Verified x87 status-word merges in the original emulator frame."""
 RAW_OFFSETS = (
     0x8d63a,
-    0x8dc30,
-    0x8e06f,
-    0x8e5f9,
-    0x8e88b,
     0x8ea2a,
     0x8ea59,
 )
 
 CLEAR_TAG_OFFSETS = (
     0x8d611,
-    0x8dc3d,
-    0x8e07c,
-    0x8e5d0,
-    0x8e6ef,
-    0x8e728,
-    0x8e778,
-    0x8e862,
     0x8ea01,
     0x8ea66,
 )
 
 SET_TAG_OFFSETS = (
     0x8d61e,
-    0x8e5dd,
-    0x8e6fc,
-    0x8e86f,
     0x8ea0e,
 )
 
 TOP_TABLE_OFFSETS = (
     0x8d62b,
-    0x8dc21,
-    0x8e060,
-    0x8e5ea,
-    0x8e87c,
     0x8ea1b,
     0x8ea4a,
 )
 
 CLEAR_TABLE_OFFSETS = (
     0x8d609,
-    0x8dc35,
-    0x8e074,
-    0x8e5c8,
-    0x8e85a,
     0x8e9f9,
     0x8ea5e,
 )
 
 EMPTY_TABLE_OFFSETS = (
     0x8d616,
-    0x8e5d5,
-    0x8e867,
     0x8ea06,
 )
 

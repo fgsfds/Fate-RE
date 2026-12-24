@@ -11,6 +11,11 @@ DISPATCH_TABLES = (
     ('constant', 736, 0x68b51, 32),
     ('d9_stack', 768, 0x68d6c, 32),
     ('d9_math', 800, 0x68e76, 32),
+    ('fnop', 832, 0x68991, 32),
+    ('fucompp', 864, 0x68f8e, 32),
+    ('fpu_control', 896, 0x69017, 32),
+    ('fcompp', 928, 0x69220, 32),
+    ('fnstsw', 960, 0x693d5, 32),
 )
 DISPATCH_SIZE = sum(size for _, _, _, size in DISPATCH_TABLES)
 
@@ -64,3 +69,20 @@ def bind_x87_dispatch(blob):
         bindings[offset] = target - 0x10000
         struct.pack_into('<I', code, offset, bindings[offset])
     return bytes(code), bindings
+
+
+def verify_dispatch_tables(blob, exe, pointers):
+    """Verify every array in the shared CODE object for full and focused checks."""
+    from verify_c_leaf import verify_leaf_relocations
+    code, targets = bind_x87_dispatch(blob)
+    tables = []
+    for label, start, address, size in DISPATCH_TABLES:
+        table = code[start:start+size]
+        raw = address + 0x25600
+        if len(table) != size or table != exe[raw:raw+size]:
+            raise ValueError('x87 dispatch differs: ' + label)
+        bindings = {site - start: target for site, target in targets.items()
+                    if start <= site < start + size}
+        verify_leaf_relocations(table, bindings, pointers, address, code_bindings=bindings)
+        tables.append((start, address, table, len(bindings)))
+    return tables

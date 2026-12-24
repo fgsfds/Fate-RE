@@ -32,4 +32,5 @@ runtime/emuframe.h
 runtime/emupush.h
 runtime/emupop.h
 runtime/emutbl.h
+runtime/emureg.h
 runtime/rtstream.h

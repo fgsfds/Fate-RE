@@ -90,13 +90,28 @@ def check_absorbed_slices(previous, owners):
             raise ValueError('Retired compiler bytes became inline')
 
 
+def check_consolidated_public(changes, row):
+    """Keep a retired one-public C unit's measurement chain attached to its new owner."""
+    prior = next((item for item in reversed(changes) if item.get('kind') != 'header_revision'), {})
+    old = row['consolidates']
+    expected = (old['symbol'], row['raw_offset'], row['bytes'])
+    publics = prior.get('publics', [])
+    if (prior.get('target_sha256') != TARGET_SHA256
+            or prior.get('source_sha256') != old['source_sha256']
+            or prior.get('object') != old['object']
+            or prior.get('bytes') != row['bytes'] or len(publics) != 1
+            or (publics[0]['symbol'], publics[0]['raw_offset'], publics[0]['bytes']) != expected
+            or publics[0]['offset'] != 0 or prior['inline_bytes'] or row['inline_bytes']):
+        raise ValueError('Consolidated C public differs from its recorded measurement')
+
+
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
     inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
     spans = {(row['symbol'], int(row['raw_offset'], 16), row['bytes'])
              for row in inventory['spans']}
     replacements = []
-    previous, owners = {}, {}
+    previous, owners, consolidated = {}, {}, {}
     for entry in audit.get('standalone_transfers', []):
         evidence = (ROOT / entry['evidence']).read_bytes()
         if not text_sha_matches(evidence, entry['sha256']):
@@ -118,6 +133,11 @@ def read_attribution_audit():
                 if row['symbol'] in previous or row.get('absorbs'):
                     raise ValueError('Ambiguous retired slice')
                 previous[row['symbol']] = row
+            if 'consolidates' in row:
+                source = row['consolidates']['source']
+                if source in consolidated or row['symbol'] in previous or (ROOT / source).exists():
+                    raise ValueError('Ambiguous consolidated C public')
+                consolidated[source] = row
             for name in row.get('absorbs', []):
                 if name in owners:
                     raise ValueError('Duplicate replacement for retired slice')
@@ -153,8 +173,12 @@ def read_attribution_audit():
         header_heads[entry['source']] = transfer.get('source_headers', {})
     for source, transfer in replacements:
         check_standalone_revision(transfer, (ROOT / source).read_bytes(), source_transfers.get(source))
+    if consolidated.keys() - source_heads.keys():
+        raise ValueError('Missing history for consolidated C public')
     for source, digest in source_heads.items():
-        if not text_sha_matches((ROOT / source).read_bytes(), digest):
+        if source in consolidated:
+            check_consolidated_public(source_transfers[source], consolidated[source])
+        elif not text_sha_matches((ROOT / source).read_bytes(), digest):
             raise ValueError('Additional transfer source digest differs')
         for header, pin in header_heads[source].items():
             if not text_sha_matches((ROOT / header).read_bytes(), pin):

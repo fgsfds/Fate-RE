@@ -388,30 +388,19 @@ ROUTINES = [
     ('floor_extended_to_int32', 'runtime/fpu_integer_floor.asm', 'fpu_integer_floor.bin', 0x69ad3, 80, {}),
     ('partial_remainder', 'runtime/fpu_remainder.asm', 'fpu_remainder.bin', 0x6a209, 102, {}),
     ('reduce_significands', 'runtime/fpu_remainder.asm', 'fpu_remainder.bin', 0x6a26f, 123, {}),
-    ('dispatch_fcompp', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x69218, 8, {0x4: 0x69220}),
-    ('fcompp', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x69240, 97, {0x1e: 0x67a9e, 0x2b: 0x67aa6, 0x38: 0x67a4e, 0x40: 0x67a52}),
-    ('dispatch_fnstsw', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x693cd, 8, {0x4: 0x693d5}),
+    ('dispatch_fnop', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x68989, 8, {4: 0x68991}),
+    ('dispatch_sign_test', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x68ac8, 8, {4: 0x68ad0}),
+    ('dispatch_constant', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x68b49, 8, {4: 0x68b51}),
+    ('dispatch_d9_stack', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x68d64, 8, {4: 0x68d6c}),
+    ('dispatch_d9_math', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x68e6e, 8, {4: 0x68e76}),
+    ('dispatch_fucompp', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x68f86, 8, {4: 0x68f8e}),
+    ('dispatch_fpu_control', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x6900f, 8, {4: 0x69017}),
+    ('dispatch_fcompp', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x69218, 8, {4: 0x69220}),
+    ('dispatch_fnstsw', 'runtime/fpu_register_dispatch.asm', 'fpu_register_dispatch.bin', 0x693cd, 8, {4: 0x693d5}),
     ('fpatan', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x693f5, 73, {0x8: 0x67a9e, 0x15: 0x67aa6, 0x22: 0x67a4e, 0x2a: 0x67a52}),
     ('fxtract', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x6943e, 101, {0x8: 0x67a50, 0x10: 0x67a52, 0x24: 0x67a9e}),
     ('fprem1', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x694a3, 42, {0x1d: 0x67af2}),
-    ('frndint', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x694cd, 24, {}),
     ('fscale', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x694e5, 113, {0x6: 0x67a4e}),
-    ('fnstsw_ax', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x69556, 16, {}),
-    ('dispatch_fucompp', 'runtime/fpu_register_tail.asm', 'fpu_register_tail.bin', 0x68f86, 8, {0x4: 0x68f8e}),
-    ('fucompp', 'runtime/fpu_register_tail.asm', 'fpu_register_tail.bin', 0x68fae, 97, {0x1e: 0x67a9e, 0x2b: 0x67aa6, 0x38: 0x67a4e, 0x40: 0x67a52}),
-    ('dispatch_fpu_control', 'runtime/fpu_register_tail.asm', 'fpu_register_tail.bin', 0x6900f, 8, {0x4: 0x69017}),
-    ('fnclex', 'runtime/fpu_register_tail.asm', 'fpu_register_tail.bin', 0x69037, 12, {}),
-    ('fadd_sti_st0', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x69069, 21, {}),
-    ('fmul_sti_st0', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x6907e, 21, {}),
-    ('fsubr_sti_st0', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x69093, 21, {}),
-    ('fsub_sti_st0', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x690a8, 21, {}),
-    ('fdivr_sti_st0', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x690bd, 21, {}),
-    ('fdiv_sti_st0', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x690d2, 21, {}),
-    ('ffree_sti', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x690e7, 31, {0x4: 0x67a9e, 0x11: 0x67aa6}),
-    ('fst_sti', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x69106, 44, {0x1e: 0x67a9e}),
-    ('fucom_sti', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x69132, 18, {}),
-    ('fucomp_sti', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x69144, 18, {}),
-    ('fstp_sti', 'runtime/fpu_register_sti.asm', 'fpu_register_sti.bin', 0x69156, 44, {0x1e: 0x67a9e}),
     ('divide_extended', 'runtime/fpu_mul_div.asm', 'fpu_mul_div.bin', 0x697d3, 42, {}),
     ('divide_significands', 'runtime/fpu_mul_div.asm', 'fpu_mul_div.bin', 0x697fd, 427, {}),
     ('multiply_extended', 'runtime/fpu_mul_div.asm', 'fpu_mul_div.bin', 0x699a8, 42, {}),
@@ -422,23 +411,6 @@ ROUTINES = [
     ('add_significands', 'runtime/fpu_add.asm', 'fpu_add.bin', 0x695ce, 364, {}),
     ('compare_extended', 'runtime/fpu_compare.asm', 'fpu_compare.bin', 0x6973a, 153, {}),
     ('classify_x87', 'runtime/fpu_classify.asm', 'fpu_classify.bin', 0x6a2ea, 167, {0x8: 0x67aa6, 0x45: 0x67aa0, 0x5c: 0x67aa4, 0x86: 0x67aa4}),
-    ('dispatch_sign_test', 'runtime/fpu_d9_dispatch.asm', 'fpu_d9_dispatch.bin', 0x68ac8, 8, {4: 0x68ad0}),
-    ('dispatch_constant', 'runtime/fpu_d9_dispatch.asm', 'fpu_d9_dispatch.bin', 0x68b49, 8, {4: 0x68b51}),
-    ('dispatch_d9_stack', 'runtime/fpu_d9_dispatch.asm', 'fpu_d9_dispatch.bin', 0x68d64, 8, {4: 0x68d6c}),
-    ('dispatch_d9_math', 'runtime/fpu_d9_dispatch.asm', 'fpu_d9_dispatch.bin', 0x68e6e, 8, {4: 0x68e76}),
-    ('skip_register_operation', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68984, 5, {}),
-    ('dispatch_fnop', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68989, 8, {0x4: 0x68991}),
-    ('fnop', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x689b1, 5, {}),
-    ('fadd_st0_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x689b6, 21, {}),
-    ('fmul_st0_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x689cb, 21, {}),
-    ('fcom_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x689e0, 18, {}),
-    ('fcomp_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x689f2, 18, {}),
-    ('fsub_st0_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68a04, 21, {}),
-    ('fsubr_st0_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68a19, 21, {}),
-    ('fdiv_st0_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68a2e, 21, {}),
-    ('fdivr_st0_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68a43, 21, {}),
-    ('fld_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68a58, 72, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
-    ('fxch_sti', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68aa0, 40, {}),
     ('fiadd_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68766, 33, {}),
     ('fimul_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68787, 33, {}),
     ('ficom_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x687a8, 30, {}),
@@ -448,21 +420,8 @@ ROUTINES = [
     ('fidiv_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68826, 33, {}),
     ('fidivr_m16int', 'runtime/fpu_word_memory.asm', 'fpu_word_memory.bin', 0x68847, 33, {}),
     ('reset_emulator', 'runtime/fpu_reset.asm', 'fpu_reset.bin', 0x69043, 38, {0x17: 0x67e50}),
-    ('fadd_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x68507, 35, {}),
-    ('fmul_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6852a, 35, {}),
-    ('fcom_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6854d, 32, {}),
-    ('fcomp_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6856d, 32, {}),
-    ('fsub_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6858d, 35, {}),
-    ('fsubr_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x685b0, 35, {}),
-    ('fdiv_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x685d3, 35, {}),
-    ('fdivr_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x685f6, 35, {}),
-    ('fld_m80real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x68619, 71, {0x4: 0x67a50, 0xc: 0x67a52, 0x20: 0x67a9e}),
-    ('fst_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6869e, 21, {}),
-    ('fstp_m80real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x686b3, 30, {}),
-    ('fstp_m64real', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x686d1, 21, {}),
     ('frstor', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x686e6, 71, {0x3a: 0x67a4e}),
     ('fnsave', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x6872d, 43, {0x1e: 0x67a4e}),
-    ('fnstsw_m16', 'runtime/fpu_double_memory.asm', 'fpu_double_memory.bin', 0x68758, 14, {}),
     ('fiadd_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x6837b, 31, {}),
     ('fimul_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x6839a, 31, {}),
     ('ficom_m32int', 'runtime/fpu_integer_memory.asm', 'fpu_integer_memory.bin', 0x683b9, 28, {}),
@@ -904,11 +863,6 @@ NON_ROUTINE_UNITS = [
      {0: 0x71dd3, 4: 0x71dc5, 8: 0x71dca, 12: 0x71ddf}),
     ('graphics_bitmap_masks', 'runtime/graphics_bitmap_bits.asm', 'graphics_bitmap_bits.bin', 0x73b48, 24, {}),
     ('interrupt_vector_thunks', 'runtime/dos_interrupt_frames.asm', 'dos_interrupt_frames.bin', 0x67174, 768, {}),
-    ('fcompp_table', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x69220, 32, {0x0: 0x68984, 0x4: 0x69240, 0x8: 0x68984, 0xc: 0x68984, 0x10: 0x68984, 0x14: 0x68984, 0x18: 0x68984, 0x1c: 0x68984}),
-    ('fnstsw_table', 'runtime/fpu_register_pop.asm', 'fpu_register_pop.bin', 0x693d5, 32, {0x0: 0x69556, 0x4: 0x68984, 0x8: 0x68984, 0xc: 0x68984, 0x10: 0x68984, 0x14: 0x68984, 0x18: 0x68984, 0x1c: 0x68984}),
-    ('fucompp_table', 'runtime/fpu_register_tail.asm', 'fpu_register_tail.bin', 0x68f8e, 32, {0x0: 0x68984, 0x4: 0x68fae, 0x8: 0x68984, 0xc: 0x68984, 0x10: 0x68984, 0x14: 0x68984, 0x18: 0x68984, 0x1c: 0x68984}),
-    ('fpu_control_table', 'runtime/fpu_register_tail.asm', 'fpu_register_tail.bin', 0x69017, 32, {0x0: 0x68984, 0x4: 0x68984, 0x8: 0x69037, 0xc: 0x69043, 0x10: 0x68984, 0x14: 0x68984, 0x18: 0x68984, 0x1c: 0x68984}),
-    ('fnop_table', 'runtime/fpu_register.asm', 'fpu_register.bin', 0x68991, 32, {0x0: 0x689b1, 0x4: 0x68984, 0x8: 0x68984, 0xc: 0x68984, 0x10: 0x68984, 0x14: 0x68984, 0x18: 0x68984, 0x1c: 0x68984}),
     ('extender_entry_alignment', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67ddd, 3, {}),
     ('alternate_entry_alignment', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67e2a, 2, {}),
     ('emulator_entry_alignment', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67e4f, 1, {}),
@@ -1241,34 +1195,21 @@ GROUP_SLICES = {
     'floor_extended_to_int32': (5, 85),
     'partial_remainder': (0, 225),
     'reduce_significands': (102, 225),
-    'dispatch_fcompp': (0, 546),
-    'fcompp_table': (8, 546),
-    'fcompp': (40, 546),
-    'dispatch_fnstsw': (137, 546),
-    'fnstsw_table': (145, 546),
-    'fpatan': (177, 546),
-    'fxtract': (250, 546),
-    'fprem1': (351, 546),
-    'frndint': (393, 546),
-    'fscale': (417, 546),
-    'fnstsw_ax': (530, 546),
-    'dispatch_fucompp': (0, 189),
-    'fucompp_table': (8, 189),
-    'fucompp': (40, 189),
-    'dispatch_fpu_control': (137, 189),
-    'fpu_control_table': (145, 189),
-    'fnclex': (177, 189),
-    'fadd_sti_st0': (0, 281),
-    'fmul_sti_st0': (21, 281),
-    'fsubr_sti_st0': (42, 281),
-    'fsub_sti_st0': (63, 281),
-    'fdivr_sti_st0': (84, 281),
-    'fdiv_sti_st0': (105, 281),
-    'ffree_sti': (126, 281),
-    'fst_sti': (157, 281),
-    'fucom_sti': (201, 281),
-    'fucomp_sti': (219, 281),
-    'fstp_sti': (237, 281),
+    'fpatan': (0, 329),
+    'fxtract': (73, 329),
+    'fprem1': (174, 329),
+    'fscale': (216, 329),
+    'frstor': (0, 114),
+    'fnsave': (71, 114),
+    'dispatch_fnop': (0, 72),
+    'dispatch_sign_test': (8, 72),
+    'dispatch_constant': (16, 72),
+    'dispatch_d9_stack': (24, 72),
+    'dispatch_d9_math': (32, 72),
+    'dispatch_fucompp': (40, 72),
+    'dispatch_fpu_control': (48, 72),
+    'dispatch_fcompp': (56, 72),
+    'dispatch_fnstsw': (64, 72),
     'divide_extended': (0, 763),
     'divide_significands': (42, 763),
     'multiply_extended': (469, 763),
@@ -1277,24 +1218,6 @@ GROUP_SLICES = {
     'add_extended': (14, 468),
     'add_extended_stack': (56, 468),
     'add_significands': (104, 468),
-    'dispatch_sign_test': (0, 32),
-    'dispatch_constant': (8, 32),
-    'dispatch_d9_stack': (16, 32),
-    'dispatch_d9_math': (24, 32),
-    'skip_register_operation': (0, 324),
-    'dispatch_fnop': (5, 324),
-    'fnop_table': (13, 324),
-    'fnop': (45, 324),
-    'fadd_st0_sti': (50, 324),
-    'fmul_st0_sti': (71, 324),
-    'fcom_sti': (92, 324),
-    'fcomp_sti': (110, 324),
-    'fsub_st0_sti': (128, 324),
-    'fsubr_st0_sti': (149, 324),
-    'fdiv_st0_sti': (170, 324),
-    'fdivr_st0_sti': (191, 324),
-    'fld_sti': (212, 324),
-    'fxch_sti': (284, 324),
 
     'fiadd_m16int': (0, 542),
     'fimul_m16int': (33, 542),
@@ -1308,22 +1231,7 @@ GROUP_SLICES = {
     'fist_m16int': (318, 542),
     'fistp_m16int': (390, 542),
 
-    'fadd_m64real': (0, 607),
-    'fmul_m64real': (35, 607),
-    'fcom_m64real': (70, 607),
-    'fcomp_m64real': (102, 607),
-    'fsub_m64real': (134, 607),
-    'fsubr_m64real': (169, 607),
-    'fdiv_m64real': (204, 607),
-    'fdivr_m64real': (239, 607),
-    'fld_m80real': (274, 607),
     'fld_m64real': (345, 607),
-    'fst_m64real': (407, 607),
-    'fstp_m80real': (428, 607),
-    'fstp_m64real': (458, 607),
-    'frstor': (479, 607),
-    'fnsave': (550, 607),
-    'fnstsw_m16': (593, 607),
 
     'fiadd_m32int': (0, 396),
     'fimul_m32int': (31, 396),
@@ -2848,56 +2756,6 @@ for _start in (0x62af3, 0x62b23, 0x62bb5, 0x62c0f, 0x62c41):
                 and row[3] <= _start and _start + 2 <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + 2 - _row[3]),), 'result_test')
 
-# Compiler-generated indexed loads replace the three fields in each handler.
-from verify_c_leaf import _X87_SLOT_SITES
-for _site, _high, _exp in _X87_SLOT_SITES:
-    for _offset, _size in ((0, 4), (_high, 4), (_exp, 5)):
-        _start = _site + _offset - 0x25600
-        _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
-                    and row[3] <= _start and _start + _size <= row[3] + row[4])
-        _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + _size - _row[3]),), 'slot_field')
-
-for _offset, _size in ((0, 4), (8, 4), (16, 5)):
-    _start = 0x8e081 + _offset - 0x25600
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/fpu_register.asm'
-                and row[3] <= _start and _start + _size <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + _size - _row[3]),), 'source_field')
-    if _row[0] == 'fld_sti':
-        # The retained prologue remains the dispatch entry.
-        _retained = 'fld_sti_source_field_retained_0'
-        _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
-        ROUTINES[_index] = ('fld_sti', *ROUTINES[_index][1:])
-        GROUP_SLICES['fld_sti'] = GROUP_SLICES.pop(_retained)
-        DATA_POINTER_SITES['fld_sti'] = DATA_POINTER_SITES.pop(_retained)
-
-
-from verify_c_leaf import _X87_STORE_SITES
-for _site, _kind in _X87_STORE_SITES:
-    for _offset, _size in ((0, 4), (8, 4), (17, 5)):
-        _start = _site + _offset - 0x25600
-        _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
-                    and row[3] <= _start and _start + _size <= row[3] + row[4])
-        _name = _row[0]
-        _split_assembly_c_slices(_name, ((_start - _row[3], _start + _size - _row[3]),), 'slot_store')
-        if _name == 'fld_m80real':
-            _retained = 'fld_m80real_slot_store_retained_0'
-            _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
-            ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
-            GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
-            DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
-
-from verify_c_leaf import _X87_INDIRECT_FIELDS
-_row = next(row for row in ROUTINES if row[0] == 'fxch_sti')
-_cuts = sorted((0x8e0a8 + offset - 0x25600 - _row[3],
-               0x8e0a8 + offset + length - 0x25600 - _row[3])
-              for _, _, offset, length, _ in _X87_INDIRECT_FIELDS)
-_split_assembly_c_slices('fxch_sti', _cuts, 'indirect')
-_retained = 'fxch_sti_indirect_retained_0'
-_index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
-ROUTINES[_index] = ('fxch_sti', *ROUTINES[_index][1:])
-GROUP_SLICES['fxch_sti'] = GROUP_SLICES.pop(_retained)
-DATA_POINTER_SITES['fxch_sti'] = DATA_POINTER_SITES.pop(_retained)
-
 from verify_c_leaf import X87_ADDRESS_PLACEMENTS
 SPLIT_ENTRY_POINTS = {}
 _address_cuts = {}
@@ -2917,20 +2775,6 @@ for _name, _cuts in _address_cuts.items():
     ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
     GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
     DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
-
-from verify_c_leaf import X87_TEMP_ADDRESS_SITES
-for _raw in X87_TEMP_ADDRESS_SITES:
-    _start = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[1].startswith('runtime/fpu_')
-                and row[3] <= _start and _start + 3 <= row[3] + row[4])
-    _name = _row[0]
-    _split_assembly_c_slices(_name, ((_start - _row[3], _start + 3 - _row[3]),), 'temporary_address')
-    if _start > _row[3]:
-        _retained = f'{_name}_temporary_address_retained_0'
-        _index = next(i for i, row in enumerate(ROUTINES) if row[0] == _retained)
-        ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
-        GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
-        DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
 
 _row = next(row for row in ROUTINES if row[0] == 'extend_double')
 _split_assembly_c_slices('extend_double', tuple(

@@ -20532,6 +20532,32 @@ LEAVES['interact_with_sector_sprites_'] = (0x4ea9c, 2104)
 LEAVES['fpu_address_absolute_context_']=(0x8d6ce,6)
 
 
+# The D8 and DD groups use their original dispatch order and occupy two
+# contiguous CODE segments. /zm keeps the six independent transfers apart.
+X87_REGISTER_GROUPS = {
+    'fpud8reg': (0x689b6, (
+        ('fadd_st0_sti', 21), ('fmul_st0_sti', 21), ('fcom_sti', 18), ('fcomp_sti', 18),
+        ('fsub_st0_sti', 21), ('fsubr_st0_sti', 21), ('fdiv_st0_sti', 21), ('fdivr_st0_sti', 21))),
+    'fpuddreg': (0x690e7, (
+        ('ffree_sti', 31), ('fst_sti', 44), ('fucom_sti', 18), ('fucomp_sti', 18),
+        ('fstp_sti', 44))),
+}
+X87_EXTENDED_HANDLERS = {
+    'x87_target_fld_m80real_': (0x68619, 71),
+    'x87_target_fstp_m80real_': (0x686b3, 30),
+    'x87_target_fld_sti_': (0x68a58, 72),
+    'x87_target_fxch_sti_': (0x68aa0, 40),
+    'x87_target_fucompp_': (0x68fae, 97),
+    'x87_target_fcompp_': (0x69240, 97),
+}
+for _address, _ops in X87_REGISTER_GROUPS.values():
+    for _op, _size in _ops:
+        LEAVES[f'x87_target_{_op}_'] = (_address + 0x25600, _size)
+        _address += _size
+for _public, (_address, _size) in X87_EXTENDED_HANDLERS.items():
+    LEAVES[_public] = (_address + 0x25600, _size)
+
+
 # The register dispatch table references these exact Watcom publics.
 # The first object ends at the double comparison dispatch. The second
 # follows that handler, with no padding or slicing of either CODE segment.
@@ -20567,10 +20593,6 @@ LEAVES.update({
     'fnclex_': (0x8e637, 12),
     'fnstcw_': (0x8d96d, 14),
     'fnstsw_m16_': (0x8dd58, 14),
-    'fcom_sti_': (0x8dfe0, 18),
-    'fucom_sti_': (0x8e732, 18),
-    'fcomp_sti_': (0x8dff2, 18),
-    'fucomp_sti_': (0x8e744, 18),
     'fst_m32real_': (0x8d8d9, 17),
     'fstp_m32real_': (0x8d8ea, 17),
     'fst_m64real_': (0x8dc9e, 21),
@@ -21220,14 +21242,6 @@ for _raw, _kind, _reg in X87_ADDRESS_PLACEMENTS:
     _symbol = f'x87_address_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 4)
     LEAF_CODE_SLICES[_symbol] = (f'{_kind}_address_{_reg}_', 0, 4, 5 if _reg == 'esi' else 16)
-
-X87_TEMP_ADDRESS_SITES = (0x8e5fe, 0x8e890)
-LEAF_CONTEXT_SHA256['temporary_address_eax_'] = '42bb8060bb0543ccc853a583288f1d747517e5f715ea2063c204ab40366f292b'
-LEAF_CONTEXT_FIXUPS['temporary_address_eax_'] = {}
-for _raw in X87_TEMP_ADDRESS_SITES:
-    _symbol = f'x87_temporary_address_{_raw:x}_'
-    LEAVES[_symbol] = (_raw, 3)
-    LEAF_CODE_SLICES[_symbol] = ('temporary_address_eax_', 0, 3, 16)
 
 # The binary64-to-extended conversion stores the same three fields as the
 # existing extended-value writer, with exponent adjustment between stores.
@@ -23838,90 +23852,10 @@ for _symbol, _raw, _lo in (
     LEAVES[_symbol] = (_raw, 2)
     LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', _lo, _lo + 2, 124)
 
-# Indexed x87 slot loads. EBP is the frame and EDI is the slot byte offset.
-_X87_SLOT_LOADS = (
-    ('low', 'read_x87_slot_low_', 0, 4, 5, '76058df0d0b868d56453e0ec15032e319a1aee5992628d9f8d51fee4a320bd7f'),
-    ('high', 'read_x87_slot_high_', 0, 4, 5, 'afc9f7b5454e9315976d1170eb270a456a5eb93e2652e855ee866afe1bf6071f'),
-    ('exponent', 'read_x87_slot_exponent_', 0, 5, 6, '57c530b4bb4110c7fbf40f296b0a19da409fdd2cf6b1fa7d33106282082b2b90'),
-)
-_X87_SLOT_SITES = ((0x8e840, 8, 16), (0x8e5ae, 8, 16), (0x8e706, 8, 16),
-                   (0x8e756, 8, 16), (0x8dcb3, 7, 15))
-_X87_SLOT_ENTRIES = {0x8e840: 'fcompp_', 0x8e5ae: 'fucompp_', 0x8e706: 'fst_sti_',
-                     0x8e756: 'fstp_sti_', 0x8dcb3: 'fstp_m80real_'}
-def x87_slot_symbol(field, site, raw):
-    if field == 'low':
-        return _X87_SLOT_ENTRIES[site]
-    return f'x87_slot_{field}_{raw:x}_'
-
-for _field, _public, _lo, _hi, _size, _hash in _X87_SLOT_LOADS:
-    LEAF_CONTEXT_SHA256[_public] = _hash
-    LEAF_CONTEXT_FIXUPS[_public] = {}
-    for _site, _high, _exp in _X87_SLOT_SITES:
-        _raw = _site + {'low': 0, 'high': _high, 'exponent': _exp}[_field]
-        _symbol = x87_slot_symbol(_field, _site, _raw)
-        LEAVES[_symbol] = (_raw, _hi - _lo)
-        LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
-
-# FLD ST(i) reads the source slot through ESI rather than EDI.
-_X87_SOURCE_LOADS = (
-    ('fld_sti_low_', 'read_x87_source_low_', 0, 4, 5, 'b9cb20b07261876fa55a330b9cb07374861ebbb5c009e9135c519cc868f2102c'),
-    ('fld_sti_high_', 'read_x87_source_high_', 8, 4, 5, 'd09c3d6c9065e7ee64f865ec8e4d81e3c4794fe9e6c506155a865f2c2e970250'),
-    ('fld_sti_exponent_', 'read_x87_source_exponent_', 16, 5, 6, 'dc9d1f25392555d6f0285d123ed128faa18c041e7a1176ca66084e07f2c2a689'),
-)
-for _symbol, _public, _offset, _length, _size, _hash in _X87_SOURCE_LOADS:
-    LEAVES[_symbol] = (0x8e081 + _offset, _length)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _size)
-    LEAF_CONTEXT_SHA256[_public] = _hash
-    LEAF_CONTEXT_FIXUPS[_public] = {}
-
-# Store the three extended fields through the selected x87 slot index.
-_X87_STORE_FIELDS = (
-    ('low', 4, '72ff4087f511727cf5ad6f7b5ecdea2549c4944f148c0ec90c244cb0d67a63b7', 'd6508ad217c3f2c85f40f58c2eab351f1c387a57f55273bf7fd5a8df566e6775'),
-    ('high', 4, 'e9190f2f0c45050860da7db07852304c454e3cf5799393e512427459ad0c45ac', '5c6ba2c908e6650479d801526b36b1039bbbbacafe5f7c9f846adb9d1ecea8be'),
-    ('exponent', 5, '6962e31aa4092f20188eeb27e540bebfd53f9d581c6c02ff6c3f91de4d14609d', '64a14d46d6671dffcb662d800fb8b332b871bc75dc028242f03b5da9ed2aea8e'),
-)
-_X87_STORE_SITES = ((0x8dc45, 'slot'), (0x8e085, 'slot'),
-                    (0x8e70a, 'source'), (0x8e75a, 'source'))
-for _field, _length, _slot_hash, _source_hash in _X87_STORE_FIELDS:
-    for _kind, _hash in (('slot', _slot_hash), ('source', _source_hash)):
-        _public = f'write_x87_{_kind}_{_field}_'
-        LEAF_CONTEXT_SHA256[_public] = _hash
-        LEAF_CONTEXT_FIXUPS[_public] = {}
-        for _site, _site_kind in _X87_STORE_SITES:
-            if _kind != _site_kind:
-                continue
-            _raw = _site + {'low': 0, 'high': 8, 'exponent': 17}[_field]
-            _symbol = f'x87_store_{_field}_{_raw:x}_'
-            LEAVES[_symbol] = (_raw, _length)
-            LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
-
-# The exchange handler has already computed the two extended-value addresses.
-_X87_INDIRECT_FIELDS = (
-    ('read', 'low', 0, 2, '84cbaa8ee715d3feb299feedef2cfcf984e286c157d691573dc49dda43ef095e'),
-    ('read', 'high', 6, 3, '6c7bdff972d8c164047366150b7840281f46151834a14d0931760fa593d26669'),
-    ('read', 'exponent', 15, 4, '4b05bf37900c8a7d4bc79bc24c8c1e2178791a4a1d9121436eb3066127e17fa3'),
-    ('write', 'low', 4, 2, 'c59decde67d876c651a7c2d79e967fe204698ca8d92aead2d0811195d609da62'),
-    ('write', 'high', 12, 3, 'c78739ca8e43fe11af4d5677b707c64909794831e8881c803ef7b58c170e710d'),
-    ('write', 'exponent', 23, 4, '37331fe4d74428d148022f530a8686b155b42d5c572f8622bc3de755872d81df'),
-)
-for _operation, _field, _offset, _length, _hash in _X87_INDIRECT_FIELDS:
-    _public = f'{_operation}_x87_indirect_{_field}_'
-    _symbol = f'x87_indirect_{_operation}_{_field}_'
-    LEAVES[_symbol] = (0x8e0a8 + _offset, _length)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _length + 1)
-    LEAF_CONTEXT_SHA256[_public] = _hash
-    LEAF_CONTEXT_FIXUPS[_public] = {}
 # Reuse the native slot-address calculation in additional x87 handlers.
 _X87_EXTRA_ADDRESSES = (
-    (0x8e019, 'source_address_eax_'),
-    (0x8e043, 'source_address_eax_'),
     (0x8d584, 'slot_address_ebx_'),
     (0x8d5c0, 'slot_address_ebx_'),
-    (0x8dfb6, 'slot_address_eax_'),
-    (0x8dfcb, 'slot_address_eax_'),
-    (0x8e004, 'slot_address_eax_'),
-    (0x8e02e, 'slot_address_eax_'),
-    (0x8e0a0, 'slot_address_ebx_'),
     (0x8e9f5, 'slot_address_edx_'),
     (0x8eaa3, 'slot_address_eax_'),
 )

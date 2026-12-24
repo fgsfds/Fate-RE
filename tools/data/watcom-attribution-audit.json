@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "7122e3420f93ed851a83038fbd28c42ddfed50b67fa9a77e984df02355bf8848",
-  "report_sha256": "318785169d313343975679dc1198bdda2588d4585d8ed97a1a1dca6db3d24ecc",
+  "build_inventory_sha256": "ad05a57806c3f1cc5171d401f3f2158b9c89493acdcc78dc1b8d2789aff14314",
+  "report_sha256": "d8139ab323087456ce40bec4bad4466c3af823b5016f498bb53aa40d71480f2c",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 372664,
-  "compiler_tables_and_alignment": 4898,
-  "inline_assembly": 15477,
-  "standalone_assembly": 21600,
+  "compiler_instructions": 372843,
+  "compiler_tables_and_alignment": 5058,
+  "inline_assembly": 15562,
+  "standalone_assembly": 21176,
   "unattributed": 0,
-  "measured_routines": 9369,
+  "measured_routines": 9301,
   "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -1265,6 +1265,21 @@
       "source": "src/runtime/fpu_d9_register.c",
       "evidence": "tools/data/watcom-d9-transfer.json",
       "sha256": "6aceeab92efaf5a2f1cbfa4e5ce2e6fce40cbde5a95046d4f05a5e6cbeed2db2"
+    },
+    {
+      "source": "src/runtime/fpu_d8_register.c",
+      "evidence": "tools/data/watcom-fpud8reg-transfer.json",
+      "sha256": "9d449fc3970be13a72eb6c4cbff29548e058c7c7b7e639abf342f19ad69260e6"
+    },
+    {
+      "source": "src/runtime/fpu_dd_register.c",
+      "evidence": "tools/data/watcom-fpuddreg-transfer.json",
+      "sha256": "b6aee15c8341a9169f2bc0390807222bed96d91f21ce4557426c7d84135b6b38"
+    },
+    {
+      "source": "src/runtime/fpu_extended_transfer.c",
+      "evidence": "tools/data/watcom-fpuxfer-transfer.json",
+      "sha256": "3eb00749c3b1a04d60771b1cbd4710a0523315d5bdc9eb459e9a58d9bd45d8e0"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

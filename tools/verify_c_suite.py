@@ -19,6 +19,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
                            SPRITE_PATH_BOARDS, X87_POP_GROUPS, X87_D9_HANDLERS,
+                           X87_REGISTER_GROUPS, X87_EXTENDED_HANDLERS,
                            verify_leaf_relocations)
 from leaf_batch import production_binder
 
@@ -611,6 +612,9 @@ OBJECT_NAMES['tangent_extended'] = 'tanext'
 OBJECT_NAMES['extend_single_store_'] = 'expstr'
 OBJECT_NAMES.update(dict.fromkeys(('partial_remainder_extended_store_', 'trig_reduce_extended_store_', 'polynomial_in_place_extended_store_'), 'expstr'))
 OBJECT_NAMES.update(dict.fromkeys(X87_D9_HANDLERS, 'fpud9reg'))
+OBJECT_NAMES.update(dict.fromkeys(X87_EXTENDED_HANDLERS, 'fpuxfer'))
+for _unit, (_, _handlers) in X87_REGISTER_GROUPS.items():
+    OBJECT_NAMES.update({f'x87_target_{op}_': _unit for op, _ in _handlers})
 OBJECT_NAMES.update(dict.fromkeys((
     'exp2_division_result_store_', 'exp2_product_store_',
     'log2_multiply_result_store_', 'log2_lower_reduction_store_',
@@ -782,10 +786,6 @@ OBJECT_NAMES.update({
     'fchs_': 'fpuentr', 'fabs_': 'fpuentr', 'fnstsw_ax_': 'fpuentr',
     'fnclex_': 'fpuentr',
     'fnstsw_m16_': 'fpuwmem',
-    'fcom_sti_': 'fcomsti',
-    'fucom_sti_': 'fucmsti',
-    'fcomp_sti_': 'fcpsti',
-    'fucomp_sti_': 'fucpsti',
     'fst_m32real_': 'fpustor',
     'fstp_m32real_': 'fpustor',
     'fst_m64real_': 'fpudstr',
@@ -4034,12 +4034,10 @@ GROUPS = {
     'iomode': (678, DOS_DESCRIPTOR_MODES),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
     **{unit: (75 * len(names), names) for unit, (_, names) in X87_POP_GROUPS.items()},
+    **{unit: (sum(size for _, size in ops), tuple(f'x87_target_{op}_' for op, _ in ops))
+       for unit, (_, ops) in X87_REGISTER_GROUPS.items()},
     'fpuentr': (284, ('fxam_', 'frndint_', 'fchs_', 'fabs_', 'fnstsw_ax_', 'fnclex_', 'fnstcw_', 'f2xm1_', 'fsqrt_', 'fsin_', 'fcos_', 'fadd_sti_st0_', 'fmul_sti_st0_', 'fsubr_sti_st0_', 'fsub_sti_st0_', 'fdivr_sti_st0_', 'fdiv_sti_st0_')),
     'fpuwmem': (14, ('fnstsw_m16_',)),
-    'fcomsti': (18, ('fcom_sti_',)),
-    'fucmsti': (18, ('fucom_sti_',)),
-    'fcpsti': (18, ('fcomp_sti_',)),
-    'fucpsti': (18, ('fucomp_sti_',)),
     'fpustor': (34, ('fst_m32real_', 'fstp_m32real_')),
     'fpudstr': (42, ('fst_m64real_', 'fstp_m64real_')),
     'fcomsng': (56, ('fcom_m32real_', 'fcomp_m32real_')),
@@ -4442,25 +4440,27 @@ def verify_group_layout(blob, size, layout):
         raise ValueError('Group must keep non-code data external')
 
 
-def verify_d9_layout(blob):
+def verify_x87_segments(blob, handlers, group):
     """Require one complete segment per handler and no unowned data."""
     segments, publics = read_object(blob)
-    if tuple(name for _, _, name in publics) != tuple(X87_D9_HANDLERS):
-        raise ValueError('D9 public order differs')
+    if tuple(name for _, _, name in publics) != tuple(handlers):
+        raise ValueError(f'{group} public order differs')
     seen = set()
     for seg, start, name in publics:
         if (seg in seen or start or segments[seg]['cls'] != 'CODE'
-                or len(segments[seg]['data']) != X87_D9_HANDLERS[name][1]):
-            raise ValueError('Invalid D9 segment for ' + name)
+                or len(segments[seg]['data']) != handlers[name][1]):
+            raise ValueError(f'Invalid {group} segment for ' + name)
         seen.add(seg)
     if any(s and s['data'] and i not in seen for i, s in enumerate(segments)):
-        raise ValueError('D9 handler object has unowned bytes')
+        raise ValueError(f'{group} handler object has unowned bytes')
 
 
 def verify_compiler_groups(exe, directory, names=None):
     selected = lambda name: names is None or name in names
     if selected('fpud9reg'):
-        verify_d9_layout((directory / 'fpud9reg.obj').read_bytes())
+        verify_x87_segments((directory / 'fpud9reg.obj').read_bytes(), X87_D9_HANDLERS, 'D9')
+    if selected('fpuxfer'):
+        verify_x87_segments((directory / 'fpuxfer.obj').read_bytes(), X87_EXTENDED_HANDLERS, 'transfer')
     for name, (size, symbols) in GROUPS.items():
         if not selected(name):
             continue
@@ -5860,33 +5860,9 @@ from extended_field_placements import placements as extended_field_placements
 OBJECT_NAMES.update({f'extended_{field}_at_{raw:x}_': 'extfld'
                      for raw, field, _ in extended_field_placements()})
 
-from verify_c_leaf import _X87_SLOT_LOADS, _X87_SLOT_SITES, x87_slot_symbol
-for _field, _public, _lo, _hi, _size, _hash in _X87_SLOT_LOADS:
-    for _site, _high, _exp in _X87_SLOT_SITES:
-        _raw = _site + {'low': 0, 'high': _high, 'exponent': _exp}[_field]
-        OBJECT_NAMES[x87_slot_symbol(_field, _site, _raw)] = 'fpuslot'
-
-from verify_c_leaf import _X87_SOURCE_LOADS
-for _symbol, _public, _offset, _length, _size, _hash in _X87_SOURCE_LOADS:
-    OBJECT_NAMES[_symbol] = 'fpuslot'
-
-from verify_c_leaf import _X87_STORE_FIELDS, _X87_STORE_SITES
-for _field, _length, _, _ in _X87_STORE_FIELDS:
-    for _site, _kind in _X87_STORE_SITES:
-        _raw = _site + {'low': 0, 'high': 8, 'exponent': 17}[_field]
-        OBJECT_NAMES[f'x87_store_{_field}_{_raw:x}_'] = 'fpuslot'
-
-from verify_c_leaf import _X87_INDIRECT_FIELDS
-for _operation, _field, _, _, _ in _X87_INDIRECT_FIELDS:
-    OBJECT_NAMES[f'x87_indirect_{_operation}_{_field}_'] = 'fpuslot'
-
 from verify_c_leaf import X87_ADDRESS_PLACEMENTS
 for _raw, _, _ in X87_ADDRESS_PLACEMENTS:
     OBJECT_NAMES[f'x87_address_{_raw:x}_'] = 'slotaddr'
-
-from verify_c_leaf import X87_TEMP_ADDRESS_SITES
-for _raw in X87_TEMP_ADDRESS_SITES:
-    OBJECT_NAMES[f'x87_temporary_address_{_raw:x}_'] = 'slotaddr'
 
 from verify_c_leaf import X87_DOUBLE_STORE_SLICES
 for _symbol, _, _, _ in X87_DOUBLE_STORE_SLICES:
@@ -6268,17 +6244,11 @@ if __name__ == '__main__':
             sha256=hashlib.sha256(table).hexdigest(), le_pointers=len(codes)))
 
     # Bind the near x87 handler pointers through their OMF relocations.
-    from bind_x87_dispatch import DISPATCH_TABLES, bind_x87_dispatch
+    from bind_x87_dispatch import verify_dispatch_tables
     dispatch_blob = read_blob('fpudisp.obj')
-    dispatch_code, dispatch_bindings = bind_x87_dispatch(dispatch_blob)
-    for label, start, address, size in DISPATCH_TABLES:
-        table = dispatch_code[start:start+size]
+    for start, address, table, count in verify_dispatch_tables(dispatch_blob, exe, pointers):
         raw = address + 0x25600
-        if len(table) != size or table != exe[raw:raw+size]:
-            raise ValueError('x87 dispatch differs: '+label)
-        bindings = {offset-start: value for offset, value in dispatch_bindings.items()
-                    if start <= offset < start+size}
-        verify_leaf_relocations(table, bindings, pointers, address, code_bindings=bindings)
+        size = len(table)
         sites = set(range(raw, raw+size))
         if covered & sites:
             raise ValueError('Overlapping x87 dispatch')
@@ -6286,7 +6256,7 @@ if __name__ == '__main__':
         non_routine.append(dict(kind='compiler-placed x87 dispatch', object='fpudisp.obj',
             object_sha256=hashlib.sha256(dispatch_blob).hexdigest(), table_offset=start,
             raw_offset=hex(raw), loaded_address=hex(address), bytes=size,
-            sha256=hashlib.sha256(table).hexdigest(), le_pointers=len(bindings)))
+            sha256=hashlib.sha256(table).hexdigest(), le_pointers=count))
 
     # Polynomial constants and the term-selection table share a CODE segment.
     poly_blob = read_blob('fpupoly.obj')

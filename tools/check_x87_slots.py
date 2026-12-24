@@ -12,9 +12,10 @@ from verify_c_leaf import FUNCTION_ADDRESSES
 
 UNARY = {'fxam': 'classify_x87', 'frndint': 'round_to_integer', 'fchs': None, 'fabs': None,
          'f2xm1': 'exp2_minus_one', 'fsqrt': 'square_root', 'fsin': 'sine', 'fcos': 'cosine'}
-COMPARE = {'fcom_sti': 'fcomsti', 'fucom_sti': 'fucmsti',
-           'fcomp_sti': 'fcpsti', 'fucomp_sti': 'fucpsti'}
+COMPARE = {'fcom_sti': 'fpud8reg', 'fucom_sti': 'fpuddreg',
+           'fcomp_sti': 'fpud8reg', 'fucomp_sti': 'fpuddreg'}
 BINARY = {f'f{op}_sti_st0': name for op, name in HELPERS.items() if op not in ('com', 'comp')}
+TOP_RESULT = {f'f{op}_st0_sti': name for op, name in HELPERS.items() if op not in ('com', 'comp')}
 POP = {f'f{op}p': name for op, name in HELPERS.items() if op not in ('com', 'comp')}
 REAL = {'fst_m32real': 'fpustor', 'fstp_m32real': 'fpustor',
         'fst_m64real': 'fpudstr', 'fstp_m64real': 'fpudstr'}
@@ -67,7 +68,7 @@ def exercise(cpu, address, op, slot, other):
     struct.pack_into('<H', frame, 0, control)
     struct.pack_into('<I', frame, 0x76, STOP)
     cpu.mem_write(FRAME, bytes(frame))
-    source = 10 * other if op in BINARY or op in POP or op in COMPARE else OPERAND
+    source = 10 * other if op in BINARY or op in TOP_RESULT or op in POP or op in COMPARE else OPERAND
     for reg, val in ((ebp, FRAME), (edi, 10 * slot), (esi, source), (esp, STACK),
                      (eax, 0x11223344), (edx, 0x778899aa), (ebx, 0xffeeddcc)):
         write(reg, val)
@@ -97,6 +98,11 @@ def exercise(cpu, address, op, slot, other):
         frame[5] &= 0x7f
     elif op == 'fnstsw_ax':
         cpu.mem_write(SS_BASE + STACK + 0x28, b'\x00' * 4)
+    elif op in TOP_RESULT:
+        address = call(cpu, address, TOP_RESULT[op])
+        expected = (peer, top) if op.startswith(('fsubr', 'fdivr')) else (top, peer)
+        assert (read(eax), read(edx)) == expected and read(ebx) == top
+        end = None
     elif op in BINARY or op in POP:
         address = call(cpu, address, POP[op] if op in POP else BINARY[op])
         expected = (top, peer) if op.startswith(('fsubr', 'fdivr')) else (peer, top)
@@ -136,10 +142,11 @@ def check(exe, build):
     cpu = machine(exe)
     registers = [*UNARY, *BINARY, 'fnstcw', 'fnclex', 'fnstsw_ax']
     entries = dict.fromkeys(registers, 'fpuentr') | COMPARE | REAL | INTEGER
+    entries.update(dict.fromkeys(TOP_RESULT, 'fpud8reg'))
     entries.update({op: 'fpuamp' if op in ('faddp', 'fmulp') else 'fpusdp' for op in POP})
     cases = 0
     for op, unit in entries.items():
-        name = ('x87_target_' if op in POP else '') + op + '_'
+        name = ('x87_target_' if op in POP or op in TOP_RESULT or op in COMPARE else '') + op + '_'
         address = checked_entry(exe, build, unit, name)
         for slot in range(8):
             for other in range(8):

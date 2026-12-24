@@ -17,6 +17,24 @@ from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_
 
 
 class CoverageRendering(unittest.TestCase):
+    def test_consolidation_preserves_one_whole_compiler_public(self):
+        public = dict(symbol='a_', raw_offset=10, offset=0, bytes=18)
+        prior = dict(target_sha256=TARGET_SHA256, object='old.obj', source_sha256='abc',
+                     bytes=18, inline_bytes=0, publics=[public])
+        row = dict(symbol='new_a_', raw_offset=10, bytes=18, inline_bytes=0,
+                   consolidates=dict(source='old.c', object='old.obj', source_sha256='abc', symbol='a_'))
+        check = restoration_coverage.check_consolidated_public
+        check([prior, dict(kind='header_revision')], row)
+        for change in (dict(raw_offset=11), dict(bytes=17), dict(inline_bytes=1)):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'Consolidated'):
+                check([prior], {**row, **change})
+        for change in (dict(object='other.obj'), dict(source_sha256='def'), dict(inline_bytes=1),
+                       dict(publics=[public, public]), dict(publics=[dict(public, offset=1)])):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'Consolidated'):
+                check([{**prior, **change}], row)
+        with self.assertRaisesRegex(ValueError, 'Consolidated'):
+            check([], row)
+
     def test_complete_audit_has_no_uncertainty_bound(self):
         complete = attribution_text(386046, 28593, 18503, 0)
         self.assertIn('accounts for every CODE byte', complete)
