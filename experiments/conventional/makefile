@@ -155,6 +155,36 @@ front.exe : front.lib ksqrt.obj getangle.obj mouse.obj vgapal.obj &
            fronthst.obj front.rsp
     $(LD) @front.rsp
 
+# Menu navigation, settings and save slots. Only two units omit /or.
+menus : menus.exe .SYMBOLIC
+
+menuanim.obj : menuanim.c
+mkrdraw.obj : mkrdraw.c menurec.h
+menusel.obj : menusel.c menurec.h
+ctile.obj : ctile.c
+mnuframe.obj : mnuframe.c saverow.h menurec.h
+menuloop.obj : menuloop.c menucall.h saverow.h menurec.h
+setmenu.obj : setmenu.c menucall.h menurec.h
+    $(CC) setmenu.c /4r /s /bt=dos /fo=$@
+
+savename.obj : savename.c saverow.h menurec.h
+svprev.obj : svprev.c dosio.h saverow.h menurec.h
+savmenu.obj : savmenu.c menucall.h saverow.h menurec.h
+cfmact.obj : cfmact.c menucall.h menurec.h
+    $(CC) cfmact.c /4r /s /bt=dos /fo=$@
+
+mainmenu.obj : mainmenu.c menurec.h
+menuhost.obj : menuhost.c saverow.h menurec.h
+    $(CC) menuhost.c /4r /s /od /bt=dos /fo=$@
+
+menus.lib : menuanim.obj mkrdraw.obj menusel.obj ctile.obj mnuframe.obj &
+           menuloop.obj setmenu.obj savename.obj svprev.obj savmenu.obj &
+           cfmact.obj mainmenu.obj menus.lst
+    $(AR) menus.lib /n /b @menus.lst
+
+menus.exe : menus.lib menuhost.obj menus.rsp
+    $(LD) @menus.rsp
+
 palette : palette.exe .SYMBOLIC
 
 palfade.obj : palfade.c palfade.h fadetab.c fadeloop.c palstart.c &

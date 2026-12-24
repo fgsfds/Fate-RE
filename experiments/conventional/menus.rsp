@@ -1,0 +1,6 @@
+system dos4g
+name menus.exe
+option verbose
+option map=menus.map
+file menus.lib
+file menuhost.obj

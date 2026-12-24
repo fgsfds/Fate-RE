@@ -12,6 +12,14 @@ research. Keep the exact pipeline usable while the experiments evolve.
 Continue matching C when linking is blocked. Carry verified compiler or
 layout findings back into source work early.
 
+The [menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
+ties four pairs of names to their common symbols in source. Both WLINK
+versions place the twelve menu members without the three bytes of
+alignment in the demo. The next source experiment should let WCC386 see
+the marker and selection returns alongside their callers. Seven branches
+enter those epilogues. Keep the current 47 verified internal targets as
+controls while testing ordinary returns and compiler-generated alignment.
+
 - Prefer credible declarations, named fields, ordinary expressions, symbolic
   calls and relocatable OMF symbols. Preserve FIXUPP records. Check natural
   code with the right ABI and optimization before using register constraints.

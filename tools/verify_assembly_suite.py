@@ -291,8 +291,6 @@ AUDIO_SERVICE_POINTERS = {
 ROUTINES = [
     ('initialize_vesa_mode_return', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin',
      0x44137, 5, {}),
-    ('main_menu_resume_jump', 'fate/main_menu_resume.asm', 'main_menu_resume.bin', 0x3a300, 2,
-     {}),
     ('update_player_motion', 'fate/player_motion.asm', 'player_motion.bin', 0x2b3ed, 4176,
      {24: 0xdac8f, 38: 0xf09bc, 59: 0xdacfc, 80: 0xf093c, 88: 0xdad1c, 94: 0xf097c, 106: 0xdad5c, 117: 0xdad9c,
       129: 0xef87c, 135: 0xe30ac, 143: 0xe2f2c, 155: 0x2840c0, 162: 0x2840c2, 169: 0x2840c4, 181: 0xdac8d, 188:
@@ -823,8 +821,6 @@ NON_ROUTINE_UNITS = [
      {}),
     ('main_menu_alignment', 'fate/dispatch_main_menu.asm', 'main_menu_table.bin', 0x3a127, 1,
      {}),
-    ('main_menu_dispatch', 'fate/dispatch_main_menu.asm', 'main_menu_table.bin', 0x3a128, 32,
-     {0: 0x3a1dd, 4: 0x3a298, 8: 0x3a2a2, 12: 0x3a2df, 16: 0x3a2e9, 20: 0x3a2f3, 24: 0x3a2f3, 28: 0x3a302}),
     ('settings_dispatch_alignment', 'fate/run_settings_menu.asm', 'run_settings_menu.bin', 0x39756, 2,
      {}),
     ('apply_video_mode_alignment', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x370ec, 2,
@@ -1003,8 +999,7 @@ GROUP_SLICES = {
     'difficulty_dispatch_alignment': (0, 1),
     'audio_dispatch_alignment': (0, 1),
     'help_dispatch_alignment': (0, 1),
-    'main_menu_alignment': (0, 33),
-    'main_menu_dispatch': (1, 33),
+    'main_menu_alignment': (0, 1),
     'settings_dispatch_alignment': (0, 2),
     'quadrant_view_dispatch': (0, 465),
     'grid_view_dispatch': (16, 465),
@@ -1381,7 +1376,6 @@ DATA_POINTER_SITES = {
 
 
     'initialize_vesa_mode_return': (),
-    'main_menu_resume_jump': (),
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
     'update_player_motion': (24, 38, 59, 80, 88, 94, 106, 117, 129, 135, 143, 155, 162, 169, 181, 188, 203, 254,
      270, 290, 297, 313, 327, 352, 375, 389, 403, 421, 449, 462, 468, 487, 513, 523, 535, 544, 556, 563, 570,

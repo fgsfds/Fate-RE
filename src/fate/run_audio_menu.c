@@ -1,12 +1,5 @@
 #include "menucall.h"
 
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char prefix[7];
-    long value, maximum;
-} AudioMenuItem;
-#pragma pack(pop)
-
 extern MenuRecord *audio_entries[];
 extern unsigned audio_menu_selection;
 extern const char audio_menu_title[];
@@ -25,7 +18,7 @@ extern void set_audio_level_a(long), set_audio_level_b(long);
 #pragma aux set_audio_level_b modify exact [eax];
 
 /* Preserve the original registers used for audio item and level setup. */
-extern AudioMenuItem *keep_audio_menu_item(AudioMenuItem *);
+extern MenuRecord *keep_audio_menu_item(MenuRecord *);
 #pragma aux keep_audio_menu_item = "" parm [ebx] value [ebx] modify exact [];
 extern long keep_first_audio_level(long);
 #pragma aux keep_first_audio_level = "" parm [ebx] value [ebx] modify exact [];
@@ -33,20 +26,20 @@ extern long keep_first_audio_level(long);
 int run_audio_menu(void)
 {
     int running;
-    AudioMenuItem *second;
+    MenuRecord *second;
     long value;
     value = get_audio_flag_a();
-    keep_audio_menu_item((AudioMenuItem *)audio_entries[2])->value = value;
+    keep_audio_menu_item(audio_entries[2])->detail.slider.value = value;
     value = get_audio_flag_b();
-    keep_audio_menu_item((AudioMenuItem *)audio_entries[3])->value = value;
+    keep_audio_menu_item(audio_entries[3])->detail.slider.value = value;
     value = keep_first_audio_level(get_audio_level_a());
-    ((AudioMenuItem *)audio_entries[0])->value = value;
+    audio_entries[0]->detail.slider.value = value;
     value = get_audio_level_b();
-    keep_audio_menu_item((AudioMenuItem *)audio_entries[1])->value = value;
-    ((AudioMenuItem *)audio_entries[0])->maximum = 16;
-    second = (AudioMenuItem *)audio_entries[1];
+    keep_audio_menu_item(audio_entries[1])->detail.slider.value = value;
+    audio_entries[0]->detail.slider.limit = 16;
+    second = audio_entries[1];
     running = keep_menu_running(1);
-    second->maximum = 16;
+    second->detail.slider.limit = 16;
 
     while (running) {
         short tile = keep_menu_tile(0x821);
@@ -56,19 +49,19 @@ int run_audio_menu(void)
                 audio_menu_title, audio_entries))))
             continue;
 
-        set_audio_level_a(((AudioMenuItem *)audio_entries[0])->value);
-        set_audio_level_b(((AudioMenuItem *)audio_entries[1])->value);
+        set_audio_level_a(audio_entries[0]->detail.slider.value);
+        set_audio_level_b(audio_entries[1]->detail.slider.value);
         switch (audio_menu_selection) {
         case 0:
         case 1:
             break;
         case 2:
-            ((unsigned char *)&((AudioMenuItem *)audio_entries[2])->value)[0] ^= 1;
-            set_audio_flag_a(((AudioMenuItem *)audio_entries[2])->value);
+            ((unsigned char *)&audio_entries[2]->detail.slider.value)[0] ^= 1;
+            set_audio_flag_a(audio_entries[2]->detail.slider.value);
             break;
         case 3:
-            ((unsigned char *)&((AudioMenuItem *)audio_entries[3])->value)[0] ^= 1;
-            set_audio_flag_b(((AudioMenuItem *)audio_entries[3])->value);
+            ((unsigned char *)&audio_entries[3]->detail.slider.value)[0] ^= 1;
+            set_audio_flag_b(audio_entries[3]->detail.slider.value);
             break;
         case 4:
             running = keep_menu_running(0);

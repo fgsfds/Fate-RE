@@ -381,6 +381,15 @@ reports and all fixture logs agreed after normalizing build paths. Start
 with four workers on smaller runners. Keep exclusive checks serial and
 wait for each windowless DOSBox to terminate before the next launch.
 
+With two or more jobs, full validation runs the Python tooling tests in
+one worker while the foreground build checks compiler output and inventories.
+The tests use isolated directories and mock compiler launches. Only the
+foreground build runs DOSBox. Both tasks must finish successfully before
+any fixture starts. A failed build still waits for the worker. Use one job
+for strict serial order. On this PC, the same eleven stages with warm
+caches took 46.45 seconds in serial order and 24.80 seconds with overlap.
+These timings exclude fixtures and the separate historical compiler pass.
+
 Allow Python to cache imports between fixture processes. If bytecode
 writes are disabled during checks, precompile the large verifier once
 after editing it with `python -m compileall -q -f --invalidation-mode checked-hash tools/verify_c_leaf.py`.

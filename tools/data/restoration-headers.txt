@@ -24,6 +24,7 @@ fate/objseq.h
 fate/palfade.h
 fate/plgeom.h
 fate/saveio.h
+fate/saverow.h
 fate/seqctx.h
 fate/sndslot.h
 fate/svfields.h

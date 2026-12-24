@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -16,7 +16,7 @@ $archiveOnly = $unit -or $Target -eq 'gamecore'
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -45,7 +45,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -113,6 +113,29 @@ $sources = @{
     'src/engine/slpsqrt.h' = 'slpsqrt.h'
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
+}
+if ($Target -eq 'menus') {
+    $sources = @{
+        'src/fate/advance_menu_animation.c' = 'menuanim.c'
+        'src/fate/draw_menu_selection_marker.c' = 'mkrdraw.c'
+        'src/fate/update_menu_selection.c' = 'menusel.c'
+        'src/fate/cache_menu_tiles.c' = 'ctile.c'
+        'src/fate/draw_menu_frame.c' = 'mnuframe.c'
+        'src/fate/run_menu_loop.c' = 'menuloop.c'
+        'src/fate/run_settings_menu.c' = 'setmenu.c'
+        'src/fate/edit_save_slot_name.c' = 'savename.c'
+        'src/fate/save_slot_preview.c' = 'svprev.c'
+        'src/fate/save_menus.c' = 'savmenu.c'
+        'src/fate/confirm_menu_action.c' = 'cfmact.c'
+        'src/fate/mainmenu.c' = 'mainmenu.c'
+        'src/fate/menurec.h' = 'menurec.h'
+        'src/fate/menucall.h' = 'menucall.h'
+        'src/fate/dosio.h' = 'dosio.h'
+        'src/fate/saverow.h' = 'saverow.h'
+        'experiments/conventional/menuhost.c' = 'menuhost.c'
+        'experiments/conventional/menus.lst' = 'menus.lst'
+        'experiments/conventional/menus.rsp' = 'menus.rsp'
+    }
 }
 if ($Target -in 'palette', 'frontend') {
     $sources = @{
@@ -413,7 +436,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -428,7 +451,7 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'frontend', 'gamecore', 'startup', 'editor') {
+if ($Target -in 'palette', 'frontend', 'menus', 'gamecore', 'startup', 'editor') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -500,8 +523,12 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup', 'frontend') {
-        $library = if ($Target -eq 'frontend') { 'front' } else { 'gamecore' }
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus') {
+        $library = switch ($Target) {
+            'frontend' { 'front' }
+            'menus' { 'menus' }
+            default { 'gamecore' }
+        }
         if ($rules -notmatch "(?mi)^$library\.lib\s*:\s*([^\r\n]+)") { throw "Missing $library.lib rule" }
         $deps = $Matches[1].Trim() -split '\s+'
         $members = @(Get-Content -LiteralPath (Join-Path $stage "$library.lst") | ForEach-Object {
@@ -513,6 +540,10 @@ if ($isolated) {
         if (($members | Sort-Object -Unique).Count -ne $members.Count -or
             ($objects + "$library.lst") -join ' ' -ne ($deps -join ' ')) {
             throw "WLIB order differs from the $library.lib prerequisites"
+        }
+        if ($Target -eq 'menus') {
+            $members += 'menuhost'
+            $objects += 'menuhost.obj'
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'gchost' }
         if ($Target -eq 'frontend') {
@@ -611,6 +642,7 @@ $required = switch ($Target) {
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib', 'inithost.obj', 'actinit.obj', 'initseq.obj' }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
+    'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }

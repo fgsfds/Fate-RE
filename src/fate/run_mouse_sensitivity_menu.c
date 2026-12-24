@@ -1,12 +1,5 @@
 #include "menucall.h"
 
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char prefix[7];
-    long value, maximum;
-} MouseSensitivityItem;
-#pragma pack(pop)
-
 extern MenuRecord *mouse_button_entries[];
 extern unsigned mouse_sensitivity_selection;
 extern const char mouse_sensitivity_title[];
@@ -14,23 +7,23 @@ extern float mouse_x_scale, mouse_y_scale;
 extern const float mouse_sensitivity_multiplier;
 extern const double mouse_sensitivity_divisor;
 
-extern MouseSensitivityItem *keep_sensitivity_item(MouseSensitivityItem *);
+extern MenuRecord *keep_sensitivity_item(MenuRecord *);
 #pragma aux keep_sensitivity_item = "" parm [ebx] value [ebx] modify exact [];
 
 int run_mouse_sensitivity_menu(void)
 {
     int running;
     float scale;
-    MouseSensitivityItem *second;
+    MenuRecord *second;
 
-    keep_sensitivity_item((MouseSensitivityItem *)mouse_button_entries[0])->value =
+    keep_sensitivity_item(mouse_button_entries[0])->detail.slider.value =
         (long)(mouse_x_scale * mouse_sensitivity_multiplier);
-    ((MouseSensitivityItem *)mouse_button_entries[0])->maximum = 16;
-    keep_sensitivity_item((MouseSensitivityItem *)mouse_button_entries[1])->value =
+    mouse_button_entries[0]->detail.slider.limit = 16;
+    keep_sensitivity_item(mouse_button_entries[1])->detail.slider.value =
         (long)(mouse_y_scale * mouse_sensitivity_multiplier);
-    second = (MouseSensitivityItem *)mouse_button_entries[1];
+    second = mouse_button_entries[1];
     running = keep_menu_running(1);
-    second->maximum = 16;
+    second->detail.slider.limit = 16;
 
     while (running) {
         short tile = keep_menu_tile(0x820);
@@ -40,13 +33,13 @@ int run_mouse_sensitivity_menu(void)
                 mouse_sensitivity_title, mouse_button_entries))))
             continue;
 
-        if (((MouseSensitivityItem *)mouse_button_entries[0])->value < 1)
-            ((MouseSensitivityItem *)mouse_button_entries[0])->value = 1;
-        if (((MouseSensitivityItem *)mouse_button_entries[1])->value < 1)
-            ((MouseSensitivityItem *)mouse_button_entries[1])->value = 1;
-        scale = ((MouseSensitivityItem *)mouse_button_entries[0])->value / mouse_sensitivity_divisor;
+        if (mouse_button_entries[0]->detail.slider.value < 1)
+            mouse_button_entries[0]->detail.slider.value = 1;
+        if (mouse_button_entries[1]->detail.slider.value < 1)
+            mouse_button_entries[1]->detail.slider.value = 1;
+        scale = mouse_button_entries[0]->detail.slider.value / mouse_sensitivity_divisor;
         mouse_x_scale = scale;
-        scale = ((MouseSensitivityItem *)mouse_button_entries[1])->value / mouse_sensitivity_divisor;
+        scale = mouse_button_entries[1]->detail.slider.value / mouse_sensitivity_divisor;
         mouse_y_scale = scale;
         switch (mouse_sensitivity_selection) {
         case 0:

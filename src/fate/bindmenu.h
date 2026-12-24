@@ -3,15 +3,6 @@
 
 #include "menucall.h"
 
-/* The text pointer ends at byte offset 6 in the packed record.
- * Both input menus use the next four bytes for the current binding. */
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char prefix[7];
-    int value;
-} BindingEntry;
-#pragma pack(pop)
-
 extern long presentation_input(void);
 #pragma aux presentation_input modify exact [eax];
 extern void draw_menu_frame(unsigned, long, short, const char *, MenuRecord **);

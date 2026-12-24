@@ -2,6 +2,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 import unittest
 from unittest.mock import Mock, patch
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
@@ -164,6 +165,62 @@ class ValidationModes(unittest.TestCase):
         self.assertEqual(self.report()['mode'], 'full')
         self.assertIn('c.json', self.report()['artifact_hashes'])
         self.assertEqual(self.report()['game_smoke'], 'skipped (opt-in)')
+
+    def test_parallel_tooling_joins_before_fixtures(self):
+        started, compiled, finished = Event(), Event(), Event()
+
+        def stage(name, *args):
+            if name == 'unit-tests':
+                started.set()
+                self.assertTrue(compiled.wait(5))
+                finished.set()
+            if name == 'compile':
+                self.assertTrue(started.wait(5))
+                compiled.set()
+            self.stage(name, *args)
+
+        def fixtures(*args, **kwargs):
+            self.assertTrue(finished.is_set())
+            self.assertEqual(kwargs['jobs'], 2)
+            return []
+
+        self.runner.python.side_effect = stage
+        self.mocks['run_fixtures'].side_effect = fixtures
+        self.run_main('--full', '--jobs', '2')
+        self.assertEqual(self.stages().count('unit-tests'), 1)
+        self.mocks['run_fixtures'].assert_called_once()
+        self.assertEqual(self.report()['status'], 'passed')
+
+    def test_parallel_tooling_failure_blocks_fixtures_and_receipt(self):
+        def stage(name, *args):
+            if name == 'unit-tests':
+                raise ValueError('tooling regression')
+            self.stage(name, *args)
+
+        self.runner.python.side_effect = stage
+        with self.assertRaisesRegex(ValueError, 'tooling regression'):
+            self.run_main('--full', '--jobs', '2')
+        self.mocks['run_fixtures'].assert_not_called()
+        self.assertEqual(self.report()['status'], 'pending')
+
+    def test_failed_build_also_joins_tooling_worker(self):
+        failed, finished = Event(), Event()
+
+        def stage(name, *args):
+            if name == 'unit-tests':
+                self.assertTrue(failed.wait(5))
+                finished.set()
+            if name == 'compile':
+                failed.set()
+                raise RuntimeError('compiler failed')
+            self.stage(name, *args)
+
+        self.runner.python.side_effect = stage
+        with self.assertRaisesRegex(RuntimeError, 'compiler failed'):
+            self.run_main('--full', '--jobs', '2')
+        self.assertTrue(finished.is_set())
+        self.mocks['run_fixtures'].assert_not_called()
+        self.assertEqual(self.report()['status'], 'pending')
 
     def test_smoke_is_explicit_opt_in(self):
         self.run_main('--full', '--smoke')

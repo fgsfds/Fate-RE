@@ -55,13 +55,6 @@ check_menu:
 }
 
 /* The compiler shares the settings return code with the options menu. */
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char prefix[3];
-    const char *caption;
-} OptionMenuEntry;
-#pragma pack(pop)
-
 extern MenuRecord *options_entries[];
 extern unsigned options_selection;
 extern unsigned long gore_mode;
@@ -83,9 +76,9 @@ int run_options_menu(void)
 toggle_gore:
     *(unsigned char *)&gore_mode ^= 1;
     if (gore_mode)
-        ((OptionMenuEntry *)options_entries[0])->caption = gore_on_caption;
+        options_entries[0]->text.caption = gore_on_caption;
     else
-        ((OptionMenuEntry *)options_entries[0])->caption = gore_off_caption;
+        options_entries[0]->text.caption = gore_off_caption;
     goto check_menu;
 
 audio_menu:

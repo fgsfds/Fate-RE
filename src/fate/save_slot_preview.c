@@ -2,7 +2,10 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
-/* Save slot view, camera interpolation and weapon overlay. */
+/* Render, display and transfer the preview for a saved game. */
+#include "dosio.h"
+#include "saverow.h"
+
 #pragma pack(1)
 typedef struct {
     signed char forward, side, turn;
@@ -13,10 +16,6 @@ typedef struct {
     signed char floorshade;
     unsigned char after_floor_shade[11];
 } FrameSector;
-typedef struct {
-    unsigned char reserved[7];
-    long tile, scale;
-} PreviewFrame;
 typedef struct { unsigned char bytes[13], flags, rest[30]; } PreviewSprite;
 #pragma pack()
 
@@ -28,7 +27,6 @@ extern unsigned long preview_previous_x[], preview_previous_y[], preview_previou
 extern unsigned long preview_previous_horizon[], preview_previous_phase[];
 extern long preview_scale;
 extern PreviewSprite sprite[];
-extern PreviewFrame *preview_frames[];
 extern FrameInput weapon_input[];
 extern FrameSector sector[];
 
@@ -48,6 +46,27 @@ extern void release_preview(void);
 extern long mulscale16(long, long);
 #pragma aux mulscale16 = "imul ebx" "shrd eax,edx,16" \
     parm nomemory [eax] [ebx] modify exact [eax edx];
+
+extern long presentation_width, presentation_height;
+extern unsigned char save_preview_lock;
+extern char save_preview_filename[];
+extern const char save_preview_format[];
+extern int preview_sprintf(char *destination, const char *format, ...);
+#pragma aux preview_sprintf "sprintf_" parm caller [] modify exact [eax edx];
+extern void rotatesprite(long, long, long, short, short, signed char, unsigned char,
+                         unsigned char, long, long, long, long);
+
+extern void *memset(void *, int, unsigned);
+#pragma aux memset modify exact [eax ebx edx];
+/* Return through the shared epilogue for the menu's five saved registers. */
+extern void menu_restore_without_ebp(void);
+#pragma aux menu_restore_without_ebp aborts modify exact [];
+
+/* The preview buffer test and the cache lock use separate registers. */
+extern unsigned long keep_preview_pixels(unsigned long);
+#pragma aux keep_preview_pixels = parm [edx] value [edx] modify exact [];
+extern unsigned long keep_preview_lock(unsigned long);
+#pragma aux keep_preview_lock = parm [esi] value [esi] modify exact [];
 
 void render_save_slot_preview(short slot)
 {
@@ -88,9 +107,65 @@ void render_save_slot_preview(short slot)
 
     sprite[preview_sprite[listener_index]].flags &= 127;
     setviewback();
-    preview_frames[slot]->tile = 4094;
-    preview_frames[slot]->scale = 24576;
+    /* For a preview, the row values hold the tile and scale. */
+    save_slot_menu_rows[slot]->detail.preview.tile = 4094;
+    save_slot_menu_rows[slot]->detail.preview.scale = 24576;
 done:
     release_preview();
     restore_saved_registers();
+}
+
+void draw_save_slot_preview(void)
+{
+    if (save_preview_pixels)
+        rotatesprite(14L << 16, 24L << 16, 28000, 512, 4094, 0, 0, 22,
+                     0, 0, presentation_width - 1, presentation_height - 1);
+}
+
+void write_save_slot_preview(int slot)
+{
+    unsigned long available = (unsigned long)save_preview_pixels;
+    char *filename = save_preview_filename;
+    int file;
+
+    if (!available) {
+        available = save_preview_lock;
+        if (available != 255)
+            return;
+    }
+
+    preview_sprintf(filename, save_preview_format, slot);
+    file = dos_open(filename, 0x222, 0x180);
+    if (file != -1) {
+        lseek(file, 0, 0);
+        write(file, save_preview_pixels, 320 * 200U);
+        close(file);
+    }
+}
+
+void read_save_slot_preview(int slot)
+{
+    unsigned long available = keep_preview_pixels((unsigned long)save_preview_pixels);
+    char *filename = save_preview_filename;
+    unsigned char *pixels;
+    int file;
+
+    if (!available) {
+        available = keep_preview_lock(save_preview_lock);
+        if (available != 255)
+            menu_restore_without_ebp();
+    }
+
+    pixels = save_preview_pixels;
+    preview_sprintf(filename, save_preview_format, slot);
+    file = dos_open(filename, 0x202);
+    if (file != -1) {
+        lseek(file, 0, 0);
+        if (!read(file, pixels, 320 * 200U))
+            memset(pixels, 0, 320 * 200U);
+        close(file);
+        menu_restore_without_ebp();
+    }
+    memset(pixels, 0, 320 * 200U);
+    menu_restore_without_ebp();
 }

@@ -1,12 +1,5 @@
 #include "menucall.h"
 
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char prefix[7];
-    long value, maximum;
-} ControlMenuItem;
-#pragma pack(pop)
-
 extern MenuRecord *limits_entries[];
 extern unsigned control_limits_selection;
 extern const char control_limits_title[];
@@ -26,10 +19,10 @@ int run_control_limits_menu(void)
 {
     int running = keep_control_running(1);
 
-    ((ControlMenuItem *)limits_entries[0])->value = keep_control_value((strafe_limit + 1) / 16);
-    ((ControlMenuItem *)limits_entries[0])->maximum = 16;
-    ((ControlMenuItem *)limits_entries[1])->value = strafe_step;
-    ((ControlMenuItem *)limits_entries[1])->maximum = 16;
+    limits_entries[0]->detail.slider.value = keep_control_value((strafe_limit + 1) / 16);
+    limits_entries[0]->detail.slider.limit = 16;
+    limits_entries[1]->detail.slider.value = strafe_step;
+    limits_entries[1]->detail.slider.limit = 16;
 
     while (running) {
         short tile = keep_menu_tile(0x821);
@@ -38,17 +31,17 @@ int run_control_limits_menu(void)
                 keep_menu_tile_after_arguments(tile, &control_limits_selection, 3, control_limits_title),
                 control_limits_title, limits_entries))))
             continue;
-        if (((ControlMenuItem *)limits_entries[0])->value < 3)
-            ((ControlMenuItem *)limits_entries[0])->value = 3;
-        if (((ControlMenuItem *)limits_entries[1])->value < 3)
-            ((ControlMenuItem *)limits_entries[1])->value = 3;
+        if (limits_entries[0]->detail.slider.value < 3)
+            limits_entries[0]->detail.slider.value = 3;
+        if (limits_entries[1]->detail.slider.value < 3)
+            limits_entries[1]->detail.slider.value = 3;
         /* The original publishes the scaled limit before subtracting one. */
-        strafe_limit = ((ControlMenuItem *)limits_entries[0])->value << 4;
+        strafe_limit = limits_entries[0]->detail.slider.value << 4;
         {
             long limit = keep_strafe_limit(strafe_limit) - 1;
-            ControlMenuItem *item = (ControlMenuItem *)limits_entries[1];
+            MenuRecord *item = limits_entries[1];
             strafe_limit = limit;
-            strafe_step = item->value;
+            strafe_step = item->detail.slider.value;
         }
         switch (control_limits_selection) {
         case 0:

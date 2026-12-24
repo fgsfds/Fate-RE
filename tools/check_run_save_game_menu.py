@@ -26,7 +26,7 @@ FUNCTIONS = {
     'open_': OPEN, 'lseek_': SEEK, 'read_': READ, 'write_': WRITE, 'close_': CLOSE,
     'report_game_error_': REPORT, 'allocache_': ALLOCATE, 'run_menu_loop_': MENU,
     'edit_save_slot_name_': EDIT, 'render_save_slot_preview_': RENDER,
-    'write_save_slot_preview_': PREVIEW, 'finish_save_game_menu_': TAIL,
+    'write_save_slot_preview_': PREVIEW, 'menu_restore_without_ebp_': TAIL,
 }
 DATA = {name: DATA_BASE + offset for name, offset in OFFSETS.items()}
 ORIGINAL_NAMES = b''.join(f'Game {slot:02}'.encode().ljust(16) + b'\0' for slot in range(10))

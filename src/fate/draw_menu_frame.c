@@ -1,9 +1,9 @@
 /* Draw the menu background, entries, marker and optional save preview. */
-typedef struct MenuEntry MenuEntry;
-typedef MenuEntry **MenuRows;
+#include "saverow.h"
 
-extern long redraw_menu_frame;
-extern MenuEntry *save_slot_menu_rows[];
+typedef MenuRecord **MenuRows;
+
+extern long game_in_progress;
 extern long presentation_height, presentation_width;
 
 extern int advance_menu_animation(void);
@@ -25,7 +25,7 @@ extern void rotatesprite(long, long, long, long, long, long, long, long,
 extern void release_frame(void);
 #pragma aux release_frame = "add esp,4" modify exact [];
 extern void menu_frame_return(void);
-#pragma aux menu_frame_return aborts modify exact [];
+#pragma aux menu_frame_return "small_text_return_" aborts modify exact [];
 
 /* Watcom uses signed 32-bit tests, including two bounds for the
  * single-tile range. The following range shares its draw path. */
@@ -40,7 +40,7 @@ void draw_menu_frame(long, long, long, const void *, MenuRows);
 void draw_menu_frame(long selected, long highlight, long background,
                      const void *context, MenuRows rows)
 {
-    if (advance_menu_animation() || redraw_menu_frame) {
+    if (advance_menu_animation() || game_in_progress) {
         if (heading_tile(background) == 0x820 || heading_tile(background) == 0x874 ||
             heading_tile(background) == 0x875) {
             draw_background(0x81f);

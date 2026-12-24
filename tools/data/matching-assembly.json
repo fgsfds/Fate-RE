@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1119,
-  "unique_code_bytes": 21020,
-  "le_pointers": 473,
+  "routines": 1118,
+  "unique_code_bytes": 20986,
+  "le_pointers": 465,
   "non_routine_code_spans": [
     {
       "symbol": "code_padding_5d088",
@@ -725,18 +725,6 @@
       "kind": "alignment before dispatch table"
     },
     {
-      "symbol": "main_menu_dispatch",
-      "source": "src/fate/dispatch_main_menu.asm",
-      "binary": "main_menu_table.bin",
-      "sha256": "b457775e26c4875fa679a47d19004eb3a2ecb860eac2ede095e501e53c15a2c1",
-      "bytes": 32,
-      "raw_offset": "0x5f728",
-      "loaded_address": "0x3a128",
-      "binary_offset": 1,
-      "le_pointers": 8,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
       "symbol": "settings_dispatch_alignment",
       "source": "src/fate/run_settings_menu.asm",
       "binary": "run_settings_menu.bin",
@@ -1159,18 +1147,6 @@
       "raw_offset": "0x69737",
       "loaded_address": "0x44137",
       "public_entry": "0x44137",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "main_menu_resume_jump",
-      "source": "src/fate/main_menu_resume.asm",
-      "binary": "main_menu_resume.bin",
-      "sha256": "0d96c0c12f2ccf5f607e4c3bea40f3c0b8e8e1eac20a4caa192c3645141002b3",
-      "bytes": 2,
-      "raw_offset": "0x5f900",
-      "loaded_address": "0x3a300",
-      "public_entry": "0x3a300",
       "binary_offset": 0,
       "le_pointers": 0
     },

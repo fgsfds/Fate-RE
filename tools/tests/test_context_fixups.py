@@ -1,5 +1,7 @@
 """Ensure omitted call/read contexts cannot silently change beneath exact prefixes."""
 import unittest
+from unittest.mock import patch
+import verify_c_leaf as leaf
 from test_match_objects import record
 from verify_c_leaf import bind_leaf_details, DATA_OFFSETS, FUNCTION_ADDRESSES
 
@@ -33,6 +35,28 @@ def context_object(select=False, *, mutate=None, wrong_call=False, missing=None)
 
 
 class PrivateContextFixups(unittest.TestCase):
+    def setUp(self):
+        # Keep checking private contexts with synthetic objects after the
+        # production menu stopped using any selected prefixes.
+        for mapping, values in (
+            (leaf.LEAF_CONTEXT_SUFFIXES, {
+                'main_caption_setup_': b'\xe8\0\0\0\0\xc3',
+                'main_menu_select_': b'\xa1\0\0\0\0\xc3'}),
+            (leaf.LEAF_CONTEXT_FIXUPS, {
+                'main_caption_setup_': {2: ('_loading_caption_columns', False),
+                                        12: ('_loading_caption', False), 41: ('draw_menu_text_', True)},
+                'main_menu_select_': {2: ('_game_in_progress', False), 11: ('_main_menu_selection', False),
+                                      19: ('_main_menu_selection', False), 24: ('_menu_dispatch_active', False)}}),
+            (leaf.LEAF_CODE_SLICES, {
+                'main_menu_caption_': ('main_caption_setup_', 0, 40, 46),
+                'main_menu_selection_': ('main_menu_select_', 0, 23, 29)}),
+            (leaf.LEAF_SECTION_BRANCHES, {
+                'main_menu_select_': (29, 29, {7: (b'\x74', 17, 17), 15: (b'\xeb', 23, 23)})}),
+            (leaf.LEAVES, {'main_menu_caption_': (0x5f85c, 40), 'main_menu_selection_': (0x5f771, 23)}),
+            (leaf.FUNCTION_ADDRESSES, {'main_menu_select_': 0x3a171}),
+        ):
+            self.enterContext(patch.dict(mapping, values))
+
     def bind(self,obj,select=False):
         return bind_leaf_details(obj,'main_menu_selection_' if select else 'main_menu_caption_',
                                  DATA_OFFSETS,address=0x3a171 if select else 0x3a25c,
@@ -62,10 +86,12 @@ class PrivateContextFixups(unittest.TestCase):
                     context_object(True,mutate=lambda c:c.__setitem__(8,9))):
             with self.subTest(),self.assertRaises(ValueError):self.bind(obj,True)
 
-    def test_direct_verifier_cli_exposes_all_menu_slices(self):
-        import subprocess,sys
-        from pathlib import Path
-        script=Path(__file__).resolve().parents[1]/'verify_c_leaf.py'
-        result=subprocess.run([sys.executable,str(script),'--help'],capture_output=True,text=True,check=True)
-        for symbol in ('main_menu_loop_','main_menu_caption_','main_menu_selection_'):
-            self.assertIn(symbol,result.stdout)
+
+class CompleteMenu(unittest.TestCase):
+    def test_menu_is_one_switch_group(self):
+        from restoration_registry import switch_groups
+        _, _, size, parts, counts = switch_groups()['mainmenu.obj']
+        self.assertEqual((size, counts), (541, (29, 9, 18)))
+        self.assertEqual([part[2] for part in parts], [None, 'dispatch_main_menu_'])
+        self.assertNotIn('main_menu_caption_', leaf.LEAVES)
+        self.assertNotIn('main_menu_selection_', leaf.LEAVES)

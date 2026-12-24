@@ -1,4 +1,4 @@
-"""Bounded main-menu differential fixture; this is not a DOS smoke test."""
+"""Differential checks for the complete main-menu C object."""
 import argparse
 import hashlib
 import itertools
@@ -6,21 +6,15 @@ import json
 import struct
 from pathlib import Path
 
-from bind_main_menu_sections import BASE, DATA, FUNCTIONS, SECTIONS, bind_section
+from bind_main_menu import BASE, DATA as D, ENTRY, FUNCTIONS, SIZE, bind
 from check_start_hook import DS, image
 from fixture_guest import FixtureGuest
 from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, verify_leaf_relocations, FUNCTION_ADDRESSES
+from verify_c_leaf import verify_leaf_relocations
 
-ENTRY, SIZE = 0x3a148, 541
 DS_SIZE = 3538944
 STACK, STOP = 0x3ff000, 0x3fff00
 PINNED_SHA256 = '61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f'
-
-D = dict(DATA)
-D['_main_menu_title'] = 0xd72
-D['_loading_caption'] = 0xd7c
-F = dict(FUNCTIONS)
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import *
@@ -30,7 +24,7 @@ NAMES = ('reset_menu_animation_clock', 'cache_menu_tiles', 'run_menu_loop',
          'confirm_menu_action', 'new_game_disabled', 'run_help_menu',
          'run_difficulty_menu', 'preload_game_tiles', 'nextpage',
          'rotatesprite', 'clearview', 'draw_menu_text')
-CALLS = {F[name + '_']: name for name in NAMES}
+CALLS = {FUNCTIONS[name + '_']: name for name in NAMES}
 ARGREGS = (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX)
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
          UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
@@ -138,144 +132,24 @@ def cases():
                  (0, 1), (0, 1), (None, 0, 1, 2, 3, 4, 5, 6, 7, 8),
                  (0, 1), (0, 1, -1), (0, 1, 3), (0, -1))]
     basic += [(g, 1, 1, 1, 0, 0, 0, True) for g in (0, 1)]
-    assert len(basic) == 1442
     return basic
 
 
-def resolve_object(build):
-    path = Path(build)
-    if path.is_dir():
-        for name in ('mainmenu.obj', 'MAINMENU.OBJ', 'FRAME.OBJ'):
-            candidate = path / name
-            if candidate.is_file():
-                return candidate
-        raise FileNotFoundError(f'No mainmenu.obj in {path}')
-    return path
-
-
-def hash_file(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
-def artifact_hashes(object_path):
-    object_path = Path(object_path)
-    source = object_path.parent / 'mainmenu.c'
-    prep_source = object_path.parent / 'menuprep.c'
-    prep_object = object_path.parent / 'menuprep.obj'
-    if not source.is_file():
-        raise FileNotFoundError(f'Missing main menu source for hash report: {source}')
-    for path in (prep_source, prep_object):
-        if not path.is_file():
-            raise FileNotFoundError(f'Missing menu preparation artifact for hash report: {path}')
-    assembly = {}
-    for name in ('main_menu_table.bin', 'main_menu_resume.bin'):
-        path = object_path.parent / 'asm' / name
-        if not path.is_file():
-            path = object_path.parent / name
-        if not path.is_file():
-            raise FileNotFoundError(f'Missing assembled gap for hash report: {path}')
-        assembly[name] = hash_file(path)
-    return {'source_sha256': hash_file(source),
-            'object_sha256': hash_file(object_path),
-            'menuprep_source_sha256': hash_file(prep_source),
-            'menuprep_object_sha256': hash_file(prep_object),
-            'asm_sha256': assembly}
-
-
-def normalize_span(memory, address, size, pointers):
-    result = bytearray(memory[address:address + size])
-    for site, target in pointers.items():
-        if address <= site < address + size:
-            delta = 0x80000 if target >= 0x80000 else 0x10000
-            off = site - address
-            struct.pack_into('<I', result, off, (target - delta) & 0xffffffff)
-    return bytes(result)
-
-
-def verify_assembled_gaps(build, memory, pointers):
-    build = Path(build)
-    gaps = (('main_menu_table.bin', 0x3a127, 33),
-            ('main_menu_resume.bin', 0x3a300, 2))
-    for name, address, size in gaps:
-        path = build / name if build.is_dir() else build.parent / name
-        if not path.is_file() and build.is_dir():
-            path = build / 'asm' / name
-        if not path.is_file():
-            raise FileNotFoundError(f'Missing assembled main-menu gap: {path}')
-        expected = normalize_span(memory, address, size, pointers)
-        if path.read_bytes() != expected:
-            raise ValueError(f'Assembled gap differs from pinned bytes: {name}')
-    resume_path = build / 'main_menu_resume.bin' if build.is_dir() else build.parent / 'main_menu_resume.bin'
-    if not resume_path.is_file() and build.is_dir():
-        resume_path = build / 'asm' / 'main_menu_resume.bin'
-    if resume_path.read_bytes() != b'\xeb\x30':
-        raise ValueError('Resume suffix must be EB30 (JMP 3a332)')
-
-
-def bind_fixture(exe_bytes, object_bytes, build):
+def bind_fixture(exe_bytes, object_bytes):
     if hashlib.sha256(exe_bytes).hexdigest() != PINNED_SHA256:
         raise ValueError('Unsupported pinned FATE.EXE hash')
-    memory = image(exe_bytes)
+    code, data, refs, calls = bind(object_bytes)
     pointers = read_le_fixups(exe_bytes)['pointers']
-    original_normalized = normalize_span(memory, BASE, SIZE, pointers)
-    group, le_sites = bytearray(original_normalized), []
-    for symbol, start, end, address in SECTIONS:
-        code_refs = {}
-        code, bindings = bind_section(object_bytes, symbol, address=address,
-                                      code_bindings=code_refs)
-        if len(code) != end - start:
-            raise ValueError(f'{symbol}: wrong selected section length')
-        original = normalize_span(memory, address, len(code), pointers)
-        if code != original:
-            raise ValueError(f'{symbol}: section bytes differ from pinned image')
-        verify_leaf_relocations(code, bindings, pointers, address,
-                                code_bindings=code_refs)
-        for site in bindings:
-            le_sites.append(address + site)
-        offset = address - BASE
-        group[offset:offset + len(code)] = code
-    prep_object = Path(build).parent / 'menuprep.obj' if not Path(build).is_dir() else Path(build) / 'menuprep.obj'
-    if not prep_object.is_file():
-        raise FileNotFoundError(f'Missing menu preparation object: {prep_object}')
-    prep_bytes = prep_object.read_bytes()
-    for symbol, address, size in (('main_menu_selection_', 0x3a171, 23),
-                                  ('main_menu_caption_', 0x3a25c, 40)):
-        code_bindings = {}
-        code, bindings = bind_leaf_details(prep_bytes, symbol, DATA, address=address,
-                                           functions=FUNCTION_ADDRESSES, code_bindings=code_bindings)
-        if len(code) != size:
-            raise ValueError(f'{symbol}: expected {size} bytes, got {len(code)}')
-        original = normalize_span(memory, address, size, pointers)
-        if code != original:
-            raise ValueError(f'{symbol}: bytes differ from pinned image')
-        verify_leaf_relocations(code, bindings, pointers, address,
-                                code_bindings=code_bindings)
-        le_sites.extend(address + site for site in bindings)
-        offset = address - BASE
-        group[offset:offset + size] = code
-    if bytes(group) != original_normalized:
-        raise ValueError('Reconstructed 541-byte group differs from pinned image')
-    verify_assembled_gaps(build, memory, pointers)
-    group_fixups = {site: target for site, target in pointers.items()
-                    if BASE <= site < BASE + SIZE}
-    if len(group_fixups) != 38:
-        raise ValueError(f'Expected 38 original group LE fixups, got {len(group_fixups)}')
-    for site, target in group_fixups.items():
-        offset = site - BASE
-        delta = 0x80000 if target >= 0x80000 else 0x10000
-        raw_target = int.from_bytes(group[offset:offset + 4], 'little')
-        if raw_target + delta != target:
-            raise ValueError(f'Group relocation target differs at {site:#x}')
-        struct.pack_into('<I', group, offset, target)
-    if len(set(le_sites)) != 30:
-        raise ValueError(f'Expected 30 selected LE fixups, got {len(set(le_sites))}')
-    if sum(end - start for _, start, end, _ in SECTIONS) + 23 + 40 != 507:
-        raise ValueError('Expected 507 selected main-menu bytes')
-    return memory, bytes(group), sorted(set(le_sites))
+    verify_leaf_relocations(code, data | refs, pointers, BASE, code_bindings=refs)
+    group, _, _, loaded_calls = bind(object_bytes, loaded=True)
+    memory = image(exe_bytes)
+    if group != memory[BASE:BASE + SIZE] or calls != loaded_calls:
+        raise ValueError('Complete main menu differs from the loaded demo')
+    return memory, group, sorted(BASE + site for site in data | refs)
 
 
 def negative_controls(memory, group):
-    # Wrong switch case target: case 0 is redirected to the retained case-1 target.
+    # Wrong switch case target: case 0 is redirected to the case-1 target.
     wrong_case = bytearray(group)
     slot0, slot1 = struct.unpack_from('<II', wrong_case, 0)
     struct.pack_into('<I', wrong_case, 0, slot1)
@@ -284,17 +158,12 @@ def negative_controls(memory, group):
         'switch-target negative control escaped detection'
 
     # A wrong clock store must be caught by the mandatory restored-clock assertions.
-    # Change the low byte of the menu_saved_tick displacement in its selected slice.
-    exit_row = next(row for row in SECTIONS if row[0] == 'main_menu_exit_')
-    _, start, end, address = exit_row
     probe = bytearray(group)
-    section_off = address - BASE
-    pattern = struct.pack('<I', 0x83cea)
-    locations = [i for i in range(section_off, section_off + end - start - 3)
-                 if probe[i:i + 4] == pattern]
-    if not locations:
-        raise ValueError('Could not locate menu_saved_tick store for negative control')
-    probe[locations[-1]] ^= 1
+    pattern = struct.pack('<I', DS + D['_menu_saved_tick'])
+    store = group.rfind(pattern)
+    if store < 0 or group.count(pattern) != 2:
+        raise ValueError('Expected one menu_saved_tick load and one store')
+    probe[store] ^= 1
     try:
         exercise(memory, bytes(probe), (0, 1, 8, 1, 0, 0, 0, False))
     except AssertionError as error:
@@ -310,25 +179,29 @@ def main():
     parser.add_argument('--output', required=True, help='JSON report destination')
     args = parser.parse_args()
     exe_bytes = Path(args.exe).read_bytes()
-    object_path = resolve_object(args.build)
-    memory, group, le_sites = bind_fixture(exe_bytes, object_path.read_bytes(), args.build)
+    object_path = Path(args.build)
+    if object_path.is_dir():
+        object_path /= 'mainmenu.obj'
+    obj = object_path.read_bytes()
+    memory, group, le_sites = bind_fixture(exe_bytes, obj)
     negative_controls(memory, group)
     original = memory[BASE:BASE + SIZE]
     reference = FixtureGuest(memory, (BASE, original))
     candidate = FixtureGuest(memory, (BASE, group))
-    for index, case in enumerate(cases()):
+    scenarios = cases()
+    assert len(scenarios) == 1442
+    for index, case in enumerate(scenarios):
         if (exercise(memory, original, case, guest=reference) !=
                 exercise(memory, group, case, guest=candidate)):
             raise AssertionError(f'Behavior mismatch in case {index}: {case!r}')
-    report = {'status': 'PASS', 'cases': 1442, 'sha256': PINNED_SHA256,
-              **artifact_hashes(object_path),
-              'group_bytes': SIZE, 'selected_bytes': sum(s[2] - s[1] for s in SECTIONS) + 23 + 40,
-              'resume_guard_linked_bytes': 13,
-              'resume_guard_new_unique_compiler_bytes': 0,
-              'ds_bytes': DS_SIZE, 'selected_le_sites': le_sites, 'group_le_sites': 38,
+    report = {'status': 'PASS', 'cases': len(scenarios), 'sha256': PINNED_SHA256,
+              'source_sha256': hashlib.sha256(object_path.with_suffix('.c').read_bytes()).hexdigest(),
+              'object_sha256': hashlib.sha256(obj).hexdigest(),
+              'group_bytes': SIZE, 'selected_bytes': len(group),
+              'ds_bytes': DS_SIZE, 'selected_le_sites': le_sites, 'group_le_sites': len(le_sites),
               'negative_controls':
               {'clock_store': 'detected', 'switch_case_target': 'detected'},
-              'scope': 'historical differential diagnostic; not a smoke test'}
+              'scope': 'complete compiler-generated switch table and function'}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + '\n')

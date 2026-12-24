@@ -244,7 +244,7 @@ OBJECT_NAMES['load_build_map_'] = 'loadmap'
 OBJECT_NAMES['edit_save_slot_name_'] = 'savename'
 OBJECT_NAMES['run_menu_loop_'] = 'menuloop'
 OBJECT_NAMES['run_save_game_menu_'] = 'savmenu'
-OBJECT_NAMES['run_load_game_menu_'] = 'loadmenu'
+OBJECT_NAMES['run_load_game_menu_'] = 'savmenu'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
 OBJECT_NAMES['getflorzofslope_'] = 'slphgt'
 OBJECT_NAMES['shutdown_video_engine_'] = 'vidshut'
@@ -459,10 +459,10 @@ OBJECT_NAMES.update(dict.fromkeys(CONFIGURATION, 'cfgunit'))
 TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_', 'reset_vesa_state_')
 OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
 GAME_CONFIG = ('load_game_configuration_', 'save_game_configuration_')
-SAVE_PREVIEW = ('draw_save_slot_preview_', 'write_save_slot_preview_')
+SAVE_PREVIEW = ('render_save_slot_preview_', 'draw_save_slot_preview_',
+                'write_save_slot_preview_', 'read_save_slot_preview_')
 OBJECT_NAMES.update({symbol: 'gamecfg' for symbol in GAME_CONFIG})
-OBJECT_NAMES.update({symbol: 'preview' for symbol in SAVE_PREVIEW})
-OBJECT_NAMES['read_save_slot_preview_'] = 'readprev'
+OBJECT_NAMES.update(dict.fromkeys(SAVE_PREVIEW, 'svprev'))
 DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_')
 OBJECT_NAMES.update({symbol: 'devices' for symbol in DEVICE_STATE})
 GAME_TIMER = ('initialize_game_timer_', 'shutdown_game_timer_')
@@ -929,17 +929,7 @@ OBJECT_NAMES.update({
     'receive_packets_finish_': 'recvpkt',
 })
 
-OBJECT_NAMES.update({'main_menu_resume_guard_': 'mainmenu',
-                     'main_menu_save_': 'mainmenu',
-                     'main_menu_tick_': 'mainmenu',
-                     'main_menu_zero_': 'mainmenu',
-                     'main_menu_initialize_': 'mainmenu',
-                     'main_menu_caption_': 'menuprep',
-                     'main_menu_selection_': 'menuprep',
-                     'main_menu_loop_': 'mainmenu',
-                     'main_menu_actions_': 'mainmenu',
-                     'main_menu_exit_': 'mainmenu',
-                     'getpacket_length_order_': 'recvlen',
+OBJECT_NAMES.update({'getpacket_length_order_': 'recvlen',
                      'receive_packets_button_low_': 'recvfrag',
                      'receive_packets_crc_order_': 'recvfrag',
                      'receive_packets_message_delta_': 'recvfrag',
@@ -3633,7 +3623,6 @@ OBJECT_NAMES.update(dict.fromkeys((
     'inventory_pickup_11cb9_',
     'inventory_pickup_11cbd_',
 ), 'invpick'))
-OBJECT_NAMES['render_save_slot_preview_'] = 'svprev'
 OBJECT_NAMES.update(dict.fromkeys((
     'path_target_19c7d_',
     'path_target_19c83_',
@@ -4224,8 +4213,7 @@ GROUPS = {
     'board5': (435, ('update_board_5_script_',)),
     'savemap': (378, ('save_build_map_',)),
     'loadmap': (401, ('load_build_map_',)),
-    'savmenu': (394, ('run_save_game_menu_',)),
-    'loadmenu': (431, ('run_load_game_menu_',)),
+    'savmenu': (825, ('run_save_game_menu_', 'run_load_game_menu_')),
     'slphgt': (823, ('getceilzofslope_', 'getflorzofslope_', 'getzsofslope_')),
     'vidshut': (236, ('shutdown_video_engine_',)),
     'tilerot': (180, ('squarerotatetile_',)),
@@ -4351,8 +4339,7 @@ GROUPS = {
     'gamemenu': (199, ('initialize_game_menus_',)),
     'textvid': (111, TEXT_VIDEO),
     'gamecfg': (532, GAME_CONFIG),
-    'preview': (181, SAVE_PREVIEW),
-    'readprev': (155, ('read_save_slot_preview_',)),
+    'svprev': (915, SAVE_PREVIEW),
     'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
@@ -4735,11 +4722,6 @@ def verify_compiler_groups(exe, directory, names=None):
         verify_group_layout((directory/'inpclamp.obj').read_bytes(),context['size'],[(context['public'],0)])
     if selected('encexit'):
         verify_group_layout((directory/'encexit.obj').read_bytes(), 1385, [('encounter_exit_context_', 160)])
-    if selected('menuprep'):
-        verify_group_layout((directory/'menuprep.obj').read_bytes(), 75,
-                            [('main_caption_setup_', 0), ('main_menu_select_', 46)])
-    if selected('mainmenu'):
-        verify_group_layout((directory/'mainmenu.obj').read_bytes(), 529, [('dispatch_main_menu_', 32)])
     if selected('recvlen'):
         verify_group_layout((directory/'recvlen.obj').read_bytes(), 54, [('getpacket_length_copy_', 0)])
     if selected('recvfrag'):

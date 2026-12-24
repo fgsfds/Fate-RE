@@ -9,10 +9,18 @@ and alternate optimization options did not recover that order. The 10.0a
 body is 1,025 bytes with earlier differences. Keep the exact implementation
 until the whole call sequence matches.
 
+An EDX accessor that reserves EAX while loading the X displacement forces
+the sprite slot out of DX and adds a stack reload. A promoted slot temporary
+did not prevent that spill. Using EBP as a parameter in a two-argument
+accessor triggers a late E1122 even when the initial summary is clean.
+
 The 310-byte 10.0a sector panning implementation remains the control.
 Hoisting the clock, introducing loop aliases and switching 10.5 optimization
 profiles did not reproduce it. The bundled version still needs 78 inline
-bytes. Check the original calling context before trying more loop rewrites.
+bytes. Explicit range checks on the shifted sector tag either duplicate
+the switch bounds check or leave the clock load ahead of it. The 10.0a
+object tests the shifted word against 11 once, then loads both clock
+values before the indexed jump.
 
 ## Emulator frame bindings
 

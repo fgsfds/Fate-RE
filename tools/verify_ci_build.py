@@ -1,5 +1,7 @@
 """Build the exact production image; opt into broader regression checks."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import json
 import os
 import shutil
@@ -99,6 +101,28 @@ def smoke_test(build):
     print('PASS: FATE -HELP in DOSBox')
 
 
+@contextmanager
+def tooling_tests(runner, *, full, jobs):
+    """Join isolated Python tests before starting fixtures or issuing a receipt."""
+    if not full:
+        yield
+        return
+    test = ('unit-tests', '-m', 'unittest', 'discover', '-s', TOOLS / 'tests', '-q')
+    if jobs == 1:
+        runner.python(*test)
+        yield
+        return
+
+    # The tests use temporary directories and mocked compiler launches.
+    # Only the foreground build drives DOSBox. Wait even if that build fails.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(runner.python, *test)
+        try:
+            yield
+        finally:
+            pending.result()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', type=Path, default=ROOT / 'work/ci-build')
@@ -149,48 +173,49 @@ def main():
     env = python_environment(dependencies)
     env.pop('PYTHONOPTIMIZE', None)
     runner = StageRunner(build, env)
+    with tooling_tests(runner, full=args.full, jobs=args.jobs):
+        if args.full:
+            runner.python('watcom-idioms', TOOLS / 'check_watcom_idioms.py',
+                          '--build', build / 'watcom-idioms', *([] if args.resume else ['--clean']))
+        options = ['--incremental'] if args.resume else []
+        runner.python('compile', TOOLS / 'restoration_build.py', build, *options)
+        assert_fresh(build)
+        assembly = build / 'asm'
+        runner.python('assemble', TOOLS / 'build_assembly.py', INPUTS / 'nasm/nasm.exe', assembly,
+                      *(['--incremental'] if args.resume else []))
+        from development_cache import matches_link, save_link, FixtureCache
+        reused_link = args.reuse_checks and matches_link(build, snapshot)
+        if reused_link:
+            print('Reused pinned exact link for development')
+        else:
+            runner.python('link', TOOLS / 'build_fate_exe.py', build, assembly,
+                          INPUTS / 'demo/dos-stub.bin', executable, '--graph-library', ROOT / GRAPH_LIBRARY)
+            if args.reuse_checks:
+                save_link(build, snapshot)
+        # build_fate_exe.py is the single mandatory whole-image hash gate. A supplied
+        # original is additionally compared byte for byte, never silently ignored.
+        if expected is not None and executable.read_bytes() != expected:
+            raise ValueError('Linked executable differs from the pinned reference')
+        extra_artifacts = []
+        checks = []
+        cache = None
+        if args.full:
+            c_report, assembly_report = build / 'c.json', build / 'assembly.json'
+            runner.python('verify-c', TOOLS / 'verify_c_suite.py', executable, build, '--output', c_report)
+            runner.python('verify-assembly', TOOLS / 'verify_assembly_suite.py', executable, assembly,
+                          c_report, '--output', assembly_report)
+            verify_code_inventory(c_report, TOOLS / 'data/matching-routines.json')
+            verify_code_inventory(assembly_report, TOOLS / 'data/matching-assembly.json')
+            runner.python('verify-initialized', TOOLS / 'verify_initialized_suite.py', executable, build,
+                          assembly, '--output', build / 'initialized.json')
+            runner.python('verify-fonts', TOOLS / 'graphics_font_dependency.py', executable,
+                          ROOT / GRAPH_LIBRARY, '--output', build / 'fonts.json')
+            verify_data_inventory(build / 'initialized.json', TOOLS / 'data/matching-initialized.json')
+            verify_data_inventory(build / 'fonts.json', TOOLS / 'data/matching-graphics-font-dependency.json')
+            runner.python('components', TOOLS / 'component_inventory.py', build,
+                          '--output', build / 'components.json')
+            runner.python('coverage-docs', TOOLS / 'restoration_coverage.py', '--check')
     if args.full:
-        runner.python('unit-tests', '-m', 'unittest', 'discover', '-s', TOOLS / 'tests', '-q')
-        runner.python('watcom-idioms', TOOLS / 'check_watcom_idioms.py',
-                      '--build', build / 'watcom-idioms', *([] if args.resume else ['--clean']))
-    options = ['--incremental'] if args.resume else []
-    runner.python('compile', TOOLS / 'restoration_build.py', build, *options)
-    assert_fresh(build)
-    assembly = build / 'asm'
-    runner.python('assemble', TOOLS / 'build_assembly.py', INPUTS / 'nasm/nasm.exe', assembly,
-                  *(['--incremental'] if args.resume else []))
-    from development_cache import matches_link, save_link, FixtureCache
-    reused_link = args.reuse_checks and matches_link(build, snapshot)
-    if reused_link:
-        print('Reused pinned exact link for development')
-    else:
-        runner.python('link', TOOLS / 'build_fate_exe.py', build, assembly,
-                      INPUTS / 'demo/dos-stub.bin', executable, '--graph-library', ROOT / GRAPH_LIBRARY)
-        if args.reuse_checks:
-            save_link(build, snapshot)
-    # build_fate_exe.py is the single mandatory whole-image hash gate. A supplied
-    # original is additionally compared byte for byte, never silently ignored.
-    if expected is not None and executable.read_bytes() != expected:
-        raise ValueError('Linked executable differs from the pinned reference')
-    extra_artifacts = []
-    checks = []
-    cache = None
-    if args.full:
-        c_report, assembly_report = build / 'c.json', build / 'assembly.json'
-        runner.python('verify-c', TOOLS / 'verify_c_suite.py', executable, build, '--output', c_report)
-        runner.python('verify-assembly', TOOLS / 'verify_assembly_suite.py', executable, assembly,
-                      c_report, '--output', assembly_report)
-        verify_code_inventory(c_report, TOOLS / 'data/matching-routines.json')
-        verify_code_inventory(assembly_report, TOOLS / 'data/matching-assembly.json')
-        runner.python('verify-initialized', TOOLS / 'verify_initialized_suite.py', executable, build,
-                      assembly, '--output', build / 'initialized.json')
-        runner.python('verify-fonts', TOOLS / 'graphics_font_dependency.py', executable,
-                      ROOT / GRAPH_LIBRARY, '--output', build / 'fonts.json')
-        verify_data_inventory(build / 'initialized.json', TOOLS / 'data/matching-initialized.json')
-        verify_data_inventory(build / 'fonts.json', TOOLS / 'data/matching-graphics-font-dependency.json')
-        runner.python('components', TOOLS / 'component_inventory.py', build,
-                      '--output', build / 'components.json')
-        runner.python('coverage-docs', TOOLS / 'restoration_coverage.py', '--check')
         if args.reuse_checks:
             from validation_workflow import dependency_files
             cache = FixtureCache(build, executable, snapshot, dependency_files(dependencies))

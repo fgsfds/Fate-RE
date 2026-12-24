@@ -3,15 +3,6 @@
 /* Menu navigation and bounded slider changes. Longs are 32-bit under Watcom;
  * unsigned arithmetic preserves the original wrapped mouse accumulators.
  * The full, unmasked input code is returned. No handwritten instructions. */
-#pragma pack(push,1)
-typedef struct SelectionMenuEntry {
-    unsigned char flags;
-    unsigned short type;
-    unsigned char bytes3_6[4];
-    long value, limit;
-    unsigned char bytes15_20[6];
-} SelectionMenuEntry;
-#pragma pack(pop)
 extern short mouse_dx, mouse_dy;
 extern long menu_mouse_x, menu_mouse_y;
 extern unsigned menu_selection;
@@ -28,7 +19,7 @@ unsigned update_menu_selection(void);
 unsigned update_menu_selection(void)
 {
     unsigned key;
-    SelectionMenuEntry *entry;
+    MenuRecord *entry;
     long limit;
     key = presentation_input();
     menu_mouse_y = (long)((unsigned long)menu_mouse_y + (unsigned long)(long)mouse_dy);
@@ -67,31 +58,31 @@ unsigned update_menu_selection(void)
         play_sound(2,0,0,0);
         break;
     case 0x4d:
-        entry = (SelectionMenuEntry *)active_menu_entries[menu_selection];
-        switch (entry->type) {
+        entry = active_menu_entries[menu_selection];
+        switch ((unsigned short)entry->kind) {
         case 1:
             *menu_selection_storage = menu_selection;
             menu_loop_state = 0;
             break;
         case 2:
-            limit = (long)((unsigned long)entry->limit - 1U);
-            if (limit > entry->value) {
-                ++entry->value;
+            limit = (long)((unsigned long)entry->detail.slider.limit - 1U);
+            if (limit > entry->detail.slider.value) {
+                ++entry->detail.slider.value;
                 play_sound(0x9c,0,0,0);
             }
             break;
         }
         break;
     case 0x4b:
-        entry = (SelectionMenuEntry *)active_menu_entries[menu_selection];
-        switch (entry->type) {
+        entry = active_menu_entries[menu_selection];
+        switch ((unsigned short)entry->kind) {
         case 1:
             *menu_selection_storage = menu_selection;
             menu_loop_state = 0;
             break;
         case 2:
-            if (entry->value > 0) {
-                --entry->value;
+            if (entry->detail.slider.value > 0) {
+                --entry->detail.slider.value;
                 play_sound(0x9c,0,0,0);
             }
             break;

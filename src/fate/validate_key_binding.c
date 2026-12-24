@@ -14,7 +14,7 @@ int validate_key_binding(int scan, int slot)
         return -1;
     binding = 0;
     do {
-        if (((const BindingEntry *)key_entries[binding])->value == scan && binding != slot)
+        if (key_entries[binding]->detail.binding == scan && binding != slot)
             return -2;
     } while (++binding < 25);
     status = 1;

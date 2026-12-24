@@ -8,6 +8,7 @@ import sys
 from check_collide import COLLIDE
 from check_defaults import DEFAULTS
 import check_front
+import check_menus
 import check_gamecore
 from check_geometry import BLOCK, GEOMETRY
 from check_palette import PALETTE
@@ -53,6 +54,7 @@ def trials():
     # Interpolation is already counted per function. The palette and input
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
+    yield units(check_menus.UNITS)
 
 
 def verify(image):

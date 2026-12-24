@@ -1,19 +1,11 @@
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // See ../engine/BUILDLIC.TXT.
-/* Eight placed sections supply 444 image bytes; menuprep.c supplies 63 more.
- * The shared resume/cancel guard is emitted once and linked at two original
- * locations, adding 13 image bytes but no new unique compiler output.
- * The false resume jump, original table and alignment remain assembly. The full
- * private C context is not exact. Empty ABI auxiliaries preserve real values.
- * EDI/EBP hold clock snapshots and ESI the result through the shared frame.
- * The entry's independent tick load and EDX zero are selected in original
- * order; all six saves and the clock-read order remain unchanged.
- * return_main_menu is a nonreturning shared-frame tail continuation, not an
- * ordinary callable helper: it returns ESI in EAX and restores six saves.
- * Selection guards its E9 transfer. No private table is linked.
- */
+/* The clock advances in the timer callback. Preserve the two snapshots
+ * across the menu and return through the shared selection epilogue. */
 #include "menurec.h"
-extern long totalclock, menu_saved_tick, menu_animation_clock;
+extern volatile long totalclock;
+extern long menu_saved_tick;
+extern long menu_animation_clock;
 extern long game_in_progress, menu_dispatch_active, loaded_game_ready, menu_loop_state;
 extern unsigned main_menu_selection;
 extern short new_game_requested, difficulty_divisor;
@@ -47,28 +39,27 @@ extern void nextpage(void);
 #pragma aux nextpage modify exact [eax];
 extern int return_main_menu(int result);
 #pragma aux return_main_menu "menu_selection_return_" parm [esi] aborts modify exact [eax];
-extern int main_result_in_esi(int);
-#pragma aux main_result_in_esi = "" parm [esi] value [esi] modify exact [];
 extern long main_clock_in_edi(long);
 #pragma aux main_clock_in_edi = "" parm [edi] value [edi] modify exact [];
-extern int main_request_in_ebx(int);
-#pragma aux main_request_in_ebx = "" parm [ebx] value [ebx] modify exact [];
 extern long main_flag_in_eax(long);
 #pragma aux main_flag_in_eax = "" parm [eax] value [eax] modify exact [];
+
 int dispatch_main_menu(void);
 #pragma aux dispatch_main_menu modify exact [eax];
+
 int dispatch_main_menu(void)
 {
     int result, accepted;
     long saved_clock, saved_tick;
-    result = main_result_in_esi(1);
-    saved_clock = main_clock_in_edi(totalclock);
+    result = 1;
+    saved_clock = totalclock;
     saved_tick = menu_saved_tick;
+
     reset_menu_animation_clock();
     menu_animation_clock = 0;
     cache_menu_tiles();
     if (game_in_progress)
-        main_menu_selection = result;
+        main_menu_selection = 1;
     else
         main_menu_selection = 0;
     while (menu_dispatch_active) {
@@ -80,7 +71,7 @@ int dispatch_main_menu(void)
             goto cancelled;
         switch (main_menu_selection) {
         case 0:
-            new_game_requested = main_request_in_ebx(1);
+            new_game_requested = 1;
             if (main_flag_in_eax(game_in_progress) && !confirm_menu_action())
                 break;
             if (new_game_disabled() > 0) {
@@ -117,6 +108,9 @@ int dispatch_main_menu(void)
         case 6:
             if (game_in_progress)
                 goto successful;
+            /* Keep the clock in EDI on the resume path. Watcom would
+             * otherwise fold this test into the cancel path below. */
+            saved_clock = main_clock_in_edi(saved_clock);
             goto clear_result;
         case 7:
             if (confirm_menu_action()) {

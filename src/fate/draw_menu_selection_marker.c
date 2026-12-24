@@ -1,17 +1,6 @@
 #define MENU_MARKER_TILE 0x824
 
-#pragma pack(1)
-typedef struct {
-    unsigned char flags;
-    short type;
-    char reserved_before_tile[4];
-    long tile;
-    long zoom;
-    char reserved_before_y[2];
-    short y;
-    short marker_scale;
-} MenuMarkerEntry;
-#pragma pack()
+#include "menurec.h"
 
 extern short menu_tile_frame, tilesizy[];
 extern long menu_marker_scale[];
@@ -26,13 +15,13 @@ extern long hold_marker_y(long);
 extern long index_in_esi(long);
 #pragma aux index_in_esi = parm [esi] value [esi] modify exact [];
 
-void draw_menu_selection_marker(int selected, int ignored, MenuMarkerEntry **items);
+void draw_menu_selection_marker(int selected, int ignored, MenuRecord **items);
 #pragma aux draw_menu_selection_marker parm routine [eax] [edx] [ebx] modify exact [eax edx ebx];
-void draw_menu_selection_marker(int selected, int ignored, MenuMarkerEntry **items)
+void draw_menu_selection_marker(int selected, int ignored, MenuRecord **items)
 {
     long index = index_in_esi((short)selected);
-    MenuMarkerEntry **row = items + index;
-    MenuMarkerEntry *entry = *row;
+    MenuRecord **row = items + index;
+    MenuRecord *entry = *row;
     long y, height, right, bottom;
     short type;
 
@@ -41,7 +30,7 @@ void draw_menu_selection_marker(int selected, int ignored, MenuMarkerEntry **ite
 
     height = tilesizy[MENU_MARKER_TILE];
     y = entry->y;
-    type = entry->type;
+    type = entry->kind;
     y += height >> 1;
     bottom = presentation_height;
     y -= height >> 2;
@@ -49,10 +38,12 @@ void draw_menu_selection_marker(int selected, int ignored, MenuMarkerEntry **ite
     --bottom;
     --right;
 
-    if (type == 6) {
-        if (!entry->tile)
+    /* Both Watcom versions compare the packed word at its original width. */
+    if (type == (short)6) {
+        if (!entry->detail.preview.tile)
             return;
-        rotatesprite(90 * 65536L, 100 * 65536L, entry->zoom, 512, entry->tile, 0, 0, 0x44,
+        rotatesprite(90 * 65536L, 100 * 65536L, entry->detail.preview.scale, 512,
+                     entry->detail.preview.tile, 0, 0, 0x44,
                      0, 0, right, bottom);
     } else {
         y = hold_marker_y(y);

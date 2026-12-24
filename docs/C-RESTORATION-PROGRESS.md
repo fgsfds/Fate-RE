@@ -3,6 +3,26 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+The [main menu](../src/fate/mainmenu.c) now builds as one 541-byte object
+with both Watcom 10.5 and 10.0a. A volatile timer read preserves the order
+of the clock snapshots. The compiler supplies all eight switch entries
+and the two-byte jump shared by the resume choices. This replaces ten
+partial placements and removes 34 assembly bytes. The [menu check](../tools/check_main_menu.py)
+binds the whole object, verifies 29 DATA references, nine CODE references
+and 18 relative branches, then exercises 1,442 cases. The confirmation
+menu still needs a different optimization profile. Combining both functions
+also produces three alignment bytes where the demo has one.
+
+The [21-byte row](../src/fate/menurec.h) gives the editor, sliders, key
+bindings and save previews one packed definition. The slider value and
+limit occupy the same bytes as the preview tile and scale. The [save
+menus](../src/fate/save_menus.c) and [preview routines](../src/fate/save_slot_preview.c)
+now use two whole objects in place of five. The editor, both menus and
+all four preview functions preserve 2,110 bytes and 196 OMF fields.
+Across all 26 affected objects both compiler profiles reproduce 8,194
+bytes, 41 public definitions and 692 ordered fields. The [menu link](../experiments/conventional/README.md#linked-menus-and-save-slots)
+tests 12 of those objects with WLIB and WLINK.
+
 The [configuration reader and writer](../src/fate/configuration.c) now
 compile together in 2,836 bytes with 20 public functions. Sharing the
 measured register conventions and number conversions reduces empty register
@@ -610,8 +630,7 @@ The enclosing player routine still supplies the frame and its cleanup.
 The [weapon fixture](../tools/check_player_weapon.py) runs 95 cases on
 the original section, the placed code and the isolated compiler output.
 The verifier checks 23 local branches, 40 LE sites and both inventory
-calls. The [save](../src/fate/run_save_game_menu.c) and
-[load](../src/fate/run_load_game_menu.c) menus now generate all 825 bytes
+calls. The [save and load menus](../src/fate/save_menus.c) generate all 825 bytes
 without inline instructions. Their 15 scenarios include a valid file
 descriptor of zero and the final slot. The save menu passes the signed
 low word to preview rendering before it checks the full cursor value.
@@ -1450,12 +1469,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 372,895 | 89.932% |
-| Compiler tables and alignment | 5,126 | 1.236% |
+| Compiler-generated instructions | 372,897 | 89.933% |
+| Compiler tables and alignment | 5,158 | 1.244% |
 | Inline assembly in C objects | 15,598 | 3.762% |
-| Standalone assembly, tables and alignment | 21,020 | 5.069% |
+| Standalone assembly, tables and alignment | 20,986 | 5.061% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 36,618 | 8.831% |
+| **Known assembly including inline assembly** | 36,584 | 8.823% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

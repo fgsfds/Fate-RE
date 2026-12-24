@@ -16,10 +16,10 @@ PREVIEW, FLIP, RETURN = 0x39c45, 0x4b496, 0x386cd
 FUNCTIONS = {
     'advance_menu_animation_': ADVANCE, 'rotatesprite_': ROTATE,
     'draw_menu_entries_': ENTRIES, 'draw_menu_selection_marker_': MARKER,
-    'draw_save_slot_preview_': PREVIEW, 'nextpage_': FLIP, 'menu_frame_return_': RETURN,
+    'draw_save_slot_preview_': PREVIEW, 'nextpage_': FLIP, 'small_text_return_': RETURN,
 }
 OFFSETS = {
-    '_redraw_menu_frame': 0x772b8, '_presentation_width': 0x287e90,
+    '_game_in_progress': 0x772b8, '_presentation_width': 0x287e90,
     '_presentation_height': 0x287e8c, '_save_slot_menu_rows': 0x173fc0,
 }
 SAVE_ROWS = DATA + OFFSETS['_save_slot_menu_rows']
@@ -42,7 +42,7 @@ def exercise(entry, body, tail, animation, redraw, tile, rows):
     # Three saves, one local, eight stack arguments and a return address.
     machine = Machine(Contract(entry, STOP, STACK, cleanup=8, stack_scratch=52), body)
     machine.add_code(RETURN, tail)
-    for name, value in (('_redraw_menu_frame', redraw), ('_presentation_width', 641),
+    for name, value in (('_game_in_progress', redraw), ('_presentation_width', 641),
                         ('_presentation_height', 479)):
         machine.write(DATA + OFFSETS[name], pack('<I', value))
 
@@ -121,7 +121,7 @@ def check(executable, obj):
 
     for offset in (0, SIZE - 8, SIZE - 5):
         reject(mutate_code(obj, offset, original[offset] ^ 1))
-    reject(mutate_external(obj, b'menu_frame_return_', b'menu_frame_returx_'))
+    reject(mutate_external(obj, b'small_text_return_', b'small_text_returx_'))
     reject(obj, dict(OFFSETS, _save_slot_menu_rows=OFFSETS['_save_slot_menu_rows'] + 4))
     print(f'PASS: {SIZE} exact menu frame bytes, 8 LE targets, 6 calls and shared return, '
           f'{len(cases)} cases at {len(placements)} placements, 5 negatives')

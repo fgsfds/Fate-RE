@@ -1,11 +1,12 @@
 #include "menucall.h"
+#include "saverow.h"
 
 extern unsigned *menu_selection_storage;
 extern unsigned menu_selection;
 extern long menu_entry_count;
 extern unsigned long enabled_menu_entries;
 extern MenuRecord *active_menu_entries[];
-extern MenuRecord *demo_entries[], *save_slot_menu_rows[];
+extern MenuRecord *demo_entries[];
 extern long menu_loop_state;
 extern unsigned char save_slot_preview_enabled;
 
@@ -54,7 +55,7 @@ int run_menu_loop(unsigned *selection, int count, short background, const char *
     for (i = 0; (int)i < count; ++i) {
         MenuRecord *entry = rows[row_index(i)];
         active_menu_entries[i] = entry;
-        if ((*entry)[0])
+        if (entry->enabled)
             enabled_menu_entries |= 1UL << i;
     }
 

@@ -29,10 +29,10 @@ int run_first_help_pages(void)
 {
     int page = 0;
     for (;;) {
-        (*help_extra_entries[0])[0] = 1;
-        (*help_extra_entries[1])[0] = 1;
+        help_extra_entries[0]->enabled = 1;
+        help_extra_entries[1]->enabled = 1;
         if (!page) {
-            (*help_extra_entries[1])[0] = 0;
+            help_extra_entries[1]->enabled = 0;
             help_page_selection = 0;
         }
         switch (run_help_page_menu(0x834 + page)) {
@@ -54,15 +54,15 @@ int run_second_help_pages(void)
 {
     int page = 0;
     for (;;) {
-        (*help_extra_entries[0])[0] = 1;
-        (*help_extra_entries[1])[0] = 1;
+        help_extra_entries[0]->enabled = 1;
+        help_extra_entries[1]->enabled = 1;
         switch ((unsigned)page) {
         case 0:
-            (*help_extra_entries[1])[0] = 0;
+            help_extra_entries[1]->enabled = 0;
             help_page_selection = 0;
             break;
         case 2:
-            (*help_extra_entries[0])[0] = 0;
+            help_extra_entries[0]->enabled = 0;
             help_page_selection = 1;
             break;
         }

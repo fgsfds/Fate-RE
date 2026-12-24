@@ -300,8 +300,6 @@ fate/run_mouse_sensitivity_menu mousesen /4r /s /bt=dos
 fate/run_mouse_button_menu mousebtn
 fate/game_menus gamemenu
 fate/game_config gamecfg
-fate/save_preview preview
-fate/read_save_slot_preview readprev
 fate/initialize_game_subsystems gameinit
 fate/initialize_ripple_tables ripinit
 fate/adjust_status_value statadj
@@ -370,8 +368,7 @@ fate/load_build_map loadmap
 fate/level_script_dispatch brdsp
 fate/edit_save_slot_name savename
 fate/run_menu_loop menuloop
-fate/run_save_game_menu savmenu
-fate/run_load_game_menu loadmenu
+fate/save_menus savmenu
 engine/slope_height slphgt
 engine/shutdown_video_engine vidshut
 engine/squarerotatetile tilerot
@@ -499,7 +496,6 @@ fate/receive_ready_send recvsend
 fate/receive_fragments recvfrag
 network/recvlen recvlen
 fate/mainmenu mainmenu
-fate/menuprep menuprep
 fate/sector_activation actsect
 fate/sector_activation actframe /4r /s /or /bt=dos /dACTIVATION_FRAME
 fate/level_sector_puzzle sectpuz

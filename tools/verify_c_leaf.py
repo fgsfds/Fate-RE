@@ -266,7 +266,6 @@ DATA_OFFSETS.update({
     '_menu_font_zoom': 0x12de8,
     '_dpmi_buffer_address': 0x1665c,
     '_dpmi_buffer_low_address': 0x1665c,
-    '_redraw_menu_frame': 0x772b8,
     '_detector_entry_index': 0x169f8,
     '_detector_entry_count': 0x16934,
     '_detector_entry_header': 0x16940,
@@ -1119,7 +1118,6 @@ FUNCTION_ADDRESSES.update({
     'advance_menu_animation_': 0x390c7,
     'draw_menu_selection_marker_': 0x39143,
     'draw_save_slot_preview_': 0x39c45,
-    'menu_frame_return_': 0x386cd,
     'release_dos_buffer_': 0x66580,
     'unload_audio_driver_image_': 0x660f2,
     'release_driver_workspace_': 0x66246,
@@ -2489,7 +2487,6 @@ FUNCTION_ADDRESSES.update({
     'edit_save_slot_name_': 0x39890,
     'render_save_slot_preview_': 0x39a02,
     'write_save_slot_preview_': 0x39c8b,
-    'finish_save_game_menu_': 0x39482,
     'reset_key_bindings_': 0x3a42c,
     'confirm_reset_key_bindings_': 0x3a443,
     'run_mouse_sensitivity_menu_': 0x3aaa9,
@@ -3372,8 +3369,6 @@ LEAF_PRIVATE_PREFIXES = {}
 # Unchanged compiler sections surrounding a separately verified assembly island.
 # Each row names the real OMF public, kept bounds, and required full public size.
 LEAF_CONTEXT_SUFFIXES = {
-    'main_caption_setup_': b'\xe8\x00\x00\x00\x00\xc3',
-    'main_menu_select_': b'\xa1\x00\x00\x00\x00\xc3',
     'getpacket_length_copy_': b'\xc3',
     'receive_button_low_': b'\xc3',
     'receive_checksum_order_': b'\xc3',
@@ -3399,14 +3394,7 @@ LEAF_CONTEXT_RECORDS = {}
 LEAF_CONTEXT_RECORD_SHA256 = {}
 LEAF_CONTEXT_RECORD_SHA256['keyboard_interrupt_'] = '51a428835674f038961a13d29d1a6a66e68d33d555f1c1dcfeac78ba40452e21'
 
-LEAF_CONTEXT_FIXUPS = {
-    'main_caption_setup_': {2: ('_loading_caption_columns', False),
-                            12: ('_loading_caption', False), 41: ('draw_menu_text_', True)},
-    'main_menu_select_': {2: ('_game_in_progress', False),
-                          11: ('_main_menu_selection', False),
-                          19: ('_main_menu_selection', False),
-                          24: ('_menu_dispatch_active', False)},
-}
+LEAF_CONTEXT_FIXUPS = {}
 
 LEAF_CONTEXT_SUFFIXES['store_extended_value'] = b'\xC3'
 LEAF_CONTEXT_SUFFIXES['store_extended_value_ecx'] = b'\xC3'
@@ -3427,16 +3415,6 @@ LEAF_CODE_SLICES = {
     'polynomial_in_place_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'round_single_store_': ('round_single_store', 0, 9, 10),
     'round_double_overflow_mask_': ('round_double_overflow_mask', 0, 13, 14),
-    'main_menu_resume_guard_': ('dispatch_main_menu_', 0x1d1, 0x1de, 497),
-    'main_menu_save_': ('dispatch_main_menu_', 0, 17, 497),
-    'main_menu_tick_': ('dispatch_main_menu_', 19, 25, 497),
-    'main_menu_zero_': ('dispatch_main_menu_', 17, 19, 497),
-    'main_menu_initialize_': ('dispatch_main_menu_', 25, 41, 497),
-    'main_menu_caption_': ('main_caption_setup_', 0, 40, 46),
-    'main_menu_selection_': ('main_menu_select_', 0, 23, 29),
-    'main_menu_loop_': ('dispatch_main_menu_', 0x43, 0x117, 497),
-    'main_menu_actions_': ('dispatch_main_menu_', 0x13f, 0x1ae, 497),
-    'main_menu_exit_': ('dispatch_main_menu_', 0x1ae, 0x1f1, 497),
     'getpacket_length_order_': ('getpacket_length_copy_', 0, 4, 54),
     'receive_packets_button_low_': ('receive_button_low_', 0, 17, 28),
     'receive_packets_crc_order_': ('receive_checksum_order_', 0, 3, 24),
@@ -3529,7 +3507,6 @@ DATA_OFFSETS.update({
 # Entries record immutable opcodes, compiler target offsets, and original target
 # offsets. Only displacement operands in the selected section are rebound.
 LEAF_SECTION_BRANCHES = {
-    'main_menu_select_': (29, 29, {7: (b'\x74', 17, 17), 15: (b'\xeb', 23, 23)}),
     'receive_packets_': (910, 916, {
         15: (b'\x0f\x84', 901, 907),
         49: (b'\x0f\x8e', 855, 856),
@@ -4491,18 +4468,10 @@ LEAVES['scan_two_planes_right_'] = (0x97cf5, 4)
 LEAVES['get_audio_data_selector_'] = (0x8c16b, 4)
 LEAVES['get_audio_code_selector_'] = (0x8c16f, 4)
 
-LEAVES.update({'main_menu_resume_guard_': (0x5f8f3, 13),
-               'main_menu_save_': (0x5f748, 17), 'main_menu_tick_': (0x5f759, 6),
-               'main_menu_zero_': (0x5f75f, 2), 'main_menu_initialize_': (0x5f761, 16),
-               'main_menu_loop_': (0x5f788, 212),
-               'main_menu_actions_': (0x5f884, 111),
-               'main_menu_exit_': (0x5f902, 67)})
-
-LEAVES.update({'main_menu_caption_': (0x5f85c, 40), 'main_menu_selection_': (0x5f771, 23)})
 DATA_OFFSETS.update({'_loading_caption_columns': 0x12df8, '_loading_caption': 0xd7c,
                      '_game_in_progress': 0x772b8, '_main_menu_selection': 0x1740ec,
                      '_menu_dispatch_active': 0x77118})
-FUNCTION_ADDRESSES.update({'draw_menu_text_': 0x386d3, 'main_menu_select_': 0x3a171})
+FUNCTION_ADDRESSES.update({'draw_menu_text_': 0x386d3, 'dispatch_main_menu_': 0x3a148})
 
 # Consecutive phases of the board-three puzzle; no private context bytes linked.
 LEAVES.update({'puzzle_tile_solution_': (0x430ea, 410),
@@ -19306,7 +19275,6 @@ DATA_OFFSETS.update({
     '_preview_previous_horizon': 0x2ca2c,
     '_preview_previous_phase': 0x2cb2c,
     '_preview_scale': 0x770bc,
-    '_preview_frames': 0x173fc0,
 })
 FUNCTION_ADDRESSES.update({
     'draw_weapon_overlay_': 0x37f95,

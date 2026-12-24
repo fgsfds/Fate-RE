@@ -34,7 +34,7 @@ int run_key_binding_menu(void)
     for (i = 0; i < 25; ++i) {
         format_menu_row(key_menu_rows[i], key_menu_row_format,
                         key_action_labels[2 * i], key_scan_names[key_forward[i]]);
-        ((BindingEntry *)key_entries[i])->value = key_forward[i];
+        key_entries[i]->detail.binding = key_forward[i];
     }
 
     running = 1;
@@ -50,7 +50,7 @@ int run_key_binding_menu(void)
         label = key_action_labels[2 * i];
         hold_offset(i);
         format_menu_row(key_menu_rows[i], key_menu_row_format, label, key_blank_name);
-        previous = ((BindingEntry *)key_entries[key_menu_selection])->value;
+        previous = key_entries[key_menu_selection]->detail.binding;
         while (!(scan = presentation_input()))
             draw_menu_frame(in_eax(key_menu_selection), 25, menu_tile_number(),
                             key_menu_prompt, key_entries);
@@ -60,7 +60,7 @@ int run_key_binding_menu(void)
             i = in_eax(key_menu_selection);
             format_menu_row(key_menu_rows[accepted_row(i)], key_menu_row_format,
                             name_in_esi(key_action_labels[2 * i]), name);
-            ((BindingEntry *)key_entries[key_menu_selection])->value = scan;
+            key_entries[key_menu_selection]->detail.binding = scan;
         } else {
             /* Restore the last accepted name after showing the error. */
             play_sound(0x9d, 0, 0, 0);
@@ -74,6 +74,6 @@ int run_key_binding_menu(void)
     }
 
     for (i = 0; i < 25; ++i)
-        key_forward[i] = ((BindingEntry *)key_entries[i])->value;
+        key_forward[i] = key_entries[i]->detail.binding;
     return running;
 }

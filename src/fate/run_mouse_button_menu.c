@@ -21,28 +21,28 @@ extern void keep_button_name(void);
 #pragma aux keep_button_name = "" modify exact [eax ecx edx esi];
 extern int keep_running(int);
 #pragma aux keep_running = "" parm [edi] value [edi] modify exact [];
-extern BindingEntry *binding_entry(MenuRecord *);
+extern MenuRecord *binding_entry(MenuRecord *);
 #pragma aux binding_entry = "" parm [eax] value [eax] modify exact [];
 
 int run_mouse_button_menu(void)
 {
     int i, button, running, active, pressed, owner;
     short buttons;
-    BindingEntry *entry;
+    MenuRecord *entry;
     const char *label;
 
     /* Show the first button mapped to each action. */
     for (i = 0; i < 25; ++i) {
-        ((BindingEntry *)mouse_menu_entries[i])->value = -1;
+        mouse_menu_entries[i]->detail.binding = -1;
         for (button = 0; button < 3; ++button) {
             if (mouse_bindings[button] == i) {
                 format_menu_row(mouse_menu_rows[i], mouse_row_format,
                                 mouse_action_labels[2 * i], mouse_button_names[button]);
-                ((BindingEntry *)mouse_menu_entries[i])->value = button;
+                mouse_menu_entries[i]->detail.binding = button;
                 break;
             }
         }
-        if (((BindingEntry *)mouse_menu_entries[i])->value == -1) {
+        if (mouse_menu_entries[i]->detail.binding == -1) {
             active = in_eax(i);
             format_menu_row(mouse_menu_rows[active], mouse_empty_format,
                             (label = mouse_action_labels[2 * i], keep_action_label(), label),
@@ -77,8 +77,8 @@ int run_mouse_button_menu(void)
         /* Clear the old action before assigning this button to the selection. */
         for (owner = 0; owner < 25; ++owner) {
             entry = binding_entry(mouse_menu_entries[owner]);
-            if (entry->value == pressed) {
-                entry->value = -1;
+            if (entry->detail.binding == pressed) {
+                entry->detail.binding = -1;
                 /* Each row spans 30 bytes. Keep the half-stride in EAX
                  * while Watcom pushes the action label from ESI. */
                 format_menu_row(
@@ -94,16 +94,16 @@ int run_mouse_button_menu(void)
         active = in_eax(mouse_menu_selection);
         format_menu_row(mouse_menu_rows[active], mouse_row_format,
                         name_in_edx(mouse_action_labels[2 * active]), label);
-        ((BindingEntry *)mouse_menu_entries[mouse_menu_selection])->value = pressed;
+        mouse_menu_entries[mouse_menu_selection]->detail.binding = pressed;
     }
 
     /* Leave unassigned buttons unchanged and clear the temporary values. */
     for (i = 0; i < 25; ++i) {
-        button = ((BindingEntry *)mouse_menu_entries[i])->value;
+        button = mouse_menu_entries[i]->detail.binding;
         if (button != -1)
             mouse_bindings[button] = i;
     }
     for (i = 0; i < 25; ++i)
-        ((BindingEntry *)mouse_menu_entries[i])->value = 0;
+        mouse_menu_entries[i]->detail.binding = 0;
     return running;
 }

@@ -132,7 +132,7 @@ check_update_level_effects {exe} {build}/crushupd.obj | crushupd
 check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
 check_edit_save_slot_name {exe} {build}/savename.obj | savename
 check_run_save_game_menu {exe} {build}/savmenu.obj | savmenu
-check_run_load_game_menu {exe} {build}/loadmenu.obj | loadmenu
+check_run_load_game_menu {exe} {build}/savmenu.obj | savmenu
 check_run_key_binding_menu {exe} {build}/keybind.obj | keybind
 check_run_menu_loop {exe} {build}/menuloop.obj | menuloop
 check_save_build_map {exe} {build}/savemap.obj | savemap
@@ -176,7 +176,7 @@ check_netctrl --exe {exe} --object {build}/netinitc.obj --output {build}/netctrl
 check_network_init --exe {exe} --build {build} --output {build}/network-init-behavior.json | initnet
 check_serial_init --exe {exe} --build {build} --output {build}/serial-init-behavior.json | initnet
 check_game_receive_packets --exe {exe} --build {build} --output {build}/game-receive-behavior.json | recvpkt recvcrc recvpar recvhigh recvhead recvsend recvfrag
-check_main_menu --exe {exe} --build {build} --output {build}/main-menu-behavior.json | mainmenu menuprep
+check_main_menu --exe {exe} --build {build} --output {build}/main-menu-behavior.json | mainmenu
 check_sector_puzzle --exe {exe} --build {build} --output {build}/sector-puzzle-behavior.json | sectpuz puzact
 check_encounter_exit --exe {exe} --build {build} --output {build}/encounter-exit-behavior.json | encexit
 check_encounter_latch --exe {exe} --build {build} --output {build}/encounter-latch-behavior.json | enclatch
