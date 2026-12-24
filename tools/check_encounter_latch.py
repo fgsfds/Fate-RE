@@ -9,6 +9,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32, x86_const
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import *
 from check_start_hook import DS, image
+from fixture_guest import FixtureGuest
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
@@ -237,11 +238,14 @@ def expected_active(case):
     return case['tile'] == 0x568 and case['state'] != 3
 
 
-def execute(memory, body, case, gp_inputs, saved_regs, flags):
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0, len(memory))
-    cpu.mem_write(0, memory)
-    cpu.mem_write(ENTRY, body)
+def execute(memory, body, case, gp_inputs, saved_regs, flags, *, guest=None):
+    if guest is None:
+        cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+        cpu.mem_map(0, len(memory))
+        cpu.mem_write(0, memory)
+        cpu.mem_write(ENTRY, body)
+    else:
+        cpu = guest.reset(memory, code=(ENTRY, body))
     sprite_id = case['sprite_id']
     sprite = DS + DATA['sprite'] + SPRITE_STRIDE * sprite_id
     put(cpu, DS + DATA['first_trigger_sprite'], 'h', sprite_id)
@@ -296,7 +300,8 @@ def execute(memory, body, case, gp_inputs, saved_regs, flags):
             raise AssertionError('latch stack frame or caller guard changed')
         registers = tuple(cpu.reg_read(r) for r in ALL_REGS)
         flags_out = cpu.reg_read(UC_X86_REG_EFLAGS) & 0x8c5
-        data_digest = hashlib.sha256(cpu.mem_read(DS, DATA_SIZE)).hexdigest()
+        data = cpu.mem_read(DS, DATA_SIZE) if guest is None else guest.ram[:DATA_SIZE]
+        data_digest = hashlib.sha256(data).hexdigest()
         state = read_i(cpu, DS + DATA['second_trigger_state'], 'h')
         mode = read_i(cpu, DS + DATA['second_actor_mode'], 'B')
         tag = read_i(cpu, sprite + SPRITE_LOTAG, 'h')
@@ -360,12 +365,13 @@ def run(executable, build, output):
                 0xba987654, 0xa9876543, 0x98765432))
     saved = (0x0bad0001, 0x1bad0002, 0x2bad0003,
              0x3bad0004, 0x4bad0005, 0x5bad0006)
+    guests = [FixtureGuest(memory, (ENTRY, code)) for code in (original, candidate, natural)]
     for index, case in enumerate(cases):
         gp = gp_sets[index % len(gp_sets)]
         flags = 0x202 if index & 1 else 0x8d7
-        expected = execute(memory, original, case, gp, saved, flags)
-        actual = execute(memory, candidate, case, gp, saved, flags)
-        ordered = execute(memory, natural, case, gp, saved, flags)
+        expected = execute(memory, original, case, gp, saved, flags, guest=guests[0])
+        actual = execute(memory, candidate, case, gp, saved, flags, guest=guests[1])
+        ordered = execute(memory, natural, case, gp, saved, flags, guest=guests[2])
         if actual != expected:
             raise AssertionError(f'C/native latch mismatch: {case}')
         if ordered != expected:

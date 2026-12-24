@@ -237,12 +237,17 @@ def main():
     boundaries={BEGIN,END,BASE+0x6dd,BASE+0x54d,BASE+0x584,BASE+0x58b,BASE+0x5c2,BASE+0x64e,BASE+0x685,*(p['address'] for p in layout['phases']),*(p['address']+p['end']-p['begin'] for p in layout['phases'])}
     general=('eax','ebx','ecx','edx','esi','edi','ebp')
     reg={n:getattr(x,'UC_X86_REG_'+n.upper()) for n in (*general,'esp','eip','eflags')}
+    from fixture_guest import initial_spans, prepare_snapshots
     class Replay:
         def __init__(self,code):
             self.cpu=Uc(UC_ARCH_X86,UC_MODE_32);self.cpu.mem_map(0,0x410000)
             self.cpu.mem_write(DATA,b'\xa5'*DATA_SIZE);self.cpu.mem_write(BASE,code);self.previous=[]
-            self.cpu.hook_add(UC_HOOK_CODE,self.on_pc);self.cpu.hook_add(UC_HOOK_MEM_WRITE,self.on_write);self.cpu.hook_add(UC_HOOK_MEM_READ,self.on_read)
-        def snapshot(self):return tuple(self.cpu.reg_read(reg[n]) for n in general)+(self.cpu.reg_read(reg['esp']),self.cpu.reg_read(reg['eflags'])&0x8c5)
+            self.cpu.hook_add(UC_HOOK_CODE,self.on_pc);self.cpu.hook_add(UC_HOOK_MEM_WRITE,self.on_write)
+            self.cpu.hook_add(UC_HOOK_MEM_READ,self.on_read,begin=DATA+HISTORY,end=DATA+HISTORY+6)
+            self.read_registers = prepare_snapshots(self.cpu)
+        def snapshot(self):
+            values = self.read_registers()
+            return values[:-1]+(values[-1]&0x8c5,)
         def on_pc(self,cpu,pc,size,user):
             assert BEGIN<=pc and pc+size<=END,'cursor execution extent'
             self.path.append(pc-BASE)
@@ -277,14 +282,15 @@ def main():
         def on_read(self,cpu,access,address,size,value,user):
             if DATA+HISTORY<=address<=DATA+HISTORY+6:
                 assert size==2;self.history_reads.append(address-DATA)
-        def run(self,case,poison=0,verify_reads=True):
-            self.case=case;cpu=self.cpu;initial=Memory(case).initial
+        def run(self,case,poison=0,verify_reads=True,*,prepared=None):
+            self.case=case;cpu=self.cpu
+            if prepared is None:
+                expected = model(case)
+                runs = initial_spans(expected.initial)
+            else:
+                expected, runs = prepared
             for address,size,_ in self.previous:cpu.mem_write(address,b'\xa5'*size)
-            addresses=sorted(initial);runs=[]
-            for address in addresses:
-                if not runs or address!=runs[-1][0]+len(runs[-1][1]):runs.append((address,bytearray()))
-                runs[-1][1].append(initial[address])
-            for address,content in runs:cpu.mem_write(DATA+address,bytes(content))
+            for address,content in runs:cpu.mem_write(DATA+address,content)
             for i,n in enumerate(general):cpu.reg_write(reg[n],(0x81a3b5c7+i)^poison)
             cpu.reg_write(reg['eax'],case.incoming_turn&0xffffffff)
             cpu.mem_write(STACK-64,b'\x5a'*128);cpu.reg_write(reg['esp'],STACK);cpu.reg_write(reg['eflags'],0x202)
@@ -296,7 +302,8 @@ def main():
             cpu.emu_start(BEGIN,END,count=350)
             assert cpu.reg_read(reg['eip'])==END and cpu.reg_read(reg['esp'])==STACK
             assert cpu.mem_read(STACK-64,128)==b'\x5a'*128,'cursor protected stack'
-            self.boundaries.append((END,self.snapshot()));expected=model(case)
+            final = self.snapshot()
+            self.boundaries.append((END,final))
             assert self.writes==expected.writes,'cursor ordered DATA writes'
             if verify_reads:assert self.history_reads==expected.history_reads,'volatile history read order'
             for address,size,_ in self.writes:
@@ -304,13 +311,15 @@ def main():
             for address,size,_ in FIELDS.values():
                 assert bytes(cpu.mem_read(DATA+address,size))==bytes(expected.bytes[address+i] for i in range(size)),'cursor final modeled DATA'
             self.previous=list(self.writes)
-            return tuple(self.writes),tuple(self.history_reads),tuple(self.boundaries),self.snapshot()
+            return tuple(self.writes),tuple(self.history_reads),tuple(self.boundaries),final
     orig=Replay(relocated(original,sites));production=Replay(relocated(placed,sites));all_cases=list(cases())
     extra_clamps={off for off in old if 0x54d<=off<0x5c2 or 0x64e<=off<0x685}
     outcomes={off:set() for off in mapping.keys()|extra_clamps if branch(old[off]) is not None};contracts=set()
-    for poison in (0,0xffffffff):
-        for case in all_cases:
-            assert orig.run(case,poison)==production.run(case,poison),'cursor original/placed live state'
+    for case in all_cases:
+        expected = model(case)
+        prepared = expected, initial_spans(expected.initial)
+        for poison in (0,0xffffffff):
+            assert orig.run(case,poison,prepared=prepared)==production.run(case,poison,prepared=prepared),'cursor original/placed live state'
             contracts.update(production.contracts)
             for here,next_pc in zip(orig.path,orig.path[1:]+[END-BASE]):
                 if here in outcomes:

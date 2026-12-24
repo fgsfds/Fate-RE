@@ -151,16 +151,27 @@ def main():
     accumulators=('keyboard_forward','keyboard_strafe','keyboard_turn')
     packed=('input_forward','input_strafe','input_turn');mouse=('mouse_dx','mouse_dy','mouse_buttons')
     fields=('mouse_buttons',*accumulators,*packed)
+    from differential import execution_guard_ranges
+    from fixture_guest import prepare_snapshots
 
     class Replay:
-        def __init__(self,code,private=False):
+        def __init__(self,code,private=False,*,trace=True):
             self.begin=START+701 if private else POLL
             self.end=START+1291 if private else END
             self.returns=[START+730,START+745] if private else [START+728,START+743]
             self.cpu=Uc(UC_ARCH_X86,UC_MODE_32);self.cpu.mem_map(0,0x210000)
             self.cpu.mem_write(START,code)
             for target in (GET,SCALE):self.cpu.mem_write(target,b'\xc3')
-            self.cpu.hook_add(UC_HOOK_CODE,self.on_pc);self.cpu.hook_add(UC_HOOK_MEM_WRITE,self.on_write)
+            self.read_registers = prepare_snapshots(self.cpu)
+            # Only the reference needs a full path for the branch coverage
+            # report. Keep full tracing for mutations, and guard every possible
+            # escape, cross-boundary instruction and callback in both copies.
+            if trace:
+                self.cpu.hook_add(UC_HOOK_CODE,self.on_pc)
+            else:
+                for lo, hi in execution_guard_ranges([(self.begin,self.end)], {GET,SCALE}):
+                    self.cpu.hook_add(UC_HOOK_CODE,self.on_pc,begin=lo,end=hi)
+            self.cpu.hook_add(UC_HOOK_MEM_WRITE,self.on_write)
 
         def read(self,n,width):return int.from_bytes(self.cpu.mem_read(names[n],width),'little')
 
@@ -175,8 +186,9 @@ def main():
             if pc not in (GET,SCALE):
                 assert self.begin<=pc and pc+size<=self.end,'mouse execution extent'
                 self.path.append(pc-START);return
-            assert cpu.reg_read(reg['esp'])==STACK-4
-            args=tuple(cpu.reg_read(reg[n]) for n in ('eax','edx','ebx'))
+            registers = self.read_registers()
+            assert registers[7]==STACK-4
+            args=registers[0],registers[3],registers[1]  # EAX, EDX, EBX
             assert args[:2]==(names['mouse_dx'],names['mouse_dy']),'mouse pointer arguments'
             if pc==GET:
                 assert not self.calls and args[2]==names['mouse_buttons']
@@ -207,9 +219,12 @@ def main():
             assert [row[0] for row in self.calls]==[GET,SCALE] and self.stack_writes==self.returns
             assert cpu.mem_read(names['key_state'],256)==case.keys
             memory=(*(self.read(n,4) for n in accumulators),tuple(self.read(n,1) for n in packed),tuple(self.read(n,2) for n in mouse))
-            return (memory,tuple(self.writes),tuple(self.calls)),tuple(cpu.reg_read(reg[n]) for n in general),cpu.reg_read(reg['eflags'])&0x8c5
+            registers = self.read_registers()
+            return (memory,tuple(self.writes),tuple(self.calls)),registers[:7],registers[-1]&0x8c5
 
-    orig=Replay(relocated(original,sites));production=Replay(relocated(placed,sites));natural=Replay(relocated(private,private_sites),private=True)
+    orig=Replay(relocated(original,sites))
+    production=Replay(relocated(placed,sites),trace=False)
+    natural=Replay(relocated(private,private_sites),private=True,trace=False)
     all_cases=list(cases());outcomes={old_off:set() for lo,hi,_,_ in ranges for old_off,i in old.items() if lo<=old_off<hi and branch(i) is not None}
     reg_differences=flag_differences=0
     for poison in (0,0xffffffff):

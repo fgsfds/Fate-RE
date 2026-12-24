@@ -4,6 +4,7 @@ import struct, json, hashlib, itertools
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from check_start_hook import image,DS
+from fixture_guest import FixtureGuest
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 ENTRY,SIZE,FIRE=0x29cd4,1307,0x124a1
@@ -124,9 +125,14 @@ def expected(initial,case):
  x,y=struct.unpack_from('<hh',m,address);setv('x',x);setv('y',y)
  return bytes(m[DS:DS+DATA_SIZE]),tuple(calls),(u32(offset)&0xffff0000)|(y&65535),flags_add(frame*4,displayed*96)
 
-def exercise(original,body,case,entry=ENTRY,*,visited=None):
- initial=seed(original,case);model=expected(initial,case)
- cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(0,bytes(initial));cpu.mem_write(entry,body);cpu.mem_write(FIRE,b'\xc3')
+def exercise(original,body,case,entry=ENTRY,*,visited=None,trial=None):
+ if trial is None:
+  # Keep a fresh emulator for each mutated program.
+  initial=seed(original,case);model=expected(initial,case)
+  cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(0,bytes(initial));cpu.mem_write(entry,body);cpu.mem_write(FIRE,b'\xc3')
+ else:
+  guest, initial, model = trial
+  cpu = guest.reset(initial, code=(entry, body))
  for reg,value in zip(REGS,GP):cpu.reg_write(reg,value)
  cpu.reg_write(UC_X86_REG_ESP,CALLER_SP);cpu.reg_write(UC_X86_REG_EFLAGS,0x202)
  calls=[];lowest=CALLER_SP
@@ -147,13 +153,17 @@ def exercise(original,body,case,entry=ENTRY,*,visited=None):
   if DS<=address and address+size<=DS+DATA_SIZE:return
   assert CALLER_SP-24<=address and address+size<=CALLER_SP,f'write {address:x}'
   lowest=min(lowest,address)
- cpu.hook_add(UC_HOOK_CODE,hook);cpu.hook_add(UC_HOOK_MEM_WRITE,writes)
- cpu.emu_start(entry,STOP,count=5000)
+ handles=cpu.hook_add(UC_HOOK_CODE,hook),cpu.hook_add(UC_HOOK_MEM_WRITE,writes)
+ try:
+  cpu.emu_start(entry,STOP,count=5000)
+ finally:
+  for handle in handles:cpu.hook_del(handle)
  assert cpu.reg_read(UC_X86_REG_EIP)==STOP and cpu.reg_read(UC_X86_REG_ESP)==CALLER_SP+4,case['name']
  assert tuple(cpu.reg_read(reg) for reg in REGS[1:])==GP[1:],case['name']
  assert bytes(cpu.mem_read(CALLER_SP+4,64))==bytes([0xa7])*64
  assert bytes(cpu.mem_read(CALLER_SP-96,72))==bytes([0xa7])*72
- observed=(bytes(cpu.mem_read(DS,DATA_SIZE)),tuple(calls))
+ data=bytes(cpu.mem_read(DS,DATA_SIZE) if trial is None else guest.ram[:DATA_SIZE])
+ observed=(data,tuple(calls))
  assert observed==model[:2],case['name']
  regs=tuple(cpu.reg_read(reg) for reg in REGS);flags=cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5
  assert (regs[0],flags)==model[2:],case['name']
@@ -335,10 +345,15 @@ def main():
     rows = cases()
     calls = 0
     visited = [set(), set(), set()]
+    guests = [FixtureGuest(original, (entry, code), (FIRE, b'\xc3'))
+              for entry, code in ((ENTRY, reference), (ENTRY, body), (REPLAY, replay))]
     for case in rows:
-        observed = exercise(original, reference, case, visited=visited[0])
-        assert exercise(original, body, case, visited=visited[1]) == observed, case['name']
-        assert exercise(original, replay, case, REPLAY, visited=visited[2]) == observed, case['name']
+        # All three executions start from the same input and independent oracle.
+        initial = seed(original, case)
+        model = expected(initial, case)
+        observed = exercise(original, reference, case, visited=visited[0], trial=(guests[0], initial, model))
+        assert exercise(original, body, case, visited=visited[1], trial=(guests[1], initial, model)) == observed, case['name']
+        assert exercise(original, replay, case, REPLAY, visited=visited[2], trial=(guests[2], initial, model)) == observed, case['name']
         calls += len(observed[0][1])
     for covered in visited:
         assert covered == offsets, sorted(offsets ^ covered)

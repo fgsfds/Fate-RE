@@ -40,17 +40,21 @@ def images(reference,obj):
         assert reference[ret+BIAS:ret+BIAS+len(expected)]==expected
     return bytes(original),bytes(placed),bytes(private)
 
+STACK_SEED = bytes((i*73+43)&255 for i in range(0x200))
+PAGE_SEED = bytes((i*17+43)&255 for i in range(4096))
+
+
 def replay_finish(image,case,bypass,private=False):
     cpu=common.Uc(common.UC_ARCH_X86,common.UC_MODE_32);cpu.mem_map(0x10000,0x400000)
     cpu.mem_write(PRIVATE if private else OWNER,image)
     for target,(name,cleanup,ret) in footer.CALLBACKS.items():
         cpu.mem_write(target,bytes.fromhex('c20800') if cleanup else b'\xc3')
-    stack=bytearray((i*73+43)&255 for i in range(0x200));cpu.mem_write(F-0x80,bytes(stack))
+    stack=bytearray(STACK_SEED);cpu.mem_write(F-0x80,STACK_SEED)
     for reg,value in zip(REGS,SEED):cpu.reg_write(reg,value)
-    pages={((DS+footer.D[name])&~0xfff):bytearray((i*17+43)&255 for i in range(4096)) for name in footer.FIELDS}
-    pages.setdefault((DS+phase.DATA['_player_count'])&~0xfff,bytearray((i*17+43)&255 for i in range(4096)))
-    pages.setdefault((DS+phase.DATA['_listener_index'])&~0xfff,bytearray((i*17+43)&255 for i in range(4096)))
-    for at,data in pages.items():cpu.mem_write(at,bytes(data))
+    addresses = [footer.D[name] for name in footer.FIELDS]
+    addresses.extend((phase.DATA['_player_count'], phase.DATA['_listener_index']))
+    pages = {page: bytearray(PAGE_SEED) for page in {(DS+off)&~0xfff for off in addresses}}
+    for at in pages:cpu.mem_write(at,PAGE_SEED)
     def put(at,value,size):
         value=footer.raw(value,size);cpu.mem_write(at,value.to_bytes(size,'little'))
         page=at&~0xfff;pages[page][at-page:at-page+size]=value.to_bytes(size,'little')

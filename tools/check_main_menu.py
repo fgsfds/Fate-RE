@@ -8,6 +8,7 @@ from pathlib import Path
 
 from bind_main_menu_sections import BASE, DATA, FUNCTIONS, SECTIONS, bind_section
 from check_start_hook import DS, image
+from fixture_guest import FixtureGuest
 from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations, FUNCTION_ADDRESSES
 
@@ -35,12 +36,15 @@ SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
          UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 
 
-def exercise(memory, body, case):
+def exercise(memory, body, case, *, guest=None):
     game, active, choice, confirm, disabled, difficulty, loaded, stop_options = case
-    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-    cpu.mem_map(0, len(memory))
-    cpu.mem_write(0, memory)
-    cpu.mem_write(BASE, body)
+    if guest is None:
+        cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+        cpu.mem_map(0, len(memory))
+        cpu.mem_write(0, memory)
+        cpu.mem_write(BASE, body)
+    else:
+        cpu = guest.reset(memory, code=(BASE, body))
 
     def put(name, fmt, value):
         cpu.mem_write(DS + D['_' + name], struct.pack('<' + fmt, value))
@@ -105,18 +109,21 @@ def exercise(memory, body, case):
         engine.reg_write(UC_X86_REG_ESP, sp + 4 + pop)
         engine.reg_write(UC_X86_REG_EIP, target)
 
-    cpu.hook_add(UC_HOOK_CODE, hook)
+    handle = cpu.hook_add(UC_HOOK_CODE, hook)
     for i, reg in enumerate(SAVED):
         cpu.reg_write(reg, 0xabcd1230 + i)
     sentinel = b'\x5a' * 16
     cpu.mem_write(STACK, struct.pack('<I', STOP) + sentinel)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
-    cpu.emu_start(ENTRY, STOP, count=3000)
+    try:
+        cpu.emu_start(ENTRY, STOP, count=3000)
+    finally:
+        cpu.hook_del(handle)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert bytes(cpu.mem_read(STACK + 4, 16)) == sentinel
     assert all(cpu.reg_read(r) == 0xabcd1230 + i for i, r in enumerate(SAVED))
-    ds_state = bytes(cpu.mem_read(DS, DS_SIZE))
+    ds_state = bytes(cpu.mem_read(DS, DS_SIZE) if guest is None else guest.ram[:DS_SIZE])
     assert len(ds_state) == DS_SIZE
     assert struct.unpack_from('<i', ds_state, D['_totalclock'])[0] == 0x1234567, \
         'totalclock was not restored'
@@ -307,8 +314,11 @@ def main():
     memory, group, le_sites = bind_fixture(exe_bytes, object_path.read_bytes(), args.build)
     negative_controls(memory, group)
     original = memory[BASE:BASE + SIZE]
+    reference = FixtureGuest(memory, (BASE, original))
+    candidate = FixtureGuest(memory, (BASE, group))
     for index, case in enumerate(cases()):
-        if exercise(memory, original, case) != exercise(memory, group, case):
+        if (exercise(memory, original, case, guest=reference) !=
+                exercise(memory, group, case, guest=candidate)):
             raise AssertionError(f'Behavior mismatch in case {index}: {case!r}')
     report = {'status': 'PASS', 'cases': 1442, 'sha256': PINNED_SHA256,
               **artifact_hashes(object_path),

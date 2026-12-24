@@ -7,6 +7,7 @@ from pathlib import Path
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
 from check_start_hook import image, DS
+from fixture_guest import FixtureGuest
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from leaf_batch import actor_slice_binder as _actor_slice_binder
@@ -67,10 +68,8 @@ class SliceReplay:
         if not isinstance(memory, bytes) or len(memory) != 0x400000:
             raise ValueError('Expected one immutable actor image')
         self.memory = memory
-        self.cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-        self.cpu.mem_map(0, len(memory))
-        self.cpu.mem_write(0, memory)
-        self.context = self.cpu.context_save()
+        self.guest = FixtureGuest(memory)
+        self.cpu = self.guest.cpu
         self.data = memory[DS:DS + DATA_SIZE]
         self.active = False
 
@@ -81,19 +80,20 @@ class SliceReplay:
                 or body != memory[address:address + len(body)]):
             raise ValueError('Actor replay requires an exact CODE slice')
         self.active = True
-        self.cpu.context_restore(self.context)
+        self.cpu.context_restore(self.guest.context)
         return self.cpu
 
-    def finish(self, writes, data):
+    def finish(self, writes):
         # Check the complete DATA image even for register-only operations.
-        if not writes and data != self.data:
+        if not writes and not self.guest.memory.startswith(self.data, DS):
             raise AssertionError('Actor DATA changed without a recorded store')
+        observed = bytes(self.guest.ram[:DATA_SIZE]) if writes else self.data
         for address, size, _ in writes:
             if not (DS <= address and address + size <= DS + DATA_SIZE):
                 raise AssertionError('Actor replay store outside DATA')
             self.cpu.mem_write(address, self.memory[address:address + size])
         self.active = False
-        return bytes(data) if writes else self.data
+        return observed
 
 
 def execute(memory, registers, flags, body, address, *, function=False, full=False, watch=None, borrowed_stack=0, stack_bytes=24, replay=None, relocated_initializer=False):
@@ -109,11 +109,11 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
         cpu = Uc(UC_ARCH_X86, UC_MODE_32)
         cpu.mem_map(0,0x400000)
         cpu.mem_write(0,bytes(memory))
+        cpu.mem_write(address,body)
     else:
         if function or full or borrowed_stack or watch is not None:
             raise ValueError('Only isolated actor operations are reusable')
         cpu = replay.begin(memory, address, body)
-    cpu.mem_write(address,body)
     for register, value in zip(REGS,registers): cpu.reg_write(register,value)
     cpu.reg_write(UC_X86_REG_ESP,SP); cpu.reg_write(UC_X86_REG_EFLAGS,flags)
     writes = []; lowest = SP; visited = set()
@@ -145,8 +145,7 @@ def execute(memory, registers, flags, body, address, *, function=False, full=Fal
     assert cpu.reg_read(UC_X86_REG_ESP) == SP+(4 if function else -borrowed_stack)
     assert bytes(cpu.mem_read(SP+4,64)) == bytes([0xa7])*64
     assert bytes(cpu.mem_read(SP-128,128-stack_bytes)) == bytes([0xa7])*(128-stack_bytes)
-    data = cpu.mem_read(DS, DATA_SIZE)
-    observed = replay.finish(writes, data) if replay is not None else bytes(data)
+    observed = replay.finish(writes) if replay is not None else bytes(cpu.mem_read(DS, DATA_SIZE))
     result = (observed,writes,
             tuple(cpu.reg_read(r) for r in REGS),cpu.reg_read(UC_X86_REG_EFLAGS),SP-lowest,visited)
     return result+(bytes(cpu.mem_read(SP-borrowed_stack,borrowed_stack)),) if borrowed_stack else result

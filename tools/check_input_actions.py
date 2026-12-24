@@ -1,6 +1,7 @@
 """Independent stable-memory action/latch/brightness/FIFO tail model."""
 from dataclasses import dataclass,replace
 from random import Random
+from fixture_guest import initial_spans, prepare_snapshots
 DATA,KEYS,PALETTE=0x80000,0x6793c,0x27c0a0
 FIELDS={'selection':(0x770c8,4),'input_mode':(0x3d03,1),'input_actions':(0x7defc,2),
  'active_mouse_buttons':(0x85290,2),'saved_mouse_buttons':(0x3cfc,2),
@@ -113,41 +114,6 @@ def cases():
             yield make({'brightness':level,'input_mode':1,'key_fifo_read':read,'key_fifo_write':write},keys)
 
 
-def prepare_snapshots(cpu):
-    """Read a fixed set of 32-bit GPRs and flags from one guest per call.
-
-    The pinned Unicorn wrapper builds nine ctypes slots, pointers and register
-    IDs for every batch. Keep only the buffers, never the observed values.
-    Use the public reader if the binding no longer uses these scalar slots.
-    """
-    import ctypes
-    from unicorn import UcError, x86_const as x
-    registers = (x.UC_X86_REG_EAX, x.UC_X86_REG_EBX, x.UC_X86_REG_ECX,
-                 x.UC_X86_REG_EDX, x.UC_X86_REG_ESI, x.UC_X86_REG_EDI,
-                 x.UC_X86_REG_EBP, x.UC_X86_REG_ESP, x.UC_X86_REG_EFLAGS)
-    read = getattr(cpu, '_do_reg_read_batch', None)
-    scalar = getattr(cpu, '_select_reg_class', None)
-    if not read or not scalar or any(scalar(r) is not ctypes.c_uint64 for r in registers):
-        return lambda: cpu.reg_read_batch(registers)
-
-    count = len(registers)
-    ids = (ctypes.c_int * count)(*registers)
-    values = (ctypes.c_uint64 * count)()
-    pointers = (ctypes.c_void_p * count)(*(
-        ctypes.addressof(values) + i * ctypes.sizeof(ctypes.c_uint64) for i in range(count)))
-    length = ctypes.c_int(count)
-
-    def snapshot():
-        status = read(ids, pointers, length)
-        if status:
-            raise UcError(status)
-        return tuple(values[:])
-
-    if snapshot() != cpu.reg_read_batch(registers):
-        raise AssertionError('Unicorn GPR batch layout differs')
-    return snapshot
-
-
 def main():
     import argparse,hashlib,json,struct
     from copy import deepcopy
@@ -242,14 +208,6 @@ def main():
             if bit in (10,11):value=int(value==1)
             result=(result|(value<<bit))&0xffff
         return result
-
-    def initial_spans(initial):
-        runs = []
-        for address in sorted(initial):
-            if not runs or address != runs[-1][0] + len(runs[-1][1]):
-                runs.append((address, bytearray()))
-            runs[-1][1].append(initial[address])
-        return tuple((address, bytes(content)) for address, content in runs)
 
     class Replay:
         def __init__(self,code):

@@ -373,9 +373,25 @@ python tools/restore.py batch numboard wallproj --reuse-checks @common
 python tools/restore.py batch heldspr heldproj helddx inp100 --reuse-checks @common
 ```
 
-Start with four host workers. Two 48-fixture samples per setting on the
-development PC took 40–49 seconds with four, 44–45 with six and 36–47 with
-eight. Keep exclusive fixtures serial and keep DOSBox launches serialized.
+Choose `--jobs` using the complete fixture set. On the six-core development
+PC, eight workers took 153 seconds and six took 174 seconds for all 569
+fixtures after reducing repeated setup. The previous four-worker baseline
+took 269 seconds. These are wall times for fixtures alone. All 226 output
+reports and all fixture logs agreed after normalizing build paths. Start
+with four workers on smaller runners. Keep exclusive checks serial and
+wait for each windowless DOSBox to terminate before the next launch.
+
+Allow Python to cache imports between fixture processes. If bytecode
+writes are disabled during checks, precompile the large verifier once
+after editing it with `python -m compileall -q -f --invalidation-mode checked-hash tools/verify_c_leaf.py`.
+Python then checks the source hash on import. This saves recompilation
+without reusing any test result. Keep assertions enabled.
+
+The actor, weapon, menu and encounter checks give each side a separate
+guest. A repeated case restores the CPU context and DATA and stack contents.
+Actor slices restore their recorded DATA writes and compare the full DATA
+image. Mutated code still runs in fresh guests. Never skip a reference or
+candidate execution just because the final bytes already match.
 
 `--reuse-checks` is optional for focused checks and resumed validation.
 The local fixture cache checks the validation snapshot, environment, image,

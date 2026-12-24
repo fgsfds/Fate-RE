@@ -158,45 +158,48 @@ def tile_trace(writes, slots=None):
     return observed
 
 
+def validate_operation(operation):
+    assert tuple(operation['fields']) == KINDS.get(operation['operation']), 'incomplete operation fields'
+    assert len(operation['fields']) == len(operation['writes']), 'incomplete operation writes'
+    tile = tile_inputs(operation)
+    if tile is not None:
+        masks,values = tile
+        assert operation['live_in_bitmasks'] == masks, 'tile input masks'
+        assert operation['live_in_values'] == values, 'tile input values'
+    slot = operation['slot']
+    coordinate_inputs = {
+        'actor_coordinates.index': ({'eax':0xffff},{'eax':slot}),
+        'actor_coordinates.copy': ({'ebx':0xffffffff},{'ebx':slot}),
+        'actor_coordinates.scale4': ({'edx':0xffffffff},{'edx':slot}),
+        'actor_coordinates.scale3': ({'edx':0xffffffff,'ebx':0xffffffff},{'edx':slot*4,'ebx':slot}),
+        'actor_coordinates.x_value': ({},{}),
+        'saved_actor_positions.x': ({'edx':0xffffffff,'esi':0xffffffff},{'edx':slot*3,'esi':0x24c0}),
+    }.get(operation['operation'])
+    if coordinate_inputs is not None:
+        masks,values = coordinate_inputs
+        assert operation['live_in_bitmasks'] == masks, 'coordinate input masks'
+        assert operation['live_in_values'] == values, 'coordinate input values'
+    if 'eax' in operation['live_in_bitmasks']:
+        # Indexed entries consume AX; full-EAX masks would hide poisoned upper bits.
+        assert operation['live_in_bitmasks']['eax'] == 0xffff, 'destination offset input width'
+        assert operation['live_in_values']['eax'] == operation['slot'], 'destination offset slot'
+    if operation['operation'] in ('actor_destinations.offset','actor_slot.index'):
+        assert operation['live_in_bitmasks'] == {'eax': 0xffff}, 'destination offset inputs'
+    if operation['operation'] in ('actor_enabled','actor_board'):
+        enabled = operation['operation'] == 'actor_enabled'
+        register,mask = ('ebx',0xff00) if enabled else ('ecx',0xff)
+        value = operation['writes'][0][3] & 255
+        if enabled: value <<= 8
+        assert operation['live_in_bitmasks'] == {'edx':0xffffffff,register:mask}, 'actor byte-store input masks'
+        assert operation['live_in_values'] == {'edx':operation['slot'],register:value}, 'actor byte-store input values'
+    if operation['operation'] in ('actor_enabled.zero','actor_board.byte'):
+        assert operation['live_in_bitmasks'] == {} and operation['live_in_values'] == {}, 'constant byte inputs'
+
+
 def validate_operations(layout):
     operations = layout['operations']; consumed = set()
     for operation in operations:
-        assert tuple(operation['fields']) == KINDS.get(operation['operation']), 'incomplete operation fields'
-        assert len(operation['fields']) == len(operation['writes']), 'incomplete operation writes'
-        tile = tile_inputs(operation)
-        if tile is not None:
-            masks,values = tile
-            assert operation['live_in_bitmasks'] == masks, 'tile input masks'
-            assert operation['live_in_values'] == values, 'tile input values'
-        slot = operation['slot']
-        coordinate_inputs = {
-            'actor_coordinates.index': ({'eax':0xffff},{'eax':slot}),
-            'actor_coordinates.copy': ({'ebx':0xffffffff},{'ebx':slot}),
-            'actor_coordinates.scale4': ({'edx':0xffffffff},{'edx':slot}),
-            'actor_coordinates.scale3': ({'edx':0xffffffff,'ebx':0xffffffff},{'edx':slot*4,'ebx':slot}),
-            'actor_coordinates.x_value': ({},{}),
-            'saved_actor_positions.x': ({'edx':0xffffffff,'esi':0xffffffff},{'edx':slot*3,'esi':0x24c0}),
-        }.get(operation['operation'])
-        if coordinate_inputs is not None:
-            masks,values = coordinate_inputs
-            assert operation['live_in_bitmasks'] == masks, 'coordinate input masks'
-            assert operation['live_in_values'] == values, 'coordinate input values'
-        if 'eax' in operation['live_in_bitmasks']:
-            # Indexed entries consume AX; full-EAX masks would hide poisoned upper bits.
-            assert operation['live_in_bitmasks']['eax'] == 0xffff, 'destination offset input width'
-            assert operation['live_in_values']['eax'] == operation['slot'], 'destination offset slot'
-        if operation['operation'] in ('actor_destinations.offset','actor_slot.index'):
-            assert operation['live_in_bitmasks'] == {'eax': 0xffff}, 'destination offset inputs'
-        if operation['operation'] in ('actor_enabled','actor_board'):
-            enabled = operation['operation'] == 'actor_enabled'
-            register,mask = ('ebx',0xff00) if enabled else ('ecx',0xff)
-            value = operation['writes'][0][3] & 255
-            if enabled: value <<= 8
-            assert operation['live_in_bitmasks'] == {'edx':0xffffffff,register:mask}, 'actor byte-store input masks'
-            assert operation['live_in_values'] == {'edx':operation['slot'],register:value}, 'actor byte-store input values'
-        if operation['operation'] in ('actor_enabled.zero','actor_board.byte'):
-            assert operation['live_in_bitmasks'] == {} and operation['live_in_values'] == {}, 'constant byte inputs'
-
+        validate_operation(operation)
 
     for phase in layout['phases']:
         start = phase['address']; end = start+phase['end']-phase['begin']
@@ -351,7 +354,7 @@ def context_controls(blob, layout):
 
 
 def _operation_mutation(layout, address):
-    """Copy only the row a mutation changes; validators still see the full layout."""
+    """Copy just the mutated operation. Its boundaries stay fixed."""
     from copy import deepcopy
     operations = list(layout['operations'])
     for index, operation in enumerate(operations):
@@ -427,6 +430,8 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
             assert_computed_registers(operation, observed)
             assert_computed_registers(operation, placed)
             cases += 1
+    # The entire partition was checked above. Each mask mutation changes
+    # one record, so rerun its production validator on that record alone.
     offset_controls = []
     mutations = {
         'actor_destinations.offset': ('0fbfd0c1e204','0fbfd0c1e203'),
@@ -449,7 +454,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         if kind in ('actor_destinations.offset','actor_slot.index','actor_coordinates.index'):
             changed, setup = _operation_mutation(layout, address)
             setup['live_in_bitmasks']['eax'] = 0xffffffff
-            try: validate_operations(changed)
+            try: validate_operation(setup)
             except AssertionError as error: assert any(message in str(error) for message in ('destination offset input width','coordinate input masks'))
             else: raise AssertionError('Widened AX input mask was accepted')
             offset_controls.append(kind+'_AX_width_mask')
@@ -466,7 +471,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         changed, store = _operation_mutation(layout, address)
         register = 'ebx' if kind == 'actor_enabled' else 'ecx'
         store['live_in_bitmasks'][register] = 0xffffffff
-        try: validate_operations(changed)
+        try: validate_operation(store)
         except AssertionError as error: assert 'actor byte-store input masks' in str(error)
         else: raise AssertionError('Widened byte-store mask was accepted')
         wrong = bytearray(body[address-begin:operation['original_end']-begin])
@@ -483,7 +488,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         changed, target = _operation_mutation(layout, address)
         target['live_in_bitmasks']['edi'] = 0xffffffff
         target['live_in_values']['edi'] = 0
-        try: validate_operations(changed)
+        try: validate_operation(target)
         except AssertionError as error: assert 'coordinate input masks' in str(error)
         else: raise AssertionError('Extra coordinate input mask was accepted')
         offset_controls.append(kind+'_unused_input_mask')
@@ -508,7 +513,7 @@ def main(destinations=False, values=False, clobbers=False, offsets=False, eax=Fa
         if changed['operations'] == operations:
             target['live_in_bitmasks']['esi'] = 0xffffffff
             target['live_in_values']['esi'] = 0
-        try: validate_operations(changed)
+        try: validate_operation(target)
         except AssertionError as error: assert 'tile input masks' in str(error)
         else: raise AssertionError('Widened/extra tile input was accepted')
         memory,registers = seed_case(7)
