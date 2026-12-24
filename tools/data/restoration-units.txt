@@ -50,16 +50,10 @@ fate/activate_crush_sector crushact
 fate/crush_dispatch crdisp
 fate/interpolation interp
 fate/interpolation_draw intdraw
-fate/update_audio updaudio
-fate/audio_volume avol
-fate/audio_attenuation audatten
-fate/audio_pan audiopan
-fate/audio_shutdown audshut
 fate/restore_keyboard_interrupt kbdrest
 fate/install_keyboard_interrupt kbdinst
 fate/keyboard_interrupt kbdirq
 fate/audio_flags audflags
-fate/disabled_positioned_sound sndstub
 fate/game_error gamerr
 fate/device_state devices
 fate/cd_detect cddetect
@@ -251,7 +245,6 @@ runtime/ascii_lowercase asciilow
 fate/exit_callbacks exitcb
 fate/register_exit_callback exitreg
 fate/player_distance plyrdist
-fate/game_timer gametime
 fate/engine_heap engheap
 fate/crush_view crushvw
 fate/check_crushed_player crushply
@@ -267,9 +260,6 @@ fate/help_pages helppage
 fate/menu_glyphs menugly
 fate/empty_game_hooks lvlstub
 fate/disabled_menu_hooks menuhook
-fate/sound_stop sndstop
-fate/initialize_sound_slots sndinit
-fate/initialize_game_audio audinit
 fate/pan_sector_registration panreg
 fate/video_settings_help vidhelp
 fate/video_text vidtext
@@ -328,7 +318,6 @@ fate/player_projectile pptrace /4r /s /or /bt=dos /dPLAYER_SHOT_TRACE=1
 fate/player_projectile ppsector /4r /s /or /bt=dos /dPLAYER_SHOT_SECTOR=1
 fate/player_projectile ppaim /4r /s /or /bt=dos /dPLAYER_SHOT_AIM=1
 fate/initialize_board_sprite_state boardvp
-fate/load_sound_archive sndindex
 fate/config_read cfgread
 fate/config_key cfgkey
 fate/config_section cfgsect
@@ -340,12 +329,10 @@ fate/replace_configuration_value cfgnumb
 fate/append_configuration_integer cfgins
 fate/parse_configuration_integer cfgparse
 fate/text_video textvid
-fate/audio_config audiocfg
 fate/hex_digit hexdigit
 fate/hex_parse hexparse
 fate/crusher_save crushio
 fate/menu_redraw menudraw
-fate/dispatch_presentation dispres
 fate/presentation_group presgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/animation anim
 fate/advance_animation animstep
@@ -448,7 +435,6 @@ runtime/dos_interrupt dosint
 runtime/segread segread
 engine/getangle getangle
 fate/presentation_input presinp
-fate/dispatch_timing distime
 fate/dispatcher dispatch
 fate/init_crush_bank crushini
 fate/game_loop gameloop
@@ -605,16 +591,7 @@ fate/save_slot_open svoread /4r /s /or /bt=dos /dSAVE_OPEN_READ
 fate/save_slot_open svowrite
 
 fate/save_finish_stream svfinish
-fate/sound_playback_options sndopts
-fate/sound_playback_description snddesc
 fate/encounter_actor_reset actreset
-fate/sound_playback_position sndpos
-fate/sound_playback_queue sndqueue
-fate/sound_playback_archive sndarch
-fate/sound_playback_cache sndcache
-fate/sound_playback_slots sndscan
-fate/sound_playback_frame sndframe
-fate/sound_playback_limit sndlimit
 fate/encounter_spawn encspawn /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1
 fate/encounter_spawn encclock /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_CLOCK_CONTEXT=1
 fate/encounter_spawn encshift /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_SHIFT_CONTEXT=1

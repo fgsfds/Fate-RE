@@ -1,12 +1,11 @@
-/* Dispatcher presentation helpers; tables and device interfaces stay external. */
+/* The two local arrays are stored together before the timer callback. */
 typedef struct { short value[15]; } PresentationTable;
-extern const PresentationTable presentation_durations, presentation_pictures;
 extern volatile long totalclock;
 extern long presentation_width, presentation_height;
 extern long dispatch_ticks(long);
 extern void presentation_reset(void);
-extern long presentation_input(void), presentation_sound(long, long, long, long);
-extern void presentation_stop_sound(long), clearview(long), nextpage(void);
+extern long presentation_input(void);
+extern void clearview(long), nextpage(void);
 extern void rotatesprite(long, long, long, short, short, signed char, unsigned char,
                          unsigned char, long, long, long, long);
 
@@ -16,7 +15,7 @@ long dispatch_prepare(void)
     presentation_reset();
     last = totalclock;
     deadline = last + dispatch_ticks(4);
-    handle = presentation_sound(0,0,0,0);
+    handle = play_sound(0, 0, 0, 0);
     while (!(input = presentation_input()) && deadline > totalclock) {
         if (zoom < 65536) {
             zoom += (totalclock-last) << 8;
@@ -28,7 +27,7 @@ long dispatch_prepare(void)
         nextpage();
     }
     if (input) {
-        if (handle >= 0) presentation_stop_sound(handle);
+        if (handle >= 0) stop_sound(handle);
         return input;
     }
     return 0;
@@ -36,8 +35,10 @@ long dispatch_prepare(void)
 
 long dispatch_poll(void)
 {
-    PresentationTable durations = presentation_durations;
-    PresentationTable pictures = presentation_pictures;
+    PresentationTable durations = {{14, 10, 8, 7, 7, 8, 5, 2, 2, 6, 4, 6, 6, 8, 4}};
+    PresentationTable pictures = {{
+        200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214
+    }};
     long i, input, deadline;
     i = 0;
     do {
@@ -47,7 +48,7 @@ long dispatch_poll(void)
         deadline += dispatch_ticks(durations.value[i]);
         rotatesprite(160L<<16,100L<<16,65536,0,pictures.value[i],0,0,2,0,0,presentation_width-1,presentation_height-1);
         nextpage();
-        presentation_sound(1,0,0,0);
+        play_sound(1, 0, 0, 0);
         while (!(input = presentation_input()) && deadline > totalclock) ;
         if (input == 1) break;
     } while (++i < 15);

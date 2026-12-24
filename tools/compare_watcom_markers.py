@@ -15,7 +15,7 @@ from match_objects import read_object
 from omf_fixups import read_externals, read_fixups
 from verify_c_leaf import (flat_frame_groups, read_code_fixups, LEAF_CONTEXT_LITERALS,
                            LEAF_CODE_SLICES, LEAVES, DATA_OFFSETS,
-                           FUNCTION_ADDRESSES)
+                           FUNCTION_ADDRESSES, CODE_OFFSETS, bind_leaf_details)
 
 # These literal short branches cross linked routine boundaries. The exact
 # linker verifies their final displacements. Marker objects keep the same
@@ -237,7 +237,16 @@ def decode(blob, symbol, marked, tables=()):
                       if t.segment == segment and start <= t.offset < stop),
                      default=stop)
     literal_sites = {}
-    if symbol in LEAF_CONTEXT_LITERALS:
+    if symbol == 'dispatch_poll_':
+        # This public reads both local initializers from the front of its
+        # translation unit. Bind both objects to verify the prefix and FIXUPP.
+        address = LEAVES[symbol][0] - 0x25600
+        fields = {}
+        bind_leaf_details(blob, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES,
+                          absolute_code=CODE_OFFSETS, code_bindings=fields)
+        literal_sites = {site: target - (address - start - 0x10000)
+                         for site, target in fields.items()}
+    elif symbol in LEAF_CONTEXT_LITERALS:
         # Both ordinary and marker objects must pass the production context guards.
         aliases = [name for name, spec in LEAF_CODE_SLICES.items() if spec[0] == symbol]
         # A whole linked public can pin an empty prefix to reject an

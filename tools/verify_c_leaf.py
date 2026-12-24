@@ -497,9 +497,7 @@ DATA_OFFSETS.update({
     '_audio_listener_x': 0x5ad9c,
     '_audio_listener_y': 0x5ad5c,
     '_audio_driver': 0x12cd0,
-    '_audio_sources': 0x854dc,
     '_sprite': 0x2040a0,
-    '_audio_channels': 0x170608,
     '_animatecnt': 0x3e04,
     '_animateptr': 0x1a234,
     '_animategoal': 0x1b234,
@@ -675,9 +673,7 @@ DATA_OFFSETS.update({
     '_audio_listener_x': 0x5ad9c,
     '_audio_listener_y': 0x5ad5c,
     '_audio_driver': 0x12cd0,
-    '_audio_sources': 0x854dc,
     '_sprite': 0x2040a0,
-    '_audio_channels': 0x170608,
     '_totalclock': 0x287e88,
     '_status_minimum_width': 0x7ded8,
     '_status_depletion_sound': 0x514,
@@ -705,8 +701,6 @@ FUNCTION_ADDRESSES.update({
     'dispatch_ticks_': 0x35415,
     'presentation_reset_': 0x36246,
     'presentation_input_': 0x3625c,
-    'presentation_sound_': 0x34f79,
-    'presentation_stop_sound_': 0x34c82,
     'owallmost_': 0x5e350,
     'wallmost_': 0x5e824,
     'ceilscan_': 0x478b5,
@@ -735,10 +729,6 @@ FUNCTION_ADDRESSES.update({
     'advance_permanent_tail_': 0x5738a,
     'nextpage_': 0x4b496,
     'stereoblit_': 0x59b58, 'finish_page_': 0x4abbe, 'present_regions_': 0x44220,
-})
-CODE_OFFSETS.update({
-    '_presentation_durations': 0x247bb,
-    '_presentation_pictures': 0x247d9,
 })
 
 
@@ -1304,7 +1294,8 @@ LEAVES.update({
     'free_video_dos_memory_': (0x6901d, 51),
     'spawn_float_sprite_': (0x38d52, 270),
     'update_float_sprites_': (0x38caf, 163),
-    'shutdown_game_audio_': (0x5a1f6, 64),
+    'shutdown_game_audio_': (0x5a1f6, 63),
+    'sound_callback_return_': (0x5a235, 1),
     'sound_sample_done_': (0x5a236, 76),
     'graphics_stack_limit_': (0x97186, 6),
     'labs_': (0x858c3, 7),
@@ -3964,6 +3955,22 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     literal = LEAF_CONTEXT_LITERALS.get(public_name)
     literal_sites = {} if literal is None else literal[2]
     literal_base = literal[3] if literal is not None and len(literal) == 4 else None
+    if public_name == 'dispatch_poll_':
+        # The compiler references the two local initializers by segment and
+        # offset. Derive the segment base from this public in the intact unit.
+        prefix = segments[seg]['data'][:PRESENTATION_PREFIX]
+        if (address is None or start < PRESENTATION_PREFIX
+                or hashlib.sha256(prefix).hexdigest() != PRESENTATION_LITERAL_SHA256
+                or (seg, PRESENTATION_PREFIX, 'advance_timer_clock_') not in publics
+                or any(f.segment == seg and f.offset < PRESENTATION_PREFIX for f in fixups)):
+            raise ValueError('Unexpected presentation initializer layout')
+        literal_base = address - start - 0x10000
+        local = [f.offset - start for f in fixups if f.segment == seg
+                 and start <= f.offset < end and f.target == (0, seg)]
+        literal_sites = {pos: int.from_bytes(code[pos:pos+4], 'little') for pos in local}
+        if (not 0 <= literal_base <= 0xffffffff - PRESENTATION_PREFIX
+                or len(local) != 2 or list(literal_sites.values()) != [0, PRESENTATION_ARRAY_BYTES]):
+            raise ValueError('Unexpected presentation initializer references')
     if literal is not None:
         if len(literal) not in (3, 4):
             raise ValueError('Invalid compiler literal metadata')
@@ -4011,7 +4018,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             if kept_start <= offset < kept_end:
                 if literal_base is None:
                     raise ValueError('Compiler literal operands must remain unlinked')
-                if symbol not in LEAF_CODE_SLICES:
+                if literal is not None and symbol not in LEAF_CODE_SLICES:
                     raise ValueError('Placed literal context requires a registered slice')
                 if code_bindings is None:
                     raise ValueError('Selected literal pointer requires CODE binding metadata')
@@ -5010,19 +5017,21 @@ for _phase in COMPILER_CONTEXT_PHASES:
     LEAVES[_phase['phase']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
     LEAF_CODE_SLICES[_phase['phase']] = (_phase['public'], _phase['begin'], _phase['end'], _context['size'])
 
-# Sound callback/flags phase; private RET is guarded but not linked.
-LEAVES['sound_playback_options_'] = (0x5a778, 80)
-LEAF_CODE_SLICES['sound_playback_options_'] = ('playback_options_', 0, 80, 81)
-LEAF_CONTEXT_SHA256['playback_options_'] = '187e536ea0de2158507674aa90c0fb641d394cd9f3f0daa9defbbf8cb4151bca'
-LEAF_CONTEXT_FIXUPS['playback_options_'] = {3: ('sound_sample_done_offset_', False, 0), 10: ('sound_callback_return_offset_', False, 0), 17: ('sound_callback_return_offset_', False, 0), 34: ('_frame_state_17160f', False, 0), 41: ('_sound_slots', False, 0)}
-DATA_OFFSETS.update({'_frame_state_17160f': 0x17160f, '_sound_slots': 0x854dc})
-CODE_OFFSETS.update({'sound_callback_return_offset_': 0x24c35, 'sound_sample_done_offset_': 0x24c36})
+# The timer, audio and slideshow routines form a contiguous compiler group.
+# Shutdown falls through to the empty callback and both share the same RET.
+PRESENTATION_ARRAY_BYTES = 15 * 2
+PRESENTATION_PREFIX = 2 * PRESENTATION_ARRAY_BYTES
+PRESENTATION_LITERAL_SHA256 = 'e0d709e0b03900e3bc2aba016a596e12b1f9e9af35dfc4b1dbb21ad8c189d254'
+LEAVES['play_sound_'] = (0x5a579, 755)
+DATA_OFFSETS.update({'_playback_slot': 0x17160f, '_cache_scan_index': 0x17160b,
+                     '_playback_descriptors': 0x1705dc, '_sample_bytes_read': 0x12cec,
+                     '_invalid_sound_number': 0x936})
+FUNCTION_ADDRESSES.update({'queue_audio_sample_': 0x621b4, 'stop_sound_': LEAVES['stop_sound_'][0] - 0x25600})
+for _callback in ('sound_callback_return_', 'sound_sample_done_'):
+    CODE_OFFSETS[_callback] = LEAVES[_callback][0] - 0x35600
 
-LEAVES['sound_playback_description_'] = (0x5a6f1, 69)
-LEAF_CODE_SLICES['sound_playback_description_'] = ('playback_description_', 0, 69, 72)
-LEAF_CONTEXT_SHA256['playback_description_'] = '9e87370ca8904b9697f8489998705ed0c17ecf36b639f1a9f95f0b23463c683a'
-LEAF_CONTEXT_FIXUPS['playback_description_'] = {5: ('_frame_state_16fb18', False, 4), 23: ('_frame_state_17160f', False, 0)}
-DATA_OFFSETS['_frame_state_16fb18'] = 0x16fb18
+# Pin the complete ordered OMF records, including the two local references.
+LEAF_CONTEXT_RECORD_SHA256['dispatch_poll_'] = 'cc0c0014855e2d263e80bff1a72546f6546dab144843976773f17dd9034f03be'
 
 _encounter_records = json.loads((Path(__file__).parent/'data/encounter-context-guard.json').read_text(encoding='utf-8'))
 LEAF_CONTEXT_RECORDS['encounter_latch_context_'] = _encounter_records
@@ -5044,85 +5053,6 @@ LEAVES['encounter_actor_reset_'] = (0x4388b, 9)
 LEAF_CODE_SLICES['encounter_actor_reset_'] = ('reset_second_trigger_', 0, 9, 10)
 LEAF_CONTEXT_SHA256['reset_second_trigger_'] = '92637b0bb7cc2e23db8e02d6f67634a5a04394bc0cfc84dffb5f46c40a2855f5'
 LEAF_CONTEXT_FIXUPS['reset_second_trigger_'] = {3: ('_second_trigger_state', False, 0)}
-
-LEAVES['sound_playback_position_'] = (0x5a736, 66)
-LEAF_CODE_SLICES['sound_playback_position_'] = ('playback_position_', 0, 66, 76)
-LEAF_CONTEXT_SHA256['playback_position_'] = 'bd5c2684b8e6d13b85be36e29dbae1c7c909081c57b1817a5da64ab358e271a6'
-LEAF_CONTEXT_FIXUPS['playback_position_'] = {31: ('audio_pan_', True, 0), 59: ('audio_volume_', True, 0), 69: ('sound_sample_done_offset_', False, 0)}
-FUNCTION_ADDRESSES.update({'audio_pan_': 0x34e77, 'audio_volume_': 0x34e1b})
-
-LEAF_CONTEXT_SHA256['playback_queue_'] = 'c4087085c6829ff0952f12575e41c2b52fda1db1d1f7c8000bc820676e81fd97'
-LEAF_CONTEXT_FIXUPS['playback_queue_'] = {1: ('_frame_state_17160f', False, 0), 8: ('_sound_slots', False, 0), 16: ('_frame_state_17160f', False, 0), 23: ('_sound_slots', False, 0), 31: ('_frame_state_17160f', False, 0), 38: ('_sound_slots', False, 0), 50: ('_frame_state_17160f', False, 0), 57: ('_sound_slots', False, 0), 67: ('_audio_driver', False, 0), 72: ('queue_audio_sample_', True, 0), 79: ('_frame_state_17160f', False, 0), 86: ('_sound_slots', False, 0), 93: ('_frame_state_17160f', False, 0), 100: ('_sound_slots', False, 0), 112: ('_frame_state_17160f', False, 0), 119: ('_sound_slots', False, 0), 130: ('_frame_state_17160f', False, 0), 137: ('_sound_slots', False, 0), 154: ('_frame_state_17160f', False, 0)}
-FUNCTION_ADDRESSES['queue_audio_sample_'] = 0x621b4
-DATA_OFFSETS['_audio_driver'] = 0x12cd0
-LEAVES['sound_queue_metadata_'] = (370632, 61)
-LEAF_CODE_SLICES['sound_queue_metadata_'] = ('playback_queue_', 0, 61, 161)
-LEAVES['sound_queue_y_'] = (370693, 3)
-LEAF_CODE_SLICES['sound_queue_y_'] = ('playback_queue_', 63, 66, 161)
-LEAVES['sound_queue_descriptor_'] = (370696, 2)
-LEAF_CODE_SLICES['sound_queue_descriptor_'] = ('playback_queue_', 61, 63, 161)
-LEAVES['sound_queue_compare_'] = (370698, 43)
-LEAF_CODE_SLICES['sound_queue_compare_'] = ('playback_queue_', 66, 109, 161)
-
-FUNCTION_ADDRESSES['playback_queue_'] = 0x351c8
-LEAF_SECTION_BRANCHES['playback_queue_'] = (161, 164, {109: (b'\x75', 153, 152)})
-LEAVES['sound_queue_cleanup_'] = (0x5a835, 41)
-LEAF_CODE_SLICES['sound_queue_cleanup_'] = ('playback_queue_', 109, 150, 161)
-LEAVES['sound_queue_success_'] = (0x5a860, 5)
-LEAF_CODE_SLICES['sound_queue_success_'] = ('playback_queue_', 153, 158, 161)
-
-# Archive I/O borrows the playback frame's scratch dword. Both failure
-# continuations are compiler-generated near Jcc fixups, with no pushed word.
-LEAVES['sound_playback_archive_'] = (0x5a67b, 118)
-LEAF_CODE_SLICES['sound_playback_archive_'] = ('playback_archive_', 3, 121, 125)
-LEAF_CONTEXT_SHA256['playback_archive_'] = '882298bdcd3ad38f666c36a9762f82c3bd76fd03506e7088e4c8a6cc673c3496'
-LEAF_CONTEXT_FIXUPS['playback_archive_'] = {5: ('_frame_state_17160f', False, 0), 12: ('playback_archive_failure_', True, 0), 26: ('_frame_state_16fb18', False, 4), 36: ('_sound_archive_handle', False, 0), 41: ('lseek_', True, 0), 50: ('_frame_state_16fb18', False, 4), 58: ('_frame_state_17160f', False, 0), 65: ('_frame_state_16fdac', False, 0), 70: ('_sound_archive_handle', False, 0), 75: ('read_', True, 0), 84: ('_frame_state_16fb18', False, 4), 89: ('_frame_state_12cec', False, 0), 98: ('playback_archive_failure_', True, 0), 103: ('_frame_state_17160f', False, 0), 110: ('_frame_state_16fdac', False, 4), 117: ('_frame_state_16fdac', False, 0)}
-LEAF_CONTEXT_RECORDS['playback_archive_'] = json.loads((Path(__file__).parent/'data/sound-archive-context-guard.json').read_text(encoding='utf-8'))
-DATA_OFFSETS.update({'_frame_state_16fdac': 0x16fdac, '_sound_archive_handle': 0x1714e0, '_frame_state_12cec': 0x12cec})
-FUNCTION_ADDRESSES.update({'playback_archive_failure_': 0x34f90, 'lseek_': 0x615b6, 'read_': 0x615f7})
-
-# The private RET lies at the original archive entry. Both miss paths
-# reach that C phase after cropping; no extra transfer is inserted.
-LEAVES['sound_playback_cache_'] = (0x5a62d, 78)
-LEAF_CODE_SLICES['sound_playback_cache_'] = ('playback_cache_lookup_', 0, 78, 79)
-LEAF_CONTEXT_SHA256['playback_cache_lookup_'] = '774bbecd8a0a997bad7e18048090715ea3754ebc8c8ae2df92769da0e83e5e08'
-LEAF_CONTEXT_FIXUPS['playback_cache_lookup_'] = {2: ('_frame_state_17160f', False, 0), 11: ('playback_archive_failure_', True, 0), 18: ('_frame_state_16fdac', False, 4), 29: ('_frame_state_17160b', False, 0), 34: ('_frame_state_17160b', False, 0), 43: ('_frame_state_16fdac', False, 4), 51: ('_frame_state_16fdac', False, 0), 56: ('playback_cached_sample_', True, 0), 62: ('_frame_state_17160b', False, 0), 69: ('_frame_state_17160b', False, 0)}
-LEAF_CONTEXT_RECORDS['playback_cache_lookup_'] = json.loads((Path(__file__).parent/'data/sound-cache-context-guard.json').read_text(encoding='utf-8'))
-DATA_OFFSETS['_frame_state_17160b'] = 0x17160b
-FUNCTION_ADDRESSES['playback_cached_sample_'] = 0x350f1
-
-# Slot scan shares its successor with the existing cache phase. Pin the
-# excluded cache load/guard and private RET as part of the complete context.
-LEAVES['sound_playback_slots_'] = (0x5a5d0, 93)
-LEAF_CODE_SLICES['sound_playback_slots_'] = ('playback_slot_scan_', 0, 93, 109)
-LEAF_CONTEXT_SHA256['playback_slot_scan_'] = '5c782774cdb11b115334028a83d6ca054595df22d06d9f815d847867384a3fc3'
-LEAF_CONTEXT_FIXUPS['playback_slot_scan_'] = {3: ('_frame_state_17160f', False, 0), 8: ('_frame_state_17160f', False, 0), 15: ('_sound_slots', False, 0), 26: ('_frame_state_17160f', False, 0), 38: ('_frame_state_1705dc', False, 0), 57: ('memset_', True, 0), 73: ('playback_archive_failure_', True, 0), 78: ('_frame_state_17160f', False, 0), 84: ('_frame_state_17160f', False, 0), 95: ('_frame_state_17160f', False, 0), 104: ('playback_archive_failure_', True, 0)}
-LEAF_CONTEXT_RECORDS['playback_slot_scan_'] = json.loads((Path(__file__).parent/'data/sound-slots-context-guard.json').read_text(encoding='utf-8'))
-DATA_OFFSETS['_frame_state_1705dc'] = 0x1705dc
-
-# Complete valid playback context: exclude an idempotent EAX copy and
-# select a separate signed predicate for the original EDI comparison.
-LEAVES['sound_frame_prologue_'] = (370041, 8)
-LEAF_CODE_SLICES['sound_frame_prologue_'] = ('playback_complete_context_', 0, 8, 760)
-LEAVES['sound_frame_guard_'] = (370049, 43)
-LEAF_CODE_SLICES['sound_frame_guard_'] = ('playback_complete_context_', 10, 53, 760)
-LEAVES['sound_frame_invalid_'] = (370098, 30)
-LEAF_CODE_SLICES['sound_frame_invalid_'] = ('playback_complete_context_', 58, 88, 760)
-LEAVES['sound_frame_return_jump_'] = (370782, 2)
-LEAF_CODE_SLICES['sound_frame_return_jump_'] = ('playback_complete_context_', 746, 748, 760)
-LEAVES['sound_frame_epilogue_'] = (370789, 7)
-LEAF_CODE_SLICES['sound_frame_epilogue_'] = ('playback_complete_context_', 753, 760, 760)
-LEAF_CONTEXT_SHA256['playback_complete_context_'] = 'bbaed09c58cfbc7063ac2d8626156d201f1f36fb55a8a266cd0d547d15fcf24c'
-LEAF_CONTEXT_FIXUPS['playback_complete_context_'] = {18: ('_audio_enabled', False, 0), 37: ('_frame_state_12cd4', False, 0), 46: ('_frame_state_12cd8', False, 0), 61: ('_invalid_sound_number', False, 0), 66: ('_error_buffer', False, 0), 71: ('sprintf_', True, 0), 91: ('_frame_state_17160f', False, 0), 96: ('_frame_state_17160f', False, 0), 103: ('_sound_slots', False, 0), 114: ('_frame_state_17160f', False, 0), 126: ('_frame_state_1705dc', False, 0), 145: ('memset_', True, 0), 166: ('_frame_state_17160f', False, 0), 172: ('_frame_state_17160f', False, 0), 182: ('_frame_state_17160f', False, 0), 198: ('_frame_state_16fdac', False, 4), 209: ('_frame_state_17160b', False, 0), 214: ('_frame_state_17160b', False, 0), 223: ('_frame_state_16fdac', False, 4), 231: ('_frame_state_16fdac', False, 0), 241: ('_frame_state_17160b', False, 0), 247: ('_frame_state_17160b', False, 0), 258: ('_frame_state_17160f', False, 0), 282: ('_frame_state_16fb18', False, 4), 292: ('_sound_archive_handle', False, 0), 297: ('lseek_', True, 0), 306: ('_frame_state_16fb18', False, 4), 314: ('_frame_state_17160f', False, 0), 321: ('_frame_state_16fdac', False, 0), 326: ('_sound_archive_handle', False, 0), 331: ('read_', True, 0), 342: ('_frame_state_16fb18', False, 4), 348: ('_frame_state_12cec', False, 0), 362: ('_frame_state_17160f', False, 0), 369: ('_frame_state_16fdac', False, 4), 376: ('_frame_state_16fdac', False, 0), 385: ('_frame_state_16fb18', False, 4), 403: ('_frame_state_17160f', False, 0), 479: ('audio_pan_', True, 0), 507: ('audio_volume_', True, 0), 517: ('sound_sample_done_offset_', False, 0), 524: ('sound_callback_return_offset_', False, 0), 531: ('sound_callback_return_offset_', False, 0), 548: ('_frame_state_17160f', False, 0), 555: ('_sound_slots', False, 0), 595: ('_frame_state_17160f', False, 0), 602: ('_sound_slots', False, 0), 610: ('_frame_state_17160f', False, 0), 617: ('_sound_slots', False, 0), 625: ('_frame_state_17160f', False, 0), 632: ('_sound_slots', False, 0), 646: ('_frame_state_17160f', False, 0), 653: ('_sound_slots', False, 0), 663: ('_audio_driver', False, 0), 668: ('queue_audio_sample_', True, 0), 675: ('_frame_state_17160f', False, 0), 682: ('_sound_slots', False, 0), 689: ('_frame_state_17160f', False, 0), 696: ('_sound_slots', False, 0), 708: ('_frame_state_17160f', False, 0), 715: ('_sound_slots', False, 0), 726: ('_frame_state_17160f', False, 0), 733: ('_sound_slots', False, 0), 749: ('_frame_state_17160f', False, 0)}
-LEAF_CONTEXT_RECORDS['playback_complete_context_'] = json.loads((Path(__file__).parent/'data/sound-frame-context-guard.json').read_text(encoding='utf-8'))
-LEAF_SECTION_BRANCHES['playback_complete_context_'] = (760, 755, {30: (b'\xe9', 753, 748), 83: (b'\xe9', 753, 748)})
-FUNCTION_ADDRESSES['playback_complete_context_'] = 0x34f79
-LEAVES['sound_frame_limit_'] = (0x5a5ac, 6)
-LEAF_CODE_SLICES['sound_frame_limit_'] = ('playback_sound_limit_', 0, 6, 15)
-LEAF_CONTEXT_SHA256['playback_sound_limit_'] = '45741204fb099dbfba6257d1a5a40d5c04376f4f1f2ab84873dc17a830023908'
-LEAF_CONTEXT_FIXUPS['playback_sound_limit_'] = {}
-LEAF_CONTEXT_RECORDS['playback_sound_limit_'] = {'flat_groups': [2], 'fixups': []}
-DATA_OFFSETS.update({'_audio_enabled': 0x171602, '_frame_state_12cd4': 0x12cd4, '_frame_state_12cd8': 0x12cd8, '_invalid_sound_number': 0x936, '_error_buffer': 0x67e3c})
 
 # Complete compiler context and relocation records for the encounter spawn splice.
 ENCOUNTER_SPAWN_LAYOUT = json.loads((Path(__file__).parent/'data/encounter-spawn-layout.json').read_text(encoding='utf-8'))

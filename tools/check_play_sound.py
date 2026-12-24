@@ -1,5 +1,5 @@
 """Independent bounded play_sound oracle; behavior PASS is never exact acceptance.
-Reads existing objects only. All addresses below are frozen original-ASM aliases.
+Compare the original and the complete Watcom public against an independent model.
 """
 import argparse
 import hashlib
@@ -286,12 +286,87 @@ def exercise_archive_full_guard(body):
     assert not difference, 'archive full-slot direct guard: '+str(difference)
     return observed
 
+def check_initializers(obj):
+    """Check both embedded arrays and both local address operands."""
+    from check_ripple_stack import mutate_public_byte
+    from compare_watcom_markers import decode
+    from verify_c_leaf import parsed_leaf_object, PRESENTATION_ARRAY_BYTES
+
+    _, publics, _, _, fixups = parsed_leaf_object(obj)
+    segment, offset, _ = next(row for row in publics if row[2] == 'dispatch_poll_')
+    local = [field.offset for field in fixups
+             if field.segment == segment and field.target == (0, segment)]
+    assert len(local) == 2
+    decode(obj, 'dispatch_poll_', marked=False)
+    for site in [0, PRESENTATION_ARRAY_BYTES, *local]:
+        changed = mutate_public_byte(obj, 'dispatch_poll_', site - offset)
+        try:
+            decode(changed, 'dispatch_poll_', marked=False)
+        except ValueError as exc:
+            if 'presentation initializer' not in str(exc):
+                raise
+        else:
+            raise AssertionError('Missed changed slide data or local pointer')
+
+
+def production_playback(exe, build, ref, report):
+    from check_ripple_control import rename_external
+    from check_ripple_stack import mutate_public_byte
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+    from verify_c_suite import verify_compiler_groups
+
+    verify_compiler_groups(exe, build, {'presgrp'})
+    obj = (build / 'presgrp.obj').read_bytes()
+    check_initializers(obj)
+
+    def exact(blob):
+        return bind_bodies(exe, blob, 'play_sound_', ENTRY, SIZE, DATA_OFFSETS,
+                           FUNCTION_ADDRESSES, data_base=DS)
+
+    original, candidate, fields = exact(obj)
+    assert original == candidate == ref and fields == 57
+    assert exercise_archive_full_guard(candidate) == exercise_archive_full_guard(ref)
+
+    # Check corruptions of the intact public, including the former slice boundaries.
+    controls = []
+    for label, offset in [('prologue', 0), ('limit', 51), ('slot_search', 87),
+                          ('cache', 180), ('archive', 258), ('description', 376),
+                          ('position', 445), ('options', 511), ('queue', 591),
+                          ('queue_order', 652), ('return_jump', 741), ('return', SIZE-1)]:
+        changed = mutate_public_byte(obj, 'play_sound_', offset)
+        try:
+            exact(changed)
+        except ValueError as exc:
+            if 'play_sound_' not in str(exc):
+                raise
+        else:
+            raise AssertionError('Missed playback mutation in ' + label)
+        controls.append(label)
+    for name in (b'sound_sample_done_', b'sound_callback_return_', b'_sound_slots',
+                 b'_playback_descriptors', b'_sound_index_entries', b'queue_audio_sample_'):
+        changed = rename_external(obj, name, name[:-1] + b'X')
+        try:
+            exact(changed)
+        except ValueError as exc:
+            if name[:-1].decode('ascii') not in str(exc):
+                raise
+        else:
+            raise AssertionError('Missed changed playback external ' + name.decode('ascii'))
+        controls.append(name.decode('ascii'))
+    report.update(mode='compiler-C-and-behavior', exact_verified=True, routine_bytes=SIZE,
+                  initializer_controls=4,
+                  restored_c_bytes=SIZE, retained_asm_bytes=0, routine_le_fixups=fields,
+                  reconstructed_raw_sha256=sha(exe[RAW:RAW+SIZE]), public='play_sound_',
+                  direct_archive_full_guard_cases_passed=1, object_controls=controls)
+    return candidate
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--exe', type=Path, required=True)
     group = p.add_mutually_exclusive_group()
     group.add_argument('--object',type=Path,help='existing candidate OMF; research behavior only')
-    group.add_argument('--build',type=Path,help='production build containing all registered sound C objects, including sndframe and sndlimit')
+    group.add_argument('--build',type=Path,help='production build containing the complete presgrp.obj')
     p.add_argument('--symbol',default='play_sound_')
     p.add_argument('--output',type=Path,help='optional report; omitted means no files written')
     a = p.parse_args()
@@ -307,436 +382,34 @@ def main():
                     'pan_volume_queue':'EAX/EDX args; EAX/EDX clobbered; ECX retained'},
                   model_scope='60 bounded cases; 0..163 plus backed -1 ID; formatting, memset, seek/read, pan/volume and queue are stubbed; no asset or live driver verification')
     try:
-        observations = []
-        # Validate the independent state/trace model against original before binding candidate.
-        for c in cases():
-            observed = exercise(ref,c)
-            difference = first_difference(expected_behavior(c),observed)
-            assert not difference, f"original {c['name']}: {difference}"
-            observations.append(observed)
-        report['original_model_cases_passed'] = len(observations)
-        candidate = None
-        if a.build:
-            from verify_c_leaf import bind_leaf_details, verify_leaf_relocations, DATA_OFFSETS, CODE_OFFSETS, FUNCTION_ADDRESSES
-            from check_ripple_stack import mutate_public_byte
-            from check_ripple_control import rename_external
-            pointers = read_le_fixups(exe)['pointers']
-
-            def checked_phase(obj, symbol, address, size, *, data_offsets=DATA_OFFSETS, code_offsets=CODE_OFFSETS,
-                              functions=FUNCTION_ADDRESSES):
-                code_refs = {}
-                part, bindings = bind_leaf_details(obj, symbol, data_offsets, address=address,
-                    functions=functions, absolute_code=code_offsets, code_bindings=code_refs)
-                assert len(part) == size, 'Sound selected extent differs'
-                assert part == exe[address+0x25600:address+0x25600+size], 'Sound selected bytes differ'
-                verify_leaf_relocations(part, bindings, pointers, address, code_bindings=code_refs)
-                return part
-
-            obj = (a.build/'sndopts.obj').read_bytes()
-            kwargs = dict(address=0x35178, functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings={})
-            phase = checked_phase(obj, 'sound_playback_options_', 0x35178, 80)
-            for bad, expected_error in ((mutate_public_byte(obj, 'playback_options_', 80), 'private context digest'),
-                        (rename_external(obj, b'sound_sample_done_offset_', b'sound_sample_done_offseu_'), 'context fixup target/form/addend')):
-                try:
-                    bind_leaf_details(bad, 'sound_playback_options_', DATA_OFFSETS, **(kwargs | {'code_bindings': {}}))
-                except ValueError as error:
-                    assert expected_error in str(error), str(error)
-                else:
-                    raise AssertionError('Sound private context mutation escaped')
-            description_obj = (a.build/'snddesc.obj').read_bytes()
-            description = checked_phase(description_obj, 'sound_playback_description_', 0x350f1, 69)
-            try:
-                bind_leaf_details(mutate_public_byte(description_obj, 'playback_description_', 69),
-                    'sound_playback_description_', DATA_OFFSETS, address=0x350f1, absolute_code=CODE_OFFSETS, code_bindings={})
-            except ValueError as error:
-                assert 'private context digest' in str(error), str(error)
-            else:
-                raise AssertionError('Descriptor private cleanup mutation escaped')
-            position_obj = (a.build/'sndpos.obj').read_bytes()
-            position = checked_phase(position_obj, 'sound_playback_position_', 0x35136, 66)
-            for bad, expected_error in ((mutate_public_byte(position_obj, 'playback_position_', 73), 'context digest'),
-                (rename_external(position_obj, b'sound_sample_done_offset_', b'sound_sample_done_offseu_'), 'context fixup target/form/addend')):
-                try:
-                    bind_leaf_details(bad, 'sound_playback_position_', DATA_OFFSETS, address=0x35136,
-                        functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings={})
-                except ValueError as error:
-                    assert expected_error in str(error), str(error)
-                else:
-                    raise AssertionError('Unlinked positioning continuation mutation escaped')
-            archive_obj = (a.build/'sndarch.obj').read_bytes()
-            archive = checked_phase(archive_obj, 'sound_playback_archive_', 0x3507b, 118)
-            archive_controls = []
-            for offset,mask in ((0,1),(11,1),(97,1),(121,1),(124,1),(10,0xe7),(96,0xe7)):
-                try:
-                    checked_phase(mutate_public_byte(archive_obj,'playback_archive_',offset,mask=mask),
-                        'sound_playback_archive_', 0x3507b, 118)
-                except ValueError as error:
-                    assert 'context digest' in str(error), str(error)
-                else:
-                    raise AssertionError('Archive private context mutation escaped')
-                archive_controls.append('byte_'+str(offset))
-            try:
-                checked_phase(rename_external(archive_obj, b'playback_archive_failure_', b'playback_archive_failurf_'),
-                    'sound_playback_archive_', 0x3507b, 118)
-            except ValueError as error:
-                assert 'context fixup records' in str(error), str(error)
-            else:
-                raise AssertionError('Archive failure continuation mutation escaped')
-            archive_controls.append('failure_target_name')
-            from dataclasses import replace
-            from check_encounter_actor import rewrite_fixup
-            unchanged,changed = rewrite_fixup(archive_obj,lambda f:False,lambda f:f)
-            assert not changed
-            assert checked_phase(unchanged,'sound_playback_archive_',0x3507b,118) == archive
-            for name,change in (
-                    ('frame',lambda f:replace(f,frame=(1,1))),
-                    ('unknown_group',lambda f:replace(f,frame=(1,127))),
-                    ('target',lambda f:replace(f,target=(2,1))),
-                    ('displacement',lambda f:replace(f,displacement=1))):
-                bad,changed = rewrite_fixup(archive_obj,lambda f:f.offset==12,change)
-                assert changed
-                try:
-                    checked_phase(bad,'sound_playback_archive_',0x3507b,118)
-                except ValueError as error:
-                    assert 'context fixup records' in str(error), str(error)
-                else:
-                    raise AssertionError('Archive fixup '+name+' mutation escaped')
-                archive_controls.append(name)
-            import verify_c_leaf as leaf
-            archive_digest = leaf.LEAF_CONTEXT_SHA256.pop('playback_archive_')
-            try:
-                try:
-                    checked_phase(mutate_public_byte(archive_obj,'playback_archive_',12),
-                        'sound_playback_archive_', 0x3507b, 118)
-                except ValueError as error:
-                    assert 'context fixup target/form/addend' in str(error), str(error)
-                else:
-                    raise AssertionError('Archive relative jump addend mutation escaped')
-            finally:
-                leaf.LEAF_CONTEXT_SHA256['playback_archive_'] = archive_digest
-            archive_controls.append('jump_addend')
-            cache_obj = (a.build/'sndcache.obj').read_bytes()
-            cache = checked_phase(cache_obj,'sound_playback_cache_',0x3502d,78)
-            cache_controls = []
-            def reject_cache(blob,message):
-                try:
-                    checked_phase(blob,'sound_playback_cache_',0x3502d,78)
-                except ValueError as error:
-                    assert message in str(error), str(error)
-                else:
-                    raise AssertionError('Cache context mutation escaped')
-            for offset,mask in ((78,1),(23,1),(24,1),(76,1),(77,1),(10,1),(9,0xe7),(55,1)):
-                reject_cache(mutate_public_byte(cache_obj,'playback_cache_lookup_',offset,mask=mask),'context digest')
-                cache_controls.append('byte_'+str(offset))
-            reject_cache(rename_external(cache_obj,b'playback_cached_sample_',b'playback_cached_samplf_'),'context fixup records')
-            cache_controls.append('hit_target_name')
-            unchanged,changed = rewrite_fixup(cache_obj,lambda f:False,lambda f:f)
-            assert not changed
-            assert checked_phase(unchanged,'sound_playback_cache_',0x3502d,78) == cache
-            for name,change in (
-                    ('frame',lambda f:replace(f,frame=(1,1))),
-                    ('unknown_group',lambda f:replace(f,frame=(1,127))),
-                    ('target',lambda f:replace(f,target=(2,1))),
-                    ('displacement',lambda f:replace(f,displacement=1))):
-                bad,changed = rewrite_fixup(cache_obj,lambda f:f.offset==11,change)
-                assert changed
-                reject_cache(bad,'context fixup records')
-                cache_controls.append(name)
-            cache_digest = leaf.LEAF_CONTEXT_SHA256.pop('playback_cache_lookup_')
-            try:
-                reject_cache(mutate_public_byte(cache_obj,'playback_cache_lookup_',11),'context fixup target/form/addend')
-            finally:
-                leaf.LEAF_CONTEXT_SHA256['playback_cache_lookup_'] = cache_digest
-            cache_controls.append('failure_jump_addend')
-            scan_obj = (a.build/'sndscan.obj').read_bytes()
-            scan = checked_phase(scan_obj,'sound_playback_slots_',0x34fd0,93)
-            scan_controls = []
-            def reject_scan(blob,message,**kwargs):
-                try:
-                    checked_phase(blob,'sound_playback_slots_',0x34fd0,93,**kwargs)
-                except (ValueError,AssertionError) as error:
-                    assert message in str(error), str(error)
-                else:
-                    raise AssertionError('Slot scan context mutation escaped')
-            for offset,mask in ((93,1),(103,1),(108,1),(56,1),(71,0xe7),(72,1),(62,1),(91,1),(92,1)):
-                reject_scan(mutate_public_byte(scan_obj,'playback_slot_scan_',offset,mask=mask),'context digest')
-                scan_controls.append('byte_'+str(offset))
-            reject_scan(rename_external(scan_obj,b'memset_',b'memseu_'),'context fixup records')
-            scan_controls.append('clear_target_name')
-            unchanged,changed = rewrite_fixup(scan_obj,lambda f:False,lambda f:f)
-            assert not changed
-            assert checked_phase(unchanged,'sound_playback_slots_',0x34fd0,93) == scan
-            for name,change in (
-                    ('frame',lambda f:replace(f,frame=(1,1))),
-                    ('unknown_group',lambda f:replace(f,frame=(1,127))),
-                    ('target',lambda f:replace(f,target=(2,1))),
-                    ('displacement',lambda f:replace(f,displacement=1))):
-                bad,changed = rewrite_fixup(scan_obj,lambda f:f.offset==104,change)
-                assert changed
-                reject_scan(bad,'context fixup records')
-                scan_controls.append('excluded_'+name)
-            scan_digest = leaf.LEAF_CONTEXT_SHA256.pop('playback_slot_scan_')
-            try:
-                for offset in (57,95,104):
-                    reject_scan(mutate_public_byte(scan_obj,'playback_slot_scan_',offset),'context fixup target/form/addend')
-                    scan_controls.append('addend_'+str(offset))
-            finally:
-                leaf.LEAF_CONTEXT_SHA256['playback_slot_scan_'] = scan_digest
-            selected = leaf.LEAF_CODE_SLICES['sound_playback_slots_']
-            try:
-                for end in (108,109):
-                    leaf.LEAF_CODE_SLICES['sound_playback_slots_'] = (selected[0],0,end,109)
-                    reject_scan(scan_obj,'Sound selected extent differs')
-                    scan_controls.append('extent_'+str(end))
-            finally:
-                leaf.LEAF_CODE_SLICES['sound_playback_slots_'] = selected
-            for name in ('memset_','playback_archive_failure_'):
-                wrong = dict(FUNCTION_ADDRESSES)
-                wrong[name] += 1
-                reject_scan(scan_obj,'Sound selected bytes differ',functions=wrong)
-                scan_controls.append('binding_'+name)
-            full_refs = {}
-            full,bindings = bind_leaf_details(scan_obj,'playback_slot_scan_',DATA_OFFSETS,address=0x34fd0,
-                functions=FUNCTION_ADDRESSES,absolute_code=CODE_OFFSETS,code_bindings=full_refs)
-            assert not full_refs and full[:93] == scan and full[93:108] == cache[:15] and full[108:] == b'\xc3'
-            verify_leaf_relocations(full[93:108],{off-93:value for off,value in bindings.items() if 93<=off<108},
-                pointers,0x3502d,code_bindings={})
-            frame_obj = (a.build/'sndframe.obj').read_bytes()
-            limit_obj = (a.build/'sndlimit.obj').read_bytes()
-            frame_specs = {'prologue':(ENTRY,8),'guard':(ENTRY+8,43),'invalid':(ENTRY+57,30),
-                'return_jump':(0x3525e,2),'epilogue':(0x35265,7)}
-            frame_parts = {role:checked_phase(frame_obj,'sound_frame_'+role+'_',address,size)
-                for role,(address,size) in frame_specs.items()}
-            limit = checked_phase(limit_obj,'sound_frame_limit_',ENTRY+51,6)
-            prefix = frame_parts['prologue']+frame_parts['guard']+limit+frame_parts['invalid']
-            assert len(prefix)==87
-            frame_controls = []
-            def reject_frame(blob,message,role='prologue',**kwargs):
-                address,size = frame_specs[role]
-                try:
-                    checked_phase(blob,'sound_frame_'+role+'_',address,size,**kwargs)
-                except (ValueError,AssertionError) as error:
-                    assert message in str(error),str(error)
-                else:
-                    raise AssertionError('Playback frame context mutation escaped')
-            for offset in (0,5,8,53,88,748,755,759,30,83):
-                reject_frame(mutate_public_byte(frame_obj,'playback_complete_context_',offset),'context digest')
-                frame_controls.append('frame_byte_'+str(offset))
-            for offset in (2,7,10,14):
-                try:
-                    checked_phase(mutate_public_byte(limit_obj,'playback_sound_limit_',offset),
-                        'sound_frame_limit_',ENTRY+51,6)
-                except ValueError as error:
-                    assert 'context digest' in str(error),str(error)
-                else:
-                    raise AssertionError('Private signed predicate mutation escaped')
-                frame_controls.append('predicate_byte_'+str(offset))
-            unchanged,changed = rewrite_fixup(frame_obj,lambda f:False,lambda f:f)
-            assert not changed
-            assert checked_phase(unchanged,'sound_frame_guard_',ENTRY+8,43)==frame_parts['guard']
-            for name,change in (
-                    ('frame',lambda f:replace(f,frame=(1,1))),
-                    ('unknown_group',lambda f:replace(f,frame=(1,127))),
-                    ('target',lambda f:replace(f,target=(2,1))),
-                    ('displacement',lambda f:replace(f,displacement=1))):
-                bad,changed = rewrite_fixup(frame_obj,lambda f:f.offset==517,change)
-                assert changed
-                reject_frame(bad,'context fixup records')
-                frame_controls.append('private_callback_'+name)
-            reject_frame(rename_external(frame_obj,b'sound_sample_done_offset_',b'sound_sample_done_offseu_'),
-                'context fixup records')
-            frame_controls.append('private_callback_name')
-            digest = leaf.LEAF_CONTEXT_SHA256.pop('playback_complete_context_')
-            try:
-                for offset in (71,517):
-                    reject_frame(mutate_public_byte(frame_obj,'playback_complete_context_',offset),
-                        'context fixup target/form/addend')
-                    frame_controls.append('frame_addend_'+str(offset))
-                for offset in (31,84):
-                    reject_frame(mutate_public_byte(frame_obj,'playback_complete_context_',offset),
-                        'Section branch compiler target differs')
-                    frame_controls.append('private_epilogue_target_'+str(offset))
-            finally:
-                leaf.LEAF_CONTEXT_SHA256['playback_complete_context_'] = digest
-            branch_spec = leaf.LEAF_SECTION_BRANCHES['playback_complete_context_']
-            try:
-                branches = dict(branch_spec[2]);branches[30]=(b'\xe9',753,749)
-                leaf.LEAF_SECTION_BRANCHES['playback_complete_context_'] = (760,755,branches)
-                reject_frame(frame_obj,'Sound selected bytes differ',role='guard')
-                frame_controls.append('placed_epilogue_target')
-            finally:
-                leaf.LEAF_SECTION_BRANCHES['playback_complete_context_'] = branch_spec
-            selected = leaf.LEAF_CODE_SLICES['sound_frame_prologue_']
-            try:
-                leaf.LEAF_CODE_SLICES['sound_frame_prologue_'] = (selected[0],0,10,760)
-                reject_frame(frame_obj,'Sound selected extent differs')
-                frame_controls.append('prologue_extent')
-            finally:
-                leaf.LEAF_CODE_SLICES['sound_frame_prologue_'] = selected
-            def complete_frame(data_offsets=DATA_OFFSETS,code_offsets=CODE_OFFSETS):
-                code_refs = {}
-                code,refs = bind_leaf_details(frame_obj,'playback_complete_context_',data_offsets,address=ENTRY,
-                    functions=FUNCTION_ADDRESSES,absolute_code=code_offsets,code_bindings=code_refs)
-                assert code_refs=={517:0x24c36,524:0x24c35,531:0x24c35}, 'Complete playback CODE bindings differ'
-                return code,refs,code_refs
-            frame_full,frame_refs,frame_code_refs = complete_frame()
-            assert frame_full[:10]==bytes.fromhex('56575583ec0889c789f8')
-            assert frame_full[53:58]==bytes.fromhex('3da3000000') and frame_full[58]==0x7e
-            assert frame_full[746:748]==b'\xeb\x05' and frame_full[753:]==frame_parts['epilogue']
-            wrong_data,wrong_code = dict(DATA_OFFSETS),dict(CODE_OFFSETS)
-            wrong_data['sound_sample_done_offset_']=wrong_code.pop('sound_sample_done_offset_')
-            try:
-                complete_frame(wrong_data,wrong_code)
-            except AssertionError as error:
-                assert 'Complete playback CODE bindings differ' in str(error),str(error)
-            else:
-                raise AssertionError('Private playback CODE-to-DATA mutation escaped')
-            full_candidate = bytearray(frame_full)
-            for offset,value in frame_refs.items():
-                full_candidate[offset:offset+4]=pack('<I',value+(0x10000 if offset in frame_code_refs else 0x80000))
-            full_candidate = bytes(full_candidate)
-            predicate,refs = bind_leaf_details(limit_obj,'playback_sound_limit_',{},address=0x20000,code_bindings={})
-            assert not refs and len(predicate)==15
-            predicate_cases = 0
-            for number in (-2147483648,-1,0,162,163,164,2147483647):
-                for poison in (0,0xffffffff,0x7fff0000):
-                    contract=Contract(0x20000,STOP,STACK,4,preserved=('ebx','ecx','edx','esi','edi','ebp'),results=('eax',))
-                    m=Machine(contract,predicate)
-                    observed=m.run(dict(eax=poison,edi=u32(number),ebx=0xbad00001,ecx=0xbad00002,
-                        edx=0xbad00003,esi=0xbad00004,ebp=0xbad00005))
-                    assert observed.registers['eax']==int(number>163)
-                    predicate_cases+=1
-            report['private_predicate_cases_passed']=predicate_cases
-            # Preserve raw operands while changing their LE object class. These
-            # must fail typed binding checks before reference-loaded replay.
-            for control_obj, symbol, address, size, name, was_code in (
-                    (obj, 'sound_playback_options_', 0x35178, 80, 'sound_sample_done_offset_', True),
-                    (description_obj, 'sound_playback_description_', 0x350f1, 69, '_frame_state_16fb18', False),
-                    (archive_obj, 'sound_playback_archive_', 0x3507b, 118, '_frame_state_16fdac', False),
-                    (cache_obj, 'sound_playback_cache_', 0x3502d, 78, '_frame_state_17160b', False),
-                    (scan_obj, 'sound_playback_slots_', 0x34fd0, 93, '_frame_state_1705dc', False),
-                    (frame_obj, 'sound_frame_guard_', ENTRY+8, 43, '_audio_enabled', False)):
-                data_offsets, code_offsets = dict(DATA_OFFSETS), dict(CODE_OFFSETS)
-                source, destination = (code_offsets, data_offsets) if was_code else (data_offsets, code_offsets)
-                destination[name] = source.pop(name)
-                try:
-                    checked_phase(control_obj, symbol, address, size,
-                        data_offsets=data_offsets, code_offsets=code_offsets)
-                except ValueError as error:
-                    assert 'Original LE relocation sites or targets differ' in str(error), str(error)
-                else:
-                    raise AssertionError('Sound relocation class mutation escaped')
-            report['relocation_class_controls_rejected'] = 7
-            queue_obj = (a.build/'sndqueue.obj').read_bytes()
-            queue_parts = []
-            for role, address, size in (('metadata',0x351c8,61),('y',0x35205,3),
-                                        ('descriptor',0x35208,2),('compare',0x3520a,43)):
-                code_refs = {}
-                part, bindings = bind_leaf_details(queue_obj, 'sound_queue_'+role+'_', DATA_OFFSETS,
-                    address=address, functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings=code_refs)
-                assert not code_refs, 'Queue phase LE fields must all be DATA'
-                assert len(part) == size and part == exe[address+0x25600:address+0x25600+size]
-                verify_leaf_relocations(part, bindings, pointers, address, code_bindings=code_refs)
-                queue_parts.append(part)
-            queue = b''.join(queue_parts)
-            for offset in (61,63,150,154,158):
-                try:
-                    bind_leaf_details(mutate_public_byte(queue_obj,'playback_queue_',offset),
-                        'sound_queue_metadata_', DATA_OFFSETS, address=0x351c8,
-                        functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings={})
-                except ValueError as error:
-                    assert 'context digest' in str(error), str(error)
-                else:
-                    raise AssertionError('Queue private context mutation escaped')
-            import verify_c_leaf as leaf
-            digest = leaf.LEAF_CONTEXT_SHA256.pop('playback_queue_')
-            try:
-                try:
-                    bind_leaf_details(mutate_public_byte(queue_obj,'playback_queue_',154),
-                        'sound_queue_metadata_', DATA_OFFSETS, address=0x351c8,
-                        functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings={})
-                except ValueError as error:
-                    assert 'context fixup target/form/addend' in str(error), str(error)
-                else:
-                    raise AssertionError('Off-slice queue addend mutation escaped')
-                try:
-                    bind_leaf_details(mutate_public_byte(queue_obj,'playback_queue_',110),
-                        'sound_queue_metadata_', DATA_OFFSETS, address=0x351c8,
-                        functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS, code_bindings={})
-                except ValueError as error:
-                    assert 'Section branch compiler target differs' in str(error), str(error)
-                else:
-                    raise AssertionError('Off-slice queue branch mutation escaped')
-            finally:
-                leaf.LEAF_CONTEXT_SHA256['playback_queue_'] = digest
-            queue_results=[]
-            for role,address,size in (('cleanup',0x35235,41),('success',0x35260,5)):
-                code_refs={}
-                part,bindings=bind_leaf_details(queue_obj,'sound_queue_'+role+'_',DATA_OFFSETS,
-                    address=address,functions=FUNCTION_ADDRESSES,absolute_code=CODE_OFFSETS,code_bindings=code_refs)
-                assert not code_refs and len(part)==size
-                assert part==exe[address+0x25600:address+0x25600+size]
-                verify_leaf_relocations(part,bindings,pointers,address,code_bindings=code_refs)
-                queue_results.append(part)
-            assert frame_full[748:753]==queue_results[1]
-            verify_leaf_relocations(frame_full[748:753],{off-748:value for off,value in frame_refs.items() if 748<=off<753},
-                pointers,0x35260,code_bindings={})
-            ending=queue_results[0]+frame_parts['return_jump']+queue_results[1]+frame_parts['epilogue']
-            assembled = prefix + scan + cache + archive + description + position + phase + queue + ending
-            natural = prefix + scan + cache + archive + description + position + phase + b''.join(queue_parts[i] for i in (0,2,1,3)) + ending
-            report.update(restored_c_bytes=755, retained_asm_bytes=0,
-                context_mutations_rejected=12+len(archive_controls)+len(cache_controls)+len(scan_controls)+len(frame_controls),
-                archive_context_controls=archive_controls,cache_context_controls=cache_controls,scan_context_controls=scan_controls,
-                frame_context_controls=frame_controls,private_complete_context_cases_passed=0,
-                swap_scope='mapped writable slot and normal completion; placed order matches original even at fault/interrupt boundaries')
-            assert len(assembled) == SIZE, 'reconstructed routine must be 755 bytes'
-            assert assembled == exe[RAW:RAW+SIZE], 'reconstructed routine differs from pinned original'
-            refs = pointer_range(read_le_fixups(exe)['pointers'],ENTRY,SIZE)
-            assert len(refs) == 57, 'reconstructed routine requires 57 LE sites'
-            candidate = bytearray(assembled)
-            for off,target in refs.items():
-                assert off+4 <= SIZE, 'partial LE operand at assembly boundary'
-                candidate[off:off+4] = pack('<I',target)
-            candidate = bytes(candidate)
-            assert exercise_archive_full_guard(candidate) == exercise_archive_full_guard(ref)
-            report['direct_archive_full_guard_cases_passed'] = 1
-            natural_loaded = bytearray(natural)
-            for off, target in refs.items():
-                natural_loaded[off:off+4] = pack('<I',target)
-            natural_candidate = bytes(natural_loaded)
-            report['natural_queue_cases_passed'] = 0
-            assert candidate == ref
-            report.update(mode='compiler-C-and-behavior',exact_verified=True,
-                          reconstructed_raw_sha256=sha(assembled),routine_bytes=SIZE,routine_le_fixups=57)
+        candidate = production_playback(exe, a.build, ref, report) if a.build else None
         if a.object:
-            from verify_c_leaf import CODE_OFFSETS
+            from verify_c_leaf import CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES
             saved = dict(CODE_OFFSETS)
             try:
                 CODE_OFFSETS.update(CALLBACKS)
                 rebound,candidate,fixups = bind_bodies(exe,a.object.read_bytes(),a.symbol,ENTRY,SIZE,
-                    {'_'+name:off for name,off in A.items()},F,data_base=DS,behavior_only=True)
+                    DATA_OFFSETS | {'_'+name:off for name,off in A.items()},
+                    FUNCTION_ADDRESSES | F, data_base=DS, behavior_only=True)
             finally:
                 CODE_OFFSETS.clear()
                 CODE_OFFSETS.update(saved)
             assert rebound == ref
             report.update(candidate_object_sha256=sha(a.object.read_bytes()),candidate_bytes=len(candidate),
                           candidate_body_sha256=sha(candidate),candidate_absolute_fixups=fixups)
-        for c, observed in zip(cases(),observations):
+        # Compare one case at a time. Each complete data image is 3.375 MiB.
+        report['original_model_cases_passed'] = 0
+        for c in cases():
+            observed = exercise(ref, c)
+            difference = first_difference(expected_behavior(c), observed)
+            assert not difference, f"original {c['name']}: {difference}"
+            report['original_model_cases_passed'] += 1
             actual = exercise(candidate,c) if candidate is not None else observed
             difference = first_difference(observed,actual)
             report['cases'].append(dict(name=c['name'],status='FAIL' if difference else 'PASS',
                 calls=len(observed.calls),reference_ds_sha256=sha(observed.memory['DS']),
                 candidate_ds_sha256=sha(actual.memory['DS']),trace_sha256=sha(repr(observed.calls).encode())))
             assert not difference, f"candidate {c['name']}: {difference}"
-            if a.build:
-                natural_result = exercise(natural_candidate,c)
-                difference = first_difference(observed,natural_result)
-                assert not difference, f"natural queue {c['name']}: {difference}"
-                report['natural_queue_cases_passed'] += 1
-                full_result = exercise(full_candidate,c)
-                difference = first_difference(observed,full_result)
-                assert not difference, f"private complete context {c['name']}: {difference}"
-                report['private_complete_context_cases_passed'] += 1
         wrong = bytearray(ref)
         pos = wrong.index(pack('<I',0x7fff7fff))
         wrong[pos:pos+4] = pack('<I',0x7ffe7ffe)

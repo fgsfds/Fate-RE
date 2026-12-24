@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 9292,
-  "unique_code_bytes": 393551,
+  "routines": 9276,
+  "unique_code_bytes": 393611,
   "le_pointers": 22076,
   "non_routine_code_spans": [
     {
@@ -612,6 +612,30 @@
       "raw_offset": "0x4350e",
       "loaded_address": "0x1df0e",
       "bytes": 32,
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-generated slide durations table",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
+      "object_code_segment": 1,
+      "object_code_offset": 0,
+      "sha256": "980323afc15bedbacdc7551297893c6e15aebadb05ee6bdb25c57036c9096d93",
+      "raw_offset": "0x59dbb",
+      "loaded_address": "0x347bb",
+      "bytes": 30,
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-generated slide pictures table",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
+      "object_code_segment": 1,
+      "object_code_offset": 30,
+      "sha256": "ba1e5137abbbd70eb4e919bdc3156ba3d09dc6615807fddddc6d9470f3ec66f6",
+      "raw_offset": "0x59dd9",
+      "loaded_address": "0x347d9",
+      "bytes": 30,
       "le_pointers": 0
     }
   ],
@@ -28501,8 +28525,8 @@
     },
     {
       "symbol": "advance_timer_clock_",
-      "object": "devices.obj",
-      "object_sha256": "ecbc18d2e5d19145fade9d22ecf39116715e4f9ffc192844225a9bfbced7a235",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "bb99e77bad585dc15180e1ab7f645ba1a9b9b40eaea6351d9fe9a2bed8b7dade",
       "raw_offset": "0x59df7",
       "loaded_address": "0x347f7",
@@ -28511,8 +28535,8 @@
     },
     {
       "symbol": "initialize_game_timer_",
-      "object": "gametime.obj",
-      "object_sha256": "556e9dbcd5a105311cb76c13aeafd7b0f872b2753f3828e0bb5d28b1053bcb0e",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "20404945ab3decaaea61d3dcf659f26a662cdbb31561321f453b1841f23f19ad",
       "raw_offset": "0x59e11",
       "loaded_address": "0x34811",
@@ -28521,8 +28545,8 @@
     },
     {
       "symbol": "shutdown_game_timer_",
-      "object": "gametime.obj",
-      "object_sha256": "556e9dbcd5a105311cb76c13aeafd7b0f872b2753f3828e0bb5d28b1053bcb0e",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "7842dc16d58d16b73be6485bd68eb68f141cbbb316ab473112827874387c492e",
       "raw_offset": "0x59e60",
       "loaded_address": "0x34860",
@@ -28531,8 +28555,8 @@
     },
     {
       "symbol": "read_audio_configuration_",
-      "object": "audiocfg.obj",
-      "object_sha256": "c9f91a96a3344aae37c9267eccafc6ebf6125bd66ef981aac75a7d73452bfce2",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "8fc3b8c715996bf8a8be3aff6765a62eea4d0581ea94ac01eaeb041858bd8f12",
       "raw_offset": "0x59e8d",
       "loaded_address": "0x3488d",
@@ -28541,8 +28565,8 @@
     },
     {
       "symbol": "load_sound_archive_",
-      "object": "sndindex.obj",
-      "object_sha256": "abc4cc6a6f238572e089b1f8cd025c334c30be290011350729a0026c5c8690d6",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "6fea4601e0c42329fc94d5f258679eed9aadf590fbb0edfdb272236c77a8f7d6",
       "raw_offset": "0x59f56",
       "loaded_address": "0x34956",
@@ -28551,8 +28575,8 @@
     },
     {
       "symbol": "initialize_game_audio_",
-      "object": "audinit.obj",
-      "object_sha256": "635847cee68d3e2e272df701f3f47655808bf96516b1f82e12c26d9e53a71e8e",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "955993f3a6f1536e6486c9677cc60b5c06892b3f9e10c8167a97a218fc89d14a",
       "raw_offset": "0x5a05a",
       "loaded_address": "0x34a5a",
@@ -28561,8 +28585,8 @@
     },
     {
       "symbol": "initialize_sound_slots_",
-      "object": "sndinit.obj",
-      "object_sha256": "27018af9ee7410391e74d9e3a0e192f907d1e30345bf4420fbce3a89b314662a",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "849ad8401852f0b76928be159dd212351b720d31ef9b66568c3ab52016865327",
       "raw_offset": "0x5a113",
       "loaded_address": "0x34b13",
@@ -28571,18 +28595,28 @@
     },
     {
       "symbol": "shutdown_game_audio_",
-      "object": "audshut.obj",
-      "object_sha256": "dee6ef067d66fdbd2dc807933d4b319b974049d35dc12bb07973864d54c457f7",
-      "sha256": "ca782bcd8d9cc39d40c55d96f0944fcc43b3456fba1ba7adb53a4028fca38e59",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
+      "sha256": "8329e996937707545160d8f7fc6e0a7e41cf48a635032d52b24d108667f7eb21",
       "raw_offset": "0x5a1f6",
       "loaded_address": "0x34bf6",
-      "bytes": 64,
+      "bytes": 63,
       "le_pointers": 4
     },
     {
+      "symbol": "sound_callback_return_",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "raw_offset": "0x5a235",
+      "loaded_address": "0x34c35",
+      "bytes": 1,
+      "le_pointers": 0
+    },
+    {
       "symbol": "sound_sample_done_",
-      "object": "audshut.obj",
-      "object_sha256": "dee6ef067d66fdbd2dc807933d4b319b974049d35dc12bb07973864d54c457f7",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "4e38fb99305673598f5790a9e5f8dd00881e36c6292c921e5a64fbcea363cd99",
       "raw_offset": "0x5a236",
       "loaded_address": "0x34c36",
@@ -28591,8 +28625,8 @@
     },
     {
       "symbol": "stop_sound_",
-      "object": "sndstop.obj",
-      "object_sha256": "627f6348a46a2a3e50ddc8b0b24c266e088cdc1b1b2b1cfac331f705176650c6",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "c3e267b09262e7f7e82dd54607f6b46036b5532bf2e237ede6fa9f77a3ba6a5b",
       "raw_offset": "0x5a282",
       "loaded_address": "0x34c82",
@@ -28601,8 +28635,8 @@
     },
     {
       "symbol": "stop_sprite_sound_",
-      "object": "sndstop.obj",
-      "object_sha256": "627f6348a46a2a3e50ddc8b0b24c266e088cdc1b1b2b1cfac331f705176650c6",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "f7254f105a7e966001b8fa229bc6c2fd4e177dd36b024b6bd5eade5b4b4c792a",
       "raw_offset": "0x5a30e",
       "loaded_address": "0x34d0e",
@@ -28611,8 +28645,8 @@
     },
     {
       "symbol": "audio_source_attenuation_",
-      "object": "audatten.obj",
-      "object_sha256": "30151d49ed3bc06bc94742dc1e2af06813262916c29e3b2fb971c9875ea77f2e",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "603d4f9a41aae0c5139422d27b9b29d3fada80fa28ea408595c22b9aacfab742",
       "raw_offset": "0x5a3b6",
       "loaded_address": "0x34db6",
@@ -28621,8 +28655,8 @@
     },
     {
       "symbol": "audio_volume_",
-      "object": "avol.obj",
-      "object_sha256": "9d98575eadedf80b1b581783eee7851ab777a8440cf39e3125785acb5b392132",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "e97edf543e3ab18fe7e067cfd03a1739ffca7a999f692c5f7d74a89bb73fc8a0",
       "raw_offset": "0x5a41b",
       "loaded_address": "0x34e1b",
@@ -28631,8 +28665,8 @@
     },
     {
       "symbol": "audio_pan_",
-      "object": "audiopan.obj",
-      "object_sha256": "2e9d42443920aa09edd1c60d27a269e77ffef8cc842e8caf079c04c19eeb815c",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "375fa836e31a1d3b52bfd73d4517459331e16b31b21e4867d08ac82ee52d3d44",
       "raw_offset": "0x5a477",
       "loaded_address": "0x34e77",
@@ -28641,8 +28675,8 @@
     },
     {
       "symbol": "audio_sprite_pan_",
-      "object": "audiopan.obj",
-      "object_sha256": "2e9d42443920aa09edd1c60d27a269e77ffef8cc842e8caf079c04c19eeb815c",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "d73e7cee9610ddd1bdc92cbaead25f1376e0bd0891bd8d570befba335d1de6a7",
       "raw_offset": "0x5a518",
       "loaded_address": "0x34f18",
@@ -28651,8 +28685,8 @@
     },
     {
       "symbol": "disabled_positioned_sound_",
-      "object": "sndstub.obj",
-      "object_sha256": "33ec97009a712c459d43deda92f897d4c403a65fd368f71583c3f930984e8066",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "04a89b2df400f458aae163348bb63b212895cda8d6c06691987014e4864013a5",
       "raw_offset": "0x5a571",
       "loaded_address": "0x34f71",
@@ -28660,189 +28694,19 @@
       "le_pointers": 0
     },
     {
-      "symbol": "sound_frame_prologue_",
-      "object": "sndframe.obj",
-      "object_sha256": "aa6e956c62e0ba57add5c47b3e12f33d239d0e3aa7ba7a6305079620b8d5fe2a",
-      "sha256": "0644e5b01028daeed86cdda329b3338dbebf52806d796108e995f57789065198",
+      "symbol": "play_sound_",
+      "object": "presgrp.obj",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
+      "sha256": "91b310d4525b0618a98f945c5ccfb571411c137c3eae66899520641a29da0727",
       "raw_offset": "0x5a579",
       "loaded_address": "0x34f79",
-      "bytes": 8,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sound_frame_guard_",
-      "object": "sndframe.obj",
-      "object_sha256": "aa6e956c62e0ba57add5c47b3e12f33d239d0e3aa7ba7a6305079620b8d5fe2a",
-      "sha256": "5b09d3f46eee2ae10dfd5c857f5b3c6d142cdc4fa873abc417e1cdabf9ba3fef",
-      "raw_offset": "0x5a581",
-      "loaded_address": "0x34f81",
-      "bytes": 43,
-      "le_pointers": 3
-    },
-    {
-      "symbol": "sound_frame_limit_",
-      "object": "sndlimit.obj",
-      "object_sha256": "1e09a7cce12befb011579347f0b761bb151a3c1308f19f74fb013edc50926c9e",
-      "sha256": "d25990d44099e3a73c3e476ce7dc6f5e8314ee0cef56dfe5c9980a39d5659a86",
-      "raw_offset": "0x5a5ac",
-      "loaded_address": "0x34fac",
-      "bytes": 6,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sound_frame_invalid_",
-      "object": "sndframe.obj",
-      "object_sha256": "aa6e956c62e0ba57add5c47b3e12f33d239d0e3aa7ba7a6305079620b8d5fe2a",
-      "sha256": "27e733d5965f9cf3845fd83dc038218691bd7eb9ec2468f2423838ed2714bc2d",
-      "raw_offset": "0x5a5b2",
-      "loaded_address": "0x34fb2",
-      "bytes": 30,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "sound_playback_slots_",
-      "object": "sndscan.obj",
-      "object_sha256": "ef169559663170b399e21f88f77868edb96c2e678a513d17692cfdf73c1adc78",
-      "sha256": "0c5fb221635d59984a3c022d3f6e080e0fc4fe34a857e52f194a66f48f9b73f0",
-      "raw_offset": "0x5a5d0",
-      "loaded_address": "0x34fd0",
-      "bytes": 93,
-      "le_pointers": 7
-    },
-    {
-      "symbol": "sound_playback_cache_",
-      "object": "sndcache.obj",
-      "object_sha256": "12872a31b2e0d8e8226df4e2e23d0c58069b880a5f231880c456743501ebfb36",
-      "sha256": "aa32366ddc537246025bf242fdd6a8822331104d4fd9c2a3ca7115d042fc78fe",
-      "raw_offset": "0x5a62d",
-      "loaded_address": "0x3502d",
-      "bytes": 78,
-      "le_pointers": 8
-    },
-    {
-      "symbol": "sound_playback_archive_",
-      "object": "sndarch.obj",
-      "object_sha256": "b37cb2bb7ceaa68a9555b39209af6fd181f8b043d36de1368a922c84c8c4916f",
-      "sha256": "f1062f0b373696f3268010258ef94d9432bc71a7ca5fbe7c2c0eb546015c163b",
-      "raw_offset": "0x5a67b",
-      "loaded_address": "0x3507b",
-      "bytes": 118,
-      "le_pointers": 12
-    },
-    {
-      "symbol": "sound_playback_description_",
-      "object": "snddesc.obj",
-      "object_sha256": "2a8e1b59c69bb740b0bea3e4993f7d2e4f2477f6c2ced798980dd69aaf332deb",
-      "sha256": "79f3cd3a4c446390414c6ad49c89f4f4793f5f9698e26aa5e6032fec120b26c8",
-      "raw_offset": "0x5a6f1",
-      "loaded_address": "0x350f1",
-      "bytes": 69,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "sound_playback_position_",
-      "object": "sndpos.obj",
-      "object_sha256": "75c438c748534559eee2002cdc5d62ad4ee77df0e2f2f0f113b4c33155ef42f2",
-      "sha256": "2ffbc9b050cf9e32f7ed517be77888995810a8ab8b725bb709649b07bf223b39",
-      "raw_offset": "0x5a736",
-      "loaded_address": "0x35136",
-      "bytes": 66,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sound_playback_options_",
-      "object": "sndopts.obj",
-      "object_sha256": "e5537c3a210855d06932581c0f64f7eb69ab8cf292fdd02d57b7553e3a945909",
-      "sha256": "1cca260c2debe719eb0aa6732f6677edacda0503ac3800b32da409331b61d174",
-      "raw_offset": "0x5a778",
-      "loaded_address": "0x35178",
-      "bytes": 80,
-      "le_pointers": 5
-    },
-    {
-      "symbol": "sound_queue_metadata_",
-      "object": "sndqueue.obj",
-      "object_sha256": "935400087f84171e1f275270d5ec4d8641d2eaa9fb8077678305d7994c4927a7",
-      "sha256": "add466733a24c623dfc273286146645dab76b7d7fee31cb4dcbc6dc8b1a46b86",
-      "raw_offset": "0x5a7c8",
-      "loaded_address": "0x351c8",
-      "bytes": 61,
-      "le_pointers": 8
-    },
-    {
-      "symbol": "sound_queue_y_",
-      "object": "sndqueue.obj",
-      "object_sha256": "935400087f84171e1f275270d5ec4d8641d2eaa9fb8077678305d7994c4927a7",
-      "sha256": "57b285fb4f528784254e158097fd1a5b3a4167e8d385d5df4154223ee8577b30",
-      "raw_offset": "0x5a805",
-      "loaded_address": "0x35205",
-      "bytes": 3,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sound_queue_descriptor_",
-      "object": "sndqueue.obj",
-      "object_sha256": "935400087f84171e1f275270d5ec4d8641d2eaa9fb8077678305d7994c4927a7",
-      "sha256": "c8e5f1da29b6657eeb4aeae9b31125bec3aa9f4889072cbef54979cab6e94761",
-      "raw_offset": "0x5a808",
-      "loaded_address": "0x35208",
-      "bytes": 2,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sound_queue_compare_",
-      "object": "sndqueue.obj",
-      "object_sha256": "935400087f84171e1f275270d5ec4d8641d2eaa9fb8077678305d7994c4927a7",
-      "sha256": "113cc1c2a072c43af5eb073599a5dbc56daa830dad1d30e2569d8f1110e7976e",
-      "raw_offset": "0x5a80a",
-      "loaded_address": "0x3520a",
-      "bytes": 43,
-      "le_pointers": 5
-    },
-    {
-      "symbol": "sound_queue_cleanup_",
-      "object": "sndqueue.obj",
-      "object_sha256": "7a6e18c4040ca065b7007109c244f0e836883ed99658cddcd90999ae06226044",
-      "sha256": "d2614841be0bce22ee2524209efde9710b25d172811c6dc00504decd760b8204",
-      "raw_offset": "0x5a835",
-      "loaded_address": "0x35235",
-      "bytes": 41,
-      "le_pointers": 4
-    },
-    {
-      "symbol": "sound_frame_return_jump_",
-      "object": "sndframe.obj",
-      "object_sha256": "aa6e956c62e0ba57add5c47b3e12f33d239d0e3aa7ba7a6305079620b8d5fe2a",
-      "sha256": "4e48ab6b84301af8b8fa92c04373b79b5d6f0f37d207c775c98fbce001ff67fe",
-      "raw_offset": "0x5a85e",
-      "loaded_address": "0x3525e",
-      "bytes": 2,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "sound_queue_success_",
-      "object": "sndqueue.obj",
-      "object_sha256": "7a6e18c4040ca065b7007109c244f0e836883ed99658cddcd90999ae06226044",
-      "sha256": "400e43dcc15eddceb19c37a677788fecafab21445adfc59c0a7973ad344abb28",
-      "raw_offset": "0x5a860",
-      "loaded_address": "0x35260",
-      "bytes": 5,
-      "le_pointers": 1
-    },
-    {
-      "symbol": "sound_frame_epilogue_",
-      "object": "sndframe.obj",
-      "object_sha256": "aa6e956c62e0ba57add5c47b3e12f33d239d0e3aa7ba7a6305079620b8d5fe2a",
-      "sha256": "f145825cc711e89257ef62d28d3fdac82a6b690802c4e82e3f2e463cb257a969",
-      "raw_offset": "0x5a865",
-      "loaded_address": "0x35265",
-      "bytes": 7,
-      "le_pointers": 0
+      "bytes": 755,
+      "le_pointers": 57
     },
     {
       "symbol": "loop_finish_",
       "object": "presgrp.obj",
-      "object_sha256": "ea15d02ed0a78f8f233d9942710238fb4700c7a487149d6568a8057cf43a44f6",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "d88ef0f3b71c15d1d84019fc465e0e88ba4d24ce97f85659ece26d01c618ae10",
       "raw_offset": "0x5a86c",
       "loaded_address": "0x3526c",
@@ -28852,7 +28716,7 @@
     {
       "symbol": "dispatch_ticks_",
       "object": "presgrp.obj",
-      "object_sha256": "ea15d02ed0a78f8f233d9942710238fb4700c7a487149d6568a8057cf43a44f6",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "59c275e57470584a23f91dde23ae457175bd739eb63d6e9e59c8f6e5349c88d0",
       "raw_offset": "0x5aa15",
       "loaded_address": "0x35415",
@@ -28862,7 +28726,7 @@
     {
       "symbol": "dispatch_period_",
       "object": "presgrp.obj",
-      "object_sha256": "ea15d02ed0a78f8f233d9942710238fb4700c7a487149d6568a8057cf43a44f6",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "10de3d9b4c5ca4517658a318414392b1aba8507b302e995b611029d397bbbf11",
       "raw_offset": "0x5aa22",
       "loaded_address": "0x35422",
@@ -28872,7 +28736,7 @@
     {
       "symbol": "dispatch_prepare_",
       "object": "presgrp.obj",
-      "object_sha256": "ea15d02ed0a78f8f233d9942710238fb4700c7a487149d6568a8057cf43a44f6",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "402e9c2580ab43f7b3d49fa0d284f6e4cc095ff45906eb2079838e1bd51ababb",
       "raw_offset": "0x5aa76",
       "loaded_address": "0x35476",
@@ -28882,7 +28746,7 @@
     {
       "symbol": "dispatch_poll_",
       "object": "presgrp.obj",
-      "object_sha256": "ea15d02ed0a78f8f233d9942710238fb4700c7a487149d6568a8057cf43a44f6",
+      "object_sha256": "47745af697813c162a52a882c916f434e6b0e4e56bd39469065e13fdd71598e1",
       "sha256": "f202f850c5eafa93027ca1e2bf02ac87e7f2e080318262e464ce5db768faa8f4",
       "raw_offset": "0x5ab45",
       "loaded_address": "0x35545",
@@ -29612,7 +29476,7 @@
     {
       "symbol": "shutdown_cd_audio_",
       "object": "devices.obj",
-      "object_sha256": "ecbc18d2e5d19145fade9d22ecf39116715e4f9ffc192844225a9bfbced7a235",
+      "object_sha256": "dc703f0c816952969b2352b751585306920fd5b0d440868edde52c81e9abab98",
       "sha256": "6c7c48d54c1f1b7a239c5eb9a89a207d5df4a25a22bde6282a96c4b7b48c9c4f",
       "raw_offset": "0x5d068",
       "loaded_address": "0x37a68",
@@ -29662,7 +29526,7 @@
     {
       "symbol": "stop_cd_music_",
       "object": "devices.obj",
-      "object_sha256": "ecbc18d2e5d19145fade9d22ecf39116715e4f9ffc192844225a9bfbced7a235",
+      "object_sha256": "dc703f0c816952969b2352b751585306920fd5b0d440868edde52c81e9abab98",
       "sha256": "7f6b983d5bd2c975d723e2fd752e3f00c5377d43ad10b0133173b4618f8325b3",
       "raw_offset": "0x5d3ee",
       "loaded_address": "0x37dee",
@@ -29692,7 +29556,7 @@
     {
       "symbol": "reset_cd_disc_state_",
       "object": "devices.obj",
-      "object_sha256": "ecbc18d2e5d19145fade9d22ecf39116715e4f9ffc192844225a9bfbced7a235",
+      "object_sha256": "dc703f0c816952969b2352b751585306920fd5b0d440868edde52c81e9abab98",
       "sha256": "6cae25e02fa2304f1cbbd1defb4e26e1abfedcd7fcd6b39c74a4226ddc7058df",
       "raw_offset": "0x5d470",
       "loaded_address": "0x37e70",

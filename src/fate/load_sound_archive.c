@@ -1,10 +1,5 @@
 #include "dosio.h"
-
-typedef struct {
-    unsigned metadata;
-    unsigned offset;
-    unsigned length;
-} SoundIndexEntry;
+#include "sndslot.h"
 
 typedef struct {
     unsigned page;
@@ -17,8 +12,6 @@ typedef char SoundIndexRecordSize[sizeof(SoundIndexRecord) == 12 ? 1 : -1];
 
 extern SoundIndexRecord *sound_index_buffer;
 extern SoundIndexEntry sound_index_storage[];
-extern SoundIndexEntry *sound_index_entries[];
-extern int sound_archive_handle;
 extern const char sound_index_memory_error[], sound_archive_filename[], sound_archive_open_error[];
 
 extern void *sound_allocate(unsigned);

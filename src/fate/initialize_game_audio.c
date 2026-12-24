@@ -1,5 +1,5 @@
-extern unsigned char audio_enabled;
-extern int audio_device_id, audio_timer_handle, audio_driver;
+#include "sndslot.h"
+extern int audio_device_id;
 extern int audio_sample_rate, audio_driver_buffer_size;
 extern int audio_driver_configuration[];
 extern void (*audio_timer_callback)(void);
@@ -7,14 +7,13 @@ extern const char audio_system_init_error[], audio_driver_init_error[];
 extern const char audio_callback_error[], audio_configuration_error[];
 
 extern int read_audio_configuration(void);
-#pragma aux read_audio_configuration modify exact [eax];
 extern int audio_system_init(int, int);
 #pragma aux audio_system_init modify exact [eax edx];
 extern void audio_system_shutdown(void);
 #pragma aux audio_system_shutdown modify exact [eax];
 extern int audio_driver_init(int *, int *);
 #pragma aux audio_driver_init modify exact [eax edx ebx];
-extern int timer_register_callback(int, void (*)(void), int *);
+extern int timer_register_callback(int, void (*)(void), volatile int *);
 #pragma aux timer_register_callback modify exact [eax ebx edx];
 extern void report_game_error(const char *);
 #pragma aux report_game_error modify exact [eax];

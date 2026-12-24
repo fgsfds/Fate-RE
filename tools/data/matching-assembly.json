@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1119,
-  "unique_code_bytes": 21088,
+  "unique_code_bytes": 21028,
   "le_pointers": 473,
   "non_routine_code_spans": [
     {
@@ -1132,18 +1132,6 @@
       "binary_offset": 0,
       "le_pointers": 0,
       "kind": "initialized selector and alignment in CODE"
-    },
-    {
-      "symbol": "presentation_tables",
-      "source": "src/fate/presentation_tables.asm",
-      "binary": "prestabs.bin",
-      "sha256": "e0d709e0b03900e3bc2aba016a596e12b1f9e9af35dfc4b1dbb21ad8c189d254",
-      "bytes": 60,
-      "raw_offset": "0x59dbb",
-      "loaded_address": "0x347bb",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
     },
     {
       "symbol": "step_interleaved_down_fragment_length",

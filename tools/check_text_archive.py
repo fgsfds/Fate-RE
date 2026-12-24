@@ -140,7 +140,7 @@ def check(executable, build):
     memory = image(executable)
     pointers = read_le_fixups(executable)['pointers']
     pieces = {}
-    for unit, symbols in [('itemsel', ARCHIVE), ('distime', ['dispatch_ticks_'])]:
+    for unit, symbols in [('itemsel', ARCHIVE), ('presgrp', ['dispatch_ticks_'])]:
         obj = (build / (unit + '.obj')).read_bytes()
         for symbol in symbols:
             offset, size = LEAVES[symbol]

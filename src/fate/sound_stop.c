@@ -3,8 +3,6 @@
 extern void report_game_error(const char *);
 #pragma aux report_game_error modify exact [eax];
 
-extern unsigned char audio_enabled;
-extern long audio_driver;
 extern const char sound_slot_overflow[], null_sample_handle[], stop_sample_error[];
 extern int request_sample_stop(long, int);
 #pragma aux request_sample_stop modify exact [eax edx];

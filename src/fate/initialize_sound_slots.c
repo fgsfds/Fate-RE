@@ -1,13 +1,7 @@
 #include "sndslot.h"
 
-typedef struct {
-    unsigned char *data;
-    int sound_id;
-} SoundPlaybackCache;
-
 extern SoundSlot sound_slot_storage[];
 extern unsigned char sound_cache[][60000];
-extern SoundPlaybackCache sound_playback[];
 extern const char sound_cache_error[];
 extern void report_game_error(const char *);
 #pragma aux report_game_error modify exact [eax];

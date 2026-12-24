@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 9,292 routines
-  and compiler-generated tables, totaling 393,551 bytes (94.91% of CODE).
+- [C CODE inventory](../tools/data/matching-routines.json) covers 9,276 routines
+  and compiler-generated tables, totaling 393,611 bytes (94.93% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
-  21,088 bytes (5.09% of CODE).
+  21,028 bytes (5.07% of CODE).
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
@@ -106,6 +106,25 @@ read from GRAPH.LIB. The final size and SHA-256 checks cover the DOS prefix,
 LE metadata, relocation encoding, page padding, and object bytes. The exact
 original compiler version, translation-unit boundaries, and linker invocation
 remain unidentified.
+
+## Timer, audio and slideshow
+
+One [Watcom compilation](../src/fate/presentation_group.c) covers 3,657
+consecutive bytes from the two slide arrays through `dispatch_poll`.
+Watcom 10.5 and 10.0a both produced the same bytes, 23 public offsets and
+299 ordered OMF references with `/4r /s /or /bt=dos`. The 60 bytes before
+the first public are initializers for local arrays in the last function.
+Watcom also shares the final return of `shutdown_game_audio` with an empty
+sample callback. These observations support grouping the sources together.
+The original source file boundaries remain uncertain.
+
+[Playback](../src/fate/play_sound.c) takes four register arguments and
+compiles into one 755-byte function. This replaces nine partial compilations,
+including the separate signed limit check, reordered queue instructions and
+adjusted branches. The [fixture](../tools/check_play_sound.py) checks all
+57 loader targets, the stack and data effects of 60 cases, the archive guard
+and deliberate changes to the object. It models file and sound driver calls.
+The complete executable still uses the exact build described above.
 
 ## Inline assembly audit
 

@@ -35,11 +35,3 @@ void reset_cd_disc_state(void)
     cd_playback_pending = active_cd_track = 0;
     format_cd_status(cd_status_buffer, cd_reset_message);
 }
-
-extern volatile unsigned long totalclock;
-extern int outp(unsigned, unsigned);
-void advance_timer_clock(void)
-{
-    totalclock++;
-    outp(0x20, 0x20);
-}

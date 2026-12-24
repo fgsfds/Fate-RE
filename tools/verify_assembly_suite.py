@@ -878,7 +878,6 @@ NON_ROUTINE_UNITS = [
     ('fill_alignment', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e11, 6, {}),
 
     ('getds_selector', 'runtime/getds_selector.asm', 'getds_selector.bin', 0x601dd, 3, {}),
-    ('presentation_tables', 'fate/presentation_tables.asm', 'prestabs.bin', 0x347bb, 60, {}),
 ]
 NON_ROUTINE_KINDS = {'toupper_padding': 'zero padding before fill routines', 'fill_alignment': 'NOP padding between fill routines', 'getds_selector': 'initialized selector and alignment in CODE'}
 NON_ROUTINE_KINDS.update({name: 'length marker for C-replaced planar callback' for name in (

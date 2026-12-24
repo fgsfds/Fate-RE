@@ -1,10 +1,7 @@
 #include "sndslot.h"
 
-extern unsigned char audio_enabled;
-extern volatile int audio_timer_handle;
-extern int audio_driver, sound_archive_handle;
 extern int timer_remove_callback(int);
-#pragma aux timer_remove_callback modify exact [eax edx];
+#pragma aux timer_remove_callback modify exact [eax];
 extern void audio_driver_shutdown(int, int);
 #pragma aux audio_driver_shutdown modify exact [eax edx];
 extern void audio_system_shutdown(void);
@@ -28,12 +25,10 @@ void shutdown_game_audio(void)
     }
 }
 
-#pragma pack(push, 1)
-typedef struct {
-    char opaque[0x1c];
-    int slot;
-} CompletedSample;
-#pragma pack(pop)
+/* Watcom shares this empty callback with the shutdown return. */
+void sound_callback_return(void)
+{
+}
 
 extern const char sample_callback_overflow[];
 extern void report_game_error(const char *);
@@ -46,13 +41,13 @@ extern SoundSlot *keep_first_slot(SoundSlot *);
 #pragma aux keep_first_slot = "" parm [ebx] value [ebx] modify exact [];
 extern SoundSlot *keep_second_slot(SoundSlot *);
 #pragma aux keep_second_slot = "" parm [ebx] value [ebx] modify exact [];
-extern const CompletedSample *hold_sample_exclusive(const CompletedSample *);
+extern const PlaybackDescriptor *hold_sample_exclusive(const PlaybackDescriptor *);
 #pragma aux hold_sample_exclusive = "" parm [edx] value [edx] modify exact [ebx];
 
-void sound_sample_done(const CompletedSample *);
+void sound_sample_done(const PlaybackDescriptor *);
 #pragma aux sound_sample_done parm caller [] modify exact [eax ebx ecx edx];
 
-void sound_sample_done(const CompletedSample *sample)
+void sound_sample_done(const PlaybackDescriptor *sample)
 {
     int index;
 

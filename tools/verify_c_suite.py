@@ -20,10 +20,10 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
                            SPRITE_PATH_BOARDS, X87_POP_GROUPS, X87_D9_HANDLERS,
                            X87_REGISTER_GROUPS, X87_EXTENDED_HANDLERS, X87_STATE_HANDLERS,
-                           verify_leaf_relocations)
+                           PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
 from leaf_batch import production_binder
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'audio_volume_': 'avol', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'processreservedmessage_': 'netinitc', 'getpacket_head_': 'netinitc', 'getpacket_tail_': 'netinitc', 'sendpacket_': 'sendpack', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'update_menu_selection_': 'menusel', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'netuninitconnection_': 'netuninc', 'convalloc32_': 'convallo', 'uninstallbicomhandlers_': 'uninstbc', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'netinitconnection_': 'netinitc', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -60,11 +60,8 @@ OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'simulateint_': 'simint',
  'activate_initial_crushers_': 'crdisp',
  'find_crush_sector_': 'crdisp',
- 'loop_finish_': 'presgrp',
  'getanimationgoal_': 'anim',
  'setanimation_': 'anim',
- 'dispatch_ticks_': 'presgrp',
- 'dispatch_period_': 'presgrp',
  'dispatch_menu_': 'dispatch',
  'main_step_d_': 'dispatch',
  'game_loop_': 'frameprf',
@@ -75,8 +72,6 @@ OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'main_run_': 'frameprf',
  'main_': 'startgrp',
  'main_prepare_callback_': 'startgrp',
- 'dispatch_prepare_': 'presgrp',
- 'dispatch_poll_': 'presgrp',
  'setinterpolation_': 'interp',
  'stopinterpolation_': 'interp',
  'updateinterpolations_': 'interp',
@@ -371,7 +366,6 @@ OBJECT_NAMES['output_clipped_swapped_stereo_unsigned_8_'] = 'pcmaudio'
 OBJECT_NAMES['output_clipped_swapped_stereo_unsigned_16_'] = 'pcmaudio'
 TRANSLUCENCY_MODES = ('settransnormal_', 'settransreverse_')
 OBJECT_NAMES.update({symbol: 'transmod' for symbol in TRANSLUCENCY_MODES})
-OBJECT_NAMES.update({symbol: 'sndstop' for symbol in SOUND_STOP})
 OBJECT_NAMES.update({'trigger_crusher_on_entry_': 'crdisp', 'register_pan_sector_': 'panreg'})
 OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
                      'refresh_inventory_': 'pickup', 'load_palette_tables_': 'loadpal',
@@ -397,8 +391,7 @@ OBJECT_NAMES.update({'simulate_real_mode_interrupt_': 'rmsim', 'initialize_cd_au
 OBJECT_NAMES['dpmi_real_mode_interrupt_'] = 'dpmirm'
 OBJECT_NAMES['dpmi_real_mode_far_call_'] = 'dpmifar'
 OBJECT_NAMES.update({'detect_cd_drives_': 'cddetect', 'run_exit_callbacks_': 'exitcb',
-                     'spawn_float_sprite_': 'floatnew', 'shutdown_game_audio_': 'audshut',
-                     'sound_sample_done_': 'audshut'})
+                     'spawn_float_sprite_': 'floatnew'})
 OBJECT_NAMES['move_sprite_'] = 'mvspr'
 OBJECT_NAMES['update_float_sprites_'] = 'floupd'
 OBJECT_NAMES.update({symbol: 'dosmem' for symbol in DOS_MEMORY})
@@ -413,18 +406,13 @@ OBJECT_NAMES.update({'print_runtime_message_': 'rtprint', 'flatten_sprite_': 'fl
 OBJECT_NAMES.update({symbol: 'vidhelp' for symbol in VIDEO_SETTINGS_HELP})
 OBJECT_NAMES.update({'setsprite_': 'sprpos',
                      'report_game_error_': 'gamerr',
-                     'check_crushed_player_': 'crushply',
-                     'audio_source_attenuation_': 'audatten',
-                     'audio_pan_': 'audiopan', 'audio_sprite_pan_': 'audiopan'})
-OBJECT_NAMES['initialize_sound_slots_'] = 'sndinit'
+                     'check_crushed_player_': 'crushply'})
 OBJECT_NAMES['register_exit_callback_'] = 'exitreg'
-OBJECT_NAMES['initialize_game_audio_'] = 'audinit'
 OBJECT_NAMES.update({symbol: 'state' for symbol in MENU_STATE})
 OBJECT_NAMES.update({symbol: 'crushio' for symbol in CRUSHER_SAVE})
 OBJECT_NAMES.update({symbol: 'menuinit' for symbol in MENU_ENTRIES})
 OBJECT_NAMES['initialize_board_sprite_state_'] = 'boardvp'
 OBJECT_NAMES['append_configuration_integer_'] = 'cfgins'
-OBJECT_NAMES['load_sound_archive_'] = 'sndindex'
 OBJECT_NAMES['initialize_game_subsystems_'] = 'gameinit'
 OBJECT_NAMES['initialize_ripple_tables_'] = 'ripinit'
 OBJECT_NAMES['adjust_status_value_'] = 'statadj'
@@ -469,8 +457,7 @@ OBJECT_NAMES['initialize_game_menus_'] = 'gamemenu'
 CONFIG_READERS = ('read_configuration_boolean_', 'read_configuration_integer_',
                   'read_configuration_string_')
 OBJECT_NAMES.update({symbol: 'cfgread' for symbol in CONFIG_READERS})
-OBJECT_NAMES.update({'read_audio_configuration_': 'audiocfg',
-                     'parse_hex_digits_': 'hexdigit', 'parse_hexadecimal_': 'hexparse'})
+OBJECT_NAMES.update({'parse_hex_digits_': 'hexdigit', 'parse_hexadecimal_': 'hexparse'})
 TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_', 'reset_vesa_state_')
 OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
 OBJECT_NAMES.update({'find_configuration_key_': 'cfgkey', 'read_configuration_line_': 'cfgkey',
@@ -482,13 +469,20 @@ OBJECT_NAMES.update({symbol: 'gamecfg' for symbol in GAME_CONFIG})
 OBJECT_NAMES.update({symbol: 'preview' for symbol in SAVE_PREVIEW})
 OBJECT_NAMES['read_save_slot_preview_'] = 'readprev'
 OBJECT_NAMES['save_video_settings_'] = 'vidset'
-DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_',
-                'advance_timer_clock_')
+DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_')
 OBJECT_NAMES.update({symbol: 'devices' for symbol in DEVICE_STATE})
 GAME_TIMER = ('initialize_game_timer_', 'shutdown_game_timer_')
 ENGINE_HEAP = ('engine_malloc_', 'engine_free_')
 CRUSH_VIEW = ('schedule_crush_view_kick_', 'apply_crush_view_kick_')
-OBJECT_NAMES.update({symbol: 'gametime' for symbol in GAME_TIMER})
+PRESENTATION = (
+    'advance_timer_clock_', *GAME_TIMER, 'read_audio_configuration_', 'load_sound_archive_',
+    'initialize_game_audio_', 'initialize_sound_slots_', 'shutdown_game_audio_',
+    'sound_callback_return_', 'sound_sample_done_', *SOUND_STOP,
+    'audio_source_attenuation_', 'audio_volume_', 'audio_pan_', 'audio_sprite_pan_',
+    'disabled_positioned_sound_', 'play_sound_', 'loop_finish_', 'dispatch_ticks_',
+    'dispatch_period_', 'dispatch_prepare_', 'dispatch_poll_',
+)
+OBJECT_NAMES.update(dict.fromkeys(PRESENTATION, 'presgrp'))
 OBJECT_NAMES.update({symbol: 'engheap' for symbol in ENGINE_HEAP})
 OBJECT_NAMES.update({symbol: 'crushvw' for symbol in CRUSH_VIEW})
 OBJECT_NAMES['request_menu_redraw_'] = 'menudraw'
@@ -647,7 +641,6 @@ OBJECT_NAMES['dispatch_device_line_c_branch_'] = 'gfxlpre'
 OBJECT_NAMES['setupslopevlin_'] = 'slpcfg'
 OBJECT_NAMES['setupslopevlin2_'] = 'slpcfg'
 
-OBJECT_NAMES['disabled_positioned_sound_'] = 'sndstub'
 
 AUDIO_FLAGS = ('set_audio_flag_a_', 'set_audio_flag_b_')
 OBJECT_NAMES.update(dict.fromkeys(AUDIO_FLAGS, 'audflags'))
@@ -4114,7 +4107,6 @@ GROUPS = {
     'kbdinst': (90, ('install_keyboard_interrupt_',)),
     'kbdirq': (336, ('keyboard_interrupt_',)),
     'audflags': (58, AUDIO_FLAGS),
-    'sndstub': (8, ('disabled_positioned_sound_',)),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),
     'gfxlpre': (184, ('dispatch_device_line_prefix_',)),
     'slpcfg': (140, ('setupslopevlin_', 'setupslopevlin2_')),
@@ -4285,7 +4277,6 @@ GROUPS = {
         'output_clipped_swapped_stereo_unsigned_8_', 'output_clipped_swapped_stereo_unsigned_16_',
     )),
     'transmod': (254, TRANSLUCENCY_MODES),
-    'sndstop': (308, SOUND_STOP),
     'panreg': (73, ('register_pan_sector_',)),
     'pickup': (2185, ('refresh_inventory_', 'interact_with_sector_sprites_')),
     'vidhelp': (109, VIDEO_SETTINGS_HELP),
@@ -4314,7 +4305,6 @@ GROUPS = {
     'floatnew': (270, ('spawn_float_sprite_',)),
     'mvspr': (311, ('move_sprite_',)),
     'floupd': (163, ('update_float_sprites_',)),
-    'audshut': (140, ('shutdown_game_audio_', 'sound_sample_done_')),
     'rtleaf': (37, RUNTIME_HELPERS),
     'randcrt': (58, RANDOM_NUMBER),
     'errno': (52, ERROR_SETTERS),
@@ -4331,16 +4321,11 @@ GROUPS = {
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
     'crushply': (170, ('check_crushed_player_',)),
-    'audatten': (101, ('audio_source_attenuation_',)),
-    'audiopan': (250, ('audio_pan_', 'audio_sprite_pan_')),
-    'sndinit': (227, ('initialize_sound_slots_',)),
-    'audinit': (185, ('initialize_game_audio_',)),
     'state': (44, MENU_STATE),
     'crushio': (92, CRUSHER_SAVE),
     'menuinit': (466, MENU_ENTRIES),
     'boardvp': (209, ('initialize_board_sprite_state_',)),
     'cfgins': (277, ('append_configuration_integer_',)),
-    'sndindex': (260, ('load_sound_archive_',)),
     'gameinit': (219, ('initialize_game_subsystems_',)),
     'ripinit': (181, ('initialize_ripple_tables_',)),
     'statadj': (203, ('adjust_status_value_',)),
@@ -4381,7 +4366,6 @@ GROUPS = {
     'keyvalid': (124, ('validate_key_binding_',)),
     'gamemenu': (199, ('initialize_game_menus_',)),
     'cfgread': (191, CONFIG_READERS),
-    'audiocfg': (201, ('read_audio_configuration_',)),
     'hexdigit': (53, ('parse_hex_digits_',)),
     'hexparse': (55, ('parse_hexadecimal_',)),
     'cfgkey': (568, ('find_configuration_key_', 'read_configuration_line_',
@@ -4392,18 +4376,16 @@ GROUPS = {
     'preview': (181, SAVE_PREVIEW),
     'readprev': (155, ('read_save_slot_preview_',)),
     'vidset': (172, ('save_video_settings_',)),
-    'devices': (191, DEVICE_STATE),
-    'gametime': (124, GAME_TIMER),
+    'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
     'menudraw': (8, ('request_menu_redraw_',)),
     'sprchang': (160, ('changespritesect_', 'changespritestat_')),
     'presinp': (191, ('presentation_reset_', 'presentation_input_')),
-    'presgrp': (920, ('loop_finish_', 'dispatch_ticks_', 'dispatch_period_', 'dispatch_prepare_', 'dispatch_poll_')),
+    'presgrp': (3657, PRESENTATION),
     'intdraw': (129, ('dointerpolations_', 'restoreinterpolations_')),
     'interp': (200, ('setinterpolation_', 'stopinterpolation_', 'updateinterpolations_')),
     'anim': (148, ('getanimationgoal_', 'setanimation_')),
-    'distime': (97, ('dispatch_ticks_', 'dispatch_period_')),
     'crdisp': (335, ('activate_initial_crushers_', 'find_crush_sector_', 'trigger_crusher_on_entry_')),
     'dispatch': (127, ('dispatch_menu_', 'main_step_d_')),
     'frameprf': (700, ('main_run_', 'main_load_selection_', 'game_loop_')),
@@ -4456,6 +4438,10 @@ def verify_x87_segments(blob, handlers, group):
         raise ValueError(f'{group} handler object has unowned bytes')
 
 
+def presentation_raw():
+    return LEAVES[PRESENTATION[0]][0] - PRESENTATION_PREFIX
+
+
 def verify_compiler_groups(exe, directory, names=None):
     selected = lambda name: names is None or name in names
     if selected('fpud9reg'):
@@ -4470,12 +4456,14 @@ def verify_compiler_groups(exe, directory, names=None):
         # The compiler packs these functions into one segment. The executable
         # can place the same functions apart, with other routines between them.
         layout = []
-        offset = 0
+        offset = PRESENTATION_PREFIX if name == 'presgrp' else 0
         if name + '.obj' in PCM_TABLES:
             direction, _ = PCM_TABLES[name + '.obj']
             layout.append((f'_audio_{direction}_dispatch', 0))
             offset = PCM_TABLE_SIZE
         for symbol in symbols:
+            if name == 'presgrp' and LEAVES[symbol][0] != presentation_raw() + offset:
+                raise ValueError('Presentation group must stay contiguous')
             layout.append((symbol, offset))
             offset += LEAVES[symbol][1]
         if name in COMPILER_GROUP_PUBLIC_LAYOUTS:
@@ -4899,39 +4887,12 @@ for _routine in SAVE_IO_ROUTINES:
 for _phase in COMPILER_CONTEXT_PHASES:
     OBJECT_NAMES[_phase['phase']] = _phase['object']
 
-OBJECT_NAMES['sound_playback_options_'] = 'sndopts'
-
-OBJECT_NAMES['sound_playback_description_'] = 'snddesc'
-
 OBJECT_NAMES['encounter_actor_load_'] = 'enclatch'
 OBJECT_NAMES['encounter_actor_condition_'] = 'enclatch'
 OBJECT_NAMES['encounter_actor_kind_'] = 'enclatch'
 OBJECT_NAMES['encounter_actor_kind_store_'] = 'enclatch'
 OBJECT_NAMES['encounter_actor_continue_'] = 'enclatch'
 OBJECT_NAMES['encounter_actor_reset_'] = 'actreset'
-
-OBJECT_NAMES['sound_playback_position_'] = 'sndpos'
-
-OBJECT_NAMES['sound_queue_metadata_'] = 'sndqueue'
-OBJECT_NAMES['sound_queue_y_'] = 'sndqueue'
-OBJECT_NAMES['sound_queue_descriptor_'] = 'sndqueue'
-OBJECT_NAMES['sound_queue_compare_'] = 'sndqueue'
-
-OBJECT_NAMES['sound_queue_cleanup_'] = 'sndqueue'
-OBJECT_NAMES['sound_queue_success_'] = 'sndqueue'
-
-OBJECT_NAMES['sound_playback_archive_'] = 'sndarch'
-
-OBJECT_NAMES['sound_playback_cache_'] = 'sndcache'
-
-OBJECT_NAMES['sound_playback_slots_'] = 'sndscan'
-
-OBJECT_NAMES['sound_frame_prologue_'] = 'sndframe'
-OBJECT_NAMES['sound_frame_guard_'] = 'sndframe'
-OBJECT_NAMES['sound_frame_invalid_'] = 'sndframe'
-OBJECT_NAMES['sound_frame_return_jump_'] = 'sndframe'
-OBJECT_NAMES['sound_frame_epilogue_'] = 'sndframe'
-OBJECT_NAMES['sound_frame_limit_'] = 'sndlimit'
 
 from verify_c_leaf import ENCOUNTER_SPAWN_LAYOUT
 OBJECT_NAMES.update({p['symbol']: p['object'] for p in ENCOUNTER_SPAWN_LAYOUT['phases']})
@@ -6378,44 +6339,35 @@ if __name__ == '__main__':
             object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=37, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
 
-    # These source-level local arrays precede encounter_spawn_context_'s
-    # public body in Watcom's CODE segment. Verify the literal object slices
-    # independently and count them as compiler-generated tables.
-    encounter_blob = read_blob('encspawn.obj')
-    encounter_segments, encounter_publics = read_object(encounter_blob)
-    if (len(encounter_segments) <= 1 or encounter_segments[1] is None
-            or encounter_segments[1]['cls'].upper() != 'CODE'):
-        raise ValueError('Encounter spawn tables are not in an OMF CODE segment')
-    encounter_code = bytes(encounter_segments[1]['data'])
-    if ((1, 160, 'encounter_spawn_context_') not in encounter_publics
-            or len(encounter_code) < 160):
-        raise ValueError('Unexpected encounter spawn compiler table layout')
-    from omf_fixups import read_fixups
-    encounter_fixups = read_fixups(encounter_blob)
-    for label, object_start, address, size in (
-            ('spawn_positions', 0, 0x1de8e, 128),
-            ('spawn_counts', 128, 0x1df0e, 32)):
-        table = encounter_code[object_start:object_start+size]
-        raw = address+0x25600
-        if len(table) != size or table != exe[raw:raw+size]:
-            raise ValueError(f'Encounter {label} C table differs from target')
-        if any(fix.segment == 1 and fix.offset < object_start+size
-               and object_start < fix.offset+fix.width
-               for fix in encounter_fixups):
-            raise ValueError(f'Unexpected OMF fixup in encounter {label} table')
-        verify_leaf_relocations(table, {}, pointers, address)
-        sites = set(range(raw, raw+size))
-        if covered & sites:
-            raise ValueError(f'Overlapping encounter {label} table coverage')
-        covered.update(sites)
-        non_routine.append(dict(
-            kind=f'compiler-generated encounter {label} table',
-            object='encspawn.obj',
-            object_sha256=hashlib.sha256(encounter_blob).hexdigest(),
-            object_code_segment=1, object_code_offset=object_start,
-            sha256=hashlib.sha256(table).hexdigest(),
-            raw_offset=hex(raw), loaded_address=hex(address), bytes=size,
-            le_pointers=0))
+    # Local array initializers precede the first public in each CODE segment.
+    for filename, public, raw_base, arrays in (
+            ('encspawn.obj', 'encounter_spawn_context_', 0x1de8e + 0x25600,
+             (('encounter spawn_positions', 128), ('encounter spawn_counts', 32))),
+            ('presgrp.obj', PRESENTATION[0], presentation_raw(),
+             (('slide durations', PRESENTATION_ARRAY_BYTES), ('slide pictures', PRESENTATION_ARRAY_BYTES)))):
+        blob = read_blob(filename)
+        segments, publics = read_object(blob)
+        size = sum(length for _, length in arrays)
+        if (len(segments) <= 1 or not segments[1] or segments[1]['cls'].upper() != 'CODE'
+                or (1, size, public) not in publics or len(segments[1]['data']) < size
+                or any(f.segment == 1 and f.offset < size for f in read_fixups(blob))):
+            raise ValueError('Unexpected compiler initializer layout in ' + filename)
+        start = 0
+        for label, length in arrays:
+            raw = raw_base + start
+            address = raw - 0x25600
+            table = bytes(segments[1]['data'][start:start + length])
+            if table != exe[raw:raw+length] or covered.intersection(range(raw, raw+length)):
+                raise ValueError('Overlapping or changed compiler initializer ' + label)
+            verify_leaf_relocations(table, {}, pointers, address)
+            covered.update(range(raw, raw+length))
+            non_routine.append(dict(
+                kind=f'compiler-generated {label} table', object=filename,
+                object_sha256=hashlib.sha256(blob).hexdigest(),
+                object_code_segment=1, object_code_offset=start,
+                sha256=hashlib.sha256(table).hexdigest(),
+                raw_offset=hex(raw), loaded_address=hex(address), bytes=length, le_pointers=0))
+            start += length
     rows.sort(key=lambda row: int(row['raw_offset'], 16))
     result = dict(target_sha256=TARGET_SHA256, routines=len(rows), unique_code_bytes=len(covered),
                   le_pointers=sum(row['le_pointers'] for row in rows+non_routine),
