@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -16,7 +16,7 @@ $archiveOnly = $unit -or $Target -eq 'gamecore'
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -45,7 +45,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -113,6 +113,64 @@ $sources = @{
     'src/engine/slpsqrt.h' = 'slpsqrt.h'
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
+}
+if ($Target -eq 'netlink') {
+    $sources = @{
+        'src/cache/cacheunit.c' = 'cacheunt.c'
+        'src/cache/cacheprefix.c' = 'cacheprf.c'
+        'src/cache/initcache.c' = 'initcach.c'
+        'src/cache/allocache.c' = 'allocach.c'
+        'src/cache/agecache.c' = 'agecache.c'
+        'src/cache/reportandexit.c' = 'report.c'
+        'src/cache/initgroupfile.c' = 'initgr.c'
+        'src/cache/uninitgroupfile.c' = 'uninitgr.c'
+        'src/cache/kopen4load.c' = 'kopen4.c'
+        'src/cache/kread.c' = 'kread.c'
+        'src/cache/klseek.c' = 'klseek.c'
+        'src/cache/kfilelength.c' = 'kfilelen.c'
+        'src/cache/kclose.c' = 'kclose.c'
+        'src/cache/messages_const.c' = 'msgconst.c'
+        'src/cache/messages.c' = 'cachemsg.c'
+        'src/cache/globals.c' = 'cacheglo.c'
+        'src/fate/network_initialize.c' = 'initnet.c'
+        'src/fate/serial_shutdown.c' = 'serstop.c'
+        'src/network/netsend.c' = 'netsend.c'
+        'src/network/comsend.c' = 'comsend.c'
+        'src/network/startcom.c' = 'startcom.c'
+        'src/network/comhandler.c' = 'comhandl.c'
+        'src/network/netinitconnection.c' = 'netinitc.c'
+        'src/fate/network_join_request.c' = 'joinnet.c'
+        'src/fate/network_ready.c' = 'netready.c'
+        'src/network/output_queue_depth.c' = 'outqueue.c'
+        'src/fate/network_socket.c' = 'ipxsock.c'
+        'src/network/netuninitconnection.c' = 'netuninc.c'
+        'src/network/sendpacket.c' = 'sendpack.c'
+        'src/network/getpkt.c' = 'getpkt.c'
+        'src/network/initcrc.c' = 'initcrc.c'
+        'src/network/getcrc.c' = 'getcrc.c'
+        'src/network/convalloc32.c' = 'convallo.c'
+        'src/network/simulateint.c' = 'simint.c'
+        'src/network/installbicomhandlers.c' = 'instbico.c'
+        'src/network/uninstallbicomhandlers.c' = 'uninstbc.c'
+        'src/network/netctrl.c' = 'netctrl.c'
+        'src/fate/network_shutdown.c' = 'netstop.c'
+        'src/network/ipxctx.c' = 'ipxctx.c'
+        'src/network/serialin.c' = 'serialin.c'
+        'src/network/netpkt.h' = 'netpkt.h'
+        'src/network/netregs.h' = 'netregs.h'
+        'src/network/defaults.c' = 'netdefs.c'
+        'src/runtime/print_runtime_message.c' = 'rtprint.c'
+        'src/fate/exit_callbacks.c' = 'exitcb.c'
+        'src/fate/register_exit_callback.c' = 'exitreg.c'
+        'src/fate/dpmi_real_mode_interrupt.c' = 'dpmirm.c'
+        'src/fate/dpmi_real_mode_far_call.c' = 'dpmifar.c'
+        'src/fate/engine_heap.c' = 'engheap.c'
+        'src/fate/dpmiregs.h' = 'dpmiregs.h'
+        'experiments/conventional/nethost.c' = 'nethost.c'
+        'experiments/conventional/netstate.c' = 'netstate.c'
+        'experiments/conventional/netlink.lst' = 'netlink.lst'
+        'experiments/conventional/netlink.rsp' = 'netlink.rsp'
+    }
 }
 if ($Target -eq 'menus') {
     $sources = @{
@@ -437,7 +495,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -452,7 +510,7 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'frontend', 'menus', 'gamecore', 'startup', 'editor') {
+if ($Target -in 'palette', 'frontend', 'menus', 'netlink', 'gamecore', 'startup', 'editor') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -524,10 +582,11 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus') {
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'netlink') {
         $library = switch ($Target) {
             'frontend' { 'front' }
             'menus' { 'menus' }
+            'netlink' { 'netlink' }
             default { 'gamecore' }
         }
         if ($rules -notmatch "(?mi)^$library\.lib\s*:\s*([^\r\n]+)") { throw "Missing $library.lib rule" }
@@ -541,6 +600,10 @@ if ($isolated) {
         if (($members | Sort-Object -Unique).Count -ne $members.Count -or
             ($objects + "$library.lst") -join ' ' -ne ($deps -join ' ')) {
             throw "WLIB order differs from the $library.lib prerequisites"
+        }
+        if ($Target -eq 'netlink') {
+            $members += 'engheap', 'netstate', 'nethost'
+            $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'menus') {
             $members += 'menuhost'
@@ -643,6 +706,7 @@ $required = switch ($Target) {
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib', 'inithost.obj', 'actinit.obj', 'initseq.obj' }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
+    'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }

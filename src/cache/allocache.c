@@ -14,7 +14,7 @@ extern long *handptr[];
 extern char cache_size_format[], cache_request_format[];
 extern char cache_too_big[], cache_zero_lock[], cache_all_locked[];
 int printf(const char *format, ...);
-int reportandexit(void);
+void reportandexit(void);
 #define reportandexit_wrapper(message) do { printf(message); reportandexit(); } while (0)
 
 #pragma aux divscale4 =\

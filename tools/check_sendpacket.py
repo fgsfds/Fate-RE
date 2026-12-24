@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'tools'), str(ROOT/'work/cache/python/095240b6cf469e2f88b1')]
 from differential import (Machine, Contract, Region, Observation, bind_bodies,
-                          first_difference, require_mutations_detected)
+                          first_difference, memory_digests, require_mutations_detected)
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups, pointer_range
 from unicorn import UC_HOOK_CODE
@@ -350,9 +350,9 @@ def main():
             if actual is not None:
                 difference = first_difference(expected,actual)
                 assert not difference, 'candidate %s: %s'%(c['name'],difference)
+            before,after = memory_digests(original,actual)
             report['cases'].append(dict(name=c['name'],status='PASS',
-                reference_ds_sha256=sha(original.memory['DS']),
-                candidate_ds_sha256=sha(actual.memory['DS']) if actual else None,
+                reference_ds_sha256=before,candidate_ds_sha256=after,
                 trace_sha256=sha(repr(original.calls).encode())))
         wrong_marker = bytearray(reference)
         pos = wrong_marker.index(b'\xc6\x04\x02\x8f')

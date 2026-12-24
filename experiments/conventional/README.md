@@ -884,6 +884,58 @@ No field crosses a page. Each pair of clean stages gave identical
 objects and executable bytes. Only the WLIB member timestamp changed.
 The older link also matches the first 10,832 demo bytes.
 
+## Linked cache, networking and DPMI
+
+The [netlink target](makefile) compiles 17 consecutive units and uses
+[netlink.lst](netlink.lst) to preserve their physical order in WLIB.
+[WLINK](netlink.rsp) links the archive, the two heap wrappers, the network
+defaults and a [link-only host](nethost.c). The host provides temporary
+storage and a formatter callback. Do not run this executable.
+
+Use matching-decomp 2.5.211 or newer and the pinned Python dependencies
+for the optional verification. Run from the repository root. Repeat with
+`-Watcom100a $watcom100a` on **both** build commands for the earlier kit.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target netlink
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target netlink
+python experiments/conventional/check_netlink.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
+```
+
+The [verifier](check_netlink.py) compares each loose CODE segment with
+its WLIB member where applicable, its exact-build control, the linked
+image and the demo. Both compilers generated the same 11,891 CODE bytes,
+43 public entries, 709 absolute fields and 112 relative fields before
+linking. The archive covers 0x40bb4 through 0x43a1c in the demo. The
+heap pair at 0x4478c adds ten bytes. Only two of those bytes are literal,
+so the verifier requires both cache calls to each wrapper to distinguish
+the correct placement from four other hits.
+
+WLINK resolves all 155 external names to the expected 146 distinct
+providers or storage bases. The 62 internal calls and 14 internal CODE
+pointers retain their destinations, including the settings and serial port switch tables.
+The packet unit has 15 direct branches into a shared compiler return.
+None requires a post-link change.
+
+The cache contributes 281 initialized DATA bytes, 387 bytes of constants
+and 49,424 bytes of BSS. Its final pointer backs the first four bytes of
+the broadcast history guard. [netstate.c](netstate.c) reserves the next
+four and the 16 normal rows. A WLINK alias supplies the shared base.
+All four references to peer zero have the original eight-byte addend.
+The checks cover that adjacency and the ten bytes of network defaults.
+Other overlapping packet views and complete DATA order remain open.
+
+| DOS compiler and linker | LE records | Unique sites | Executable SHA-256 |
+| --- | ---: | ---: | --- |
+| 10.0a compiler, 10.0 linker | 872 | 871 | `a1e9314ac4cdfd1b0a6ba4393ec446bda1ea492a815d601c4444e246217233c0` |
+| 10.5 | 873 | 872 | `91d3abc196c08a6c2a08138734f0b68c02a5f13dabffc9da579189aa45006f6a` |
+
+Both links select 57 CLIB3R members. Each has one cross-page relocation.
+The earlier DOS prefix matches the first 10,832 demo bytes. Two clean
+runs per kit reproduced every loose object and the executable. The 17
+archive member timestamps differed. The linked-range totals exclude the
+host and the selected CLIB3R members.
+
 ## Recounting the linked ranges
 
 ```powershell
@@ -895,6 +947,6 @@ trials. It uses the pinned demo and the verified function and object
 ranges. It rejects partial overlaps, ignores repeated ranges, and compares
 the number of distinct CODE bytes and LE field starts with each row of
 the [README](../../README.md). The totals exclude archive-only trials,
-test code, runtime code, and relocation fields outside CODE. They measure
+test code, precompiled runtime members and relocation fields outside CODE. They measure
 which parts of the demo have been linked in isolation. They do not measure
 whether the complete executable can be linked with WLINK yet.

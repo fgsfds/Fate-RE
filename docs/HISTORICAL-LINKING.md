@@ -12,6 +12,14 @@ research. Keep the exact pipeline usable while the experiments evolve.
 Continue matching C when linking is blocked. Carry verified compiler or
 layout findings back into source work early.
 
+The [cache and network trial](../experiments/conventional/README.md#linked-cache-networking-and-dpmi)
+links 11,891 bytes and 709 LE sites under both compiler kits. The packet
+unit now generates every shared exit. The cache calls the restored heap
+wrappers directly. Its last BSS pointer provides the start of the broadcast
+history guard. The verifier checks the adjacent storage, all four references
+to the first normal row and all 155 external names. The temporary host
+still supplies other DATA and a formatting callback.
+
 The [menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
 now preserves the original three switch-table alignments and six jumps
 into the selection return. Both WCC386 versions generate them when the

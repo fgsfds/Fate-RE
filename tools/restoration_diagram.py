@@ -24,6 +24,7 @@ LINKED = (
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 7569, 261),
     ('Menus and save slots', 4745, 300),
+    ('Cache, networking and DPMI', 11881 + 10, 709),
 )
 ARCHIVED = (
     ('Color lookup', 968),
@@ -154,7 +155,8 @@ def trial_details(total):
         'are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses',
         'interpolation, input, palette and four loose objects. The menu trial',
         'preserves switch alignment and six shared exits. The cache still uses',
-        'a temporary target for the marker return. The counts',
+        'a temporary target for the marker return. The network trial includes',
+        'the two engine heap wrappers and all 15 packet exits. The counts',
         'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
         'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',

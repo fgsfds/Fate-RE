@@ -1,13 +1,12 @@
-#pragma pack(push, 1)
 typedef struct {
     char padding[10];
     unsigned char socket_low, socket_high;
 } IpxEventPrefix;
-#pragma pack(pop)
+typedef char IpxEventSize[sizeof(IpxEventPrefix) == 12 ? 1 : -1];
 
 extern unsigned char transport;
 extern short socket;
-extern unsigned char current_socket_low, current_socket_high;
+extern char mycompaddr[12];
 extern char compaddr[16][12];
 extern IpxEventPrefix *ipx_send_event;
 
@@ -35,9 +34,9 @@ int set_network_socket(int port)
         return -2;
 
     /* Update the event block and every stored peer address. */
-    current_socket_low = socket;
-    current_socket_high = socket >> 8;
-    ipx_send_event->socket_low = current_socket_low;
+    mycompaddr[10] = socket;
+    mycompaddr[11] = socket >> 8;
+    ipx_send_event->socket_low = mycompaddr[10];
     ipx_send_event->socket_high = socket >> 8;
     low = socket;
     index = 0;

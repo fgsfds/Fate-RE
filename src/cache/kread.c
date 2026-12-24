@@ -17,7 +17,6 @@ long lseek(int handle, long offset, int whence);
 int min(long first, long second);
 int printf(const char *format, ...);
 void exit(int status);
-int kfree(void *pointer);
 
 kread(long handle, void *buffer, long leng)
 {

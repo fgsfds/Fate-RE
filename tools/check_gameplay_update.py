@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'work/cache/python/095240b6cf469e2f88b1')]
 from differential import (BehaviorMismatch, Machine, Contract, Region, bind_bodies,
-                          first_difference, require_mutations_detected)
+                          first_difference, memory_digests, require_mutations_detected)
 from le_fixups import read_le_fixups, pointer_range
 
 ENTRY, SIZE, DS, DATA_SIZE = 0x14133, 1245, 0x80000, 0x360000
@@ -446,10 +446,10 @@ def main():
             check_reference(case, expected)
             actual = exercise(candidate, case)
             difference = first_difference(expected, actual)
+            before,after = memory_digests(expected,actual)
             row = dict(case=case, status='FAIL' if difference else 'PASS',
                        reference_calls=expected.calls, candidate_calls=actual.calls,
-                       reference_ds_sha256=sha(expected.memory['DS']),
-                       candidate_ds_sha256=sha(actual.memory['DS']))
+                       reference_ds_sha256=before,candidate_ds_sha256=after)
             report['cases'].append(row)
             if difference:
                 raise AssertionError(f"{case['name']}: {difference}")

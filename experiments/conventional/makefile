@@ -172,6 +172,50 @@ menus.lib : menuunit.obj menus.lst
 menus.exe : menus.lib menuhost.obj menus.rsp
     $(LD) @menus.rsp
 
+# Runtime callbacks, cache, networking and the two DPMI entry points.
+netlink : netlink.exe .SYMBOLIC
+
+rtprint.obj : rtprint.c
+exitcb.obj : exitcb.c
+exitreg.obj : exitreg.c
+
+cacheunt.obj : cacheunt.c cacheprf.c initcach.c allocach.c agecache.c report.c &
+               initgr.c uninitgr.c kopen4.c kread.c klseek.c kfilelen.c kclose.c &
+               msgconst.c cachemsg.c cacheglo.c
+    $(CC) cacheunt.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+initnet.obj : initnet.c netstop.c ipxctx.c serialin.c
+serstop.obj : serstop.c
+netsend.obj : netsend.c
+comsend.obj : comsend.c
+startcom.obj : startcom.c
+comhandl.obj : comhandl.c
+
+netinitc.obj : netinitc.c netuninc.c sendpack.c getpkt.c initcrc.c getcrc.c &
+               convallo.c simint.c instbico.c uninstbc.c netctrl.c netregs.h netpkt.h
+    $(CC) netinitc.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+joinnet.obj : joinnet.c
+netready.obj : netready.c
+outqueue.obj : outqueue.c
+ipxsock.obj : ipxsock.c
+dpmirm.obj : dpmirm.c dpmiregs.h
+dpmifar.obj : dpmifar.c dpmiregs.h
+engheap.obj : engheap.c
+netstate.obj : netstate.c netpkt.h netdefs.c
+
+nethost.obj : nethost.c netpkt.h
+    $(CC) nethost.c $(HOSTFLAGS) /fo=$@
+
+netlink.lib : rtprint.obj exitcb.obj exitreg.obj cacheunt.obj initnet.obj &
+              serstop.obj netsend.obj comsend.obj startcom.obj comhandl.obj &
+              netinitc.obj joinnet.obj netready.obj outqueue.obj ipxsock.obj &
+              dpmirm.obj dpmifar.obj netlink.lst
+    $(AR) netlink.lib /n /b @netlink.lst
+
+netlink.exe : netlink.lib engheap.obj netstate.obj nethost.obj netlink.rsp
+    $(LD) @netlink.rsp
+
 palette : palette.exe .SYMBOLIC
 
 palfade.obj : palfade.c palfade.h fadetab.c fadeloop.c palstart.c &

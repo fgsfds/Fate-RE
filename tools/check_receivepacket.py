@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'tools'), str(ROOT/'work/cache/python/095240b6cf469e2f88b1')]
 from differential import (Machine, Contract, Region, Observation, bind_bodies, first_difference,
-                          require_mutations_detected)
+                          memory_digests, require_mutations_detected)
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups, pointer_range
 
@@ -429,11 +429,10 @@ def main():
             processreservedmessage='AX signed length/EDX buffer; modifies EAX/EDX; optional first-byte rewrite tests caller reload'),
         model_scope='Bounded serial streams and IPX packet/history states; synchronous rings; truncated serial frames read at most two initialized sync prefix bytes; full DS and saved-register verification; FF broadcasts require sender != local and local in the valid player chain; no live driver or concurrent producer')
     try:
-        candidates={}
+        production=None
         if args.production_object:
             obj=args.production_object.read_bytes()
             production,fixups=production_body(exe,obj,reference)
-            candidates={'production':production}
             report.update(exact_verified=True,candidate_object_sha256=sha(obj),
                 retained_asm_bytes=0,restored_c_bytes=SIZE,
                 production_object=str(args.production_object.resolve()),
@@ -446,14 +445,13 @@ def main():
             original=exercise(reference,c)
             difference=first_difference(expected,original)
             assert not difference,'original %s: %s'%(c['name'],difference)
-            hashes={}
-            for name,body in candidates.items():
-                actual=exercise(body,c)
+            actual=exercise(production,c) if production is not None else None
+            if actual is not None:
                 difference=first_difference(expected,actual)
-                assert not difference,'%s %s: %s'%(name,c['name'],difference)
-                hashes[name]=sha(actual.memory['DS'])
+                assert not difference,'production %s: %s'%(c['name'],difference)
+            before,after=memory_digests(original,actual)
             report['cases'].append(dict(name=c['name'],status='PASS',
-                reference_ds_sha256=sha(original.memory['DS']),candidate_ds_sha256=hashes,
+                reference_ds_sha256=before,candidate_ds_sha256={'production':after} if actual else {},
                 trace_sha256=sha(repr(original.calls).encode())))
         wrong_marker=bytearray(reference)
         pos=wrong_marker.index(bytes.fromhex('3d8f000000'))

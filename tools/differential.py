@@ -1,9 +1,12 @@
 """Bounded behavioral comparisons; a behavioral PASS never qualifies exact code."""
+from contextlib import contextmanager
 from dataclasses import dataclass
+from functools import cache
 from hashlib import sha256
 import json
 from pathlib import Path
 from struct import pack
+import sys
 
 from unicorn import Uc, UcError, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn import x86_const
@@ -54,6 +57,44 @@ class Observation:
     registers: dict
     memory: dict
     calls: tuple
+
+
+def memory_digests(reference, candidate, region='DS'):
+    """Hash identical snapshots once, retaining both digests on failure."""
+    original = reference.memory[region]
+    digest = sha256(original).hexdigest()
+    if candidate is None:
+        return digest, None
+    actual = candidate.memory[region]
+    return digest, digest if actual == original else sha256(actual).hexdigest()
+
+
+@cache
+def _process_timer():
+    # Only request finer ticks where Windows supports per-process periods.
+    if sys.platform != 'win32' or sys.getwindowsversion().build < 19041:
+        return None
+    import ctypes
+    try:
+        timer = ctypes.WinDLL('winmm.dll', winmode=0x800)  # LOAD_LIBRARY_SEARCH_SYSTEM32
+        for function in (timer.timeBeginPeriod, timer.timeEndPeriod):
+            function.argtypes = (ctypes.c_uint,)
+            function.restype = ctypes.c_uint
+        return timer
+    except (OSError, AttributeError):
+        return None
+
+
+@contextmanager
+def _emulator_timer():
+    """Avoid a coarse timer tick when Unicorn joins its timeout thread."""
+    timer = _process_timer()
+    active = timer is not None and timer.timeBeginPeriod(1) == 0
+    try:
+        yield
+    finally:
+        if active:
+            timer.timeEndPeriod(1)
 
 
 def execution_guard_ranges(code, stubs):
@@ -165,8 +206,9 @@ class Machine:
             hooks = [self.cpu.hook_add(UC_HOOK_CODE, code_hook)]
         hooks.append(self.cpu.hook_add(UC_HOOK_MEM_WRITE, write_hook))
         try:
-            self.cpu.emu_start(contract.entry, contract.stop, count=contract.instruction_limit,
-                               timeout=contract.wall_timeout_us)
+            with _emulator_timer():
+                self.cpu.emu_start(contract.entry, contract.stop, count=contract.instruction_limit,
+                                   timeout=contract.wall_timeout_us)
         except UcError as error:
             raise BehaviorMismatch(f'guest execution failed: {error}') from error
         finally:

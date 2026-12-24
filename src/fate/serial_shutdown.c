@@ -18,9 +18,9 @@ extern long drain_budget(long);
 #pragma aux drain_budget = parm [edx] value [edx] modify exact [];
 extern unsigned long irq_bit(unsigned long);
 #pragma aux irq_bit = parm [ebx] value [ebx] modify exact [];
-/* Select the PIC line once the vector and command port registers are loaded. */
-extern unsigned long irq_line(unsigned long vector, unsigned int port);
-#pragma aux irq_line = "and ecx, 7" parm [ecx] [edx] value [ecx] modify exact [ecx];
+
+extern unsigned outp(unsigned, unsigned);
+#pragma intrinsic(outp)
 
 void shutdown_serial_network(void)
 {
@@ -34,9 +34,9 @@ void shutdown_serial_network(void)
     disable_interrupts();
     {
         unsigned long mask = irq_bit(1UL);
-        unsigned long irq = irq_line(*(volatile long *)&comvect, 0x21);
+        unsigned long irq = *(volatile long *)&comvect & 7UL;
         unsigned int current = port_in(0x21);
-        port_out(0x21, current | (mask << irq));
+        outp(0x21, current | (mask << irq));
     }
     if (serial_uses_uart) {
         port_out(*comport + 1, 0);

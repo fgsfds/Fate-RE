@@ -54,7 +54,7 @@ def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT'
 
 
 def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_bindings=None,
-                scopes=None, compare_providers=None):
+                scopes=None, compare_providers=None, peer_code=None):
     lib = stage / (trial.name + '.lib')
     if scopes is None:
         members = report(rekit, 'relocs', lib, '--members')
@@ -78,7 +78,12 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
         if trial.aliases:
             options.extend(['--wlink-aliases', stage / (trial.name + '.rsp')])
         options.extend(['--wlink-map', link_map, '--require-clean-map'])
+    if peer_code:
+        minimum, check_evidence = peer_code
+        options.extend(['--peer-code', '--min-literal-bytes', str(minimum)])
     info = report(rekit, 'omf-candidates', image, lib, *options, '--segment', '_TEXT')
+    if peer_code:
+        check_evidence(info, demo)
     if compare_providers:
         compare_providers(info['provider_comparison'])
     archive, *others = info['inputs']
@@ -110,10 +115,12 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
         require(unit in units and unit not in positions and bool(member) == (unit in trial.units),
                 f'Unexpected unit {unit}')
         size, count, absolute, relative, address = units[unit]
+        # Some units export DATA and BSS in addition to the selected CODE.
+        publics = [p for p in match['publics'] if p['segment'] == match['segment']['segment']]
         pos, = match['placements']
         positions[unit] = pos['address']
         calls = [b for b in pos['bindings'] if b['relative']]
-        require((match['segment']['size'], len(match['publics']), len(pos['bindings']), len(calls))
+        require((match['segment']['size'], len(publics), len(pos['bindings']), len(calls))
                 == (size, count, absolute + relative, relative), f'{unit} changed layout or bindings')
         if check_bindings:
             check_bindings(unit, pos, demo)
@@ -124,11 +131,11 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
         if scopes is not None:
             scope = scopes[unit]
             require(scope['layout']['size'] == size and scope['relocations'] == len(pos['bindings'])
-                    and scope['symbols'] == match['publics'], f'{unit} archived layout or symbols')
+                    and scope['symbols'] == publics, f'{unit} archived layout or symbols')
             continue
         obj = stage / (unit + '.obj')
         layout = report(rekit, 'omf-layout', obj, '--segment', 'CODE')['layout']
-        require(layout['publics'] == [dict(name=p['name'], offset=p['offset']) for p in match['publics']],
+        require(layout['publics'] == [dict(name=p['name'], offset=p['offset']) for p in publics],
                 f'{unit} archive publics')
         if member:
             compare_code(rekit, obj, lib, '--actual-member', str(member['ordinal']))

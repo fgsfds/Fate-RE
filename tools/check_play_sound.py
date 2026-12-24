@@ -10,7 +10,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'work/cache/python/095240b6cf469e2f88b1')]
-from differential import Machine, Contract, Region, Observation, bind_bodies, first_difference, require_mutations_detected
+from differential import (Machine, Contract, Region, Observation, bind_bodies, first_difference,
+                          memory_digests, require_mutations_detected)
 from le_fixups import read_le_fixups, pointer_range
 from compare_exe import TARGET_SHA256
 from unicorn import UC_HOOK_CODE
@@ -406,9 +407,10 @@ def main():
             report['original_model_cases_passed'] += 1
             actual = exercise(candidate,c) if candidate is not None else observed
             difference = first_difference(observed,actual)
+            before,after = memory_digests(observed,actual)
             report['cases'].append(dict(name=c['name'],status='FAIL' if difference else 'PASS',
-                calls=len(observed.calls),reference_ds_sha256=sha(observed.memory['DS']),
-                candidate_ds_sha256=sha(actual.memory['DS']),trace_sha256=sha(repr(observed.calls).encode())))
+                calls=len(observed.calls),reference_ds_sha256=before,
+                candidate_ds_sha256=after,trace_sha256=sha(repr(observed.calls).encode())))
             assert not difference, f"candidate {c['name']}: {difference}"
         wrong = bytearray(ref)
         pos = wrong.index(pack('<I',0x7fff7fff))

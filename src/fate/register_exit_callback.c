@@ -7,8 +7,6 @@ extern ExitCallback exit_callbacks[];
 extern void run_exit_callbacks(void);
 extern ExitCallback atexit_hook;
 /* Keep the Watcom call and count registers used by the original routine. */
-extern ExitCallback keep_exit_callback(ExitCallback);
-#pragma aux keep_exit_callback = "" parm [ebx] value [ebx] modify exact [];
 extern ExitCallback keep_exit_dispatcher(ExitCallback);
 #pragma aux keep_exit_dispatcher = "" parm [edx] value [edx] modify exact [];
 extern int keep_exit_count(int);
@@ -27,10 +25,10 @@ int register_exit_callback(ExitCallback callback)
     atexit_hook = dispatcher;
     if (count < 32) {
         int status = keep_exit_status(count);
-        int next = keep_next_exit_count(count + 1);
+        int next = count + 1;
         /* Publish the callback before incrementing the visible count. */
-        ((ExitCallback volatile *)exit_callbacks)[count] = keep_exit_callback(function);
-        exit_callback_count = next;
+        ((ExitCallback volatile *)exit_callbacks)[count] = function;
+        exit_callback_count = keep_next_exit_count(next);
         /* The two copies of the prior count produce the original zero status. */
         return status ^ count;
     }

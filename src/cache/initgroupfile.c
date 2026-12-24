@@ -9,11 +9,11 @@ extern long groupfil, groupfilpos, numfiles;
 extern char *filelist;
 extern long *fileoffs;
 extern char group_list_allocation_error[], group_offsets_allocation_error[];
-int uninitgroupfile(void);
+void uninitgroupfile(void);
 int open(const char *filename, int flags, ...);
 int read(int handle, void *buffer, unsigned int length);
 int close(int handle);
-void *kmalloc(long size);
+void *engine_malloc(unsigned size);
 int printf(const char *format, ...);
 void exit(int status);
 
@@ -40,9 +40,9 @@ initgroupfile(char *filename)
 		}
 		numfiles = ((long)buf[12])+(((long)buf[13])<<8)+(((long)buf[14])<<16)+(((long)buf[15])<<24);
 
-		if ((filelist = (char *)kmalloc(numfiles<<4)) == 0)
+		if ((filelist = (char *)engine_malloc(numfiles<<4)) == 0)
 			{ printf(group_list_allocation_error); exit(0); }
-		if ((fileoffs = (long *)kmalloc((numfiles+1)<<2)) == 0)
+		if ((fileoffs = (long *)engine_malloc((numfiles+1)<<2)) == 0)
 			{ printf(group_offsets_allocation_error); exit(0); }
 
 		read(groupfil,filelist,numfiles<<4);

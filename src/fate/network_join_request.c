@@ -1,6 +1,6 @@
 extern unsigned char transport;
 extern long network_id_byte, myconnectnum;
-extern const char ipx_local_address[];
+extern char mycompaddr[12];
 extern void send_packet(int, char *, int);
 #pragma aux send_packet modify exact [eax edx ebx];
 /* Read the low counter byte. Watcom reloads DX for each timer sample. */
@@ -38,7 +38,7 @@ void send_network_join_request(void)
         goto test;
         do {
             ++index;
-            packet[index + 4] = ipx_local_address[index - 1];
+            packet[index + 4] = mycompaddr[index - 1];
         test:
             ;
         } while (index < 10);

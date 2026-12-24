@@ -17,13 +17,13 @@ long lseek(int handle, long offset, int whence);
 int min(long first, long second);
 int printf(const char *format, ...);
 void exit(int status);
-int kfree(void *pointer);
+void engine_free(void *pointer);
 
-uninitgroupfile()
+void uninitgroupfile(void)
 {
 	if (groupfil != -1)
 	{
-		kfree(filelist); kfree(fileoffs);
+		engine_free(filelist); engine_free(fileoffs);
 		close(groupfil);
 		groupfil = -1;
 	}

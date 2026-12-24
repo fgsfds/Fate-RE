@@ -14,7 +14,7 @@ void exit(int status);
     "int 0x10",\
     parm [eax]\
 
-reportandexit()
+void reportandexit(void)
 {
     long i, j;
     setvmode(0x3);

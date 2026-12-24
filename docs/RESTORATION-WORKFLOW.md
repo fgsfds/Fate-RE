@@ -289,6 +289,12 @@ not manual ESP edits. Seed runtime tables when mapped BSS is empty and poison
 callback-clobbered state. State modeled bodies/input limits. Test mutations with
 valid objects that reach the intended diagnostic.
 
+On Windows builds 19041 and later, `Machine.run` requests a one-millisecond
+timer period while Unicorn is running and releases it on exit. This cuts the
+delay when the timeout thread finishes. Both execution limits remain active.
+Use `memory_digests` when reporting both final memory images. It hashes one
+copy after byte equality and retains distinct hashes for differing images.
+
 Two regression lessons: byte-identical signed arithmetic can still have overflow/
 shift UB; equal numeric offsets do not prove CODE/DATA relocation classes.
 Check semantics and typed bindings separately. Selected phase agreement does

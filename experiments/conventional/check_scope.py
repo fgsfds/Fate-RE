@@ -9,6 +9,7 @@ from check_collide import COLLIDE
 from check_defaults import DEFAULTS
 import check_front
 import check_menus
+import check_netlink
 import check_gamecore
 from check_geometry import BLOCK, GEOMETRY
 from check_palette import PALETTE
@@ -55,6 +56,7 @@ def trials():
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
     yield units(check_menus.UNITS)
+    yield units(check_netlink.UNITS) + units(check_netlink.DIRECT)
 
 
 def verify(image):

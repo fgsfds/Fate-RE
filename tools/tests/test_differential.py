@@ -25,6 +25,36 @@ def execute(body, *, writable=(), contract=None):
     return machine.run(REGISTERS)
 
 
+class FixtureOverhead(unittest.TestCase):
+    def test_hash_reuse_needs_equal_memory_and_preserves_failure_evidence(self):
+        def state(payload):
+            return diff.Observation({}, {'DS': bytes(payload)}, ())
+
+        a, b = state([1, 2]), state([1, 3])
+        left, right = (sha256(x.memory['DS']).hexdigest() for x in (a, b))
+        with patch.object(diff, 'sha256', wraps=sha256) as digest:
+            self.assertEqual(diff.memory_digests(a, state([1, 2])), (left, left))
+            self.assertEqual(digest.call_count, 1)
+            self.assertEqual(diff.memory_digests(a, b), (left, right))
+            self.assertEqual(digest.call_count, 3)
+            self.assertEqual(diff.memory_digests(a, None), (left, None))
+
+    def test_timer_is_balanced_on_failure_and_unavailable_is_harmless(self):
+        timer = Mock()
+        timer.timeBeginPeriod.return_value = 0
+        with patch.object(diff, '_process_timer', return_value=timer):
+            with self.assertRaisesRegex(RuntimeError, 'stopped'), diff._emulator_timer():
+                raise RuntimeError('stopped')
+            timer.timeBeginPeriod.assert_called_once_with(1)
+            timer.timeEndPeriod.assert_called_once_with(1)
+            timer.timeBeginPeriod.return_value = 1
+            with diff._emulator_timer():
+                pass
+            timer.timeEndPeriod.assert_called_once_with(1)
+        with patch.object(diff, '_process_timer', return_value=None), diff._emulator_timer():
+            self.assertEqual(execute(b'\xc3').registers['eax'], 7)
+
+
 class BehavioralContract(unittest.TestCase):
     def test_boundary_ranges_cover_short_spans_gaps_endings_and_stubs_once(self):
         code = [(0x1100, 0x1119), (0x1000, 0x100e), (0x1100 - 15, 0x1100)]
