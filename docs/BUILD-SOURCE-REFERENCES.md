@@ -831,12 +831,16 @@ requires that precise difference and checks the actual table bindings
 after linking. The strict historical object comparison still differs.
 
 In separate marker builds, both compilers emitted 41 helper expansions
-covering 725 bytes with no branch widening. The exact build selects only the
-[34 compiler-generated ranges](../tools/slope_flow.py) that previously
-used standalone assembly. It keeps the earlier C placements, including
-384 bytes that the whole unit would replace with inline helpers. The
-114-byte transfer leaves 282 standalone and 187 inline bytes in this
-routine. The remaining compiler-generated instructions total 2,826 bytes.
+covering 725 bytes with no branch widening. The exact build selects the
+[294-byte entry and 34 control flow ranges](../tools/slope_flow.py).
+The entry ends just after the conditional call to `loadtile`. The next
+[330 bytes](../src/engine/grouscan_geometry.c) share its stack frame.
+Together these two placements replace nine previous pieces. The compiler
+now resolves the four branches to the common return, and C generates nine
+stack accesses in the wall calculations. This preserves the 384 compiler
+bytes that using all the original helper expansions would replace with
+inline assembly. The exact build counts 2,954 compiler instruction bytes,
+282 standalone and 59 inline assembly bytes here.
 
 ### Sprite queue and renderer
 

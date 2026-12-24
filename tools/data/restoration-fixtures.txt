@@ -79,8 +79,8 @@ check_hline {exe} {build}/hline.obj | hline
 check_ceilscan_tail {exe} {build}/planes.obj | planes
 check_florscan_tail {exe} {build}/planes.obj | planes
 check_florscan_entry {exe} {build}/planes.obj | planes
-check_slope_flow {exe} {build}/grflow.obj | grflow grouentr grougeom gcolrast gcolshad gaxes gtexmap grastini gfloat
-check_grouscan_entry {exe} {build}/grouentr.obj | grouentr
+check_slope_flow {exe} {build}/grflow.obj | grflow grougeom gcolrast gcolshad gaxes gtexmap grastini gfloat
+check_grouscan_entry {exe} {build}/grflow.obj {build}/grougeom.obj | grflow grougeom
 check_grouscan_geometry {exe} {build}/grougeom.obj | grougeom
 check_ceilscan_entry {exe} {build}/planes.obj | planes
 check_owallmost {exe} {build}/wallproj.obj | wallproj

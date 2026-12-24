@@ -704,11 +704,6 @@ FUNCTION_ADDRESSES.update({
     'wallmost_': 0x5e824,
     'ceilscan_': 0x478b5,
     'grouscan_': 0x5f1f8,
-    'grouscan_select_floor_': 0x5f273,
-    'grouscan_select_tile_': 0x5f2c3,
-    'grouscan_require_tile_': 0x5f2e7,
-    'grouscan_touch_tile_': 0x5f31e,
-    'grouscan_restore_stack_': 0x5fed0,
     'florscan_': 0x47f0c,
     'hline_': 0x4a7f3,
     'sethlinesizes_': 0x73ff0,
@@ -752,15 +747,7 @@ DATA_OFFSETS.update({
     '_slope_view_axis_x': 0x286a78,
     '_slope_view_axis_y': 0x286a7c,
 })
-LEAVES['grouscan_wall_vector_'] = (0x84951, 71)
-LEAVES['grouscan_wall_length_'] = (0x84998, 61)
-LEAVES['grouscan_inverse_length_'] = (0x849d5, 61)
-LEAVES['grouscan_scale_wall_vector_'] = (0x84a12, 86)
-LEAVES['grouscan_'] = (0x847f8, 123)
-LEAVES['grouscan_select_floor_'] = (0x84873, 80)
-LEAVES['grouscan_select_tile_'] = (0x848c3, 36)
-LEAVES['grouscan_require_tile_'] = (0x848e7, 55)
-LEAVES['grouscan_touch_tile_'] = (0x8491e, 51)
+LEAVES['grouscan_tile_geometry_'] = (0x8491e, 330)
 LEAVES['florscan_'] = (0x6d50c, 1658)
 LEAVES['hline_'] = (0x6fdf3, 565)
 LEAVES['clearview_'] = (0x82399, 751)
@@ -13502,57 +13489,19 @@ LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
 
 FUNCTION_ADDRESSES['fillpolygon_'] = 0x5bfb7
 LEAVES.update({
-    'automap_length_5a320_': (0x7f920, 5),
-    'automap_length_5a325_': (0x7f925, 61),
-    'automap_length_5a4a7_': (0x7faa7, 5),
-    'automap_length_5a4ac_': (0x7faac, 61),
+    'automap_length_5a320_': (0x7f920, 66),
+    'automap_length_5a4a7_': (0x7faa7, 66),
     'automap_wall_length_zero_': (0x7f962, 2),
 })
 LEAF_CODE_SLICES.update({
-    'automap_length_5a320_': ('grouscan_wall_vector_', 66, 71, 71),
-    'automap_length_5a325_': ('grouscan_wall_length_', 0, 61, 61),
-    'automap_length_5a4a7_': ('grouscan_wall_vector_', 66, 71, 71),
-    'automap_length_5a4ac_': ('grouscan_wall_length_', 0, 61, 61),
+    'automap_length_5a320_': ('grouscan_tile_geometry_', 117, 183, 330),
+    'automap_length_5a4a7_': ('grouscan_tile_geometry_', 117, 183, 330),
     'automap_wall_length_zero_': ('opaque_group_has_lanes_', 0, 2, 11),
 })
-LEAF_CONTEXT_SHA256.update({
-    'grouscan_wall_vector_': '8d3ef2cd1313a27f910b6d237339120791cc51709b4ec13a8a05cc0d8028a6d3',
-    'grouscan_wall_length_': '1f765cd044c7248e77e843bb2a228450801cd6f56995416bdd0500b6dc3b8bd7',
-})
-LEAF_CONTEXT_FIXUPS.update({
-    'grouscan_wall_vector_': {5: ('_wall', False, 0), 31: ('_wall', False, 0), 51: ('_wall', False, 4), 67: ('_sqrt_float_bits', False, 0)},
-    'grouscan_wall_length_': {2: ('_sqrt_float_bits', False, 0), 8: ('_sqrt_float_bits', False, 0), 14: ('_sqrt_float_bits', False, 3), 29: ('_sqrtable', False, 0), 52: ('_sqrtable', False, 0)},
-})
-grouscan_length_records = {
-    'flat_groups': [2],
-    'fixups': [
-        [1, 5, 4, 9, False, [1, 2], [2, 1], 0, '_wall'],
-        [1, 31, 4, 9, False, [1, 2], [2, 1], 0, '_wall'],
-        [1, 51, 4, 9, False, [1, 2], [2, 1], 0, '_wall'],
-        [1, 67, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 73, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 79, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 85, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 100, 4, 9, False, [1, 2], [2, 3], 0, '_sqrtable'],
-        [1, 123, 4, 9, False, [1, 2], [2, 3], 0, '_sqrtable'],
-        [1, 135, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 141, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 149, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 156, 4, 9, False, [1, 2], [2, 2], 0, '_sqrt_float_bits'],
-        [1, 181, 4, 9, False, [1, 2], [2, 4], 0, '_reciptable'],
-        [1, 223, 4, 9, False, [1, 2], [2, 5], 0, '_view_width_reciprocal'],
-        [1, 228, 4, 9, False, [1, 2], [2, 6], 0, '_view_ray_y'],
-        [1, 244, 4, 9, False, [1, 2], [2, 5], 0, '_view_width_reciprocal'],
-        [1, 251, 4, 9, False, [1, 2], [2, 7], 0, '_slope_view_axis_x'],
-        [1, 258, 4, 9, False, [1, 2], [2, 8], 0, '_view_ray_x'],
-        [1, 264, 4, 9, False, [1, 2], [2, 7], 0, '_slope_view_axis_x'],
-        [1, 275, 4, 9, False, [1, 2], [2, 9], 0, '_slope_view_axis_y'],
-    ],
-}
-LEAF_CONTEXT_RECORDS.update(dict.fromkeys((
-    'grouscan_wall_vector_',
-    'grouscan_wall_length_',
-), grouscan_length_records))
+# Pin the whole reused context, including the original order and identity
+# of all 27 DATA references and the addends in the instruction bytes.
+LEAF_CONTEXT_SHA256['grouscan_tile_geometry_'] = '1f98d2141122ebc32e91907dc852113a149e674e1855a08fecaaed9ed3e8a6f0'
+LEAF_CONTEXT_RECORD_SHA256['grouscan_tile_geometry_'] = '003e0ff04a9694ede57d3c73efb41fecf98e5981b85c36e3f1a074fe33267ebd'
 LEAVES.update({
     'automap_raster_5a516_': (0x7fb16, 67),
     'automap_raster_5a55b_': (0x7fb5b, 12),

@@ -16,11 +16,11 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.813%** of 414,639 CODE bytes.
+**Known assembly remaining 8.782%** of 414,639 CODE bytes.
 This includes 20,983 standalone bytes (5.061%, including tables and alignment)
-and 15,558 inline bytes (3.752%).
+and 15,430 inline bytes (3.721%).
 
-C generated **372,937 instruction bytes (89.943%)**.
+C generated **373,065 instruction bytes (89.973%)**.
 Compiler tables and alignment account for 5,161 more bytes.
 All CODE bytes are now accounted for.
 

@@ -10,7 +10,9 @@ from unicorn.x86_const import (
     UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
+from check_grouscan_geometry import TILE as TILE_ENTRY, tile_geometry
 from check_start_hook import DS, image
+from slope_flow import ENTRY_BYTES, PUBLICS
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
     DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations,
@@ -18,11 +20,6 @@ from verify_c_leaf import (
 
 ENTRY, BODY, RESTORE = 0x5F1F8, 0x5F351, 0x5FED0
 CEILING, FLOOR, ANIMATE, LOAD_TILE = 0x5DE70, 0x5DF75, 0x50758, 0x4BB0D
-SPANS = (
-    ('grouscan_', ENTRY, 123), ('grouscan_select_floor_', 0x5F273, 80),
-    ('grouscan_select_tile_', 0x5F2C3, 36), ('grouscan_require_tile_', 0x5F2E7, 55),
-    ('grouscan_touch_tile_', 0x5F31E, 51),
-)
 STACK, STOP, PIXELS = 0x3F0000, 0x3FF000, 0x350000
 FRAME = STACK - 0x74
 CAMERA_X, CAMERA_Y, CAMERA_Z = 490, 820, 600
@@ -58,11 +55,12 @@ CASES = (
 )
 
 
-def run_case(code, original, case):
+def run_case(code, tail, case, start):
+    body = start + (BODY - ENTRY)
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3F0000)
-    machine.mem_write(ENTRY, code)
-    machine.mem_write(RESTORE, original[RESTORE:RESTORE + 7])
+    machine.mem_write(start, code)
+    machine.mem_write(start + (RESTORE - ENTRY), tail)
 
     def address(name, offset=0):
         return DS + DATA_OFFSETS['_' + name] + offset
@@ -124,14 +122,14 @@ def run_case(code, original, case):
             (0x28, 630 if case.floor else 610),
         ):
             assert unpack('<i', cpu.mem_read(FRAME + offset, 4))[0] == expected
-        handoffs.append(BODY)
+        handoffs.append(body)
         cpu.emu_stop()
 
     for target in (CEILING, FLOOR, ANIMATE, LOAD_TILE):
         machine.mem_write(target, b'\xc3')
         machine.hook_add(UC_HOOK_CODE, on_call, begin=target, end=target)
-    machine.mem_write(BODY, b'\xc3')
-    machine.hook_add(UC_HOOK_CODE, on_body, begin=BODY, end=BODY)
+    machine.mem_write(body, b'\xc3')
+    machine.hook_add(UC_HOOK_CODE, on_body, begin=body, end=body)
     machine.mem_write(STACK, pack('<I', STOP))
     for register, value in zip(SAVED, PRIOR):
         machine.reg_write(register, value)
@@ -142,7 +140,7 @@ def run_case(code, original, case):
     ):
         machine.reg_write(register, value)
 
-    machine.emu_start(ENTRY, STOP, count=6000)
+    machine.emu_start(start, STOP, count=6000)
     visible = case.relative_z > 0 if case.floor else case.relative_z < 0
     ready = visible and min(case.width, case.height) > 0
     expected_calls = [(FLOOR if case.floor else CEILING, SECTOR, CAMERA_X, CAMERA_Y)]
@@ -156,8 +154,8 @@ def run_case(code, original, case):
     else:
         assert read('globalpicnum', fmt='h') == -1
     if ready:
-        assert handoffs == [BODY]
-        assert machine.reg_read(UC_X86_REG_EIP) == BODY
+        assert handoffs == [body]
+        assert machine.reg_read(UC_X86_REG_EIP) == body
         assert read('waloff', selected * 4) == PIXELS
         assert read('walock', selected, 'B') == max(case.lock, 199)
         assert read('gotpic', slot, 'B') == (0x80 | (1 << bit))
@@ -173,41 +171,42 @@ def run_case(code, original, case):
     assert calls == expected_calls, (calls, expected_calls)
 
 
-def check(executable, obj):
+def check(executable, obj, geometry):
     original = image(executable)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(executable)['pointers']
+    raw = ENTRY + 0x25600
+    code, fields = bind_leaf_details(obj, 'grouscan_', DATA_OFFSETS, address=ENTRY,
+                                     functions=FUNCTION_ADDRESSES)
+    assert len(code) == ENTRY_BYTES == TILE_ENTRY - ENTRY
+    assert code == executable[raw:raw + ENTRY_BYTES] and len(fields) == 22
+    verify_leaf_relocations(code, fields, read_le_fixups(executable)['pointers'], ENTRY)
+    touch = tile_geometry(executable, geometry, original)[:BODY - TILE_ENTRY]
     loaded = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
-    for symbol, entry, size in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry,
-                                             functions=FUNCTION_ADDRESSES)
-        assert len(code) == size and code == executable[raw:raw + size], symbol
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry,
-                                    functions=FUNCTION_ADDRESSES)
-        restored.extend(code)
-    assert len(restored) == BODY - ENTRY
-
-    for label, code in (('original', original[ENTRY:BODY]), ('restored', bytes(restored))):
+    public, size, _ = PUBLICS['grflow']
+    for start in (ENTRY, 0x330000):
+        whole, _ = bind_leaf_details(obj, public, loaded, address=start,
+                                     functions=FUNCTION_ADDRESSES)
+        assert len(whole) == size and whole[ENTRY_BYTES:BODY - ENTRY] == touch
+        if start == ENTRY:
+            assert whole == original[ENTRY:ENTRY + size]
+        tail = whole[RESTORE - ENTRY:]
+        assert tail == bytes.fromhex('83 c4 68 5d 5f 5e c3')
+        body = whole[:ENTRY_BYTES] + touch
         for case in CASES:
             try:
-                run_case(code, original, case)
+                run_case(body, tail, case, start)
             except AssertionError as error:
-                raise AssertionError(f'{label}: {case.name}: {error}') from error
-    return relocations
+                raise AssertionError(f'{start:#x}: {case.name}: {error}') from error
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing the slope scan entry')
+    parser.add_argument('geometry', type=Path, help='Watcom object containing the tile touch')
     args = parser.parse_args()
-    relocations = check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {BODY - ENTRY} slope scan entry bytes, {relocations} LE relocations, '
-          f'{len(CASES)} original and {len(CASES)} restored cases')
+    check(args.executable.read_bytes(), args.object.read_bytes(), args.geometry.read_bytes())
+    print(f'PASS: {BODY - ENTRY} slope scan entry bytes, 28 LE relocations, '
+          f'{len(CASES)} cases at each of two addresses')
 
 
 if __name__ == '__main__':

@@ -5,6 +5,10 @@ PUBLICS = {'grflow': ('slope_control_flow_', 3295,
                       'c2d58e12697b2cfe634d8173b9a2079962aa5006e7c0feeb8c9fee9ba636778a')}
 RECORDS = {'slope_control_flow_': '70ffddcfafa6dbfc939b873da61a0f6e6febf97db3bf9078d9cbbfb548251691'}
 
+# The full unit supplies the plane selection through the last loadtile call.
+# The restored tile touch starts at the next instruction.
+ENTRY_BYTES = 294
+
 # Keep earlier C placements and the original arithmetic helpers. All branches
 # retain their compiler displacements, including edges into other placements.
 RUNS = (
@@ -19,5 +23,5 @@ RUNS = (
 
 
 def placements():
-    return tuple((f'slope_flow_{offset:03x}_', 'grflow', offset, offset, size)
-                 for offset, size in RUNS)
+    return (('grouscan_', 'grflow', 0, 0, ENTRY_BYTES),) + tuple(
+        (f'slope_flow_{offset:03x}_', 'grflow', offset, offset, size) for offset, size in RUNS)

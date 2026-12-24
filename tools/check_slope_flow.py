@@ -5,7 +5,7 @@ from pathlib import Path
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_GRP_JUMP, CS_OP_IMM
 
 from le_fixups import read_le_fixups
-from slope_flow import ENTRY, PUBLICS, RUNS
+from slope_flow import ENTRY, ENTRY_BYTES, PUBLICS, RUNS
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
 
 
@@ -28,7 +28,11 @@ def verify(image, obj):
             op = ins.operands[0]
             if op.type != CS_OP_IMM or op.imm not in starts:
                 raise ValueError(f'Unexpected slope branch at {ins.address:#x}')
-    end = 0
+    end = ENTRY_BYTES
+    if ENTRY + end not in starts or sum(site < end for site in fields) != 22:
+        raise ValueError('Invalid slope entry placement')
+    if any(site < end < site + 4 for site in fields):
+        raise ValueError('DATA field crosses the tile handoff')
     for offset, length in RUNS:
         if (offset < end or length <= 0 or ENTRY + offset not in starts
                 or ENTRY + offset + length not in starts | {ENTRY + size}
@@ -45,4 +49,4 @@ if __name__ == '__main__':
     parser.add_argument('object', type=Path)
     args = parser.parse_args()
     verify(args.image.read_bytes(), args.object.read_bytes())
-    print('PASS: whole slope renderer, 249 DATA fields and 34 control flow placements')
+    print('PASS: whole slope renderer, 249 DATA fields, plane selection and 34 control flow placements')

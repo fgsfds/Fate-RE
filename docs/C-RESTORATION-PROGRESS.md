@@ -80,13 +80,13 @@ continues to use 916 bytes of C for the planar operations and absolute
 values. The [whole-map check](../tools/check_editor_map.py) verifies
 all 817 instructions, 51 DATA fields, 18 calls and the shared exit.
 
-The [whole slope renderer](../src/engine/grouscan.c) supplies 114 bytes
-of control flow, register setup and the return sequence at 34 original
-offsets. The [fixture](../tools/check_slope_flow.py) compares the entire
-3,295-byte routine and all 249 DATA fields against the linked image.
-Earlier C placements and 282 bytes of standalone arithmetic helpers
-remain in place. The [marker audit](../tools/data/watcom-slope-flow-transfer.json)
-found no inline instructions in the new ranges.
+The [whole slope renderer](../src/engine/grouscan.c) supplies the complete
+294-byte plane selection and tile loading path. It also generates 114
+bytes of [control flow](../tools/data/watcom-slope-flow-transfer.json)
+at 34 original offsets. The [fixture](../tools/check_slope_flow.py)
+compares the entire 3,295-byte routine and all 249 DATA fields against
+the linked image. The renderer now has 2,954 compiler instruction bytes,
+282 standalone assembly bytes and 59 inline bytes.
 
 The x87 memory handlers now share the [emulator frame](../src/runtime/emuframe.h).
 C computes both temporary addresses in 32 arithmetic and comparison
@@ -197,11 +197,15 @@ exercise the compiled input object in 896 cases, including the two sides
 of the first carry, and reject six mutations. Two clean WMAKE builds gave
 identical PCM executables with 692 native LE records.
 
-The [slope scanner](../src/engine/grouscan_entry.c) now reads ceiling
-and floor fields through the shared sector type. Height queries, tile
-animation and cache checks use C calls. Watcom generates 83 more instruction
-bytes. The shared stack frame, exits to the rasterizer and exact byte
-store remain in assembly.
+The [earlier slope entry](../src/engine/grouscan_entry.c) remains a
+comparison source. Reusing the whole renderer through the tile load
+recovers 92 inline bytes, including the shared frame and four early
+exits. A single [330-byte function](../src/engine/grouscan_geometry.c)
+updates the tile cache, computes the first wall vector and scales it
+using the same frame. Its nine stack accesses recover 36 more bytes.
+Two automap sites now each reuse one continuous 66-byte square root.
+The [entry](../tools/check_grouscan_entry.py) and
+[wall](../tools/check_grouscan_geometry.py) tests cover both addresses.
 
 [Palette reads and writes](../src/runtime/replace_graphics_palette.c) now
 use C to split RGB channels, pack DAC requests and build the EGA color
@@ -1469,12 +1473,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 372,937 | 89.943% |
+| Compiler-generated instructions | 373,065 | 89.973% |
 | Compiler tables and alignment | 5,161 | 1.245% |
-| Inline assembly in C objects | 15,558 | 3.752% |
+| Inline assembly in C objects | 15,430 | 3.721% |
 | Standalone assembly, tables and alignment | 20,983 | 5.061% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 36,541 | 8.813% |
+| **Known assembly including inline assembly** | 36,413 | 8.782% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

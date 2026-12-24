@@ -174,15 +174,6 @@ ENV_COPY_ENTRIES = (
 )
 OBJECT_NAMES.update(dict.fromkeys(ENV_COPY_ENTRIES, 'envcopy'))
 OBJECT_NAMES.update(dict.fromkeys(('owallmost_', 'wallmost_'), 'wallproj'))
-OBJECT_NAMES['grouscan_wall_vector_'] = 'grougeom'
-OBJECT_NAMES['grouscan_wall_length_'] = 'grougeom'
-OBJECT_NAMES['grouscan_inverse_length_'] = 'grougeom'
-OBJECT_NAMES['grouscan_scale_wall_vector_'] = 'grougeom'
-OBJECT_NAMES['grouscan_'] = 'grouentr'
-OBJECT_NAMES['grouscan_select_floor_'] = 'grouentr'
-OBJECT_NAMES['grouscan_select_tile_'] = 'grouentr'
-OBJECT_NAMES['grouscan_require_tile_'] = 'grouentr'
-OBJECT_NAMES['grouscan_touch_tile_'] = 'grouentr'
 OBJECT_NAMES['hline_'] = 'hline'
 OBJECT_NAMES['clearview_'] = 'viewfill'
 PAN_ENTRIES = (
@@ -2768,10 +2759,9 @@ OBJECT_NAMES.update(dict.fromkeys((
     'automap_texture_5a2ad_',
 ), 'maptrans'))
 OBJECT_NAMES.update({
+    'grouscan_tile_geometry_': 'grougeom',
     'automap_length_5a320_': 'grougeom',
-    'automap_length_5a325_': 'grougeom',
     'automap_length_5a4a7_': 'grougeom',
-    'automap_length_5a4ac_': 'grougeom',
     'automap_wall_length_zero_': 'owclip',
 })
 OBJECT_NAMES.update(dict.fromkeys((
@@ -4154,19 +4144,7 @@ GROUPS = {
     'wallproj': (3752, ('owallmost_', 'wallmost_')),
     'sectpan': (262, PAN_ENTRIES),
     'planes': (3281, ('ceilscan_', 'florscan_')),
-    'grougeom': (279, (
-        'grouscan_wall_vector_',
-        'grouscan_wall_length_',
-        'grouscan_inverse_length_',
-        'grouscan_scale_wall_vector_',
-    )),
-    'grouentr': (345, (
-        'grouscan_',
-        'grouscan_select_floor_',
-        'grouscan_select_tile_',
-        'grouscan_require_tile_',
-        'grouscan_touch_tile_',
-    )),
+    'grougeom': (330, ('grouscan_tile_geometry_',)),
     'envcopy': (185, ENV_COPY_ENTRIES),
     'hline': (565, ('hline_',)),
     'viewfill': (751, ('clearview_',)),

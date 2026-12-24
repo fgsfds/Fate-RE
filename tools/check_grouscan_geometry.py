@@ -13,13 +13,8 @@ from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import DATA_OFFSETS, bind_leaf_details, verify_leaf_relocations
 
-ENTRY, END = 0x5F351, 0x5F468
-SPANS = (
-    ('grouscan_wall_vector_', ENTRY, 71),
-    ('grouscan_wall_length_', 0x5F398, 61),
-    ('grouscan_inverse_length_', 0x5F3D5, 61),
-    ('grouscan_scale_wall_vector_', 0x5F412, 86),
-)
+TILE, ENTRY, END = 0x5F31E, 0x5F351, 0x5F468
+SYMBOL = 'grouscan_tile_geometry_'
 STACK, SECTOR, WALL, POINT2 = 0x3F0000, 6, 13, 41
 MASK = 0xFFFFFFFF
 
@@ -48,10 +43,10 @@ def float_bits(value):
     return unpack('<I', pack('<f', value))[0]
 
 
-def run_case(code, case):
+def run_case(code, case, start):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3F0000)
-    cpu.mem_write(ENTRY, code)
+    cpu.mem_write(start, code)
 
     def address(name, offset=0):
         return DS + DATA_OFFSETS['_' + name] + offset
@@ -92,8 +87,8 @@ def run_case(code, case):
 
     cpu.reg_write(UC_X86_REG_EBP, sector_ptr)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
-    cpu.emu_start(ENTRY, END, count=1000)
-    assert cpu.reg_read(UC_X86_REG_EIP) == END
+    cpu.emu_start(start, start + len(code), count=1000)
+    assert cpu.reg_read(UC_X86_REG_EIP) == start + len(code)
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK
     assert cpu.reg_read(UC_X86_REG_EBP) == sector_ptr
     assert cpu.reg_read(UC_X86_REG_ECX) == reciprocal
@@ -106,28 +101,27 @@ def run_case(code, case):
     assert get(address('slope_view_axis_y')) == (case.x_ray * case.scale) >> 19
 
 
-def check(executable, obj):
-    original = image(executable)
-    restored = bytearray()
-    relocations = 0
-    pointers = read_le_fixups(executable)['pointers']
+def tile_geometry(executable, obj, original):
+    raw = TILE + 0x25600
+    code, fields = bind_leaf_details(obj, SYMBOL, DATA_OFFSETS, address=TILE)
+    assert len(code) == END - TILE and code == executable[raw:raw + len(code)]
+    assert len(fields) == 27 and sum(site < ENTRY - TILE for site in fields) == 6
+    verify_leaf_relocations(code, fields, read_le_fixups(executable)['pointers'], TILE)
     loaded = {name: address + DS for name, address in DATA_OFFSETS.items()}
-    for symbol, entry, size in SPANS:
-        raw = entry + 0x25600
-        code, references = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=entry)
-        assert len(code) == size and code == executable[raw:raw + size], symbol
-        verify_leaf_relocations(code, references, pointers, entry)
-        relocations += len(references)
-        code, _ = bind_leaf_details(obj, symbol, loaded, address=entry)
-        restored.extend(code)
-    assert len(restored) == END - ENTRY
-    for label, code in (('original', original[ENTRY:END]), ('restored', bytes(restored))):
+    body, _ = bind_leaf_details(obj, SYMBOL, loaded, address=TILE)
+    assert body == original[TILE:END]
+    return body
+
+
+def check(executable, obj):
+    body = tile_geometry(executable, obj, image(executable))[ENTRY - TILE:]
+    # All references are absolute DATA. Internal control flow moves with CODE.
+    for start in (ENTRY, 0x330000):
         for case in CASES:
             try:
-                run_case(code, case)
+                run_case(body, case, start)
             except AssertionError as error:
-                raise AssertionError(f'{label}: {case.name}: {error}') from error
-    return relocations
+                raise AssertionError(f'{start:#x}: {case.name}: {error}') from error
 
 
 def main():
@@ -135,9 +129,9 @@ def main():
     parser.add_argument('executable', type=Path, help='Pinned or byte-identical FATE.EXE')
     parser.add_argument('object', type=Path, help='Watcom object containing slope scan geometry')
     args = parser.parse_args()
-    relocations = check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {END - ENTRY} slope geometry bytes, {relocations} LE relocations, '
-          f'{len(CASES)} original and {len(CASES)} restored cases')
+    check(args.executable.read_bytes(), args.object.read_bytes())
+    print(f'PASS: {END - TILE} tile and geometry bytes, 27 LE relocations, '
+          f'{len(CASES)} wall cases at each of two addresses')
 
 
 if __name__ == '__main__':
