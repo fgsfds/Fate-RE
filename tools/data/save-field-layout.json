@@ -1,24 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "reference_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "binding": {
     "code_loaded_address_to_file_offset_delta": 153088,
-    "data_external": "_save_data_image",
-    "declared_fields": [
-      "effect_count",
-      "effect_speed",
-      "status_flag",
-      "status_left_tenths",
-      "toggled_mode",
-      "item_enabled",
-      "item_stock",
-      "item_alternate_stock",
-      "player_action",
-      "loop_toggle_b",
-      "advance_clock",
-      "patrol_points",
-      "actor_templates"
-    ],
     "data_le_object": 2,
     "data_loaded_base": 524288,
     "data_extent": 2663168,
@@ -30,7 +14,23 @@
     "relative_targets": {
       "fread_": 394808,
       "fwrite_": 395588
-    }
+    },
+    "motion_fields": [
+      "vertical_velocity",
+      "activation_latch",
+      "horizontal_active",
+      "activation_near_sector",
+      "activation_near_sprite",
+      "activation_near_wall",
+      "use_near_distance"
+    ],
+    "opaque_fields": [
+      "save_state_5addc",
+      "save_state_5adfc",
+      "save_state_5abbc",
+      "save_state_5abfc",
+      "save_state_770ac"
+    ]
   },
   "record_count": 443,
   "code_bytes": 9746,
@@ -79,15 +79,14 @@
           "body_start": 0,
           "body_size": 66,
           "private_prefix": "",
-          "private_suffix": "bb78fd1800c1e00501c3c3",
+          "private_suffix": "bb00000000c1e00501c3c3",
           "private_bytes": 11,
-          "context_sha256": "4f7224f1b936782218b69ce9024f0ee6b26c43f920e02ee98d91157437698cc0",
+          "context_sha256": "41ff296556270b1ea845d12fe697fca7a7fd151cc5614f40e802b3014e24458d",
           "phase": "save_read_fields_0_phase_",
           "private_fixups": {
             "67": [
-              "_save_data_image",
-              false,
-              1637752
+              "_next_player",
+              false
             ]
           }
         },
@@ -126,13 +125,13 @@
               "address": 193928,
               "data_offset": 372252,
               "size": 64,
-              "name": "board_state_5ae1c"
+              "name": "frame_player_height"
             },
             {
               "address": 193950,
               "data_offset": 405324,
               "size": 64,
-              "name": "motion_state_62f4c"
+              "name": "vertical_velocity"
             },
             {
               "address": 193972,
@@ -150,13 +149,13 @@
               "address": 194016,
               "data_offset": 371932,
               "size": 32,
-              "name": "previous_player_sector"
+              "name": "frame_previous_sector"
             },
             {
               "address": 194038,
               "data_offset": 405292,
               "size": 32,
-              "name": "board_state_62f2c"
+              "name": "player_sprite"
             },
             {
               "address": 194060,
@@ -186,7 +185,7 @@
               "address": 194148,
               "data_offset": 405612,
               "size": 32,
-              "name": "motion_state_6306c"
+              "name": "activation_latch"
             },
             {
               "address": 194170,
@@ -198,7 +197,7 @@
               "address": 194192,
               "data_offset": 405676,
               "size": 16,
-              "name": "motion_state_630ac"
+              "name": "horizontal_active"
             },
             {
               "address": 194214,
@@ -237,15 +236,14 @@
           "body_start": 0,
           "body_size": 484,
           "private_prefix": "",
-          "private_suffix": "bb5491280001c001c3c3",
+          "private_suffix": "bb0000000001c001c3c3",
           "private_bytes": 10,
-          "context_sha256": "c1eb2a265024a9a9908b8b8b91d827e305a978d95de45b99477b873f83144a88",
+          "context_sha256": "1d49048dccbbeffa6d83c99366d69d5e23ef7896d93f1ef1e0920a8aa8d7c7e0",
           "phase": "save_read_fields_1_phase_",
           "private_fixups": {
             "485": [
-              "_save_data_image",
-              false,
-              2658644
+              "_numsectors",
+              false
             ]
           }
         },
@@ -269,15 +267,14 @@
           "body_start": 0,
           "body_size": 22,
           "private_prefix": "",
-          "private_suffix": "bb5291280001c001c3c3",
+          "private_suffix": "bb0000000001c001c3c3",
           "private_bytes": 10,
-          "context_sha256": "d54c5b43106419490970acd0cc886ce0491af26790ffe7f126ce33deb0da8469",
+          "context_sha256": "6c5351963d3db3b23810c0be1ca467e684255a65871f931139a2da5e5eba2044",
           "phase": "save_read_fields_2_phase_",
           "private_fixups": {
             "23": [
-              "_save_data_image",
-              false,
-              2658642
+              "_numwalls",
+              false
             ]
           }
         },
@@ -298,37 +295,37 @@
               "address": 194429,
               "data_offset": 2656542,
               "size": 2050,
-              "name": "engine_28891e"
+              "name": "headspritesect"
             },
             {
               "address": 194451,
               "data_offset": 2056224,
               "size": 8192,
-              "name": "save_state_1f6020"
+              "name": "prevspritesect"
             },
             {
               "address": 194473,
               "data_offset": 2071712,
               "size": 8192,
-              "name": "engine_1f9ca0"
+              "name": "nextspritesect"
             },
             {
               "address": 194495,
               "data_offset": 2654492,
               "size": 2050,
-              "name": "hit_sprite_list_head"
+              "name": "headspritestat"
             },
             {
               "address": 194517,
               "data_offset": 2088096,
               "size": 8192,
-              "name": "save_state_1fdca0"
+              "name": "prevspritestat"
             },
             {
               "address": 194539,
               "data_offset": 2079904,
               "size": 8192,
-              "name": "next_sprite_stat"
+              "name": "nextspritestat"
             },
             {
               "address": 194561,
@@ -361,15 +358,14 @@
           "body_start": 0,
           "body_size": 242,
           "private_prefix": "",
-          "private_suffix": "bbc8700700c1e00201c3c3",
+          "private_suffix": "bb00000000c1e00201c3c3",
           "private_bytes": 11,
-          "context_sha256": "96dc0566277ef90ce506e82b229510b06ab999b17abfcc4138d3111bd3c561a8",
+          "context_sha256": "399e77cc019ef52454732c954d207323fdd31834d40bf47d0c51b5eba4ddb012",
           "phase": "save_read_fields_3_phase_",
           "private_fixups": {
             "243": [
-              "_save_data_image",
-              false,
-              487624
+              "_selection",
+              false
             ]
           }
         },
@@ -390,7 +386,7 @@
               "address": 194785,
               "data_offset": 515831,
               "size": 2,
-              "name": "board_state_7def7"
+              "name": "rotate_saved_local_word"
             },
             {
               "address": 194807,
@@ -408,7 +404,7 @@
               "address": 194851,
               "data_offset": 371852,
               "size": 80,
-              "name": "board_state_5ac8c"
+              "name": "frame_current_input"
             },
             {
               "address": 194873,
@@ -444,19 +440,19 @@
               "address": 194983,
               "data_offset": 515794,
               "size": 2,
-              "name": "near_sector"
+              "name": "activation_near_sector"
             },
             {
               "address": 195005,
               "data_offset": 515798,
               "size": 2,
-              "name": "near_sprite"
+              "name": "activation_near_wall"
             },
             {
               "address": 195027,
               "data_offset": 515796,
               "size": 2,
-              "name": "near_wall"
+              "name": "activation_near_sprite"
             },
             {
               "address": 195049,
@@ -474,7 +470,7 @@
               "address": 195093,
               "data_offset": 487584,
               "size": 4,
-              "name": "near_tag_distance"
+              "name": "use_near_distance"
             },
             {
               "address": 195115,
@@ -492,301 +488,301 @@
               "address": 195159,
               "data_offset": 117932,
               "size": 32,
-              "name": "board_state_1ccac"
+              "name": "teleport_sectors"
             },
             {
               "address": 195181,
               "data_offset": 515790,
               "size": 2,
-              "name": "board_state_7dece"
+              "name": "teleport_count"
             },
             {
               "address": 195203,
               "data_offset": 117900,
               "size": 32,
-              "name": "board_state_1cc8c"
+              "name": "wall_pan_sectors"
             },
             {
               "address": 195225,
               "data_offset": 515780,
               "size": 2,
-              "name": "board_state_7dec4"
+              "name": "wall_pan_count"
             },
             {
               "address": 195247,
               "data_offset": 118508,
               "size": 128,
-              "name": "board_state_1ceec"
+              "name": "pan_walls"
             },
             {
               "address": 195269,
               "data_offset": 515788,
               "size": 2,
-              "name": "board_state_7decc"
+              "name": "pan_wall_count"
             },
             {
               "address": 195291,
               "data_offset": 118924,
               "size": 128,
-              "name": "board_state_1d08c"
+              "name": "floor_pan_sectors"
             },
             {
               "address": 195313,
               "data_offset": 515778,
               "size": 2,
-              "name": "board_state_7dec2"
+              "name": "floor_pan_count"
             },
             {
               "address": 195335,
               "data_offset": 119052,
               "size": 32,
-              "name": "board_state_1d10c"
+              "name": "drag_sectors"
             },
             {
               "address": 195357,
               "data_offset": 117836,
               "size": 32,
-              "name": "board_state_1cc4c"
+              "name": "drag_dx"
             },
             {
               "address": 195379,
               "data_offset": 117868,
               "size": 32,
-              "name": "board_state_1cc6c"
+              "name": "drag_dy"
             },
             {
               "address": 195401,
               "data_offset": 515782,
               "size": 2,
-              "name": "board_state_7dec6"
+              "name": "drag_count"
             },
             {
               "address": 195423,
               "data_offset": 118316,
               "size": 64,
-              "name": "board_state_1ce2c"
+              "name": "drag_min_x"
             },
             {
               "address": 195445,
               "data_offset": 118444,
               "size": 64,
-              "name": "board_state_1ceac"
+              "name": "drag_min_y"
             },
             {
               "address": 195467,
               "data_offset": 118252,
               "size": 64,
-              "name": "board_state_1cdec"
+              "name": "drag_max_x"
             },
             {
               "address": 195489,
               "data_offset": 118380,
               "size": 64,
-              "name": "board_state_1ce6c"
+              "name": "drag_max_y"
             },
             {
               "address": 195511,
               "data_offset": 118060,
               "size": 64,
-              "name": "board_state_1cd2c"
+              "name": "drag_z"
             },
             {
               "address": 195533,
               "data_offset": 515774,
               "size": 2,
-              "name": "board_state_7debe"
+              "name": "swing_count"
             },
             {
               "address": 195555,
               "data_offset": 113468,
               "size": 320,
-              "name": "board_state_1bb3c"
+              "name": "swingwall"
             },
             {
               "address": 195577,
               "data_offset": 113788,
               "size": 64,
-              "name": "board_state_1bc7c"
+              "name": "swingsector"
             },
             {
               "address": 195599,
               "data_offset": 113340,
               "size": 64,
-              "name": "board_state_1babc"
+              "name": "swingangopen"
             },
             {
               "address": 195621,
               "data_offset": 113852,
               "size": 64,
-              "name": "board_state_1bcbc"
+              "name": "swingangclosed"
             },
             {
               "address": 195643,
               "data_offset": 115708,
               "size": 64,
-              "name": "board_state_1c3fc"
+              "name": "swingangopendir"
             },
             {
               "address": 195665,
               "data_offset": 114988,
               "size": 64,
-              "name": "board_state_1c12c"
+              "name": "swingang"
             },
             {
               "address": 195687,
               "data_offset": 113404,
               "size": 64,
-              "name": "board_state_1bafc"
+              "name": "swinganginc"
             },
             {
               "address": 195709,
               "data_offset": 115772,
               "size": 1024,
-              "name": "board_state_1c43c"
+              "name": "swingx"
             },
             {
               "address": 195731,
               "data_offset": 116796,
               "size": 1024,
-              "name": "board_state_1c83c"
+              "name": "swingy"
             },
             {
               "address": 195753,
               "data_offset": 113332,
               "size": 8,
-              "name": "board_state_1bab4"
+              "name": "rotating_sectors"
             },
             {
               "address": 195775,
               "data_offset": 117828,
               "size": 8,
-              "name": "board_state_1cc44"
+              "name": "rotating_angle"
             },
             {
               "address": 195797,
               "data_offset": 515776,
               "size": 2,
-              "name": "board_state_7dec0"
+              "name": "rotating_sector_count"
             },
             {
               "address": 195819,
               "data_offset": 115452,
               "size": 256,
-              "name": "board_state_1c2fc"
+              "name": "rotating_wall_x"
             },
             {
               "address": 195841,
               "data_offset": 115196,
               "size": 256,
-              "name": "board_state_1c1fc"
+              "name": "rotating_wall_y"
             },
             {
               "address": 195863,
               "data_offset": 113316,
               "size": 16,
-              "name": "board_state_1baa4"
+              "name": "rotating_x"
             },
             {
               "address": 195885,
               "data_offset": 113300,
               "size": 16,
-              "name": "board_state_1ba94"
+              "name": "rotating_y"
             },
             {
               "address": 195907,
               "data_offset": 113948,
               "size": 1024,
-              "name": "board_state_1bd1c"
+              "name": "subwaytracksector"
             },
             {
               "address": 195929,
               "data_offset": 117820,
               "size": 8,
-              "name": "board_state_1cc3c"
+              "name": "subwaynumsectors"
             },
             {
               "address": 195951,
               "data_offset": 515772,
               "size": 2,
-              "name": "board_state_7debc"
+              "name": "subway_count"
             },
             {
               "address": 195973,
               "data_offset": 115068,
               "size": 128,
-              "name": "board_state_1c17c"
+              "name": "subwaystop"
             },
             {
               "address": 195995,
               "data_offset": 115052,
               "size": 16,
-              "name": "board_state_1c16c"
+              "name": "subwaystopcnt"
             },
             {
               "address": 196017,
               "data_offset": 113932,
               "size": 16,
-              "name": "board_state_1bd0c"
+              "name": "subwaytrackx1"
             },
             {
               "address": 196039,
               "data_offset": 114972,
               "size": 16,
-              "name": "board_state_1c11c"
+              "name": "subwaytracky1"
             },
             {
               "address": 196061,
               "data_offset": 113916,
               "size": 16,
-              "name": "board_state_1bcfc"
+              "name": "subwaytrackx2"
             },
             {
               "address": 196083,
               "data_offset": 107028,
               "size": 16,
-              "name": "board_state_1a214"
+              "name": "subwaytracky2"
             },
             {
               "address": 196105,
               "data_offset": 113204,
               "size": 16,
-              "name": "board_state_1ba34"
+              "name": "subwayx"
             },
             {
               "address": 196127,
               "data_offset": 107044,
               "size": 16,
-              "name": "board_state_1a224"
+              "name": "subwaygoalstop"
             },
             {
               "address": 196149,
               "data_offset": 107012,
               "size": 16,
-              "name": "board_state_1a204"
+              "name": "subwayvel"
             },
             {
               "address": 196171,
               "data_offset": 113284,
               "size": 16,
-              "name": "board_state_1ba84"
+              "name": "subwaypausetime"
             },
             {
               "address": 196193,
               "data_offset": 104932,
               "size": 32,
-              "name": "fini_table_end"
+              "name": "fountain_wall"
             },
             {
               "address": 196215,
               "data_offset": 113220,
               "size": 32,
-              "name": "board_state_1ba44"
+              "name": "fountain_count"
             },
             {
               "address": 196237,
               "data_offset": 113252,
               "size": 32,
-              "name": "board_state_1ba64"
+              "name": "slime_sound_count"
             }
           ],
           "public": "save_read_fields_4_",
@@ -795,15 +791,14 @@
           "body_start": 0,
           "body_size": 1496,
           "private_prefix": "",
-          "private_suffix": "bb64ba0100e90df7ffff",
+          "private_suffix": "bb00000000e90df7ffff",
           "private_bytes": 10,
-          "context_sha256": "d9d1c784f3e913020b235af4aabebafd11c1308b20be250bae370a195362d174",
+          "context_sha256": "1a1f90166acaf491d3eea39411b4440005e07500b82dadc0eeef6e7706f28246",
           "phase": "save_read_fields_4_phase_",
           "private_fixups": {
             "1497": [
-              "_save_data_image",
-              false,
-              113252
+              "_slime_sound_count",
+              false
             ]
           }
         },
@@ -824,19 +819,19 @@
               "address": 196339,
               "data_offset": 109108,
               "size": 2048,
-              "name": "activation_state_1aa34"
+              "name": "animatevel"
             },
             {
               "address": 196361,
               "data_offset": 104964,
               "size": 2048,
-              "name": "save_state_19a04"
+              "name": "animateacc"
             },
             {
               "address": 196383,
               "data_offset": 15876,
               "size": 4,
-              "name": "restore_count"
+              "name": "animatecnt"
             },
             {
               "address": 196405,
@@ -860,7 +855,7 @@
               "address": 196471,
               "data_offset": 2653816,
               "size": 4,
-              "name": "board_state_287e78"
+              "name": "randomseed"
             },
             {
               "address": 196493,
@@ -872,13 +867,13 @@
               "address": 196515,
               "data_offset": 2649000,
               "size": 4,
-              "name": "engine_286ba8"
+              "name": "visibility"
             },
             {
               "address": 196537,
               "data_offset": 2648992,
               "size": 4,
-              "name": "engine_286ba0"
+              "name": "parallaxvisibility"
             }
           ],
           "public": "save_read_fields_5_",
@@ -887,15 +882,14 @@
           "body_start": 0,
           "body_size": 242,
           "private_prefix": "",
-          "private_suffix": "bba06b2800e91cf9ffff",
+          "private_suffix": "bb00000000e91cf9ffff",
           "private_bytes": 10,
-          "context_sha256": "e0cf07c30f97ff5d3b9f92c2ae20555e99adc5410c8e10788b7178ada1ef0a98",
+          "context_sha256": "9a25a7f53a88681df66fbce3306bc15071c1a50c09a7b5beee2d5e9aa0689deb",
           "phase": "save_read_fields_5_phase_",
           "private_fixups": {
             "243": [
-              "_save_data_image",
-              false,
-              2648992
+              "_parallaxvisibility",
+              false
             ]
           }
         },
@@ -910,25 +904,25 @@
               "address": 196578,
               "data_offset": 2648968,
               "size": 4,
-              "name": "engine_286b88"
+              "name": "parallaxyoffs"
             },
             {
               "address": 196600,
               "data_offset": 2019744,
               "size": 512,
-              "name": "engine_1ed1a0"
+              "name": "pskyoff"
             },
             {
               "address": 196622,
               "data_offset": 2658640,
               "size": 2,
-              "name": "engine_289150"
+              "name": "pskybits_fate"
             },
             {
               "address": 196644,
               "data_offset": 8236,
               "size": 4,
-              "name": "save_state_202c"
+              "name": "loop_last_tick"
             },
             {
               "address": 196666,
@@ -1027,15 +1021,14 @@
           "body_start": 0,
           "body_size": 418,
           "private_prefix": "",
-          "private_suffix": "6bc01abba2de070001c3c3",
+          "private_suffix": "6bc01abb0000000001c3c3",
           "private_bytes": 11,
-          "context_sha256": "7a6e43ba32f430885a702209c80ff75584f699a25806f52a53c76223396715d7",
+          "context_sha256": "3972ba37967f8c9a60998b38818aad39a27ad31aa1a1d093ca2e8fe8bf421c9c",
           "phase": "save_read_fields_6_phase_",
           "private_fixups": {
             "422": [
-              "_save_data_image",
-              false,
-              515746
+              "_modified_levels",
+              false
             ]
           }
         },
@@ -1188,7 +1181,7 @@
               "address": 197559,
               "data_offset": 488132,
               "size": 6012,
-              "name": "saved_actor_x"
+              "name": "startup_saved_actor_positions"
             },
             {
               "address": 197581,
@@ -1242,19 +1235,19 @@
               "address": 197757,
               "data_offset": 516845,
               "size": 501,
-              "name": "actor_state"
+              "name": "sequence_actor_state"
             },
             {
               "address": 197779,
               "data_offset": 517847,
               "size": 501,
-              "name": "actor_frame"
+              "name": "sequence_actor_frame"
             },
             {
               "address": 197801,
               "data_offset": 516344,
               "size": 501,
-              "name": "actor_state_byte"
+              "name": "actor_engaged"
             },
             {
               "address": 197823,
@@ -1278,7 +1271,7 @@
               "address": 197889,
               "data_offset": 494144,
               "size": 2004,
-              "name": "actor_first_waypoint"
+              "name": "startup_actor_waypoints"
             },
             {
               "address": 197911,
@@ -1290,7 +1283,7 @@
               "address": 197933,
               "data_offset": 469500,
               "size": 8016,
-              "name": "actor_destination_x"
+              "name": "startup_actor_destinations"
             },
             {
               "address": 197955,
@@ -1314,13 +1307,13 @@
               "address": 198021,
               "data_offset": 502720,
               "size": 9018,
-              "name": "actor_tiles"
+              "name": "startup_actor_tile_rows"
             },
             {
               "address": 198043,
               "data_offset": 515843,
               "size": 501,
-              "name": "actor_delay_byte"
+              "name": "actor_has_fired"
             },
             {
               "address": 198065,
@@ -1350,7 +1343,7 @@
               "address": 198153,
               "data_offset": 11234,
               "size": 2,
-              "name": "selected_weapon_2be2"
+              "name": "displayed_weapon"
             },
             {
               "address": 198175,
@@ -1422,7 +1415,7 @@
               "address": 198417,
               "data_offset": 457916,
               "size": 2048,
-              "name": "moving_sprites"
+              "name": "listed_sprites"
             },
             {
               "address": 198439,
@@ -1464,13 +1457,13 @@
               "address": 198571,
               "data_offset": 515808,
               "size": 2,
-              "name": "active"
+              "name": "active_sequence_count"
             },
             {
               "address": 198593,
               "data_offset": 424508,
               "size": 1024,
-              "name": "list"
+              "name": "active_sequence_sprites"
             },
             {
               "address": 198615,
@@ -1545,15 +1538,14 @@
           "body_start": 1,
           "body_size": 1804,
           "private_prefix": "56",
-          "private_suffix": "89c6c1e60301c6bb9d3b0000c1e60301f35ec3",
+          "private_suffix": "89c6c1e60301c6bb00000000c1e60301f35ec3",
           "private_bytes": 20,
-          "context_sha256": "4a346ae9769254dd0d749af411dd78e3b4328925f83b3067726934c310eca19a",
+          "context_sha256": "88917f7fce4385f7badb4c44aed26b937bf3f3797997b5f773334d78d591b518",
           "phase": "save_read_fields_7_phase_",
           "private_fixups": {
             "1813": [
-              "_save_data_image",
-              false,
-              15261
+              "_inventory_grid",
+              false
             ]
           }
         },
@@ -1595,15 +1587,14 @@
           "body_start": 0,
           "body_size": 88,
           "private_prefix": "",
-          "private_suffix": "69c094010000bb2471070001c3c3",
+          "private_suffix": "69c094010000bb0000000001c3c3",
           "private_bytes": 14,
-          "context_sha256": "a24e1a148ff9c9bcf02d86cc716ad99386ff732537b692442d5337269bcdf592",
+          "context_sha256": "7866bf23bf6311ed2eab59765eea6e19b10dc04d5a196f7ca47303275d0269a4",
           "phase": "save_read_fields_8_phase_",
           "private_fixups": {
             "95": [
-              "_save_data_image",
-              false,
-              487716
+              "_trigger_sprite",
+              false
             ]
           }
         }
@@ -1683,13 +1674,13 @@
               "address": 199331,
               "data_offset": 372252,
               "size": 64,
-              "name": "board_state_5ae1c"
+              "name": "frame_player_height"
             },
             {
               "address": 199353,
               "data_offset": 405324,
               "size": 64,
-              "name": "motion_state_62f4c"
+              "name": "vertical_velocity"
             },
             {
               "address": 199375,
@@ -1707,13 +1698,13 @@
               "address": 199419,
               "data_offset": 371932,
               "size": 32,
-              "name": "previous_player_sector"
+              "name": "frame_previous_sector"
             },
             {
               "address": 199441,
               "data_offset": 405292,
               "size": 32,
-              "name": "board_state_62f2c"
+              "name": "player_sprite"
             },
             {
               "address": 199463,
@@ -1743,7 +1734,7 @@
               "address": 199551,
               "data_offset": 405612,
               "size": 32,
-              "name": "motion_state_6306c"
+              "name": "activation_latch"
             },
             {
               "address": 199573,
@@ -1755,7 +1746,7 @@
               "address": 199595,
               "data_offset": 405676,
               "size": 16,
-              "name": "motion_state_630ac"
+              "name": "horizontal_active"
             },
             {
               "address": 199617,
@@ -1794,15 +1785,14 @@
           "body_start": 0,
           "body_size": 550,
           "private_prefix": "",
-          "private_suffix": "bb5491280001c001c3c3",
+          "private_suffix": "bb0000000001c001c3c3",
           "private_bytes": 10,
-          "context_sha256": "841546a475618bdf85347e50ceaec9e551e9a85eb09413630ec9a51c65cf8bba",
+          "context_sha256": "b24aeb0db79e01fd298342a76d22bb8dc3ec26120d9e981cb8f59fd36fb3cf2a",
           "phase": "save_write_fields_0_phase_",
           "private_fixups": {
             "551": [
-              "_save_data_image",
-              false,
-              2658644
+              "_numsectors",
+              false
             ]
           }
         },
@@ -1826,15 +1816,14 @@
           "body_start": 0,
           "body_size": 22,
           "private_prefix": "",
-          "private_suffix": "bb5291280001c001c3c3",
+          "private_suffix": "bb0000000001c001c3c3",
           "private_bytes": 10,
-          "context_sha256": "28adf3a0ba754432fbf1d66099723c36078cd36219ae344eaa0251953aa9c93f",
+          "context_sha256": "0be06dbd72c9d85caa19beca6d9d3e37d6367bc940ec8af616e2ae5f0aaee59f",
           "phase": "save_write_fields_1_phase_",
           "private_fixups": {
             "23": [
-              "_save_data_image",
-              false,
-              2658642
+              "_numwalls",
+              false
             ]
           }
         },
@@ -1855,37 +1844,37 @@
               "address": 199832,
               "data_offset": 2656542,
               "size": 2050,
-              "name": "engine_28891e"
+              "name": "headspritesect"
             },
             {
               "address": 199854,
               "data_offset": 2056224,
               "size": 8192,
-              "name": "save_state_1f6020"
+              "name": "prevspritesect"
             },
             {
               "address": 199876,
               "data_offset": 2071712,
               "size": 8192,
-              "name": "engine_1f9ca0"
+              "name": "nextspritesect"
             },
             {
               "address": 199898,
               "data_offset": 2654492,
               "size": 2050,
-              "name": "hit_sprite_list_head"
+              "name": "headspritestat"
             },
             {
               "address": 199920,
               "data_offset": 2088096,
               "size": 8192,
-              "name": "save_state_1fdca0"
+              "name": "prevspritestat"
             },
             {
               "address": 199942,
               "data_offset": 2079904,
               "size": 8192,
-              "name": "next_sprite_stat"
+              "name": "nextspritestat"
             },
             {
               "address": 199964,
@@ -1918,15 +1907,14 @@
           "body_start": 0,
           "body_size": 242,
           "private_prefix": "",
-          "private_suffix": "bbc8700700c1e00201c3c3",
+          "private_suffix": "bb00000000c1e00201c3c3",
           "private_bytes": 11,
-          "context_sha256": "ad784b8114ca1e029530d2c69ec3b4577d1c738316a68bc11e6809e5f5e1abf9",
+          "context_sha256": "171d2db1b6f83cb369ea9ecd978ba329ba5500ea1b006646b91bfad47ac5f1c6",
           "phase": "save_write_fields_2_phase_",
           "private_fixups": {
             "243": [
-              "_save_data_image",
-              false,
-              487624
+              "_selection",
+              false
             ]
           }
         },
@@ -1947,7 +1935,7 @@
               "address": 200188,
               "data_offset": 515831,
               "size": 2,
-              "name": "board_state_7def7"
+              "name": "rotate_saved_local_word"
             },
             {
               "address": 200210,
@@ -1965,7 +1953,7 @@
               "address": 200254,
               "data_offset": 371852,
               "size": 80,
-              "name": "board_state_5ac8c"
+              "name": "frame_current_input"
             },
             {
               "address": 200276,
@@ -2001,19 +1989,19 @@
               "address": 200386,
               "data_offset": 515794,
               "size": 2,
-              "name": "near_sector"
+              "name": "activation_near_sector"
             },
             {
               "address": 200408,
               "data_offset": 515798,
               "size": 2,
-              "name": "near_sprite"
+              "name": "activation_near_wall"
             },
             {
               "address": 200430,
               "data_offset": 515796,
               "size": 2,
-              "name": "near_wall"
+              "name": "activation_near_sprite"
             },
             {
               "address": 200452,
@@ -2031,7 +2019,7 @@
               "address": 200496,
               "data_offset": 487584,
               "size": 4,
-              "name": "near_tag_distance"
+              "name": "use_near_distance"
             },
             {
               "address": 200518,
@@ -2049,301 +2037,301 @@
               "address": 200562,
               "data_offset": 117932,
               "size": 32,
-              "name": "board_state_1ccac"
+              "name": "teleport_sectors"
             },
             {
               "address": 200584,
               "data_offset": 515790,
               "size": 2,
-              "name": "board_state_7dece"
+              "name": "teleport_count"
             },
             {
               "address": 200606,
               "data_offset": 117900,
               "size": 32,
-              "name": "board_state_1cc8c"
+              "name": "wall_pan_sectors"
             },
             {
               "address": 200628,
               "data_offset": 515780,
               "size": 2,
-              "name": "board_state_7dec4"
+              "name": "wall_pan_count"
             },
             {
               "address": 200650,
               "data_offset": 118508,
               "size": 128,
-              "name": "board_state_1ceec"
+              "name": "pan_walls"
             },
             {
               "address": 200672,
               "data_offset": 515788,
               "size": 2,
-              "name": "board_state_7decc"
+              "name": "pan_wall_count"
             },
             {
               "address": 200694,
               "data_offset": 118924,
               "size": 128,
-              "name": "board_state_1d08c"
+              "name": "floor_pan_sectors"
             },
             {
               "address": 200716,
               "data_offset": 515778,
               "size": 2,
-              "name": "board_state_7dec2"
+              "name": "floor_pan_count"
             },
             {
               "address": 200738,
               "data_offset": 119052,
               "size": 32,
-              "name": "board_state_1d10c"
+              "name": "drag_sectors"
             },
             {
               "address": 200760,
               "data_offset": 117836,
               "size": 32,
-              "name": "board_state_1cc4c"
+              "name": "drag_dx"
             },
             {
               "address": 200782,
               "data_offset": 117868,
               "size": 32,
-              "name": "board_state_1cc6c"
+              "name": "drag_dy"
             },
             {
               "address": 200804,
               "data_offset": 515782,
               "size": 2,
-              "name": "board_state_7dec6"
+              "name": "drag_count"
             },
             {
               "address": 200826,
               "data_offset": 118316,
               "size": 64,
-              "name": "board_state_1ce2c"
+              "name": "drag_min_x"
             },
             {
               "address": 200848,
               "data_offset": 118444,
               "size": 64,
-              "name": "board_state_1ceac"
+              "name": "drag_min_y"
             },
             {
               "address": 200870,
               "data_offset": 118252,
               "size": 64,
-              "name": "board_state_1cdec"
+              "name": "drag_max_x"
             },
             {
               "address": 200892,
               "data_offset": 118380,
               "size": 64,
-              "name": "board_state_1ce6c"
+              "name": "drag_max_y"
             },
             {
               "address": 200914,
               "data_offset": 118060,
               "size": 64,
-              "name": "board_state_1cd2c"
+              "name": "drag_z"
             },
             {
               "address": 200936,
               "data_offset": 515774,
               "size": 2,
-              "name": "board_state_7debe"
+              "name": "swing_count"
             },
             {
               "address": 200958,
               "data_offset": 113468,
               "size": 320,
-              "name": "board_state_1bb3c"
+              "name": "swingwall"
             },
             {
               "address": 200980,
               "data_offset": 113788,
               "size": 64,
-              "name": "board_state_1bc7c"
+              "name": "swingsector"
             },
             {
               "address": 201002,
               "data_offset": 113340,
               "size": 64,
-              "name": "board_state_1babc"
+              "name": "swingangopen"
             },
             {
               "address": 201024,
               "data_offset": 113852,
               "size": 64,
-              "name": "board_state_1bcbc"
+              "name": "swingangclosed"
             },
             {
               "address": 201046,
               "data_offset": 115708,
               "size": 64,
-              "name": "board_state_1c3fc"
+              "name": "swingangopendir"
             },
             {
               "address": 201068,
               "data_offset": 114988,
               "size": 64,
-              "name": "board_state_1c12c"
+              "name": "swingang"
             },
             {
               "address": 201090,
               "data_offset": 113404,
               "size": 64,
-              "name": "board_state_1bafc"
+              "name": "swinganginc"
             },
             {
               "address": 201112,
               "data_offset": 115772,
               "size": 1024,
-              "name": "board_state_1c43c"
+              "name": "swingx"
             },
             {
               "address": 201134,
               "data_offset": 116796,
               "size": 1024,
-              "name": "board_state_1c83c"
+              "name": "swingy"
             },
             {
               "address": 201156,
               "data_offset": 113332,
               "size": 8,
-              "name": "board_state_1bab4"
+              "name": "rotating_sectors"
             },
             {
               "address": 201178,
               "data_offset": 117828,
               "size": 8,
-              "name": "board_state_1cc44"
+              "name": "rotating_angle"
             },
             {
               "address": 201200,
               "data_offset": 515776,
               "size": 2,
-              "name": "board_state_7dec0"
+              "name": "rotating_sector_count"
             },
             {
               "address": 201222,
               "data_offset": 115452,
               "size": 256,
-              "name": "board_state_1c2fc"
+              "name": "rotating_wall_x"
             },
             {
               "address": 201244,
               "data_offset": 115196,
               "size": 256,
-              "name": "board_state_1c1fc"
+              "name": "rotating_wall_y"
             },
             {
               "address": 201266,
               "data_offset": 113316,
               "size": 16,
-              "name": "board_state_1baa4"
+              "name": "rotating_x"
             },
             {
               "address": 201288,
               "data_offset": 113300,
               "size": 16,
-              "name": "board_state_1ba94"
+              "name": "rotating_y"
             },
             {
               "address": 201310,
               "data_offset": 113948,
               "size": 1024,
-              "name": "board_state_1bd1c"
+              "name": "subwaytracksector"
             },
             {
               "address": 201332,
               "data_offset": 117820,
               "size": 8,
-              "name": "board_state_1cc3c"
+              "name": "subwaynumsectors"
             },
             {
               "address": 201354,
               "data_offset": 515772,
               "size": 2,
-              "name": "board_state_7debc"
+              "name": "subway_count"
             },
             {
               "address": 201376,
               "data_offset": 115068,
               "size": 128,
-              "name": "board_state_1c17c"
+              "name": "subwaystop"
             },
             {
               "address": 201398,
               "data_offset": 115052,
               "size": 16,
-              "name": "board_state_1c16c"
+              "name": "subwaystopcnt"
             },
             {
               "address": 201420,
               "data_offset": 113932,
               "size": 16,
-              "name": "board_state_1bd0c"
+              "name": "subwaytrackx1"
             },
             {
               "address": 201442,
               "data_offset": 114972,
               "size": 16,
-              "name": "board_state_1c11c"
+              "name": "subwaytracky1"
             },
             {
               "address": 201464,
               "data_offset": 113916,
               "size": 16,
-              "name": "board_state_1bcfc"
+              "name": "subwaytrackx2"
             },
             {
               "address": 201486,
               "data_offset": 107028,
               "size": 16,
-              "name": "board_state_1a214"
+              "name": "subwaytracky2"
             },
             {
               "address": 201508,
               "data_offset": 113204,
               "size": 16,
-              "name": "board_state_1ba34"
+              "name": "subwayx"
             },
             {
               "address": 201530,
               "data_offset": 107044,
               "size": 16,
-              "name": "board_state_1a224"
+              "name": "subwaygoalstop"
             },
             {
               "address": 201552,
               "data_offset": 107012,
               "size": 16,
-              "name": "board_state_1a204"
+              "name": "subwayvel"
             },
             {
               "address": 201574,
               "data_offset": 113284,
               "size": 16,
-              "name": "board_state_1ba84"
+              "name": "subwaypausetime"
             },
             {
               "address": 201596,
               "data_offset": 104932,
               "size": 32,
-              "name": "fini_table_end"
+              "name": "fountain_wall"
             },
             {
               "address": 201618,
               "data_offset": 113220,
               "size": 32,
-              "name": "board_state_1ba44"
+              "name": "fountain_count"
             },
             {
               "address": 201640,
               "data_offset": 113252,
               "size": 32,
-              "name": "board_state_1ba64"
+              "name": "slime_sound_count"
             }
           ],
           "public": "save_write_fields_3_",
@@ -2352,15 +2340,14 @@
           "body_start": 0,
           "body_size": 1496,
           "private_prefix": "",
-          "private_suffix": "bb64ba0100c1e00501c3c3",
+          "private_suffix": "bb00000000c1e00501c3c3",
           "private_bytes": 11,
-          "context_sha256": "28a9ee2b133ab98ee3097cc348612180edcbb754ded3e464592ce49b88abf8a1",
+          "context_sha256": "5853c50dec7d9c2670a137fb9c68d30d94c210f62e5a2cd4c2ab593ffa9e409e",
           "phase": "save_write_fields_3_phase_",
           "private_fixups": {
             "1497": [
-              "_save_data_image",
-              false,
-              113252
+              "_slime_sound_count",
+              false
             ]
           }
         },
@@ -2384,15 +2371,14 @@
           "body_start": 0,
           "body_size": 22,
           "private_prefix": "",
-          "private_suffix": "bb34a20100c1e00b01c3c3",
+          "private_suffix": "bb00000000c1e00b01c3c3",
           "private_bytes": 11,
-          "context_sha256": "7332cb923a48149e74882e17e4a37f9b8e63295332ec16cf26fb696616caa694",
+          "context_sha256": "0cd378222def9772e3645676d0b2d0ce44e4ea936b92073bcffaea74e8f14008",
           "phase": "save_write_fields_4_phase_",
           "private_fixups": {
             "23": [
-              "_save_data_image",
-              false,
-              107060
+              "_restore_addresses",
+              false
             ]
           }
         },
@@ -2413,19 +2399,19 @@
               "address": 201778,
               "data_offset": 109108,
               "size": 2048,
-              "name": "activation_state_1aa34"
+              "name": "animatevel"
             },
             {
               "address": 201800,
               "data_offset": 104964,
               "size": 2048,
-              "name": "save_state_19a04"
+              "name": "animateacc"
             },
             {
               "address": 201822,
               "data_offset": 15876,
               "size": 4,
-              "name": "restore_count"
+              "name": "animatecnt"
             },
             {
               "address": 201844,
@@ -2449,7 +2435,7 @@
               "address": 201910,
               "data_offset": 2653816,
               "size": 4,
-              "name": "board_state_287e78"
+              "name": "randomseed"
             },
             {
               "address": 201932,
@@ -2461,13 +2447,13 @@
               "address": 201954,
               "data_offset": 2649000,
               "size": 4,
-              "name": "engine_286ba8"
+              "name": "visibility"
             },
             {
               "address": 201976,
               "data_offset": 2648992,
               "size": 4,
-              "name": "engine_286ba0"
+              "name": "parallaxvisibility"
             }
           ],
           "public": "save_write_fields_5_",
@@ -2476,15 +2462,14 @@
           "body_start": 0,
           "body_size": 242,
           "private_prefix": "",
-          "private_suffix": "bba06b2800e9faf8ffff",
+          "private_suffix": "bb00000000e9faf8ffff",
           "private_bytes": 10,
-          "context_sha256": "abb6b8829db7c23bc726128ca13f8ca0d37ae3fc7e8e0aa21c7f7cb347152c78",
+          "context_sha256": "dd8aaf01813249fa9c79786c3fa2980edb7284a43cc85a4919cd7a26489e7741",
           "phase": "save_write_fields_5_phase_",
           "private_fixups": {
             "243": [
-              "_save_data_image",
-              false,
-              2648992
+              "_parallaxvisibility",
+              false
             ]
           }
         },
@@ -2499,25 +2484,25 @@
               "address": 202017,
               "data_offset": 2648968,
               "size": 4,
-              "name": "engine_286b88"
+              "name": "parallaxyoffs"
             },
             {
               "address": 202039,
               "data_offset": 2019744,
               "size": 512,
-              "name": "engine_1ed1a0"
+              "name": "pskyoff"
             },
             {
               "address": 202061,
               "data_offset": 2658640,
               "size": 2,
-              "name": "engine_289150"
+              "name": "pskybits_fate"
             },
             {
               "address": 202083,
               "data_offset": 8236,
               "size": 4,
-              "name": "save_state_202c"
+              "name": "loop_last_tick"
             },
             {
               "address": 202105,
@@ -2616,15 +2601,14 @@
           "body_start": 0,
           "body_size": 418,
           "private_prefix": "",
-          "private_suffix": "6bc01abba2de070001c3c3",
+          "private_suffix": "6bc01abb0000000001c3c3",
           "private_bytes": 11,
-          "context_sha256": "7a6e43ba32f430885a702209c80ff75584f699a25806f52a53c76223396715d7",
+          "context_sha256": "3972ba37967f8c9a60998b38818aad39a27ad31aa1a1d093ca2e8fe8bf421c9c",
           "phase": "save_write_fields_6_phase_",
           "private_fixups": {
             "422": [
-              "_save_data_image",
-              false,
-              515746
+              "_modified_levels",
+              false
             ]
           }
         },
@@ -2777,7 +2761,7 @@
               "address": 202998,
               "data_offset": 488132,
               "size": 6012,
-              "name": "saved_actor_x"
+              "name": "startup_saved_actor_positions"
             },
             {
               "address": 203020,
@@ -2831,19 +2815,19 @@
               "address": 203196,
               "data_offset": 516845,
               "size": 501,
-              "name": "actor_state"
+              "name": "sequence_actor_state"
             },
             {
               "address": 203218,
               "data_offset": 517847,
               "size": 501,
-              "name": "actor_frame"
+              "name": "sequence_actor_frame"
             },
             {
               "address": 203240,
               "data_offset": 516344,
               "size": 501,
-              "name": "actor_state_byte"
+              "name": "actor_engaged"
             },
             {
               "address": 203262,
@@ -2867,7 +2851,7 @@
               "address": 203328,
               "data_offset": 494144,
               "size": 2004,
-              "name": "actor_first_waypoint"
+              "name": "startup_actor_waypoints"
             },
             {
               "address": 203350,
@@ -2879,7 +2863,7 @@
               "address": 203372,
               "data_offset": 469500,
               "size": 8016,
-              "name": "actor_destination_x"
+              "name": "startup_actor_destinations"
             },
             {
               "address": 203394,
@@ -2903,13 +2887,13 @@
               "address": 203460,
               "data_offset": 502720,
               "size": 9018,
-              "name": "actor_tiles"
+              "name": "startup_actor_tile_rows"
             },
             {
               "address": 203482,
               "data_offset": 515843,
               "size": 501,
-              "name": "actor_delay_byte"
+              "name": "actor_has_fired"
             },
             {
               "address": 203504,
@@ -2939,7 +2923,7 @@
               "address": 203592,
               "data_offset": 11234,
               "size": 2,
-              "name": "selected_weapon_2be2"
+              "name": "displayed_weapon"
             },
             {
               "address": 203614,
@@ -3011,7 +2995,7 @@
               "address": 203856,
               "data_offset": 457916,
               "size": 2048,
-              "name": "moving_sprites"
+              "name": "listed_sprites"
             },
             {
               "address": 203878,
@@ -3053,13 +3037,13 @@
               "address": 204010,
               "data_offset": 515808,
               "size": 2,
-              "name": "active"
+              "name": "active_sequence_count"
             },
             {
               "address": 204032,
               "data_offset": 424508,
               "size": 1024,
-              "name": "list"
+              "name": "active_sequence_sprites"
             },
             {
               "address": 204054,
@@ -3134,15 +3118,14 @@
           "body_start": 1,
           "body_size": 1804,
           "private_prefix": "56",
-          "private_suffix": "89c6c1e60301c6bb9d3b0000c1e60301f35ec3",
+          "private_suffix": "89c6c1e60301c6bb00000000c1e60301f35ec3",
           "private_bytes": 20,
-          "context_sha256": "4a346ae9769254dd0d749af411dd78e3b4328925f83b3067726934c310eca19a",
+          "context_sha256": "88917f7fce4385f7badb4c44aed26b937bf3f3797997b5f773334d78d591b518",
           "phase": "save_write_fields_7_phase_",
           "private_fixups": {
             "1813": [
-              "_save_data_image",
-              false,
-              15261
+              "_inventory_grid",
+              false
             ]
           }
         },
@@ -3184,15 +3167,14 @@
           "body_start": 0,
           "body_size": 88,
           "private_prefix": "",
-          "private_suffix": "69c094010000bb2471070001c3c3",
+          "private_suffix": "69c094010000bb0000000001c3c3",
           "private_bytes": 14,
-          "context_sha256": "a24e1a148ff9c9bcf02d86cc716ad99386ff732537b692442d5337269bcdf592",
+          "context_sha256": "7866bf23bf6311ed2eab59765eea6e19b10dc04d5a196f7ca47303275d0269a4",
           "phase": "save_write_fields_8_phase_",
           "private_fixups": {
             "95": [
-              "_save_data_image",
-              false,
-              487716
+              "_trigger_sprite",
+              false
             ]
           }
         }

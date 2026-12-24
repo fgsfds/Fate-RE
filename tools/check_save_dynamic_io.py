@@ -5,20 +5,16 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
 import verify_c_leaf as v
 from check_start_hook import image,DS
-from check_save_field_io import BASES,EXTENT,REGS,STREAM,STACK,STOP,SCRATCH,exercise,oracle
+from check_save_field_io import BASES,EXTENT,REGS,STREAM,STACK,STOP,SCRATCH,exercise,oracle,loaded_data
 from check_ripple_stack import mutate_public_byte
 from check_ripple_control import rename_external
 from le_fixups import read_le_fixups
-
-def data_bindings():
- return dict(v.DATA_OFFSETS,_save_data_image=DS,_numsectors=DS+0x289154,
-             _numwalls=DS+0x289152,_save_restore_words=DS+0x1a234)
 
 def full_context(blob,context,address):
  public=context['public'];alias=public+'dynamic_private_check'
  v.LEAF_CODE_SLICES[alias]=(public,0,context['size'],context['size'])
  branches=v.LEAF_SECTION_BRANCHES.pop(public,None)
- try:return v.bind_leaf_details(blob,alias,data_bindings(),address=address,functions=v.FUNCTION_ADDRESSES)[0]
+ try:return v.bind_leaf_details(blob,alias,loaded_data(),address=address,functions=v.FUNCTION_ADDRESSES)[0]
  finally:
   del v.LEAF_CODE_SLICES[alias]
   if branches is not None:v.LEAF_SECTION_BRANCHES[public]=branches
@@ -91,19 +87,20 @@ def main():
  exe=a.exe.read_bytes();image(exe);pointers=read_le_fixups(exe)['pointers']
  phases=v.SAVE_DYNAMIC_LAYOUT['phases'];objects=v.SAVE_DYNAMIC_LAYOUT['objects']
  cases=private_cases=0
+ obj=next(row for row in objects if row['object']=='svgeom')
+ blob=(a.build/'svgeom.obj').read_bytes()
+ private=bytearray(obj['size'])
+ for row in obj['contexts']:
+  private[row['start']:row['start']+row['size']]=full_context(blob,row,SCRATCH+row['start'])
+ private=bytes(private)
  for phase in phases:
-  if phase['object'] not in ('svsect','svwall'):continue
-  obj=next(row for row in objects if row['object']==phase['object'])
+  if phase['object']!='svgeom':continue
   context=next(row for row in obj['contexts'] if row['public']==phase['public'])
-  blob=(a.build/(phase['object']+'.obj')).read_bytes()
   code,refs=v.bind_leaf_details(blob,phase['phase'],v.DATA_OFFSETS,address=phase['address'],functions=v.FUNCTION_ADDRESSES)
   assert code==exe[phase['address']+0x25600:phase['address']+0x25600+len(code)]
   v.verify_leaf_relocations(code,refs,pointers,phase['address']);assert len(refs)==2
-  loaded,_=v.bind_leaf_details(blob,phase['phase'],data_bindings(),address=phase['address'],functions=v.FUNCTION_ADDRESSES)
-  private=bytearray(obj['size'])
-  for row in obj['contexts']:
-   private[row['start']:row['start']+row['size']]=full_context(blob,row,SCRATCH+row['start'])
-  reading='read_' in phase['public'];sectors=phase['object']=='svsect'
+  loaded,_=v.bind_leaf_details(blob,phase['phase'],loaded_data(),address=phase['address'],functions=v.FUNCTION_ADDRESSES)
+  reading='read_' in phase['public'];sectors=phase['public'].endswith('_sectors_')
   count_offset,buffer,stride,maximum=(0x289154,0x27c3a0,40,1024) if sectors else (0x289152,0x2310a0,32,8192)
   for count in (0,1,maximum-1,maximum):
    size=count*stride
@@ -115,13 +112,13 @@ def main():
              record_bytes=phase['end']-phase['begin'],records=[dict(size=size,data_offset=buffer)],base_data=bytes(base))
     for limit in sorted({0,1,size//2,max(0,size-1),size}):
      exercise(run,loaded,reading,seed,limit);cases+=1
-     exercise(run,loaded,reading,seed,limit,private=bytes(private));private_cases+=1
+     exercise(run,loaded,reading,seed,limit,private=private);private_cases+=1
  # Check the call prefix and full private read/conversion loop independently.
  phase=next(row for row in phases if row['phase']=='save_restore_read_loop_phase_')
  obj=next(row for row in objects if row['object']=='svstep')
  context=next(row for row in obj['contexts'] if row['public']==phase['public'])
  blob=(a.build/'svstep.obj').read_bytes()
- loaded,_=v.bind_leaf_details(blob,phase['phase'],data_bindings(),address=phase['address'],functions=v.FUNCTION_ADDRESSES)
+ loaded,_=v.bind_leaf_details(blob,phase['phase'],loaded_data(),address=phase['address'],functions=v.FUNCTION_ADDRESSES)
  private=full_context(blob,context,SCRATCH)
  for seed in (0,1):
   for limit in (0,1,1024,2047,2048):
@@ -139,7 +136,7 @@ def main():
  rejected(mutate_public_byte(blob,context['public'],context['size']-1),phase)
  rejected(rename_external(blob,b'_save_restore_words',b'_save_restore_wordt'),phase,message='fixup')
  for phase in phases:
-  if phase['object'] not in ('svsect','svwall') or phase['begin']==0:continue
+  if phase['object']!='svgeom' or phase['begin']==0:continue
   blob=(a.build/(phase['object']+'.obj')).read_bytes()
   rejected(mutate_public_byte(blob,phase['public'],0),phase)
   obj=next(row for row in objects if row['object']==phase['object'])

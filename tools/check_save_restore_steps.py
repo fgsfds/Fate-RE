@@ -5,7 +5,8 @@ from unicorn import Uc,UC_ARCH_X86,UC_MODE_32
 from unicorn.x86_const import *
 import verify_c_leaf as v
 from check_start_hook import image,DS
-from check_save_dynamic_io import full_context,data_bindings,placed_range
+from check_save_dynamic_io import full_context,placed_range
+from check_save_field_io import loaded_data
 from check_ripple_stack import mutate_public_byte
 from check_ripple_control import rename_external
 from le_fixups import read_le_fixups
@@ -100,7 +101,7 @@ def main():
   code,refs=v.bind_leaf_details(blob,phase['phase'],v.DATA_OFFSETS,address=address,functions=v.FUNCTION_ADDRESSES)
   assert code==exe[address+0x25600:address+0x25600+len(code)]
   v.verify_leaf_relocations(code,refs,pointers,address)
-  placed[address]=v.bind_leaf_details(blob,phase['phase'],data_bindings(),address=address,functions=v.FUNCTION_ADDRESSES)[0]
+  placed[address]=v.bind_leaf_details(blob,phase['phase'],loaded_data(),address=address,functions=v.FUNCTION_ADDRESSES)[0]
  cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x500000)
  body_cases=private_cases=init_cases=loop_cases=0
  for mode,address in MODES:

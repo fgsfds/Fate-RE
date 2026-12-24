@@ -98,6 +98,45 @@ def private_image(blob,routine):
   result[run['public_start']:run['public_start']+run['public_size']]=code
  return bytes(result)
 
+def verify_fixed_fields(layout, offsets, pointers):
+    """Match the two transfer orders and require a real binding for every named object."""
+    def order(routine):
+        return [(row['name'], row['data_offset'], row['size'])
+                for run in routine['runs'] for row in run['records']]
+
+    reads, writes = map(order, layout['routines'])
+    motion = set(layout['binding']['motion_fields'])
+    opaque = set(layout['binding']['opaque_fields'])
+    assert layout['schema_version'] == 2 and len(opaque) == 5 and len(motion) == 7
+    assert motion.isdisjoint(opaque)
+    assert len(reads) == 221 and len(writes) == len({row[0] for row in writes}) == 222
+    # The load side reconstructs the animation pointers in its dynamic path.
+    assert reads == [row for row in writes if row[0] != 'restore_addresses'], 'save field order'
+    assert (motion | opaque) <= {name for name, _, _ in reads}, 'unknown save field'
+    directory = Path(__file__).parent / 'data'
+    contexts = [json.loads((directory / f'player-{mode}-context.json').read_bytes())['data']
+                for mode in ('activation', 'vertical')]
+    for name, offset, size in writes:
+        assert size > 0 and 0 <= offset <= EXTENT - size, 'save field extent'
+        key = '_' + name
+        assert offsets.get(key) == offset, 'save field symbol ' + name
+        if name in motion:
+            assert {c[key] for c in contexts if key in c} == {offset}, 'player field ' + name
+        if name in opaque:
+            sites = {site for site, target in pointers.items()
+                     if DS + offset <= target < DS + offset + size}
+            expected = {row['address'] + layout['binding']['data_operand_offset']
+                        for routine in layout['routines'] for run in routine['runs']
+                        for row in run['records'] if row['name'] == name}
+            assert len(sites) == 2 and sites == expected, 'opaque field references ' + name
+    for routine in layout['routines']:
+        for run in routine['runs']:
+            last = run['records'][-1]['name']
+            assert list(run['private_fixups'].values()) == [
+                ['_' + last, False]], 'save cursor symbol'
+    return len(reads) + len(writes)
+
+
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--exe',type=Path,required=True);p.add_argument('--build',type=Path,required=True)
@@ -105,11 +144,16 @@ def main():
  exe=a.exe.read_bytes();image(exe);pointers=read_le_fixups(exe)['pointers'];layout=dict(routines=v.SAVE_IO_ROUTINES)
  h=struct.unpack_from('<I',exe,60)[0];objects=struct.unpack_from('<I',exe,h+0x40)[0]
  assert struct.unpack_from('<II',exe,h+objects+24)==(EXTENT,DS)
+ named=verify_fixed_fields(v.SAVE_FIELD_LAYOUT,v.DATA_OFFSETS,pointers)
  body_cases=private_cases=fields=native=0
+ guests={}
  for routine in layout['routines']:
-  blob=(a.build/(routine['object']+'.obj')).read_bytes()
-  context_runs=[run for owner in layout['routines'] if owner['object']==routine['object'] for run in owner['runs']]
-  private=private_image(blob,dict(runs=context_runs))
+  obj=routine['object']
+  if obj not in guests:
+   blob=(a.build/(obj+'.obj')).read_bytes()
+   context_runs=[run for owner in layout['routines'] if owner['object']==obj for run in owner['runs']]
+   guests[obj]=blob,private_image(blob,dict(runs=context_runs))
+  blob,private=guests[obj]
   reading=routine['symbol']=='read_game_data'
   for run in routine['runs']:
    address=run['start_address'];raw=run['start_file_offset'];size=run['body_size']
@@ -140,7 +184,7 @@ def main():
     for limit in (total,total//2):
      exercise(run,loaded,reading,seed,limit,private=private);private_cases+=1
    fields+=len(run['records']);native+=size
- # Alter private code while leaving every selected field instruction intact.
+ # Alter private code or a single external without changing the public layout.
  routine=layout['routines'][0];blob=(a.build/(routine['object']+'.obj')).read_bytes();run=routine['runs'][7]
  def rejected(bad,row=run,message='context'):
   try:v.bind_leaf_details(bad,row['phase'],v.DATA_OFFSETS,address=row['start_address'],functions=v.FUNCTION_ADDRESSES)
@@ -148,7 +192,9 @@ def main():
   else:raise AssertionError('Private save-field mutation escaped')
  rejected(mutate_public_byte(blob,run['public'],0))
  rejected(mutate_public_byte(blob,run['public'],run['public_size']-1))
- rejected(rename_external(blob,b'_save_data_image',b'_save_data_imagf'),message='fixup')
+ rejected(rename_external(blob,b'_activation_latch',b'_activation_latcg'),row=routine['runs'][1],message='fixup')
+ rejected(rename_external(blob,b'_player_x',b'_player_y'),row=routine['runs'][1],message='fixup')
+ rejected(rename_external(blob,b'_inventory_grid',b'_inventory_grie'),message='fixup')
  digest=v.LEAF_CONTEXT_SHA256.pop(run['public'])
  suffix=v.LEAF_CONTEXT_SUFFIXES.pop(run['public'])
  try:
@@ -163,7 +209,7 @@ def main():
  rejected(mutate_public_byte(blob,run['public'],run['body_size']),row=run)
  shared=byte_write['runs'][-1]
  rejected(mutate_public_byte(blob,shared['public'],shared['public_size']-1),row=shared)
- rejected(rename_external(blob,b'_save_data_image',b'_save_data_imagf'),row=run,message='fixup')
+ rejected(rename_external(blob,b'_input_turn',b'_input_turm'),row=run,message='fixup')
  digest=v.LEAF_CONTEXT_SHA256.pop(run['public'])
  suffix=v.LEAF_CONTEXT_SUFFIXES.pop(run['public'])
  try:
@@ -172,10 +218,12 @@ def main():
  finally:
   v.LEAF_CONTEXT_SHA256[run['public']]=digest
   v.LEAF_CONTEXT_SUFFIXES[run['public']]=suffix
- assert (fields,native)==(465,10164)
+ assert (fields,native,named)==(465,10164,443)
  result=dict(status='PASS',runs=26,fields=fields,native_bytes=native,le_sites=fields,
              body_cases=body_cases,private_cursor_cases=private_cases,
-             partial_and_empty_transfers=True,private_context_controls=8)
+             named_fixed_transfers=named,named_byte_transfers=fields-named,
+             named_fixed_cursors=18,shared_byte_cursors=4,
+             partial_and_empty_transfers=True,private_context_controls=10)
  a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result))
 
 if __name__=='__main__':main()

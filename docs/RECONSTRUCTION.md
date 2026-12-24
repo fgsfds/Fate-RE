@@ -71,6 +71,22 @@ hold the counter shared by animation and board saving.
 The [diagnostic check](../tools/verify_sequence_messages.py) verifies all ten
 array starts, nine compiler objects and one LE reference per message.
 
+The [GAMEDATA declarations](../src/fate/svfields.h) give all 465 fixed-size
+read and write operations a named buffer. Both compiler versions emitted
+the same CODE, public layouts and ordered fixups. The 443 wider transfers
+use the size of their C object. The 22 byte transfers share the register
+that holds the count and size. The [field check](../tools/check_save_field_io.py)
+verifies the read and write order, partial transfers, private cursors and
+loader targets. Five opaque fields have only two direct LE references each,
+one read and one write. Their lengths are known and their purpose is open.
+
+The [sized transfers](../src/fate/save_sized_transfer.c) share one Watcom
+compilation for sectors and walls. They and the [animation pointer
+conversion](../src/fate/save_restore_steps.c) refer to the actual geometry
+symbols. This migration replaced 468 image-base operands including private
+tails. It adds no CODE credit. The outer procedures still depend on the
+existing placement and exact-link pipeline.
+
 The animation offsets start at the final board 7 trigger sector.
 The object stores that shared word once. [Verification](../tools/verify_animation_defaults.py) checks all ten
 public offsets. It accepts bounded, single-byte Watcom LIDATA fills in this

@@ -1,4 +1,5 @@
 #include "saveio.h"
+#include "bgeom.h"
 
 /* Bind this unsigned-word view to DATA offset 0x1a234. */
 extern unsigned save_restore_words[512];
@@ -9,7 +10,7 @@ typedef char SaveRestoreWidths[
 
 /* Watcom's flat pointer-to-unsigned conversion yields the original address
  * word. The relocation shift, addition, and subtraction wrap at 32 bits. */
-#define SECTOR_ADDRESS ((unsigned)(save_data_image + 0x27c3a0))
+#define SECTOR_ADDRESS ((unsigned)sector)
 
 /* The table read or loop initializer provides index 511. Empty getters
  * read the physical index; setters leave their operand there. The signed

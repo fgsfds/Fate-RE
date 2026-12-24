@@ -24791,8 +24791,8 @@
     },
     {
       "symbol": "save_read_sectors_phase_",
-      "object": "svsect.obj",
-      "object_sha256": "2b82bb528e8b8cc3946bdb0d3c108eef5d775262902cf1a6cdd4bafc75145074",
+      "object": "svgeom.obj",
+      "object_sha256": "c0020fe3bb6b9029ac58fa32d9eeb6c2ddcf3631f642974b5d2919ee81fd504d",
       "sha256": "bd50acba873d18819bf9a900c8f32d7b1c7a349579544f101c40e593f37a5514",
       "raw_offset": "0x54d14",
       "loaded_address": "0x2f714",
@@ -24811,8 +24811,8 @@
     },
     {
       "symbol": "save_read_walls_phase_",
-      "object": "svwall.obj",
-      "object_sha256": "359526ddbd844374813555ec29980cfbb70bc56662466c8c19bf36c2e5c8b904",
+      "object": "svgeom.obj",
+      "object_sha256": "c0020fe3bb6b9029ac58fa32d9eeb6c2ddcf3631f642974b5d2919ee81fd504d",
       "sha256": "8a371be7dc5c630a596cdd4e63155bdf0ebe31d1132d8f9e078618146c61aa58",
       "raw_offset": "0x54d4c",
       "loaded_address": "0x2f74c",
@@ -25011,8 +25011,8 @@
     },
     {
       "symbol": "save_write_sectors_phase_",
-      "object": "svsect.obj",
-      "object_sha256": "2b82bb528e8b8cc3946bdb0d3c108eef5d775262902cf1a6cdd4bafc75145074",
+      "object": "svgeom.obj",
+      "object_sha256": "c0020fe3bb6b9029ac58fa32d9eeb6c2ddcf3631f642974b5d2919ee81fd504d",
       "sha256": "6eb63b819feb66a6cb0b70284c68896b8bc7e965f0f845a2fbd016287a6e5e39",
       "raw_offset": "0x5622f",
       "loaded_address": "0x30c2f",
@@ -25031,8 +25031,8 @@
     },
     {
       "symbol": "save_write_walls_phase_",
-      "object": "svwall.obj",
-      "object_sha256": "359526ddbd844374813555ec29980cfbb70bc56662466c8c19bf36c2e5c8b904",
+      "object": "svgeom.obj",
+      "object_sha256": "c0020fe3bb6b9029ac58fa32d9eeb6c2ddcf3631f642974b5d2919ee81fd504d",
       "sha256": "9a07da5a3d0a547747a79516673bb569ee58a8f7871c2e180d1c183c5e6ad97b",
       "raw_offset": "0x56267",
       "loaded_address": "0x30c67",

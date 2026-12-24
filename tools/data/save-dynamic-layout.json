@@ -2,15 +2,15 @@
   "reference_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "objects": [
     {
-      "object": "svsect",
+      "object": "svgeom",
       "source": "fate/save_sized_transfer",
-      "size": 78,
+      "size": 142,
       "contexts": [
         {
           "public": "save_read_sectors_",
           "start": 0,
           "size": 37,
-          "sha256": "7f7420467f28dc0f54a140acc39dcaa5c211f9f02e9544e408ebca7f91c9afd9",
+          "sha256": "aef3c807184ffff52a90c5b517f9dbd738cd21b14212bc8d37a876d92ca342a1",
           "fixups": {
             "3": [
               "_numsectors",
@@ -18,9 +18,9 @@
               0
             ],
             "22": [
-              "_save_data_image",
+              "_sector",
               false,
-              2605984
+              0
             ],
             "30": [
               "fread_",
@@ -33,7 +33,7 @@
           "public": "save_write_sectors_",
           "start": 37,
           "size": 41,
-          "sha256": "08e17af3570e76a8164c28f20a747cdee3bef9dee04b267b23002fca2983f0e8",
+          "sha256": "c3fee0c6c4ef174ad42164323c08d31d93259ecc87f9f3cc316b609c2a07eaaa",
           "fixups": {
             "6": [
               "_numsectors",
@@ -41,9 +41,9 @@
               0
             ],
             "25": [
-              "_save_data_image",
+              "_sector",
               false,
-              2605984
+              0
             ],
             "33": [
               "fwrite_",
@@ -51,24 +51,17 @@
               0
             ]
           }
-        }
-      ]
-    },
-    {
-      "object": "svwall",
-      "source": "fate/save_sized_transfer",
-      "size": 64,
-      "contexts": [
+        },
         {
           "public": "save_read_walls_",
-          "start": 0,
+          "start": 78,
           "size": 34,
-          "sha256": "f75a699d9069f8645ddb53c783621a950fa6f997fc3a43de83d694331d1e4a06",
+          "sha256": "99cd8f38e559bde0e0e02b322d89996e682a8c022b3d1681d21946c545308141",
           "fixups": {
             "9": [
-              "_save_data_image",
+              "_wall",
               false,
-              2298016
+              0
             ],
             "16": [
               "_numwalls",
@@ -84,14 +77,14 @@
         },
         {
           "public": "save_write_walls_",
-          "start": 34,
+          "start": 112,
           "size": 30,
-          "sha256": "13a7255ac58395adc805900b6e8417c1c8e18894ff589b5ca1fb5ffffd085da1",
+          "sha256": "784be4679dd8f006578db3138c5ca8161d9b6b054088e60074e7310e56b9826a",
           "fixups": {
             "6": [
-              "_save_data_image",
+              "_wall",
               false,
-              2298016
+              0
             ],
             "13": [
               "_numwalls",
@@ -116,7 +109,7 @@
           "public": "save_restore_read_loop_",
           "start": 0,
           "size": 59,
-          "sha256": "864a09952c97e35ea1dc3a37eea172a4e57c747df7100fae3e85351e05cc96e0",
+          "sha256": "890b270f642e5e3e2df6861c60e70f6c1ed67b2be0be75c76ca90f762c7773c2",
           "fixups": {
             "11": [
               "_save_restore_words",
@@ -129,9 +122,9 @@
               0
             ],
             "30": [
-              "_save_data_image",
+              "_sector",
               false,
-              2605984
+              0
             ],
             "37": [
               "_save_restore_words",
@@ -149,12 +142,12 @@
           "public": "save_restore_offset_loop_",
           "start": 59,
           "size": 41,
-          "sha256": "451afbcc520cd5ef32260094131b15fdc2f28e4275fc68fbd165e0d08482e9a0",
+          "sha256": "028068ab3556f859fa70060c498601c2f55cb22ebf83bd756ac350b4b02519e8",
           "fixups": {
             "8": [
-              "_save_data_image",
+              "_sector",
               false,
-              2605984
+              0
             ],
             "19": [
               "_save_restore_words",
@@ -189,12 +182,12 @@
           "public": "save_restore_address_loop_",
           "start": 100,
           "size": 37,
-          "sha256": "6b69d6144ecd30bf710795aef4d2b8a1b12612bc4904ee83ca4b98a1c6121d96",
+          "sha256": "8936701086fbcb89c5b4b06e29369446f9d65681024217750b2e52e6853af5dd",
           "fixups": {
             "8": [
-              "_save_data_image",
+              "_sector",
               false,
-              2605984
+              0
             ],
             "15": [
               "_save_restore_words",
@@ -600,7 +593,7 @@
     {
       "phase": "save_read_sectors_phase_",
       "public": "save_read_sectors_",
-      "object": "svsect",
+      "object": "svgeom",
       "begin": 0,
       "end": 34,
       "address": 194324,
@@ -610,7 +603,7 @@
     {
       "phase": "save_write_sectors_phase_",
       "public": "save_write_sectors_",
-      "object": "svsect",
+      "object": "svgeom",
       "begin": 3,
       "end": 37,
       "address": 199727,
@@ -620,7 +613,7 @@
     {
       "phase": "save_read_walls_phase_",
       "public": "save_read_walls_",
-      "object": "svwall",
+      "object": "svgeom",
       "begin": 3,
       "end": 30,
       "address": 194380,
@@ -630,7 +623,7 @@
     {
       "phase": "save_write_walls_phase_",
       "public": "save_write_walls_",
-      "object": "svwall",
+      "object": "svgeom",
       "begin": 0,
       "end": 27,
       "address": 199783,

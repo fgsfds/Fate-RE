@@ -4953,7 +4953,11 @@ LEAF_SECTION_BRANCHES['ripple_flow_context_'] = (865, 855, {47: (b'\xeb', 112, 1
 SAVE_FIELD_LAYOUT = json.loads((Path(__file__).parent/'data/save-field-layout.json').read_text(encoding='utf-8'))
 SAVE_BYTE_LAYOUT = json.loads((Path(__file__).parent/'data/save-byte-layout.json').read_text(encoding='utf-8'))
 SAVE_IO_ROUTINES = SAVE_FIELD_LAYOUT['routines'] + SAVE_BYTE_LAYOUT['routines']
-DATA_OFFSETS['_save_data_image'] = 0
+# The player contexts previously kept their symbols local to their checks.
+# The field fixture checks those names against both motion contexts and
+# checks the five remaining opaque records against every loader reference.
+_save_symbols = set(SAVE_FIELD_LAYOUT['binding']['motion_fields'] +
+                    SAVE_FIELD_LAYOUT['binding']['opaque_fields'])
 for _routine in SAVE_IO_ROUTINES:
     _target = 'fread_' if _routine['symbol'] == 'read_game_data' else 'fwrite_'
     for _run in _routine['runs']:
@@ -4967,11 +4971,11 @@ for _routine in SAVE_IO_ROUTINES:
         _stride = _run.get('record_bytes', 22)
         _buffer_site, _call_site = (6, 15) if _stride == 19 else (11, 18)
         for _index, _field in enumerate(_run['records']):
-            if _field['name'] in SAVE_FIELD_LAYOUT['binding']['declared_fields']:
-                _buffer = ('_' + _field['name'], False)
-            else:
-                _buffer = ('_save_data_image', False, _field['data_offset'])
-            _refs[_start+_stride*_index+_buffer_site] = _buffer
+            _symbol = '_' + _field['name']
+            if _field['name'] in _save_symbols:
+                if DATA_OFFSETS.setdefault(_symbol, _field['data_offset']) != _field['data_offset']:
+                    raise ValueError('Conflicting save field ' + _symbol)
+            _refs[_start+_stride*_index+_buffer_site] = (_symbol, False)
             _refs[_start+_stride*_index+_call_site] = (_target, True)
         LEAF_CONTEXT_FIXUPS[_public] = _refs
 
