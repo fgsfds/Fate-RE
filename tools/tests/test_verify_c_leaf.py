@@ -749,8 +749,12 @@ class VesaBufferCoverage(unittest.TestCase):
         from verify_c_suite import OBJECT_NAMES
         from verify_assembly_suite import ROUTINES
 
-        for symbol, obj, raw, size in (('get_vesa_mode_info_', 'allocvid', 0x69050, 216),
-                                       ('map_video_memory_', 'mapvido', 0x69171, 411)):
+        for symbol, obj, raw, size in (('free_video_dos_memory_', 'vesabios', 0x6901d, 51),
+                                       ('get_vesa_mode_info_', 'vesabios', 0x69050, 216),
+                                       ('query_vesa_mode_', 'vesabios', 0x69128, 73),
+                                       ('map_video_memory_', 'vesabios', 0x69171, 411),
+                                       ('set_vesa_dac_width_', 'vesapage', 0x6973c, 64),
+                                       ('select_vesa_draw_page_', 'vesapage', 0x6977c, 164)):
             self.assertEqual(LEAVES[symbol], (raw, size))
             self.assertEqual(FUNCTION_ADDRESSES[symbol], raw - 0x25600)
             self.assertEqual(OBJECT_NAMES[symbol], obj)

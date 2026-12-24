@@ -8,7 +8,8 @@ from struct import unpack_from
 import sys
 
 from check_geometry import BLOCK
-from check_library import Archive, LEGACY, check_units, compare_archive
+from check_library import Archive, LEGACY, batch_scopes, check_units, compare_archive
+from check_netlink import UNITS as NETWORK
 from check_slopes import SLOPES
 from check_unit import Trial, check_controls, split_exits
 from verify import DEMO, report, require
@@ -16,13 +17,18 @@ from verify import DEMO, report, require
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from le_fixups import read_le_fixups
 from match_objects import read_object
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, verify_leaf_relocations
+from verify_c_leaf import CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES, verify_leaf_relocations
 
 
 # Consecutive groups in render.obj. Each row starts a new comparison at
 # the given demo address. Do not use these ranges to build the executable.
 PARTS = {
+    'vesabios': (0x43a1d, 751, 16, ('free_video_dos_memory_', 'get_vesa_mode_info_',
+                                    'query_vesa_mode_', 'map_video_memory_')),
+    'vesainit': (0x43d0c, 1072, 59, ('initialize_vesa_mode_',)),
+    'vesapage': (0x4413c, 228, 13, ('set_vesa_dac_width_', 'select_vesa_draw_page_')),
     'presregs': (0x44220, 1356, 56, ('present_regions_',)),
+    'engheap': (0x4478c, 10, 0, ('engine_malloc_', 'engine_free_')),
     'rooms': (0x44796, 1088, 112, ('drawrooms_',)),
     'scanfull': (0x44bd6, 1853, 112, ('scansector_',)),
     'walfrnt': (0x45313, 532, 10, ('wallfront_',)),
@@ -50,18 +56,19 @@ PARTS = {
     'fillpoly': (0x5bfb7, 2026, 79, ('fillpolygon_',)),
     'cmpmir': (0x5d91e, 1192, 56, ('completemirror_',)),
 }
-RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 49719, 2980, 243, 45, 33,
-               'd132c0856dc12ef887f017bd586d7d284ea9fb6edae504fab0204f6b2a82d3dd',
-               '2728c7e5efb2c7a75f7e7cef980bb4b95f4c6f84d353f47e797f07fc022a6851')
-IMAGE = '93f28814b93b25f80e137ae8a4dfab66e86e47e7f921e72e05b749a5a2dc8048'
+RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 51780, 3068, 280, 47, 35,
+               'f4c75448e7b6f7dd7d0cb25ef936ea4af517b6d3a3a56f612622963796a0baec',
+               '83db8c0f2a0ed58370a183b94b3bc6c9fec0e75b6334e3c167e4a00a413d33a6')
+IMAGE = '52f0f2e37d6e2c662977fd3d871a3b37d7ac57c49517bd88737b855d4309094f'
 RUNTIME = tuple("""
-open cstrt386 printf exit strcpy write close isatt seterrno dosret umaskval
-iomode iob cmain386 inirt386 seg386 crwd386 fprtf stack386 stk386 _clse errno
-stinit cinit ___argc fputc ioalloc prtf flush xmsg initfile ioexit amblksiz
-chktty nmalloc itoa noefgfmt ltoa toupper qwrit lseek enterdb allocfp fclose
-memalloc grownear nmemneed heapmod set386 nfree gtpid ftell remove minreal
-heapen sbrk386 __stos tell unlnk
+open printf cstrt386 set386 segread intx386 int386 exit fmemcpy strncpy strncmp
+div nmalloc nfree strcpy write close isatt seterrno dosret umaskval iomode iob
+fprtf cmain386 inirt386 seg386 crwd386 __stos intxa386 memalloc grownear nmemneed
+heapmod stack386 stk386 _clse errno stinit fputc ioalloc prtf flush cinit ___argc
+minreal heapen sbrk386 amblksiz xmsg initfile ioexit chktty itoa noefgfmt ltoa
+toupper qwrit lseek enterdb allocfp fclose gtpid ftell remove tell unlnk
 """.split())
+SERVICES = {name: NETWORK[name] for name in ('exitcb', 'exitreg', 'dpmirm', 'dpmifar')}
 LIBRARY = {
     'getangle': (236, 1, 2, 0, 0x4c94c),
     'updsect': (184, 1, 5, 3, 0x542c4),
@@ -79,11 +86,11 @@ def aliases(stage):
     for line in (stage / 'render.rsp').read_text('ascii').splitlines():
         if line.startswith('alias '):
             source, target = line[6:].split('=')
-            names = FUNCTION_ADDRESSES if source == '_open' else DATA_OFFSETS
+            names = FUNCTION_ADDRESSES if source in ('_open', 'print_runtime_message_') else DATA_OFFSETS
             require(source != target and source not in pairs and names[source] == names[target],
                     f'Unmatched demo aliases {source}, {target}')
             pairs[source] = target
-    require(len(pairs) == 38 and pairs.get('_open') == 'open_', 'Renderer aliases changed')
+    require(len(pairs) == 41 and pairs.get('_open') == 'open_', 'Renderer aliases changed')
     return pairs
 
 
@@ -99,15 +106,22 @@ def check_original(original, body, fields, targets):
     """Compare literal runs, every relocation and all externalized return operands."""
     pointers = read_le_fixups(original)['pointers']
     words = {}
+    callbacks = {}
     for binding in fields:
         name = binding['target']['external']
         site = binding['site']
         relative = binding['relative']
-        names = FUNCTION_ADDRESSES if relative else DATA_OFFSETS
+        if not relative and name == 'free_video_dos_memory_':
+            names = CODE_OFFSETS
+            callbacks[site] = name
+        else:
+            names = FUNCTION_ADDRESSES if relative else DATA_OFFSETS
         value = names[name] + binding['addend']
-        require(binding['object'] == (1 if relative else 2), f'Wrong provider for {name}')
+        require(binding['object'] == (1 if relative or site in callbacks else 2), f'Wrong provider for {name}')
         words[site] = value & 0xffffffff, relative
-    require(len(words) == 3223 and not words.keys() & targets.keys(), 'Overlapping renderer fields')
+    require(list(callbacks.values()) == ['free_video_dos_memory_'], 'Missing VESA cleanup callback')
+    require(len(words) == RENDER.absolute + RENDER.relative and not words.keys() & targets.keys(),
+            'Overlapping renderer fields')
     words.update({site: (target, True) for site, target in targets.items()})
     begin = 0
     for unit, (address, size, count, _) in PARTS.items():
@@ -129,7 +143,8 @@ def check_original(original, body, fields, targets):
             require(actual == value, f'{unit} target at {pos:#x}')
             cursor = pos + 4
         require(len(data) == count and body[begin + cursor:end] == code[cursor:], f'{unit} tail')
-        verify_leaf_relocations(code, data, pointers, address)
+        code_refs = {pos: value for pos, value in data.items() if begin + pos in callbacks}
+        verify_leaf_relocations(code, data, pointers, address, code_bindings=code_refs)
         begin = end
     require(begin == len(body) and not words, 'Incomplete renderer comparison')
 
@@ -143,8 +158,8 @@ def check_renderer(rekit, obj, original, controls, linked):
             'Renderer CODE or ordered FIXUPP records changed')
     jumps, exits = split_exits(layout, RENDER)
     tails = layout['shared_return_candidates']
-    require(tails['decoded_publics'] == 34 and not tails['incomplete_publics']
-            and len(tails['jumps']) == 34, 'Incomplete shared-return scan')
+    require(tails['decoded_publics'] == 43 and not tails['incomplete_publics']
+            and len(tails['jumps']) == 36, 'Incomplete shared-return scan')
     targets = {j['next_site'] - 4: demo_address(j['target']) for j in jumps
                if j['immediate_width'] == 4 and j['next_site'] - 4 in exits}
     require(targets.keys() == exits.keys(), 'Missing inter-object jump')
@@ -166,23 +181,32 @@ def verify(stage, rekit, reference, controls):
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == IMAGE and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (10832, 2, 18, 3635, 3634, 1), 'Unexpected native LE')
+             le['cross_page_sites']) == (10832, 2, 19, 3733, 3732, 1), 'Unexpected native LE')
     original = reference.read_bytes()
     require(sha256(original).hexdigest() == DEMO and image.read_bytes()[:10832] == original[:10832],
             'Unexpected reference or DOS prefix')
     trial = Archive('render', LIBRARY, RUNTIME, {'rndhost.obj': (32, 0x10010), 'returns.obj': (14, 0x10030)},
-                    (14, 86, 333), experimental=('render', 'grouscan'), control_paths={'align': 'slopes.obj'},
-                    direct={'render': (49719, 34, 2980, 243, None), **GEOMETRY}, aliases=aliases(stage))
+                    (18, 97, 377), experimental=('render', 'grouscan'), control_paths={'align': 'slopes.obj'},
+                    direct={**SERVICES, 'render': (RENDER.size, 43, RENDER.absolute, RENDER.relative, None),
+                            **GEOMETRY}, aliases=aliases(stage))
+    scopes = batch_scopes(rekit, stage / 'render.lib', LIBRARY, controls, direct=trial.direct,
+                          experimental=trial.experimental, control_paths=trial.control_paths)
     bound = {}
 
     def collect(name, position, demo):
         bound[name] = position['bindings']
 
-    positions = check_units(trial, rekit, stage, image, controls, check_bindings=collect)
-    require(positions['render'] == 0x1003e, 'Wrong renderer base')
+    positions = check_units(trial, rekit, stage, image, scopes=scopes, check_bindings=collect)
+    cursor = 0x1003e
+    for name, spec in SERVICES.items():
+        require(positions[name] == cursor, f'Wrong service placement for {name}')
+        cursor += spec[0]
+    require(positions['render'] == cursor, 'Wrong renderer base')
+    callback, = (b for b in bound['render'] if not b['relative'] and b['object'] == 1)
+    require(callback['offset'] == cursor - 0x10000, 'Cleanup callback misses the VESA entry')
     crossing = [(name, f['site'], f['target']['external']) for name, fields in bound.items()
                 for f in fields if not f['relative'] and (positions[name] + f['site']) % 4096 > 4092]
-    require(crossing == [('render', 49088, '_chainplace')], 'Wrong cross-page field')
+    require(crossing == [('render', 40249, '_uwall')], 'Wrong cross-page field')
     # The final mirror function now runs directly into the six geometry objects.
     mirror = positions['render'] + RENDER.size - PARTS['cmpmir'][1]
     cursor = positions['render'] + RENDER.size
@@ -191,7 +215,7 @@ def verify(stage, rekit, reference, controls):
                 f'Geometry gap before {name}')
         cursor += size
     require(cursor - mirror == 9703, 'Geometry length')
-    check_units(replace(trial, direct=GEOMETRY), rekit, stage, reference, controls, demo=True)
+    check_units(replace(trial, direct={**SERVICES, **GEOMETRY}), rekit, stage, reference, demo=True)
     renderer = check_renderer(rekit, stage / 'render.obj', original, controls, bound['render'])
     return dict(sha256=IMAGE, records=le['records'], sites=le['unique_sites'],
                 prefix=le['header_offset'], renderer=renderer, geometry=cursor - mirror)
@@ -210,7 +234,7 @@ if __name__ == '__main__':
     if args.repeat:
         require(args.stage.resolve() != args.repeat.resolve(), 'Need separate stages')
         require(verify(args.repeat, *checks) == result, 'Renderer link changed')
-        for unit in (*LIBRARY, *GEOMETRY, 'rndhost', 'returns', 'render'):
+        for unit in (*LIBRARY, *SERVICES, *GEOMETRY, 'rndhost', 'returns', 'render'):
             filename = unit + '.obj'
             require((args.stage / filename).read_bytes() == (args.repeat / filename).read_bytes(),
                     f'{filename} changed')

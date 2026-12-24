@@ -29,6 +29,7 @@ fate/seqctx.h
 fate/sndslot.h
 fate/svfields.h
 fate/terminal.h
+fate/vesa.h
 fate/vgapal.h
 fate/viddefs.h
 runtime/emuframe.h

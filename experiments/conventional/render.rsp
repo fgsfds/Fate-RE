@@ -4,6 +4,10 @@ option verbose
 option map=render.map
 file rndhost.obj
 file returns.obj
+file exitcb.obj
+file exitreg.obj
+file dpmirm.obj
+file dpmifar.obj
 file render.obj
 file sectwall.obj
 file slphgt.obj
@@ -13,6 +17,9 @@ file grouscan.obj
 file pallook.obj
 library render.lib
 alias _open=open_
+alias print_runtime_message_=printf_
+alias _draw_page_address=_frameplace
+alias _software_framebuffer=_screen
 alias _wall_clip_top=_globaluclip
 alias _wall_clip_bottom=_globaldclip
 alias _camera_x=_globalposx

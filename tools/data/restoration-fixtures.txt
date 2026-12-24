@@ -59,12 +59,12 @@ check_preparemirror {exe} {build}/prepmir.obj | prepmir
 check_complete_mirror {exe} {build}/cmpmir.obj | cmpmir
 check_transmaskwallscan {exe} {build}/transwal.obj | transwal
 check_initialize_video {exe} {build}/vidscan.obj | vidscan
-check_video_dos_buffer {exe} {build}/allocvid.obj | allocvid dpmifar dosmem
-check_map_video_memory {exe} {build}/mapvido.obj | mapvido
-check_vesa_init {exe} {build}/vesainit.obj {asm}/initialize_vesa_mode.bin | vesainit vesaq ceilspr
+check_video_dos_buffer {exe} {build}/vesabios.obj | vesabios dpmifar
+check_map_video_memory {exe} {build}/vesabios.obj | vesabios
+check_vesa_init {exe} {build}/vesainit.obj {asm}/initialize_vesa_mode.bin | vesainit vesabios ceilspr
 check_transcol {exe} {build}/transcol.obj {build}/presext.obj | transcol presext
 check_drawmasks {exe} {build} | drawproj transcol
-check_present_regions {exe} {build} | presregs transcol presext prowcopy pcpyprt ptimtick prolimit
+check_present_regions {exe} {build} | presregs vesapage transcol presext prowcopy pcpyprt ptimtick prolimit
 check_load_art {exe} {build}/loadart.obj | loadart
 check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj --frame-object {build}/puframe.obj | pushmove pusetup puframe
 check_spawn_search {exe} | spsearch

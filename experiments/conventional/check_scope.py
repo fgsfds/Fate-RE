@@ -48,15 +48,15 @@ def trials():
     yield movement + units(COLLIDE.units)
     yield leaves(SPRITE_PATH_BOARDS)
     yield units(BLOCK) + units(GEOMETRY.units)
+    yield units(check_netlink.UNITS) + units(check_netlink.DIRECT)
     renderer = [(start, size, absolute) for start, size, absolute, _ in check_render.PARTS.values()]
-    yield renderer + units(check_render.GEOMETRY) + units(check_render.LIBRARY)
+    yield units(check_render.SERVICES) + renderer + units(check_render.GEOMETRY) + units(check_render.LIBRARY)
     # ksqrt was already counted among the baseline engine primitives.
     yield [(check_gamecore.START, check_gamecore.SIZE, check_gamecore.ABSOLUTE)]
     # Interpolation is already counted per function. The palette and input
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
     yield units(check_menus.UNITS)
-    yield units(check_netlink.UNITS) + units(check_netlink.DIRECT)
 
 
 def verify(image):

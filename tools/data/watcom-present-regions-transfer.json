@@ -1,6 +1,6 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "497163c1b6f6051f4c2e29a0ecfba4f3711f43e01d2e81494f2e86eabf138684",
+  "source_sha256": "7b447e1adddbcb7f367860a83068ca81f433ce394af5cf9ece15cf14d6afe5f7",
   "object_sha256": "1979841dbafc57545ab610bc23d841fcbb09221a2748e40de56bf234246bb182",
   "marker_object_sha256": "8750c2575c62f9f098526a9f72e6ac075c14a476431220166dc91eaea3a6e8fb",
   "symbol": "present_regions_",
@@ -293,5 +293,9 @@
       "sha256": "cc4ea19459b41c6d8248365fbecd54efbd87b897125dce7b20b57a46958d4755",
       "object": "prolimit.obj"
     }
-  ]
+  ],
+  "source_headers": {
+    "src/fate/vesa.h": "662b8a7b9172ee9cbc3a01a1ef89318697bec5202b58e4510964f9085c26ab9e",
+    "src/fate/dpmiregs.h": "82464e589abf116cc8e2f3933e91e9414f9a3c72f029c4fafad196fea147d7cc"
+  }
 }

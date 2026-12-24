@@ -296,14 +296,15 @@ editor.exe : edhost.obj editor.lib editor.rsp
 # The 10.0a compiler chooses the shared exits across the ordered renderer.
 render : render.exe .SYMBOLIC
 
-render.obj : render.c presregs.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
+render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
+             presregs.c engheap.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
              wallbnch.c prepwall.c planes.c wcols.c transwal.c hline.c &
              transcol.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
              maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c &
              setbrigh.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &
              bsprite.h scale4.h bufbyte.h vgaport.h dmul14.h
 
-rndhost.obj : rndhost.c bgeom.h bsprite.h
+rndhost.obj : rndhost.c bgeom.h bsprite.h vesa.h dpmiregs.h
     $(CC) rndhost.c $(HOSTFLAGS) /fo=$@
 
 clbox.obj : clbox.c
@@ -313,7 +314,8 @@ getangle.obj : getangle.c
 render.lib : animate.obj clbox.obj inside.obj updsect.obj getangle.obj
     $(AR) render.lib /n /b +animate.obj +clbox.obj +inside.obj +updsect.obj +getangle.obj
 
-render.exe : rndhost.obj returns.obj render.obj sectwall.obj slphgt.obj align.obj &
+render.exe : rndhost.obj returns.obj exitcb.obj exitreg.obj dpmirm.obj dpmifar.obj &
+             render.obj sectwall.obj slphgt.obj align.obj &
              wallproj.obj grouscan.obj pallook.obj render.lib render.rsp
     $(LD) @render.rsp
 

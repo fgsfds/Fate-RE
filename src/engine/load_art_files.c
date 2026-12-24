@@ -38,8 +38,10 @@ extern int printf(const char *, ...);
 #pragma aux printf parm caller [] modify exact [eax];
 extern char *strcpy(char *destination, const char *source);
 #pragma aux strcpy parm [eax] [edx] modify exact [eax edx];
-extern long engine_malloc(long size);
-#pragma aux engine_malloc parm [eax] value [eax] modify exact [eax];
+/* The engine heap is a public entry even when its implementation is compiled
+ * here. A separate declaration keeps WCC386 from bypassing it for malloc. */
+extern void *allocate_art_memory(unsigned size);
+#pragma aux allocate_art_memory "engine_malloc_" parm [eax] value [eax] modify exact [eax];
 extern void initcache(long address, long size);
 #pragma aux initcache parm [eax] [edx] modify exact [eax edx];
 
@@ -181,7 +183,7 @@ long load_art_files(const char *filename)
 
     /* Start with at least one MiB and retry in 64 KiB steps. */
     art_cache_bytes = art_size > 1048576 ? art_size : 1048576;
-    while ((art_tile_cache = engine_malloc(art_cache_bytes)) == 0L) {
+    while ((art_tile_cache = (long)allocate_art_memory(art_cache_bytes)) == 0L) {
         art_cache_bytes -= 65536L;
         if (art_cache_bytes < 65536) {
             result = -1;

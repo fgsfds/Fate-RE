@@ -14,6 +14,19 @@ def fixture(second=4, size=8):
 
 
 class CompilerGroups(unittest.TestCase):
+    def test_video_groups_preserve_the_complete_adjacent_procedures(self):
+        for unit, origin, size in (('vesabios', 0x6901d, 751), ('vesapage', 0x6973c, 228)):
+            extent, symbols = GROUPS[unit]
+            self.assertEqual(extent, size)
+            cursor = origin
+            for symbol in symbols:
+                self.assertEqual(OBJECT_NAMES[symbol], unit)
+                self.assertEqual(LEAVES[symbol][0], cursor)
+                self.assertNotIn(symbol, LEAF_CODE_SLICES)
+                self.assertNotIn(symbol, INTERNAL_LEAF_JUMPS)
+                cursor += LEAVES[symbol][1]
+            self.assertEqual(cursor, origin + size)
+
     def test_packet_group_uses_whole_adjacent_publics_and_compiler_returns(self):
         start = LEAVES['netinitconnection_'][0]
         position = 0

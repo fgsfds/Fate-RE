@@ -29454,7 +29454,7 @@
     {
       "symbol": "allocate_dos_memory_",
       "object": "dosmem.obj",
-      "object_sha256": "0338ab74e85f4735609cc0cf7a66717ada3743b5fb5cd604238db91483beb076",
+      "object_sha256": "03fb09c68dc490bcce33bcd5e8802b31ef6d06bd955d5434a1672dc7c6514541",
       "sha256": "ccd74c24fce1195de8baaeb25189f923a1eb63eef07f6b106e0a42d360baee5b",
       "raw_offset": "0x5cc59",
       "loaded_address": "0x37659",
@@ -33063,8 +33063,8 @@
     },
     {
       "symbol": "free_video_dos_memory_",
-      "object": "dosmem.obj",
-      "object_sha256": "0338ab74e85f4735609cc0cf7a66717ada3743b5fb5cd604238db91483beb076",
+      "object": "vesabios.obj",
+      "object_sha256": "81fef39d518847537283521ab58c4c3693fe86d434e724e3eb57e60f063038e8",
       "sha256": "ebbdd17ef0b1f18077fbed62a4cf5b96b3c0b1704a154f4fb8e071758c965527",
       "raw_offset": "0x6901d",
       "loaded_address": "0x43a1d",
@@ -33073,8 +33073,8 @@
     },
     {
       "symbol": "get_vesa_mode_info_",
-      "object": "allocvid.obj",
-      "object_sha256": "b27394e1cd50bf1edcae051a751e764c628b627ca02732d81356bc5452162fb0",
+      "object": "vesabios.obj",
+      "object_sha256": "81fef39d518847537283521ab58c4c3693fe86d434e724e3eb57e60f063038e8",
       "sha256": "2527d364d51a7c969af78ad6366aecf89fd3e4dbfad7514741cfb4605f32e16b",
       "raw_offset": "0x69050",
       "loaded_address": "0x43a50",
@@ -33083,8 +33083,8 @@
     },
     {
       "symbol": "query_vesa_mode_",
-      "object": "vesaq.obj",
-      "object_sha256": "7beebad572a318ddeffb22e2d3366a228be414dd905501e5c5f542f2421ab435",
+      "object": "vesabios.obj",
+      "object_sha256": "81fef39d518847537283521ab58c4c3693fe86d434e724e3eb57e60f063038e8",
       "sha256": "7ef905ad68205dfb466a8be6335a0cafaf0cff2b0173e85566c06494b15858f4",
       "raw_offset": "0x69128",
       "loaded_address": "0x43b28",
@@ -33093,8 +33093,8 @@
     },
     {
       "symbol": "map_video_memory_",
-      "object": "mapvido.obj",
-      "object_sha256": "b30db17cd8b01ad9e6e6e16a1cdda7951faf947245e70efb2084ec6630a4fa41",
+      "object": "vesabios.obj",
+      "object_sha256": "81fef39d518847537283521ab58c4c3693fe86d434e724e3eb57e60f063038e8",
       "sha256": "222dabacde9b8244f375ddd62ab33637b963d9495b8a4fd9e1b7725ba0363e02",
       "raw_offset": "0x69171",
       "loaded_address": "0x43b71",
@@ -33113,8 +33113,8 @@
     },
     {
       "symbol": "set_vesa_dac_width_",
-      "object": "dacwidth.obj",
-      "object_sha256": "0aaeb2f0fff25a6606e0011daa43b4438c96e73c64d0670b3d4a53852733cb60",
+      "object": "vesapage.obj",
+      "object_sha256": "cf274ce0363b569d86f378bf7aa2b7a52ae4c740299f44422dba1c48c4961023",
       "sha256": "9797c0923d323351d79a6748c5c3de5b3d1dd891459057dee334c385734bb5cd",
       "raw_offset": "0x6973c",
       "loaded_address": "0x4413c",
@@ -33124,7 +33124,7 @@
     {
       "symbol": "select_vesa_draw_page_",
       "object": "vesapage.obj",
-      "object_sha256": "9ffb778d1220285616b32e8101a9657307f256dddc509646239dfd0435760eb9",
+      "object_sha256": "cf274ce0363b569d86f378bf7aa2b7a52ae4c740299f44422dba1c48c4961023",
       "sha256": "6ab4b5fa99e7f006178e0805f168f00abee6b6bf593ad2851842732e437d8214",
       "raw_offset": "0x6977c",
       "loaded_address": "0x4417c",

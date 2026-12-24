@@ -20,6 +20,14 @@ history guard. The verifier checks the adjacent storage, all four references
 to the first normal row and all 155 external names. The temporary host
 still supplies other DATA and a formatting callback.
 
+The [renderer trial](../experiments/conventional/README.md#linked-room-and-sprite-renderer)
+adds the seven VESA procedures immediately after the DPMI services. WCC386
+10.0a generates the mode setup jump into the ceiling sprite return and the
+page selector jump into the column return. The split exact build still
+needs a five-byte assembly jump and a three-byte frame release at those
+sites. Count the 2,051 new bytes and 88 LE sites once. The DPMI services,
+cleanup registration and engine heap already occur in the network trial.
+
 The [menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
 now preserves the original three switch-table alignments and six jumps
 into the selection return. Both WCC386 versions generate them when the

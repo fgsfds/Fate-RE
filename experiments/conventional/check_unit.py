@@ -11,6 +11,9 @@ import sys
 
 from verify import CRT, DEMO, report, require
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from match_objects import read_object
+
 
 GROUPS = {
     'walfrnt': ('wallfront_',),
@@ -78,35 +81,68 @@ def compare(rekit, first, second, *options, different):
     return json.loads(result.stdout)
 
 
+def control_code(path, entry):
+    """Join the local OMF reader's bytes to the plugin's layout and ordered fields."""
+    module, = entry['modules']
+    scope = module['scope']
+    blob = path.read_bytes()
+    require(module['member'] is None and sha256(blob).hexdigest() == module['sha256'],
+            f'{path.name} split control changed')
+    segments, _ = read_object(blob)
+    code = bytes(segments[scope['segment']['segment']]['data'])
+    require(len(code) == scope['layout']['size'] and sha256(code).hexdigest() == scope['segment_sha256'],
+            f'{path.name} CODE readers disagree')
+    return code, scope
+
+
 def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None):
     """Compare full consecutive objects. Only externalized return operands may differ."""
+    paths = [obj, *(directory / (unit + '.obj') for unit in trial.groups)]
+    combined, *parts = report(rekit, 'omf-layouts', *paths, '--segment', 'CODE')['inputs']
+    body, whole = control_code(obj, combined)
+    require(whole['fields'] == fields and whole['segment_sha256'] == trial.code_sha,
+            'Combined CODE or fixups changed during validation')
+    publics = {p['name']: p['offset'] for p in whole['layout']['publics']}
     base = 0
     retained = []
     remaining = set(exits)
-    for unit, names in trial.groups.items():
-        control = directory / (unit + '.obj')
-        layout = report(rekit, 'omf-layout', control, '--segment', 'CODE')['layout']
+    for (unit, names), control, entry in zip(trial.groups.items(), paths[1:], parts, strict=True):
+        code, scope = control_code(control, entry)
+        layout = scope['layout']
         split = ('wallfront_', 'wallfront_geometry_') if unit == 'walfrnt' else names
         require(tuple(p['name'] for p in layout['publics']) == split and
                 layout['publics'][0]['offset'] == 0, f'{unit} split layout')
-        limit = base + layout['size']
+        require(all(publics[name] == base + point['offset'] for name, point in zip(names, layout['publics'])),
+                f'{unit} moved public')
+        limit = base + len(code)
+        if unit == 'vesainit':
+            # The separate compiler output has a private six-byte restore. In
+            # the renderer WCC386 branches to the same bytes in ceilspritescan.
+            limit -= 1
+            site = limit - 4
+            owner = publics['ceilspritescan_'] + 214
+            require(len(code) == 1073 and body[site - 1] == 0xe9
+                    and exits.get(site) == ('initialize_vesa_mode_', 'ceilspritescan_', 214)
+                    and limit + int.from_bytes(body[site:limit], 'little', signed=True) == owner
+                    and code[-6:] == body[owner:owner+6], 'VESA shared return')
+            remaining.remove(site)
+            code = code[:-6]
         extra = {s for s in remaining if base <= s < limit}
-        options = [option for name in split for option in ('--public', name)]
         if unit == 'walfrnt':
             # The control separates its five register saves from the geometry.
-            result = compare(rekit, control, obj, *options, '--merged-public', names[0], different=True)
             require(layout['size'] == 532 and layout['publics'][1]['offset'] == 5
-                    and result['scope'] == 'omf_merged_public' and extra == {base + 528}, 'Wall ordering layout')
-        else:
-            result = compare(rekit, obj, control, *options, different=bool(extra))
-            require(result.get('public_offsets_equal', True), f'{unit} moved public')
-        require(result['expected_size'] == result['actual_size'] == layout['size'], f'{unit} extent')
-        allowed = {s - base + off for s in extra for off in range(4)}
-        changed = {i for lo, hi in result['ranges'] for i in range(lo, hi)}
-        require(len(changed) == result['different_bytes'] and changed <= allowed, f'{unit} bytes')
-        for field in report(rekit, 'relocs', control):
+                    and extra == {base + 528}, 'Wall ordering layout')
+        cursor = 0
+        for site in sorted(extra):
+            pos = site - base
+            require(cursor <= pos <= len(code) - 4 and code[cursor:pos] == body[base + cursor:site]
+                    and code[pos:pos+4] != body[site:site+4], f'{unit} return at {pos:#x}')
+            cursor = pos + 4
+        require(code[cursor:] == body[base + cursor:base + len(code)], f'{unit} literal bytes')
+        for field in scope['fields']:
             site = base + field['site']
-            require(base <= site < limit and field['section']['class'] == 'CODE', f'{unit} field')
+            require(0 <= field['site'] <= len(code) - field['width']
+                    and field['section']['class'] == 'CODE', f'{unit} field')
             if site in extra:
                 require(field['relative'] and field['width'] == 4 and field['kind'] == 'OMF:9'
                         and field['stored'] == '00000000' and field['addend'] == 0
@@ -230,7 +266,6 @@ def check_editor(stage, rekit, controls, historical, reference):
 
 def check_wall_ordering(obj, reference, public_layout):
     """Exercise the ordinary C entry and real shared exit from the combined object."""
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
     import check_wallfront as wall
     from verify_c_leaf import bind_leaf_details, DATA_OFFSETS, FUNCTION_ADDRESSES
 

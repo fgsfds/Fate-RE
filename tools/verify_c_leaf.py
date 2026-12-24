@@ -20477,6 +20477,7 @@ FUNCTION_ADDRESSES.update({
     'print_runtime_message_': 0x40bb4,
     'register_exit_callback_': 0x40c0d,
     'free_video_dos_memory_': 0x43a1d,
+    'set_vesa_dac_width_': 0x4413c,
     'dpmi_real_mode_far_call_': 0x438f9,
 })
 CODE_OFFSETS['free_video_dos_memory_'] = 0x33a1d

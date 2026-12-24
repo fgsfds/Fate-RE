@@ -442,6 +442,16 @@ if ($Target -eq 'collide') {
 }
 if ($Target -eq 'render') {
     $sources = @{
+        'src/fate/exit_callbacks.c' = 'exitcb.c'
+        'src/fate/register_exit_callback.c' = 'exitreg.c'
+        'src/fate/dpmi_real_mode_interrupt.c' = 'dpmirm.c'
+        'src/fate/dpmi_real_mode_far_call.c' = 'dpmifar.c'
+        'src/fate/dpmiregs.h' = 'dpmiregs.h'
+        'src/fate/vesa.h' = 'vesa.h'
+        'src/fate/vesa_bios.c' = 'vesabios.c'
+        'src/fate/initialize_vesa_mode.c' = 'vesainit.c'
+        'src/fate/select_vesa_draw_page.c' = 'vesapage.c'
+        'src/fate/engine_heap.c' = 'engheap.c'
         'src/engine/bgeom.h' = 'bgeom.h'
         'src/engine/bsprite.h' = 'bsprite.h'
         'src/engine/scale4.h' = 'scale4.h'
@@ -578,7 +588,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'render') {
-        foreach ($object in 'rndhost', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
+        foreach ($object in 'rndhost', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'collide') {
@@ -727,6 +737,7 @@ $required = switch ($Target) {
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
     'render' { 'render.exe', 'render.map', 'render.lib', 'rndhost.obj', 'returns.obj', 'render.obj',
+               'exitcb.obj', 'exitreg.obj', 'dpmirm.obj', 'dpmifar.obj',
                'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',
                'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }
     'collide' { 'collide.exe', 'collide.map', 'collide.lib', 'movement.lib', 'mvhost.obj', 'moveunit.obj',

@@ -2,6 +2,7 @@
  * run. Its unresolved devices and cache interfaces receive no credit. */
 #include "bgeom.h"
 #include "bsprite.h"
+#include "vesa.h"
 
 sectortype sector[1024];
 walltype wall[8192];
@@ -54,20 +55,31 @@ long totalclock, totalclocklock, beforedrawrooms, stereofps, stereopage, stereow
 long qsetmode, ydim16, ooption0, chainnumpages, frameplace, chainplace, pageoffset;
 long viewoffset, display_page_bytes, current_vesa_bank, skip_bank_switch;
 long linear_framebuffer_enabled, use_software_framebuffer, source_rows[1200];
-unsigned long screen, linear_page_addresses[4], page_offsets[4];
-void (*vesa_pm_set_window)(long, long, long, long);
-void (*vesa_pm_set_display_start)(long, long, long, long);
-unsigned char bank_shift, draw_single_page_sprite;
+unsigned long screen, linear_page_addresses[64];
+PageOffset page_offsets[64];
+VesaEntry vesa_pm_set_window, vesa_pm_set_display_start;
+long bank_shift, video_width, video_height, video_pitch, video_page_count;
+unsigned char draw_single_page_sprite, vesa_probe_attempted;
+VesaController vesa_controller_info;
+short vesa_mode_list[512];
+void __far *framebuffer;
+char *mapped_video_base;
+unsigned video_dos_buffer_size, video_dos_allocation, video_dos_segment;
+char vesa_request_signature[5], vesa_reply_signature[5];
+char vesa_not_supported_message[80], vesa_mode_not_found_message[80];
+char video_dos_allocation_error[80], map_video_allocate_error[80];
+char map_video_linear_error[80], map_video_base_error[80], map_video_limit_error[80];
+typedef void (*ExitCallback)(void);
+ExitCallback exit_callbacks[32], atexit_hook;
+int exit_callback_count;
 char chainstat, kensmessage[128], engine_signature_failure[80];
 char textfont[2048], smalltextfont[2048], tempbuf[16384];
 unsigned char pcx_header[128], capture_palette16[48];
 short capture_sequence;
 
 void faketimerhandler(void) {}
-void dpmi_real_mode_interrupt(void) {}
 void allocache(void) {}
 void initcache(void) {}
-void engine_malloc(void) {}
 void open_tile_art(void) {}
 void read_tile_art(void) {}
 void seek_tile_art(void) {}

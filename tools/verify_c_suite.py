@@ -113,7 +113,8 @@ VIDEO_TEXT = ('print_video_text_', 'print_video_text_at_', 'initialize_video_con
 PLAYER_DISTANCE = ('player_within_512_xy_', 'player_within_4096_xy_')
 TEXT_ARCHIVE = ('open_text_archive_', 'close_text_archive_', 'select_item_')
 CONFIG_REMOVERS = ('remove_configuration_key_', 'remove_configuration_section_')
-DOS_MEMORY = ('allocate_dos_memory_', 'free_video_dos_memory_')
+VESA_BIOS = ('free_video_dos_memory_', 'get_vesa_mode_info_', 'query_vesa_mode_', 'map_video_memory_')
+VESA_PAGE = ('set_vesa_dac_width_', 'select_vesa_draw_page_')
 RUNTIME_HELPERS = ('graphics_stack_limit_', 'labs_', 'min_', 'tell_')
 RANDOM_NUMBER = ('initrandnext_', 'rand_', 'srand_')
 ERROR_SETTERS = ('set_permission_denied_', 'set_errno_', 'set_bad_address_',
@@ -350,7 +351,6 @@ OBJECT_NAMES.update({symbol: 'transmod' for symbol in TRANSLUCENCY_MODES})
 OBJECT_NAMES.update({'trigger_crusher_on_entry_': 'crdisp', 'register_pan_sector_': 'panreg'})
 OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
                      'refresh_inventory_': 'pickup', 'load_palette_tables_': 'loadpal',
-                     'set_vesa_dac_width_': 'dacwidth',
                      'faketimerhandler_': 'faketick',
                      'snapshot_input_': 'inpsnap', 'getoutputcirclesize_': 'outqueue',
                      'broadcast_network_ready_': 'netready'})
@@ -373,7 +373,9 @@ OBJECT_NAMES.update({'detect_cd_drives_': 'cddetect', 'run_exit_callbacks_': 'ex
                      'spawn_float_sprite_': 'floatnew'})
 OBJECT_NAMES['move_sprite_'] = 'mvspr'
 OBJECT_NAMES['update_float_sprites_'] = 'floupd'
-OBJECT_NAMES.update({symbol: 'dosmem' for symbol in DOS_MEMORY})
+OBJECT_NAMES['allocate_dos_memory_'] = 'dosmem'
+OBJECT_NAMES.update({symbol: 'vesabios' for symbol in VESA_BIOS})
+OBJECT_NAMES.update({symbol: 'vesapage' for symbol in VESA_PAGE})
 OBJECT_NAMES.update({symbol: 'rtleaf' for symbol in RUNTIME_HELPERS})
 OBJECT_NAMES.update({symbol: 'randcrt' for symbol in RANDOM_NUMBER})
 OBJECT_NAMES.update({symbol: 'errno' for symbol in ERROR_SETTERS})
@@ -403,7 +405,6 @@ OBJECT_NAMES['dispatch_hit_event_'] = 'hitdisp'
 OBJECT_NAMES['check_crushed_sprites_'] = 'crushspr'
 OBJECT_NAMES['play_crusher_sound_'] = 'crushsnd'
 OBJECT_NAMES['trigger_tagged_crushers_'] = 'crushtag'
-OBJECT_NAMES['select_vesa_draw_page_'] = 'vesapage'
 OBJECT_NAMES['update_level_effects_'] = 'crushupd'
 OBJECT_NAMES['draw_weapon_overlay_'] = 'weapover'
 OBJECT_NAMES['teleport_sprite_'] = 'telepspr'
@@ -566,7 +567,6 @@ COORDINATE_TRANSFORMS = (
     'recalculate_coordinate_scales_',
 )
 OBJECT_NAMES.update(dict.fromkeys(COORDINATE_TRANSFORMS, 'coordmap'))
-OBJECT_NAMES['query_vesa_mode_'] = 'vesaq'
 
 COORDINATE_PAIRS = ('map_coordinate_pair_', 'map_pair_stack_', 'map_pair_from_pointer_')
 OBJECT_NAMES.update(dict.fromkeys(COORDINATE_PAIRS, 'coordpr'))
@@ -4081,7 +4081,6 @@ GROUPS = {
     'gfxasp': (96, ('reset_graphics_aspect_settings_',)),
     'coordpr': (126, COORDINATE_PAIRS),
     'coordmap': (370, COORDINATE_TRANSFORMS),
-    'vesaq': (73, ('query_vesa_mode_',)),
     'viewbdf': (201, ('draw_view_border_',)),
     'sttext': (197, ('draw_status_message_',)),
     'showintr': (140, ('show_intro_',)),
@@ -4248,7 +4247,8 @@ GROUPS = {
     'dpmifar': (292, ('dpmi_real_mode_far_call_',)),
     'cdinit': (280, ('initialize_cd_audio_',)),
     'cdskip': (106, CD_TRACK_NAVIGATION),
-    'dosmem': (149, DOS_MEMORY),
+    'dosmem': (98, ('allocate_dos_memory_',)),
+    'vesabios': (751, VESA_BIOS),
     'floatnew': (270, ('spawn_float_sprite_',)),
     'mvspr': (311, ('move_sprite_',)),
     'floupd': (163, ('update_float_sprites_',)),
@@ -4262,7 +4262,6 @@ GROUPS = {
     'exitcb': (55, ('run_exit_callbacks_',)),
     'exitreg': (60, ('register_exit_callback_',)),
     'plyrdist': (106, PLAYER_DISTANCE),
-    'dacwidth': (64, ('set_vesa_dac_width_',)),
     'menugly': (117, ('menu_glyph_tile_',)),
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
@@ -4285,7 +4284,7 @@ GROUPS = {
     'crushsnd': (89, ('play_crusher_sound_',)),
     'crushupd': (487, ('update_level_effects_',)),
     'crushtag': (170, ('trigger_tagged_crushers_',)),
-    'vesapage': (164, ('select_vesa_draw_page_',)),
+    'vesapage': (228, VESA_PAGE),
     'weapover': (169, ('draw_weapon_overlay_',)),
     'telepspr': (182, ('teleport_sprite_',)),
     'boardact': (698, ('restore_board_actor_sprites_',)),
@@ -5133,9 +5132,7 @@ GROUPS['startseq'] = (1017, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['startseq'] = (('start_sequence_', 0),)
 
 OBJECT_NAMES.update({
-    'get_vesa_mode_info_': 'allocvid',
     'initialize_vesa_mode_': 'vesainit',
-    'map_video_memory_': 'mapvido',
 })
 
 

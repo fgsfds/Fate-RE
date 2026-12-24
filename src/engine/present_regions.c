@@ -5,26 +5,16 @@
 /* Present the visible parts of the software screen, then select the VBE page.
  * The linear path uses the engine's horizontal span traversal. The banked
  * path splits a row if it crosses the end of the 64 KiB window. */
-#pragma pack(1)
-typedef struct {
-    unsigned short ax, bx, cx, dx, si, di, carry;
-} BiosRegisters;
-#pragma pack()
-typedef struct { unsigned short x, y; } PageOffset;
-typedef void (*VesaEntry)(long, long, long, long);
-extern VesaEntry vesa_pm_set_window, vesa_pm_set_display_start;
-extern unsigned char bank_shift, draw_single_page_sprite;
-extern long skip_bank_switch, linear_framebuffer_enabled, use_software_framebuffer;
+#include "vesa.h"
+
+extern unsigned char draw_single_page_sprite;
 extern long windowx1, windowx2, windowy1, windowy2, xdim, ydim;
-extern unsigned long screen, linear_page_addresses[];
-extern long display_page_bytes, current_vesa_bank;
+extern unsigned long screen;
+extern long current_vesa_bank;
 extern long ylookup[], source_rows[];
-extern PageOffset page_offsets[];
 extern short startumost[], startdmost[];
 
 extern void faketimerhandler(void);
-extern int dpmi_real_mode_interrupt(int, const BiosRegisters *, BiosRegisters *);
-#pragma aux dpmi_real_mode_interrupt parm [eax] [edx] [ebx] modify exact [eax ebx edx];
 
 /* Poll the VGA display status and copy unaligned spans with the same
  * register contract as the other Build byte-copy sites. */

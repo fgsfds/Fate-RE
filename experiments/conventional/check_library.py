@@ -31,17 +31,21 @@ def compare_code(rekit, obj, other, *options):
     require(result['bytes_equal'] and result['relocations_equal'], f'Changed CODE in {obj.name}')
 
 
-def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT'):
+def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT',
+                 experimental=(), control_paths=None):
     """Compare the same segment across all physical members, loose objects and controls."""
     names = [*units, *direct]
     require(len(names) == len(set(names)), 'Repeated object name')
+    require(set(experimental) <= set(direct), 'Expected separate checks for loose objects')
     files = [lib.parent / (name + '.obj') for name in names]
-    if controls:
-        files.extend(controls / (name + '.obj') for name in names)
+    compared = [name for name in names if controls and name not in experimental]
+    paths = control_paths or {}
+    require(paths.keys() <= set(compared), 'Unused control path')
+    files.extend(controls / paths.get(name, name + '.obj') for name in compared)
     archive, *loose = report(rekit, 'omf-layouts', lib, *files, '--segment', segment)['inputs']
     require(len(loose) == len(files), 'Missing loose objects')
     scopes = {}
-    for name, data in zip(names * (2 if controls else 1), loose, strict=True):
+    for name, data in zip(names + compared, loose, strict=True):
         obj, = data['modules']
         require(obj['member'] is None, f'Expected loose object for {name}')
         require(scopes.setdefault(name, obj['scope']) == obj['scope'], f'{name} exact build segment')

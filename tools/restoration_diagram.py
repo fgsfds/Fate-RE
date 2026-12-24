@@ -6,8 +6,9 @@ from html import escape
 # Recount with experiments/conventional/check_scope.py. The baseline link
 # orders count once. Slopes and collision reuse the baseline slphgt
 # object. Collision also links clipline from the shared returns trial.
-# The renderer links clipline, the geometry and slope group, inside
-# and animate again. Among its library members only getangle, updsect
+# The renderer reuses the network trial's exits, DPMI and engine heap,
+# clipline, the geometry and slope group, inside and animate.
+# Among its library members only getangle, updsect
 # and clbox are new. Exclude archive-only bytes from relocation counts.
 DEMO_CODE_SITES = 22549
 LINKED = (
@@ -20,11 +21,11 @@ LINKED = (
     ('Movement and collision queries', 16182 - 823, 242),
     ('Board path initializers', 13259, 839),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
-    ('Room and sprite renderer', 49719 - 225 - 1192 + 236 + 184 + 235, 2980 - 56 + 2 + 5 + 2),
+    ('Cache, networking and DPMI', 11881 + 10, 709),
+    ('VESA, room and sprite renderer', 51780 - 10 - 225 - 1192 + 236 + 184 + 235, 3068 - 56 + 2 + 5 + 2),
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 7569, 261),
     ('Menus and save slots', 4745, 300),
-    ('Cache, networking and DPMI', 11881 + 10, 709),
 )
 ARCHIVED = (
     ('Color lookup', 968),
@@ -150,8 +151,9 @@ def trial_details(total):
         '',
         'Each demo byte counts once. The three interpolation link orders use the same',
         'objects. The slope, collision and geometry trials reuse the 823-byte',
-        'height query module. The room and sprite link reuses the geometry and',
-        'slope modules, `inside` and `clipinsideboxline`. Its new library members',
+        'height query module. The renderer links the VESA services, including',
+        'the DOS cleanup callback. It reuses the exit and DPMI routines, engine heap,',
+        'geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members',
         'are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses',
         'interpolation, input, palette and four loose objects. The menu trial',
         'preserves switch alignment and six shared exits. The cache still uses',

@@ -792,7 +792,7 @@ The `render` trial needs the [10.0a kit](#linked-movement-and-collision-queries)
 and the fully built controls, including `wat100a`. WMAKE, WASM and WLIB
 come from the 10.5 kit. WCC386, WLINK, the stub and CLIB3R come from
 the older kit. Use the same matching-decomp installation for both checks
-(tested with 2.5.201).
+(tested with 2.5.213).
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Target render
@@ -800,29 +800,36 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 27 source groups in demo order.
-WCC386 generates 34 public functions and 45 jumps between them. Of these,
-33 replace external transfers in the split controls. The resulting 49,719
-CODE bytes retain all 2,980 absolute and 243 relative OMF records in order.
-The [verifier](check_render.py) checks the unchanged literals and symbolic
-fields, then follows each of the 33 jumps to its owner in the demo.
-It compares groups separately where intervening demo code is absent.
+[The translation unit](render.c) combines 31 source groups in demo order.
+WCC386 generates 43 public functions and 47 jumps between them. Of these,
+35 cross group boundaries. In particular, the mode initializer jumps to
+the six-byte return in `ceilspritescan`. The page selector and presenter
+share the column restore, entering one byte apart.
+
+The [verifier](check_render.py) compares 51,780 CODE bytes and the ordered
+3,068 absolute and 280 relative OMF records. It reads the split controls
+in one `omf-layouts` batch, checks the exact public positions, compares
+every literal run and follows the jumps in both layouts. The cleanup
+callback points into CODE. The other absolute references point into DATA.
+The call from the art loader must resolve to `engine_malloc_`. Compiling
+the wrapper in this unit let Watcom bypass it and call `malloc_` directly
+until the loader used a distinct declaration with the wrapper's link name.
 
 The [response file](render.rsp) places the geometry and slope modules
 after the renderer. The end of `completemirror` runs straight into
 `sectorofwall`. All four mirror exits reach the real column restore
 sequence. The [test host](rndhost.c) provides storage and missing callbacks.
 The two [slope exits](returns.asm) remain temporary. Do not run this image.
-WLINK resolves 37 pairs of data names and the two names of the runtime
-open routine. The verifier checks these aliases against the map and demo.
+The two DPMI services and both exit handlers are complete C objects. WLINK
+resolves 39 pairs of data names and two function aliases. The verifier
+checks these aliases against the map and demo.
 
-Both links produced 113,528 bytes with SHA-256
-`93f28814b93b25f80e137ae8a4dfab66e86e47e7f921e72e05b749a5a2dc8048`.
-All 14 loose objects matched. Only the five WLIB member timestamps and
+Both links produced 118,649 bytes with SHA-256
+`52f0f2e37d6e2c662977fd3d871a3b37d7ac57c49517bd88737b855d4309094f`.
+All 18 loose objects matched. Only the five WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 18 LE pages have 3,635 records at 3,634 unique sites. The four-byte
-`_chainplace` field starts two bytes before a page boundary and accounts
-for both records at that site.
+The 19 LE pages have 3,733 records at 3,732 unique sites. One four-byte
+`_uwall` field crosses a page boundary and accounts for two records.
 
 ## Linked presentation, sound and settings
 

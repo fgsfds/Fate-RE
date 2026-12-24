@@ -1,3 +1,5 @@
+#include "vesa.h"
+
 /* VBE controller discovery, mode selection and page addressing.
  * The frame spans 0x120 bytes. The register bindings below
  * preserve Watcom's allocation across the BIOS calls and the two paths. */
@@ -13,18 +15,6 @@ typedef struct {
     long video_base;
     unsigned char other[212];
 } VesaModeInfo;
-
-typedef struct {
-    unsigned char signature[4], general[10];
-    unsigned long mode_list;
-    unsigned char other[494];
-} VesaController;
-
-typedef struct {
-    unsigned short ax, bx, cx, dx, si, di, carry, reserved;
-} VesaRegisters;
-typedef struct { unsigned short es, cs, ss, ds; } VesaSegments;
-typedef struct { short x, y; } PageLocation;
 #pragma pack()
 
 typedef struct { int quot, rem; } RuntimeDivision;
@@ -34,27 +24,11 @@ extern int printf(const char *, ...);
 extern void exit(int);
 extern char *strncpy(char *, const char *, unsigned);
 extern int strncmp(const char *, const char *, unsigned);
-extern int query_vesa_mode(short, unsigned short *);
-extern void get_vesa_mode_info(VesaRegisters *, void *, unsigned);
-#pragma aux get_vesa_mode_info parm routine [eax] [edx] [ebx] modify exact [eax ebx edx];
-extern int dpmi_real_mode_interrupt(int, const VesaRegisters *, VesaRegisters *);
-#pragma aux dpmi_real_mode_interrupt parm routine [eax] [edx] [ebx] modify exact [eax ebx edx];
-extern int dpmi_real_mode_far_call(int, const VesaRegisters *, VesaRegisters *, VesaSegments *);
-extern void __far *map_video_memory(long);
-#pragma aux map_video_memory parm routine [eax] value [dx eax] modify exact [eax edx];
-
 extern char vesa_request_signature[], vesa_reply_signature[];
 extern char vesa_not_supported_message[], vesa_mode_not_found_message[];
 extern unsigned char vesa_probe_attempted;
-extern VesaController vesa_controller_info;
 extern short vesa_mode_list[];
-extern char *vesa_pm_set_window, *vesa_pm_set_display_start;
 extern long video_width, video_height, video_pitch, video_page_count;
-extern long bank_shift, linear_framebuffer_enabled, use_software_framebuffer;
-extern long skip_bank_switch, display_page_bytes;
-extern char *software_framebuffer, *mapped_video_base, *draw_page_address;
-extern char *linear_page_addresses[];
-extern PageLocation page_offsets[];
 extern void __far *framebuffer;
 
 /* Empty identities emit no instructions. In the banked fallback the size
@@ -74,8 +48,9 @@ void initialize_vesa_mode(long width, long height)
 {
     struct {
         VesaModeInfo info;
-        VesaRegisters regs;
-        VesaSegments segments;
+        BiosRegisters regs;
+        unsigned short reserved;
+        BiosSegments segments;
         RuntimeDivision location;
     } frame;
     short *mode, *copy;
@@ -133,8 +108,8 @@ void initialize_vesa_mode(long width, long height)
         dpmi_real_mode_far_call(0x10, &frame.regs, &frame.regs, &frame.segments);
         if ((long)frame.regs.ax == 0x4f) {
             pm = service_table((char *)(frame.regs.di + segment_base(frame.segments.es << 4)));
-            vesa_pm_set_window = service_entry(pm + ((short *)pm)[0]);
-            vesa_pm_set_display_start = service_entry(pm + ((short *)pm)[1]);
+            vesa_pm_set_window = (VesaEntry)service_entry(pm + ((short *)pm)[0]);
+            vesa_pm_set_display_start = (VesaEntry)service_entry(pm + ((short *)pm)[1]);
         }
 
         if ((long)(short)(frame.info.attributes & 0x80)) {
@@ -145,7 +120,7 @@ void initialize_vesa_mode(long width, long height)
             draw_page_address = mapped_video_base;
             offset = 0;
             for (i = 0; i < video_page_count; ++i) {
-                linear_page_addresses[i] = mapped_video_base + offset;
+                linear_page_addresses[i] = (unsigned long)(mapped_video_base + offset);
                 offset += display_page_bytes;
             }
         } else {

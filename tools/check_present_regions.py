@@ -235,6 +235,22 @@ def check(exe, build):
     body, _ = bind((build / 'transcol.obj').read_bytes(), 'transmaskvline_', start, loaded)
     restore = body[RESTORE - start:]
     assert len(restore) == 7 and restore == original[RESTORE:RESTORE + 7]
+    # The DAC flag is byte ten of the same controller block populated by
+    # mode setup. Verify both publics and the page selector's five pops.
+    pages = (build / 'vesapage.obj').read_bytes()
+    for symbol, count in (('set_vesa_dac_width_', 1), ('select_vesa_draw_page_', 12)):
+        offset, size = LEAVES[symbol]
+        pc = FUNCTION_ADDRESSES[symbol]
+        part, sites = bind(pages, symbol, pc)
+        assert part == exe[offset:offset + size] and len(sites) == count
+        verify_leaf_relocations(part, sites, pointers, pc)
+        moved, _ = bind(pages, symbol, MOVED, loaded)
+        if symbol == 'set_vesa_dac_width_':
+            assert list(sites.values()) == [DATA_OFFSETS['_vesa_controller_info'] + 10]
+        else:
+            assert moved[-5] == 0xe9
+            assert MOVED + size + unpack('<i', moved[-4:])[0] == RESTORE + 1
+            assert restore[1:] == bytes.fromhex('5f5e5a595bc3')
     for damaged, found in (
             (mutate_public_byte(blob, NAME, 0x24a), True),
             rewrite_fixup(blob, lambda f: f.offset == 0x548, lambda f: replace(f, relative=False)),

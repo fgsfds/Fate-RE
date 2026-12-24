@@ -1,10 +1,14 @@
 /* October engine paths in original relative order. Grouping lets WCC386
- * share the presentation, wall, column and ceiling return sequences.
+ * share the VESA, presentation, wall, column and ceiling return sequences.
  * All includes are staged directly from the engine sources. */
 #define FATE_ENGINE_UNIT
 #define FATE_WALL_UNIT
 
+#include "vesabios.c"
+#include "vesainit.c"
+#include "vesapage.c"
 #include "presregs.c"
+#include "engheap.c"
 #include "rooms.c"
 #include "scanfull.c"
 #include "walfrnt.c"
