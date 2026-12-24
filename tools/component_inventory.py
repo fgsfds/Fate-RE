@@ -455,11 +455,41 @@ def source_inputs(build):
     return compiled, assembled
 
 
+def mark_library_code(rows, image, selections, *, watcom100a=False):
+    """Keep the assembly fallback visible, independently tracking the default provider."""
+    starts = [number(row['raw_offset']) for row in rows]
+    totals = Counter()
+    for start, data, kind, member in selections:
+        end = start + len(data)
+        require(data and CODE <= start < end <= CODE_END and image[start:end] == data,
+                'Historical library payload differs: ' + member)
+        index = bisect_right(starts, start) - 1
+        cursor = start
+        while cursor < end:
+            require(0 <= index < len(rows) and starts[index] == cursor,
+                    'Historical library crosses an owner boundary')
+            row = rows[index]
+            cursor += row['bytes']
+            require(row['bytes'] > 0 and cursor <= end and row['region'] == 'CODE'
+                    and row['implementation'] in ('standalone assembly', 'assembly table or alignment')
+                    and 'library_provider' not in row, 'Stale or overlapping historical library owner')
+            # The optional link uses the verified NASM fallbacks for this code.
+            row.update(library_provider=kind, library_member=member,
+                       library_role='alternative' if watcom100a else 'default')
+            totals[kind] += row['bytes']
+            index += 1
+    return totals
+
+
 def next_step(row):
     """Prioritize original format evidence independently of current source ownership."""
     component, kind = row['component'], row['implementation']
+    if row.get('library_role') == 'default':
+        return 'retain verified dependency'
     if row.get('historical_assembly'):
         return 'preserve original assembly'
+    if row.get('library_role') == 'alternative':
+        return 'qualify historical library'
     if kind in ('historical library data', 'prepared vendor stub'):
         return 'retain verified dependency'
     if component == 'container':
@@ -569,6 +599,9 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     require(not markers, 'Extra marker placements')
     rows.sort(key=lambda r: r['raw_offset'])
     check_cover(rows, 0, END)
+    # Tag fallback owners before optional C modules replace any of them.
+    from historical_vendor import default_code
+    default_bytes = mark_library_code(rows, image, default_code(), watcom100a=watcom100a)
     if watcom100a:
         from build_watcom100a import inventory_modules
         rows = replace_owners(rows, inventory_modules(build))
@@ -579,6 +612,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     final = list(helpers.partition(split_regions(rows, claims), sites))
     helpers.overlay_evidence(final, image, helper_ledger)
     helpers.motion_evidence(final, image, helper_ledger)
+    helpers.game_evidence(final, image, helper_ledger)
     check_cover(final, 0, END)
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)
@@ -597,7 +631,8 @@ def inventory(build, marker_path=None, *, watcom100a=False):
         if 'historical_helper' in row:
             original_helpers[row['historical_helper']] += n
     return dict(target_sha256=TARGET_SHA256, image_bytes=END, implementation=totals,
-                roles=roles, provenance=methods, original_assembly_evidence=hand,
+                roles=roles, provenance=methods, default_library_code=default_bytes,
+                original_assembly_evidence=hand,
                 historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),
                 marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,
                 historical_ledger_sha256=digest(HISTORY.read_bytes()), assembly_work=work,

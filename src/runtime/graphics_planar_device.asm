@@ -25,7 +25,7 @@ step_interleaved_down:
     ret
 
 two_plane_color_map:
-    db 0, 3, 12, 15
+    times 4 db 0 ; graphics_plane_pairs.c
 
     db 3 ; Fragment length for the C-replaced planar callback below.
     times 4 db 0 ; Reserved for step_up_80 in graphics_planar_steps.c.

@@ -6033,6 +6033,39 @@ OBJECT_NAMES.update({f'planar_step_down_{raw:x}_': 'gfxplane' for raw, *_ in PLA
 
 OBJECT_NAMES['planar_step_up_tail_'] = 'gfxplane'
 
+# Complete read-only segments. These preserve the same public order under
+# both compilers and can be checked without any routine or address binding.
+CODE_TABLES = {
+    'fpufrac': ('x87', 5, 0x69de3, 128, ((0, '_x87_integer_fraction_masks'),)),
+    'fpuctbl': ('x87', 6, 0x67a4e, 172, ((0, '_x87_state_slots'), (80, '_x87_tag_masks'),
+                                         (160, '_x87_status_high_bytes'))),
+    'packcols': ('graphics', 5, 0x71f5f, 4, ((0, '_packed_span_colors'),)),
+    'gfplanes': ('graphics', 5, 0x7221b, 4, ((0, '_planar_color_pairs'),)),
+    'bmpmasks': ('graphics', 5, 0x73b48, 24, ((0, '_bitmap_edge_masks'),)),
+}
+
+
+def verify_code_table(name, blob, exe, pointers):
+    from omf_fixups import read_fixups
+    _, segment, address, size, layout = CODE_TABLES[name]
+    segments, publics = read_object(blob)
+    if publics != [(segment, start, symbol) for start, symbol in layout]:
+        raise ValueError('CODE table public layout differs: ' + name)
+    for start, symbol in layout:
+        if symbol in CODE_OFFSETS and address + start != 0x10000 + CODE_OFFSETS[symbol]:
+            raise ValueError('CODE table symbol address differs: ' + symbol)
+    if (segment >= len(segments) or not segments[segment] or segments[segment]['name'] != '_TEXT'
+            or segments[segment]['cls'].upper() != 'CODE' or read_fixups(blob)
+            or any(s and s['data'] for i, s in enumerate(segments) if i != segment)):
+        raise ValueError('Unexpected table segment or fixups: ' + name)
+    table = bytes(segments[segment]['data'])
+    raw = address + 0x25600
+    if len(table) != size or table != exe[raw:raw+size]:
+        raise ValueError('CODE table differs: ' + name)
+    verify_leaf_relocations(table, {}, pointers, address)
+    return table
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
@@ -6202,32 +6235,16 @@ if __name__ == '__main__':
             object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
 
-    # Each read-only table now occupies a complete, independently linkable CODE segment.
-    from omf_fixups import read_fixups
-    for obj, segment, address, size, layout in (
-            ('fpufrac.obj', 5, 0x69de3, 128, [(0, '_x87_integer_fraction_masks')]),
-            ('fpuctbl.obj', 6, 0x67a4e, 172, [(0, '_x87_state_slots'), (80, '_x87_tag_masks'),
-                                              (160, '_x87_status_high_bytes')])):
+    for name, (family, segment, address, size, _) in CODE_TABLES.items():
+        obj = name + '.obj'
         blob = read_blob(obj)
-        segments, publics = read_object(blob)
-        if publics != [(segment, start, name) for start, name in layout]:
-            raise ValueError(f'x87 table public layout differs: {obj}')
-        for start, name in layout:
-            if name in CODE_OFFSETS and address + start != 0x10000 + CODE_OFFSETS[name]:
-                raise ValueError(f'x87 table symbol address differs: {name}')
-        table = bytes(segments[segment]['data'])
-        if (segments[segment]['cls'].upper() != 'CODE' or len(table) != size or read_fixups(blob)
-                or any(item and item['data'] for i, item in enumerate(segments) if i != segment)):
-            raise ValueError(f'Unexpected x87 table segment or fixups: {obj}')
+        table = verify_code_table(name, blob, exe, pointers)
         raw = address + 0x25600
-        if table != exe[raw:raw+size]:
-            raise ValueError(f'x87 table differs: {obj}')
-        verify_leaf_relocations(table, {}, pointers, address)
         sites = set(range(raw, raw+size))
         if covered & sites:
-            raise ValueError('Overlapping x87 table')
+            raise ValueError('Overlapping CODE table: ' + name)
         covered.update(sites)
-        non_routine.append(dict(kind='compiler-placed x87 table', object=obj,
+        non_routine.append(dict(kind=f'compiler-placed {family} table', object=obj,
             object_sha256=hashlib.sha256(blob).hexdigest(), object_code_segment=segment,
             object_code_offset=0, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))

@@ -137,6 +137,13 @@ spans of at least six bytes. Verify each new pattern against its historical
 source and object before changing the queue. The command itself leaves
 ownership and ranking unchanged.
 
+The `retain verified dependency` step includes the default link's three
+verified Watcom libraries. Keep those ranges out of the provider search.
+For the optional link, the same providers are alternatives. Check the
+member and role in the ownership report before attempting to replace a
+range. For a read-only table change, `batch bmpmasks packcols gfplanes
+fpufrac fpuctbl --reuse-checks` checks all five complete table objects.
+
 For measured estimates, add `--estimates work/costs.json` to the plan command.
 For example, a source with 651 eligible bytes and 501 promising probe
 bytes could use

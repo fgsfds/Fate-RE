@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1118,
-  "unique_code_bytes": 20983,
+  "unique_code_bytes": 20951,
   "le_pointers": 465,
   "non_routine_code_spans": [
     {
@@ -809,30 +809,6 @@
       "kind": "declared read-only tables in CODE"
     },
     {
-      "symbol": "two_plane_color_map",
-      "source": "src/runtime/graphics_planar_device.asm",
-      "binary": "graphics_planar_device.bin",
-      "sha256": "39cf37503ce1b146514b53085280219f1318684878203b3fdf0c390e9e9baa27",
-      "bytes": 4,
-      "raw_offset": "0x9781b",
-      "loaded_address": "0x7221b",
-      "binary_offset": 229,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "two_bit_color_expansion",
-      "source": "src/runtime/graphics_packed_spans.asm",
-      "binary": "graphics_packed_spans.bin",
-      "sha256": "03b722a15d4658be01f1eb9def5e8be124710cc0e88842f78107abfda3e23ea8",
-      "bytes": 4,
-      "raw_offset": "0x9755f",
-      "loaded_address": "0x71f5f",
-      "binary_offset": 164,
-      "le_pointers": 0,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
       "symbol": "bitmap_action_table",
       "source": "src/runtime/graphics_packed_pixels.asm",
       "binary": "graphics_packed_pixels.bin",
@@ -854,18 +830,6 @@
       "loaded_address": "0x71eab",
       "binary_offset": 231,
       "le_pointers": 4,
-      "kind": "declared read-only tables in CODE"
-    },
-    {
-      "symbol": "graphics_bitmap_masks",
-      "source": "src/runtime/graphics_bitmap_bits.asm",
-      "binary": "graphics_bitmap_bits.bin",
-      "sha256": "4af63289559157f027525041dd14f8720ec3458f1ddc614f78b881cabbac06a7",
-      "bytes": 24,
-      "raw_offset": "0x99148",
-      "loaded_address": "0x73b48",
-      "binary_offset": 0,
-      "le_pointers": 0,
       "kind": "declared read-only tables in CODE"
     },
     {

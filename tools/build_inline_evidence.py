@@ -28,6 +28,7 @@ REVIEWED_COUNTS = {
     ('clearbufbyte', 'wallmost'): (6, 3),
     ('fillscreen16', 'clear2dscreen'): (3, 1),  # One shared tail for all three sizes.
     ('mulscale16', 'grouscan'): (6, 4),  # The original uses two shifts before the view scaling revision.
+    ('mulscale16', 'drawrooms'): (5, 4),  # Visibility uses xdimenscale directly in October 1995.
 }
 
 
@@ -93,7 +94,7 @@ def compiled_helpers(original, marked, names):
     return out
 
 
-def compile_pair(normal, marked):
+def compile_pair(normal, marked, *, headers=()):
     from restoration_build import Unit, run_compiler_batch, tool_identity
     compiler = TOOLS / 'inputs/watcom/binw'
     dosbox = TOOLS / 'inputs/dosbox/DOSBox.exe'
@@ -103,6 +104,8 @@ def compile_pair(normal, marked):
         stage = Path(tmp)
         for exe in ('wcc386.exe', 'w32run.exe'):
             shutil.copyfile(compiler / exe, stage / exe)
+        for path in headers:
+            shutil.copyfile(path, stage / path.name)
         for unit, text in zip(units, (normal, marked)):
             (stage / unit.filename).write_text(text, encoding='ascii')
         run_compiler_batch(stage, units, dosbox)
@@ -126,9 +129,12 @@ def definition(source, name):
     return source[start:source.index('\n}', start) + 2]
 
 
-def call_order(source, name):
-    body = definition(source, name)
+def body_calls(body):
     return re.findall(r'\b(\w+)\s*\(', re.sub(r'//[^\n]*|/\*.*?\*/', '', body, flags=re.S))
+
+
+def call_order(source, name):
+    return body_calls(definition(source, name))
 
 
 def calls(source, name):
@@ -153,7 +159,7 @@ def early_scan(source, name):
 # Single-definition functions with alternative drawing paths in ENGINE.C.
 EARLY_DRAW = ('drawsprite', 'drawalls', 'drawmapview', 'wallscan', 'maskwallscan',
               'alignceilslope', 'alignflorslope', 'draw2dgrid', 'preparemirror',
-              'completemirror', 'nextpage')
+              'completemirror', 'nextpage', 'scansector', 'drawmasks', 'drawrooms')
 DRAW_CUTOFFS = ('19960320', '19960427', '19960820', '19961006', '19961112',
                 '19970212', '19970522', '19970602', '20000614')
 
@@ -184,7 +190,7 @@ def early_paths(body, name, cutoffs):
         elif directive == '#else' and guards and not guards[-1][2]:
             _, taken, _ = guards.pop()
             guards.append((not taken, True, True))
-        elif directive == '#endif' and guards:
+        elif directive in ('#endif', '#endif /* LIBVER_BUILDREV */') and guards:
             guards.pop()
         else:
             raise ValueError('Unreviewed engine revision guard ' + directive)
@@ -193,11 +199,41 @@ def early_paths(body, name, cutoffs):
     return '\n'.join(lines)
 
 
+def early_public(source, name):
+    """Recover only the matching part of a later merged, split or duplicated public."""
+    if name == 'getcliplines':
+        # The following collision response loop belongs to clipmove. In
+        # particular its klabs call cannot qualify a hit in getcliplines.
+        body = definition(source, 'clipmove')
+        stop = '} while (clipsectcnt < clipsectnum);'
+        if body.count(stop) != 1 or body.count('clipnum = 0;') != 1:
+            raise ValueError('Unexpected clip line loop')
+        body = body[body.index('clipnum = 0;'):body.index(stop) + len(stop)]
+        return early_paths(body, name, DRAW_CUTOFFS)
+    if name == 'setaspect':
+        # dosetaspect was split out in April 1996. Stop before the next
+        # calculation, which still had its own makeradarang public here.
+        start = '\nsetaspect(long daxrange, long daaspect)'
+        stop = 'if ((xdimen != oxdimen) || (viewingrange != oviewingrange))'
+        if source.count(start) != 1 or source.count(stop) != 1:
+            raise ValueError('Unexpected aspect split')
+        return early_paths(source[source.index(start):source.index(stop)], name, DRAW_CUTOFFS)
+    start = '#if (LIBVER_BUILDREV < 19970602L)\ntransmaskvline (long x)'
+    if source.count(start) != 1:
+        raise ValueError('Unexpected early translucent columns')
+    body = definition(source[source.index(start):], name)
+    return early_paths(body, name, DRAW_CUTOFFS)
+
+
 def engine_calls(source, name):
     if name in EARLY_SCANS:
         source = early_scan(source, name)
     elif name in EARLY_DRAW:
         source = early_paths(definition(source, name), name, DRAW_CUTOFFS)
+        if name == 'drawrooms' and source.count('i = mulscale16(xdimenscale,viewingrangerecip);') != 1:
+            raise ValueError('Unexpected visibility scaling')
+    elif name in ('getcliplines', 'setaspect', 'transmaskvline', 'transmaskvline2'):
+        return Counter(body_calls(early_public(source, name)))
     return calls(source, name)
 
 
@@ -251,9 +287,9 @@ def relocated_calls(source, public, helper):
     # clipmove. The object still has a separate getcliplines public.
     if (public, helper) == ('getcliplines', 'ksqrtasm'):
         radius = 'rad = ksqrtasm(gx*gx + gy*gy) + MAXCLIPDIST+walldist + 8;'
-        if source.count(radius) != 1 or engine_calls(source, public)[helper]:
+        if (source.count(radius) != 1 or calls(source, public)[helper] or
+                early_public(source, public).count(radius) != 1):
             raise ValueError('Unexpected clip radius source')
-        public = 'clipmove'
     return engine_calls(source, public)[helper]
 
 
@@ -323,7 +359,19 @@ SHORT = {
 }
 
 
-def check_boundaries(code, publics, table):
+def init_switch(code, fixups, start, end, targets):
+    """Verify the eight local offsets immediately preceding initengine."""
+    refs = [f for f in fixups if f.segment == 1 and f.offset < end and f.offset + f.width > start]
+    if (end - start != 32 or sorted(f.offset for f in refs) != list(range(start, end, 4))
+            or any((f.width, f.location, f.relative, f.frame, f.target, f.displacement)
+                   != (4, 9, False, (1, 2), (0, 1), 0) for f in refs)):
+        raise ValueError('Unexpected initengine switch fixups')
+    destinations = [int.from_bytes(code[f.offset:f.offset+4], 'little') for f in refs]
+    if len(set(destinations)) != 6 or not set(destinations) <= targets:
+        raise ValueError('Unexpected initengine switch targets')
+
+
+def check_boundaries(code, publics, table, fixups=()):
     """Decode each owning public once, including the relocated witnesses."""
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
@@ -333,18 +381,32 @@ def check_boundaries(code, publics, table):
     if len(entries) != len(ranges) or any(not 0 <= a < b <= len(code) for a, b in ranges.values()):
         raise ValueError('Ambiguous helper public')
     boundaries = {}
+
+    def decode(symbol):
+        lo, hi = ranges[symbol]
+        edges = {lo}
+        for pc, size, _, _ in decoder.disasm_lite(bytes(code[lo:hi]), lo):
+            edges.add(pc + size)
+        if hi not in edges:
+            raise ValueError('Incomplete instruction stream in ' + symbol)
+        return edges
+
+    if any('transmaskvline2' in row['sites'] for row in table.values()):
+        if 'initengine' not in ranges or 'transmaskvline2' not in ranges:
+            raise ValueError('Missing initengine switch owner')
+        lo, hi = ranges['transmaskvline2']
+        if hi != ranges['initengine'][0] or lo >= hi - 32:
+            raise ValueError('Unexpected initengine switch position')
+        boundaries['initengine'] = decode('initengine')
+        init_switch(code, fixups, hi-32, hi, boundaries['initengine'] - {ranges['initengine'][1]})
+        ranges['transmaskvline2'] = (lo, hi-32)
+
     for name, row in table.items():
         for symbol, sites in row['sites'].items():
             if symbol not in ranges:
                 raise ValueError('Missing helper public ' + symbol)
             if symbol not in boundaries:
-                lo, hi = ranges[symbol]
-                edges = {lo}
-                for pc, size, _, _ in decoder.disasm_lite(bytes(code[lo:hi]), lo):
-                    edges.add(pc + size)
-                if hi not in edges:
-                    raise ValueError('Incomplete instruction stream in ' + symbol)
-                boundaries[symbol] = edges
+                boundaries[symbol] = decode(symbol)
             edges = boundaries[symbol]
             for site in sites:
                 pos = int(site, 0)
@@ -400,6 +462,12 @@ def mode_x_code(engine):
     return start, bytes(code[start:end])
 
 
+def compile_mode_x_pair(probe):
+    directory = ROOT / 'src/engine'
+    restored = (directory / 'setxmode.c').read_text(encoding='ascii')
+    return compile_pair(probe, restored, headers=(directory / 'vgaport.h',))
+
+
 def mode_x_sites(source, header, engine):
     """Compare both C implementations before crediting the port instructions."""
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
@@ -417,8 +485,7 @@ def mode_x_sites(source, header, engine):
     start, code = mode_x_code(engine)
     if start != MODE_X:
         raise ValueError('Unexpected Mode X public offset')
-    restored = (ROOT / 'src/engine/setxmode.c').read_text(encoding='ascii')
-    for blob in compile_pair(probe, restored):
+    for blob in compile_mode_x_pair(probe):
         if mode_x_code(parsed_leaf_object(blob)) != (0, code):
             raise ValueError('Mode X compiler output differs')
     instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm(code, start))
@@ -462,7 +529,7 @@ def generate(directory, obj, rekit=None):
     if rekit is not None:
         table.update(relocated_sites(source, engine, obj, rekit))
     table.update(mode_x_sites(source, header, engine))
-    check_boundaries(code, publics, table)
+    check_boundaries(code, publics, table, fixups)
     return dict(pins=PINS, helpers=table)
 
 
@@ -563,6 +630,77 @@ def motion_evidence(rows, image, ledger):
         row.update(historical_assembly=True, historical_helper='ksgn',
                    historical_function='update_vertical_pose',
                    evidence='Complete signed damping helper matches Build PRAGMAS.H and ENGINE.OBJ')
+
+
+# These offsets are evidence in the verified image, never linker inputs.
+# Require one whole object sequence, including the profile-specific frame.
+GAME_GROUPS = (
+    ('moving_sprite_physics', 'update_moving_sprite_physics',
+     (0x39013, 0x3904d, 0x39073), ('mulscale13', 'dmulscale14', 'dmulscale14'),
+     (('mpkick.obj',) * 3,)),
+    ('sprite_view', 'update_sprite_view',
+     (0x4fa89, 0x4faa0, 0x4fab8, 0x4fadf, 0x4faf2), (SINGLE,) * 3 + ('klabs',) * 2,
+     (('sprview.obj',) * 5,)),
+    ('render_gameplay_frame', 'render_playback_frame',
+     (0x51ae6, 0x51b0f, 0x51b38, 0x51b61, 0x51b8a, 0x51bc4, 0x51ca4, 0x5258c),
+     (SINGLE,) * 6 + ('dmulscale12', 'scale'),
+     (('frcamera.obj',) * 6 + ('frselect.obj',) * 2, ('frame100.obj',) * 8)),
+    ('menus', 'render_save_slot_preview',
+     (0x5f065, 0x5f095, 0x5f0c1, 0x5f0ed, 0x5f11e, 0x5f152), (SINGLE,) * 6,
+     (('menuunit.obj',) * 6,)),
+)
+
+
+def game_calls(text, function, helpers):
+    """Check the restored calls without assuming the game's historical source."""
+    order = call_order(text, function)
+    if function == 'update_sprite_view':
+        # INTERPOLATE expands once for each coordinate.
+        macro = re.findall(r'^#define INTERPOLATE\(field, reg\) (.*)$', text.replace('\\\n', ' '), re.M)
+        if len(macro) != 1 or [k for k in body_calls(macro[0]) if k in helpers] != [SINGLE]:
+            return ()
+        order = [SINGLE if k == 'INTERPOLATE' else k for k in order]
+    order = tuple(k for k in order if k in helpers)
+    if function == 'update_moving_sprite_physics':
+        # Three alternative storage choices in the source, one in mpkick.
+        if order[:3] != ('mulscale13',) * 3:
+            return ()
+        order = order[2:]
+    return order
+
+
+def game_evidence(rows, image, ledger):
+    """Accept only complete marker groups with an independently verified witness."""
+    if ledger.get('pins') != PINS:
+        return
+    helpers = ledger['helpers']
+    inline = [r for r in rows if r['implementation'] == 'inline assembly' and r['component'] == 'Fate']
+    for unit, fn, offsets, names, profiles in GAME_GROUPS:
+        path = f'src/fate/{unit}.c'
+        group = [r for r in inline if r['source'] == path and
+                 offsets[0] <= int(r['raw_offset'], 0) <= offsets[-1]]
+        if (tuple(int(r['raw_offset'], 0) for r in group) != offsets or
+                tuple(r.get('object') for r in group) not in profiles):
+            continue
+        text = (ROOT / path).read_text(encoding='ascii')
+        if unit == 'menus':
+            if text.count('#include "save_slot_preview.c"') != 1:
+                continue
+            text = (ROOT / 'src/fate/save_slot_preview.c').read_text(encoding='ascii')
+        if game_calls(text, fn, helpers) != names:
+            continue
+        for row, start, name in zip(group, offsets, names, strict=True):
+            entry = helpers[name]
+            n = row['bytes']
+            if (row['region'] != 'CODE' or row['evidence'] != 'source role only'
+                    or n != entry['bytes'] or not any(entry['sites'].values())
+                    or digest(image[start:start+n]) != entry['sha256']
+                    or (n < 6 and SHORT.get(name) != (n, entry['sha256']))):
+                break
+        else:
+            for row, name in zip(group, names, strict=True):
+                row.update(historical_assembly=True, historical_helper=name, historical_function=fn,
+                           evidence='Restored call order and complete Build PRAGMAS.H and ENGINE.OBJ helper')
 
 
 def partition(rows, sites):

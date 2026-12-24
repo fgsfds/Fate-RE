@@ -98,7 +98,7 @@ draw_patterned_mono_span:
     ret
 
 two_bit_color_expansion:
-    db 0x00, 0x55, 0xaa, 0xff
+    times 4 db 0 ; graphics_packed_colors.c
 
 draw_two_bit_span:
     push ebp

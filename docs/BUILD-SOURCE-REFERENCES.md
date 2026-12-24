@@ -74,13 +74,15 @@ the reviewed ledger.
 Each expansion needs a named call in the historical source function.
 For `ceilscan`, `florscan` and `grouscan` the audit selects the early
 short-sector declarations and their pre-March 1996 paths. It rejects
-unreviewed revision guards. Eleven other drawing functions use the
+unreviewed revision guards. Fourteen other drawing functions use the
 same checks on nested alternatives. These select the six `mulscale14`
 calls in the [earlier grid](../src/engine/draw2dgrid.c), both mirror
-copies and the single red and blue path in `nextpage`. Four count
+copies and the single red and blue path in `nextpage`. Five count
 differences remain in `REVIEWED_COUNTS`. They cover `clearbufbyte`
 in `owallmost` and `wallmost`, the shared `clear2dscreen` tail and
-`mulscale16` in the slope scan. The early `getcliplines` square root
+`mulscale16` in the slope scan and `drawrooms`. The latter scales
+visibility directly by `xdimenscale` in October 1995. The later
+reciprocal correction adds one multiply. The early `getcliplines` square root
 corresponds to the unique clip radius expression now inside `clipmove`.
 
 Port instructions need a separate check. The audit compiles the historical
@@ -92,7 +94,30 @@ calls each produce one instruction. These 120 sites cover 212 bytes.
 Searching for one- or two-byte patterns in arbitrary code cannot establish
 this provenance.
 
-There are 757 expansions of 75 helpers covering 9,365 bytes.
+There are 792 expansions of 75 helpers covering 9,659 bytes.
+The latest 35 account for 294 inline bytes in both builds.
+
+| Historical public | Expansions | Bytes | Source boundary |
+| --- | ---: | ---: | --- |
+| `getcliplines` | 14 | 102 | The sector search in `clipmove` ends before the collision response and its absolute value. |
+| `scansector`, `drawmasks` | 6 | 90 | The earlier projection paths use four and two double products. |
+| `drawrooms` | 8 | 48 | Four visibility and horizon products precede the four stereo products. |
+| `setaspect` | 4 | 36 | The horizon loop predates the separate `dosetaspect`. The angle table is outside this range. |
+| `transmaskvline`, `transmaskvline2` | 3 | 18 | Select the earlier definitions before the June 1997 revision. |
+
+The last column renderer ends 32 bytes before `initengine`. The audit
+requires eight absolute OMF references into six instruction boundaries of
+`initengine` before it excludes that switch table from disassembly.
+The Mode X witness stages the shared `vgaport.h` alongside the restored C.
+
+In Fate code, the audit also checks 22 complete tagged calls against the
+same historical helper signatures. The playback camera and selection use
+55 bytes, the save preview and wall reflection each use 36, and the three
+sprite coordinates and two absolute values use 30. Each sequence must
+match its restored source, object order, marker sites and all 157 bytes
+across the four groups. These identify the Build helpers only. They
+establish neither the original game source nor any new compiler credit.
+
 Nine 55-byte `krecipasm` expansions contain the x87 conversion and
 reciprocal table lookup. One occurs in `krecip`, three in `drawsprite`
 and five in `grouscan`. The slope scan also has four `mulscale16`

@@ -22,6 +22,19 @@ def bind_members(kind, library):
     return bind_pinned_members(library, PACKAGES[kind][1], inventory(kind))
 
 
+def default_code():
+    """Yield independently rebound bytes and member identities for the default link."""
+    directory = Path(__file__).parent / 'inputs/watcom/lib386/dos'
+    for kind, filename in (('graphics105', 'GRAPH.LIB'), ('clib105', 'CLIB3R.LIB'), ('emu387', 'EMU387.LIB')):
+        rows = inventory(kind)
+        parts = bind_pinned_members((directory / filename).read_bytes(), PACKAGES[kind][1], rows)
+        expected = ((r, offset, size) for r in rows for offset, size in selected_ranges(r))
+        for (raw, data), (row, offset, size) in zip(parts, expected, strict=True):
+            if raw != row['address'] + RAW_BIAS + offset or len(data) != size:
+                raise ValueError('Unexpected library member extent: ' + row['name'])
+            yield raw, data, kind, row['name']
+
+
 def report(kind):
     rows = inventory(kind)
     name, digest = PACKAGES[kind]

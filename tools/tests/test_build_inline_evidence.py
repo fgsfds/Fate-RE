@@ -112,6 +112,57 @@ void drawsprite(void)
             with self.assertRaisesRegex(ValueError, 'Mode X'):
                 verify(**change)
 
+    def test_mode_x_witness_includes_the_restored_port_header(self):
+        def staged(directory, units, dosbox):
+            self.assertEqual((directory / 'vgaport.h').read_bytes(), header.read_bytes())
+            self.assertIn('#include "vgaport.h"', (directory / units[1].filename).read_text())
+            for unit in units:
+                (directory / (unit.name + '.obj')).write_bytes(b'object')
+
+        header = helpers.ROOT / 'src/engine/vgaport.h'
+        with patch('restoration_build.tool_identity'), patch('restoration_build.run_compiler_batch', staged):
+            self.assertEqual(helpers.compile_mode_x_pair('probe'), [b'object'] * 2)
+
+    def test_early_clip_helpers_stop_before_the_collision_response(self):
+        source = """
+void clipmove(void)
+{
+    clipnum = 0;
+    do {
+#if (LIBVER_BUILDREV < 19960427L)
+        mulscale16();
+#else
+        mulscale14();
+#endif
+    } while (clipsectcnt < clipsectnum);
+    klabs();
+}
+"""
+        calls = helpers.engine_calls(source, 'getcliplines')
+        self.assertEqual((calls['mulscale16'], calls['mulscale14'], calls['klabs']), (1, 0, 0))
+        with self.assertRaises(ValueError):
+            helpers.engine_calls(source.replace('clipsectnum', 'new_bound'), 'getcliplines')
+
+    def test_translucent_column_stops_at_verified_switch(self):
+        destinations = [36, 37, 38, 39, 39, 39, 40, 41]
+        code = b'\x90' * 4 + b''.join(x.to_bytes(4, 'little') for x in destinations) + b'\x90' * 6
+        refs = [SimpleNamespace(segment=1, offset=off, width=4, relative=False, location=9,
+                                frame=(1, 2), target=(0, 1), displacement=0) for off in range(4, 36, 4)]
+        publics = [(1, 0, 'transmaskvline2_'), (1, 36, 'initengine_')]
+        def check(pos=2, fixups=refs, blob=code):
+            table = {'probe': dict(bytes=2, sites={'transmaskvline2': [hex(pos)]})}
+            helpers.check_boundaries(blob, publics, table, fixups)
+        check()
+        with self.assertRaisesRegex(ValueError, 'Partial'):
+            check(3)
+        with self.assertRaisesRegex(ValueError, 'switch targets'):
+            check(blob=code[:4] + b'\x2a' + code[5:])
+        with self.assertRaisesRegex(ValueError, 'switch fixups'):
+            check(fixups=refs[:-1])
+        refs[3].relative = True
+        with self.assertRaisesRegex(ValueError, 'switch fixups'):
+            check()
+
     def test_short_ledger_entries_are_scoped_to_reviewed_evidence(self):
         image = bytearray(helpers.SIZE)
         start = helpers.MODE_X
@@ -156,7 +207,8 @@ void drawsprite(void)
 
     def test_early_root_sites_require_the_matching_clip_radius(self):
         expr = 'rad = ksqrtasm(gx*gx + gy*gy) + MAXCLIPDIST+walldist + 8;'
-        source = 'void clipmove(void)\n{\n    ' + expr + '\n}\n'
+        source = ('void clipmove(void)\n{\n    clipnum = 0;\n    ' + expr +
+                  '\n    do { next(); } while (clipsectcnt < clipsectnum);\n}\n')
         self.assertEqual(helpers.relocated_calls(source, 'getcliplines', 'ksqrtasm'), 1)
         self.assertEqual(helpers.relocated_calls(source, 'getcliplines', 'nsqrtasm'), 0)
         for invalid in (source * 2, source.replace('gx*gx', '0'),
@@ -256,6 +308,43 @@ void drawsprite(void)
         self.assertEqual(hit['historical_helper'], 'ksgn')
         self.assertEqual(next_step(hit), 'preserve original assembly')
 
+    def test_game_helpers_require_the_entire_group_for_one_profile(self):
+        doc = json.loads(helpers.LEDGER.read_bytes())
+        image = bytearray(0x60000)
+        self.assertEqual(sum(len(g[2]) for g in helpers.GAME_GROUPS), 22)
+        total = 0
+        for unit, function, offsets, names, profiles in helpers.GAME_GROUPS:
+            raw = []
+            for off, name in zip(offsets, names, strict=True):
+                entry = doc['helpers'][name]
+                n = entry['bytes']
+                total += n
+                body = b'\xf7\xeb\xf7\xf9' if name == 'scale' else (name.encode() * 3)[:n]
+                image[off:off+n] = body
+                entry['sha256'] = helpers.digest(body)
+                raw.append(dict(source=f'src/fate/{unit}.c', region='CODE', component='Fate',
+                                implementation='inline assembly', evidence='source role only',
+                                raw_offset=hex(off), bytes=n))
+            for profile in profiles:
+                group = [dict(r, object=obj) for r, obj in zip(raw, profile, strict=True)]
+                for change in (dict(raw_offset=hex(offsets[-1]+1)), dict(object='wrong.obj'),
+                               dict(implementation='compiler instructions'), dict(region='DATA'),
+                               dict(evidence='other'), dict(bytes=1)):
+                    bad = group[:-1] + [dict(group[-1], **change)]
+                    helpers.game_evidence(bad, image, doc)
+                    self.assertFalse(any('historical_assembly' in r for r in bad))
+                helpers.game_evidence(group, image, dict(doc, pins={}))
+                helpers.game_evidence(group, image[:offsets[-1]], doc)
+                helpers.game_evidence(group + group[-1:], image, doc)
+                with patch.object(helpers, 'game_calls', return_value=names[:-1]):
+                    helpers.game_evidence(group, image, doc)
+                self.assertFalse(any('historical_assembly' in r for r in group))
+                helpers.game_evidence(group, image, doc)
+                self.assertEqual(tuple(r['historical_helper'] for r in group), names)
+                self.assertTrue(all(r['historical_function'] == function and
+                                    next_step(r) == 'preserve original assembly' for r in group))
+        self.assertEqual(total, 157)
+
     def test_editor_helpers_require_complete_implementations(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
         sites = doc['helpers']
@@ -272,7 +361,7 @@ void drawsprite(void)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (75, 757, 9365))
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (75, 792, 9659))
         for name, total in [('scale', 74), ('mulscale', 12), ('koutpw', 92), ('koutp', 15), ('kinp', 13)]:
             row = doc['helpers'][name]
             self.assertEqual(sum(map(len, row['sites'].values())), total)

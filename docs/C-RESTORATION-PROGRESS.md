@@ -764,7 +764,11 @@ Watcom versions reproduce all 1,972 bytes, including both jump tables and
 a byte of alignment. The resulting object replaces twelve IPX slices and
 119 standalone assembly bytes. Watcom generates the register saves, socket
 arguments and all four shared exits. Inline assembly falls by 20 bytes
-overall. The four hardware interrupts and 19 port instructions remain.
+overall. The four hardware interrupts and 19 port instructions initially
+remained. Watcom now emits eight of the serial writes via the `outp`
+intrinsic. Reading the port first lets the compiler load the full command
+into EAX, and the high divisor byte needs the base in EDX. Three writes,
+eight reads and the four interrupts still use explicit assembly.
 
 The [network tests](../tools/check_network_init.py) exercise 23 cases
 with simulated interrupts and a bounded low-memory buffer. The [UART
@@ -1473,12 +1477,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,065 | 89.973% |
-| Compiler tables and alignment | 5,161 | 1.245% |
-| Inline assembly in C objects | 15,430 | 3.721% |
-| Standalone assembly, tables and alignment | 20,983 | 5.061% |
+| Compiler-generated instructions | 373,073 | 89.975% |
+| Compiler tables and alignment | 5,193 | 1.252% |
+| Inline assembly in C objects | 15,422 | 3.719% |
+| Standalone assembly, tables and alignment | 20,951 | 5.053% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 36,413 | 8.782% |
+| **Known assembly including inline assembly** | 36,373 | 8.772% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1488,7 +1492,7 @@ assembly in the default build. These bytes receive no C source credit.
 
 | Dependency | Bytes | Percent of CODE |
 | --- | ---: | ---: |
-| Watcom GRAPH.LIB | 3,067 | 0.740% |
+| Watcom GRAPH.LIB | 3,035 | 0.732% |
 | Watcom CLIB3R.LIB | 1,172 | 0.283% |
 | Watcom EMU387.LIB | 4,877 | 1.176% |
 <!-- code-attribution:end -->

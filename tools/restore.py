@@ -20,7 +20,7 @@ from verification_diagnostics import code_mismatch
 
 def registrations():
     # Import the suite too: it supplies additional observed timer entries.
-    from verify_c_suite import LEAVES, OBJECT_NAMES
+    from verify_c_suite import CODE_TABLES, LEAVES, OBJECT_NAMES
     from bind_x87_dispatch import DISPATCH_TABLES
     result = {}
     for symbol, (offset, size) in LEAVES.items():
@@ -34,6 +34,9 @@ def registrations():
     for label, _, address, size in DISPATCH_TABLES:
         result[f'_x87_{label}_dispatch'] = dict(object='fpudisp', raw_offset=address + 0x25600,
                                                 bytes=size)
+    for name, (_, _, address, size, layout) in CODE_TABLES.items():
+        for (start, symbol), end in zip(layout, [p for p, _ in layout[1:]] + [size], strict=True):
+            result[symbol] = dict(object=name, raw_offset=address+start+0x25600, bytes=end-start)
     return result
 
 
@@ -325,6 +328,7 @@ def verify_objects(reference, build, names):
     entries = registrations()
     rows = []
     groups = switch_groups()
+    from verify_c_suite import CODE_TABLES, verify_code_table
     bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
     for name in sorted(names):
         blob = (build / (name + '.obj')).read_bytes()
@@ -332,7 +336,9 @@ def verify_objects(reference, build, names):
         if not selected:
             raise ValueError(f'{name}: no exact CODE registration; use full validation for DATA-only '
                              'objects, or supply --symbol, --raw-offset and --size for a research probe')
-        if name == 'fpudisp':
+        if name in CODE_TABLES:
+            verify_code_table(name, blob, exe, pointers)
+        elif name == 'fpudisp':
             from bind_x87_dispatch import verify_dispatch_tables
             verify_dispatch_tables(blob, exe, pointers)
         elif name + '.obj' in groups:

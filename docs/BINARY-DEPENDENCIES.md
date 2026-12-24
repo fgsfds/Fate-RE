@@ -122,6 +122,14 @@ Compiler flags are the current build flags. They establish no historical
 version. The generated file includes an independent list of virtual claims.
 The [coverage report](C-RESTORATION-PROGRESS.md) tracks changing measurements.
 
+The auditor rebinds the default libraries and verifies each selected member
+against the built image and the underlying assembly owners. The
+`default_library_code` totals count these selections once. The
+`library_provider`, `library_member` and `library_role` fields distinguish
+the default link from the optional 10.0a link, which uses assembly fallbacks.
+The assembly source stays visible in both profiles. The default selection
+earns no C credit.
+
 | Stored region | File offset | Bytes | How produced |
 | --- | ---: | ---: | --- |
 | Prepared DOS stub | 0 | 10,832 | Pinned binary, reproduced by the 10.0a control |
@@ -920,12 +928,19 @@ bound CODE must match the reference. Archive matching does not establish the
 original compiler or library version.
 ### Watcom 10.5 graphics math
 
-The pinned 10.5 `GRAPH.LIB` supplies 3,067 assembly-owned bytes from seven
+The pinned 10.5 `GRAPH.LIB` supplies 3,035 assembly-owned bytes from seven
 graphics and software floating-point modules. The build checks member hashes,
 MetaWare OMF fixups, and selected assembly ownership. Other spans retain
 their existing owners. The selected code remains included in the assembly
 percentage. The standalone assembly source is retained as a fallback. Bindings are recorded in
 `tools/data/historical-graphics105-bindings.json`.
+
+Three complete C objects now own the two-bit packed colors, the planar
+color pairs and the bitmap edge masks. These 4, 4 and 24 bytes were
+previously selected from `cgautils`, `egautils` and `bit`. They count as
+compiler-placed tables. The two bitmap lookups share the last byte of
+the first row. The focused check verifies the entire object, its public
+layout and the absence of OMF and LE references inside the table.
 
 ### Watcom 10.5 C runtime
 

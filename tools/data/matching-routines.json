@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 9258,
-  "unique_code_bytes": 393656,
+  "unique_code_bytes": 393688,
   "le_pointers": 22084,
   "non_routine_code_spans": [
     {
@@ -594,6 +594,42 @@
       "loaded_address": "0x67a4e",
       "bytes": 172,
       "sha256": "1b2b8a36eed9f5b0506b9e8da32dfc071ab66962bf5e455f9baeb7765ecd38e9",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed graphics table",
+      "object": "packcols.obj",
+      "object_sha256": "2a96f03ac5cd47e124787b528e0f410a1efdaf4facd499a2c3c9bbae5acd80af",
+      "object_code_segment": 5,
+      "object_code_offset": 0,
+      "raw_offset": "0x9755f",
+      "loaded_address": "0x71f5f",
+      "bytes": 4,
+      "sha256": "03b722a15d4658be01f1eb9def5e8be124710cc0e88842f78107abfda3e23ea8",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed graphics table",
+      "object": "gfplanes.obj",
+      "object_sha256": "67400717568146ace92190145f7368ca2f9766cd084d215c851616923ddceb44",
+      "object_code_segment": 5,
+      "object_code_offset": 0,
+      "raw_offset": "0x9781b",
+      "loaded_address": "0x7221b",
+      "bytes": 4,
+      "sha256": "39cf37503ce1b146514b53085280219f1318684878203b3fdf0c390e9e9baa27",
+      "le_pointers": 0
+    },
+    {
+      "kind": "compiler-placed graphics table",
+      "object": "bmpmasks.obj",
+      "object_sha256": "a3f5625b39a18908da3504246a64529fae6109eeb6b251115c89ccad32cdec53",
+      "object_code_segment": 5,
+      "object_code_offset": 0,
+      "raw_offset": "0x99148",
+      "loaded_address": "0x73b48",
+      "bytes": 24,
+      "sha256": "4af63289559157f027525041dd14f8720ec3458f1ddc614f78b881cabbac06a7",
       "le_pointers": 0
     },
     {

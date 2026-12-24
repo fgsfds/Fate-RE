@@ -459,6 +459,9 @@ runtime/graphics_planar_setup planset
 runtime/spawn_fpu spawnfpu
 runtime/graphics_planar_device gfxplane
 runtime/graphics_bitmap_bits gfxbits
+runtime/graphics_bitmap_masks bmpmasks
+runtime/graphics_packed_colors packcols
+runtime/graphics_plane_pairs gfplanes
 fate/actor_patrol ptrl13 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=3 /dPATROL_105
 fate/actor_patrol ptrl14 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=4 /dPATROL_105
 fate/actor_patrol ptim14 /4r /s /or /bt=dos /dPROFILE=1 /dMODE=4 /dPATROL_TIMER

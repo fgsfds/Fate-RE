@@ -5,6 +5,30 @@ import component_inventory as audit
 
 
 class ComponentTests(unittest.TestCase):
+    def test_default_libraries_preserve_the_assembly_fallback(self):
+        start = audit.CODE
+        image = bytes(start) + b'abcdef'
+        first = dict(raw_offset=start, region='CODE', bytes=2, component='graphics',
+                     implementation='standalone assembly', source='blit.asm')
+        second = dict(first, raw_offset=start+2, implementation='assembly table or alignment')
+        selection = (start, b'abcd', 'vendor', 'blit')
+        for historical, step in ((False, 'retain verified dependency'), (True, 'qualify historical library')):
+            rows = [first.copy(), second.copy(), dict(first, raw_offset=start+4)]
+            counts = audit.mark_library_code(rows, image, [selection], watcom100a=historical)
+            self.assertEqual(counts, {'vendor': 4})
+            self.assertEqual([audit.next_step(r) for r in rows], [step, step, 'identify provider'])
+            self.assertEqual(rows[0]['library_member'], 'blit')
+            self.assertEqual(rows[0]['source'], 'blit.asm')
+            self.assertEqual(rows[1]['implementation'], 'assembly table or alignment')
+            with self.assertRaisesRegex(ValueError, 'overlapping'):
+                audit.mark_library_code(rows, image, [selection])
+        for addr, data in ((start, b'abce'), (start+1, b'bcd'), (start, b'abc'), (start, b'')):
+            with self.assertRaises(ValueError):
+                audit.mark_library_code([first.copy(), second.copy()], image, [(addr, data, 'vendor', 'blit')])
+        for kind in ('compiler instructions', 'inline assembly', 'compiler table or alignment'):
+            with self.assertRaises(ValueError):
+                audit.mark_library_code([dict(first, implementation=kind), second.copy()], image, [selection])
+
     def test_partition_refuses_same_size_different_coverage(self):
         audit.check_cover([dict(raw_offset=0, bytes=2), dict(raw_offset='0x2', bytes=1)], 0, 3)
         for bad in (1, 3):
