@@ -1,33 +1,14 @@
-; Remaining register math. FRNDINT is supplied by fpu_register_handlers.c.
+; Remaining register math. The other operations are complete C handlers.
 BITS 32
 
 decode_next equ 0x67e50
-arctangent equ 0x69ff0
 pack_signed_integer equ 0x69b23
-partial_remainder equ 0x6a209
 tag_clear equ 0x57a9e
-tag_empty equ 0x57aa6
 next_top equ 0x57a4e
 previous_top equ 0x57a50
 top_bits equ 0x57a52
-condition_bits equ 0x57af2
 
-section .math align=1 vstart=0x693f5
-fpatan:
-    lea edx, [edi + ebp + 0x1c]
-    mov bx, word cs:[edi + tag_clear]
-    and word ds:[ebp + 8], bx
-    mov bx, word cs:[edi + tag_empty]
-    or word ds:[ebp + 8], bx
-    movzx edi, word cs:[edi + next_top]
-    mov bx, word cs:[edi + top_bits]
-    and word ds:[ebp + 4], 0xc7ff
-    or word ds:[ebp + 4], bx
-    lea eax, [edi + ebp + 0x1c]
-    db 0x8b, 0xd8 ; MOV ebx, eax uses the register-destination opcode.
-    call arctangent
-    jmp dword ds:[ebp + 0x76]
-
+section .math align=1 vstart=0x6943e
 fxtract:
     lea esi, [edi + ebp + 0x1c]
     movzx edi, word cs:[edi + previous_top]
@@ -52,17 +33,6 @@ fxtract:
     db 0x8b, 0xd6 ; MOV edx, esi uses the register-destination opcode.
     call pack_signed_integer
     jmp near decode_next
-
-fprem1:
-    lea eax, [edi + ebp + 0x1c]
-    lea edx, [esi + ebp + 0x1c]
-    call partial_remainder
-    and eax, 7
-    mov dx, word ds:[ebp + 4]
-    and dx, 0xb8ff
-    or dh, byte cs:[eax + condition_bits]
-    mov word ds:[ebp + 4], dx
-    jmp dword ds:[ebp + 0x76]
 
 section .scale align=1 vstart=0x694e5
 fscale:

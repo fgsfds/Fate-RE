@@ -587,7 +587,7 @@ check_floor_extended {exe} {build}/flrext.obj | flrext
 check_narrow_fields {build}/narfld.obj | narfld
 check_x87_transfers {exe} {build} | fpuxfer fpuddreg fpudisp
 check_x87_slot_addresses {build}/slotaddr.obj | slotaddr
-check_x87_d9 {exe} {build} | fpud9reg fpudisp
+check_x87_d9 {exe} {build} | fpud9reg fpurstat fpudisp
 check_x87_slots {exe} {build} | fpuentr fpuamp fpusdp fpud8reg fpuddreg fpustor fpudstr fpwmemc fpwm16c fpuimm
 check_integer_word_ops {build}/wordops.obj | wordops
 check_extended_bit_ops {build}/extbits.obj | extbits

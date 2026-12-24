@@ -21,10 +21,10 @@ LINKED = (
     ('Board path initializers', 13259, 839),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
     ('Room and sprite renderer', 49719 - 225 - 1192 + 236 + 184 + 235, 2980 - 56 + 2 + 5 + 2),
+    ('Startup and gameplay', 4497, 274),
 )
 ARCHIVED = (
     ('Color lookup', 968),
-    ('Startup and gameplay', 4497),
 )
 
 
@@ -134,8 +134,8 @@ def trial_details(total):
         '',
         f'WMAKE built {compiled:,} distinct CODE bytes ({100 * compiled / total:.3f}%).',
         f'WLINK placed {linked:,} of those bytes ({100 * linked / total:.3f}% of demo CODE)',
-        'in isolated DOS/4G executables with native LE relocations. The remaining',
-        'groups have only been built into WLIB archives.',
+        'in isolated DOS/4G executables with native LE relocations.',
+        'The table counts each demo byte once, even when several trials use it.',
         '',
         f'The linked ranges contain **{linked_sites():,} of {DEMO_CODE_SITES:,} unique LE relocation',
         f'sites in demo CODE ({100 * linked_sites() / DEMO_CODE_SITES:.3f}%)**. This measures the',

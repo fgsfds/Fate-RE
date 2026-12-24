@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a
 )
@@ -16,8 +16,8 @@ $archiveOnly = $unit -or $Target -eq 'gamecore'
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
-    throw 'Only the walls, movement, editor, palette, slopes, geometry, gamecore, collide and render targets accept -Watcom100a.'
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+    throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $inputs = Join-Path $root 'tools/inputs'
@@ -45,7 +45,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'slopes', 'geometry', 'collide', 'render' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -94,6 +94,11 @@ if ($legacyLink) {
     foreach ($path in 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
+}
+if ($Target -eq 'startup') {
+    # blast.c uses /fpi87. Both verified kits ship the same NOEMU387.
+    $fpRoot = if ($legacyLink) { $Watcom100a } else { $Watcom }
+    Copy-PinnedInput (Join-Path $fpRoot 'lib386/noemu387.lib') 'lib386/noemu387.lib' '21afb6e48ff0860fff42a55202770c5e844f2e860ab0d7c4b91bf4d8ce1d956a'
 }
 foreach ($name in 'DOSBox.exe', 'SDL.dll', 'SDL_net.dll') {
     $file = Join-Path $inputs "dosbox/$name"
@@ -226,7 +231,7 @@ if ($Target -eq 'pcm') {
         'experiments/conventional/pcm.rsp' = 'pcm.rsp'
     }
 }
-if ($Target -eq 'gamecore') {
+if ($Target -in 'gamecore', 'startup') {
     $sources = @{
         'src/fate/main_cleanup.c' = 'maincln.c'
         'src/fate/main.c' = 'fatemain.c'
@@ -247,6 +252,11 @@ if ($Target -eq 'gamecore') {
         'src/fate/levmods.h' = 'levmods.h'
         'src/fate/copybuf.h' = 'copybuf.h'
         'experiments/conventional/gamecore.lst' = 'gamecore.lst'
+    }
+    if ($Target -eq 'startup') {
+        $sources['src/engine/ksqrt.c'] = 'ksqrt.c'
+        $sources['experiments/conventional/gchost.c'] = 'gchost.c'
+        $sources['experiments/conventional/startup.rsp'] = 'startup.rsp'
     }
 }
 if ($Target -in 'movement', 'collide') {
@@ -342,7 +352,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'slopes', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -357,7 +367,7 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'gamecore', 'editor') {
+if ($Target -in 'palette', 'gamecore', 'startup', 'editor') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -429,7 +439,7 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -eq 'gamecore') {
+    } elseif ($Target -in 'gamecore', 'startup') {
         if ($rules -notmatch '(?mi)^gamecore\.lib\s*:\s*([^\r\n]+)') { throw 'Missing gamecore.lib rule' }
         $deps = $Matches[1].Trim() -split '\s+'
         $members = @(Get-Content -LiteralPath (Join-Path $stage 'gamecore.lst') | ForEach-Object {
@@ -442,6 +452,7 @@ if ($isolated) {
             ($objects + 'gamecore.lst') -join ' ' -ne ($deps -join ' ')) {
             throw 'WLIB order differs from the gamecore.lib prerequisites'
         }
+        if ($Target -eq 'startup') { $members += 'ksqrt', 'gchost' }
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
@@ -535,6 +546,7 @@ $required = switch ($Target) {
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib', 'inithost.obj', 'actinit.obj', 'initseq.obj' }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'gamecore' { 'gamecore.lib'; $objects }
+    'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
     'render' { 'render.exe', 'render.map', 'render.lib', 'rndhost.obj', 'returns.obj', 'render.obj',
                'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',

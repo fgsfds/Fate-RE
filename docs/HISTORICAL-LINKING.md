@@ -83,12 +83,15 @@ including its driver and runtime. The driver, four hooks and two shared
 returns remain test support. The renderer also uses more assembly overall
 than the default implementation.
 
-The [startup and gameplay archive](../experiments/conventional/README.md#startup-and-gameplay-archive)
-now builds fourteen consecutive source objects. WCC386 10.0a and 10.5 agree
-on all 4,497 CODE bytes and 376 typed fields. The melee switch table stays
-inside its object. The order in `gamecore.lib` follows the demo, with
-no reference executable, positioning script or post-link step. Verify
-archive extraction and placement in a complete link before adopting it.
+The [startup link](../experiments/conventional/README.md#native-startup-link)
+uses `file gamecore.lib` to link fourteen consecutive objects with the
+restored main, Build's square root and Watcom startup. Both toolchains
+place all 4,497 CODE bytes at their demo addresses and resolve the 102
+relative fields. WLINK generates 274 LE sites, including nine internal
+melee references. The two linkers agree on all 18 groups of shared
+targets. Both reproduce their own output from clean stages. The links
+still depend on a test host for 33 callbacks and provisional storage.
+Replace those providers before treating the startup path as runnable.
 
 ### Wall counter binding
 

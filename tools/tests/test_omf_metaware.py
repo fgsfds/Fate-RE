@@ -52,4 +52,8 @@ class MetaWare(unittest.TestCase):
     def test_pinned_emu387_code_segment(self):
         root = Path(__file__).resolve().parents[2]
         library = (root / 'tools/inputs/watcom/lib386/dos/EMU387.LIB').read_bytes()
-        self.assertEqual(sum(len(data) for _, data in bind_members('emu387', library)), 4965)
+        selected = list(bind_members('emu387', library))
+        self.assertEqual(sum(len(data) for _, data in selected), 4877)
+        occupied = {offset + i for offset, data in selected for i in range(len(data))}
+        for start, size in ((0x8e643, 38), (0x8e9f5, 73), (0x8eaa3, 42)):
+            self.assertTrue(occupied.isdisjoint(range(start, start + size)))

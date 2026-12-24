@@ -7,6 +7,7 @@ import sys
 
 from check_collide import COLLIDE
 from check_defaults import DEFAULTS
+import check_gamecore
 from check_geometry import BLOCK, GEOMETRY
 from check_palette import PALETTE
 from check_pcm import PCM
@@ -46,6 +47,8 @@ def trials():
     yield units(BLOCK) + units(GEOMETRY.units)
     renderer = [(start, size, absolute) for start, size, absolute, _ in check_render.PARTS.values()]
     yield renderer + units(check_render.GEOMETRY) + units(check_render.LIBRARY)
+    # ksqrt was already counted among the baseline engine primitives.
+    yield [(check_gamecore.START, check_gamecore.SIZE, check_gamecore.ABSOLUTE)]
 
 
 def verify(image):

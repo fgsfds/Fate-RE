@@ -10,6 +10,17 @@ class DispatchBinding(unittest.TestCase):
     def test_split_handler_keeps_its_entry_address(self):
         self.assertEqual(target_addresses()['fnsave'], 0x6872d)
 
+    def test_state_entries_have_whole_owners_and_a_shared_decoder_symbol(self):
+        from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES, X87_STATE_HANDLERS
+        from verify_assembly_suite import ROUTINES
+        self.assertEqual(CODE_OFFSETS['decode_next'] + 0x10000, FUNCTION_ADDRESSES['decode_next'])
+        self.assertNotEqual(target_addresses()['fprem1'], target_addresses()['fprem'])
+        for public, (start, size) in X87_STATE_HANDLERS.items():
+            name = public.removeprefix('x87_target_').removesuffix('_')
+            with self.subTest(name=name):
+                self.assertEqual(target_addresses()[name], start)
+                self.assertFalse(any(row[3] < start + size and start < row[3] + row[4] for row in ROUTINES))
+
     def test_whole_arithmetic_handlers_resolve_from_their_exported_names(self):
         from verify_c_leaf import X87_POP_GROUPS
         from verify_assembly_suite import ROUTINES

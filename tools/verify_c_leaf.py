@@ -20629,6 +20629,8 @@ LEAVES.update({
     'store_integer_low_dword_': (0x8df60, 36),
 })
 FUNCTION_ADDRESSES['decode_next'] = 0x67e50
+CODE_OFFSETS['decode_next'] = FUNCTION_ADDRESSES['decode_next'] - 0x10000
+FUNCTION_ADDRESSES['arctangent'] = 0x69ff0
 FUNCTION_ADDRESSES['pack_signed_integer'] = 0x69b23
 FUNCTION_ADDRESSES['pack_unsigned_integer'] = 0x69b28
 FUNCTION_ADDRESSES['compare_extended'] = 0x6973a
@@ -21160,6 +21162,14 @@ X87_D9_HANDLERS = {
     'x87_target_fsincos_': (0x68f14, 88),
 }
 for _public, (_address, _size) in X87_D9_HANDLERS.items():
+    LEAVES[_public] = (_address + 0x25600, _size)
+
+X87_STATE_HANDLERS = {
+    'x87_target_reset_emulator_': (0x69043, 38),
+    'x87_target_fpatan_': (0x693f5, 73),
+    'x87_target_fprem1_': (0x694a3, 42),
+}
+for _public, (_address, _size) in X87_STATE_HANDLERS.items():
     LEAVES[_public] = (_address + 0x25600, _size)
 
 CODE_OFFSETS.update({'_x87_positive_zero': 0x57a44, '_x87_status_high_bytes': 0x57aee})
@@ -23856,8 +23866,6 @@ for _symbol, _raw, _lo in (
 _X87_EXTRA_ADDRESSES = (
     (0x8d584, 'slot_address_ebx_'),
     (0x8d5c0, 'slot_address_ebx_'),
-    (0x8e9f5, 'slot_address_edx_'),
-    (0x8eaa3, 'slot_address_eax_'),
 )
 for _raw, _public in _X87_EXTRA_ADDRESSES:
     _symbol = f'x87_extra_address_{_raw:x}_'

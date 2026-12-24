@@ -58,6 +58,17 @@ gamecore.lib : startgrp.obj levrest.obj levsave.obj proxupd.obj sprseq.obj &
                blast.obj event.obj reclook.obj spawn.obj gamecore.lst
     $(AR) gamecore.lib /n /b @gamecore.lst
 
+# Pass the whole archive to WLINK. The entry point is the game's main.
+startup : startup.exe .SYMBOLIC
+
+ksqrt.obj : ksqrt.c
+# Keep the link-only callbacks distinct so a misdirected call is detectable.
+gchost.obj : gchost.c
+    $(CC) gchost.c /4r /s /od /bt=dos /fo=$@
+
+startup.exe : gamecore.lib ksqrt.obj gchost.obj startup.rsp
+    $(LD) @startup.rsp
+
 paths : paths.exe .SYMBOLIC
 
 # Keep each board entry intact without coalescing common instruction tails.

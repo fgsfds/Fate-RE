@@ -6,8 +6,8 @@ links seven consecutive functions from one archive member. The
 [palette target](#linked-palette-and-input) links 21 functions across four
 archive members with either of two runtimes. The [slope trial](#linked-slope-renderer)
 links the entire sloped-plane renderer with three source-built peers. The
-[gamecore library](#startup-and-gameplay-archive) packages the first
-fourteen complete game objects in demo order. The
+[startup target](#startup-and-gameplay-archive) links the first fourteen
+complete game objects in demo order using the game's own main. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
 [defaults target](#linked-board-and-sequence-initializers) links the board
 actor and object sequence initializers. The
@@ -503,8 +503,9 @@ The conventional build links the entire object.
 sprite processing, proximity and distance tests, the status panel, the
 counted effect, melee, blast, events, record lookups and template creation.
 It ends before the mouse-held sprite update, which still uses several
-compiler contexts. The result is a library. WLINK still needs providers
-for the rest of the program.
+compiler contexts. The result is an independently buildable WLIB archive.
+The `startup` target links that same archive with Build's `ksqrt`, a
+link-only host and Watcom's startup and libraries.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target gamecore
@@ -559,8 +560,54 @@ identical loose objects and permits only explained WLIB timestamp changes.
 Use matching-decomp 2.5.185 or newer for that comparison. For each
 compiler, two clean stages produced identical loose objects. Each pair
 of 20,992-byte libraries differed only in fourteen WLIB timestamps.
-Physical order alone does not establish how WLINK will select members.
-Keep this target separate from the production build.
+
+### Native startup link
+
+Use matching-decomp 2.5.203 or newer. Run the following in the repository
+root after preparing the pinned Watcom kit. Add `-Watcom100a work/historical-kit`
+to both build lines for the historical compiler and linker.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target startup
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target startup
+python experiments/conventional/check_gamecore.py $a $rekit --startup --repeat $b --reference work/reference.exe --controls work/exact
+python experiments/conventional/check_scope.py work/reference.exe
+```
+
+In [startup.rsp](startup.rsp), `file gamecore.lib` places every member in
+archive order. Both linkers emit the CODE trap first, followed by the
+fourteen objects at their demo addresses and then `ksqrt.obj`. WLINK
+resolves 102 relative fields and emits 274 native absolute LE sites
+in the 4,497-byte region. The separate Build control already counts
+`ksqrt` in the baseline. The verified range ends before that object.
+
+The 168 external names resolve to 144 distinct targets. The response's
+24 aliases reproduce all 18 groups of shared destinations in the demo.
+For example, melee distance and the direct square root call share
+`ksqrt_`, and both formatting helpers call Watcom's `sprintf_`. The
+verifier checks each target's LE object, the shared names, intra-archive
+calls and local melee pointers. It checks each placement against the map,
+including the separate host, and compares the executable digest and LE
+counts for each profile.
+
+| WCC386 / WLINK | Runtime members | EXE bytes | All LE records | SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| 10.5 / 10.5 | 98 | 42,900 | 596 | `48565d08b7b4d58efa7f71345680ca24c8f7d84b8738160d33c3e9470e77b705` |
+| 10.0a / 10.0 | 87 | 37,418 | 524 | `7ea148bb568eb2ce8a8407b96a96388a122f16b7ef42db8d7ab69ed88eaf239d` |
+
+Both profiles reproduced their own executable in two fresh stages.
+The blast object's `/fpi87` requests `lib386/noemu387.lib`. Both kits
+contain the same file pinned in [build.ps1](build.ps1). Omitting it
+produced WLINK warning 1008 with an otherwise identical 10.5 executable.
+The maps select `fchop` from MATH387R and all other runtime members from
+CLIB3R, including `cstrt386`. No emulation library member enters this trial.
+
+**Do not run this image.** [gchost.c](gchost.c) supplies provisional
+storage and 33 stand-in callbacks. With `/os`, both compilers folded all
+callbacks into a single return, causing unrelated names to alias.
+Compiling the host alone with `/od` preserved all 33 addresses. Neither
+the host nor the selected runtime receives source credit. Replacing the
+host with real providers and matching the complete layout remain open.
 
 ## Provenance and open work
 

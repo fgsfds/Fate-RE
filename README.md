@@ -16,16 +16,16 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.860%** of 414,639 CODE bytes.
-This includes 21,176 standalone bytes (5.107%, including tables and alignment)
-and 15,562 inline bytes (3.753%).
+**Known assembly remaining 8.848%** of 414,639 CODE bytes.
+This includes 21,088 standalone bytes (5.086%, including tables and alignment)
+and 15,598 inline bytes (3.762%).
 
-C generated **372,843 instruction bytes (89.920%)**.
+C generated **372,895 instruction bytes (89.932%)**.
 Compiler tables and alignment account for 5,058 more bytes.
 All CODE bytes are now accounted for.
 
-The default build uses **9,204 bytes (2.220%)** of precompiled CODE
-from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,965).
+The default build uses **9,116 bytes (2.199%)** of precompiled CODE
+from Watcom GRAPH.LIB (3,067), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,877).
 These bytes are included in the standalone total and receive no C credit.
 GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 
@@ -35,12 +35,12 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
 WMAKE built 162,639 distinct CODE bytes (39.224%).
-WLINK placed 157,174 of those bytes (37.906% of demo CODE)
-in isolated DOS/4G executables with native LE relocations. The remaining
-groups have only been built into WLIB archives.
+WLINK placed 161,671 of those bytes (38.991% of demo CODE)
+in isolated DOS/4G executables with native LE relocations.
+The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **9,983 of 22,549 unique LE relocation
-sites in demo CODE (44.272%)**. This measures the
+The linked ranges contain **10,257 of 22,549 unique LE relocation
+sites in demo CODE (45.488%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -57,8 +57,8 @@ count once per site. The 801 sites outside CODE are excluded.
 | Board path initializers | WLINK | 13,259 | 839 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Room and sprite renderer | WLINK | 48,957 | 2,933 |
+| Startup and gameplay | WLINK | 4,497 | 274 |
 | Color lookup | WLIB | 968 | — |
-| Startup and gameplay | WLIB | 4,497 | — |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -86,8 +86,8 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 37,510 assembly bytes (9.046%), including
-20,729 standalone (4.999%) and 16,781 inline (4.047%).
+The historical build has 37,458 assembly bytes (9.034%), including
+20,641 standalone (4.978%) and 16,817 inline (4.056%).
 The chart's source breakdown describes the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.

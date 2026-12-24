@@ -19,7 +19,7 @@ from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_O
                            AUTOMAP_REUSED_LEAVES,
                            CODE_OFFSETS, FUNCTION_ADDRESSES,
                            SPRITE_PATH_BOARDS, X87_POP_GROUPS, X87_D9_HANDLERS,
-                           X87_REGISTER_GROUPS, X87_EXTENDED_HANDLERS,
+                           X87_REGISTER_GROUPS, X87_EXTENDED_HANDLERS, X87_STATE_HANDLERS,
                            verify_leaf_relocations)
 from leaf_batch import production_binder
 
@@ -613,6 +613,7 @@ OBJECT_NAMES['extend_single_store_'] = 'expstr'
 OBJECT_NAMES.update(dict.fromkeys(('partial_remainder_extended_store_', 'trig_reduce_extended_store_', 'polynomial_in_place_extended_store_'), 'expstr'))
 OBJECT_NAMES.update(dict.fromkeys(X87_D9_HANDLERS, 'fpud9reg'))
 OBJECT_NAMES.update(dict.fromkeys(X87_EXTENDED_HANDLERS, 'fpuxfer'))
+OBJECT_NAMES.update(dict.fromkeys(X87_STATE_HANDLERS, 'fpurstat'))
 for _unit, (_, _handlers) in X87_REGISTER_GROUPS.items():
     OBJECT_NAMES.update({f'x87_target_{op}_': _unit for op, _ in _handlers})
 OBJECT_NAMES.update(dict.fromkeys((
@@ -4461,6 +4462,8 @@ def verify_compiler_groups(exe, directory, names=None):
         verify_x87_segments((directory / 'fpud9reg.obj').read_bytes(), X87_D9_HANDLERS, 'D9')
     if selected('fpuxfer'):
         verify_x87_segments((directory / 'fpuxfer.obj').read_bytes(), X87_EXTENDED_HANDLERS, 'transfer')
+    if selected('fpurstat'):
+        verify_x87_segments((directory / 'fpurstat.obj').read_bytes(), X87_STATE_HANDLERS, 'state')
     for name, (size, symbols) in GROUPS.items():
         if not selected(name):
             continue

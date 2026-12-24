@@ -1019,6 +1019,7 @@ runtime/fpu_dd_register fpuddreg /3r /s /bt=dos
 runtime/fpu_extended_transfer fpuxfer /3r /s /zm /bt=dos
 runtime/fpu_register_handlers fpuentr /3r /s /bt=dos
 runtime/fpu_d9_register fpud9reg /3r /s /zm /bt=dos
+runtime/fpu_register_state fpurstat /3r /s /zm /bt=dos
 runtime/fpu_add_mul_pop fpuamp /3r /s /bt=dos
 runtime/fpu_sub_div_pop fpusdp /3r /s /bt=dos
 runtime/fpu_status_store fpuwmem
