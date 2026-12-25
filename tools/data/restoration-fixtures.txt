@@ -49,6 +49,7 @@ check_neighbor_height {exe} {build}/neighz.obj | neighz
 check_sector_activation {exe} {build} | actsect actframe
 check_intersections {exe} {build}/hitmasks.obj | hitmasks
 check_wallfront {exe} {build}/walfrnt.obj | walfrnt
+check_video_unit {build} | videoun ceilspr transcol vesainit vesapage presregs walfrnt transwal loadart scrncap maskdraw fillpoly
 check_sector_portal {exe} {build}/sectport.obj | sectport
 check_bunchfront {exe} {build}/bfront.obj | bfront
 check_view_angle_table {exe} {build}/viewang.obj | viewang
@@ -61,7 +62,7 @@ check_transmaskwallscan {exe} {build}/transwal.obj | transwal
 check_initialize_video {exe} {build}/vidscan.obj | vidscan
 check_video_dos_buffer {exe} {build}/vesabios.obj | vesabios dpmifar
 check_map_video_memory {exe} {build}/vesabios.obj | vesabios
-check_vesa_init {exe} {build}/vesainit.obj {asm}/initialize_vesa_mode.bin | vesainit vesabios ceilspr
+check_vesa_init {exe} {build}/vesainit.obj {build}/videoun.obj | vesainit videoun vesabios ceilspr
 check_transcol {exe} {build}/transcol.obj {build}/presext.obj | transcol presext
 check_drawmasks {exe} {build} | drawproj transcol
 check_present_regions {exe} {build} | presregs vesapage transcol presext prowcopy pcpyprt ptimtick prolimit

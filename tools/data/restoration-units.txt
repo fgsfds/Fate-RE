@@ -986,6 +986,7 @@ runtime/fpu_single_arithmetic fpu1ar /3r /s /bt=dos
 runtime/fpu_word_integer_arithmetic fpuwrd /3r /s /bt=dos
 runtime/fpu_word_integer_compare fcomwrd /4r /s /or /bt=dos
 fate/initialize_vesa_mode vesainit
+engine/video_unit videoun
 runtime/graphics_line_setup gfxlpre /4r /s /or /os /bt=dos
 engine/slope_setup slpcfg /4r /s /or /bt=dos
 fate/actor_projectile actshot

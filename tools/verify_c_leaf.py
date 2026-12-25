@@ -755,8 +755,7 @@ LEAVES['prepwall_'] = (0x6cb1e, 919)
 LEAVES['transmaskwallscan_'] = (0x6f3d1, 440)
 LEAVES['completemirror_'] = (0x82f1e, 1192)
 LEAVES.update({'init_fpu_callbacks_': (0x89c00, 49), 'check_fpu_callbacks_': (0x89c31, 10)})
-LEAVES['wallfront_'] = (0x6a913, 5)
-LEAVES['wallfront_geometry_'] = (0x6a918, 527)
+LEAVES['wallfront_'] = (0x6a913, 532)
 LEAVES['cansee_'] = (0x76333, 482)
 LEAVES['draw_ega_text_'] = (0x7b42c, 690)
 LEAVES['draw_screen_text_'] = (0x7b6de, 519)
@@ -3843,7 +3842,14 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     expected_context = LEAF_CONTEXT_BYTES.get(public_name)
     if expected_context is not None and bytes(code) != expected_context:
         raise ValueError('Compiler private context bytes differ')
-    expected_digest = LEAF_CONTEXT_SHA256.get(public_name)
+    # A single pinned group replaces the isolated video contexts in the
+    # image. The original controls retain their own CODE and OMF checks.
+    video = None
+    if public_name in _video.PUBLICS and len(publics) > 3:
+        video = _video.checked_returns(segments[seg]['data'], publics,
+                                       parsed_record_digest(externals, flat_groups, fixups),
+                                       _video.layout(LEAVES))
+    expected_digest = LEAF_CONTEXT_SHA256.get(public_name) if video is None else None
     if expected_digest is not None and hashlib.sha256(code).hexdigest() != expected_digest:
         raise ValueError('Compiler private context digest differs')
     suffix = LEAF_CONTEXT_SUFFIXES.get(public_name, b'')
@@ -3855,7 +3861,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             and (code[:3] != bytes.fromhex('5689d6')
                  or code[5:7] != bytes.fromhex('89f2'))):
         raise ValueError('Unlinked ripple pixel copy differs')
-    if public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256:
+    if video is None and (public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256):
         expected_records = LEAF_CONTEXT_RECORDS.get(public_name)
         record_digest = LEAF_CONTEXT_RECORD_SHA256.get(public_name)
         if expected_records is not None:
@@ -4011,7 +4017,8 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             bindings[offset] = value
             if is_code_pointer:
                 generated_code_bindings[offset] = value
-    for site, spec in INTERNAL_LEAF_JUMPS.get(public_name, {}).items():
+    local_jumps = INTERNAL_LEAF_JUMPS if video is None else video
+    for site, spec in local_jumps.get(public_name, {}).items():
         # A third element records the immutable near-Jcc condition byte.
         # Only the displacement is rebound when compiler publics move apart.
         if len(spec) not in (2, 3) or (len(spec) == 3 and not 0x80 <= spec[2] <= 0x8f):
@@ -20954,8 +20961,9 @@ DATA_OFFSETS.update({
     '_framebuffer': 0x288116,
 })
 CODE_OFFSETS['initialize_vesa_mode_'] = 0x6930c
-LEAVES['initialize_vesa_mode_'] = (0x6930c, 0x42b)
-LEAF_CODE_SLICES['initialize_vesa_mode_'] = ('initialize_vesa_mode_', 0, 0x42b, 0x431)
+LEAVES['initialize_vesa_mode_'] = (0x6930c, 0x430)
+# The separate control has a six-byte local restore after its 1,067-byte prefix.
+LEAF_CODE_SLICES['split_initialize_vesa_mode_'] = ('initialize_vesa_mode_', 0, 0x42b, 0x431)
 LEAF_CONTEXT_SHA256['initialize_vesa_mode_'] = 'afb2462ca0309fda4b44a7a47eab257e28f2d81a874d4a7c425ba1f877d98d69'
 LEAF_CONTEXT_RECORD_SHA256['initialize_vesa_mode_'] = '21af0678eaff399c630cdf25cb7a7e944240fe50fb6b51a496100e4b24ddcd51'
 
@@ -24472,3 +24480,18 @@ for _raw, _public in PLANAR_CONSTANTS:
     _symbol = f'planar_constant_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 2)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 2, 3)
+
+
+# The split objects remain comparison controls. They supply no image bytes.
+import video_unit as _video
+for _name, _split in _video.SPLIT.items():
+    if _name == 'wallfront_geometry_':
+        _raw, _length = 0x6a918, 527
+    else:
+        _raw, _length = LEAVES[_name]
+        if _name == 'wallfront_':
+            _length = 5
+        elif _name == 'initialize_vesa_mode_':
+            _length = 0x42b
+    CONTROL_LEAVES[_split] = (_raw, _length)
+    LEAF_CODE_SLICES.setdefault(_split, (_name, 0, _length, _length))

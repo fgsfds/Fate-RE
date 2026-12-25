@@ -14,13 +14,56 @@ def fixture(second=4, size=8):
 
 
 class CompilerGroups(unittest.TestCase):
+    def test_combined_video_keeps_all_split_controls(self):
+        import video_unit as unit
+        from verify_c_leaf import CONTROL_LEAVES
+        self.assertEqual(GROUPS[unit.UNIT], (12541, unit.PUBLICS))
+        self.assertEqual(len(unit.layout(LEAVES)), 17)
+        self.assertEqual(sum(CONTROL_LEAVES[k][1] for k in unit.SPLIT.values()), 12536)
+        self.assertEqual(LEAVES['wallfront_'], (0x6a913, 532))
+        self.assertNotIn('wallfront_geometry_', LEAVES)
+        self.assertEqual(LEAVES['initialize_vesa_mode_'], (0x6930c, 1072))
+        for symbol in unit.PUBLICS:
+            self.assertEqual(OBJECT_NAMES[symbol], unit.UNIT)
+            self.assertNotIn(symbol, LEAF_CODE_SLICES)
+            isolated = unit.SPLIT[symbol]
+            self.assertNotEqual(OBJECT_NAMES[isolated], unit.UNIT)
+            self.assertEqual(CONTROL_LEAVES[isolated][0], LEAVES[symbol][0])
+        with self.assertRaisesRegex(ValueError, 'lengths'):
+            unit.layout(dict(LEAVES, wallfront_=(0x6a913, 5)))
+
+    def test_video_shared_branches_decode_only_complete_restore_entries(self):
+        from video_unit import decode_returns
+        # Three entry points, with the last two sharing a suffix.
+        symbols = ((1, 0, 'ceilspritescan_'), (1, 6, 'transmaskvline_'), (1, 13, 'caller_'))
+        data = bytearray.fromhex('5d5f5e595bc3 5d5f5e5a595bc3')
+        for i, target in enumerate([0]*5 + [6]*9 + [7]*2):
+            data.extend(b'\x0f\x84' if i == 0 else b'\xe9')
+            data.extend((target-len(data)-4).to_bytes(4, 'little', signed=True))
+        group = decode_returns(bytes(data), symbols)['caller_']
+        self.assertEqual(group[0], ('ceilspritescan_', 0, 0x84))
+        self.assertEqual(group[6], ('ceilspritescan_', 0))
+        self.assertEqual(group[26], ('transmaskvline_', 0))
+        self.assertEqual(group[71], ('transmaskvline_', 1))
+        for idx, value in ((0, 0x90), (6, 0x90), (15, data[15]+1), (15, data[15]+6)):
+            broken = bytearray(data)
+            broken[idx] = value
+            with self.assertRaises(ValueError):
+                decode_returns(bytes(broken), symbols)
+        with self.assertRaises(ValueError):
+            decode_returns(bytes(data[:-5]), symbols)
+
     def test_video_groups_preserve_the_complete_adjacent_procedures(self):
         for unit, origin, size in (('vesabios', 0x6901d, 751), ('vesapage', 0x6973c, 228)):
             extent, symbols = GROUPS[unit]
             self.assertEqual(extent, size)
             cursor = origin
             for symbol in symbols:
-                self.assertEqual(OBJECT_NAMES[symbol], unit)
+                if unit == 'vesapage':
+                    self.assertEqual(OBJECT_NAMES['split_' + symbol], unit)
+                    self.assertEqual(OBJECT_NAMES[symbol], 'videoun')
+                else:
+                    self.assertEqual(OBJECT_NAMES[symbol], unit)
                 self.assertEqual(LEAVES[symbol][0], cursor)
                 self.assertNotIn(symbol, LEAF_CODE_SLICES)
                 self.assertNotIn(symbol, INTERNAL_LEAF_JUMPS)

@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from struct import pack, pack_into, unpack
 
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from unicorn import UC_HOOK_CODE
+
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from check_start_hook import image
 from differential import Contract, Machine, Region
@@ -24,17 +27,21 @@ def address(name):
     return DATA + DATA_OFFSETS['_' + name]
 
 
-def bind(obj, entry=ENTRY, *, loaded=False, offsets=DATA_OFFSETS):
+def bind(obj, entry=ENTRY, *, loaded=False, offsets=DATA_OFFSETS, control=False):
     targets = {key: value + DATA for key, value in offsets.items()} if loaded else offsets
-    return bind_leaf_details(obj, NAME, targets, address=entry, functions=FUNCTION_ADDRESSES)
+    return bind_leaf_details(obj, 'split_' + NAME if control else NAME,
+                             targets, address=entry, functions=FUNCTION_ADDRESSES)
 
 
-def verify(executable, obj, jump, pointers, offsets=DATA_OFFSETS):
-    code, refs = bind(obj, offsets=offsets)
+def verify(executable, obj, group, pointers, offsets=DATA_OFFSETS):
+    control, sites = bind(obj, offsets=offsets, control=True)
+    code, refs = bind(group, offsets=offsets)
     verify_leaf_relocations(code, refs, pointers, ENTRY)
     raw = ENTRY + 0x25600
-    if len(refs) != 59 or len(code) != LENGTH or code + jump != executable[raw:raw + LENGTH + 5]:
+    if (len(refs) != 59 or len(code) != LENGTH + 5 or code != executable[raw:raw + LENGTH + 5]
+            or sites != refs or code[:LENGTH] != control):
         raise ValueError('VESA mode code, shared jump or LE count differs')
+    jump = code[LENGTH:]
     if jump[:1] != b'\xe9' or ENTRY + LENGTH + 5 + unpack('<i', jump[1:])[0] != RETURN:
         raise ValueError('Unexpected VESA return target')
     # Both former C spans must still be present, including the old inline
@@ -43,7 +50,10 @@ def verify(executable, obj, jump, pointers, offsets=DATA_OFFSETS):
         if code[start:start + size] != executable[raw + start:raw + start + size]:
             raise ValueError('VESA predecessor bytes changed')
     private = parsed_leaf_object(obj)[0][1]['data'][LENGTH:]
-    if len(private) != 6 or private != executable[RETURN + 0x25600:RETURN + 0x25606]:
+    scanner, _ = bind_leaf_details(group, 'ceilspritescan_', DATA_OFFSETS,
+                                  address=FUNCTION_ADDRESSES['ceilspritescan_'], functions=FUNCTION_ADDRESSES)
+    if (len(private) != 6 or private != scanner[-6:] or
+            private != executable[RETURN + 0x25600:RETURN + 0x25606]):
         raise ValueError('Private and shared register restores differ')
     return private
 
@@ -60,7 +70,7 @@ class Mode:
     failure: str = ''
 
 
-def exercise(loaded, entry, body, case):
+def exercise(loaded, entry, body, case, visited):
     # Use a low stack so the runtime div routine can save and reload ES
     # under Unicorn's default segment descriptors.
     contract = Contract(entry, STOP, STACK, cleanup=4, stack_scratch=384,
@@ -75,6 +85,8 @@ def exercise(loaded, entry, body, case):
         ('use_software_framebuffer', 4))]
     machine = Machine(contract, body, regions)
     machine.add_code(RETURN, loaded[RETURN:RETURN + 6])
+    machine.cpu.hook_add(UC_HOOK_CODE, lambda cpu, pc, size, _: visited.add(pc - entry),
+                         begin=entry, end=entry+len(body)-1)
     for name in ('strncpy_', 'strncmp_', 'query_vesa_mode_', 'div_'):
         raw, size = LEAVES[name]
         pos = raw - 0x25600
@@ -203,25 +215,33 @@ def exercise(loaded, entry, body, case):
     return result
 
 
-def check(executable, obj, jump):
+def check(executable, obj, group):
     pointers = read_le_fixups(executable)['pointers']
-    private = verify(executable, obj, jump, pointers)
+    private = verify(executable, obj, group, pointers)
     loaded = image(executable)
     relocated = 0x340000
     placements = [(ENTRY, loaded[ENTRY:ENTRY + LENGTH + 5]),
-                  (ENTRY, bind(obj, loaded=True)[0] + jump),
-                  (relocated, bind(obj, relocated, loaded=True)[0] + private)]
+                  (ENTRY, bind(group, loaded=True)[0]),
+                  (relocated, bind(group, relocated, loaded=True)[0]),
+                  (relocated, bind(obj, relocated, loaded=True, control=True)[0] + private)]
+    visited = [set() for _ in placements]
     cases = [Mode(failure=reason) for reason in ('status', 'signature', 'empty', 'missing')]
-    cases.extend(Mode(bank=n, cached=n < 8) for n in (64, 32, 16, 8, 4, 2, 1, 3))
+    # Cover each default edge of Watcom's binary search as well as all
+    # seven supported granularities. Invalid sizes leave bank_shift alone.
+    cases.extend(Mode(bank=n, cached=n < 8) for n in (64, 32, 16, 8, 4, 2, 1, 0, 3, 12, 48))
     cases.extend(Mode(320, 200, pages=n, interface=False) for n in (1, 2))
     cases.extend(Mode(pages=n, linear=True, cached=n == 1) for n in (1, 2, 63, 64, 65, 256))
     for case in cases:
-        original, compiled, moved = (exercise(loaded, *p, case) for p in placements)
-        assert original == compiled == moved, case
+        results = [exercise(loaded, *p, case, seen) for p, seen in zip(placements, visited)]
+        assert all(r == results[0] for r in results), case
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    for (_, body), seen in zip(placements, visited):
+        expected = {i.address for i in decoder.disasm(body, 0)}
+        assert seen == expected, (sorted(expected - seen), sorted(seen - expected))
 
-    def reject(candidate, tail=jump, offsets=DATA_OFFSETS):
+    def reject(candidate, video=group, offsets=DATA_OFFSETS):
         try:
-            verify(executable, candidate, tail, pointers, offsets)
+            verify(executable, candidate, video, pointers, offsets)
         except ValueError:
             return
         raise AssertionError('Accepted a VBE context, target or return mutation')
@@ -230,16 +250,20 @@ def check(executable, obj, jump):
     for offset in (0, 0xb2, 0x387, LENGTH - 1, LENGTH + 5):
         reject(mutate_code(obj, offset, code[offset] ^ 1))
     reject(mutate_external(obj, b'query_vesa_mode_', b'query_vesa_modX_'))
-    reject(obj, jump[:1] + bytes(4))
+    code, publics, *_ = parsed_leaf_object(group)
+    start = next(off for seg, off, name in publics if seg == 1 and name == NAME)
+    for offset in (start, start + LENGTH, start + LENGTH + 1, RETURN - FUNCTION_ADDRESSES['ceilspritescan_']):
+        reject(obj, mutate_code(group, offset, code[1]['data'][offset] ^ 1))
+    reject(obj, mutate_external(group, b'query_vesa_mode_', b'query_vesa_modX_'))
     reject(obj, offsets=dict(DATA_OFFSETS, _vesa_mode_list=DATA_OFFSETS['_vesa_mode_list'] + 2))
-    print(f'PASS: {LENGTH} VESA bytes, 59 LE targets, shared jump, '
-          f'{len(cases)} cases in {len(placements)} placements, 8 negatives')
+    print(f'PASS: {LENGTH + 5} VESA bytes, 59 LE targets, {len(visited[0])} instructions, '
+          f'{len(cases)} cases in {len(placements)} placements, 12 negatives')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('jump', type=Path)
+    parser.add_argument('group', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes(), args.jump.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes(), args.group.read_bytes())

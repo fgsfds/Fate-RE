@@ -88,7 +88,16 @@ def check_banked_copies(code, copies):
         raise ValueError('Unexpected shared banked copy')
 
 
-def witness(header, vesa):
+def engine_pragma(source, name):
+    definitions = re.findall(r'^#pragma aux ' + re.escape(name) + r' =\\\n(?:[^\n]+\\\n)+', source, re.M)
+    if len(definitions) != 1:
+        raise ValueError('Expected one engine pragma for ' + name)
+    if name == 'getclipmask' and definitions[0].count('"adc eax, eax"') != 3:
+        raise ValueError('Expected one four-way clip mask')
+    return definitions[0].rstrip('\\\n')
+
+
+def witness(header, vesa, engine):
     from mark_watcom_aux import instrument
     # The first copy is the earlier arithmetic ABI and pre-March byte copy.
     source = header.decode('ascii').replace('\r', '')
@@ -97,18 +106,21 @@ def witness(header, vesa):
         name = m[1]
         if re.fullmatch(r'([dt]?mulscale|divscale)\d*|scale|clearbufbyte|copybufbyte|copybufreverse|'
                         r'chainblit|redblueblit|limitrate|qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
-                        r'drawpixel16|fillscreen16|swap(char2?|short|long)|readmousexy', name):
+                        r'drawpixel16|fillscreen16|swap(char2?|short|long)|setupmouse|readmousexy|readmousebstatus', name):
             declarations.setdefault(name, m.group().rstrip('\\'))
     declarations.update(vesa_pragmas(vesa))
+    for name in ('getclipmask', 'getkensmessagecrc'):
+        declarations[name] = engine_pragma(engine, name)
     fragments = []
     for name, pragma in declarations.items():
         parameters = re.search(r'parm (?:nomemory )?((?:\[\w+\])+)', pragma)
-        if not parameters and name not in ('limitrate', 'restoresegs', 'qlimitrate'):
+        if not parameters and name not in ('limitrate', 'restoresegs', 'qlimitrate', 'setupmouse'):
             raise ValueError('Check parameters for ' + name)
         n = parameters[1].count('[') if parameters else 0
         args = [f'a{i}' for i in range(n)]
         params = ', '.join('long ' + a for a in args) or 'void'
-        returns = name.startswith(('scale', 'mul', 'dmul', 'tmul', 'div', 'klabs', 'ksgn'))
+        returns = name.startswith(('scale', 'mul', 'dmul', 'tmul', 'div', 'klabs', 'ksgn',
+                                   'getclipmask', 'getkensmessagecrc', 'setupmouse'))
         kind, op = ('long', 'return ') if returns else ('void', '')
         fragments.append(f'extern {kind} {name}({params});\n{pragma};\n'
                          f'{kind} witness_{name}({params}) {{ {op}{name}({", ".join(args)}); }}\n')
@@ -159,8 +171,8 @@ def compile_pair(normal, marked, *, headers=()):
     return blobs
 
 
-def compile_helpers(header, vesa):
-    normal, marked, names = witness(header, vesa)
+def compile_helpers(header, vesa, source):
+    normal, marked, names = witness(header, vesa, source)
     return compiled_helpers(*compile_pair(normal, marked), names)
 
 
@@ -203,7 +215,7 @@ def early_scan(source, name):
 
 
 # Single-definition functions with alternative drawing paths in ENGINE.C.
-EARLY_DRAW = ('drawsprite', 'drawalls', 'drawmapview', 'wallscan', 'maskwallscan',
+EARLY_DRAW = ('dorotatesprite', 'setview', 'drawsprite', 'drawalls', 'drawmapview', 'wallscan', 'maskwallscan',
               'alignceilslope', 'alignflorslope', 'draw2dgrid', 'preparemirror',
               'completemirror', 'nextpage', 'scansector', 'drawmasks', 'drawrooms', 'hitscan')
 DRAW_CUTOFFS = ('19960320', '19960427', '19960820', '19961006', '19961112',
@@ -247,6 +259,17 @@ def early_paths(body, name, cutoffs):
 
 def early_public(source, name):
     """Recover only the matching part of a later merged, split or duplicated public."""
+    if name == 'setgamemode':
+        # The 1995 entry has no parameters and returns no mode number.
+        signature = 'setgamemode(char davidoption, long daxdim, long daydim)'
+        if source.count('\n' + signature + '\n') != 1:
+            raise ValueError('Unexpected video mode entry')
+        pos = source.index('\n' + signature + '\n')
+        start = source.rindex('#if (LIBVER_BUILDREV >= 19961006L)', 0, pos)
+        body = early_paths(source[start:source.index('\n}', pos)+2], name, DRAW_CUTOFFS + ('19960301',))
+        if not body.startswith('setgamemode()\n{') or 'return(0);' in body:
+            raise ValueError('Unexpected early video mode path')
+        return body
     if name == 'getcliplines':
         # The following collision response loop belongs to clipmove. In
         # particular its klabs call cannot qualify a hit in getcliplines.
@@ -256,6 +279,15 @@ def early_public(source, name):
             raise ValueError('Unexpected clip line loop')
         body = body[body.index('clipnum = 0;'):body.index(stop) + len(stop)]
         return early_paths(body, name, DRAW_CUTOFFS)
+    if name == 'makeradarang':
+        # Only the radar angle loop in the later combined aspect routine.
+        start = 'if ((xdimen != oxdimen) || (viewingrange != oviewingrange))'
+        stop = 'radarang2[i] = (short)(((long)radarang[k]+j)>>6);'
+        if (source.count(start) != 1 or source.count(stop) != 1 or
+                'xinc = mulscale32(viewingrange*320,xdimenrecip);' not in
+                source[source.index(start):source.index(stop)]):
+            raise ValueError('Unexpected angle table loop')
+        return source[source.index(start):source.index(stop) + len(stop)]
     if name == 'setaspect':
         # dosetaspect was split out in April 1996. Stop before the next
         # calculation, which still had its own makeradarang public here.
@@ -278,7 +310,7 @@ def engine_calls(source, name):
         source = early_paths(definition(source, name), name, DRAW_CUTOFFS)
         if name == 'drawrooms' and source.count('i = mulscale16(xdimenscale,viewingrangerecip);') != 1:
             raise ValueError('Unexpected visibility scaling')
-    elif name in ('getcliplines', 'setaspect', 'transmaskvline', 'transmaskvline2'):
+    elif name in ('setgamemode', 'getcliplines', 'makeradarang', 'setaspect', 'transmaskvline', 'transmaskvline2'):
         return Counter(body_calls(early_public(source, name)))
     return calls(source, name)
 
@@ -397,9 +429,10 @@ def relocated_sites(source, engine, obj, rekit):
     return table
 
 
-# The two short arithmetic forms also need an exact measured pragma,
+# Short arithmetic forms also need an exact measured pragma,
 # matching source call count and full instruction boundaries in ENGINE.OBJ.
 SHORT = {
+    'divscale32': (4, 'f1330879d7bf1fd9b41b287d56b23f7126725fe4ec912033773da6ce4e8807cd'),
     'scale': (4, '591c84725ffbd3f4570bd6cff56431aa19e152b88f8da24a6bcc6163cc2a516e'),
     'mulscale': (5, '2bd44f131831e5cc5e37ed9429f1a2847d066f074e5bccef57a1b449219aee2d'),
 }
@@ -553,6 +586,51 @@ def mode_x_sites(source, header, engine):
     return table
 
 
+# For these revision differences check all three views together. Counts in
+# the later ENGINE.C and the recovered caller precede offsets relative to
+# the original public. Some paths converge on one expansion in the object.
+DRAW_SITES = {
+    'drawalls': ('wall_bunch', {
+        'mulscale16': (8, 2, (0x159, 0x794)),
+        'copybufbyte': (4, 4, (0x15e0, 0x1b81)),
+    }),
+    'drawsprite': ('world_sprite', {
+        'mulscale16': (18, 8, (0x1ce, 0x2b8, 0xb0b, 0xb1d, 0xb3b, 0xb4f, 0x24cf, 0x25c5)),
+        'mulscale8': (2, 2, (0x4da,)),
+        'divscale32': (1, 1, (0x3b3,)),
+    }),
+    'dorotatesprite': ('rotated_sprite', {
+        'scale': (3, 3, (0x14c, 0x15e)),
+        'mulscale16': (9, 8, (0x185, 0x195, 0x1f6, 0x20d, 0x4a6, 0x4d0, 0x660, 0x677)),
+        'divscale32': (1, 1, (0x605,)),
+    }),
+    'drawmapview': ('drawmapview', {
+        'getclipmask': (5, 5, (0x271, 0xd8c, 0xe52, 0xf20, 0xfa1)),
+    }),
+    'makeradarang': ('rebuild_view_angle_table', {'mulscale16': (1, 2, (0x14, 0x52))}),
+    'setview': ('setview', {'divscale16': (2, 1, (0xaf,)), 'divscale32': (2, 1, (0x6a,))}),
+    'setaspect': ('setview', {'divscale32': (2, 1, (0x1c,))}),
+}
+
+
+def check_draw_sites(publics, counts, sites):
+    starts = {name.removesuffix('_'): off for seg, off, name in publics if seg == 1}
+    reviewed = set()
+    for symbol, (file, groups) in DRAW_SITES.items():
+        text = (ROOT / 'src/engine' / (file + '.c')).read_text(encoding='ascii')
+        if symbol == 'dorotatesprite':
+            # Skip the multiline prototype before the page queue.
+            text = text[text.index('void rotatesprite('):]
+        restored = calls(text, file if symbol == 'makeradarang' else symbol)
+        for name, (early, current, positions) in groups.items():
+            alias = 'wall_copybufbyte' if (symbol, name) == ('drawalls', 'copybufbyte') else name
+            if (counts.get(symbol, {}).get(name) != early or restored[alias] != current or
+                    symbol not in starts or sites.get((symbol, name)) != [starts[symbol]+i for i in positions]):
+                raise ValueError(f'Unverified {name} layout in {symbol}')
+            reviewed.add((symbol, name))
+    return reviewed
+
+
 def generate(directory, obj, rekit=None):
     from verify_c_leaf import parsed_leaf_object
     source = checked(directory / 'ENGINE.C', SOURCE).decode('cp437').replace('\r', '')
@@ -563,8 +641,8 @@ def generate(directory, obj, rekit=None):
     code = segments[1]['data']
     if len(code) != SIZE:
         raise ValueError('Wrong engine CODE extent')
-    helpers = compile_helpers(header, vesa)
-    if len(helpers) != 154 or len(set(helpers.values())) != len(helpers):
+    helpers = compile_helpers(header, vesa, source)
+    if len(helpers) != 158 or len(set(helpers.values())) != len(helpers):
         raise ValueError('Ambiguous or incomplete helper set')
     for name, expected in SHORT.items():
         body = helpers[name]
@@ -577,9 +655,11 @@ def generate(directory, obj, rekit=None):
     for symbol, _ in sites:
         if symbol not in counts:
             counts[symbol] = engine_calls(source, symbol)
+    reviewed = check_draw_sites(publics, counts, sites)
     for (symbol, name), offsets in sorted(sites.items()):
         count = counts[symbol][name]
-        if count != len(offsets) and REVIEWED_COUNTS.get((name, symbol)) != (count, len(offsets)):
+        if ((symbol, name) not in reviewed and count != len(offsets) and
+                REVIEWED_COUNTS.get((name, symbol)) != (count, len(offsets))):
             continue
         body = helpers[name]
         entry = table.setdefault(name, dict(bytes=len(body), sha256=digest(body), sites={}))
@@ -691,6 +771,13 @@ def motion_evidence(rows, image, ledger):
 # These offsets are evidence in the verified image, never linker inputs.
 # Require one whole object sequence, including the profile-specific frame.
 GAME_GROUPS = (
+    ('sprite_interaction', 'interact_with_sector_sprites',
+     (0x4eb01, 0x4eb17, 0x4eb55), ('klabs',) * 3, (('pickup.obj',) * 3,)),
+    ('find_spawn_position', 'find_spawn_position', (0x53c22,), (SINGLE,), (('spawnpos.obj',),)),
+    ('initialize_ripple_tables', 'initialize_ripple_tables', (0x5412e,), ('klabs',), (('ripinit.obj',),)),
+    ('interpolation_draw', 'dointerpolations', (0x59be5,), (SINGLE,), (('intdraw.obj',),)),
+    ('init_crush_bank', 'init_crush_bank', (0x65563,), ('klabs',), (('crushini.obj',),)),
+    ('update_level_effects', 'update_level_effects', (0x65d0c,), ('klabs',), (('crushupd.obj',),)),
     ('moving_sprite_physics', 'update_moving_sprite_physics',
      (0x39013, 0x3904d, 0x39073), ('mulscale13', 'dmulscale14', 'dmulscale14'),
      (('mpkick.obj',) * 3,)),
@@ -710,6 +797,10 @@ GAME_GROUPS = (
 def game_calls(text, function, helpers):
     """Check the restored calls without assuming the game's historical source."""
     order = call_order(text, function)
+    if function == 'update_level_effects':
+        if order.count('absolute_delta') != 1:
+            return ()
+        order = ['klabs' if k == 'absolute_delta' else k for k in order]
     if function == 'update_sprite_view':
         # INTERPOLATE expands once for each coordinate.
         macro = re.findall(r'^#define INTERPOLATE\(field, reg\) (.*)$', text.replace('\\\n', ' '), re.M)

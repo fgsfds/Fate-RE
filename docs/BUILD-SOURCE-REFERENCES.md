@@ -71,13 +71,15 @@ python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.O
 
 The [audit](../tools/build_inline_evidence.py) verifies all four inputs and
 compiles ordinary and marked probes with Watcom 10.5. The first pass
-tests 152 definitions from `PRAGMAS.H` and two from `VES2.H`. It rejects
+tests 154 definitions from `PRAGMAS.H`, two from `VES2.H` and the
+clip mask and message check from `ENGINE.C`. It rejects
 relocated operands and public boundary crossings and checks longer
 sequences first. The
 27-byte VGA fill starts with the same instructions as setting the color.
 Only the full fill is counted there. The usual minimum is six bytes.
-The four-byte `scale` and five-byte `mulscale` also require their pinned
-length and SHA-256, an exact call count and instruction boundaries. The
+The four-byte `scale` and `divscale32` and five-byte `mulscale` also
+require their pinned length and SHA-256, checked source counts and
+instruction boundaries. The
 audit disassembles each owning public from its start to check both ends
 of every accepted expansion, including those with relocations.
 
@@ -92,7 +94,7 @@ Without `--rekit` it skips the four relocated helpers and the overlapping
 Each expansion needs a named call in the historical source function.
 For `ceilscan`, `florscan` and `grouscan` the audit selects the early
 short-sector declarations and their pre-March 1996 paths. It rejects
-unreviewed revision guards. Fifteen other drawing functions use the
+unreviewed revision guards. Seventeen other drawing functions use the
 same checks on nested alternatives. These select the six `mulscale14`
 calls in the [earlier grid](../src/engine/draw2dgrid.c), both mirror
 copies and the single red and blue path in `nextpage`. Six count
@@ -112,7 +114,32 @@ calls each produce one instruction. These 120 sites cover 212 bytes.
 Searching for one- or two-byte patterns in arbitrary code cannot establish
 this provenance.
 
-There are 841 expansions of 77 helpers covering 10,031 bytes.
+There are 880 expansions of 82 helpers covering 10,399 bytes.
+
+The `DRAW_SITES` checks compare three things for each disputed group.
+They count calls on the selected revision path and in the restored
+caller, then verify every expansion relative to the original public.
+The wall and sprite renderers predate six and ten extra view-range
+products respectively. Watcom shares the two alternatives for each
+wall copy and the initial sprite texture coordinate. The earlier
+rotation code shares the vertical center calculation across both
+width choices. Its two horizontal scale expressions share one site.
+
+The earlier `makeradarang` scales 320 by the width reciprocal before
+interpolating the angle. The later combined aspect routine uses
+`mulscale32` for the first operation. In the original, `setview`
+precedes the extra stereo divisions and `setaspect` computes one
+reciprocal with `divscale32`. The audit requires the old mode signature,
+both complete 19-byte message checks and the original mouse reset and
+button query. Only the first six bytes of the 11-byte reset are inline
+in the restored function.
+
+Each of the five 24-byte `getclipmask` expansions in `drawmapview`
+contains three carry additions. The bundled C expressions generate
+the surrounding instructions. Only those 30 carry bytes count as
+inline in that profile. Across all new engine and Fate sites, these
+checks identify 317 bundled and 411 historical inline bytes without
+changing the compiler or assembly totals.
 
 The [VESA presenter](../src/engine/present_regions.c) expands five clipped
 span copies and issues four direct copies. The early `setvisualpage` in
@@ -152,12 +179,14 @@ requires eight absolute OMF references into six instruction boundaries of
 `initengine` before it excludes that switch table from disassembly.
 The Mode X witness stages the shared `vgaport.h` alongside the restored C.
 
-In Fate code, the audit also checks 22 complete tagged calls against the
+In Fate code, the audit also checks 30 complete tagged calls against the
 same historical helper signatures. The playback camera and selection use
 55 bytes, the save preview and wall reflection each use 36, and the three
-sprite coordinates and two absolute values use 30. Each sequence must
-match its restored source, object order, marker sites and all 157 bytes
-across the four groups. These identify the Build helpers only. They
+sprite coordinates and two absolute values use 30. Sprite interaction,
+ripple setup and the two crusher paths add six absolute values. Spawn
+selection and interpolation add one fixed-point product each. Each
+sequence must match its restored source, object order, marker sites
+and all 205 bytes across the ten groups. These identify the Build helpers only. They
 establish neither the original game source nor any new compiler credit.
 
 Nine 55-byte `krecipasm` expansions contain the x87 conversion and

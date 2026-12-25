@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1037,
-  "unique_code_bytes": 20449,
+  "routines": 1036,
+  "unique_code_bytes": 20444,
   "le_pointers": 431,
   "non_routine_code_spans": [
     {
@@ -1042,18 +1042,6 @@
   "final_linked_placement_verified": false,
   "c_inventory_used_only_for_overlap_check": true,
   "spans": [
-    {
-      "symbol": "initialize_vesa_mode_return",
-      "source": "src/fate/initialize_vesa_mode.asm",
-      "binary": "initialize_vesa_mode.bin",
-      "sha256": "41706b860bb0da18672c1e7459b59bda6365218d06a7ce8f6b94e65cf8c13096",
-      "bytes": 5,
-      "raw_offset": "0x69737",
-      "loaded_address": "0x44137",
-      "public_entry": "0x44137",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
     {
       "symbol": "initialize_environment",
       "source": "src/runtime/environment_init.asm",

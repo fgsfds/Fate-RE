@@ -120,6 +120,68 @@ void drawsprite(void)
             with self.assertRaises(ValueError):
                 helpers.engine_calls(bad, 'drawsprite')
 
+    def test_engine_helpers_need_one_complete_pragma(self):
+        probe = '#pragma aux getclipmask =\\\n' + '    "adc eax, eax",\\\n' * 3
+        self.assertEqual(helpers.engine_pragma(probe, 'getclipmask'), probe.rstrip('\\\n'))
+        for bad in ('', probe * 2, probe.replace('adc', 'add', 1)):
+            with self.assertRaises(ValueError):
+                helpers.engine_pragma(bad, 'getclipmask')
+
+    def test_early_mode_and_angle_split(self):
+        source = """#if (LIBVER_BUILDREV >= 19961006L)
+setgamemode(char davidoption, long daxdim, long daydim)
+#else
+setgamemode()
+#endif
+{
+#if (LIBVER_BUILDREV < 19960301L)
+    return;
+#else
+    return(0);
+#endif
+    getkensmessagecrc();
+}
+"""
+        self.assertEqual(helpers.engine_calls(source, 'setgamemode')['getkensmessagecrc'], 1)
+        with self.assertRaises(ValueError):
+            helpers.engine_calls(source.replace('19960301', '19960401'), 'setgamemode')
+        angle = """mulscale16();
+if ((xdimen != oxdimen) || (viewingrange != oviewingrange))
+{
+    xinc = mulscale32(viewingrange*320,xdimenrecip);
+    mulscale16();
+    radarang2[i] = (short)(((long)radarang[k]+j)>>6);
+}
+mulscale16();
+"""
+        self.assertEqual(helpers.engine_calls(angle, 'makeradarang')['mulscale16'], 1)
+        with self.assertRaises(ValueError):
+            helpers.engine_calls(angle.replace('320', '640'), 'makeradarang')
+
+    def test_revision_witnesses_require_both_sources_and_every_public_offset(self):
+        groups = helpers.DRAW_SITES
+        publics = [(1, 0x4000*i, sym + '_') for i, sym in enumerate(groups)]
+        counts, sites = {}, {}
+        for _, start, name in publics:
+            sym = name[:-1]
+            counts[sym] = {}
+            for key, (early, _, offsets) in groups[sym][1].items():
+                counts[sym][key] = early
+                sites[sym, key] = [start+i for i in offsets]
+        verify = helpers.check_draw_sites
+        self.assertEqual(verify(publics, counts, sites), set(sites))
+        pair = ('dorotatesprite', 'scale')
+        for seq in ([], sites[pair][1:], sites[pair][::-1], [v+1 for v in sites[pair]]):
+            with self.assertRaisesRegex(ValueError, 'layout'):
+                verify(publics, counts, {**sites, pair: seq})
+        with self.assertRaisesRegex(ValueError, 'layout'):
+            verify(publics[1:], counts, sites)
+        with patch.object(helpers, 'calls', return_value=Counter()), self.assertRaisesRegex(ValueError, 'layout'):
+            verify(publics, counts, sites)
+        counts['drawsprite']['mulscale16'] -= 1
+        with self.assertRaisesRegex(ValueError, 'layout'):
+            verify(publics, counts, sites)
+
     def test_short_arithmetic_needs_the_exact_witness_and_instruction_edges(self):
         scale = bytes.fromhex('f7ebf7f9')
         pair = [(1, 0, 'proc_')]
@@ -353,8 +415,8 @@ void clipmove(void)
 
     def test_game_helpers_require_the_entire_group_for_one_profile(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
-        image = bytearray(0x60000)
-        self.assertEqual(sum(len(g[2]) for g in helpers.GAME_GROUPS), 22)
+        image = bytearray(0x66000)
+        self.assertEqual(sum(len(g[2]) for g in helpers.GAME_GROUPS), 30)
         total = 0
         for unit, function, offsets, names, profiles in helpers.GAME_GROUPS:
             raw = []
@@ -386,7 +448,7 @@ void clipmove(void)
                 self.assertEqual(tuple(r['historical_helper'] for r in group), names)
                 self.assertTrue(all(r['historical_function'] == function and
                                     next_step(r) == 'preserve original assembly' for r in group))
-        self.assertEqual(total, 157)
+        self.assertEqual(total, 205)
 
     def test_editor_helpers_require_complete_implementations(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
@@ -404,14 +466,21 @@ void clipmove(void)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (77, 841, 10031))
-        for name, total in [('scale', 74), ('mulscale', 12), ('koutpw', 92), ('koutp', 15), ('kinp', 13)]:
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (82, 880, 10399))
+        for name, total in [('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 92), ('koutp', 15), ('kinp', 13)]:
             row = doc['helpers'][name]
             self.assertEqual(sum(map(len, row['sites'].values())), total)
             if name in helpers.SHORT:
                 self.assertEqual((row['bytes'], row['sha256']), helpers.SHORT[name])
             else:
                 self.assertEqual(list(row['sites']), ['setxmode'])
+        for name, size, counts in (
+                ('getclipmask', 24, {'drawmapview': 5}),
+                ('getkensmessagecrc', 19, {'drawrooms': 1, 'setgamemode': 1}),
+                ('setupmouse', 11, {'initmouse': 1}),
+                ('readmousebstatus', 9, {'getmousevalues': 1})):
+            entry = doc['helpers'][name]
+            self.assertEqual((entry['bytes'], {s: len(g) for s, g in entry['sites'].items()}), (size, counts))
         counts = {k: len(v) for k, v in doc['helpers']['krecipasm']['sites'].items()}
         self.assertEqual(counts, {'grouscan': 5, 'drawsprite': 3, 'krecip': 1})
         for name, size, count in (('setgotpic', 44, 10), ('nsqrtasm', 66, 8),

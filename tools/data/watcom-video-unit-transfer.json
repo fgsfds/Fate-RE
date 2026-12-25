@@ -1,0 +1,628 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "62949e9af3b892cb25b8680289f550624991087d22cfb855f00d4d0c332e32f4",
+  "source_headers": {
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bufbyte.h": "c78a118daee606803d8d041e6680d80d8774908a47d7ff64d1dfc8f735aea0ea",
+    "src/engine/ceilhl.c": "d6426195e9dffbe5036f4c7cba795a42da75431cdf57ca9df52f184922da8727",
+    "src/engine/ceilscan.c": "234610e79832b8ca5469bd0740da303784f1a814e6fceb7e3c1f692df8edd6a9",
+    "src/engine/ceilspr.c": "4e44c55f6af9623c206d7fe884ec5f7f076b231a3655fa579942df3d49d6056b",
+    "src/engine/drawmaskwall.c": "488196e5a54b8219b8ea3a92dc6ce2e966243e46417b57daac995f9c198d731d",
+    "src/engine/fillpolygon.c": "d06403f0275f6cfcfeae3362fee9e318dbd3ece14898eaeea2db98cc5c733153",
+    "src/engine/load_art_files.c": "c017ac3895215377a87444f82c3fe7a885ad048d4f6ffc458c4c5223e90cbd45",
+    "src/engine/present_regions.c": "7b447e1adddbcb7f367860a83068ca81f433ce394af5cf9ece15cf14d6afe5f7",
+    "src/engine/scale4.h": "758cf338d25c83eb6763efc30538ea5141c51eba1fb59995f8b5a15dfddcf03b",
+    "src/engine/screencapture.c": "747e6fdde264f40b2598146cf6a73747fd45dc4e3c679e254e9fa9b6debd1bf6",
+    "src/engine/transcol.c": "95489a9c5d6b5faaf0f85dd0a55682b2f71d6e453f4d6d9fb1a103821994430c",
+    "src/engine/transmaskwallscan.c": "3109fc48c7b778cb395561b296869c5aeae72fbd53907cbb0c9bf26c91d7e691",
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd",
+    "src/engine/wallfront.c": "cfe9499df2dbe60ef7985d5c1f6e642795dde6a7dcce82b6c440a0415217b8b2",
+    "src/fate/dpmiregs.h": "82464e589abf116cc8e2f3933e91e9414f9a3c72f029c4fafad196fea147d7cc",
+    "src/fate/initialize_vesa_mode.c": "c3a57891d3295f54dee2540129dcc8370991d98f9ace29c8117113da7b4d426b",
+    "src/fate/select_vesa_draw_page.c": "18073cebc6ac2bb0ec9e0308e6dbff1982f751b0c2bed52b0338e10de9d60d9b",
+    "src/fate/vesa.h": "662b8a7b9172ee9cbc3a01a1ef89318697bec5202b58e4510964f9085c26ab9e"
+  },
+  "objects": {
+    "videoun.obj": {
+      "object_sha256": "d0848c71835d8191c5543f11b4737fd3977506e6f0cb2d9215c4c775f8cf2881",
+      "marker_object_sha256": "f6382ba8a733e9790dc1397c5c126ee7b38c710ef24e97c8126c475fc4654efc"
+    }
+  },
+  "baseline_inventory_sha256": "75b1f8e4c4e3ca5b1e66f306f17c57d223ffaab42d6e6e9a7dd65bd053547311",
+  "inventory_sha256": "e25aed6e2e076d58faf694bab5a2d387fed4fc3deeb90faa92f75d82c00d7e3d",
+  "previous_standalone_bytes": 5,
+  "previous_inline_transferred": 34,
+  "net_compiler_bytes": 39,
+  "transfers": [
+    {
+      "symbol": "initialize_vesa_mode_",
+      "object": "videoun.obj",
+      "raw_offset": 430860,
+      "bytes": 1072,
+      "compiler_bytes": 1072,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "initialize_vesa_mode_",
+      "compiler_public_bytes": 1072,
+      "compiler_slice": [
+        0,
+        1072
+      ],
+      "previous_inline_ranges": [],
+      "transferred_ranges": [],
+      "absorbs": [
+        "initialize_vesa_mode_"
+      ],
+      "previous_assembly_sha256": "41706b860bb0da18672c1e7459b59bda6365218d06a7ce8f6b94e65cf8c13096",
+      "previous_assembly_offset": 431927,
+      "previous_standalone_bytes": 5
+    },
+    {
+      "symbol": "select_vesa_draw_page_",
+      "object": "videoun.obj",
+      "raw_offset": 431996,
+      "bytes": 164,
+      "compiler_bytes": 164,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_vesa_draw_page_",
+      "compiler_public_bytes": 164,
+      "compiler_slice": [
+        0,
+        164
+      ],
+      "previous_inline_ranges": [
+        [
+          156,
+          159
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          156,
+          159
+        ]
+      ]
+    },
+    {
+      "symbol": "present_regions_",
+      "object": "videoun.obj",
+      "raw_offset": 432160,
+      "bytes": 1356,
+      "compiler_bytes": 1218,
+      "inline_bytes": 138,
+      "inline_offsets": [
+        [
+          276,
+          291
+        ],
+        [
+          352,
+          367
+        ],
+        [
+          444,
+          459
+        ],
+        [
+          537,
+          552
+        ],
+        [
+          651,
+          666
+        ],
+        [
+          723,
+          738
+        ],
+        [
+          995,
+          1010
+        ],
+        [
+          1144,
+          1159
+        ],
+        [
+          1239,
+          1248
+        ],
+        [
+          1320,
+          1329
+        ]
+      ],
+      "compiler_public": "present_regions_",
+      "compiler_public_bytes": 1356,
+      "compiler_slice": [
+        0,
+        1356
+      ],
+      "previous_inline_ranges": [
+        [
+          276,
+          291
+        ],
+        [
+          352,
+          367
+        ],
+        [
+          444,
+          459
+        ],
+        [
+          537,
+          552
+        ],
+        [
+          651,
+          666
+        ],
+        [
+          723,
+          738
+        ],
+        [
+          995,
+          1010
+        ],
+        [
+          1144,
+          1159
+        ],
+        [
+          1239,
+          1248
+        ],
+        [
+          1320,
+          1329
+        ],
+        [
+          1348,
+          1351
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          1348,
+          1351
+        ]
+      ]
+    },
+    {
+      "symbol": "wallfront_",
+      "object": "videoun.obj",
+      "raw_offset": 436499,
+      "bytes": 532,
+      "compiler_bytes": 442,
+      "inline_bytes": 90,
+      "inline_offsets": [
+        [
+          164,
+          179
+        ],
+        [
+          206,
+          221
+        ],
+        [
+          288,
+          303
+        ],
+        [
+          374,
+          389
+        ],
+        [
+          416,
+          431
+        ],
+        [
+          492,
+          507
+        ]
+      ],
+      "compiler_public": "wallfront_",
+      "compiler_public_bytes": 532,
+      "compiler_slice": [
+        0,
+        532
+      ],
+      "previous_inline_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          164,
+          179
+        ],
+        [
+          206,
+          221
+        ],
+        [
+          288,
+          303
+        ],
+        [
+          374,
+          389
+        ],
+        [
+          416,
+          431
+        ],
+        [
+          492,
+          507
+        ],
+        [
+          524,
+          532
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          0,
+          5
+        ],
+        [
+          524,
+          532
+        ]
+      ]
+    },
+    {
+      "symbol": "transmaskwallscan_",
+      "object": "videoun.obj",
+      "raw_offset": 455633,
+      "bytes": 440,
+      "compiler_bytes": 430,
+      "inline_bytes": 10,
+      "inline_offsets": [
+        [
+          25,
+          32
+        ],
+        [
+          206,
+          207
+        ],
+        [
+          225,
+          227
+        ]
+      ],
+      "compiler_public": "transmaskwallscan_",
+      "compiler_public_bytes": 440,
+      "compiler_slice": [
+        0,
+        440
+      ],
+      "previous_inline_ranges": [
+        [
+          25,
+          32
+        ],
+        [
+          206,
+          207
+        ],
+        [
+          225,
+          227
+        ],
+        [
+          341,
+          344
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          341,
+          344
+        ]
+      ]
+    },
+    {
+      "symbol": "load_art_files_",
+      "object": "videoun.obj",
+      "raw_offset": 463686,
+      "bytes": 752,
+      "compiler_bytes": 750,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          503,
+          505
+        ]
+      ],
+      "compiler_public": "load_art_files_",
+      "compiler_public_bytes": 752,
+      "compiler_slice": [
+        0,
+        752
+      ],
+      "previous_inline_ranges": [
+        [
+          503,
+          505
+        ],
+        [
+          744,
+          747
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          744,
+          747
+        ]
+      ]
+    },
+    {
+      "symbol": "screencapture_",
+      "object": "videoun.obj",
+      "raw_offset": 465256,
+      "bytes": 1319,
+      "compiler_bytes": 1310,
+      "inline_bytes": 9,
+      "inline_offsets": [
+        [
+          511,
+          514
+        ],
+        [
+          539,
+          540
+        ],
+        [
+          542,
+          543
+        ],
+        [
+          885,
+          886
+        ],
+        [
+          891,
+          892
+        ],
+        [
+          1097,
+          1098
+        ],
+        [
+          1107,
+          1108
+        ]
+      ],
+      "compiler_public": "screencapture_",
+      "compiler_public_bytes": 1319,
+      "compiler_slice": [
+        0,
+        1319
+      ],
+      "previous_inline_ranges": [
+        [
+          511,
+          514
+        ],
+        [
+          539,
+          540
+        ],
+        [
+          542,
+          543
+        ],
+        [
+          885,
+          886
+        ],
+        [
+          891,
+          892
+        ],
+        [
+          1097,
+          1098
+        ],
+        [
+          1107,
+          1108
+        ],
+        [
+          1311,
+          1314
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          1311,
+          1314
+        ]
+      ]
+    },
+    {
+      "symbol": "drawmaskwall_",
+      "object": "videoun.obj",
+      "raw_offset": 468883,
+      "bytes": 1335,
+      "compiler_bytes": 1268,
+      "inline_bytes": 67,
+      "inline_offsets": [
+        [
+          454,
+          460
+        ],
+        [
+          932,
+          993
+        ]
+      ],
+      "compiler_public": "drawmaskwall_",
+      "compiler_public_bytes": 1335,
+      "compiler_slice": [
+        0,
+        1335
+      ],
+      "previous_inline_ranges": [
+        [
+          454,
+          460
+        ],
+        [
+          932,
+          993
+        ],
+        [
+          1327,
+          1330
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          1327,
+          1330
+        ]
+      ]
+    },
+    {
+      "symbol": "fillpolygon_",
+      "object": "videoun.obj",
+      "raw_offset": 529847,
+      "bytes": 2026,
+      "compiler_bytes": 1984,
+      "inline_bytes": 42,
+      "inline_offsets": [
+        [
+          299,
+          309
+        ],
+        [
+          338,
+          344
+        ],
+        [
+          437,
+          443
+        ],
+        [
+          542,
+          548
+        ],
+        [
+          567,
+          573
+        ],
+        [
+          1086,
+          1087
+        ],
+        [
+          1440,
+          1441
+        ],
+        [
+          1520,
+          1521
+        ],
+        [
+          1597,
+          1598
+        ],
+        [
+          1626,
+          1627
+        ],
+        [
+          1636,
+          1637
+        ],
+        [
+          1712,
+          1713
+        ],
+        [
+          1724,
+          1725
+        ]
+      ],
+      "compiler_public": "fillpolygon_",
+      "compiler_public_bytes": 2026,
+      "compiler_slice": [
+        0,
+        2026
+      ],
+      "previous_inline_ranges": [
+        [
+          299,
+          309
+        ],
+        [
+          338,
+          344
+        ],
+        [
+          437,
+          443
+        ],
+        [
+          542,
+          548
+        ],
+        [
+          567,
+          573
+        ],
+        [
+          1086,
+          1087
+        ],
+        [
+          1440,
+          1441
+        ],
+        [
+          1520,
+          1521
+        ],
+        [
+          1597,
+          1598
+        ],
+        [
+          1626,
+          1627
+        ],
+        [
+          1636,
+          1637
+        ],
+        [
+          1712,
+          1713
+        ],
+        [
+          1724,
+          1725
+        ],
+        [
+          2018,
+          2021
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          2018,
+          2021
+        ]
+      ]
+    }
+  ]
+}

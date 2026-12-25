@@ -111,7 +111,8 @@ class CoverageRendering(unittest.TestCase):
 
     def test_standalone_transfer_checks_shared_header(self):
         original = Path.read_bytes
-        for name in ('src/fate/boardini.h', 'src/runtime/emuframe.h', 'src/runtime/emutbl.h'):
+        for name in ('src/fate/boardini.h', 'src/runtime/emuframe.h', 'src/runtime/emutbl.h',
+                     'src/engine/vgaport.h', 'src/engine/wallfront.c'):
             header = restoration_coverage.ROOT / name
 
             def modified(path):
@@ -162,9 +163,9 @@ class CoverageRendering(unittest.TestCase):
 
     def test_inline_transfer_checks_shared_header(self):
         original = Path.read_bytes
-        # This header is pinned only by inline transfers. The frame header
-        # is now checked earlier by both whole register-pop objects.
-        header = restoration_coverage.ROOT / 'src/engine/vgaport.h'
+        # The video unit now checks vgaport.h during standalone transfers.
+        # viewfill.h still reaches the independent inline evidence check.
+        header = restoration_coverage.ROOT / 'src/engine/viewfill.h'
 
         def modified(path):
             return original(path) + (b' ' if path == header else b'')

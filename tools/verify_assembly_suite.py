@@ -248,8 +248,6 @@ AUDIO_SERVICE_POINTERS = {
 
 
 ROUTINES = [
-    ('initialize_vesa_mode_return', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin',
-     0x44137, 5, {}),
     ('initialize_environment', 'runtime/environment_init.asm', 'environment_init.bin', 0x6e6b9, 27,
      {0xa: 0x973d8, 0x17: 0x944a1}),
     ('square_root_extended', 'runtime/fpu_sqrt.asm', 'fpu_sqrt.bin', 0x6aae4, 204, {}),
@@ -1246,7 +1244,6 @@ for _name, _, _size in GROUSCAN_PARTS:
 DATA_POINTER_SITES = {
 
 
-    'initialize_vesa_mode_return': (),
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
     'write_text_window': (49, 55, 61, 68, 91, 119, 156, 166, 178, 193, 200, 233, 245, 255, 266,
                           273, 282, 291, 297, 303, 310, 333, 341, 349, 375, 382, 397),

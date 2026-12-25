@@ -4154,7 +4154,7 @@ GROUPS = {
     'cmpmir': (1192, ('completemirror_',)),
     'spnfpu': (59, ('init_fpu_callbacks_', 'check_fpu_callbacks_')),
     'pcminput': (8000, PCM_INPUT),
-    'walfrnt': (532, ('wallfront_', 'wallfront_geometry_')),
+    'walfrnt': (532, ()),
     'vizporta': (482, ('cansee_',)),
     'egatext': (690, ('draw_ega_text_',)),
     'scrntxt': (519, ('draw_screen_text_',)),
@@ -6041,6 +6041,13 @@ from planar_step_placements import PLACEMENTS as PLANAR_STEP
 OBJECT_NAMES.update({f'planar_step_down_{raw:x}_': 'gfxplane' for raw, *_ in PLANAR_STEP})
 
 OBJECT_NAMES['planar_step_up_tail_'] = 'gfxplane'
+
+import video_unit as _video
+COMPILER_GROUP_PUBLIC_LAYOUTS['walfrnt'] = (('wallfront_', 0), ('wallfront_geometry_', 5))
+GROUPS[_video.UNIT] = (_video.SIZE, _video.PUBLICS)
+for _name, _split in _video.SPLIT.items():
+    OBJECT_NAMES[_split] = OBJECT_NAMES.pop(_name)
+OBJECT_NAMES.update(dict.fromkeys(_video.PUBLICS, _video.UNIT))
 
 # Complete read-only segments. These preserve the same public order under
 # both compilers and can be checked without any routine or address binding.
