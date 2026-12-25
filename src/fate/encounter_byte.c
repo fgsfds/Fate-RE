@@ -1,9 +1,9 @@
 /* Private C witness for the encounter RNG byte conversions and low-bit masks.
  * Each projection returns a real register lane; join combines disjoint lanes.
  * The high-byte XOR clears the copied high byte without changing the raw EAX.
- * Only pure conversion/mask slices are placed. Original RNG calls and the
- * 184-byte encounter frame remain owned by their existing production spans.
- * Private spills, reloads, sum and return are guarded but never linked.
+ * Only the first call and its DX conversion are placed. The 184-byte
+ * encounter frame and the remaining draws come from encounter_spawn.c.
+ * The private spills, later calls, sum and return are checked separately.
  */
 extern int random_value(void);
 #pragma aux random_value value [eax] modify exact [eax];

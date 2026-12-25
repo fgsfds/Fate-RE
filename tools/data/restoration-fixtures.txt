@@ -181,7 +181,7 @@ check_sector_puzzle --exe {exe} --build {build} --output {build}/sector-puzzle-b
 check_encounter_exit --exe {exe} --build {build} --output {build}/encounter-exit-behavior.json | encexit
 check_encounter_latch --exe {exe} --build {build} --output {build}/encounter-latch-behavior.json | enclatch
 check_encounter_frame --exe {exe} --build {build} --output {build}/encounter-frame-behavior.json | encexit encspawn
-check_encounter_spawn --exe {exe} --build {build} --output {build}/encounter-spawn.json | encspawn encclock encshift encbyte encoper encwidth
+check_encounter_spawn --exe {exe} --build {build} --output {build}/encounter-spawn.json | encspawn encbyte randcrt
 check_screencapture {exe} {build} | scrncap ceilspr transcol capclose capdim capdone capflush capfull capgeom capopen capread capscale capset capvga capvgan capvgas pcxhdr pcxstep plnmask
 check_capture_header --exe {exe} --output {build}/capture-header-behavior.json | pcxhdr capopen capclose pcxstep capflush
 check_setgamemode_init --exe {exe} --object {build}/setdisp.obj --output {build}/setgamemode-init-behavior.json | setinit setdisp plook
@@ -516,7 +516,7 @@ check_tile_view_modes {exe} {build} | viewtile tvmodes
 
 check_moving_sprite_physics {exe} {build} | movphys mpkick mpfall mpwall mploop mpfloor
 
-check_sequence_start_phase {exe} {build} --moves {asm}/startseq.bin | startseq advance add initseq
+check_sequence_start_phase {exe} {build} | startseq seqmove advance add initseq
 
 check_numbered_board {exe} {build} | numboard ntagadd
 

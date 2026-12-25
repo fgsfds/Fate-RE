@@ -3,6 +3,7 @@ import argparse
 from dataclasses import dataclass
 from bisect import bisect_left, bisect_right
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
 from capstone import (CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP,
@@ -220,6 +221,39 @@ def prefixed_memory(decoder, prefix, following):
     return insn
 
 
+# A marker pair inside a guarded public shifts its later FIXUPPs and the
+# branches crossing the invocation. Only the instrumented object gets these
+# independent digests. The ordinary object must still pass every slice binder.
+MARKED_LITERAL_CONTEXTS = {
+    'encounter_spawn_context_': (
+        '4304c67c27d3d8280a6f83bcca06f76c624920e1e446c4ea37783baceb87202a',
+        '2b672a738afa7fc7ae0ef5d9fac869dbd527c28c1e1264806ba59bf58d54b134'),
+}
+
+
+def checked_marker_literals(blob, symbol):
+    """Require the same literal pool and separately reviewed diagnostic code."""
+    from verify_c_leaf import parsed_leaf_object, context_records, context_record_digest
+
+    segments, publics, externals, groups, fixups = parsed_leaf_object(blob)
+    start, pool, sites = LEAF_CONTEXT_LITERALS[symbol]
+    if publics != ((1, start, symbol),) or segments[1]['cls'] != 'CODE':
+        raise ValueError('Marked literal public layout differs')
+    data = segments[1]['data']
+    if sha256(data[:start]).hexdigest() != pool:
+        raise ValueError('Marked literal prefix differs')
+    records = context_record_digest(context_records(externals, groups, fixups))
+    if (sha256(data[start:]).hexdigest(), records) != MARKED_LITERAL_CONTEXTS[symbol]:
+        raise ValueError('Marked literal code or fixup records differ')
+    if any(f.segment != 1 or not start <= f.offset <= len(data) - f.width for f in fixups):
+        raise ValueError('Marked fixup outside the public')
+    local = {f.offset - start: int.from_bytes(data[f.offset:f.offset+4], 'little')
+             for f in fixups if f.target == (0, 1)}
+    if local != sites:
+        raise ValueError('Marked literal sites differ')
+    return sites
+
+
 @lru_cache(maxsize=512)
 def decode(blob, symbol, marked, tables=()):
     segments, publics, fixups, externals = object_metadata(blob)
@@ -243,8 +277,10 @@ def decode(blob, symbol, marked, tables=()):
                           absolute_code=CODE_OFFSETS, code_bindings=fields)
         literal_sites = {site: target - (address - start - 0x10000)
                          for site, target in fields.items()}
+    elif marked and symbol in MARKED_LITERAL_CONTEXTS:
+        literal_sites = checked_marker_literals(blob, symbol)
     elif symbol in LEAF_CONTEXT_LITERALS:
-        # Both ordinary and marker objects must pass the production context guards.
+        # Objects with no size change use the same production context guards.
         aliases = [name for name, spec in LEAF_CODE_SLICES.items() if spec[0] == symbol]
         # A whole linked public can pin an empty prefix to reject an
         # unexpected leading literal pool. Require the complete verified

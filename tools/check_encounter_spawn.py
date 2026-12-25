@@ -145,7 +145,6 @@ def exercise(original,body,c):
 def bind_prefix(exe,build):
  import verify_c_leaf as v
  from verify_c_suite import OBJECT_NAMES
- from verify_assembly_suite import ROUTINES,GROUP_SLICES,DATA_POINTER_SITES,verify_pointer_operands
  layout=v.ENCOUNTER_SPAWN_LAYOUT
  pointers=read_le_fixups(exe)['pointers'];raw=bytearray(SIZE);loaded=bytearray(SIZE);covered=set()
  reports=[]
@@ -166,18 +165,8 @@ def bind_prefix(exe,build):
   runtime,runtime_bindings=v.bind_leaf_details(blob,name,{k:DS+n for k,n in v.DATA_OFFSETS.items()},address=address,functions=v.FUNCTION_ADDRESSES,absolute_code=v.CODE_OFFSETS,code_bindings=loaded_fields)
   assert not loaded_fields and runtime_bindings=={k:DS+n for k,n in bindings.items()}
   install(address,exact,runtime);reports.append(dict(symbol=name,bytes=size,DATA_sites=len(bindings)))
- binary=(build/'asm/level_encounter.bin').read_bytes();assert len(binary)==layout['assembly_size']
- for row in layout['retained']:
-  name=row['symbol'];address=row['address'];size=row['size'];offset,total=GROUP_SLICES[name]
-  registration=next(r for r in ROUTINES if r[0]==name)
-  expected={int(k):n for k,n in row['fixups'].items()}
-  assert registration[3:]==(address,size,expected) and total==len(binary) and offset==row['binary_offset']
-  exact=binary[offset:offset+size];assert exact==exe[address+0x25600:address+0x25600+size]
-  assert dict(pointers.between(address,address+size))=={address+k:n for k,n in expected.items()}
-  verify_pointer_operands(exact,expected,DATA_POINTER_SITES[name])
-  runtime=bytearray(exact)
-  for site,target in expected.items():runtime[site:site+4]=target.to_bytes(4,'little')
-  install(address,exact,runtime)
+ assert [r['bytes'] for r in reports]==[299,9,289]
+ assert loaded[0x1e177-ENTRY:0x1e17d-ENTRY]==bytes.fromhex('f7eb0facd007')
  assert covered==set(range(ENTRY,END)) and raw==exe[RAW:RAW+SIZE]
  return bytes(loaded),reports
 
@@ -305,36 +294,91 @@ def byte_witness_cases(original,build):
   assert bytes(cpu.mem_read(DS,DATA_SIZE))==bytes(original[DS:DS+DATA_SIZE])
  return len(rows)
 
-def width_witness_cases(original,build):
- """Check low-word signed promotion and the custom EBX result ABI."""
- import verify_c_leaf as v
- context=next(c for c in v.ENCOUNTER_SPAWN_LAYOUT['contexts'] if c['object']=='encwidth')
- fields={};base=0x41000;stop=0x3fff00
- code,bindings=v.bind_leaf_details((build/'encwidth.obj').read_bytes(),context['public'],v.DATA_OFFSETS,address=base,functions=v.FUNCTION_ADDRESSES,code_bindings=fields)
- assert code==bytes.fromhex('0fbfd8c3') and not bindings and not fields
- cases=0
- for width in (-32768,-32767,-256,-1,0,1,255,256,32767):
-  for high in (0,0x1234,0xffff):
-   cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(0,bytes(original));cpu.mem_write(base,code);cpu.mem_write(CALLER_SP-64,bytes([0xa7])*132);cpu.mem_write(CALLER_SP,struct.pack('<I',stop));cpu.reg_write(UC_X86_REG_ESP,CALLER_SP)
-   values=((high<<16)|(width&65535),0x3456789a,0xfeed1234,0x12345678,0x55667788,0x66778899,0x778899aa)
-   for reg,value in zip(REGS,values):cpu.reg_write(reg,value)
-   cpu.reg_write(UC_X86_REG_EFLAGS,0x8d7);cpu.emu_start(base,stop,count=10)
-   expected_regs=list(values);expected_regs[1]=u32(width)
-   assert tuple(cpu.reg_read(reg) for reg in REGS)==tuple(expected_regs)
-   assert cpu.reg_read(UC_X86_REG_ESP)==CALLER_SP+4 and cpu.reg_read(UC_X86_REG_EIP)==stop
-   assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==0x8d5
-   assert bytes(cpu.mem_read(CALLER_SP-64,64))==bytes([0xa7])*64 and bytes(cpu.mem_read(CALLER_SP+4,64))==bytes([0xa7])*64
-   assert bytes(cpu.mem_read(DS,DATA_SIZE))==bytes(original[DS:DS+DATA_SIZE])
-   cases+=1
- return cases
+def width_witness_cases(original, body):
+    """Exercise the placed sign extension, byte promotion and full signed product."""
+    start = 0x1e170
+    code = body[start-ENTRY:0x1e17d-ENTRY]
+    assert code == bytes(original[start:0x1e17d]) and len(code) == 13
+    base = 0x41000
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(base, 0x1000)
+    cpu.mem_write(base, code)
+    count = 0
+    for width in (-32768, -32767, -256, -1, 0, 1, 255, 256, 32767):
+        for high in (0, 0x1234, 0xffff):
+            for repeat in (0, 1, 7, 30, 60, 128, 255):
+                values = [(high << 16) | (width & 65535), 0x3456789a, 0xfeed1234,
+                          0xfedcba00 | repeat, 0x55667788, 0x66778899, 0x778899aa]
+                for reg, value in zip(REGS, values):
+                    cpu.reg_write(reg, value)
+                cpu.reg_write(UC_X86_REG_ESP, CALLER_SP)
+                cpu.reg_write(UC_X86_REG_EFLAGS, 0x8d7)
+                cpu.emu_start(base, base + 3, count=1)
+                values[1] = u32(width)
+                assert [cpu.reg_read(reg) for reg in REGS] == values
+                assert cpu.reg_read(UC_X86_REG_EFLAGS) & 0x8d5 == 0x8d5
+                cpu.emu_start(base + 3, base + 7, count=2)
+                values[0] = repeat
+                assert [cpu.reg_read(reg) for reg in REGS] == values
+                cpu.emu_start(base + 7, base + len(code), count=2)
+                values[0] = u32((width * repeat) >> 7)
+                values[3] = u32((width * repeat) >> 32)
+                assert [cpu.reg_read(reg) for reg in REGS] == values
+                assert cpu.reg_read(UC_X86_REG_EIP) == base + len(code)
+                assert cpu.reg_read(UC_X86_REG_ESP) == CALLER_SP
+                count += 1
+    return count
+
+
+def check_random(exe, build, body):
+    """Bind the real CRT and test all five draw sites' shared EAX/EDX contract."""
+    import verify_c_leaf as v
+    blob = (build/'randcrt.obj').read_bytes()
+    pointers = read_le_fixups(exe)['pointers']
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x400000)
+    for name in ('initrandnext_', 'rand_'):
+        raw, size = v.LEAVES[name]
+        entry = raw - 0x25600
+        def bind(values):
+            return v.bind_leaf_details(blob, name, values, address=entry,
+                                       functions=v.FUNCTION_ADDRESSES, code_bindings={})
+        exact, fields = bind(v.DATA_OFFSETS)
+        assert exact == exe[raw:raw+size]
+        v.verify_leaf_relocations(exact, fields, pointers, entry, code_bindings={})
+        loaded, _ = bind({k: DS + n for k, n in v.DATA_OFFSETS.items()})
+        cpu.mem_write(entry, loaded)
+    assert entry == F['rand']
+    for site in (0x1e086, 0x1e0e7, 0x1e100, 0x1e109, 0x1e112):
+        i = site - ENTRY
+        assert body[i] == 0xe8 and site + 5 + struct.unpack_from('<i', body, i+1)[0] == entry
+    seed = DS + v.DATA_OFFSETS['_random_seed']
+    stop = 0x3fff00
+    seeds = (0, 1, 0xffffffff, 0x7fffffff, 0x80000000, 0x45abcdef)
+    for value in seeds:
+        cpu.mem_write(seed, struct.pack('<I', value))
+        cpu.mem_write(CALLER_SP, struct.pack('<I', stop))
+        cpu.reg_write(UC_X86_REG_ESP, CALLER_SP)
+        for reg in REGS:
+            cpu.reg_write(reg, 0xabcd1234)
+        cpu.emu_start(entry, stop, count=64)
+        expected_seed = u32(1103515245 * value + 12345)
+        assert cpu.reg_read(UC_X86_REG_EIP) == stop
+        assert cpu.reg_read(UC_X86_REG_ESP) == CALLER_SP + 4
+        assert cpu.reg_read(UC_X86_REG_EAX) == (expected_seed >> 16) & 32767
+        assert all(cpu.reg_read(reg) == 0xabcd1234 for reg in REGS[1:])
+        assert cpu.mem_read(seed, 4) == struct.pack('<I', expected_seed)
+    return len(seeds)
+
 
 def natural_operand_cases(original,build,rows):
- """Check the private prefix's modeled effects without claiming boundary ABI."""
+ """Check the uncut 597-byte caller before the placed nine-byte first draw."""
  import verify_c_leaf as v
- context=next(c for c in v.ENCOUNTER_SPAWN_LAYOUT['contexts'] if c['object']=='encoper')
- prefix=context['prefix'];blob=(build/'encoper.obj').read_bytes()
+ context=next(c for c in v.ENCOUNTER_SPAWN_LAYOUT['contexts'] if c['object']=='encspawn')
+ prefix=context.get('prefix',160);blob=(build/'encspawn.obj').read_bytes()
  end=min(f[1]-prefix-3 for f in context['records']['fixups'] if f[-1]=='_first_trigger_sprite')
  raw=v.parsed_leaf_object(blob)[0][1]['data'][prefix:]
+ assert end==END-0x1df2e
  assert raw[end:end+3]==bytes.fromhex('0fbf05') and raw[:12]==bytes.fromhex('53515256575581ecb8000000')
  alias='encounter_operand_fixture_prefix_';assert alias not in v.LEAF_CODE_SLICES
  v.LEAF_CODE_SLICES[alias]=(context['public'],ENTRY-0x1df2e,end,context['size'])
@@ -343,16 +387,16 @@ def natural_operand_cases(original,build,rows):
   code,bindings=v.bind_leaf_details(blob,alias,{k:DS+n for k,n in v.DATA_OFFSETS.items()},address=ENTRY,functions=v.FUNCTION_ADDRESSES,absolute_code=v.CODE_OFFSETS,code_bindings=fields)
   assert not fields and len(bindings)==23
  finally:del v.LEAF_CODE_SLICES[alias]
- global END
- saved_end=END;reference=bytes(original[ENTRY:saved_end]);regs_differ=flags_differ=0
+ reference=bytes(original[ENTRY:END])
+ first=0x1e086-ENTRY
+ assert code[:first]==reference[:first] and code[first+9:]==reference[first+9:]
+ assert code[first:first+2]==bytes.fromhex('30f6') and code[first+7:first+9]==bytes.fromhex('88c2')
+ assert code[first+2]==0xe8 and first+ENTRY+7+struct.unpack_from('<i',code,first+3)[0]==F['rand']
  for case in rows:
   baseline=exercise(original,reference,case)
-  END=ENTRY+len(code)
-  try:observed=exercise(original,code,case)
-  finally:END=saved_end
-  assert observed[0]==baseline[0],case['name']
-  regs_differ+=observed[1]!=baseline[1];flags_differ+=observed[2]!=baseline[2]
- return dict(cases=len(rows),register_difference_cases=regs_differ,flag_difference_cases=flags_differ,scope='Private prefix memory/frame/call effects only; scratch-register/flag differences do not qualify as a shared-boundary replacement.')
+  observed=exercise(original,code,case)
+  assert observed==baseline,case['name']
+ return dict(cases=len(rows),scope='Complete prefix, including registers and defined flags at the latch.')
 
 def main():
  import argparse
@@ -367,7 +411,7 @@ def main():
   if c['name']=='poisoned_ecx_0':assert observed[1][2]==0xfffd0001 and observed[1][5]==0xfffd0002
  case=next(c for c in rows if c['name']=='clock_1_0_1')
  controls=[]
- for name,site,old,new in [('height',0x1e076,6,7),('counter',0x1e071,1,2),('position_destination',0x1e0bd,0xa8,0xa4),('y_shift_destination',0x1e124,0xb0,0xa0),('rng_position_mask',0x1e091,15,7),('rng_bx_lane',0x1e111,0xe7,0xe3)]:
+ for name,site,old,new in [('height',0x1e076,6,7),('counter',0x1e071,1,2),('position_destination',0x1e0bd,0xa8,0xa4),('y_shift_destination',0x1e124,0xb0,0xa0),('rng_position_mask',0x1e091,15,7),('rng_bx_lane',0x1e111,0xe7,0xe3),('clip_shift',0x1e17c,7,6)]:
   mutation_case=next(c for c in rows if c['name']=='draw_32767') if name.startswith('rng_') else case
   bad=bytearray(body);assert bad[site-ENTRY]==old;bad[site-ENTRY]=new
   try:exercise(original,bytes(bad),mutation_case)
@@ -381,6 +425,6 @@ def main():
  assert baseline[1][1]==0xffffffff and changed[1][1]==65535
  assert changed[1][:1]+changed[1][2:]==baseline[1][:1]+baseline[1][2:]
  controls.append('width_signed_promotion_register_result')
- report=dict(status='PASS',cases=len(rows),byte_witness_cases=byte_witness_cases(original,a.build),width_witness_cases=width_witness_cases(original,a.build),natural_operand=natural_operand_cases(original,a.build,rows),prefix_bytes=SIZE,native_bytes=sum(s['bytes'] for s in spans),DATA_sites=sum(s['DATA_sites'] for s in spans),spans=spans,context_controls=context_controls(a.build),code_controls=controls,scope='Placed production C plus retained assembly, independent DATA/frame/call model and original register/defined-flag comparison. Complete byte and width witnesses separately check results and preserved state; private operand prefix separately checks modeled effects. RNG/sound/sector/spawn/list helpers stubbed; bounded counts, RNG 0..32767, seeded incoming hint; no map/assets/live allocator validation.')
+ report=dict(status='PASS',cases=len(rows),byte_witness_cases=byte_witness_cases(original,a.build),width_witness_cases=width_witness_cases(original,body),rand_cases=check_random(exe,a.build,body),natural_operand=natural_operand_cases(original,a.build,rows),prefix_bytes=SIZE,native_bytes=SIZE-6,inline_bytes=6,DATA_sites=sum(s['DATA_sites'] for s in spans),spans=spans,context_controls=context_controls(a.build),code_controls=controls,scope='Placed compiler spans including the six-byte inline mulscale7, independent DATA/frame/call model and original register/defined-flag comparison. The complete byte witness, placed signed product and compiled CRT rand are checked separately; the intact private caller also matches all observed outputs. RNG/sound/sector/spawn/list helpers stubbed; bounded counts, RNG 0..32767, seeded incoming hint; no map/assets/live allocator validation.')
  a.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report))
 if __name__=='__main__':main()

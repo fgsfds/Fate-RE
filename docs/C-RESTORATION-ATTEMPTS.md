@@ -300,7 +300,10 @@ before repeating a matrix.
   entry preserves EAX and falls through into `log2_multiply`. Do not register it
   alone; a future C attempt must preserve the shared entry/fallthrough. Evidence:
   `work/log2-one-plus-probe/`.
-- **Wide products/shifts:** encounter spawn, `rebuild_view_angle_table`, save
+- **Encounter clip distance.** The signed width and repeat now reach
+  Build `mulscale7` in the complete caller. The two instructions still
+  count as inline assembly.
+- **Wide products/shifts:** `rebuild_view_angle_table`, save
   preview and wall occlusion need EDX:EAX IMUL/SHRD. Watcom rejects tested
   `__int64`/`long long` forms; narrow products lose EDX, split shifts emit
   SHR/SHL/OR, limb carry emits CMP/SETB plus ADD instead of ADC. Find a supported
@@ -670,14 +673,13 @@ before repeating a matrix.
 - **Moving-sprite physics:** frame 0x2c vs 0x30 and EDI vs EAX/AX list index/home;
   volatile union gives frame 0x28/ESI home. Dword reflection loses wide product.
   Recover complete frame/index width. `work/moving-sprite-physics-next/REPORT.md`.
-- **Start sequence movement arguments** at 0x12332 retain six NASM bytes. The
-  1,017-byte Watcom object has the correct entry, branches, all 50 DATA sites
-  and all 14 calls. With `/4r /s /or` WCC386 10.5 copies EBP to EAX before
-  loading EDX from `[ESP+12]`. The original loads EDX first. Disabling
-  scheduling changes stack offsets and push order. The same order persisted
-  with register parameter permutations and the 10.0a probe. Compare the
-  pressure on EDX across the spawn, rolls and movement call as a unit.
-  Keep both pushes, the Z store, and the callee's twelve-byte cleanup.
+- **Start sequence movement arguments** at `0x12332` now use the
+  `/3r /s /ot` schedule of the same complete function. Both the slot in
+  EBP and the position at `[ESP+12]` agree at the join. The remaining
+  single-object obstacle is the order in `/4r /s /or`. Argument
+  permutations, volatile loads and earlier promotions did not restore
+  that order. Preserve the 12-byte callee cleanup and check the local
+  frame and outgoing stack depth together.
 - **Actor profile one walk branch** (`0x15711..0x157bd`, 172 bytes): the
   current C slice uses ESI for the base and EBP for the frame while the target
   keeps the base in EDX and frame in ESI. Two private 10.5 variants added

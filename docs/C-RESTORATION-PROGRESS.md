@@ -3,6 +3,31 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Encounter spawning and sequence movement
+
+The last two standalone instruction ranges in Fate gameplay now come from
+Watcom objects. Sequence movement gains six compiler bytes. The six bytes
+of Build `mulscale7` move from standalone to inline assembly. Both changes
+retain all existing compiler instructions. Alignment still has separate
+owners.
+
+The [encounter spawn phase](../src/fate/encounter_spawn.c) now uses three
+spans for 597 bytes that previously took 35 placements. The main object
+has the original 184-byte local frame and two literal tables. Its clock,
+trigger checks and initial jump supply 299 bytes. The [first draw](../src/fate/encounter_byte.c)
+supplies a nine-byte call and conversion. The main object then supplies
+the remaining 289 bytes, including the unmodified branch back to the draw.
+All 16 branch displacements match. Watcom 10.0a and 10.5 reproduced the
+same complete 1,268-byte caller with 85 OMF records in the trial.
+
+The [fixture](../tools/check_encounter_spawn.py) checks both the placed
+and intact prefixes in 78 cases. It checks 91 conversion cases, 189 cases
+of the placed signed width and scaled product, and six seeds using the
+compiled CRT. The signed width and unsigned repeat enter the historical
+`mulscale7` register convention. The result takes bits 7 through 38
+of the signed product before truncation to the clip-distance byte.
+The [movement proof](#sequence-start-and-movement) covers the second range.
+
 Both Watcom compilers now build the [menu unit](../src/fate/menus.c) as
 one 4,745-byte contribution. It starts with the animation clock reset and
 ends with the main menu dispatcher. The 18 functions share a [21-byte
@@ -1496,12 +1521,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,545 | 90.089% |
+| Compiler-generated instructions | 373,551 | 90.091% |
 | Compiler tables and alignment | 5,321 | 1.283% |
-| Inline assembly in C objects | 15,312 | 3.693% |
-| Standalone assembly, tables and alignment | 20,461 | 4.935% |
+| Inline assembly in C objects | 15,318 | 3.694% |
+| Standalone assembly, tables and alignment | 20,449 | 4.932% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,773 | 8.628% |
+| **Known assembly including inline assembly** | 35,767 | 8.626% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -2093,11 +2118,25 @@ The [teleporter destination](../src/fate/resolve_teleport_destination.c) and [te
 
 The [spawn position search](../src/fate/find_spawn_position.c) matches all 507 bytes under Watcom 10.0a and 10.5. C now handles sector selection, bounds, centroid division, the call to `pushmove` and all loop branches. The Build `mulscale16` operation accounts for six inline bytes, down from 196 inline bytes in the function. Its [nine scenarios](../tools/check_find_spawn_position.py) exercise the original, compiled and relocated bodies, including the final retry and signed integer wrap.
 
+### Sequence start and movement
+
 The [sequence and sprite diagnostics](../src/fate/sequence_messages.c) occupy 384 initialized DATA bytes. Ten named C arrays replace 166 bytes of standalone strings and 218 bytes of residual strings and padding. Nine CODE objects each refer to their expected messages. This change affects no CODE counts.
 
-The [sequence starter](../src/fate/start_sequence.c) now supplies 1,011 of 1,017 bytes from one Watcom object. Previously the same routine used 14 C fragments from three files. The original `start_sequence.c` supplied 296 bytes, `sequence_argument_context.c` supplied 56 and `sequence_positive_tile.c` supplied 18. The consolidated function retains all 370 bytes. This moves 641 bytes from standalone assembly to compiler instructions with no new inline assembly. All 14 calls and 50 DATA fields use the object's symbolic fixups. Two independent argument moves still compile in the opposite order at offset `+0x355`. The exact build retains those [six NASM bytes](../src/fate/start_sequence.asm).
+The [sequence starter](../src/fate/start_sequence.c) supplies all 1,017 bytes
+as compiler instructions. One full Watcom 10.5 `/4r /s /or` build supplies
+1,011 bytes, all 50 DATA fields and 14 calls. The same function built with
+`/3r /s /ot` supplies the two movement inputs at `+0x355` in the original
+order. The X coordinate is at local offset 4 after two pushes in the first
+frame and at offset 0 after three pushes in the second. Both read `[ESP+12]`
+and copy the signed slot from EBP. Both complete objects and all 127 fixups
+are checked. The second function is 13 bytes longer, so its two private
+placements avoid overwriting the adjacent advancement function.
 
-The [sequence checks](../tools/check_sequence_start_phase.py) compare the original, the compiled object, the exact placement and a relocated placement. They include 30 scenarios with compiled sequence initialization data, advancement and movement-list insertion, eight scalar cases, 48 position cases and 155 negative controls. The callbacks are modeled with near returns.
+The [sequence checks](../tools/check_sequence_start_phase.py) run both layouts
+and the exact placement against the original in 30 scenarios, eight scalar
+cases and 48 position cases. They check the live registers, flags, stack,
+callback order and callee cleanup. They also reject 300 mutations. The
+initializer, advancement and list insertion are compiled dependencies.
 
 The [frame state machine](../src/fate/weapon_animation.c) matches as a single 1,307-byte Watcom object. It replaces 32 compiler fragments and 21 assembly fragments. The audit moved 764 bytes from standalone assembly to compiler instructions and added no inline assembly. Register constraints carry C values and contain no instructions. All internal branches come directly from the compiler.
 

@@ -60,6 +60,40 @@ class PlacedMarkerMeasurements(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'lacks verified linked slices'):
                 compare(blob, blob, 'test')
 
+    def test_literal_context_has_independent_marker_guards(self):
+        from hashlib import sha256
+        from compare_watcom_markers import MARKED_LITERAL_CONTEXTS, compare, decode
+        from test_watcom_marker_retry import object_with_code
+        import verify_c_leaf as leaf
+
+        raw = bytes.fromhex('4048c3')
+        probe = bytes.fromhex('f140f448c3')
+        ordinary, marked = map(object_with_code, (raw, probe))
+        records = leaf.context_record_digest(leaf.context_records(*leaf.parsed_leaf_object(marked)[2:]))
+        pins = sha256(probe).hexdigest(), records
+        self.addCleanup(decode.cache_clear)
+        with patch.dict(leaf.LEAF_CONTEXT_LITERALS, {'test': (0, sha256(b'').hexdigest(), {})}), \
+             patch.dict(leaf.LEAF_CONTEXT_SHA256, {'test': sha256(raw).hexdigest()}), \
+             patch.dict(leaf.LEAVES, {'test': (0x35600, len(raw))}), \
+             patch.dict(MARKED_LITERAL_CONTEXTS, {'test': pins}):
+            decode.cache_clear()
+            self.assertEqual(compare(ordinary, marked, 'test'), (3, 1, [(0, 1)], [], 1))
+            with self.assertRaisesRegex(ValueError, 'context digest'):
+                compare(object_with_code(b'\x41' + raw[1:]), marked, 'test')
+            with self.assertRaisesRegex(ValueError, 'Marked literal code'):
+                compare(ordinary, object_with_code(probe.replace(b'\x40', b'\x41')), 'test')
+            MARKED_LITERAL_CONTEXTS['test'] = pins[0], '0' * 64
+            decode.cache_clear()
+            with self.assertRaisesRegex(ValueError, 'fixup records'):
+                compare(ordinary, marked, 'test')
+            MARKED_LITERAL_CONTEXTS['test'] = pins
+            for wrong, reason in (((1, '', {}), 'layout'), ((0, '', {}), 'prefix'),
+                                  ((0, sha256(b'').hexdigest(), {1: 0}), 'sites')):
+                leaf.LEAF_CONTEXT_LITERALS['test'] = wrong
+                decode.cache_clear()
+                with self.assertRaisesRegex(ValueError, reason):
+                    decode(marked, 'test', True)
+
     def test_native_slice_selects_and_rebases_only_its_branch_changes(self):
         with patch.dict(LEAF_CODE_SLICES, {'view': ('public', 2, 6, 8)}):
             result = placed_measurement('view', 4, (8, 0, [], [(1, 2, 6), (4, 2, 6)], 0))

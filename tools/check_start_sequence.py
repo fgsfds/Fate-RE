@@ -1,4 +1,4 @@
-"""Check the complete sequence starter and its two-move assembly boundary."""
+"""Check both complete sequence starters and their shared two-instruction input."""
 import argparse
 import hashlib
 import json
@@ -22,24 +22,27 @@ FUNCTIONS = {'sequence_random_': 0x602d0, 'sequence_sound_': 0x34f79,
              'sequence_append_movement_': 0x134c2}
 
 
-def bind(blob, loaded=False, address=ADDRESS):
-    return bind_leaf_details(blob, 'start_sequence_',
+MOVE_PUBLIC = 'sequence_move_layout_'
+MOVE_SYMBOL = 'sequence_start_move_inputs'
+
+
+def bind(blob, loaded=False, address=ADDRESS, *, public='start_sequence_'):
+    return bind_leaf_details(blob, public,
         {k: v + (0x80000 if loaded else 0) for k, v in DATA.items()},
         address=address, functions=FUNCTIONS)
 
 
 def placed(blob, moves, loaded=False, address=ADDRESS):
-    """Read both compiler spans and the independently assembled move pair."""
-    if len(moves) != 6:
-        raise ValueError('Unexpected sequence movement fragment length')
+    """Read three unmodified compiler spans from the two guarded objects."""
     values = {k: v + (0x80000 if loaded else 0) for k, v in DATA.items()}
     result, fields = bytearray(), {}
-    for name, offset, size in (('sequence_start_before_move', 0, 853),
-                               ('sequence_start_move_and_finish', 859, 158)):
-        if offset:
-            result.extend(moves)
-        body, refs = bind_leaf_details(blob, name, values, address=address + offset,
+    for obj, name, offset, size in ((blob, 'sequence_start_before_move', 0, 853),
+                                    (moves, MOVE_SYMBOL, 853, 6),
+                                    (blob, 'sequence_start_move_and_finish', 859, 158)):
+        body, refs = bind_leaf_details(obj, name, values, address=address + offset,
                                        functions=FUNCTIONS, code_bindings={})
+        if name == MOVE_SYMBOL and refs:
+            raise ValueError('Movement input must have no fixups')
         if len(result) != offset or len(body) != size:
             raise ValueError('Sequence compiler placement differs')
         result.extend(body)
@@ -55,15 +58,15 @@ def verified_placement(exe, blob, moves, *, loaded=False, address=ADDRESS):
     return placed(blob, moves, loaded, address)[0]
 
 
-def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, address=None):
+def fixtures(exe, blob, advance, append, descriptors, body=None, *, address=None):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
     from unicorn.x86_const import (UC_X86_REG_EAX as AX, UC_X86_REG_EBX as BX,
         UC_X86_REG_ECX as CX, UC_X86_REG_EDX as DX, UC_X86_REG_ESI as SI,
         UC_X86_REG_EDI as DI, UC_X86_REG_EBP as BP, UC_X86_REG_ESP as SP,
-        UC_X86_REG_EIP as IP)
+        UC_X86_REG_EIP as IP, UC_X86_REG_EFLAGS as FLAGS)
     memory = image(exe)
-    candidate_address = address if address is not None else (0x380000 if assembled is None else ADDRESS)
-    compiled = bind(blob, True, candidate_address)[0] if assembled is None else assembled
+    candidate_address = address if address is not None else (0x380000 if body is None else ADDRESS)
+    compiled = bind(blob, True, candidate_address)[0] if body is None else body
     advance_code, _ = bind_advance(advance, True)
     append_code, _ = bind_append(append, True)
     base_row = [1516, 1516, 1516, 29] + [0] * 56
@@ -114,7 +117,30 @@ def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, address
             callbacks = set(FUNCTIONS.values()) - {0x134c2}
             for callee in callbacks:
                 uc.mem_write(callee, b'\xc2\x0c\x00' if callee == 0x339b9 else b'\xc3')
+            # Both frames consume 60 bytes including the register saves.
+            # X follows the saved sprite in /4r, but starts the /3r frame.
+            # The different number of pushes brings both to [esp+12].
+            entry = candidate_address if source else ADDRESS
+            alt = source and len(compiled) == 1030
+            site = entry + (879 if alt else 853)
+            slot_base = 0x3ff000 - 60
+            position = slot_base + (0 if alt else 4)
+            transition = []
+            observed = []
+
             def hook(machine, addr, size, user):
+                if addr == site:
+                    esp = machine.reg_read(SP)
+                    assert esp == slot_base - (12 if alt else 8)
+                    assert esp + 12 == position
+                    assert not transition and machine.reg_read(BP) == spawn_index[0] - 1
+                    transition.extend([get('I', position), machine.reg_read(BP),
+                                       *(machine.reg_read(r) for r in (SP, BX, CX, SI, DI, BP, FLAGS))])
+                elif addr == site + 6:
+                    assert transition == [machine.reg_read(r) for r in
+                                          (DX, AX, SP, BX, CX, SI, DI, BP, FLAGS)]
+                    observed.append(transition[:2])
+                    transition.clear()
                 if addr not in callbacks:
                     return
                 esp = machine.reg_read(SP)
@@ -133,6 +159,7 @@ def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, address
                 elif addr == 0x11073:
                     idx = spawn_index[0]; spawn_index[0] += 1
                     typ, ptr, sect = [machine.reg_read(r) for r in (AX, DX, BX)]
+                    assert ptr == position
                     pos = bytes(machine.mem_read(ptr, 12)); dest = 0x2840a0 + idx * 44
                     machine.mem_write(dest, b'\0' * 44); machine.mem_write(dest, pos)
                     put('Hh', dest + 12, 128 if idx & 1 else 0, 500)
@@ -145,6 +172,7 @@ def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, address
                     args = [machine.reg_read(r) for r in (AX, DX, BX, CX)]
                     args += list(struct.unpack('<3I', machine.mem_read(esp + 4, 12)))
                     assert args[0] == spawn_index[0] - 1 and args[3:] == [0, 1024, 1024, 0]
+                    assert observed.pop() == [args[1], args[0]] and not transition
                     calls.append(['move'] + args)
                     for reg in (AX, DX, BX, CX):
                         machine.reg_write(reg, 0x81828384)
@@ -175,6 +203,7 @@ def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, address
                                  [1519, 29, 1, 1], [1520, 29, 1, 1],
                                  [1521, 29, 1, 1], [1521, 0, 0, 1], [1521, 0, 0, 1]]
                 calls.append(['door_trace', trace])
+            assert not transition and not observed
             states.append((bytes(uc.mem_read(0x80000, 0x2f0000)), calls))
         assert states[0] == states[1], name
         if name.startswith('full_debris_'):
@@ -184,18 +213,17 @@ def fixtures(exe, blob, advance, append, descriptors, assembled=None, *, address
 
 
 def check(executable, obj, advance_obj, append_obj, initializer_obj, require_exact=False,
-          assembly_directory=None, c_inventory=None):
+          assembly_directory=None, c_inventory=None, move_object=None):
     exe, blob = Path(executable).read_bytes(), Path(obj).read_bytes()
     if hashlib.sha256(exe).hexdigest() != EXPECTED: raise ValueError('Unsupported executable hash')
     code, refs = bind(blob)
     exact = code == exe[ADDRESS + 0x25600:ADDRESS + 0x25600 + SIZE]
-    assembled = None
+    move_path = Path(move_object) if move_object else Path(obj).with_name('seqmove.obj')
+    moves = move_path.read_bytes()
+    exact_placement = verified_placement(exe, blob, moves, loaded=True)
     if assembly_directory is not None:
         from verify_assembly_suite import verify
         verify(exe, assembly_directory, json.loads(c_inventory.read_text(encoding='utf-8')))
-        moves = (assembly_directory/'startseq.bin').read_bytes()
-        assembled = verified_placement(exe, blob, moves, loaded=True)
-    if require_exact and not exact and assembled is None: raise ValueError(f'Unmatched sequence start: {len(code)} generated versus {SIZE} original bytes')
     verify_leaf_relocations(code, refs, read_le_fixups(exe)['pointers'], ADDRESS)
     owner = exe[ADDRESS + 0x25600:ADDRESS + 0x25600 + SIZE]
     if len(code) != SIZE or code[:853] != owner[:853] or code[859:] != owner[859:]:
@@ -209,20 +237,22 @@ def check(executable, obj, advance_obj, append_obj, initializer_obj, require_exa
     initializer = Path(initializer_obj).read_bytes()
     verify_initializer(exe, initializer)
     rows = compiled_descriptors(initializer)
-    cases = fixtures(exe, blob, Path(advance_obj).read_bytes(), Path(append_obj).read_bytes(), rows, assembled)
+    advance, append = Path(advance_obj).read_bytes(), Path(append_obj).read_bytes()
+    cases = fixtures(exe, blob, advance, append, rows)
+    if require_exact:
+        assert fixtures(exe, blob, advance, append, rows, exact_placement) == cases
     return dict(executable_sha256=EXPECTED, object_sha256=hashlib.sha256(blob).hexdigest(),
                 address=hex(ADDRESS), original_bytes=SIZE, candidate_bytes=len(code),
-                c_candidate_exact=exact, exact_code=exact or assembled is not None,
-                assembly_executed=assembled is not None,
-                compiler_bytes=SIZE if exact else SIZE - 6,
-                assembly_bytes=6 if assembled is not None else 0, cases=cases,
+                c_candidate_exact=exact, exact_code=True,
+                move_object_sha256=hashlib.sha256(moves).hexdigest(),
+                compiler_bytes=SIZE, assembly_bytes=0, assembly_executed=False, cases=cases,
                 dependencies_stubbed=['random', 'sound', 'formatter', 'reporter', 'spawn', 'move'],
                 compiled_sequence_initializer=True,
                 initializer_object_sha256=hashlib.sha256(initializer).hexdigest(),
                 compiled_movement_append=True, compiled_sequence_advancement=True,
                 advancement_object_sha256=hashlib.sha256(Path(advance_obj).read_bytes()).hexdigest(),
                 append_object_sha256=hashlib.sha256(Path(append_obj).read_bytes()).hexdigest(),
-                candidate_fixture_address=hex(ADDRESS if assembled is not None else 0x380000),
+                candidate_fixture_address=hex(0x380000),
                 original_instructions_are_oracle_only=True)
 
 
@@ -230,11 +260,12 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('executable', 'object', 'advance_object', 'append_object', 'initializer_object'): p.add_argument(name, type=Path)
     p.add_argument('--output', type=Path, required=True); p.add_argument('--require-exact', action='store_true')
+    p.add_argument('--move-object', type=Path, help='Sibling seqmove.obj by default')
     p.add_argument('--assembly-directory', type=Path); p.add_argument('--c-inventory', type=Path)
     a = p.parse_args()
     if bool(a.assembly_directory) != bool(a.c_inventory):
         p.error('Use both --assembly-directory and --c-inventory')
     result = check(a.executable, a.object, a.advance_object, a.append_object, a.initializer_object,
-                   a.require_exact, a.assembly_directory, a.c_inventory)
+                   a.require_exact, a.assembly_directory, a.c_inventory, a.move_object)
     a.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(f"PASS: {len(result['cases'])} original/candidate scenarios; exact={result['exact_code']}")

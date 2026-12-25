@@ -1,21 +1,8 @@
-/* Encounter spawn contexts. Only registered, fully guarded slices are linked.
- * Both contexts use the original 184-byte locals and six-register save frame.
- * Ordinary C owns the height lifetime; empty identities constrain real values.
- * The clock context preserves the original partial-register clock operation.
- * Literal copies, latch and actor code remain unlinked in these private contexts.
- */
-#ifdef ENCOUNTER_LATCH_CONTEXT
-#if defined(ENCOUNTER_OPERAND_CONTEXT)
-#define encounter_exit_context encounter_operand_context
-#elif defined(ENCOUNTER_SHIFT_CONTEXT)
-#define encounter_exit_context encounter_shift_context
-#elif defined(ENCOUNTER_CLOCK_CONTEXT)
-#define encounter_exit_context encounter_clock_context
-#else
-#define encounter_exit_context encounter_spawn_context
-#endif
-#endif
-#pragma pack(push, 1)
+/* Trigger scanning and encounter spawning in the six-save, 184-byte frame.
+ * The clock, all five draws, placement and clip distance share one caller.
+ * The first draw also has a checked C byte-conversion context.
+ * The following actor and exit paths retain separate placement checks. */
+#pragma pack(1)
 typedef struct { long x, y; } SpawnPosition;
 typedef struct { unsigned char x, y; } SpawnRepeats;
 typedef struct { long x, y, z; } EncounterPosition;
@@ -30,7 +17,7 @@ typedef struct {
     char reserved[16];
     short lotag, hitag, extra;
 } EncounterSprite;
-#pragma pack(pop)
+#pragma pack()
 
 typedef union { unsigned long full; short word; } EncounterShift;
 
@@ -41,6 +28,10 @@ typedef struct {
     EncounterShift y_shift;
     unsigned long number;
 } EncounterSpawn;
+
+typedef char CheckEncounterSprite[sizeof(EncounterSprite) == 44 ? 1 : -1];
+typedef char CheckEncounterSpawn[sizeof(EncounterSpawn) == 24 ? 1 : -1];
+typedef char CheckEncounterTables[16 * (sizeof(SpawnPosition) + sizeof(SpawnRepeats)) == 160 ? 1 : -1];
 
 extern EncounterSprite sprite[];
 extern EncounterSector sector[];
@@ -93,7 +84,6 @@ extern int spawn_hitag_edx(int);
 /* The sector tag and cleared word use the same EBX stage. */
 extern int spawn_lotag_ebx(int);
 #pragma aux spawn_lotag_ebx = "" parm nomemory [ebx] value [ebx] modify exact nomemory [];
-#ifdef ENCOUNTER_CLOCK_CONTEXT
 /* Consume the signed clock in CX and expose that same ECX register.
  * Its upper bits are unspecified and never affect the comparison or
  * the low-word store after unsigned addition. */
@@ -104,7 +94,6 @@ extern unsigned spawn_clock_edi(unsigned);
 /* Preserve the entire unsigned spawn counter in EAX. */
 extern unsigned long spawn_number_eax(unsigned long);
 #pragma aux spawn_number_eax = "" parm nomemory [eax] value [eax] modify exact nomemory [];
-#endif
 extern short exit_short_dx(short);
 #pragma aux exit_short_dx = "" parm [dx] value [dx] modify exact [];
 extern unsigned char exit_byte_bl(unsigned char);
@@ -114,11 +103,8 @@ extern unsigned char exit_byte_cl(unsigned char);
 extern int exit_int_ebx(int);
 #pragma aux exit_int_ebx = "" parm [ebx] value [ebx] modify exact [];
 
-#ifdef ENCOUNTER_LATCH_CONTEXT
 extern unsigned short encounter_draw_dx(unsigned short);
 #pragma aux encounter_draw_dx = "" parm [dx] value [dx] modify exact [];
-extern unsigned short encounter_draw_bx(unsigned short);
-#pragma aux encounter_draw_bx = "" parm [bx] value [bx] modify exact [];
 extern short encounter_slot_di(short);
 #pragma aux encounter_slot_di = "" parm [di] value [di] modify exact [];
 
@@ -138,30 +124,51 @@ extern int encounter_activate_keep_flags(int, int);
 extern long encounter_activate_keep_x(int, long);
 #pragma aux encounter_activate_keep_x "activate_sector_" parm [eax] [edx] value [edx] modify exact [eax];
 
-#endif
-#ifdef ENCOUNTER_OPERAND_CONTEXT
-/* The tile stage captures a DX word in its containing EDX register.
- * Upper bits are unspecified and disappear in the final short store after
- * unsigned addition; the placed original byte conversion supplies zeroes.
- */
+/* The tile store uses only the low word of the unsigned sum. */
 extern unsigned encounter_tile_edx(unsigned short);
 #pragma aux encounter_tile_edx = "" parm nomemory [dx] value [edx] modify exact nomemory [];
-/* Preserve the real signed tile width and unsigned repeat byte. */
-extern short spawn_width_ax(short);
-#pragma aux spawn_width_ax = "" parm nomemory [ax] value [ax] modify exact nomemory [];
-extern unsigned char spawn_repeat_dl(unsigned char);
-#pragma aux spawn_repeat_dl = "" parm nomemory [dl] value [dl] modify exact nomemory [];
-extern unsigned char spawn_repeat_al(unsigned char);
-#pragma aux spawn_repeat_al = "" parm nomemory [al] value [al] modify exact nomemory [];
-extern int spawn_width_ebx(int);
-#pragma aux spawn_width_ebx = "" parm nomemory [ebx] value [ebx] modify exact nomemory [];
+/* Each instruction-free auxiliary returns an input unchanged or one of its bytes. */
+extern unsigned in_edx(unsigned);
+#pragma aux in_edx = "" parm [edx] value [edx] modify exact [];
+extern unsigned in_ebx(unsigned);
+#pragma aux in_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern unsigned char high_ah(unsigned);
+#pragma aux high_ah = "" parm [eax] value [ah] modify exact [];
+extern unsigned char low_dl(unsigned);
+#pragma aux low_dl = "" parm [edx] value [dl] modify exact [];
+extern unsigned char high_dh(unsigned);
+#pragma aux high_dh = "" parm [edx] value [dh] modify exact [];
+extern unsigned char low_bl(unsigned);
+#pragma aux low_bl = "" parm [ebx] value [bl] modify exact [];
+extern unsigned char high_bh(unsigned);
+#pragma aux high_bh = "" parm [ebx] value [bh] modify exact [];
 
-#endif
+/* Join the prescribed low and high byte lanes of the output word. */
+extern unsigned short join_dx(unsigned char, unsigned char);
+#pragma aux join_dx = "" parm [dl] [dh] value [dx] modify exact [];
+extern unsigned short join_bx(unsigned char, unsigned char);
+#pragma aux join_bx = "" parm [bl] [bh] value [bx] modify exact [];
 
-extern void encounter_exit_context(void);
-#pragma aux encounter_exit_context modify exact [eax];
+/* The real rand_ returns 0..32767 in EAX (src/runtime/random.c).
+ * Loading its low byte into AX clears AH. Masking bit zero therefore
+ * gives a full, zero-extended dword in the same EAX for y_shift. */
+extern unsigned char random_low(void);
+#pragma aux random_low "random_value_" value [al] modify exact [eax];
+extern unsigned short in_ax(unsigned short);
+#pragma aux in_ax = "" parm [ax] value [ax] modify exact [];
+extern unsigned int draw_dword(unsigned short);
+#pragma aux draw_dword = "" parm [ax] value [eax] modify exact [];
 
-void encounter_exit_context(void)
+/* Ken Silverman's Build PRAGMAS.H (BUILDLIC.TXT), signed product bits 7..38.
+ * This remains hand-written inline assembly in both profiles. */
+extern long mulscale7(long, long);
+#pragma aux mulscale7 = "imul ebx" "shrd eax, edx, 7" \
+    parm nomemory [eax] [ebx] modify exact [eax edx];
+
+extern void encounter_spawn_context(void);
+#pragma aux encounter_spawn_context modify exact [eax];
+
+void encounter_spawn_context(void)
 {
     const SpawnPosition positions[16] = {
         {-10240, -6400}, {-9728, -5632}, {-8960, -5376}, {-7936, -5888},
@@ -177,25 +184,17 @@ void encounter_exit_context(void)
     };
     EncounterSpawn spawn;
     short index, slot, sector_index;
-    short position_choice, repeat_choice;
-#ifdef ENCOUNTER_OPERAND_CONTEXT
-    unsigned short position_draw, tile_draw;
+    short repeat_choice;
+    unsigned short position_draw, tile_draw, y_draw;
+    unsigned raw, staged;
+    unsigned char low, high;
     int position_index;
-#endif
     short near_first, near_second;
-#ifdef ENCOUNTER_SHIFT_CONTEXT
     short x_shift;
-#else
-    unsigned x_shift;
-#endif
-#ifdef ENCOUNTER_CLOCK_CONTEXT
     unsigned clock_bits;
     unsigned long first_spawn_number;
-#endif
-#ifdef ENCOUNTER_LATCH_CONTEXT
     unsigned short repeat_draw, x_draw;
-#endif
-    long scaled_width, spawn_height;
+    long spawn_height;
 
     if ((long)encounter_clock == 10)
         goto check_second_trigger_tile;
@@ -221,7 +220,6 @@ void encounter_exit_context(void)
         }
     }
 
-#ifdef ENCOUNTER_CLOCK_CONTEXT
     clock_bits = spawn_clock_cx(encounter_clock);
     if ((short)clock_bits > 0) {
         if (advance_clock != 0) {
@@ -229,88 +227,66 @@ void encounter_exit_context(void)
             encounter_clock = (short)(next_clock + 1U);
         }
 
-#else
-    if (encounter_clock > 0) {
-        if (advance_clock != 0)
-            encounter_clock = (short)((unsigned short)encounter_clock + 1U);
-#endif
-
-#ifdef ENCOUNTER_CLOCK_CONTEXT
         first_spawn_number = spawn_number_eax(1UL);
         spawn_height = -0xc3faL;
         spawn.number = first_spawn_number;
-#else
-        spawn.number = 1;
-        spawn_height = -0xc3faL;
-#endif
         goto check_spawn_count;
         do {
-#ifdef ENCOUNTER_OPERAND_CONTEXT
             position_draw = encounter_draw_dx((unsigned char)random_value());
             position_draw &= 15U;
             position_index = exit_int_ebx((short)position_draw);
             spawn.position.x = positions[position_index].x;
             spawn.position.y = positions[position_index].y;
-#else
-            position_choice = (short)(random_value() & 15);
-            spawn.position.x = positions[position_choice].x;
-            spawn.position.y = positions[position_choice].y;
-#endif
             spawn.position.z = spawn_height;
 
             /* The original passes untouched stack bytes as the first input hint.
              * updatesector tests those bytes and leaves its resulting sector here.
              */
             updatesector(spawn.position.x, spawn.position.y, &spawn.sector_hint);
-#ifdef ENCOUNTER_LATCH_CONTEXT
             slot = encounter_slot_di(spawn_sprite_at_position(0x2b, &spawn.position, spawn.sector_hint));
-#else
-            slot = spawn_sprite_at_position(0x2b, &spawn.position, spawn.sector_hint);
-#endif
-#ifdef ENCOUNTER_OPERAND_CONTEXT
-            tile_draw = encounter_draw_dx((unsigned char)random_value());
-            tile_draw &= 1U;
+
+            /* The copied high byte XOR the original is zero. The masks
+             * below touch only the low byte of the resulting word. */
+            raw = random_value();
+            staged = in_edx(raw);
+            low = low_dl(staged);
+            high = high_dh(staged) ^ high_ah(raw);
+            tile_draw = join_dx(low, high);
+            tile_draw &= 0xff01U;
             sprite[slot].tile = (short)(encounter_tile_edx(tile_draw) + 0x350U);
-#else
-            sprite[slot].tile = (short)(0x350 + (random_value() & 1));
-#endif
 
-#ifdef ENCOUNTER_LATCH_CONTEXT
-            repeat_draw = encounter_draw_dx((unsigned char)random_value());
-            x_draw = encounter_draw_bx((unsigned char)random_value());
-            spawn.y_shift.full = random_value() & 1U;
-            repeat_choice = (short)(repeat_draw & 15U);
-            x_shift = x_draw & 1U;
-#else
-            repeat_choice = (short)(random_value() & 15);
-            x_shift = random_value() & 1U;
-            spawn.y_shift.full = random_value() & 1U;
-#endif
+            raw = random_value();
+            staged = in_edx(raw);
+            low = low_dl(staged);
+            high = high_dh(staged) ^ high_ah(raw);
+            repeat_draw = join_dx(low, high);
+
+            raw = random_value();
+            staged = in_ebx(raw);
+            low = low_bl(staged);
+            high = high_bh(staged) ^ high_ah(raw);
+            x_draw = join_bx(low, high);
+
+            y_draw = in_ax(random_low());
+            repeat_choice = (short)(repeat_draw & 0xff0fU);
+            x_shift = (short)(x_draw & 0xff01U);
+            spawn.y_shift.full = draw_dword(in_ax(y_draw & 1U));
+
             sprite[slot].xrepeat = (unsigned char)(repeats[repeat_choice].x >> x_shift);
-#ifdef ENCOUNTER_SHIFT_CONTEXT
             sprite[slot].yrepeat = (unsigned char)(repeats[repeat_choice].y >> spawn.y_shift.word);
-#else
-            sprite[slot].yrepeat = (unsigned char)(repeats[repeat_choice].y >> (unsigned short)spawn.y_shift.full);
-#endif
 
-#ifdef ENCOUNTER_OPERAND_CONTEXT
             {
-                short width = spawn_width_ax(tilesizx[sprite[slot].tile]);
-                unsigned char repeat = spawn_repeat_dl(sprite[slot].xrepeat);
-                int signed_width = spawn_width_ebx(width);
-                scaled_width = (long)signed_width * spawn_repeat_al(repeat);
+                unsigned char repeat = sprite[slot].xrepeat;
+                short width = tilesizx[sprite[slot].tile];
+                sprite[slot].clipdist = (unsigned char)mulscale7(repeat, width);
             }
-#else
-            scaled_width = (long)tilesizx[sprite[slot].tile] * sprite[slot].xrepeat;
-#endif
-            sprite[slot].clipdist = (unsigned char)((unsigned long)scaled_width >> 7);
-            spawn.number = add_listed_sprite_keep_number(slot, spawn.number + 1UL);
+            spawn.number = add_listed_sprite_keep_number(exit_int_eax(slot),
+                                                        spawn.number + 1UL);
 check_spawn_count:
             ;
         } while ((short)spawn.number <= (long)(2UL * (unsigned long)ticks_per_step));
     }
 
-#ifdef ENCOUNTER_LATCH_CONTEXT
 check_second_trigger_tile:
     if (exit_int_eax(sprite[first_trigger_sprite].tile) == 0x568 &&
         exit_int_eax(second_trigger_state) != 3) {
@@ -354,7 +330,7 @@ reset_second_actor:
         goto check_exit_scan;
 
 update_second_actor:
-        if (exit_int_eax(state) != 1)
+        if (exit_int_eax(encounter_actor_state_si(state)) != 1)
             goto check_exit_scan;
         update_actor_common(0x3f);
         update_sprite_sequence_state(0x3f, 0x3100, 0x1800, 0x410a, 0x1800, encounter_sequence);
@@ -367,36 +343,6 @@ update_second_actor:
     }
 
 check_exit_scan:
-#else
-check_second_trigger_tile:
-    if (sprite[first_trigger_sprite].tile == 0x568 && second_trigger_state != 3) {
-        if (second_actor_kind != 3)
-            second_actor_mode = 2;
-        second_trigger_state = 3;
-        activate_sector(0x96);
-        activate_sector(0x99);
-        play_sound(0x7e, 0, 0, 0);
-        play_sound(0x8e, 0, 0, 0);
-        sprite[first_trigger_sprite].lotag = 0;
-    }
-
-    if (second_trigger_state == 0) {
-        near_first = (short)near_encounter_position(0x2a00, 0x1000);
-        near_second = (short)near_encounter_position(0x2a00, 0x2000);
-        if ((near_first | near_second) != 0 || second_actor_kind == 4 || second_actor_kind == 5) {
-            second_actor_kind = 0;
-            second_trigger_state = 1;
-        }
-    } else if (second_trigger_state == 1) {
-        update_actor_common(0x3f);
-        update_sprite_sequence_state(0x3f, 0x3100, 0x1800, 0x410a, 0x1800, encounter_sequence);
-        if (sprite[encounter_sprite_index].tile == 0x34b)
-            sprite[first_trigger_sprite].tile = 0x568;
-        if (second_actor_state == 0)
-            second_trigger_state = 2;
-    }
-
-#endif
     {
 
     int exit_index;

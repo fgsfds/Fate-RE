@@ -691,8 +691,10 @@ match complete CODE segments in the game, totaling 25,292 bytes.
 Watcom 10.0a issues one extra reference to the sprite flags at offset 12.
 The post-link check verifies the other 50 DATA targets with multiplicity
 and all 14 calls in order. The starter differs in layout and contributes
-zero to the complete-object match count. The production build uses
-Watcom 10.5 and retains six NASM bytes for the argument moves.
+zero to the complete-object match count. The production build uses two
+Watcom 10.5 schedules of the same C function. The `/3r /s /ot` pass supplies
+the six movement argument bytes in the original order. The `/4r /s /or`
+object supplies the other 1,011 bytes and all linked fields.
 
 Together the two DATA objects match 1,460 initialized bytes. Seven
 linked CODE objects address eight messages. Five references remain

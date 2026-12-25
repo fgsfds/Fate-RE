@@ -56,6 +56,13 @@ enum { FIRST_DEBRIS = 4, DEBRIS_WORDS = 4, FIRST_SOUND = 52 };
     (*(StartSequenceSprite *)((char *)&start_sequence_sprites + index))
 #define FLAGS_LOW(sprite) (*(unsigned char *)&(sprite).cstat)
 
+/* Both builds compile this complete function. The 386 speed build has
+ * a different frame but keeps X at ESP+12 and the signed slot in EBP
+ * at the two movement loads. The 486 build supplies everything else. */
+#ifdef SEQUENCE_MOVE_LAYOUT
+#define start_sequence sequence_move_layout
+#endif
+
 void start_sequence(short sprite)
 {
     short i, type, sector, speed, spread, start_tile;
@@ -168,8 +175,6 @@ debris:
             frame.position.y = in_ebx((long)((unsigned long)(spread *
                 in_eax((y_roll(sequence_random(), spread) & 32767) * sign_y)) << 6));
             frame.position.z = in_ebx(0);
-            /* Watcom schedules the slot copy before the X load here.
-             * The exact build retains those two original moves in NASM. */
             sequence_move(spawned, frame.position.x, frame.position.y,
                           0, 1024, 1024, 0);
 

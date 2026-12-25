@@ -42,6 +42,7 @@ engine/ceilspr ceilspr
 fate/advance_sequences advance
 fate/append_sprite_event event
 fate/start_sequence startseq
+fate/start_sequence seqmove /3r /s /ot /bt=dos /dSEQUENCE_MOVE_LAYOUT=1
 fate/melee_trigger melee
 fate/activate_crush_sector crushact
 fate/crush_dispatch crdisp
@@ -556,12 +557,8 @@ fate/save_slot_open svowrite
 
 fate/save_finish_stream svfinish
 fate/encounter_actor_reset actreset
-fate/encounter_spawn encspawn /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1
-fate/encounter_spawn encclock /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_CLOCK_CONTEXT=1
-fate/encounter_spawn encshift /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_SHIFT_CONTEXT=1
+fate/encounter_spawn encspawn
 fate/encounter_byte encbyte
-fate/encounter_spawn encoper /4r /s /or /bt=dos /dENCOUNTER_LATCH_CONTEXT=1 /dENCOUNTER_OPERAND_CONTEXT=1
-fate/encounter_width encwidth
 fate/weapon_animation wanim
 fate/initialize_board_actors actinit
 # Regression contexts for the former split actor initializer.

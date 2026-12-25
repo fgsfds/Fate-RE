@@ -55,7 +55,7 @@ def check(exe, objects, binaries, inventory, archive, rand_object, map_path, art
     descriptors.verify(exe,rows_obj)
     rows = descriptors.compiled_descriptors(rows_obj)
     starter = sequence.verified_placement(
-        exe, (objects/'startseq.obj').read_bytes(), (binaries/'startseq.bin').read_bytes(), loaded=True)
+        exe, (objects/'startseq.obj').read_bytes(), (objects/'seqmove.obj').read_bytes(), loaded=True)
     bodies = {
         melee.BASE:melee.bind(melee_obj,loaded=True)[0], init.ENTRY:initializer, init.TAIL:tail,
         sqrt.ADDRESS:sqrt_code, sequence.ADDRESS:bytes(starter),

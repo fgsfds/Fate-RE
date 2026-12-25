@@ -1,31 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552"
      role="img" aria-labelledby="title desc">
   <title id="title">Fate-RE source restoration and conventional build coverage</title>
-  <desc id="desc">Of 414,639 CODE bytes, C generated 373,545 instruction bytes. Assembly accounts for 35,773 bytes, including 15,312 inline and 9,084 precompiled. Compiler tables and alignment use 5,321 bytes. 0 bytes remain unclassified. WMAKE trials cover 214,678 bytes, including 214,678 linked by WLINK. The linked ranges contain 12,981 of 22,549 LE sites in CODE.</desc>
+  <desc id="desc">Of 414,639 CODE bytes, C generated 373,551 instruction bytes. Assembly accounts for 35,767 bytes, including 15,318 inline and 9,084 precompiled. Compiler tables and alignment use 5,321 bytes. 0 bytes remain unclassified. WMAKE trials cover 214,678 bytes, including 214,678 linked by WLINK. The linked ranges contain 12,981 of 22,549 LE sites in CODE.</desc>
   <rect width="960" height="552" rx="16" fill="#101b2b"/>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="36" y="45" fill="#f4f8fc" font-size="26" font-weight="700">Source restoration</text>
     <text x="924" y="44" fill="#b1c1d3" font-size="18" font-weight="400" text-anchor="end">414,639 CODE bytes</text>
-    <text x="36" y="103" fill="#67e5c2" font-size="36" font-weight="700">90.089%</text>
+    <text x="36" y="103" fill="#67e5c2" font-size="36" font-weight="700">90.091%</text>
     <text x="36" y="131" fill="#f4f8fc" font-size="18" font-weight="600">C instructions</text>
-    <text x="36" y="155" fill="#b1c1d3" font-size="16" font-weight="400">373,545 bytes</text>
-    <rect x="36.00" y="178" width="799.99" height="14" fill="#67e5c2"/>
-    <text x="332" y="103" fill="#ffc37c" font-size="36" font-weight="700">8.628%</text>
+    <text x="36" y="155" fill="#b1c1d3" font-size="16" font-weight="400">373,551 bytes</text>
+    <rect x="36.00" y="178" width="800.01" height="14" fill="#67e5c2"/>
+    <text x="332" y="103" fill="#ffc37c" font-size="36" font-weight="700">8.626%</text>
     <text x="332" y="131" fill="#f4f8fc" font-size="18" font-weight="600">Assembly</text>
-    <text x="332" y="155" fill="#b1c1d3" font-size="16" font-weight="400">35,773 bytes</text>
-    <rect x="835.99" y="178" width="76.61" height="14" fill="#ffc37c"/>
+    <text x="332" y="155" fill="#b1c1d3" font-size="16" font-weight="400">35,767 bytes</text>
+    <rect x="836.01" y="178" width="76.60" height="14" fill="#ffc37c"/>
     <text x="628" y="103" fill="#b5b1ff" font-size="36" font-weight="700">1.283%</text>
     <text x="628" y="131" fill="#f4f8fc" font-size="18" font-weight="600">Compiler tables &amp; alignment</text>
     <text x="628" y="155" fill="#b1c1d3" font-size="16" font-weight="400">5,321 bytes</text>
     <rect x="912.60" y="178" width="11.40" height="14" fill="#b5b1ff"/>
     <text x="36" y="234" fill="#f4f8fc" font-size="20" font-weight="700">Assembly breakdown</text>
-    <text x="924" y="233" fill="#b1c1d3" font-size="16" font-weight="400" text-anchor="end">35,773 bytes in total</text>
+    <text x="924" y="233" fill="#b1c1d3" font-size="16" font-weight="400" text-anchor="end">35,767 bytes in total</text>
     <text x="36" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Inline assembly</text>
-    <text x="36" y="295" fill="#ffc37c" font-size="21" font-weight="600">15,312 B</text>
-    <text x="157" y="295" fill="#f4f8fc" font-size="18" font-weight="400">3.693%</text>
+    <text x="36" y="295" fill="#ffc37c" font-size="21" font-weight="600">15,318 B</text>
+    <text x="157" y="295" fill="#f4f8fc" font-size="18" font-weight="400">3.694%</text>
     <text x="332" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Standalone ASM &amp; tables</text>
-    <text x="332" y="295" fill="#ffc37c" font-size="21" font-weight="600">11,377 B</text>
-    <text x="453" y="295" fill="#f4f8fc" font-size="18" font-weight="400">2.744%</text>
+    <text x="332" y="295" fill="#ffc37c" font-size="21" font-weight="600">11,365 B</text>
+    <text x="453" y="295" fill="#f4f8fc" font-size="18" font-weight="400">2.741%</text>
     <text x="628" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Vendor libraries</text>
     <text x="628" y="295" fill="#ffc37c" font-size="21" font-weight="600">9,084 B</text>
     <text x="749" y="295" fill="#f4f8fc" font-size="18" font-weight="400">2.191%</text>

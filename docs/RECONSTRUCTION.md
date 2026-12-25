@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 8,559 routines
-  and compiler-generated tables, totaling 394,178 bytes (95.07% of CODE).
+- [C CODE inventory](../tools/data/matching-routines.json) covers 8,529 routines
+  and compiler-generated tables, totaling 394,190 bytes (95.07% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
-  20,461 bytes (4.93% of CODE).
+  20,449 bytes (4.93% of CODE).
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
@@ -202,6 +202,14 @@ address. The target must be an instruction boundary in a registered,
 hash-verified C or assembly span. Compiler branches to an adjacent entry
 must still reach the exact ends of both diagnostic and ordinary publics.
 The audit does not rewrite these branches.
+
+The encounter caller starts after a 160-byte literal pool. Its two markers
+shift four branch displacements and later OMF fields. The ordinary context
+retains its complete production guards. The diagnostic context independently
+pins the instrumented public and fixup records, checks the same literal
+prefix and both local references, then uses the normal instruction, branch
+and relocation comparison. One complete six-byte invocation lies inside
+the 289-byte loop placement.
 
 A placement may cover part of an inline invocation only when both ends
 fall on instruction boundaries. In the runtime cases the complete public

@@ -584,12 +584,6 @@ ROUTINES = [
       66: 0x96cf7, 83: 0x96c78, 94: 0x309200, 112: 0x96c71, 140: 0x3091fe, 147: 0x309202, 166: 0x97ec4,
       191: 0x98b5c, 253: 0x96c71, 263: 0x309204, 324: 0x309212, 336: 0x309204, 344: 0x96c71, 395: 0x3091ec,
       451: 0x3091ec, 512: 0x3091ec, 526: 0x96c71, 536: 0x309204}),
-    ('encounter_spawn_prefix', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df5b, 597,
-     {3: 0x92814, 19: 0x92814, 47: 0xf7124, 58: 0x2840c8, 76: 0x2840a0,
-      106: 0x2840a4, 143: 0x92814, 175: 0xfdec0, 199: 0x2fc3c2, 213: 0x2fc3c2,
-      221: 0x309154, 231: 0x83be6, 244: 0x92814, 260: 0x8229b, 273: 0x92814,
-      417: 0x2840ae, 487: 0x2840b4, 508: 0x2840b5, 515: 0x2840ae, 523: 0x272020,
-      529: 0x2840b4, 555: 0x2840b2, 575: 0xfa994}),
     ('configure_text_rows_in_text_mode', 'runtime/graphics_text_rows.asm', 'graphics_text_rows.bin', 0x70f1d, 324,
      {12: 0x30920c, 53: 0x30920e, 89: 0x30920c, 203: 0x96c66, 215: 0x30920e, 315: 0x96c66}),
     ('configure_text_rows_in_graphics_mode', 'runtime/graphics_text_rows.asm', 'graphics_text_rows.bin', 0x71061, 238,
@@ -637,7 +631,6 @@ ROUTINES = [
         if address <= site + 0x5f1f8 < address + size})
       for name, address, size in GROUSCAN_PARTS),
     ('__CHP', 'runtime/chp.asm', 'chp.bin', 0x60304, 29, {}),
-    ('sequence_start_retained_355', 'fate/start_sequence.asm', 'startseq.bin', 0x12332, 6, {}),
     ('setupslopevlin2_', 'engine/slope2set.asm', 'slope2set.bin', 0x74e70, 71, {2: 478940, 8: 478969, 14: 478948, 20: 478981, 26: 478925, 32: 478960, 38: 478992, 60: 478919, 66: 478954}),
     ('slopevlin2_', 'engine/slope2.asm', 'slope2.bin', 0x74ec0, 90, {16: 3173028, 22: 3173032, 51: 3173036, 63: 3173040}),
     ('sethlinesizes_', 'engine/hspan.asm', 'hspan.bin', 0x73ff0, 157, {1: 475604, 6: 475630, 11: 475410, 18: 475484, 23: 475524, 28: 475557, 33: 475607, 39: 475488, 45: 475528, 51: 475561, 57: 475698, 63: 475729, 69: 475763, 75: 475800, 81: 475491, 87: 475531, 93: 475564, 99: 475721, 105: 475755, 111: 475792, 117: 475826, 134: 475700, 140: 475731, 146: 475771, 152: 475802}),
@@ -737,10 +730,6 @@ NON_ROUTINE_UNITS = [
      {}),
     ('prompt_video_mode_alignment', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf1, 1,
      {}),
-    ('encounter_save_ebp', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df33, 1, {}),
-    ('encounter_restore_ebp', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1e416, 1, {}),
-    ('level_encounter_spawn_positions', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1de8e, 128, {}),
-    ('level_encounter_spawn_counts', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df0e, 32, {}),
     ('banked_layout_table', 'runtime/graphics_banked_mode.asm', 'graphics_banked_mode.bin', 0x70b06, 24,
      {0: 0x70ba0, 4: 0x70be4, 8: 0x70c28, 12: 0x70c6c, 16: 0x70c91, 20: 0x70cb6}),
     ('extended_mode_table', 'runtime/graphics_extended_mode.asm', 'graphics_extended_mode.bin', 0x70744, 48,
@@ -894,11 +883,6 @@ GROUP_SLICES = {
     'difficulty_dispatch_alignment': (0, 1),
     'audio_dispatch_alignment': (0, 1),
     'help_dispatch_alignment': (0, 1),
-    'level_encounter_spawn_positions': (0, 759),
-    'level_encounter_spawn_counts': (128, 759),
-    'encounter_spawn_prefix': (161, 759),
-    'encounter_restore_ebp': (758, 759),
-    'encounter_save_ebp': (160, 759),
     'write_text_window': (0, 686),
     'scroll_text_window': (291, 746),
     'move_graphics_rows': (0, 531),
@@ -1264,7 +1248,6 @@ DATA_POINTER_SITES = {
 
     'initialize_vesa_mode_return': (),
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
-    'encounter_spawn_prefix': (106, 76, 58, 47, 19, 3, 143, 273, 260, 244, 231, 221, 213, 199, 175, 417, 575, 555, 529, 523, 515, 508, 487),
     'write_text_window': (49, 55, 61, 68, 91, 119, 156, 166, 178, 193, 200, 233, 245, 255, 266,
                           273, 282, 291, 297, 303, 310, 333, 341, 349, 375, 382, 397),
     'scroll_text_window': (14, 28, 35, 54, 64, 72, 98, 111, 125, 146, 155, 163, 173, 190, 196,
@@ -1497,22 +1480,6 @@ def verify(exe, directory, c_inventory):
                 format='NASM flat binaries', final_linked_placement_verified=False,
                 c_inventory_used_only_for_overlap_check=True, spans=rows)
 
-
-# Retain only uncovered original spawn instructions and the two literal arrays.
-_spawn_layout = json.loads((Path(__file__).parent/'data/encounter-spawn-layout.json').read_text(encoding='utf-8'))
-_old_spawn = {'encounter_spawn_prefix', 'encounter_save_ebp', 'encounter_restore_ebp'}
-ROUTINES[:] = [r for r in ROUTINES if r[0] not in _old_spawn]
-NON_ROUTINE_UNITS[:] = [r for r in NON_ROUTINE_UNITS if r[0] not in _old_spawn]
-for _name in _old_spawn:
-    GROUP_SLICES.pop(_name, None)
-    DATA_POINTER_SITES.pop(_name, None)
-for _name, _offset in [('level_encounter_spawn_positions', 0), ('level_encounter_spawn_counts', 128)]:
-    GROUP_SLICES[_name] = (_offset, _spawn_layout['assembly_size'])
-for _row in _spawn_layout['retained']:
-    _fixups = {int(k): v for k, v in _row['fixups'].items()}
-    ROUTINES.append((_row['symbol'], 'fate/level_encounter.asm', 'level_encounter.bin', _row['address'], _row['size'], _fixups))
-    GROUP_SLICES[_row['symbol']] = (_row['binary_offset'], _spawn_layout['assembly_size'])
-    DATA_POINTER_SITES[_row['symbol']] = tuple(_fixups)
 
 # Translated newline handling is compiled separately from the text output loop.
 _original = next(row for row in ROUTINES if row[0] == 'write_text_window')

@@ -5122,6 +5122,9 @@ OBJECT_NAMES['sequence_start_before_move'] = 'startseq'
 OBJECT_NAMES['sequence_start_move_and_finish'] = 'startseq'
 GROUPS['startseq'] = (1017, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['startseq'] = (('start_sequence_', 0),)
+OBJECT_NAMES['sequence_start_move_inputs'] = 'seqmove'
+GROUPS['seqmove'] = (1030, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['seqmove'] = (('sequence_move_layout_', 0),)
 
 OBJECT_NAMES.update({
     'initialize_vesa_mode_': 'vesainit',

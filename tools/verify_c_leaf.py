@@ -20772,8 +20772,8 @@ _tile_mode_oracle = json.loads((Path(__file__).parent / 'data/tile-view-modes.js
 LEAF_CONTEXT_SHA256['tile_modes_context_'] = _tile_mode_oracle['sha256']
 LEAF_CONTEXT_RECORDS['tile_modes_context_'] = _tile_mode_oracle['records']
 
-# Both placements use the same intact compiler object. Only the two register
-# moves at +0x355 have a different order. All fixups and branch operands are intact.
+# Two complete builds of the sequence starter. The 386 speed layout supplies
+# only the two movement loads. No branch, call or absolute field changes owner.
 _SEQUENCE_DATA = {
     '_start_sequence_sprites': 0x2040a0, '_start_sequence_sectors': 0x27c3a0,
     '_start_sequence_rows': 0x6807c, '_start_sequence_count': 0x7dee0,
@@ -20799,6 +20799,13 @@ for _symbol, _first, _last in (('sequence_start_before_move', 0, 853),
                                ('sequence_start_move_and_finish', 859, 1017)):
     LEAVES[_symbol] = (0x375dd + _first, _last - _first)
     LEAF_CODE_SLICES[_symbol] = ('start_sequence_', _first, _last, 1017)
+LEAF_CONTEXT_LITERALS['sequence_move_layout_'] = (0, hashlib.sha256(b'').hexdigest(), {})
+LEAF_CONTEXT_SHA256['sequence_move_layout_'] = (
+    '1c18a182c8fc2c2ce54a304eca20ec11ed8677ff73446029ae61f4d1036ca254')
+LEAF_CONTEXT_RECORD_SHA256['sequence_move_layout_'] = (
+    '8eeda29dabd1f8d76418e57e9275d74963a8ebc65c24f55f361aeaa7b92210c0')
+LEAVES['sequence_start_move_inputs'] = (0x37932, 6)
+LEAF_CODE_SLICES['sequence_start_move_inputs'] = ('sequence_move_layout_', 879, 885, 1030)
 
 # One complete numbered-board loader. The two smaller C objects are compiled
 # independently for the slot and tag replays and have no additional placement.

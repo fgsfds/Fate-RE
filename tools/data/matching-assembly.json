@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 1039,
-  "unique_code_bytes": 20461,
+  "routines": 1037,
+  "unique_code_bytes": 20449,
   "le_pointers": 431,
   "non_routine_code_spans": [
     {
@@ -2351,18 +2351,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "sequence_start_retained_355",
-      "source": "src/fate/start_sequence.asm",
-      "binary": "startseq.bin",
-      "sha256": "38e2a48eda1efe78ad456afa02aa2f6457037e2a9a5faae69b63bc72f7284d55",
-      "bytes": 6,
-      "raw_offset": "0x37932",
-      "loaded_address": "0x12332",
-      "public_entry": "0x12332",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "slopevlin2_",
       "source": "src/engine/slope2.asm",
       "binary": "slope2.bin",
@@ -2481,18 +2469,6 @@
       "public_entry": "0x74c40",
       "binary_offset": 80,
       "le_pointers": 2
-    },
-    {
-      "symbol": "encounter_spawn_retained_0",
-      "source": "src/fate/level_encounter.asm",
-      "binary": "level_encounter.bin",
-      "sha256": "2ea6021976c57cd1fb25ae6d1f264137ec6b39bf7c324dbf5395d6d474357072",
-      "bytes": 6,
-      "raw_offset": "0x43777",
-      "loaded_address": "0x1e177",
-      "public_entry": "0x1e177",
-      "binary_offset": 160,
-      "le_pointers": 0
     },
     {
       "symbol": "write_text_retained_64",

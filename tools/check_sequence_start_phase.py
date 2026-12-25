@@ -13,7 +13,7 @@ from unicorn.x86_const import (
 from check_start_hook import image
 import argparse
 from hashlib import sha256
-from check_start_sequence import (ADDRESS, FUNCTIONS, SIZE, bind, check as check_dependencies,
+from check_start_sequence import (ADDRESS, DATA, FUNCTIONS, SIZE, MOVE_PUBLIC, bind, check as check_dependencies,
                                   fixtures, placed as bind_placement, verified_placement)
 from verify_init_object_sequences import compiled_descriptors
 from verify_c_leaf import TARGET_SHA256,verify_leaf_relocations
@@ -228,7 +228,7 @@ def check_position_stream(memory,placed,compiled):
             cases+=1
     return cases
 
-def context_controls(blob, moves, reference):
+def context_controls(primary, movement, *, alternate=False):
     """Re-encode the real OMF records, then damage one property per case."""
     from dataclasses import replace
     from check_encounter_actor import rewrite_fixup
@@ -236,26 +236,30 @@ def context_controls(blob, moves, reference):
     from check_ripple_stack import mutate_public_byte
     from check_ripple_control import rename_external
 
-    public = 'start_sequence_'
+    public, blob, first, length = ((MOVE_PUBLIC, movement, 879, 1030) if alternate else
+                                   ('start_sequence_', primary, 853, SIZE))
     _, _, externals, _, fixups = parsed_leaf_object(blob)
-    assert len(fixups) == 64 and sum(f.relative for f in fixups) == 14
+    assert len(fixups) == (63 if alternate else 64) and sum(f.relative for f in fixups) == 14
     clean, changed = rewrite_fixup(blob, lambda f: False, lambda f: f)
-    assert not changed and bind(clean) == bind(blob)
+    assert not changed and bind(clean, public=public) == bind(blob, public=public)
     checks = 0
 
     def reject(damaged, reason):
         nonlocal checks
         try:
-            bind_placement(damaged, moves)
+            if alternate:
+                bind_placement(primary, damaged)
+            else:
+                bind_placement(damaged, movement)
         except ValueError as error:
             assert reason in str(error), str(error)
         else:
             raise AssertionError('Sequence OMF mutation escaped ' + reason)
         checks += 1
 
-    for site in (0, 5, 17, 30, 31, 852, *range(853, 859), 859, SIZE - 1):
+    for site in (0, 5, 17, 30, 31, *range(first - 1, first + 7), length - 1):
         reject(mutate_public_byte(blob, public, site), 'context digest')
-    reject(move_zero_public(blob, public, shift=SIZE), 'literal prefix')
+    reject(move_zero_public(blob, public, shift=length), 'literal prefix')
     reject(rename_external(blob, b'sequence_move_', b'sequence_movx_'), 'fixup records')
     for fix in fixups:
         # An identical-looking literal or displacement cannot replace a FIXUPP.
@@ -273,30 +277,24 @@ def context_controls(blob, moves, reference):
                 blob, lambda f: f.relative == relative and f.target != (2, index), change)
             assert changed
             reject(bad, 'fixup records')
-    for bad in (moves[:-1], moves + b'\x90', moves[4:] + moves[:4]):
-        try:
-            verified_placement(reference, blob, bad)
-        except ValueError as error:
-            assert 'fragment length' in str(error) or 'bytes or field count' in str(error)
-        else:
-            raise AssertionError('Sequence movement mutation escaped')
-        checks += 1
     return checks
 
 
-def main(exe, build, movement=None):
+def main(exe, build):
     if not __debug__:
         raise RuntimeError('Assertions must remain enabled')
     reference = exe.read_bytes()
     assert sha256(reference).hexdigest() == TARGET_SHA256
     blob = (build/'startseq.obj').read_bytes()
-    moves = (movement or build/'asm/startseq.bin').read_bytes()
+    moves = (build/'seqmove.obj').read_bytes()
     owner = reference[ADDRESS + 0x25600:ADDRESS + 0x25600 + SIZE]
     assert sha256(owner).hexdigest() == 'a3eb1412de15a73667cfd1f93625647f672f9c20c6a1f5fc69c19fda0fab5225'
     raw, fields = bind(blob)
     assert len(raw) == SIZE and len(fields) == 50
     assert raw[:853] == owner[:853] and raw[859:] == owner[859:]
-    assert moves == owner[853:859] == bytes.fromhex('8b54240c89e8')
+    alternate, alternate_fields = bind(moves, True, PRIVATE, public=MOVE_PUBLIC)
+    assert len(alternate) == 1030 and len(alternate_fields) == 49
+    assert alternate[879:885] == owner[853:859] == bytes.fromhex('8b54240c89e8')
     assert raw[853:859] == bytes.fromhex('89e88b54240c')
     pointers = read_le_fixups(reference)['pointers']
     verify_leaf_relocations(raw, fields, pointers, ADDRESS, code_bindings={})
@@ -314,7 +312,21 @@ def main(exe, build, movement=None):
                 assert base + i + 4 + struct.unpack_from('<i', body, i)[0] == FUNCTIONS[name]
             else:
                 assert struct.unpack_from('<I', body, fix.offset)[0] == fields[fix.offset] + 0x80000
-    checks = context_controls(blob, moves, reference)
+    # The speed layout shares the same call targets. Its DATA sites are
+    # private, so compare to its symbolic OMF records, never to game offsets.
+    segments, _, externals, _, fixes = parsed_leaf_object(moves)
+    for fix in fixes:
+        assert (fix.segment, fix.target[0], fix.width, fix.frame) == (1, 2, 4, (1, 2))
+        name = externals[fix.target[1]]
+        i = fix.offset
+        if fix.relative:
+            assert alternate[i - 1] == 0xe8
+            assert PRIVATE + i + 4 + struct.unpack_from('<i', alternate, i)[0] == FUNCTIONS[name]
+        else:
+            addend = struct.unpack_from('<I', segments[1]['data'], i)[0]
+            target = (0x80000 + DATA[name] + addend + fix.displacement) & 0xffffffff
+            assert struct.unpack_from('<I', alternate, i)[0] == alternate_fields[i] == target
+    checks = context_controls(blob, moves) + context_controls(blob, moves, alternate=True)
     compiled_streams = {
         name: full[entry - ADDRESS:entry - ADDRESS + size]
         for name, entry, size in (('position', 0x1221f, 51), ('shade', 0x12143, 14),
@@ -334,18 +346,23 @@ def main(exe, build, movement=None):
             raise AssertionError('Scalar fixture accepted ' + name + ' semantic mutation')
     for case in CASES:
         expected = scalar(case)
-        for entry, code in ((ADDRESS, None), (PRIVATE, full), (PRIVATE, relocated), (ADDRESS, placed)):
+        for entry, code in ((ADDRESS, None), (PRIVATE, full), (PRIVATE, alternate), (PRIVATE, relocated), (ADDRESS, placed)):
             observed = execute(memory, case, entry, entry, code)
             assert observed == expected, (case.name, observed[-1], expected[-1])
     result = check_dependencies(exe, build/'startseq.obj', build/'advance.obj',
                                 build/'add.obj', build/'initseq.obj')
-    assert not result['c_candidate_exact'] and result['compiler_bytes'] == 1011
+    assert not result['c_candidate_exact'] and result['compiler_bytes'] == SIZE
+    assert result['exact_code'] and result['assembly_bytes'] == 0
     descriptors = compiled_descriptors((build/'initseq.obj').read_bytes())
     advance, append = (build/'advance.obj').read_bytes(), (build/'add.obj').read_bytes()
-    for entry, code in ((ADDRESS, placed), (PRIVATE, relocated)):
+    # Run the longer speed layout at two private addresses. At the original
+    # address it would overwrite the first thirteen bytes of advancement.
+    other, _ = bind(moves, True, PRIVATE + 0x2000, public=MOVE_PUBLIC)
+    for entry, code in ((ADDRESS, placed), (PRIVATE, relocated),
+                        (PRIVATE, alternate), (PRIVATE + 0x2000, other)):
         rows = fixtures(reference, blob, advance, append, descriptors, code, address=entry)
         assert rows == result['cases'] and len(rows) == 30
-    print(f'PASS: 1011 compiler bytes and 6 retained movement bytes. '
+    print('PASS: 1017 compiler bytes from two complete C layouts. '
           f'50 DATA sites, 14 calls, {checks} negative controls, 48 position cases, '
           '8 scalar cases, 30 original/compiled/placed/relocated comparisons. '
           'Callbacks modeled with real returns. No gameplay or fatal exit exercised.')
@@ -354,6 +371,5 @@ def main(exe, build, movement=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('exe',type=Path);parser.add_argument('build',type=Path)
-    parser.add_argument('--moves', type=Path, help='Assembled movement arguments for a staged build')
     args = parser.parse_args()
-    main(args.exe, args.build, args.moves)
+    main(args.exe, args.build)
