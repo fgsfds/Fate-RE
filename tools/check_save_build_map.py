@@ -41,11 +41,12 @@ def record(index, size):
     return bytes((index * 17 + byte) & 0xff for byte in range(size))
 
 
-def exercise(body, tail, raw_fd, sector_count, wall_count, lists, fail_writes, *, entry, visited):
+def exercise(body, tail, raw_fd, sector_count, wall_count, lists, fail_writes, *,
+             entry, visited, restore=TAIL):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(entry, body)
-    cpu.mem_write(TAIL, tail)
+    cpu.mem_write(restore, tail)
     events = []
     cpu.hook_add(UC_HOOK_CODE, lambda _m, at, _size, _data: visited.add(at - entry),
                  begin=entry, end=entry + SIZE - 1)
@@ -121,6 +122,17 @@ def expected(raw_fd, sector_count, wall_count, lists, fail_writes):
     return 0, [*events, *(('write', block) for block in blocks), ('close',)]
 
 
+def map_cases():
+    boards = ((1023, (55, 9)), (3, (7, 18, 2)), (0, (21,)), (1024, (60,)))
+    return (
+        (0xaabbffff, 3, 4, boards, False), (0xabab0005, 0, 0, (), False),
+        (0x7abc1234, 2, 3, boards, False), (0x45670000, 1, 0, boards, True),
+        (0xffcc8000, 0, 1, ((1024, (3,)),), False),
+        (0x00007fff, 1, 2, ((0, (4095, 0)), (1023, (4094,))), False),
+        (0xdeadfffe, 0, 0, ((511, (2, 1)), (1024, (0,))), True),
+    )
+
+
 def check(executable, obj):
     name = 'save_build_map_'
     code, refs = bind_leaf_details(obj, name, OFFSETS, address=ENTRY, functions=FUNCTIONS)
@@ -147,14 +159,7 @@ def check(executable, obj):
     assert original == code and tail == bytes.fromhex('5d 5f 5e c2 08 00')
     offsets = {at for at, *_ in Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(original, 0)}
     assert len(offsets) == 106
-    boards = ((1023, (55, 9)), (3, (7, 18, 2)), (0, (21,)), (1024, (60,)))
-    cases = (
-        (0xaabbffff, 3, 4, boards, False), (0xabab0005, 0, 0, (), False),
-        (0x7abc1234, 2, 3, boards, False), (0x45670000, 1, 0, boards, True),
-        (0xffcc8000, 0, 1, ((1024, (3,)),), False),
-        (0x00007fff, 1, 2, ((0, (4095, 0)), (1023, (4094,))), False),
-        (0xdeadfffe, 0, 0, ((511, (2, 1)), (1024, (0,))), True),
-    )
+    cases = map_cases()
     for entry, body in ((ENTRY, original), (ENTRY, code), (alternate, moved)):
         visited = set()
         for args in cases:

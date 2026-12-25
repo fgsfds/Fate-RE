@@ -35,12 +35,13 @@ CASES = (
 )
 
 
-def run_case(code, original, endpoint, z, horizon, bounds, planar, reflection, marker_row):
+def run_case(code, original, endpoint, z, horizon, bounds, planar, reflection, marker_row,
+             *, entry=ENTRY, restore=RESTORE):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3F0000)
-    cpu.mem_write(ENTRY, code)
+    cpu.mem_write(entry, code)
     cpu.mem_write(GETANGLE, original[GETANGLE:GETANGLE + 300])
-    cpu.mem_write(RESTORE, original[RESTORE:RESTORE + 6])
+    cpu.mem_write(restore, original[restore:restore + 6])
 
     def put(fmt, name, *values, offset=0):
         cpu.mem_write(DS + DATA_OFFSETS['_' + name] + offset, pack('<' + fmt, *values))
@@ -90,8 +91,8 @@ def run_case(code, original, endpoint, z, horizon, bounds, planar, reflection, m
         tail_stack.append(machine.reg_read(UC_X86_REG_ESP))
 
     cpu.hook_add(UC_HOOK_INSN, record_port, None, 1, 0, UC_X86_INS_OUT)
-    cpu.hook_add(UC_HOOK_CODE, record_restore, begin=RESTORE, end=RESTORE)
-    cpu.emu_start(ENTRY, STOP, count=6000)
+    cpu.hook_add(UC_HOOK_CODE, record_restore, begin=restore, end=restore)
+    cpu.emu_start(entry, STOP, count=6000)
 
     assert tail_stack == [STACK - 12], 'shared return frame differs'
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP, 'did not return'

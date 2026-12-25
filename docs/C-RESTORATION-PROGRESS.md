@@ -19,6 +19,29 @@ and the saved record layout. The [packed records](../src/fate/crush.h)
 also supply the sprite flattening code. The [link trial](../experiments/conventional/README.md#linked-board-and-sequence-initializers)
 connects crushers to the real animation, interpolation and status functions.
 
+### Movement, mirror preparation and map I/O
+
+The [movement unit](../src/engine/movement_unit.c) contains seven
+procedures in their original relative order. It accounts for 10,309
+bytes, 235 data references and 43 calls. Visibility and wall pushing
+use the return in `copytilepiece`. Line building, height queries and
+mirror preparation use the one in `clipmove`. Both Watcom versions
+emit all five local jumps. The bundled build regains 15 compiler bytes.
+The historical profile still uses separate height and wall push objects
+with nine bytes of inline stack cleanup.
+
+The [fixture](../tools/check_movement_unit.py) checks six individual
+objects and runs both returns at two new addresses. All 133 height
+cases run through the original six-byte restore and check the final
+stack pointer and preserved registers. The [collision trial](../experiments/conventional/README.md#linked-movement-and-collision-queries)
+also verifies that these calls and hitscan share one sector queue.
+
+The [map reader](../src/fate/load_build_map.c) now uses three Build
+`clearbuf` operations. Watcom prepares the first read's width and
+destination between the string stores. This returns eight bytes to C.
+Compiling the reader and [writer](../src/fate/save_build_map.c) with
+the wall scans restores six more bytes of frame cleanup.
+
 ### Bitmap text and palette returns
 
 The [256-color text renderer](../src/engine/draw_screen_text.c) draws each
@@ -28,34 +51,36 @@ and palette frames and use the same `ret 8` in `wallscan`. This replaces
 26 inline bytes in the text renderer and three in the palette builder.
 The existing wall pair stays adjacent and supplies all 6,219 bytes once.
 
-The [fixture](../tools/check_column_text.py) compares all four functions
-against the three separate objects and executes the grouped callers at
+The [fixture](../tools/check_column_text.py) compares all six functions
+against five separate objects and executes the grouped callers at
 two addresses. Twelve text cases cover all 159 instructions and check
 the port sequence, pixel writes and guards. Forty-five palette cases
-check allocation, tinting and remapping at each address.
+check allocation, tinting and remapping at each address. Five load and
+seven save scenarios check the two map functions at both addresses.
 
 ### Shared video returns
 
-The [video unit](../src/engine/video_unit.c) supplies 12,541 bytes across
-17 complete functions. Watcom 10.5 needs the ceiling and column functions
+The [video unit](../src/engine/video_unit.c) supplies 12,664 bytes across
+18 complete functions. Watcom 10.5 needs the ceiling and column functions
 first to share their returns. The [10.0a renderer](../experiments/conventional/render.c)
 emits them with the original relative order. Both use the same C bodies.
 
 The grouped code replaces the last five-byte standalone VESA jump and
-34 inline bytes. Wall ordering gains five register saves and eight exit
+37 inline bytes. Wall ordering gains five register saves and eight exit
 bytes. The page selector, presenter, translucent wall scan, art loader,
-screen capture, masked wall and polygon filler each regain a three-byte
+screen capture, masked wall, polygon filler and view-angle table each
+regain a three-byte
 frame release. [Marker evidence](../tools/data/watcom-video-unit-transfer.json)
-shows no loss of compiler instructions. All 18 former placements still
+shows no loss of compiler instructions. All 19 former placements still
 undergo separate byte and LE checks.
 
 The [verifier](../tools/video_unit.py) checks CODE, public order and the
-ordered OMF records, then decodes 16 direct jumps into three register
+ordered OMF records, then decodes 17 direct jumps into three register
 restores. The exact linker preserves each opcode and condition. When
 the publics move apart, only the displacement changes to reach the same
 point inside the same function. The [fixture](../tools/check_video_unit.py)
-checks all 680 DATA and 113 relative operands against 11 separate objects.
-Thirteen former external references now reach the same register restores
+checks all 685 DATA and 113 relative operands against 12 separate objects.
+Fourteen former external references now reach the same register restores
 locally. Two jumps were already local to the separate objects. The last
 one replaces the private VESA return. At two contiguous placements every
 local jump must keep the compiler's original bytes.
@@ -1579,12 +1604,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,622 | 90.108% |
+| Compiler-generated instructions | 373,654 | 90.115% |
 | Compiler tables and alignment | 5,321 | 1.283% |
-| Inline assembly in C objects | 15,252 | 3.678% |
+| Inline assembly in C objects | 15,220 | 3.671% |
 | Standalone assembly, tables and alignment | 20,444 | 4.931% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,696 | 8.609% |
+| **Known assembly including inline assembly** | 35,664 | 8.601% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

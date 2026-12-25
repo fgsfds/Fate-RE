@@ -1,6 +1,6 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "62949e9af3b892cb25b8680289f550624991087d22cfb855f00d4d0c332e32f4",
+  "source_sha256": "73db74405fc883a1fbd327123089b17f2a62e87e4bf141b5f905260825eaef71",
   "source_headers": {
     "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
     "src/engine/bufbyte.h": "c78a118daee606803d8d041e6680d80d8774908a47d7ff64d1dfc8f735aea0ea",
@@ -11,6 +11,7 @@
     "src/engine/fillpolygon.c": "d06403f0275f6cfcfeae3362fee9e318dbd3ece14898eaeea2db98cc5c733153",
     "src/engine/load_art_files.c": "c017ac3895215377a87444f82c3fe7a885ad048d4f6ffc458c4c5223e90cbd45",
     "src/engine/present_regions.c": "7b447e1adddbcb7f367860a83068ca81f433ce394af5cf9ece15cf14d6afe5f7",
+    "src/engine/rebuild_view_angle_table.c": "a1279fc3ae1a32f71f89f86afb1c432ac42dd2bee009dbc4b12511d0bd3f8b8d",
     "src/engine/scale4.h": "758cf338d25c83eb6763efc30538ea5141c51eba1fb59995f8b5a15dfddcf03b",
     "src/engine/screencapture.c": "747e6fdde264f40b2598146cf6a73747fd45dc4e3c679e254e9fa9b6debd1bf6",
     "src/engine/transcol.c": "95489a9c5d6b5faaf0f85dd0a55682b2f71d6e453f4d6d9fb1a103821994430c",
@@ -24,15 +25,15 @@
   },
   "objects": {
     "videoun.obj": {
-      "object_sha256": "d0848c71835d8191c5543f11b4737fd3977506e6f0cb2d9215c4c775f8cf2881",
-      "marker_object_sha256": "f6382ba8a733e9790dc1397c5c126ee7b38c710ef24e97c8126c475fc4654efc"
+      "object_sha256": "5f769e1290f258a13e1e934983c5229130dcc4ecc49f5c2a75bea7ea6a272b0f",
+      "marker_object_sha256": "e733077e914e1bdff820fb4e1db5950c3e7d24706efbd4b400b56bef00dbf193"
     }
   },
   "baseline_inventory_sha256": "75b1f8e4c4e3ca5b1e66f306f17c57d223ffaab42d6e6e9a7dd65bd053547311",
-  "inventory_sha256": "e25aed6e2e076d58faf694bab5a2d387fed4fc3deeb90faa92f75d82c00d7e3d",
+  "inventory_sha256": "efe82d2c467d43af1260275d87df0df206b4ae9992e5a2fb1f3fe1e461e83a5b",
   "previous_standalone_bytes": 5,
-  "previous_inline_transferred": 34,
-  "net_compiler_bytes": 39,
+  "previous_inline_transferred": 37,
+  "net_compiler_bytes": 42,
   "transfers": [
     {
       "symbol": "initialize_vesa_mode_",
@@ -489,6 +490,50 @@
         [
           1327,
           1330
+        ]
+      ]
+    },
+    {
+      "symbol": "rebuild_view_angle_table_",
+      "object": "videoun.obj",
+      "raw_offset": 509071,
+      "bytes": 123,
+      "compiler_bytes": 111,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          20,
+          26
+        ],
+        [
+          82,
+          88
+        ]
+      ],
+      "compiler_public": "rebuild_view_angle_table_",
+      "compiler_public_bytes": 123,
+      "compiler_slice": [
+        0,
+        123
+      ],
+      "previous_inline_ranges": [
+        [
+          20,
+          26
+        ],
+        [
+          82,
+          88
+        ],
+        [
+          115,
+          118
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          115,
+          118
         ]
       ]
     },

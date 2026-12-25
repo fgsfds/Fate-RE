@@ -87,10 +87,9 @@ source.
 
 The [movement trial](../experiments/conventional/README.md#movement-and-height-queries)
 uses WMAKE and WLIB 10.5 with either WCC386 version. Each produced
-the same 7,780 CODE bytes and 191 ordered OMF fields. Both the collision
-line generator and the height query jump to the sliding routine's
-six-byte return. The separate height query needs an explicit stack
-release and external exit. When compiled together WCC386 supplies both.
+the same 10,309 CODE bytes and 278 ordered OMF fields. The seven
+functions share two returns. Watcom generates the frame releases and
+all five local jumps to the original restore sequences.
 These trials leave the exact build in place.
 
 The [editor link](../experiments/conventional/README.md#linked-map-editor)
@@ -522,20 +521,19 @@ audio and sequence providers still need full integration.
 ## Movement and collision queries
 
 The [collision trial](../experiments/conventional/README.md#linked-movement-and-collision-queries)
-links 15 engine functions from two source-built libraries. Watcom 10.0a
-compiled the complete hitscan unit, including both intersection helpers.
-WLINK pulled all seven collision members to satisfy the movement unit.
-Their map order differs from the physical archive order. The 7,780-byte
-movement unit still places `getzrange` directly after `getcliplines`.
-The demo has intervening functions, so the final jump to the shared
-`clipmove` exit has a different displacement.
+links 22 engine functions from two source-built libraries. Watcom 10.0a
+compiled the movement group and the complete hitscan unit, including
+both intersection helpers. WLINK selected all ten collision members.
+Visibility, sliding, line building, wall pushing, height queries and
+hitscan all resolve their sector queue references to the same array.
 
-The link adds 15,359 distinct CODE bytes to WLINK coverage after excluding
-the 823-byte slope module. Of these bytes, 7,780 from movement and 225
-from `clipinsideboxline` already had WLIB coverage. The net WMAKE gain is
-7,354 bytes. Neither the test state nor the three temporary exit labels
-receive credit. Recover their real owners and preserve function order
-before using this layout for the full image.
+The two libraries supply 19,366 bytes. The slope module already appears
+in the baseline, leaving 18,543 distinct bytes and 324 sites in this
+part of the report. Five modules also appear in the renderer and count
+once. Visibility and mirror preparation increase total coverage by
+1,194 bytes and 45 sites. Three temporary exits, a tile-loading callback
+and storage remain in the trial host. The full link still needs the
+corresponding providers and the demo's intervening procedures.
 
 ## Board route initializers
 

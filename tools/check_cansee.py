@@ -22,7 +22,7 @@ from verify_c_leaf import (
 
 SYMBOL = 'cansee_'
 ENTRY, STACK, STOP = 0x50d33, 0x3ff000, 0x3fff00
-DATA = {name: DS + DATA_OFFSETS['_' + name] for name in ('sector', 'wall', 'visibility_queue')}
+DATA = {name: DS + DATA_OFFSETS['_' + name] for name in ('sector', 'wall', 'clipsectorlist')}
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 ARGS = (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX)
 CASES = (
@@ -70,17 +70,17 @@ def layout(blockers, floors, slopes):
     return bytes(sector), bytes(wall)
 
 
-def check_case(code, original, start, end, blockers, floors, slopes, visible, queued):
+def check_case(code, original, start, end, blockers, floors, slopes, visible, queued, *, entry=ENTRY):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
     machine.mem_write(0x10000, original[0x10000:])
-    machine.mem_write(ENTRY, code)
+    machine.mem_write(entry, code)
     sectors, walls = layout(blockers, floors, slopes)
     machine.mem_write(DATA['sector'], sectors)
     machine.mem_write(DATA['wall'], walls)
     table = DS + DATA_OFFSETS['_sqrtable']
     machine.mem_write(table, pack('<2048H', *(table_value(index) for index in range(2048))))
-    queue = DATA['visibility_queue']
+    queue = DATA['clipsectorlist']
     machine.mem_write(queue - 4, b'left' + b'\xcd' * 16 + b'edge')
     for index, reg in enumerate(SAVED):
         machine.reg_write(reg, 0x123400 + index)
@@ -88,7 +88,7 @@ def check_case(code, original, start, end, blockers, floors, slopes, visible, qu
         machine.reg_write(reg, value & 0xffffffff)
     machine.reg_write(UC_X86_REG_ESP, STACK)
     machine.mem_write(STACK, pack('<I4i', STOP, *end))
-    machine.emu_start(ENTRY, STOP, count=50000)
+    machine.emu_start(entry, STOP, count=50000)
 
     assert machine.reg_read(UC_X86_REG_EAX) == visible
     assert machine.mem_read(queue - 4, 24) == (

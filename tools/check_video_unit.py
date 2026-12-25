@@ -1,7 +1,8 @@
-"""Compare the combined display unit with all eleven isolated compiler objects."""
+"""Compare the combined display unit with all twelve isolated compiler objects."""
 import argparse
 from pathlib import Path
 
+import check_view_angle_table as angles
 import check_wallfront as wall
 import video_unit as unit
 from check_runtime_copy_interiors import mutate_code, mutate_external
@@ -19,7 +20,7 @@ def fields(parsed, start, size):
             continue
         if (f.target[0] != 2 or f.frame[0] != 1 or f.frame[1] not in groups or
                 f.width != 4 or f.location != 9 or f.offset+4 > start+size or f.displacement):
-            raise ValueError('Unexpected video fixup')
+            raise ValueError('Unexpected engine fixup')
         yield (f.offset-start, names[f.target[1]], f.relative,
                segments[1]['data'][f.offset:f.offset+4])
 
@@ -57,7 +58,7 @@ def check_controls(build, parsed, jumps, controls):
             skip.update(range(size-5, size))
         if (same != list(fields(parsed, start, size)) or len(old) != size or
                 any(a != b and pc not in skip for pc, (a, b) in enumerate(zip(old, code)))):
-            raise ValueError('Changed video instructions or operands in ' + name)
+            raise ValueError('Changed engine instructions or operands in ' + name)
     return len(split), shared
 
 
@@ -85,7 +86,14 @@ def place_group(blob, parsed, base, size, absolute, relative):
 
 
 def place(blob, parsed, base):
-    result, targets = place_group(blob, parsed, base, unit.SIZE, 680, 113)
+    result, targets = place_group(blob, parsed, base, unit.SIZE, 685, 113)
+    entry = targets['rebuild_view_angle_table_']
+    restore = targets['transmaskvline_'] + angles.TAIL - FUNCTION_ADDRESSES['transmaskvline_']
+    table = result[entry-base:entry-base+angles.SIZE]
+    tail = result[restore-base:restore-base+6]
+    for case in angles.named_cases():
+        observation = angles.exercise(table, case, tail=tail, entry=entry, restore=restore)
+        angles.check_reference(case, observation)
     entry = targets['wallfront_']
     restore = targets['ceilspritescan_'] + wall.RESTORE - FUNCTION_ADDRESSES['ceilspritescan_']
     body = bytes(result[entry-base:entry-base+wall.SIZE])
@@ -101,7 +109,7 @@ def check(build):
     code = segments[1]['data']
     jumps = unit.checked_returns(code, publics, parsed_record_digest(names, groups, fixes), unit.layout(LEAVES))
     controls = {name: OBJECT_NAMES[unit.SPLIT[name]] for name in unit.PUBLICS}
-    assert check_controls(build, parsed, jumps, controls) == (11, 13)
+    assert check_controls(build, parsed, jumps, controls) == (12, 14)
     for base in (0x220000, 0x330000):
         place(blob, parsed, base)
 
@@ -118,8 +126,8 @@ def check(build):
             offset = start+pc+(2 if len(spec) == 3 else 1)
             reject(mutate_code(blob, offset, code[offset] ^ 1))
     reject(mutate_external(blob, b'query_vesa_mode_', b'query_vesa_modX_'))
-    print(f'PASS: {unit.SIZE} video bytes, {len(publics)} publics, 11 split objects, '
-          '680 DATA and 113 relative operands, 16 local returns, two placements')
+    print(f'PASS: {unit.SIZE} video bytes, {len(publics)} publics, 12 split objects, '
+          '685 DATA and 113 relative operands, 17 local returns, two placements')
 
 
 if __name__ == '__main__':

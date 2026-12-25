@@ -17,9 +17,9 @@ class CompilerGroups(unittest.TestCase):
     def test_combined_video_keeps_all_split_controls(self):
         import video_unit as unit
         from verify_c_leaf import CONTROL_LEAVES
-        self.assertEqual(GROUPS[unit.UNIT], (12541, unit.PUBLICS))
-        self.assertEqual(len(unit.layout(LEAVES)), 17)
-        self.assertEqual(sum(CONTROL_LEAVES[k][1] for k in unit.SPLIT.values()), 12536)
+        self.assertEqual(GROUPS[unit.UNIT], (12664, unit.PUBLICS))
+        self.assertEqual(len(unit.layout(LEAVES)), 18)
+        self.assertEqual(sum(CONTROL_LEAVES[k][1] for k in unit.SPLIT.values()), 12659)
         self.assertEqual(LEAVES['wallfront_'], (0x6a913, 532))
         self.assertNotIn('wallfront_geometry_', LEAVES)
         self.assertEqual(LEAVES['initialize_vesa_mode_'], (0x6930c, 1072))
@@ -35,36 +35,63 @@ class CompilerGroups(unittest.TestCase):
     def test_column_callers_keep_the_split_controls_and_wall_pair(self):
         import video_unit as unit
         from verify_c_leaf import CONTROL_LEAVES
-        self.assertEqual(GROUPS[unit.COLUMN_UNIT], (7200, unit.COLUMN_PUBLICS))
+        self.assertEqual(GROUPS[unit.COLUMN_UNIT], (7979, unit.COLUMN_PUBLICS))
         layout = unit.layout(LEAVES, unit.COLUMN_PUBLICS, unit.COLUMN_SIZE)
-        self.assertEqual([start for _, start, _ in layout], [0, 3082, 6219, 6738])
+        self.assertEqual([start for _, start, _ in layout], [0, 3082, 6219, 6738, 7200, 7601])
         for name in unit.COLUMN_PUBLICS[:2]:
             self.assertEqual(OBJECT_NAMES[name], 'wallcols')
-        for name, obj in (('draw_screen_text_', 'scrntxt'), ('makepalookup_', 'palookmk')):
+        for name, obj in (('draw_screen_text_', 'scrntxt'), ('makepalookup_', 'palookmk'),
+                          ('load_build_map_', 'loadmap'), ('save_build_map_', 'savemap')):
             self.assertEqual(OBJECT_NAMES[name], unit.COLUMN_UNIT)
             isolated = unit.COLUMN_SPLIT[name]
             self.assertEqual(OBJECT_NAMES[isolated], obj)
             self.assertEqual(CONTROL_LEAVES[isolated], LEAVES[name])
         symbols = ((1, 0, 'wallscan_'), (1, 6, 'maskwallscan_'),
-                   (1, 8, 'draw_screen_text_'), (1, 13, 'makepalookup_'))
-        code = bytes.fromhex('5d5f5ec20800 ebf8 e9f3ffffff e9eeffffff')
-        self.assertEqual(unit.decode_returns(code, symbols, columns=True),
+                   (1, 8, 'draw_screen_text_'), (1, 13, 'makepalookup_'),
+                   (1, 18, 'load_build_map_'), (1, 23, 'save_build_map_'))
+        code = bytes.fromhex('5d5f5ec20800 ebf8 e9f3ffffff e9eeffffff e9e9ffffff e9e4ffffff')
+        self.assertEqual(unit.decode_returns(code, symbols, unit.COLUMN_UNIT),
                          {name: {0: ('wallscan_', 0)} for name in unit.COLUMN_SPLIT})
-        for site in (0, 4, 9, 14):
+        for site in (0, 4, 9, 14, 19, 24):
             broken = bytearray(code)
             broken[site] ^= 1
             with self.assertRaises(ValueError):
-                unit.decode_returns(bytes(broken), symbols, columns=True)
+                unit.decode_returns(bytes(broken), symbols, unit.COLUMN_UNIT)
+
+    def test_movement_keeps_two_distinct_stack_cleanups(self):
+        import video_unit as unit
+        from verify_c_leaf import CONTROL_LEAVES
+        self.assertEqual(GROUPS[unit.MOVE_UNIT], (10309, unit.MOVE_PUBLICS))
+        layout = unit.layout(LEAVES, unit.MOVE_PUBLICS, unit.MOVE_SIZE)
+        self.assertEqual([start for _, start, _ in layout], [0, 336, 818, 1691, 5632, 6631, 9597])
+        for name, isolated in unit.MOVE_SPLIT.items():
+            self.assertEqual(OBJECT_NAMES[name], unit.MOVE_UNIT)
+            self.assertNotEqual(OBJECT_NAMES[isolated], unit.MOVE_UNIT)
+            self.assertEqual(CONTROL_LEAVES[isolated], LEAVES[name])
+
+        symbols = ((1, 0, 'copytilepiece_'), (1, 6, 'clipmove_'), (1, 12, 'caller_'))
+        data = bytearray.fromhex('5d5f5ec21000 5d5f5ec21800')
+        for target in (0, 0, 6, 6, 6):
+            data.append(0xe9)
+            data.extend((target-len(data)-4).to_bytes(4, 'little', signed=True))
+        jumps = unit.decode_returns(bytes(data), symbols, unit.MOVE_UNIT)['caller_']
+        self.assertEqual(jumps[0], ('copytilepiece_', 0))
+        self.assertEqual(jumps[10], ('clipmove_', 0))
+        for offset, delta in ((4, 8), (10, -8), (13, 6), (23, -6), (23, 1)):
+            changed = data.copy()
+            changed[offset] += delta
+            with self.assertRaises(ValueError):
+                unit.decode_returns(bytes(changed), symbols, unit.MOVE_UNIT)
 
     def test_video_shared_branches_decode_only_complete_restore_entries(self):
-        from video_unit import decode_returns
+        from video_unit import UNIT, decode_returns
         # Three entry points, with the last two sharing a suffix.
         symbols = ((1, 0, 'ceilspritescan_'), (1, 6, 'transmaskvline_'), (1, 13, 'caller_'))
         data = bytearray.fromhex('5d5f5e595bc3 5d5f5e5a595bc3')
-        for i, target in enumerate([0]*5 + [6]*9 + [7]*2):
+        for i, target in enumerate([0]*5 + [6]*9 + [7]*3):
             data.extend(b'\x0f\x84' if i == 0 else b'\xe9')
             data.extend((target-len(data)-4).to_bytes(4, 'little', signed=True))
-        group = decode_returns(bytes(data), symbols)['caller_']
+        group = decode_returns(bytes(data), symbols, UNIT)['caller_']
         self.assertEqual(group[0], ('ceilspritescan_', 0, 0x84))
         self.assertEqual(group[6], ('ceilspritescan_', 0))
         self.assertEqual(group[26], ('transmaskvline_', 0))
@@ -73,9 +100,9 @@ class CompilerGroups(unittest.TestCase):
             broken = bytearray(data)
             broken[idx] = value
             with self.assertRaises(ValueError):
-                decode_returns(bytes(broken), symbols)
+                decode_returns(bytes(broken), symbols, UNIT)
         with self.assertRaises(ValueError):
-            decode_returns(bytes(data[:-5]), symbols)
+            decode_returns(bytes(data[:-5]), symbols, UNIT)
 
     def test_video_groups_preserve_the_complete_adjacent_procedures(self):
         for unit, origin, size in (('vesabios', 0x6901d, 751), ('vesapage', 0x6973c, 228)):

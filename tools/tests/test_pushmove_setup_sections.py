@@ -103,7 +103,8 @@ class WholeWallPush(unittest.TestCase):
         from check_pushmove_frame import frame_controls
         self.assertEqual([(k, v) for k, v in LEAVES.items() if 0x794dd <= v[0] < 0x798c4],
                          [('pushmove_', (0x794dd, 999))])
-        self.assertEqual(OBJECT_NAMES['pushmove_'], 'pushmove')
+        self.assertEqual(OBJECT_NAMES['pushmove_'], 'movegeo')
+        self.assertEqual(OBJECT_NAMES['split_pushmove_'], 'pushmove')
         self.assertNotIn('pushmove_', LEAF_CODE_SLICES)
         self.assertNotIn('pushmove_', PARTIAL_INLINE_CONTEXTS)
         self.assertIn('pushmove_', LEAF_CONTEXT_RECORD_SHA256)

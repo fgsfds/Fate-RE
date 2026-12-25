@@ -3,35 +3,7 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Mirror preparation. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
-
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-#pragma pack(4)
-
-extern walltype wall[];
-extern sectortype sector[];
+#include "bgeom.h"
 extern unsigned char chainstat, pow2char[];
 extern long chainplace, frameplace, ylookup[];
 extern long window_left, window_top, window_right, window_bottom;
@@ -81,13 +53,15 @@ extern short mirror_sector;
 	parm [edi][ecx][eax]\
 	modify [ebx]\
 
-extern long getangle(long dx, long dy);
+extern int getangle(long dx, long dy);
 
+#ifndef FATE_MOVEMENT_UNIT
 /* The shared return pops the saved registers after the local frame. */
 extern void release_mirror_frame(void);
 #pragma aux release_mirror_frame = "add esp, 28" modify exact [];
 extern void preparemirror_restore(void);
 #pragma aux preparemirror_restore aborts modify exact [];
+#endif
 
 void preparemirror(long dax, long day, long daz, short daang,
                    long dahoriz, short dawall, short dasector,
@@ -129,6 +103,10 @@ void preparemirror(long dax, long day, long daz, short daang,
 	}
 
 done:
-	release_mirror_frame();
-	preparemirror_restore();
+#ifdef FATE_MOVEMENT_UNIT
+    return;
+#else
+    release_mirror_frame();
+    preparemirror_restore();
+#endif
 }

@@ -1866,7 +1866,6 @@ DATA_OFFSETS.update({
     '_palette_bucket_next': 0x196350,
     '_lookup_palette_end': 0x27c39d,
     '_palette_neighbor_offsets': 0x2863cc,
-    '_visibility_queue': 0x195f50,
     '_art_size': 0x14021,
     '_art_file_count': 0x2863bc,
     '_art_header_version': 0x286b30,
@@ -3814,18 +3813,22 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     expected_context = LEAF_CONTEXT_BYTES.get(public_name)
     if expected_context is not None and bytes(code) != expected_context:
         raise ValueError('Compiler private context bytes differ')
-    # Pinned groups replace isolated video contexts in the image.
+    # Pinned groups replace isolated engine contexts in the image.
     # The original controls retain their own CODE and OMF checks.
-    video = None
+    engine_returns = None
     if public_name in _video.PUBLICS and len(publics) > 3:
-        video = _video.checked_returns(segments[seg]['data'], publics,
-                                       parsed_record_digest(externals, flat_groups, fixups),
-                                       _video.layout(LEAVES))
+        engine_returns = _video.checked_returns(
+            segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
+            _video.layout(LEAVES))
     elif public_name in _video.COLUMN_PUBLICS and len(publics) > 2:
-        video = _video.column_returns(
+        engine_returns = _video.column_returns(
             segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
             _video.layout(LEAVES, _video.COLUMN_PUBLICS, _video.COLUMN_SIZE))
-    expected_digest = LEAF_CONTEXT_SHA256.get(public_name) if video is None else None
+    elif public_name in _video.MOVE_PUBLICS and len(publics) > 2:
+        engine_returns = _video.movement_returns(
+            segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
+            _video.layout(LEAVES, _video.MOVE_PUBLICS, _video.MOVE_SIZE))
+    expected_digest = LEAF_CONTEXT_SHA256.get(public_name) if engine_returns is None else None
     if expected_digest is not None and hashlib.sha256(code).hexdigest() != expected_digest:
         raise ValueError('Compiler private context digest differs')
     suffix = LEAF_CONTEXT_SUFFIXES.get(public_name, b'')
@@ -3837,7 +3840,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             and (code[:3] != bytes.fromhex('5689d6')
                  or code[5:7] != bytes.fromhex('89f2'))):
         raise ValueError('Unlinked ripple pixel copy differs')
-    if video is None and (public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256):
+    if engine_returns is None and (public_name in LEAF_CONTEXT_RECORDS or public_name in LEAF_CONTEXT_RECORD_SHA256):
         expected_records = LEAF_CONTEXT_RECORDS.get(public_name)
         record_digest = LEAF_CONTEXT_RECORD_SHA256.get(public_name)
         if expected_records is not None:
@@ -3993,7 +3996,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             bindings[offset] = value
             if is_code_pointer:
                 generated_code_bindings[offset] = value
-    local_jumps = INTERNAL_LEAF_JUMPS if video is None else video
+    local_jumps = INTERNAL_LEAF_JUMPS if engine_returns is None else engine_returns
     for site, spec in local_jumps.get(public_name, {}).items():
         # A third element records the immutable near-Jcc condition byte.
         # Only the displacement is rebound when compiler publics move apart.
@@ -24458,9 +24461,13 @@ for _raw, _public in PLANAR_CONSTANTS:
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 2, 3)
 
 
+FUNCTION_ADDRESSES.update({
+    'copytilepiece_': 0x4cb3a, 'preparemirror_': 0x5d656, 'load_build_map_': 0x49f89,
+})
+
 # The split objects remain comparison controls. They supply no image bytes.
 import video_unit as _video
-for _name, _split in (_video.SPLIT | _video.COLUMN_SPLIT).items():
+for _name, _split in _video.CONTROLS.items():
     if _name == 'wallfront_geometry_':
         _raw, _length = 0x6a918, 527
     else:

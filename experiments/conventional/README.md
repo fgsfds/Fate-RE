@@ -230,7 +230,7 @@ sources in order. This experiment earns no additional restoration credit.
 
 ### Movement and height queries
 
-The `movement` target compiles [one ordered unit](moveunit.c) and
+The `movement` target compiles [one ordered unit](../../src/engine/movement_unit.c) and
 archives it as `movement.lib`. It uses the bundled WCC386 10.5 by
 default. Pass `-Watcom100a` for the second compiler. WMAKE and WLIB
 stay at 10.5. The commands below use both versions.
@@ -242,28 +242,23 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target movement -Watc
 python experiments/conventional/check_unit.py $a $rekit --movement --repeat $b
 ```
 
-The two compilers produced four identical `moveunit.obj` files across
-two independent source copies. The SHA-256 was
-`48ece8a90359f950f75a148adf4079d1c2595924ce50e7ad464a701c9d229e9e`.
-WLIB still records a member timestamp, so raw libraries can differ.
-Each object has 7,780 CODE bytes, 162 absolute DATA
-references and 29 relative calls. Both `getcliplines` and `getzrange`
-jump to `clipmove_+867`. The last six bytes of `clipmove` restore three
-registers and return with 24 bytes of argument cleanup.
+The two compilers produced identical `moveunit.obj` files with SHA-256
+`b0ebcb954450aad774d70def6a6a95d5e924cc550432e02199dc46560fc73e94`.
+WLIB still records the member timestamp. The object has 10,309 CODE
+bytes, 235 absolute DATA references and 43 relative calls.
 
-Use `--controls <exact-build-dir>` to compare the bundled `cliplins.obj`
-and `zrange.obj`. Only the final jump operand changes. The compiler
-emits `add esp,136` before it and resolves the jump within the combined
-unit. The split object must refer to `clipmove_return_`. The optional
-`--historical <ENGINE.OBJ>` comparison checks the same return owner,
-offset and instructions in the original object. Intervening functions
-still affect the distance of the jump. This experiment stops at WLIB.
+Use `--controls <exact-build-dir>` to compare six split objects and
+`--historical <ENGINE.OBJ>` to check the destination and restore bytes
+for every external exit that becomes local in the group. The compiler
+already shares the `getcliplines` return with `clipmove` in the split
+controls. `getzrange` and `preparemirror` use this same `ret 24` at
+`clipmove`+867. `cansee` and `pushmove` use `ret 16` at `copytilepiece`+330.
 
 ### Linked movement and collision queries
 
-The `collide` target links `movement.lib` and seven more whole objects from
+The `collide` target links `movement.lib` and ten more whole objects from
 `collide.lib`. Use the 10.5 WMAKE, WLIB and WASM tools with the 10.0a DOS
-compiler, linker, DOS/4G stub and runtime. All eight engine members use
+compiler, linker, DOS/4G stub and runtime. All eleven engine members use
 `/4r /s /or /bt=dos`. The compiler builds the full [hitscan unit](../../src/engine/hitscan.c)
 without the masks-only definition used by the default 10.5 build.
 
@@ -278,11 +273,11 @@ Pass `--controls <exact-build-dir>` to also compare all loose objects.
 Build the optional 10.0a profile there first for `wat100a/hit100.obj`.
 The [verifier](check_collide.py) checks the movement unit against its
 split controls, including the shared return described above. It locates
-the other seven members independently in the demo and the trial.
+the other ten members independently in the demo and the trial.
 
 | Member | CODE bytes | DATA references | Relative branches |
 | --- | ---: | ---: | ---: |
-| `moveunit` | 7,780 | 162 | 29 |
+| `moveunit` | 10,309 | 235 | 43 |
 | `raytrace` | 520 | 5 | 0 |
 | `keepaway` | 167 | 4 | 1 |
 | `inside` | 189 | 6 | 0 |
@@ -290,17 +285,20 @@ the other seven members independently in the demo and the trial.
 | `hit100` | 6,413 | 58 | 6 |
 | `clipadd` | 65 | 7 | 0 |
 | `clipline` | 225 | 0 | 0 |
-| **Total** | **16,182** | **275** | **41** |
+| `clbox` | 235 | 2 | 0 |
+| `updsect` | 184 | 5 | 3 |
+| `getangle` | 236 | 2 | 0 |
+| **Total** | **19,366** | **357** | **58** |
 
-The [caller](mvhost.c) provides 23 state symbols. [Two slope exits](returns.asm)
-and [one keepaway exit](keepret.asm) stand in for returns in `inside`,
-`drawline256` and `ceilscan`. WLINK resolves every call and jump through
-the two libraries and these support objects. WLINK generated 325 LE
-relocation sites across the complete trial. The two executables have SHA-256
-`87c7c3097217052e4a64be48c587fcb894e8f89c44b2b80cb1ac840628427369`.
-All eight WLIB members differed only in their timestamps between trials.
-The first 10,832 bytes match the demo. Final object order, shared exit
-ownership and placement of game state remain open.
+The [caller](mvhost.c) supplies 37 state symbols and a link-only tile
+loader. All 33 `clipsectorlist` references in movement and hitscan
+use one array. [Two slope exits](returns.asm) and [one keepaway exit](keepret.asm)
+stand in for returns in `inside`, `drawline256` and `ceilscan`. WLINK
+generated 408 LE records for 407 distinct sites. Both clean builds
+produced a 39,517-byte executable with SHA-256
+`45f5d2f0e3af1965020969bbd098de094b4d40e289298a0e1a3c5c365531f46d`.
+The eleven archive members differed only in their timestamps. The
+first 10,832 bytes match the demo. This trial is for linking only.
 
 ### Watcom 10.0a walls and EGA text
 

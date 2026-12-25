@@ -56,12 +56,12 @@ def model(case):
     return bytes(output)
 
 
-def exercise(body, case, *, tail):
+def exercise(body, case, *, tail, entry=ENTRY, restore=TAIL):
     machine = Machine(Contract(
-        ENTRY, STOP, STACK, 4, preserved=('ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp')),
+        entry, STOP, STACK, 4, preserved=('ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp')),
         body, [Region('columns', DATA['_column_angles'], CAPACITY * 2)])
     # Execute the pinned original shared restore; don't substitute a RET stub.
-    machine.add_code(TAIL, tail)
+    machine.add_code(restore, tail)
     machine.write(DATA['_radarang'], pack('<' + 'h' * CAPACITY, *angle_table(case)))
     machine.write(DATA['_view_width_reciprocal'], pack('<i', case['reciprocal']))
     machine.write(DATA['_column_angles'], b'\xa5' * (CAPACITY * 2))

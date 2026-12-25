@@ -49,7 +49,8 @@ check_neighbor_height {exe} {build}/neighz.obj | neighz
 check_sector_activation {exe} {build} | actsect actframe
 check_intersections {exe} {build}/hitmasks.obj | hitmasks
 check_wallfront {exe} {build}/walfrnt.obj | walfrnt
-check_video_unit {build} | videoun ceilspr transcol vesainit vesapage presregs walfrnt transwal loadart scrncap maskdraw fillpoly
+check_video_unit {build} | videoun ceilspr transcol vesainit vesapage presregs walfrnt transwal loadart scrncap maskdraw fillpoly viewang
+check_movement_unit {exe} {build} | movegeo tilecopy vizporta cliplins pushmove zrange prepmir
 check_sector_portal {exe} {build}/sectport.obj | sectport
 check_bunchfront {exe} {build}/bfront.obj | bfront
 check_view_angle_table {exe} {build}/viewang.obj | viewang
@@ -149,7 +150,7 @@ check_run_recorded_session {exe} {build}/playrec.obj | playrec
 check_rotatesprite {exe} {build}/rotspr.obj | rotspr
 check_rotation {exe} {build} | rotpair rotbasis rotdisp rotentry rotfin rotfour rotgedge rotgtail rotscan rotspr rotsweep rotvert
 check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
-check_column_text {exe} {build} | walltext wallcols scrntxt palookmk
+check_column_text {exe} {build} | walltext wallcols scrntxt palookmk loadmap savemap
 check_menu_text {exe} {build}/menutext.obj | menutext
 check_menu_marker {exe} {build}/menuunit.obj | menuunit
 check_menu_frame {exe} {build}/menuunit.obj | menuunit

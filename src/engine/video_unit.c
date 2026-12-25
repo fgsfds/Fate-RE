@@ -19,3 +19,6 @@
 #undef min
 #undef max
 #include "fillpoly.c"
+
+/* Uses mulscale16 and the final five pops in transmaskvline. */
+#include "viewang.c"

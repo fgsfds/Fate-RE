@@ -1,15 +1,11 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
-typedef struct { unsigned char bytes[40]; } MapSector;
-typedef struct { unsigned char bytes[32]; } MapWall;
-typedef struct { unsigned char bytes[44]; } MapSprite;
+#include "bgeom.h"
+#include "bsprite.h"
 
 enum { MAP_OPEN_FLAGS = 0x261, MAP_WRITE_MODE = 0x80 };
 #define MAX_STATUS 1024
 extern long map_version;
 extern short numsectors, numwalls, headspritestat[], nextspritestat[];
-extern MapSector sector[];
-extern MapWall wall[];
-extern MapSprite sprite[];
 extern int open(const char *, int, ...);
 #pragma aux open parm caller [] modify exact [eax ebx ecx edx];
 extern int write(int, const void *, unsigned);
@@ -17,12 +13,14 @@ extern int write(int, const void *, unsigned);
 extern int close(int);
 #pragma aux close parm [eax] modify exact [eax];
 
+#ifndef FATE_WALL_UNIT
 /* The shared wallscan epilogue restores EBP, EDI and ESI and pops
  * the last two parameters. Release just this function's local slots. */
 extern void release_map_save_frame(void);
 #pragma aux release_map_save_frame = "add esp,8" modify exact [];
 extern void finish_save_map(int);
 #pragma aux finish_save_map aborts parm [eax] modify exact [eax];
+#endif
 
 int save_build_map(const char *name, const long *x, const long *y, const long *z,
                    const short *angle, const short *start_sector)
@@ -67,6 +65,10 @@ int save_build_map(const char *name, const long *x, const long *y, const long *z
     close(fd);
     result = 0;
 done:
+#ifdef FATE_WALL_UNIT
+    return result;
+#else
     release_map_save_frame();
     finish_save_map(result);
+#endif
 }

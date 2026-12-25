@@ -439,7 +439,11 @@ if ($Target -in 'movement', 'collide') {
         'src/engine/bsprite.h' = 'bsprite.h'
         'src/engine/clip_lines.c' = 'cliplins.c'
         'src/engine/vertical_range.c' = 'zrange.c'
-        'experiments/conventional/moveunit.c' = 'moveunit.c'
+        'src/engine/copytilepiece.c' = 'tilecopy.c'
+        'src/engine/cansee.c' = 'vizporta.c'
+        'src/engine/wall_push.c' = 'pushmove.c'
+        'src/engine/preparemirror.c' = 'prepmir.c'
+        'src/engine/movement_unit.c' = 'moveunit.c'
     }
 }
 if ($Target -eq 'collide') {
@@ -452,6 +456,10 @@ if ($Target -eq 'collide') {
         'src/engine/hitscan.c' = 'hit100.c'
         'src/engine/inside.c' = 'inside.c'
         'src/engine/clipinsideboxline.c' = 'clipline.c'
+        'src/engine/clipinsidebox.c' = 'clbox.c'
+        'src/engine/updatesector.c' = 'updsect.c'
+        'src/engine/getangle.c' = 'getangle.c'
+        'experiments/conventional/collide.lst' = 'collide.lst'
         'experiments/conventional/mvhost.c' = 'mvhost.c'
         'experiments/conventional/returns.asm' = 'returns.asm'
         'experiments/conventional/keepret.asm' = 'keepret.asm'
@@ -623,10 +631,6 @@ if ($isolated) {
         foreach ($object in 'rndhost', 'cacheunt', 'rot100', 'clipfour', 'map100', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -eq 'collide') {
-        foreach ($object in 'moveunit', 'slphgt', 'raytrace', 'keepaway', 'clipadd', 'hit100', 'inside', 'clipline', 'mvhost') {
-            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
-        }
     } elseif ($Target -in 'slopes', 'geometry') {
         $members = 'grouscan', 'pallook', 'animate', 'slphgt'
         if ($Target -eq 'geometry') {
@@ -637,12 +641,13 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'netlink', 'defaults') {
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'netlink', 'defaults', 'collide') {
         $library = switch ($Target) {
             'frontend' { 'front' }
             'menus' { 'menus' }
             'netlink' { 'netlink' }
             'defaults' { 'defaults' }
+            'collide' { 'collide' }
             default { 'gamecore' }
         }
         if ($rules -notmatch "(?mi)^$library\.lib\s*:\s*([^\r\n]+)") { throw "Missing $library.lib rule" }
@@ -657,6 +662,7 @@ if ($isolated) {
             ($objects + "$library.lst") -join ' ' -ne ($deps -join ' ')) {
             throw "WLIB order differs from the $library.lib prerequisites"
         }
+        if ($Target -eq 'collide') { $members += 'moveunit', 'mvhost' }
         if ($Target -eq 'defaults') {
             $members += 'interp', 'statadj', 'inithost'
             $objects = @($members | ForEach-Object { "$_.obj" })
@@ -787,7 +793,7 @@ $required = switch ($Target) {
                'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }
     'collide' { 'collide.exe', 'collide.map', 'collide.lib', 'movement.lib', 'mvhost.obj', 'moveunit.obj',
                 'returns.obj', 'keepret.obj', 'slphgt.obj', 'raytrace.obj', 'keepaway.obj', 'clipadd.obj',
-                'hit100.obj', 'inside.obj', 'clipline.obj' }
+                'hit100.obj', 'inside.obj', 'clipline.obj', 'clbox.obj', 'updsect.obj', 'getangle.obj' }
     'game'    { 'interp.obj', 'intdraw.obj' }
 }
 if ($SosLibrary) { $required += 'pcmsos.exe', 'pcmsos.map' }

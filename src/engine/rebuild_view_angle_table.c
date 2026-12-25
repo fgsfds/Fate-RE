@@ -1,6 +1,7 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 extern short radarang[], column_angles[];
 extern long view_width_reciprocal;
+#ifndef FATE_ENGINE_UNIT
 extern long mulscale16(long, long);
 #pragma aux mulscale16 = "imul ebx" "shrd eax, edx, 16" parm nomemory [eax] [ebx] modify exact [eax edx];
 
@@ -9,6 +10,7 @@ extern void shared_graphics_epilogue(void);
 #pragma aux shared_graphics_epilogue aborts modify exact [];
 extern void leave_angle_frame(void);
 #pragma aux leave_angle_frame = "add esp, 8" modify exact [];
+#endif
 
 extern long step_in_ebx(long);
 #pragma aux step_in_ebx = parm [ebx] value [ebx] modify exact [];
@@ -37,6 +39,8 @@ void rebuild_view_angle_table(volatile long columns)
 check:
         ;
     } while (col < columns);
+#ifndef FATE_ENGINE_UNIT
     leave_angle_frame();
     shared_graphics_epilogue();
+#endif
 }

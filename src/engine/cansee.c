@@ -7,17 +7,23 @@
  * See docs/BUILD-SOURCE-REFERENCES.md. */
 #include "bgeom.h"
 
-extern short visibility_queue[];
+extern short clipsectorlist[];
 extern int lintersect(long, long, long, long, long, long, long, long, long, long,
                       long *, long *, long *);
 extern void getzsofslope(short, long, long, long *, long *);
 
+#ifdef FATE_MOVEMENT_UNIT
+/* Keep the result in EAX while Watcom shares the return in copytilepiece. */
+extern int visibility_result(int);
+#pragma aux visibility_result = parm [eax] value [eax] modify exact [];
+#else
 /* The return in copytilepiece pops the three preserved registers and
    the last four arguments. Drop the local frame before jumping there. */
 extern int finish_visibility(int);
 #pragma aux finish_visibility aborts parm [eax] modify exact [eax];
 extern int drop_visibility_frame(int);
 #pragma aux drop_visibility_frame = "add esp,44" parm [eax] value [eax] modify exact [];
+#endif
 
 /* Keep the word mask and the two signed products in their original registers. */
 extern unsigned short visibility_flags(unsigned short);
@@ -46,10 +52,10 @@ int cansee(long x1, long y1, long z1, short sect1,
         goto done;
     }
 
-    visibility_queue[0] = sect1;
+    clipsectorlist[0] = sect1;
     length = 1;
     for (cursor = 0; cursor < length; cursor++) {
-        room = visibility_queue[cursor];
+        room = clipsectorlist[cursor];
         sec = &sector[room];
         for (count = sec->wallnum, wal = &wall[sec->wallptr]; count > 0; count--, wal++) {
             unsigned long ox, oy, dx;
@@ -85,14 +91,14 @@ int cansee(long x1, long y1, long z1, short sect1,
                 goto blocked;
 
             for (i = length - 1; i >= 0; i--)
-                if (visibility_queue[i] == next)
+                if (clipsectorlist[i] == next)
                     break;
             if (i < 0)
-                visibility_queue[length++] = next;
+                clipsectorlist[length++] = next;
         }
     }
     for (i = length - 1; i >= 0; i--) {
-        if (visibility_queue[i] == sect2) {
+        if (clipsectorlist[i] == sect2) {
             visible = 1;
             goto done;
         }
@@ -100,5 +106,9 @@ int cansee(long x1, long y1, long z1, short sect1,
 blocked:
     visible = 0;
 done:
+#ifdef FATE_MOVEMENT_UNIT
+    return visibility_result(visible);
+#else
     return finish_visibility(drop_visibility_frame(visible));
+#endif
 }

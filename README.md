@@ -16,11 +16,11 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.609%** of 414,639 CODE bytes.
+**Known assembly remaining 8.601%** of 414,639 CODE bytes.
 This includes 20,444 standalone bytes (4.931%, including tables and alignment)
-and 15,252 inline bytes (3.678%).
+and 15,220 inline bytes (3.671%).
 
-C generated **373,622 instruction bytes (90.108%)**.
+C generated **373,654 instruction bytes (90.115%)**.
 Compiler tables and alignment account for 5,321 more bytes.
 All CODE bytes are now accounted for.
 
@@ -36,13 +36,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 219,535 distinct CODE bytes (52.946%).
-WLINK placed 219,535 of those bytes (52.946% of demo CODE)
+WMAKE built 220,729 distinct CODE bytes (53.234%).
+WLINK placed 220,729 of those bytes (53.234% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **13,178 of 22,549 unique LE relocation
-sites in demo CODE (58.442%)**. This measures the
+The linked ranges contain **13,223 of 22,549 unique LE relocation
+sites in demo CODE (58.641%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -55,11 +55,11 @@ count once per site. The 801 sites outside CODE are excluded.
 | Slope renderer | WLINK | 3,480 | 254 |
 | PCM mixer | WLINK | 10,408 | 640 |
 | Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |
-| Movement and collision queries | WLINK | 15,359 | 242 |
+| Movement and collision queries | WLINK | 18,543 | 324 |
 | Board path initializers | WLINK | 13,259 | 839 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Cache, networking and DPMI | WLINK | 11,891 | 709 |
-| VESA, room and sprite renderer | WLINK | 59,088 | 3,421 |
+| VESA, room and sprite renderer | WLINK | 57,098 | 3,384 |
 | Rotated sprites and overhead map | WLINK | 14,135 | 612 |
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |

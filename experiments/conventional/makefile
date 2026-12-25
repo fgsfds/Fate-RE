@@ -350,15 +350,17 @@ raytrace.obj : raytrace.c
 mvhost.obj : mvhost.c bgeom.h bsprite.h
     $(CC) mvhost.c $(HOSTFLAGS) /fo=$@
 
-collide.lib : slphgt.obj raytrace.obj keepaway.obj clipadd.obj hit100.obj inside.obj clipline.obj
-    $(AR) collide.lib /n /b +slphgt.obj +raytrace.obj +keepaway.obj +clipadd.obj +hit100.obj +inside.obj +clipline.obj
+collide.lib : clipline.obj inside.obj hit100.obj clipadd.obj keepaway.obj raytrace.obj &
+              slphgt.obj clbox.obj updsect.obj getangle.obj collide.lst
+    $(AR) collide.lib /n /b @collide.lst
 
 collide.exe : mvhost.obj returns.obj keepret.obj movement.lib collide.lib collide.rsp
     $(LD) @collide.rsp
 
 movement : movement.lib .SYMBOLIC
 
-moveunit.obj : moveunit.c bgeom.h bsprite.h cliplins.c zrange.c
+moveunit.obj : moveunit.c bgeom.h bsprite.h tilecopy.c vizporta.c cliplins.c &
+               pushmove.c zrange.c prepmir.c
 
 movement.lib : moveunit.obj
     $(AR) movement.lib /n /b +moveunit.obj

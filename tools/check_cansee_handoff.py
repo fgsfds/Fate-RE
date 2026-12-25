@@ -16,7 +16,7 @@ from verify_c_leaf import (
 )
 
 STACK, STOP = 0x3f0000, 0x3ef000
-SECTOR, WALL, QUEUE = (DS + DATA_OFFSETS[n] for n in ('_sector', '_wall', '_visibility_queue'))
+SECTOR, WALL, QUEUE = (DS + DATA_OFFSETS[n] for n in ('_sector', '_wall', '_clipsectorlist'))
 INTERSECT, SLOPE = (FUNCTION_ADDRESSES[n] for n in ('lintersect_', 'getzsofslope_'))
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 

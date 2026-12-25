@@ -628,6 +628,7 @@ engine/wallscan_clip owclip
 engine/wall_bunch wallbnch
 engine/vertical_range zrange
 engine/clip_lines cliplins
+engine/movement_unit movegeo
 engine/getcliplines_portal gclport
 engine/neartag_sprite_gates ntagsprt
 engine/hitscan hitmasks /4r /s /or /bt=dos /dHIT_MASKS

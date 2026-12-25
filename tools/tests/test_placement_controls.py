@@ -11,7 +11,10 @@ from verify_c_suite import OBJECT_NAMES
 
 class PlacementControls(unittest.TestCase):
     def test_comparison_inputs_are_verified_but_never_placed(self):
-        self.assertEqual(len(CONTROL_LEAVES), 619)
+        from video_unit import CONTROLS
+        self.assertEqual(len(CONTROLS), 30)
+        self.assertEqual(len(CONTROL_LEAVES), 629)
+        self.assertLessEqual(set(CONTROLS.values()), CONTROL_LEAVES.keys())
         self.assertFalse(CONTROL_LEAVES.keys() & LEAVES.keys())
         self.assertFalse(CONTROL_LEAVES.keys() - OBJECT_NAMES.keys())
         for module, count, placed, kept in ((board, 257, 2, 2), (polygon, 214, 42, 340)):

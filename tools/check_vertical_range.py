@@ -102,7 +102,7 @@ def cases():
                    expected=ceiling if z < 0 else (-8192, 16384, 1024, 49152))
 
 
-def run(start, code, seen, tail, *, origin=(0, 0, 0), sector=0, mode=0, edges=(), neighbor=1, flags=0,
+def run(start, code, seen, tail, *, restore=RESTORE, origin=(0, 0, 0), sector=0, mode=0, edges=(), neighbor=1, flags=0,
         planes=(-4096, 4096), parallax=(0, 0), edit=0, slopes=(-2048, 2600),
         sprites=(), animation=(0, 0), sprite_sector=0, line_hit=True, calls=(0,),
         expected=DEFAULT, queue=(0,)):
@@ -110,7 +110,7 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), sector=0, mode=0, edges=()
     cpu.mem_map(0, 0x400000)
     cpu.mem_write(start, bytes(code))
     if tail:
-        cpu.mem_write(RESTORE, tail)
+        cpu.mem_write(restore, tail)
 
     def at(name):
         return DS + DATA_OFFSETS['_' + name]
@@ -152,7 +152,7 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), sector=0, mode=0, edges=()
     log = []
 
     def step(emu, pc, size, _):
-        if tail and RESTORE <= pc < RESTORE + len(tail):
+        if tail and restore <= pc < restore + len(tail):
             return
         if start <= pc < start + len(code):
             seen.add(pc - start)
@@ -192,8 +192,8 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), sector=0, mode=0, edges=()
         cpu.reg_write(r, value & 0xffffffff)
     for r, value in zip(SAVED, SENTINELS):
         cpu.reg_write(r, value)
-    cpu.emu_start(start, RESTORE, count=12000)
-    assert cpu.reg_read(reg.UC_X86_REG_EIP) == RESTORE
+    cpu.emu_start(start, restore, count=12000)
+    assert cpu.reg_read(reg.UC_X86_REG_EIP) == restore
     assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK - 12
     assert read(STACK - 12, '4I') == SENTINELS + (STOP,)
     assert tuple(log) == calls, (log, calls)
@@ -201,17 +201,17 @@ def run(start, code, seen, tail, *, origin=(0, 0, 0), sector=0, mode=0, edges=()
     assert read(at('clipsectnum'), 'h') == (len(queue) if sector >= 0 else -7,)
     assert read(at('clipsectorlist'), '4h') == queue + (-1,) * (4 - len(queue))
     if tail:
-        cpu.emu_start(RESTORE, STOP, count=4)
+        cpu.emu_start(restore, STOP, count=4)
         assert cpu.reg_read(reg.UC_X86_REG_EIP) == STOP
         assert cpu.reg_read(reg.UC_X86_REG_ESP) == STACK + 28
         assert tuple(cpu.reg_read(r) for r in SAVED) == SENTINELS
 
 
-def exercise(start, code, tail=None):
+def exercise(start, code, tail=None, *, restore=RESTORE):
     seen = set()
     for i, options in enumerate(cases(), 1):
         try:
-            run(start, code, seen, tail, **options)
+            run(start, code, seen, tail, restore=restore, **options)
         except Exception as exc:
             raise AssertionError((i, options, exc)) from exc
     instructions = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(code, 0))

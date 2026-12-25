@@ -277,10 +277,10 @@ background test uses the sign bit of the short color argument.
 The 519-byte entry at CODE+0x128d4 in the pinned `ENGINE.OBJ` has
 SHA-256 `e6547726e8f97519ecdf7bb92bde0be4d74e5a9cc1177e45c6a90d79a3e3e4fa`.
 Both Watcom versions emit identical code for the [wall and text
-unit](../src/engine/column_text.c). The 7,200 bytes match the four
-historical publics after accounting for 395 absolute and 48 relative
-operands and the two local jumps. At offsets 514 in `printext256` and
-457 in `makepalookup` the jumps target `wallscan`+3076. The separate
+unit](../src/engine/column_text.c). The 7,979 bytes match six historical publics
+after accounting for 422 absolute and 79 relative operands and local
+branches. The jumps at offsets 514 in `printext256`, 457 in `makepalookup`,
+396 in `loadboard` and 373 in `saveboard` all target `wallscan`+3076. The separate
 controls use external destinations. The [verifier](../tools/video_unit.py)
 decodes the local branches and checks the six-byte restore before the
 exact linker places the callers at their original addresses.
@@ -351,9 +351,16 @@ write errors and returns zero.
 
 A standalone compiler return would pop three registers and two stack
 arguments locally. The demo jumps to the existing wall scan epilogue
-at `0x4918a` instead. The C function releases its own eight bytes of
-locals before the external jump. WCC386 supplies the jump and its
-OMF fixup. The fixture checks the target again at an alternate address.
+at `0x4918a` instead. The grouped unit lets WCC386 release the eight local
+bytes and choose the shared jump. The separate control uses an external
+fixup. The fixture checks the destination again at two other addresses.
+
+The [map loader](../src/fate/load_build_map.c) uses the `clearbuf`
+declaration from `PRAGMAS.H` lines 1387–1390. The three calls follow
+`ENGINE.C` lines 3027–3029 and clear sector, sprite and wall visibility.
+The first read width is constrained to EBX. Both compilers schedule
+that value and the X coordinate pointer between the fills. The three
+`rep stosd` instructions retain inline attribution.
 
 ### VESA video services
 
@@ -528,6 +535,8 @@ through the larger of the two widths when a nested view remains.
 
 In `preparemirror`, both a degenerate wall and an ordinary reflection
 release the 28-byte local frame before the shared register restore.
+Watcom generates this release and the jump to `clipmove`+867 in
+the movement unit. The separate object keeps its symbolic external.
 In `completemirror`, widening each unsigned horizon sample to `long`
 preserves the comparisons with 255 under Watcom 10.5 and 10.0a. The
 planar loop selects each VGA plane before reading or writing its row.
@@ -696,7 +705,9 @@ calls `lintersect` before checking a portal. Each crossing must lie
 strictly between the ceiling and floor on both sides. The shared
 [geometry declarations](../src/engine/bgeom.h) retain the plane scanner's
 40-byte sectors and 32-byte walls. The compiler emits every local branch.
-Only `add esp,44` remains inline before the jump to `copytilepiece_+330`.
+The [grouped unit](../src/engine/movement_unit.c) also emits `add esp,44`
+and the jump to `copytilepiece_+330`. The original `clipsectorlist` name
+identifies the shared queue used in `ENGINE.C` and at DATA+0x195f50.
 The [room fixtures](../tools/check_cansee.py) cover 16 maps including
 slopes. [Another 47 cases](../tools/check_cansee_handoff.py) move the
 routine and cleanup independently and check real intersection and height

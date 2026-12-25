@@ -54,11 +54,13 @@ class Trial:
 
 
 NATIVE = Trial('engunit', 'native.lib', GROUPS, 15718, 917, 108, 23, 17, CODE_SHA, FIXUPS_SHA)
-MOVEMENT = Trial('moveunit', 'movement.lib',
-                 {'cliplins': ('clipmove_', 'getcliplines_'), 'zrange': ('getzrange_',)},
-                 7780, 162, 29, 2, 1,
-                 '69c58edc85fb20f75367a88d2a24c5b180100801e84603c3e0da3cb18ca1ce93',
-                 'e92be32e12cfee822db1162a8e59d3426c24869c84ecead20c89ea4f66ab9190')
+MOVEMENT = Trial('moveunit', 'movement.lib', {
+    'tilecopy': ('copytilepiece_',), 'vizporta': ('cansee_',),
+    'cliplins': ('clipmove_', 'getcliplines_'), 'pushmove': ('pushmove_',),
+    'zrange': ('getzrange_',), 'prepmir': ('preparemirror_',),
+}, 10309, 235, 43, 5, 4,
+    '16f08db72c6e38f5a1ad833ebae4d9ff98f9b04da8191594aa3f564febf8629f',
+    '9787252e12a8f42e0e3bc0ae251a65f79874890438e165396d2d13c7069687d8')
 EDITOR = Trial('editunit', 'editor.lib', {
     'editor16': ('drawline256_', 'drawline16_', 'qsetmode640350_', 'qsetmode640480_',
                  'clear2dscreen_', 'draw2dgrid_'),
@@ -162,6 +164,10 @@ def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None,
                 if unit == 'walfrnt':
                     require(field['target']['external'] == 'ceiling_sprite_restore_registers_',
                             'Wall ordering external return')
+                if unit == 'vizporta':
+                    require(field['target']['external'] == 'finish_visibility_', 'Visibility external return')
+                if unit == 'prepmir':
+                    require(field['target']['external'] == 'preparemirror_restore_', 'Mirror external return')
                 if unit == 'zrange':
                     require(field['target']['external'] == 'clipmove_return_', 'Height query external return')
                 if unit == 'pushmove':
@@ -356,10 +362,18 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, referen
     if trial == NATIVE:
         check_native_returns(layout['shared_return_candidates'], jumps, exits)
     if trial == MOVEMENT:
-        require([(j['next_site'], j['target_public']['delta']) for j in jumps] == [(4814, 867), (7780, 867)]
-                and exits == {7776: ('getzrange_', 'clipmove_', 867)}, 'Wrong movement return sites')
+        require([(j['next_site'], j['target_public']['delta']) for j in jumps] ==
+                [(818, 330), (5632, 867), (6631, 330), (9597, 867), (10309, 867)] and
+                exits == {814: ('cansee_', 'copytilepiece_', 330),
+                          6627: ('pushmove_', 'copytilepiece_', 330),
+                          9593: ('getzrange_', 'clipmove_', 867),
+                          10305: ('preparemirror_', 'clipmove_', 867)}, 'Wrong movement return sites')
     result = dict(code=trial.size, absolute=trial.absolute, relative=trial.relative, shared_returns=len(exits),
                   owners=Counter(owner for _, owner, _ in exits.values()))
+    if trial == MOVEMENT:
+        # getcliplines already shared clipmove's restore in the split control.
+        result['shared_returns'] = len(jumps)
+        result['owners'] = Counter(j['target_public']['names'][0] for j in jumps)
     if trial == EDITOR:
         require([p['offset'] for p in layout['layout']['publics']] == [0, 1123, 2348, 2491, 2743, 2841, 3516]
                 and [(j['next_site'], j['target_public']['delta']) for j in jumps]

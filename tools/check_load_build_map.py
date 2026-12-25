@@ -48,11 +48,12 @@ def sprites_data(sprites):
     return bytes(result)
 
 
-def exercise(body, tail, raw_fd, version, sector_count, wall_count, sprites):
+def exercise(body, tail, raw_fd, version, sector_count, wall_count, sprites, *,
+             entry=ENTRY, restore=TAIL):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
-    cpu.mem_write(ENTRY, body)
-    cpu.mem_write(TAIL, tail)
+    cpu.mem_write(entry, body)
+    cpu.mem_write(restore, tail)
     events = []
     descriptor = signed(raw_fd & 0xffff, 16)
     sectors, walls, sprite_bytes = records(sector_count, 40), records(wall_count, 32), sprites_data(sprites)
@@ -116,7 +117,7 @@ def exercise(body, tail, raw_fd, version, sector_count, wall_count, sprites):
     cpu.reg_write(UC_X86_REG_ECX, OUTPUT + 8)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
     cpu.mem_write(STACK, pack('<III', STOP, OUTPUT + 12, OUTPUT + 14) + b'\xa5' * 16)
-    cpu.emu_start(ENTRY, STOP, count=12000)
+    cpu.emu_start(entry, STOP, count=12000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 12
     assert cpu.mem_read(STACK + 12, 16) == b'\xa5' * 16
     assert all(cpu.reg_read(register) == value for register, value in SAVED.items())
@@ -144,6 +145,14 @@ def exercise(body, tail, raw_fd, version, sector_count, wall_count, sprites):
     assert next(reads, None) is None
 
 
+def map_cases():
+    return (
+        (0xabcdffff, 9, 2, 5, ((0, 1),)), (0x12340007, 6, 2, 3, ()),
+        (0xeedb0000, 7, 0, 0, ()), (0x1234000d, 7, 2, 3, ((8, 4), (-3, -1), (12, 800))),
+        (0xfe128000, 7, 1, 0, ((0, 1023),)),
+    )
+
+
 def check(executable, obj):
     name = 'load_build_map_'
     code, refs = bind_leaf_details(obj, name, OFFSETS, address=ENTRY, functions=FUNCTIONS)
@@ -153,11 +162,7 @@ def check(executable, obj):
     code, _ = bind_leaf_details(obj, name, DATA, address=ENTRY, functions=FUNCTIONS)
     original = image(executable)
     tail, original = original[TAIL:TAIL + 6], original[ENTRY:ENTRY + SIZE]
-    cases = (
-        (0xabcdffff, 9, 2, 5, ((0, 1),)), (0x12340007, 6, 2, 3, ()),
-        (0xeedb0000, 7, 0, 0, ()), (0x1234000d, 7, 2, 3, ((8, 4), (-3, -1), (12, 800))),
-        (0xfe128000, 7, 1, 0, ((0, 1023),)),
-    )
+    cases = map_cases()
     for args in cases:
         for body in (original, code):
             exercise(body, tail, *args)

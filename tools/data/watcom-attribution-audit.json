@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "bf9cda5312592be5546463bf7d0fc6b60adae0b0320ee03c9e41bd0e54658335",
-  "report_sha256": "2c7121e76dcaf38285f82e15b373a8ca6e97c7ab675c131fab1d1ec12baa21df",
+  "build_inventory_sha256": "efe82d2c467d43af1260275d87df0df206b4ae9992e5a2fb1f3fe1e461e83a5b",
+  "report_sha256": "898413f83bc50d265f9c180cccd04787fa0170a7711ae1f0b6ad06d7b1351904",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373622,
+  "compiler_instructions": 373654,
   "compiler_tables_and_alignment": 5321,
-  "inline_assembly": 15252,
+  "inline_assembly": 15220,
   "standalone_assembly": 20444,
   "unattributed": 0,
   "measured_routines": 8528,
@@ -1334,7 +1334,7 @@
     {
       "source": "src/engine/video_unit.c",
       "evidence": "tools/data/watcom-video-unit-transfer.json",
-      "sha256": "efa62a723088b94df12b51ab66766078bc7677c0bf118259732b99a06679f702"
+      "sha256": "b762baca791bc2397144fbb9a7df34cee1e5cfdb4308caa5963910e90799400c"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",
