@@ -801,17 +801,29 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 33 source groups in demo order.
-WCC386 generates 45 public functions and 48 jumps between them. Of these,
-36 cross group boundaries. The mode initializer and the polygon clipper
+[The translation unit](render.c) combines 38 groups in demo order.
+WCC386 generates 53 public functions and 54 jumps between them. Of these,
+42 cross group boundaries. The mode initializer and the polygon clipper
 jump to the six-byte return in `ceilspritescan`. The page selector and presenter
 share the column restore, entering one byte apart.
 
-The [verifier](check_render.py) compares 55,275 CODE bytes and the ordered
-3,267 absolute and 280 relative OMF records. It reads the split controls
-in one `omf-layouts` batch, checks the exact public positions, compares
-every literal run and follows the jumps in both layouts. The cleanup
-callback points into CODE. The other absolute references point into DATA.
+The [verifier](check_render.py) compares 59,341 CODE bytes and all
+3,455 absolute and 306 relative OMF records in order. It reads the split
+controls in one `omf-layouts` batch, checks each public position, compares
+every literal run and follows the jumps in both layouts. Eight absolute
+operands address CODE. They include the cleanup callback, the six page
+switch entries and the indexed dispatch operand. The other 3,447 point
+into DATA. The verifier checks the table at its local object offset,
+its linked address and the original `0x4b47e`.
+
+The palette loader and the page and tile routines make 26 calls into
+the same 2,273-byte cache module used by `netlink`. Its initialized
+281 bytes, 387 constant bytes and 49,424-byte BSS are checked separately.
+Both page redraws call `dorotatesprite`. The timing function sits between
+stereo setup and the blitter. The split controls for those two functions
+are consecutive in `stereo.obj`, with timing in `vgavtime.obj`.
+The verifier checks the insertion point and every operand on both sides.
+
 The call from the art loader must resolve to `engine_malloc_`. Compiling
 the wrapper in this unit let Watcom bypass it and call `malloc_` directly
 until the loader used a distinct declaration with the wrapper's link name.
@@ -819,10 +831,10 @@ until the loader used a distinct declaration with the wrapper's link name.
 The [response file](render.rsp) places the geometry and slope modules
 after the renderer. The end of `completemirror` runs straight into
 `sectorofwall`. All four mirror exits reach the real column restore
-sequence. The [test host](rndhost.c) provides storage and missing callbacks.
+sequence. The [test host](rndhost.c) provides storage and a timer callback.
 The two [slope exits](returns.asm) remain temporary. Do not run this image.
 The two DPMI services and both exit handlers are complete C objects. WLINK
-resolves 45 pairs of data names and three function aliases. The verifier
+resolves 47 pairs of data names and ten function aliases. The verifier
 checks these aliases against the map and demo.
 
 The rotation queue and drawing loop share a translation unit. The
@@ -834,8 +846,8 @@ symbolic data and function references. The [four-corner clipping
 fixture](../../tools/check_clippoly4.py) checks intermediate and final
 vertices at two load addresses, independently of the rotation callbacks.
 
-[The rasterizer](../../src/engine/raster.asm) supplies all 37 raster
-functions called by these units. The map and linked operands confirm 125
+[The rasterizer](../../src/engine/raster.asm) supplies all 38 raster
+functions called by these units. The map and linked operands confirm 127
 calls into the module, including the four-column and slope loops. The
 [raster checks](check_raster.py) verify all 41 public offsets, 277
 self-references and 90 data references in the trial and the original.
@@ -847,12 +859,13 @@ The verifier resolves its 32 local branch displacements, compares the other
 367 fields by site, target and addend, and checks every remaining byte.
 WMAKE and WLINK never read that object.
 
-Both links produced 154,489 bytes with SHA-256
-`ea747f22d24e7f9911c9ffbe4bc2957bf29609b2b55c3abfe2b92b778ac5d855`.
-All 22 loose objects matched. Only the five WLIB member timestamps and
+Both links produced 165,913 bytes with SHA-256
+`cf1d5fe24477c424ef958faf945a11706f2dbb08eabd88da28eef2cd5af82f4a`.
+All 23 loose objects matched. Only the five WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 25 LE pages have 4,911 records at 4,910 unique sites. One four-byte
-`_picking_x` field crosses a page boundary and accounts for two records.
+The 27 LE pages have 5,240 records at 5,238 distinct sites. One reference
+to `_window_bottom` in the renderer and one to `_globalposx` in the map
+each span two pages.
 
 ## Linked presentation, sound and settings
 

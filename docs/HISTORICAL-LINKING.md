@@ -598,9 +598,21 @@ C returns. The separate controls preserve their explicit external exits.
 Compiling `clippoly` ahead of `fillpolygon` adds one more jump into
 `ceilspritescan` at offset 214. This recovers the five-byte tail without
 the explicit shared-return declaration used by the placement build.
-The verifier follows all 36 jumps between groups in both layouts.
+The verifier follows all 42 jumps between groups in both layouts.
+Page display jumps to `transmaskvline` at offset 406. The six-entry
+switch table precedes `nextpage`. Its six absolute entries and the
+dispatch field address the render unit's CODE segment.
 
-This C group adds 54,503 bytes and 3,220 demo LE sites. Deduct
+The palette and stereo functions form a continuous run from `0x593b4`
+to `0x59d2c`, including `setbrightness`. For the 10.0a compiler, use
+the original byte-fill helper for the two palette tables. Preserve
+default argument promotions when dividing by the short shade count.
+The world sprite pass declares a long divisor, which changes the
+register allocation if that prototype reaches the tint loop. In the
+same unit, declaring the clock volatile from its first use in `drawrooms`
+preserves both clock comparisons in `nextpage`.
+
+This C group adds 58,569 bytes and 3,408 demo LE sites. Deduct
 `engine_malloc`, `engine_free`, `clipinsideboxline` and `completemirror`
 from the renderer and count only the three new archive members.
 Separate objects add the rotation queue, drawing loop, four-corner
@@ -609,9 +621,10 @@ The map calls the same linked polygon clipper and filler for floors and
 sprites. WLINK resolves `setactivepage_` to the VESA page selector.
 The [TASM rasterizer](../src/engine/raster.asm) adds another 5,055
 bytes and 367 sites. The verifier checks the five library members, the
-other engine modules and all aliases even where coverage overlaps. The host
-still supplies cache, file and timer callbacks and storage. Do not run
-the trial executable.
+other engine modules and all aliases even where coverage overlaps. The
+renderer uses the cache module from the network trial for allocation,
+aging and archive I/O. Both trials count its bytes once. The host still
+supplies the timer callback and storage. Do not run the trial executable.
 
 ### Relocating the self-modifying rasterizer
 

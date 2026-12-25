@@ -122,8 +122,8 @@ $sources = @{
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
 }
-if ($Target -eq 'netlink') {
-    $sources = @{
+if ($Target -in 'netlink', 'render') {
+    $cacheSources = @{
         'src/cache/cacheunit.c' = 'cacheunt.c'
         'src/cache/cacheprefix.c' = 'cacheprf.c'
         'src/cache/initcache.c' = 'initcach.c'
@@ -140,6 +140,10 @@ if ($Target -eq 'netlink') {
         'src/cache/messages_const.c' = 'msgconst.c'
         'src/cache/messages.c' = 'cachemsg.c'
         'src/cache/globals.c' = 'cacheglo.c'
+    }
+}
+if ($Target -eq 'netlink') {
+    $sources = @{
         'src/fate/network_initialize.c' = 'initnet.c'
         'src/fate/serial_shutdown.c' = 'serstop.c'
         'src/network/netsend.c' = 'netsend.c'
@@ -448,6 +452,12 @@ if ($Target -eq 'render') {
     Copy-PinnedInput $Tasm 'binw/tasm.exe' '80534cd6a1e2c2b4376ae3f21954c6dbfa77a6998d5e0bf8b8bee6153f3174ea'
     $sources = @{
         'src/engine/raster.asm' = 'raster.asm'
+        'src/engine/nextpage.c' = 'page100.c'
+        'src/engine/load_palette.c' = 'loadpal.c'
+        'src/engine/makepalookup.c' = 'palookmk.c'
+        'src/engine/initialize_color_lookup.c' = 'palinit.c'
+        'src/engine/stereo.c' = 'stereo.c'
+        'src/engine/set_vga_vertical_timing.c' = 'vgavtime.c'
         'src/engine/drawmapview.c' = 'map100.c'
         'src/engine/rotated_sprite.c' = 'rot100.c'
         'src/engine/clippoly4.c' = 'clipfour.c'
@@ -523,6 +533,7 @@ if ($Target -eq 'walls') {
         'experiments/conventional/wallunit.c' = 'wallunit.c'
     }
 }
+if ($Target -in 'netlink', 'render') { $sources += $cacheSources }
 if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
     throw 'Conflicting DOS source names'
 }
@@ -547,7 +558,7 @@ if ($Target -eq 'render') {
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'frontend', 'menus', 'netlink', 'gamecore', 'startup', 'editor') {
+if ($Target -in 'palette', 'frontend', 'menus', 'netlink', 'gamecore', 'startup', 'editor', 'render') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -602,7 +613,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'render') {
-        foreach ($object in 'rndhost', 'rot100', 'clipfour', 'map100', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
+        foreach ($object in 'rndhost', 'cacheunt', 'rot100', 'clipfour', 'map100', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'collide') {
@@ -758,7 +769,7 @@ $required = switch ($Target) {
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
-    'render' { 'render.exe', 'render.map', 'render.lib', 'raster.obj', 'rot100.obj', 'clipfour.obj', 'map100.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
+    'render' { 'render.exe', 'render.map', 'render.lib', 'cacheunt.obj', 'raster.obj', 'rot100.obj', 'clipfour.obj', 'map100.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
                'exitcb.obj', 'exitreg.obj', 'dpmirm.obj', 'dpmifar.obj',
                'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',
                'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }

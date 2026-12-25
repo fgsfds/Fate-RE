@@ -36,13 +36,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 211,580 distinct CODE bytes (51.028%).
-WLINK placed 210,612 of those bytes (50.794% of demo CODE)
+WMAKE built 214,678 distinct CODE bytes (51.775%).
+WLINK placed 214,678 of those bytes (51.775% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **12,793 of 22,549 unique LE relocation
-sites in demo CODE (56.734%)**. This measures the
+The linked ranges contain **12,981 of 22,549 unique LE relocation
+sites in demo CODE (57.568%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -59,25 +59,25 @@ count once per site. The 801 sites outside CODE are excluded.
 | Board path initializers | WLINK | 13,259 | 839 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Cache, networking and DPMI | WLINK | 11,891 | 709 |
-| VESA, room and sprite renderer | WLINK | 54,503 | 3,220 |
+| VESA, room and sprite renderer | WLINK | 58,569 | 3,408 |
 | Rotated sprites and overhead map | WLINK | 14,135 | 612 |
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
 | Presentation, sound and settings | WLINK | 7,569 | 261 |
 | Menus and save slots | WLINK | 4,745 | 300 |
-| Color lookup | WLIB | 968 | — |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
 height query module. The renderer links the VESA services, including
 the DOS cleanup callback and state reset. The overhead map calls the
 polygon clipper and filler. Rotated sprites use a separate four-corner
-clipper. These objects and the renderer call 37 of the 41 TASM entries.
-The renderer reuses the exit and DPMI routines, engine heap,
+clipper. The palette loader calls the rasterizer to set the translucency
+table. Together the linked objects call 38 of the 41 TASM entries.
+The renderer reuses the cache, exit and DPMI routines, engine heap,
 geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members
 are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses
 interpolation, input, palette and four loose objects. The menu trial
-preserves switch alignment and six shared exits. The cache still uses
+preserves switch alignment and six shared exits. The menu cache uses
 a temporary target for the marker return. The network trial includes
 the two engine heap wrappers and all 15 packet exits. The counts
 exclude test callers, temporary return stubs and runtime

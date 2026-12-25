@@ -3,6 +3,7 @@
  * All includes are staged directly from the engine sources. */
 #define FATE_ENGINE_UNIT
 #define FATE_WALL_UNIT
+#define FATE_RENDER_UNIT
 
 #include "vesabios.c"
 #include "vesainit.c"
@@ -28,11 +29,13 @@
 #undef umost
 #undef dmost
 #include "transwal.c"
+#include "loadpal.c"
 #include "hline.c"
 #include "transcol.c"
 #undef min
 #undef max
 
+#include "page100.c"
 #include "loadart.c"
 #include "clipline.c"
 #include "scrncap.c"
@@ -49,6 +52,11 @@
 #include "pushmove.c"
 #include "rotpoint.c"
 #include "text16.c"
+#undef FP_OFF
+#include "palookmk.c"
+#include "palinit.c"
+#undef min
+#include "stereo.c"
 #include "setbrigh.c"
 #include "clpoly.c"
 #include "fillpoly.c"

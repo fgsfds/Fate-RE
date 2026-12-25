@@ -1,0 +1,27 @@
+{
+  "kind": "source_revision",
+  "method": "Compare ordinary and marker OMF records from both staged sources after verifying checksums. Exclude only Watcom dependency times and their checksums from the content hashes. The complete measured routine rows are unchanged.",
+  "object": "pgshow.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "before_source_sha256": "cc1f007e7e133c75e0282788d0e77c3311153a28d68cad04e76df71bd01e7b9a",
+  "source_sha256": "c649db543a91493cf06077105da3e895be5e0c93db2e105f34e0d12a9a675d16",
+  "baseline_inventory_sha256": "ffdf599ca4a8e98dd2456d2429deafa2863832fa7a64bb3f2d2ef080ef48a8ee",
+  "inventory_sha256": "501884ab31b05ee05607c825dd6eca5caf9826f04a8ac31bcd2a1a2125d2769a",
+  "baseline_report_sha256": "90bf7f75226aaa5208111f060e2a86112d297ade19397585a5a1df7f0c79d106",
+  "updated_report_sha256": "9bfced382a186741238c838ac340ef813f12e7d7dfdad4d5c2b4f1acaaa1e9a4",
+  "prior_ordinary_sha256": "9b3deac6b777418dcc3835fdfa93dc85a83e079cef98ebdd30fa6956e4cc425f",
+  "baseline_ordinary_sha256": "55ca460c52097dcac4706529d7dd1d36d35b7ff724c7fe1f873362235ffe6bb5",
+  "ordinary_object_sha256": "9121ea37a5a96a8407268a78e7ff75821e38486f1bebbe31da5ef41fc93544e7",
+  "baseline_ordinary_content_sha256": "ac9d854a9d242393fad00756801e8ce5442cc3f1ce7024a0dc56b17d72e80845",
+  "ordinary_content_sha256": "ac9d854a9d242393fad00756801e8ce5442cc3f1ce7024a0dc56b17d72e80845",
+  "prior_marker_sha256": "dee3b4a54310a683c3b8fc46974e7cdf0f86d49566b693661f6f7a732ecea6ba",
+  "baseline_marker_sha256": "dad1ecab15ce6aa8ef0701b740be270aff5c177137809d3a17ac84c58c7e662f",
+  "marker_object_sha256": "c3785f3cfac04ca23239b8d93ff4d7dcdafa36db652acc791cef0b91d4f728b6",
+  "baseline_marker_content_sha256": "61acdb1ab04528b577f0adef437649423d953ed7dc5b363a1b3863801d82a9e6",
+  "marker_content_sha256": "61acdb1ab04528b577f0adef437649423d953ed7dc5b363a1b3863801d82a9e6",
+  "measured_publics": 38,
+  "measured_bytes": 1106,
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

@@ -69,8 +69,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
         self.assertIn('7,000 B', labels)
-        self.assertIn('12,793 / 22,549', labels)
-        self.assertIn('56.734%', labels)
+        self.assertIn('12,981 / 22,549', labels)
+        self.assertIn('57.568%', labels)
         self.assertNotIn('Unclassified', labels)
         with self.assertRaises(ValueError):
             progress_svg(audit, [('Oversized', 28001)])
@@ -148,6 +148,18 @@ class CoverageRendering(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 restoration_coverage.check_header_revision(prior, {**update, **change})
 
+    def test_renderer_revision_retains_header_chain_and_both_object_contents(self):
+        read = lambda name: json.loads((restoration_coverage.ROOT / 'tools/data' / name).read_bytes())
+        prior = read('watcom-page-ports-transfer.json')
+        update = read('watcom-render-pgshow-revision.json')
+        restoration_coverage.check_source_revision(prior, update)
+        for change in (dict(before_source_sha256='x'), dict(source_headers={}),
+                       dict(source_sha256=prior['source_sha256']), dict(transferred_ranges=[[0, 1]]),
+                       dict(ordinary_content_sha256='x'), dict(baseline_marker_content_sha256='x'),
+                       dict(prior_marker_sha256='x'), dict(measured_publics=0)):
+            with self.assertRaisesRegex(ValueError, 'source revision'):
+                restoration_coverage.check_source_revision(prior, {**update, **change})
+
     def test_inline_transfer_checks_shared_header(self):
         original = Path.read_bytes
         # This header is pinned only by inline transfers. The frame header
@@ -167,6 +179,7 @@ class CoverageRendering(unittest.TestCase):
         collision = 7780 + 520 + 167 + 189 + 823 + 6413 + 65 + 225
         geometry = 1192 + 170 + 425 + 3752
         renderer = 49719 + (0x44220 - 0x43a1d) + 32 - 225 - 1192 + 236 + 184 + 235 + 3463
+        renderer += 281 + 1679 + 462 + 490 + 478 + 123 + 403 + 150
         drawing = 8116 + 639 + 5380
         startup = 0x111a1 - 0x10010  # ksqrt follows these objects and is already in the baseline.
         frontend = 0x36ac2 - 0x344e4 - (200 + 129) - (191 + 1605)
@@ -174,26 +187,26 @@ class CoverageRendering(unittest.TestCase):
         network = 0x43a1d - 0x40bb4 + (0x44796 - 0x4478c)
         self.assertEqual(linked, other_links + collision - 823 + 13259 + geometry + renderer +
                          startup + frontend + menus + network + 5055 + drawing)
-        self.assertEqual(compiled - linked, 490 + 478)
+        self.assertEqual(compiled, linked)
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('51.028%).\nWLINK placed', details)
-        self.assertIn('50.794% of demo CODE', details)
+        self.assertIn('51.775%).\nWLINK placed', details)
+        self.assertIn('51.775% of demo CODE', details)
         self.assertIn('| Board actors and object sequences | WLINK | 50,417 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 15,359 |', details)
         self.assertIn('| Board path initializers | WLINK | 13,259 | 839 |', details)
         self.assertIn('| Wall and slope geometry | WLINK | 5,539 | 242 |', details)
-        self.assertIn('12,793 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (56.734%)', details)
+        self.assertIn('12,981 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (57.568%)', details)
         self.assertIn('| Cache, networking and DPMI | WLINK | 11,891 | 709 |', details)
         self.assertIn('| Menus and save slots | WLINK | 4,745 | 300 |', details)
         self.assertIn('| Presentation, sound and settings | WLINK | 7,569 | 261 |', details)
         self.assertIn('| Startup and gameplay | WLINK | 4,497 | 274 |', details)
-        self.assertIn('| VESA, room and sprite renderer | WLINK | 54,503 | 3,220 |', details)
+        self.assertIn('| VESA, room and sprite renderer | WLINK | 58,569 | 3,408 |', details)
         self.assertIn('| Rotated sprites and overhead map | WLINK | 14,135 | 612 |', details)
         self.assertIn('| TASM rasterizer | WLINK | 5,055 | 367 |', details)
-        self.assertIn('| Color lookup | WLIB | 968 |', details)
+        self.assertNotIn('| Color lookup | WLIB |', details)
 
     def test_library_selections_require_disjoint_assembly_ownership(self):
         assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]

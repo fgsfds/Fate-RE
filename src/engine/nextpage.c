@@ -19,11 +19,16 @@ typedef struct {
 #pragma pack()
 
 extern long qsetmode, pageoffset, stereofps, ooption0;
+#ifndef FATE_ENGINE_UNIT
 extern Byte *screen, *frameplace;
+#endif
 extern long stereopage, stereopixelwidth;
 extern long permtail, permhead, numpages;
 extern PermanentSprite permfifo[MAXPERMS];
-extern Byte video_backend, chainstat;
+extern Byte video_backend;
+#ifndef FATE_ENGINE_UNIT
+extern Byte chainstat;
+#endif
 extern long chainplace, chainsiz, chainnumpages;
 extern long page, xdim, ydim;
 extern long origbuffermode, buffermode, transarea, totalarea;
@@ -34,20 +39,26 @@ extern void draw_rotated_sprite(long, long, long, short, short, signed char,
                                 Byte, Byte, long, long, long, long);
 extern void stereoblit(long, Byte *);
 extern void present_regions(long);
+#ifndef FATE_ENGINE_UNIT
 extern void select_vesa_draw_page(long);
+#endif
 extern void faketimerhandler(void);
 extern void agecache(void);
+#ifndef FATE_ENGINE_UNIT
 extern void koutp(long, long);
+#endif
 extern void limitrate(void);
 extern void chainblit(Byte *, Byte *, long);
 extern void redblueblit(Byte *, Byte *, long);
 extern void copybuf(Byte *, Byte *, long);
 
 /* The port, retrace and pixel loops follow the Build PRAGMAS.H helpers. */
+#ifndef FATE_ENGINE_UNIT
 #pragma aux koutp = \
     "out dx, al" \
     parm [edx][eax] \
     modify exact [];
+#endif
 
 #pragma aux limitrate = \
     "mov dx, 0x3da" \
@@ -116,12 +127,14 @@ extern void copybuf(Byte *, Byte *, long);
 #define NEXT(i) (((i) + 1) & (MAXPERMS - 1))
 #define VGA ((Byte *)0xa0000)
 
+#ifndef FATE_ENGINE_UNIT
 /* The original code jumps to a shared six-register return after the
  * two local pointers are discarded. */
 extern void finish_page(void);
 #pragma aux finish_page aborts modify exact [];
 extern void release_page_frame(void);
 #pragma aux release_page_frame = "add esp,8" modify exact [];
+#endif
 
 /* Register constraints only. These identities emit no instructions. */
 extern long in_eax(long);
@@ -182,12 +195,12 @@ void nextpage(void)
     case 200:
         if (stereofps) {
             if (ooption0 == 6) {
-                stereoblit(stereopage, screen);
+                stereoblit(stereopage, (Byte *)screen);
                 stereopage ^= 1;
                 break;
             }
             if (!stereopage) {
-                Byte *left = in_ebx(screen);
+                Byte *left = in_ebx((Byte *)screen);
                 redblueblit(left + stereopixelwidth, left + 65536, 64000);
             }
             stereopage ^= 1;
@@ -226,7 +239,7 @@ void nextpage(void)
                 }
             } else {
                 koutp(0x3c4, 2);
-                src = frameplace;
+                src = (Byte *)frameplace;
                 dst = VGA;
                 /* Each call copies a single plane of two scanlines. */
                 for (i = 0; i < ydim; i += 2) {
@@ -255,7 +268,7 @@ void nextpage(void)
             select_vesa_draw_page(page);
             break;
         case 2:
-            copybuf(frameplace, VGA, 64000 >> 2);
+            copybuf((Byte *)frameplace, VGA, 64000 >> 2);
             break;
 #ifndef PAGE_GUARD
         case 3:
@@ -312,6 +325,12 @@ void nextpage(void)
     }
     beforedrawrooms = 1;
     numframes++;
+#ifndef FATE_ENGINE_UNIT
     release_page_frame();
     finish_page();
+#endif
 }
+
+#undef DRAW
+#undef NEXT
+#undef VGA

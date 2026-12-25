@@ -14,6 +14,7 @@ extern void finish_palette_lookup(void);
 #pragma aux finish_palette_lookup aborts modify exact [];
 #endif
 
+#ifndef FATE_RENDER_UNIT
 /* Both clears follow PRAGMAS.H clearbufbyte. The branch and count
    calculations are C. The string stores and the two alignment tests keep
    EAX at zero and advance EDI. Read EDI again after each possible store. */
@@ -79,6 +80,8 @@ extern long bucket_bits(long);
 extern long bucket_bit(long);
 #pragma aux bucket_bit = "" parm [esi] value [esi] modify exact [];
 
+#endif
+
 #define ROW FASTPALGRIDSIZ
 #define PLANE (ROW * ROW)
 #define ORIGIN (PLANE + ROW + 1)
@@ -89,7 +92,9 @@ void initialize_color_lookup(int rscale, int gscale, int bscale)
     unsigned long cursor;
 
     /* Successive odd increments generate (64 - i) squared. */
+#ifndef FATE_RENDER_UNIT
     gscale = green_scale(gscale);
+#endif
     j = 0;
     for (i = 64; i >= 0; --i) {
         rdist[i] = rdist[128 - i] = (unsigned long)j * rscale;
@@ -98,20 +103,34 @@ void initialize_color_lookup(int rscale, int gscale, int bscale)
         j += 129 - (i << 1);
     }
 
+#ifdef FATE_RENDER_UNIT
+    /* Watcom 10.0a expands the original Build byte-fill helper here.
+     * The 10.5 comparison uses the C loops with shorter inline stores. */
+    clearbufbyte((long)colhere, sizeof(colhere), 0);
+    clearbufbyte((long)colhead, sizeof(colhead), 0);
+    i = 255;
+#else
     prepare_clear((unsigned long)colhere, sizeof(colhere), 0);
     CLEAR_PALETTE_MEMORY(bitset);
     i = 255;
     prepare_clear((unsigned long)colhead, sizeof(colhead), 0);
     CLEAR_PALETTE_MEMORY(heads);
+#endif
 
     /* Link colors from high to low in an 8 by 8 by 8 grid. The final
        decrement of the integer cursor never forms a pointer before palette. */
     cursor = (unsigned long)&palette[768 - 3];
     for (; i >= 0; i--, cursor -= 3) {
+#ifdef FATE_RENDER_UNIT
+        const unsigned char *rgb = (const unsigned char *)cursor;
+        j = (rgb[0] >> 3) * PLANE + (rgb[1] >> 3) * ROW + (rgb[2] >> 3) + ORIGIN;
+        if (colhere[j >> 3] & pow2char[j & 7])
+#else
         j = (component(((const unsigned char *)cursor)[1]) >> 3) * ROW
           + (component(((const unsigned char *)cursor)[0]) >> 3) * PLANE
           + (((const unsigned char *)cursor)[2] >> 3) + ORIGIN;
         if (bucket_bits(colhere[j >> 3]) & bucket_bit(pow2char[j & 7]))
+#endif
             colnext[i] = colhead[j];
         else
             colnext[i] = -1;

@@ -1,5 +1,5 @@
 /* Link-only storage and callbacks for the renderer. This driver is never
- * run. Its unresolved devices and cache interfaces receive no credit. */
+ * run. The timer callback and trial storage receive no credit. */
 #include "bgeom.h"
 #include "bsprite.h"
 #include "vesa.h"
@@ -90,13 +90,13 @@ PermanentSprite permfifo[512];
 long permhead, permtail, numpages, page;
 unsigned char video_backend;
 
+long stereopixelwidth, chainsiz, lastageclock, numframes;
+unsigned char palette[768], coldist[8], colhere[125], colhead[1000];
+long colnext[256], colscan[27], rdist[129], gdist[129], bdist[129];
+char permanentlock, paletteloaded, palette_filename[16];
+unsigned char *translucency_table;
+
 void faketimerhandler(void) {}
-void allocache(void) {}
-void initcache(void) {}
-void open_tile_art(void) {}
-void read_tile_art(void) {}
-void seek_tile_art(void) {}
-void shutdown_close_art(void) {}
 
 extern void drawrooms(long, long, long, short, long, short);
 extern void drawmasks(void);

@@ -95,9 +95,12 @@ def control_code(path, entry):
     return code, scope
 
 
-def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None):
-    """Compare full consecutive objects. Only externalized return operands may differ."""
-    paths = [obj, *(directory / (unit + '.obj') for unit in trial.groups)]
+def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None, *,
+                   companions=(), adjust=None):
+    """Compare consecutive controls and account for externalized returns."""
+    names = (*trial.groups, *companions)
+    require(len(names) == len(set(names)), 'Repeated split control')
+    paths = [obj, *(directory / (unit + '.obj') for unit in names)]
     combined, *parts = report(rekit, 'omf-layouts', *paths, '--segment', 'CODE')['inputs']
     body, whole = control_code(obj, combined)
     require(whole['fields'] == fields and whole['segment_sha256'] == trial.code_sha,
@@ -106,12 +109,17 @@ def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None)
     base = 0
     retained = []
     remaining = set(exits)
-    for (unit, names), control, entry in zip(trial.groups.items(), paths[1:], parts, strict=True):
-        code, scope = control_code(control, entry)
+    controls = {name: control_code(path, entry)
+                for name, path, entry in zip(names, paths[1:], parts, strict=True)}
+    for unit, names in trial.groups.items():
+        code, scope = controls[unit]
+        origin = 0
+        if adjust:
+            code, scope, origin = adjust(unit, controls, base)
         layout = scope['layout']
         split = ('wallfront_', 'wallfront_geometry_') if unit == 'walfrnt' else names
         require(tuple(p['name'] for p in layout['publics']) == split and
-                layout['publics'][0]['offset'] == 0, f'{unit} split layout')
+                layout['publics'][0]['offset'] == origin, f'{unit} split layout')
         require(all(publics[name] == base + point['offset'] for name, point in zip(names, layout['publics'])),
                 f'{unit} moved public')
         limit = base + len(code)

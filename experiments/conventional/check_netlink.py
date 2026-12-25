@@ -98,7 +98,7 @@ def check_history_map(text, fileoffs):
             'Changed connection history reservation')
 
 
-def check_storage(rekit, stage, image, fileoffs, demo, controls):
+def check_cache_storage(rekit, stage, image, fileoffs):
     cache = report(rekit, 'omf-candidates', image, stage / 'cacheunt.obj', '--companions')
     unit, = cache['inputs'][0]['matches']
     pos, = unit['placements']
@@ -107,6 +107,10 @@ def check_storage(rekit, stage, image, fileoffs, demo, controls):
             == {'_DATA': (2, 281, 'bytes_equal'), '_BSS': (2, 49424, 'virtual_reservation'),
                 'CONST': (2, 387, 'bytes_equal')}, 'Cache DATA, BSS or CONST changed')
     require(parts['_BSS']['offset'] + 49424 == fileoffs + 4, 'Unexpected end of cache BSS')
+
+
+def check_storage(rekit, stage, image, fileoffs, demo, controls):
+    check_cache_storage(rekit, stage, image, fileoffs)
     if demo:
         return
     link_map = stage / 'netlink.map'

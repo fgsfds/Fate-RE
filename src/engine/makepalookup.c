@@ -5,19 +5,31 @@
 
 /* Plain and tinted remaps. See docs/BUILD-SOURCE-REFERENCES.md. */
 extern short numpalookups;
-extern char *palookup[], palette[], permanentlock, paletteloaded;
+extern char *palookup[], permanentlock, paletteloaded;
+#ifdef FATE_ENGINE_UNIT
+extern unsigned char palette[768];
+#else
+extern char palette[];
+#endif
+#ifndef FATE_ENGINE_UNIT
 extern long kmalloc(long);
 extern void allocache(void *, long, void *);
+#endif
 extern long getclosestcol(long, long, long);
 #define NULL ((void *)0)
 
+#ifndef FATE_ENGINE_UNIT
 #pragma aux mulscale16 =\
 	"imul ebx",\
 	"shrd eax, edx, 16",\
 	parm nomemory [eax][ebx]\
 	modify exact [eax edx]\
 
-#pragma aux divscale16 =\
+#endif
+
+/* Keep the default promotion of the short count. The sprite renderer
+ * has a separate prototype with a long divisor. */
+#pragma aux palette_divscale16 =\
 	"mov edx, eax",\
 	"sar edx, 16",\
 	"shl eax, 16",\
@@ -25,12 +37,15 @@ extern long getclosestcol(long, long, long);
 	parm nomemory [eax][ebx]\
 	modify exact [eax edx]\
 
-#define FP_OFF(x) ((long)(x))
+#ifndef FATE_ENGINE_UNIT
 extern void finish_palookup(void);
 #pragma aux finish_palookup aborts modify exact [];
 /* The common RET 8 pops the saved registers after this local frame adjustment. */
 extern void release_palette_frame(void);
 #pragma aux release_palette_frame = "add esp,24" modify exact [];
+#endif
+
+#define FP_OFF(x) ((long)(x))
 
 void makepalookup(long palnum, char *remapbuf, signed char r, signed char g, signed char b, char dastat)
 {
@@ -42,7 +57,7 @@ void makepalookup(long palnum, char *remapbuf, signed char r, signed char g, sig
 	if (palookup[palnum] == NULL)
 	{
 		if ((palookup[palnum] = (char *)kmalloc(numpalookups<<8)) == NULL)
-			allocache(&palookup[palnum],numpalookups<<8,&permanentlock);
+			allocache((long *)&palookup[palnum],numpalookups<<8,(unsigned char *)&permanentlock);
 	}
 
 	if (dastat == 0) goto done;
@@ -63,7 +78,7 @@ void makepalookup(long palnum, char *remapbuf, signed char r, signed char g, sig
 		ptr2 = (char *)FP_OFF(palookup[palnum]);
 		for(i=0;i<numpalookups;i++)
 		{
-			palscale = divscale16(i,numpalookups);
+			palscale = palette_divscale16(i,numpalookups);
 			for(j=0;j<256;j++)
 			{
 				ptr = (char *)&palette[remapbuf[j]*3];
@@ -75,6 +90,12 @@ void makepalookup(long palnum, char *remapbuf, signed char r, signed char g, sig
 	}
 
 done:
+#ifdef FATE_ENGINE_UNIT
+    return;
+#else
 	release_palette_frame();
 	finish_palookup();
+#endif
 }
+
+#undef FP_OFF

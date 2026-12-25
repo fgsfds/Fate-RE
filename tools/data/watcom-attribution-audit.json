@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "ffdf599ca4a8e98dd2456d2429deafa2863832fa7a64bb3f2d2ef080ef48a8ee",
-  "report_sha256": "90bf7f75226aaa5208111f060e2a86112d297ade19397585a5a1df7f0c79d106",
+  "build_inventory_sha256": "501884ab31b05ee05607c825dd6eca5caf9826f04a8ac31bcd2a1a2125d2769a",
+  "report_sha256": "9bfced382a186741238c838ac340ef813f12e7d7dfdad4d5c2b4f1acaaa1e9a4",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
   "compiler_instructions": 373545,
@@ -703,6 +703,21 @@
       "source": "src/fate/update_sector_panning.c",
       "evidence": "tools/data/watcom-sector-panning-transfer.json",
       "sha256": "a9d1e1b9b2509570a7b4ee084146e9c3dbbdce4a9438f3a795a6ae47043966ec"
+    },
+    {
+      "source": "src/engine/set_vga_vertical_timing.c",
+      "evidence": "tools/data/watcom-render-vgavtime-revision.json",
+      "sha256": "f0567978cf7486124c9cd2ff070ef0a1c4390c9596b6951d55fb2555b401f06b"
+    },
+    {
+      "source": "src/engine/stereo.c",
+      "evidence": "tools/data/watcom-render-stereo-revision.json",
+      "sha256": "43721b494c5ce232e75db8bab5375e075644df304be5b4703a8cf1bd392339ed"
+    },
+    {
+      "source": "src/engine/nextpage.c",
+      "evidence": "tools/data/watcom-render-pgshow-revision.json",
+      "sha256": "0cdad6cddf42f3306ea893eb9346d0c1b4f8bc454777a115b9d782dede8332f5"
     }
   ],
   "standalone_transfers": [

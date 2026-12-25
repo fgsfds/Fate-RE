@@ -6,6 +6,7 @@ file rndhost.obj
 file returns.obj
 file exitcb.obj
 file exitreg.obj
+file cacheunt.obj
 file dpmirm.obj
 file dpmifar.obj
 file render.obj
@@ -22,6 +23,15 @@ file raster.obj
 library render.lib
 alias _open=open_
 alias print_runtime_message_=printf_
+alias open_tile_art_=kopen4load_
+alias read_tile_art_=kread_
+alias seek_tile_art_=klseek_
+alias shutdown_close_art_=kclose_
+alias kmalloc_=engine_malloc_
+alias _palette_loaded=_paletteloaded
+alias _palette_lock=_permanentlock
+alias setverts_=set_vga_vertical_timing_
+alias draw_rotated_sprite_=dorotatesprite_
 alias _draw_page_address=_frameplace
 alias _software_framebuffer=_screen
 alias _wall_clip_top=_globaluclip

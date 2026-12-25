@@ -298,9 +298,10 @@ render : render.exe .SYMBOLIC
 
 render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
              presregs.c vesares.c engheap.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
-             wallbnch.c prepwall.c planes.c wcols.c transwal.c hline.c &
-             transcol.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
+             wallbnch.c prepwall.c planes.c wcols.c transwal.c loadpal.c hline.c &
+             transcol.c page100.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
              maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c &
+             palookmk.c palinit.c stereo.c vgavtime.c &
              setbrigh.c clpoly.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &
              bsprite.h scale4.h bufbyte.h vgaport.h dmul14.h
 
@@ -321,7 +322,7 @@ raster.obj : raster.asm
 render.lib : animate.obj clbox.obj inside.obj updsect.obj getangle.obj
     $(AR) render.lib /n /b +animate.obj +clbox.obj +inside.obj +updsect.obj +getangle.obj
 
-render.exe : rndhost.obj returns.obj exitcb.obj exitreg.obj dpmirm.obj dpmifar.obj &
+render.exe : rndhost.obj returns.obj exitcb.obj exitreg.obj cacheunt.obj dpmirm.obj dpmifar.obj &
              render.obj sectwall.obj slphgt.obj align.obj &
              wallproj.obj grouscan.obj pallook.obj rot100.obj clipfour.obj &
              map100.obj raster.obj render.lib render.rsp

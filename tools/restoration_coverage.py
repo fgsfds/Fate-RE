@@ -75,6 +75,25 @@ def check_header_revision(prior, update):
         raise ValueError('Invalid shared header revision')
 
 
+def check_source_revision(prior, update):
+    """Keep inline counts fixed when a source also joins a conventional module."""
+    if (update.get('target_sha256') != TARGET_SHA256
+            or update.get('object') != prior.get('object')
+            or update.get('before_source_sha256') != prior.get('source_sha256')
+            or not update.get('source_sha256') or update['source_sha256'] == prior['source_sha256']
+            or update.get('source_headers', {}) != prior.get('source_headers', {})
+            or 'transferred_ranges' in update or 'transferred' in update
+            or update.get('measured_publics', 0) <= 0 or update.get('measured_bytes', 0) <= 0):
+        raise ValueError('Invalid source revision')
+    for kind in ('ordinary', 'marker'):
+        if (update.get(f'prior_{kind}_sha256') != prior.get(f'{kind}_object_sha256')
+                or not update.get(f'{kind}_object_sha256')
+                or not update.get(f'baseline_{kind}_sha256')
+                or not update.get(f'{kind}_content_sha256')
+                or update.get(f'{kind}_content_sha256') != update.get(f'baseline_{kind}_content_sha256')):
+            raise ValueError(f'Changed {kind} content in source revision')
+
+
 def check_absorbed_slices(previous, owners):
     """A whole routine can retire a measured slice without losing its C bytes."""
     if previous.keys() != owners.keys():
@@ -151,13 +170,15 @@ def read_attribution_audit():
         if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Additional transfer evidence digest differs')
         transfer = json.loads(evidence)
-        if transfer.get('kind') == 'header_revision':
+        if transfer.get('kind') in ('header_revision', 'source_revision'):
             source = entry['source']
             if not source_transfers.get(source):
-                raise ValueError('Missing baseline for shared header revision')
-            check_header_revision(source_transfers[source][-1], transfer)
+                raise ValueError('Missing baseline for measured revision')
+            check = check_source_revision if transfer['kind'] == 'source_revision' else check_header_revision
+            check(source_transfers[source][-1], transfer)
             source_transfers[source].append(transfer)
-            header_heads[source] = transfer['source_headers']
+            source_heads[source] = transfer['source_sha256']
+            header_heads[source] = transfer.get('source_headers', {})
             continue
         ranges = transfer.get('transferred_ranges', [transfer.get('transferred')])
         if (not ranges or any(not 0 <= a < b <= transfer['bytes'] for a, b in ranges)

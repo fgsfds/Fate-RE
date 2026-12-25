@@ -6,7 +6,7 @@ from html import escape
 # Recount with experiments/conventional/check_scope.py. The baseline link
 # orders count once. Slopes and collision reuse the baseline slphgt
 # object. Collision also links clipline from the shared returns trial.
-# The renderer reuses the network trial's exits, DPMI and engine heap,
+# The renderer reuses the network trial's exits, cache, DPMI and engine heap,
 # clipline, the geometry and slope group, inside and animate.
 # Among its library members only getangle, updsect
 # and clbox are new. Exclude archive-only bytes from relocation counts.
@@ -22,16 +22,14 @@ LINKED = (
     ('Board path initializers', 13259, 839),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
     ('Cache, networking and DPMI', 11881 + 10, 709),
-    ('VESA, room and sprite renderer', 55275 - 10 - 225 - 1192 + 236 + 184 + 235, 3267 - 56 + 2 + 5 + 2),
+    ('VESA, room and sprite renderer', 59341 - 10 - 225 - 1192 + 236 + 184 + 235, 3455 - 56 + 2 + 5 + 2),
     ('Rotated sprites and overhead map', 8116 + 639 + 5380, 293 + 30 + 289),
     ('TASM rasterizer', 5055, 367),
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 7569, 261),
     ('Menus and save slots', 4745, 300),
 )
-ARCHIVED = (
-    ('Color lookup', 968),
-)
+ARCHIVED = ()
 
 
 def scope_bytes():
@@ -156,12 +154,13 @@ def trial_details(total):
         'height query module. The renderer links the VESA services, including',
         'the DOS cleanup callback and state reset. The overhead map calls the',
         'polygon clipper and filler. Rotated sprites use a separate four-corner',
-        'clipper. These objects and the renderer call 37 of the 41 TASM entries.',
-        'The renderer reuses the exit and DPMI routines, engine heap,',
+        'clipper. The palette loader calls the rasterizer to set the translucency',
+        'table. Together the linked objects call 38 of the 41 TASM entries.',
+        'The renderer reuses the cache, exit and DPMI routines, engine heap,',
         'geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members',
         'are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses',
         'interpolation, input, palette and four loose objects. The menu trial',
-        'preserves switch alignment and six shared exits. The cache still uses',
+        'preserves switch alignment and six shared exits. The menu cache uses',
         'a temporary target for the marker return. The network trial includes',
         'the two engine heap wrappers and all 15 packet exits. The counts',
         'exclude test callers, temporary return stubs and runtime',

@@ -1,11 +1,13 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT. */
 #include "vgaport.h"
 
+#ifndef FATE_ENGINE_UNIT
 /* The index writes still need the original full-register calling sequence. */
 extern void koutp(long port, long data);
 extern long kinp(long port);
 #pragma aux koutp = "out dx,al" parm [edx] [eax] modify exact []
 #pragma aux kinp = "in al,dx" parm nomemory [edx] value [eax] modify exact [eax]
+#endif
 
 #define CRTC 0x3d4
 #define DATA (CRTC + 1)
@@ -16,9 +18,11 @@ extern long kinp(long port);
 extern long total_for_crtc(long);
 #pragma aux total_for_crtc = "" parm [eax] value [eax] modify exact []
 
+#ifndef FATE_ENGINE_UNIT
 /* This translation unit shares the restore-and-return sequence. */
 extern void finish_vertical_timing(void);
 #pragma aux finish_vertical_timing aborts modify exact [];
+#endif
 
 void set_vga_vertical_timing(long total, long blank_start, long blank_end,
                              long retrace_start, long retrace_end, long display_end)
@@ -55,5 +59,7 @@ void set_vga_vertical_timing(long total, long blank_start, long blank_end,
     outp(DATA, blank_end & 255);
     koutp(CRTC, 9);
     outp(DATA, kinp(DATA) & 0xfe);
+#ifndef FATE_ENGINE_UNIT
     finish_vertical_timing();
+#endif
 }
