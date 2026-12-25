@@ -1,18 +1,50 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "6ba461084db0cd1cc563fe3975163493dd094bf77c9d04bfea88ef54b3fefcf2",
+  "source_sha256": "b5e0b2161352f8a617e5a5a484e740aea974d80a5272aeff34f9002bc6f4d6be",
   "objects": {
     "sprbody.obj": {
-      "object_sha256": "67d5366c57ac47679f60dce59d3020d08edc44e067e1ddf94c4569c497bb27a9",
-      "marker_object_sha256": "ffd92bae6f55053697fe4ab4e4bfbef8c3642bb51a4e09a5f227984d0459387a"
+      "object_sha256": "523c74210e13c8bdd1ffabbe95b52d78c55c156e87bfc4a71b6b5ac433d206a6",
+      "marker_object_sha256": "6f930de9b300b7ac2ef3066cb84e883d12827711475d1f0d1186af429dc39e35"
     },
     "sprproj.obj": {
-      "object_sha256": "f2734720c9d499bd6a855bac9f4dfee8db435ee54ec1bbf8bedfd4b197fbcf26",
-      "marker_object_sha256": "635892b52a996b1b4a82b06a6d61b4b10365b82eba318c14053d2684c89997be"
+      "object_sha256": "cff9017b9c15a6395993d3a41d56c585d55229e89fa3dc16e12fbb9f18c30cdd",
+      "marker_object_sha256": "605cad8880aaeaacb17772f831fd30ce1c2467454a57b26be1d4b02eb53b9953"
     },
     "sprclip.obj": {
-      "object_sha256": "6ca5ee4f815fccf2496009ac8a319348e3ce5281eebb193aa765faad90dd5ba8",
-      "marker_object_sha256": "19b9160c43ca9b18273d45eb97614695a98fe388efad7d0542540631364949c5"
+      "object_sha256": "6ac672750c51b98356a1b778000a157cf4885737a24396c0d0bfbc3b322e2b3b",
+      "marker_object_sha256": "7d5eb2421b8bed46392d7ed17538211c9e2fc0427e5087c90633309ff4cc7351"
+    },
+    "sprsize.obj": {
+      "object_sha256": "89c04b7b2d9265ce8e332dc634c37436eb7100d52876cbc8af7e6cf34afa0430",
+      "marker_object_sha256": "3003f984ad080e8a5fa35f0886bd74913eb61fae079043bb8df5808b87227f09"
+    },
+    "sprface.obj": {
+      "object_sha256": "7fe7be63041fe4ca3c55550c3da7dba0c0bac6b9ebd44ef75d6803a117517eeb",
+      "marker_object_sha256": "386c279314ad23b4481c326bce9346e39c5549056d1f76f1eaa3900fd5dd8ba4"
+    },
+    "sprspan.obj": {
+      "object_sha256": "be89a3c2142ae5a37910a645fe5cac595a3b8d158a1f015351db9867345d2d6b",
+      "marker_object_sha256": "471e877a68a77a5127141aacaac2f08f125f1d0c1fec75a16200ac639e503957"
+    },
+    "sprmap.obj": {
+      "object_sha256": "0b1ddb05c392bc60718c23b8c1c327486a4dcca23426bb538e1b5f430a0677f1",
+      "marker_object_sha256": "ef539c73c91820e6b1c1b2d534a7209cfec1575c7b65556282d8c7fa27fbd6a3"
+    },
+    "sprdepth.obj": {
+      "object_sha256": "18d890a3e6bf5f8460d23a2563dd7525d919a2ad3a38e9c26a95b9d67f43e38c",
+      "marker_object_sha256": "bcb682411b4b7e204b32e55ac506d5aafeb766614bb4218afad9f04e3a3d0cfa"
+    },
+    "sprwall.obj": {
+      "object_sha256": "2849f4c81d20016ac01d65e754097ee6c17cb503b996019910f8bcf73d7c974e",
+      "marker_object_sha256": "d8b5dc77ebed917d368f41fd1698b920bd4d40d1ce4840e07f7b002bbf11d5ab"
+    },
+    "sprside.obj": {
+      "object_sha256": "0a46576b4674542f7c3fba8aead863b4e46771d02f1a9dd60aa5780516c09351",
+      "marker_object_sha256": "ecc15cedd229b1aeb0f7cc94effc2b9b872febeb34461b13ab261d8785521f05"
+    },
+    "sprfloor.obj": {
+      "object_sha256": "3439219329fa52eb35dc61bd4fb0260553ad102dcff99040083ebe6547dfa480",
+      "marker_object_sha256": "da262ce6ae48008b13a2b47f03264a051022489f222dd382c212c3f8a043fee8"
     }
   },
   "transfers": [
@@ -47,6 +79,81 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_0092_",
+      "object": "sprsize.obj",
+      "raw_offset": 470364,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_sprite_dimensions_",
+      "compiler_slice": [
+        146,
+        152
+      ],
+      "compiler_public_bytes": 11175
+    },
+    {
+      "symbol": "world_sprite_pass_00a0_",
+      "object": "sprsize.obj",
+      "raw_offset": 470378,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_sprite_dimensions_",
+      "compiler_slice": [
+        160,
+        166
+      ],
+      "compiler_public_bytes": 11175
+    },
+    {
+      "symbol": "world_sprite_pass_00af_",
+      "object": "sprsize.obj",
+      "raw_offset": 470393,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_sprite_dimensions_",
+      "compiler_slice": [
+        175,
+        181
+      ],
+      "compiler_public_bytes": 11175
+    },
+    {
+      "symbol": "world_sprite_pass_00bd_",
+      "object": "sprsize.obj",
+      "raw_offset": 470407,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_sprite_dimensions_",
+      "compiler_slice": [
+        189,
+        195
+      ],
+      "compiler_public_bytes": 11175
+    },
+    {
+      "symbol": "world_sprite_pass_00c7_",
+      "object": "sprsize.obj",
+      "raw_offset": 470417,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_sprite_dimensions_",
+      "compiler_slice": [
+        199,
+        205
+      ],
+      "compiler_public_bytes": 11175
+    },
+    {
       "symbol": "world_sprite_pass_017f_",
       "object": "sprbody.obj",
       "raw_offset": 470601,
@@ -60,6 +167,21 @@
         385
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_018b_",
+      "object": "sprface.obj",
+      "raw_offset": 470613,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_face_sprite_",
+      "compiler_slice": [
+        401,
+        407
+      ],
+      "compiler_public_bytes": 11131
     },
     {
       "symbol": "world_sprite_pass_019b_",
@@ -527,6 +649,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_0466_",
+      "object": "sprspan.obj",
+      "raw_offset": 471344,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_face_span_",
+      "compiler_slice": [
+        1126,
+        1132
+      ],
+      "compiler_public_bytes": 11175
+    },
+    {
       "symbol": "world_sprite_pass_047a_",
       "object": "sprbody.obj",
       "raw_offset": 471364,
@@ -615,6 +752,36 @@
         1224
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_04fe_",
+      "object": "sprface.obj",
+      "raw_offset": 471496,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_face_sprite_",
+      "compiler_slice": [
+        1267,
+        1269
+      ],
+      "compiler_public_bytes": 11131
+    },
+    {
+      "symbol": "world_sprite_pass_054b_",
+      "object": "sprface.obj",
+      "raw_offset": 471573,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "select_face_sprite_",
+      "compiler_slice": [
+        1344,
+        1346
+      ],
+      "compiler_public_bytes": 11131
     },
     {
       "symbol": "world_sprite_pass_0557_",
@@ -885,6 +1052,21 @@
         1642
       ],
       "compiler_public_bytes": 11181
+    },
+    {
+      "symbol": "world_sprite_pass_066d_",
+      "object": "sprspan.obj",
+      "raw_offset": 471863,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_face_span_",
+      "compiler_slice": [
+        1645,
+        1651
+      ],
+      "compiler_public_bytes": 11175
     },
     {
       "symbol": "world_sprite_pass_0691_",
@@ -1205,6 +1387,21 @@
         1938
       ],
       "compiler_public_bytes": 11181
+    },
+    {
+      "symbol": "world_sprite_pass_0795_",
+      "object": "sprspan.obj",
+      "raw_offset": 472159,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "check_face_span_",
+      "compiler_slice": [
+        1941,
+        1947
+      ],
+      "compiler_public_bytes": 11175
     },
     {
       "symbol": "world_sprite_pass_07a5_",
@@ -1537,6 +1734,36 @@
       "compiler_public_bytes": 11185
     },
     {
+      "symbol": "world_sprite_pass_0a64_",
+      "object": "sprmap.obj",
+      "raw_offset": 472878,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "finish_face_sprite_",
+      "compiler_slice": [
+        2698,
+        2703
+      ],
+      "compiler_public_bytes": 11213
+    },
+    {
+      "symbol": "world_sprite_pass_0a6c_",
+      "object": "sprdepth.obj",
+      "raw_offset": 472886,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "compare_wall_depth_",
+      "compiler_slice": [
+        2697,
+        2703
+      ],
+      "compiler_public_bytes": 11182
+    },
+    {
       "symbol": "world_sprite_pass_0a7b_",
       "object": "sprbody.obj",
       "raw_offset": 472901,
@@ -1702,6 +1929,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_0bb2_",
+      "object": "sprwall.obj",
+      "raw_offset": 473212,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3052,
+        3058
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
       "symbol": "world_sprite_pass_0bce_",
       "object": "sprbody.obj",
       "raw_offset": 473240,
@@ -1777,6 +2019,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_0c75_",
+      "object": "sprwall.obj",
+      "raw_offset": 473407,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3247,
+        3253
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
       "symbol": "world_sprite_pass_0cd8_",
       "object": "sprbody.obj",
       "raw_offset": 473506,
@@ -1790,6 +2047,36 @@
         3274
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_0ce0_",
+      "object": "sprwall.obj",
+      "raw_offset": 473514,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3354,
+        3360
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
+      "symbol": "world_sprite_pass_0ce8_",
+      "object": "sprwall.obj",
+      "raw_offset": 473522,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3362,
+        3368
+      ],
+      "compiler_public_bytes": 11233
     },
     {
       "symbol": "world_sprite_pass_0cfa_",
@@ -1857,6 +2144,36 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_0d46_",
+      "object": "sprwall.obj",
+      "raw_offset": 473616,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3456,
+        3462
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
+      "symbol": "world_sprite_pass_0d66_",
+      "object": "sprwall.obj",
+      "raw_offset": 473648,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3488,
+        3494
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
       "symbol": "world_sprite_pass_0d7f_",
       "object": "sprbody.obj",
       "raw_offset": 473673,
@@ -1890,6 +2207,36 @@
         3467
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_0da5_",
+      "object": "sprwall.obj",
+      "raw_offset": 473711,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3551,
+        3557
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
+      "symbol": "world_sprite_pass_0dad_",
+      "object": "sprwall.obj",
+      "raw_offset": 473719,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3559,
+        3565
+      ],
+      "compiler_public_bytes": 11233
     },
     {
       "symbol": "world_sprite_pass_0dbf_",
@@ -1957,6 +2304,36 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_0e0c_",
+      "object": "sprwall.obj",
+      "raw_offset": 473814,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3654,
+        3660
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
+      "symbol": "world_sprite_pass_0e2f_",
+      "object": "sprwall.obj",
+      "raw_offset": 473849,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3689,
+        3695
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
       "symbol": "world_sprite_pass_0e43_",
       "object": "sprbody.obj",
       "raw_offset": 473869,
@@ -1975,6 +2352,51 @@
         3639
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_0e5d_",
+      "object": "sprwall.obj",
+      "raw_offset": 473895,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3735,
+        3741
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
+      "symbol": "world_sprite_pass_0e6d_",
+      "object": "sprwall.obj",
+      "raw_offset": 473911,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3751,
+        3757
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
+      "symbol": "world_sprite_pass_0e7e_",
+      "object": "sprwall.obj",
+      "raw_offset": 473928,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        3768,
+        3774
+      ],
+      "compiler_public_bytes": 11233
     },
     {
       "symbol": "world_sprite_pass_0e8c_",
@@ -2632,6 +3054,21 @@
       "compiler_public_bytes": 11185
     },
     {
+      "symbol": "world_sprite_pass_1438_",
+      "object": "sprproj.obj",
+      "raw_offset": 475394,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_sprite_projection_",
+      "compiler_slice": [
+        5176,
+        5178
+      ],
+      "compiler_public_bytes": 11181
+    },
+    {
       "symbol": "world_sprite_pass_1450_",
       "object": "sprbody.obj",
       "raw_offset": 475418,
@@ -2647,6 +3084,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_1457_",
+      "object": "sprdepth.obj",
+      "raw_offset": 475425,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "compare_wall_depth_",
+      "compiler_slice": [
+        5243,
+        5248
+      ],
+      "compiler_public_bytes": 11182
+    },
+    {
       "symbol": "world_sprite_pass_14f1_",
       "object": "sprbody.obj",
       "raw_offset": 475579,
@@ -2660,6 +3112,21 @@
         5319
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_14f5_",
+      "object": "sprside.obj",
+      "raw_offset": 475583,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "test_sprite_side_",
+      "compiler_slice": [
+        5401,
+        5406
+      ],
+      "compiler_public_bytes": 11174
     },
     {
       "symbol": "world_sprite_pass_155a_",
@@ -2720,6 +3187,21 @@
         5525
       ],
       "compiler_public_bytes": 11181
+    },
+    {
+      "symbol": "world_sprite_pass_159b_",
+      "object": "sprdepth.obj",
+      "raw_offset": 475749,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "compare_wall_depth_",
+      "compiler_slice": [
+        5567,
+        5573
+      ],
+      "compiler_public_bytes": 11182
     },
     {
       "symbol": "world_sprite_pass_15a1_",
@@ -3030,6 +3512,21 @@
         5877
       ],
       "compiler_public_bytes": 11181
+    },
+    {
+      "symbol": "world_sprite_pass_16fd_",
+      "object": "sprwall.obj",
+      "raw_offset": 476103,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        5943,
+        5949
+      ],
+      "compiler_public_bytes": 11233
     },
     {
       "symbol": "world_sprite_pass_1720_",
@@ -3752,6 +4249,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_1c0d_",
+      "object": "sprwall.obj",
+      "raw_offset": 477399,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        7239,
+        7245
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
       "symbol": "world_sprite_pass_1c17_",
       "object": "sprbody.obj",
       "raw_offset": 477409,
@@ -3770,6 +4282,21 @@
         7132
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_1c20_",
+      "object": "sprwall.obj",
+      "raw_offset": 477418,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        7258,
+        7264
+      ],
+      "compiler_public_bytes": 11233
     },
     {
       "symbol": "world_sprite_pass_1c34_",
@@ -3852,6 +4379,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_1c9b_",
+      "object": "sprwall.obj",
+      "raw_offset": 477541,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        7381,
+        7387
+      ],
+      "compiler_public_bytes": 11233
+    },
+    {
       "symbol": "world_sprite_pass_1ca5_",
       "object": "sprbody.obj",
       "raw_offset": 477551,
@@ -3870,6 +4412,21 @@
         7279
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_1cae_",
+      "object": "sprwall.obj",
+      "raw_offset": 477560,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_wall_sprite_",
+      "compiler_slice": [
+        7400,
+        7406
+      ],
+      "compiler_public_bytes": 11233
     },
     {
       "symbol": "world_sprite_pass_1cc2_",
@@ -4420,6 +4977,21 @@
         8531
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_2190_",
+      "object": "sprfloor.obj",
+      "raw_offset": 478810,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_floor_sprite_",
+      "compiler_slice": [
+        8597,
+        8603
+      ],
+      "compiler_public_bytes": 11180
     },
     {
       "symbol": "world_sprite_pass_21be_",
@@ -5457,6 +6029,21 @@
       "compiler_public_bytes": 11111
     },
     {
+      "symbol": "world_sprite_pass_2867_",
+      "object": "sprfloor.obj",
+      "raw_offset": 480561,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "clip_floor_sprite_",
+      "compiler_slice": [
+        10348,
+        10354
+      ],
+      "compiler_public_bytes": 11180
+    },
+    {
       "symbol": "world_sprite_pass_288a_",
       "object": "sprbody.obj",
       "raw_offset": 480596,
@@ -5840,6 +6427,21 @@
         10812
       ],
       "compiler_public_bytes": 11111
+    },
+    {
+      "symbol": "world_sprite_pass_2aa6_",
+      "object": "sprproj.obj",
+      "raw_offset": 481136,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_sprite_projection_",
+      "compiler_slice": [
+        10923,
+        10925
+      ],
+      "compiler_public_bytes": 11181
     },
     {
       "symbol": "world_sprite_pass_2ab4_",

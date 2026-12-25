@@ -870,14 +870,20 @@ horizontal pick coordinate, and 24 change both visibility and depth
 array names. The per-column depth symbols follow the names used by
 the existing scan code. All targets agree after binding.
 
-The default compiler uses three passes of that source. Widening the
+Three bundled passes provide the main instruction runs. Widening the
 automap comparison changes the camera-facing path. The other two passes
 also widen the sector flags, repeat tests and picking comparison, keep
 the raster stores visible and reverse the depth operands of min and max.
 One reloads the screen half-width and exchanges the two terms of the
 vertical texture dot product. The other widens the occlusion type before
-dispatch. These are compiler experiments for the bundled toolchain.
-The unspecialized source reproduces the historical object directly.
+dispatch.
+
+Eight additional bundled passes generate complete branches between
+those runs. They vary which comparisons widen, the order of the
+min/max operands and the order of factors in fixed-point products.
+No instruction in a selected branch is patched. The [renderer tests](../tools/check_world_sprite.py)
+also execute each pass as a complete function. The unspecialized source
+reproduces the historical object directly.
 
 ### Whole slope renderer
 

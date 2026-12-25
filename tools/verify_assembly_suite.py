@@ -186,47 +186,6 @@ GROUSCAN_POINTERS = {
     0xcbe: 0x306a60,
 }
 SLOPEVLIN_POINTERS = {2: 3173180, 8: 3173164, 16: 479297, 22: 3173036, 34: 3173032, 40: 3173028, 48: 3172936, 54: 3172948, 82: 3173152, 87: 3173152, 113: 2437472, 123: 3173028, 129: 3172936, 134: 3173028, 142: 3172948, 154: 3173032, 163: 3173040, 232: 3173040, 250: 3173164, 256: 3173180}
-DRAWSPRITE_PARTS = (
-    ('drawsprite_width_exit', 0x4d75c, 6),
-    ('drawsprite_height_exit', 0x4d76a, 6),
-    ('drawsprite_owner_exit', 0x4d779, 6),
-    ('drawsprite_x_repeat_exit', 0x4d787, 6),
-    ('drawsprite_y_repeat_exit', 0x4d791, 6),
-    ('drawsprite_wall_branch', 0x4d855, 6),
-    ('drawsprite_clip_rows_exit', 0x4db30, 6),
-    ('drawsprite_texture_clip_branch', 0x4dbc8, 2),
-    ('drawsprite_clip_columns_loop', 0x4dc15, 2),
-    ('drawsprite_clip_hidden_exit', 0x4dd37, 6),
-    ('drawsprite_visibility_reject', 0x4de5f, 6),
-    ('drawsprite_face_exit', 0x4e12e, 5),
-    ('drawsprite_wall_orientation_branch', 0x4e136, 6),
-    ('drawsprite_wall_depth_reject', 0x4e27c, 6),
-    ('drawsprite_wall_one_sided_reject', 0x4e33f, 6),
-    ('drawsprite_wall_left_outside', 0x4e3aa, 6),
-    ('drawsprite_wall_left_zero_depth', 0x4e3b2, 6),
-    ('drawsprite_wall_left_both_outside', 0x4e410, 6),
-    ('drawsprite_wall_left_intersection_reject', 0x4e430, 6),
-    ('drawsprite_wall_right_outside', 0x4e46f, 6),
-    ('drawsprite_wall_right_zero_depth', 0x4e477, 6),
-    ('drawsprite_wall_right_opposite_outside', 0x4e4d6, 6),
-    ('drawsprite_wall_right_intercept_reject', 0x4e4f9, 6),
-    ('drawsprite_wall_left_depth_reject', 0x4e527, 6),
-    ('drawsprite_wall_right_depth_reject', 0x4e537, 6),
-    ('drawsprite_wall_interval_reject', 0x4e548, 6),
-    ('drawsprite_occluder_max_join', 0x4eb02, 2),
-    ('drawsprite_occluder_sentinel_jump', 0x4eb21, 5),
-    ('drawsprite_occluder_clip_jump', 0x4ebbf, 5),
-    ('drawsprite_cross_sector_jump', 0x4ec65, 6),
-    ('drawsprite_rows_full_hidden', 0x4edc7, 6),
-    ('drawsprite_floor_axis_column_x_guard', 0x4f2d7, 6),
-    ('drawsprite_floor_axis_column_y_guard', 0x4f2ea, 6),
-    ('drawsprite_floor_axis_row_x_guard', 0x4f365, 6),
-    ('drawsprite_floor_axis_row_y_guard', 0x4f378, 6),
-    ('drawsprite_floor_top_reject', 0x4f85a, 6),
-    ('drawsprite_floor_occlusion_solid_fully_hidden', 0x4ff31, 6),
-    ('drawsprite_floor_material_width_gate', 0x50170, 2),
-)
-
 CSTART_POINTERS = {
     0x070: 0x10003, 0x080: 0x94480, 0x086: 0x9446c, 0x090: 0x94478,
     0x0a0: 0x944a3, 0x0a6: 0x944a4, 0x0c7: 0x94478, 0x0e0: 0x9446c,
@@ -710,8 +669,6 @@ ROUTINES = [
     ('fread_', 'runtime/stdio_read_close.asm', 'stdio_read_close.bin', 0x60638, 458, {}),
     ('strcpy_', 'runtime/dos_helpers.asm', 'dos_helpers.bin', 0x60333, 31, {}),
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
-    *((name, 'engine/drawsprite.asm', 'drawsprite.bin', address, size, {})
-      for name, address, size in DRAWSPRITE_PARTS),
     ('draw_sprite_horizontal_unrolled_', 'engine/draw_sprite_horizontal_unrolled.asm', 'draw_sprite_horizontal_unrolled.bin', 0x75120, 271,
      {17: 0x75220, 26: 0x75174}),
     ('draw_sprite_horizontal_masked_', 'engine/draw_sprite_horizontal_masked.asm', 'draw_sprite_horizontal_masked.bin', 0x75250, 84,
@@ -1340,13 +1297,12 @@ GROUP_SLICES = {
                 'slopevlin_': (80, 341), 'sethlinesizes_': (0, 732), 'hlineasm4_': (352, 732), 'mhline_': (0, 305), 'mhlineskipmodify_': (80, 305),
                 'thline_': (0, 290), 'thlineskipmodify_': (80, 290)}
 
-# The renderers pack their NASM sections in part order.
-for _parts in (DRAWSPRITE_PARTS, GROUSCAN_PARTS):
-    _group_size = sum(size for _, _, size in _parts)
-    _group_offset = 0
-    for _name, _, _size in _parts:
-        GROUP_SLICES[_name] = (_group_offset, _group_size)
-        _group_offset += _size
+# The slope renderer packs its NASM sections in part order.
+_group_size = sum(size for _, _, size in GROUSCAN_PARTS)
+_group_offset = 0
+for _name, _, _size in GROUSCAN_PARTS:
+    GROUP_SLICES[_name] = (_group_offset, _group_size)
+    _group_offset += _size
 
 DATA_POINTER_SITES = {
 
@@ -1508,7 +1464,6 @@ DATA_POINTER_SITES = {
 
 
                       '_cstart_': CSTART_POINTERS.keys() - {0x070, 0x19e, 0x294},
-                      **{name: () for name, _, _ in DRAWSPRITE_PARTS},
                       'slopevlin_': (2, 8, 22, 34, 40, 48, 54, 82, 87, 113, 123, 129, 134, 142, 154, 163, 232, 250, 256),
                       **{name: tuple(site + 0x5f1f8 - address for site in GROUSCAN_POINTERS
                                       if address <= site + 0x5f1f8 < address + size)

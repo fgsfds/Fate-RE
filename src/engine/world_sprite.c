@@ -6,9 +6,10 @@
 #include "bgeom.h"
 #include "bsprite.h"
 
-/* The historical compiler emits one complete function. Three bundled
- * builds use the same algorithm with different promotion and reload
- * choices. The layout selects only gaps between the older C units. */
+/* Pass 0 is the complete historical function. The bundled compiler
+ * emits the same algorithm with different promotions, register loads
+ * and product orders. Passes 1-3 supply the main runs. Passes 4-11
+ * supply only whole branches with the original displacements. */
 #ifndef SPRITE_PASS
 #define SPRITE_PASS 0
 #endif
@@ -18,6 +19,22 @@
 #define drawsprite render_sprite_projection
 #elif SPRITE_PASS == 3
 #define drawsprite render_sprite_occlusion
+#elif SPRITE_PASS == 4
+#define drawsprite check_sprite_dimensions
+#elif SPRITE_PASS == 5
+#define drawsprite select_face_sprite
+#elif SPRITE_PASS == 6
+#define drawsprite check_face_span
+#elif SPRITE_PASS == 7
+#define drawsprite finish_face_sprite
+#elif SPRITE_PASS == 8
+#define drawsprite compare_wall_depth
+#elif SPRITE_PASS == 9
+#define drawsprite clip_wall_sprite
+#elif SPRITE_PASS == 10
+#define drawsprite test_sprite_side
+#elif SPRITE_PASS == 11
+#define drawsprite clip_floor_sprite
 #elif SPRITE_PASS != 0
 #error Unknown sprite pass
 #endif
@@ -48,7 +65,7 @@ extern char smostwalltype[];
 
 extern short searchit, searchsector, searchstat, searchwall;
 extern long picking_x, searchy;
-#if SPRITE_PASS == 2
+#if SPRITE_PASS == 2 || SPRITE_PASS == 6 || SPRITE_PASS == 11
 extern volatile long halfxdimen;
 #else
 extern long halfxdimen;
@@ -64,17 +81,37 @@ extern long globalorientation, globalbufplc;
 /* Keep the raster setup stores and reloads visible to the compiler. */
 extern volatile long globalx1, globaly1, globalx2, globaly2;
 extern volatile short globalshiftval;
-#define sprite_value(v) ((long)(v))
-#define min_depth(j) min(scan_right_depth[j],scan_left_depth[j])
-#define max_depth(j) max(scan_right_depth[j],scan_left_depth[j])
 #else
 extern long globalx1, globaly1, globalx2, globaly2;
 extern short globalshiftval;
-#define sprite_value(v) (v)
+#endif
+
+/* The original fields are bytes and shorts. Promote each family of
+ * comparisons independently, keeping the same signed or unsigned value. */
+#if SPRITE_PASS == 2 || SPRITE_PASS == 3 || SPRITE_PASS >= 6
+#define sector_flags(v) ((long)(v))
+#else
+#define sector_flags(v) (v)
+#endif
+#if SPRITE_PASS == 7 || SPRITE_PASS == 9
+#define repeat_value(v) (v)
+#else
+#define repeat_value(v) sector_flags(v)
+#endif
+#if SPRITE_PASS == 8 || SPRITE_PASS == 10
+#define picking_mode searchit
+#else
+#define picking_mode sector_flags(searchit)
+#endif
+
+#if SPRITE_PASS == 2 || SPRITE_PASS == 3
+#define min_depth(j) min(scan_right_depth[j],scan_left_depth[j])
+#define max_depth(j) max(scan_right_depth[j],scan_left_depth[j])
+#else
 #define min_depth(j) min(scan_left_depth[j],scan_right_depth[j])
 #define max_depth(j) max(scan_left_depth[j],scan_right_depth[j])
 #endif
-#if SPRITE_PASS == 3
+#if SPRITE_PASS == 3 || SPRITE_PASS == 6 || SPRITE_PASS >= 8
 #define clip_type(i) ((long)smostwalltype[i])
 #else
 #define clip_type(i) smostwalltype[i]
@@ -494,7 +531,13 @@ extern void setgotpic(short);
 extern void finish_drawsprite(void);
 #pragma aux finish_drawsprite aborts modify exact [];
 extern void release_sprite_frame(void);
+/* These three complete controls spill two more longs. No private
+ * epilogue from them is placed in the executable. */
+#if SPRITE_PASS == 4 || SPRITE_PASS == 7 || SPRITE_PASS == 9
+#pragma aux release_sprite_frame = "add esp,208" modify exact [];
+#else
 #pragma aux release_sprite_frame = "add esp,200" modify exact [];
+#endif
 #endif
 
 void drawsprite(long snum)
@@ -520,7 +563,7 @@ void drawsprite(long snum)
     if (picanm[tilenum]&192) tilenum += animateoffs(tilenum,spritenum+32768);
     if ((tilesizx[tilenum] <= 0) || (tilesizy[tilenum] <= 0) || (spritenum < 0))
         goto done;
-    if ((sprite_value(tspr->xrepeat) <= 0) || (sprite_value(tspr->yrepeat) <= 0)) goto done;
+    if ((repeat_value(tspr->xrepeat) <= 0) || (repeat_value(tspr->yrepeat) <= 0)) goto done;
 
     sectnum = tspr->sectnum; sec = &sector[sectnum];
     cstat = tspr->cstat;
@@ -576,11 +619,11 @@ void drawsprite(long snum)
 
         yinc = divscale32(yspan,ysiz);
 
-        if ((sprite_value(sec->ceilingstat)&3) == 0)
+        if ((sector_flags(sec->ceilingstat)&3) == 0)
             startum = globalhoriz+mulscale24(siz,sec->ceilingz-globalposz)-1;
         else
             startum = 0;
-        if ((sprite_value(sec->floorstat)&3) == 0)
+        if ((sector_flags(sec->floorstat)&3) == 0)
             startdm = globalhoriz+mulscale24(siz,sec->floorz-globalposz)+1;
         else
             startdm = 0x7fffffff;
@@ -609,8 +652,13 @@ void drawsprite(long snum)
 
         for(x=lx;x<=rx;x++)
         {
+#if SPRITE_PASS == 5
+            uwall[x] = max((short)startum,startumost[x+windowx1]-windowy1);
+            dwall[x] = min((short)startdm,startdmost[x+windowx1]-windowy1);
+#else
             uwall[x] = max(startumost[x+windowx1]-windowy1,(short)startum);
             dwall[x] = min(startdmost[x+windowx1]-windowy1,(short)startdm);
+#endif
         }
         for(i=smostwallcnt-1;i>=0;i--)
         {
@@ -651,7 +699,7 @@ void drawsprite(long snum)
             if (x == rx) goto done;
         }
 
-        if ((sprite_value(searchit) >= 1) && (picking_x >= lx) && (picking_x <= rx))
+        if ((picking_mode >= 1) && (picking_x >= lx) && (picking_x <= rx))
             if ((searchy >= uwall[picking_x]) && (searchy < dwall[picking_x]))
             {
                 searchsector = sectnum; searchwall = spritenum;
@@ -686,14 +734,18 @@ void drawsprite(long snum)
         }
 
         qinterpolatedown16((long)&lwall[lx],rx-lx+1,linum,linuminc);
+#if SPRITE_PASS == 6
+        clearbuf((long)&swall[lx],rx-lx+1,mulscale19(xdimscale,yp));
+#else
         clearbuf((long)&swall[lx],rx-lx+1,mulscale19(yp,xdimscale));
+#endif
 
         if ((cstat&2) == 0)
             maskwallscan(lx,rx,uwall,dwall,swall,lwall);
         else
             transmaskwallscan(lx,rx);
 
-#if SPRITE_PASS
+#if SPRITE_PASS && SPRITE_PASS != 5
         if ((long)automapping == 1)
 #else
         if (automapping == 1)
@@ -838,9 +890,9 @@ void drawsprite(long snum)
             globalzd = (((globalposz-z2)*globalyscale)<<8);
         }
 
-        if (((sprite_value(sec->ceilingstat)&1) == 0) && (z1 < sec->ceilingz))
+        if (((sector_flags(sec->ceilingstat)&1) == 0) && (z1 < sec->ceilingz))
             z1 = sec->ceilingz;
-        if (((sprite_value(sec->floorstat)&1) == 0) && (z2 > sec->floorz))
+        if (((sector_flags(sec->floorstat)&1) == 0) && (z2 > sec->floorz))
             z2 = sec->floorz;
 
         owallmost(uwall,(long)(MAXWALLSB-1),z1-globalposz);
@@ -883,7 +935,11 @@ void drawsprite(long snum)
                         {
                             if ((xp2-xp1)*(tspr->y-yp1) == (tspr->x-xp1)*(yp2-yp1))
                             {
+#if SPRITE_PASS == 4 || SPRITE_PASS == 10
+                                if ((long)wall[thewall[j]].nextsector == (long)tspr->sectnum)
+#else
                                 if (wall[thewall[j]].nextsector == tspr->sectnum)
+#endif
                                     x = 0x80000000;
                                 else
                                     x = 0x7fffffff;
@@ -896,7 +952,11 @@ void drawsprite(long snum)
                                 yp1 = dmulscale14(x,cosglobalang,y,singlobalang);
                                 if (yp1 > 0)
                                 {
+#if SPRITE_PASS == 6
+                                    xp1 = dmulscale14(cosglobalang,y,singlobalang,-x);
+#else
                                     xp1 = dmulscale14(y,cosglobalang,-x,singlobalang);
+#endif
 
                                     x = halfxdimen + scale(xp1,halfxdimen,yp1);
                                     if (xp1 >= 0) x++;   // Correct for signed division
@@ -941,7 +1001,7 @@ void drawsprite(long snum)
             }
         }
 
-        if ((sprite_value(searchit) >= 1) && (picking_x >= xb1[MAXWALLSB-1]) && (picking_x <= xb2[MAXWALLSB-1]))
+        if ((picking_mode >= 1) && (picking_x >= xb1[MAXWALLSB-1]) && (picking_x <= xb2[MAXWALLSB-1]))
             if ((searchy >= uwall[picking_x]) && (searchy <= dwall[picking_x]))
             {
                 searchsector = sectnum; searchwall = spritenum;
@@ -1211,7 +1271,7 @@ void drawsprite(long snum)
             }
         }
 
-        if ((sprite_value(searchit) >= 1) && (picking_x >= lx) && (picking_x <= rx))
+        if ((picking_mode >= 1) && (picking_x >= lx) && (picking_x <= rx))
             if ((searchy >= uwall[picking_x]) && (searchy <= dwall[picking_x]))
             {
                 searchsector = sectnum; searchwall = spritenum;
@@ -1234,14 +1294,25 @@ void drawsprite(long snum)
         if (pow2long[x] != xspan)
         {
             x++;
+#if SPRITE_PASS == 4
+            globalx1 = mulscale(xspan,globalx1,x);
+            globalx2 = mulscale(xspan,globalx2,x);
+#else
             globalx1 = mulscale(globalx1,xspan,x);
             globalx2 = mulscale(globalx2,xspan,x);
+#endif
         }
 
         dax = globalxpanning; day = globalypanning;
+#if SPRITE_PASS == 11
+        globalxpanning = -dmulscale6(dax,globalx2,day,globalx1);
+#else
         globalxpanning = -dmulscale6(globalx1,day,globalx2,dax);
+#endif
 #if SPRITE_PASS == 2
         globalypanning = -dmulscale6(globaly2,dax,globaly1,day);
+#elif SPRITE_PASS == 9
+        globalypanning = -dmulscale6(day,globaly1,dax,globaly2);
 #else
         globalypanning = -dmulscale6(globaly1,day,globaly2,dax);
 #endif

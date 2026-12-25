@@ -294,13 +294,46 @@ def clear_helpers(code, base, seen, starts):
             assert cpu.mem_read(window, 24) == expected
 
 
+# Internal targets other than the common stack release. These are offsets
+# in drawsprite, independent of any of the private compiler layouts.
+SPRITE_BRANCHES = {
+    0x18b: 0xa69, 0x4fe: 0x549, 0x54b: 0x500, 0xa6c: 0x18a5,
+    0x1438: 0x143c, 0x1457: 0x1678, 0x14f5: 0x1678, 0x159b: 0x1452,
+    0x2aa6: 0x2acd,
+}
+
+
+def check_branches(unit, decoded, size):
+    import world_sprite_layout as layout
+    body = {pc: (n, op, arg) for pc, n, op, arg in decoded}
+    # The additional passes contribute branches only. Two short jumps
+    # are already present in the projection pass.
+    for _, owner, start, offset, count in layout.placements():
+        if owner != unit:
+            continue
+        if owner in ('sprbody', 'sprproj', 'sprclip') and start not in SPRITE_BRANCHES:
+            continue
+        n, op, arg = body[offset]
+        assert count == n and op.startswith('j'), (unit, start)
+        target = int(arg, 0)
+        assert target in body
+        if start in SPRITE_BRANCHES:
+            assert target - offset == SPRITE_BRANCHES[start] - start
+        else:
+            assert target == size - 11, (unit, start, target)
+
+
 def exercise(base, code, unit=None):
     if unit is None:
         size, instructions, starts = SIZE, 3051, (0x68e, 0x171d, 0x2887)
+        frame = 200
     else:
         import world_sprite_layout as layout
         size = layout.PUBLICS[unit][1]
         instructions, starts = layout.COVERAGE[unit]
+        frame = 208 if unit in layout.LARGE_FRAMES else 200
+    assert code[6:12] == b'\x81\xec' + pack('<I', frame)
+    assert code[-11:-5] == b'\x81\xc4' + pack('<I', frame)
     seen = set()
     calls = {FUNCTION_ADDRESSES[name + '_']: name for name in CALLS}
     guest = TraceGuest(base, code, calls, seen=seen)
@@ -322,6 +355,8 @@ def exercise(base, code, unit=None):
     decoded = list(Cs(CS_ARCH_X86, CS_MODE_32).disasm_lite(bytes(code), 0))
     assert len(decoded) == instructions and sum(n for _, n, _, _ in decoded) == len(code) == size
     assert seen == {pc for pc, _, _, _ in decoded}
+    if unit is not None:
+        check_branches(unit, decoded, size)
     assert fingerprint.hexdigest() == '6245fcc070feb741c7bc6266a5e1e1c2cd1f3c719c8ceb64f8524c4c9d3bcc23', fingerprint.hexdigest()
     print(f'PASS: sprite rendering at {base:#x}, {count} scenes, {instructions-12} instructions plus 12 in helper tests')
     return seen | {size}

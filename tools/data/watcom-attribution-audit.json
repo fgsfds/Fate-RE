@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "051451845a5276cded2201ace8d5e286ee38ccf35355b84da0824a9b4c4388f7",
-  "report_sha256": "a182601ce35186fa8d4e374275c6bb36228a36af5b0502cb9207f31896fc7f84",
+  "build_inventory_sha256": "ff1086040bbb5f699c4e82a37a480e2a250e701ea6bf4483b44e32f634f221a3",
+  "report_sha256": "d5540437639e65993b5c808a631de85cedcdaf5a878659e20bdece7d8379339e",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373293,
+  "compiler_instructions": 373502,
   "compiler_tables_and_alignment": 5321,
   "inline_assembly": 15312,
-  "standalone_assembly": 20713,
+  "standalone_assembly": 20504,
   "unattributed": 0,
-  "measured_routines": 8642,
+  "measured_routines": 8680,
   "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -1249,7 +1249,7 @@
     {
       "source": "src/engine/world_sprite.c",
       "evidence": "tools/data/watcom-world-sprite-transfer.json",
-      "sha256": "4c1ee22c072be1144f52426f7965dd8fae31742c6e8703e94d4beb0abe378c7c"
+      "sha256": "ec000edb3245083183a2c38ed39216c8c34e0f1b4e97f93c40661beacb5c5616"
     },
     {
       "source": "src/fate/initialize_board_actors.c",

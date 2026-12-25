@@ -181,14 +181,15 @@ inline clears always receive aligned 16-bit columns. Separate tests
 with odd sizes and unaligned buffers exercise the other 12 instructions
 and check the bytes on both sides of each write.
 
-The bundled build runs the same tests on the three complete 10.5
+The bundled build runs the same tests on eleven complete 10.5
 passes at `0x330000` and `0x340000`. The [layout](../tools/world_sprite_layout.py)
-checks 352 placements against the image and both relocated copies.
-Every selected internal jump keeps its original displacement. The last
-jump has an OMF relative fixup that must resolve to the same shared
-return in each image. Each pass allocates and releases 200 stack bytes.
-The remaining [38 NASM branches](../src/engine/drawsprite.asm) have no
-LE fields. The sector access now comes from C with its DATA fixup.
+checks 390 placements against the image and both relocated copies.
+The final 38 internal branches keep the compiler's own displacements.
+The fixture checks 29 jumps to the frame release and nine to other
+instruction boundaries. The outgoing jump has an OMF relative fixup
+to the shared return. Three private builds reserve and release 208
+bytes. Only their branches enter the image. The other eight and the
+original executable use a 200-byte frame.
 
 Two further 10.0a modules cover [sector scanning](../src/engine/sector_scan.c)
 and [wall rendering](../src/engine/wall_bunch.c). Both builds compile

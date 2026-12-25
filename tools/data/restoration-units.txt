@@ -588,6 +588,14 @@ engine/masked_wall_tail mwtail
 engine/world_sprite sprbody /4r /s /or /bt=dos /dSPRITE_PASS=1
 engine/world_sprite sprproj /4r /s /or /bt=dos /dSPRITE_PASS=2
 engine/world_sprite sprclip /4r /s /or /bt=dos /dSPRITE_PASS=3
+engine/world_sprite sprsize /4r /s /or /bt=dos /dSPRITE_PASS=4
+engine/world_sprite sprface /4r /s /or /bt=dos /dSPRITE_PASS=5
+engine/world_sprite sprspan /4r /s /or /bt=dos /dSPRITE_PASS=6
+engine/world_sprite sprmap /4r /s /or /bt=dos /dSPRITE_PASS=7
+engine/world_sprite sprdepth /4r /s /or /bt=dos /dSPRITE_PASS=8
+engine/world_sprite sprwall /4r /s /or /bt=dos /dSPRITE_PASS=9
+engine/world_sprite sprside /4r /s /or /bt=dos /dSPRITE_PASS=10
+engine/world_sprite sprfloor /4r /s /or /bt=dos /dSPRITE_PASS=11
 engine/drawsprite_entry spentry
 engine/drawsprite_material spfull
 engine/drawsprite_projection spfinal
