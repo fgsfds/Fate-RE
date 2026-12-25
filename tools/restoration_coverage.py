@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from code_attribution import assembly_bytes, default_library_counts
 from compare_exe import TARGET_SHA256
 from restoration_diagram import progress_svg, trial_details
 
@@ -398,64 +399,40 @@ UNATTRIBUTED_BYTES = AUDIT['unattributed']
 COMPILER_TABLE_BYTES = AUDIT['compiler_tables_and_alignment']
 
 
-def library_code_bytes(rows, assembly):
-    """Count disjoint historical selections covered by standalone assembly."""
-    spans = sorted((int(r['raw_offset'], 16), r['bytes']) for r in assembly)
-    selected = sorted((r['address'] + 0x25600 + start, size)
-                      for r in rows for start, size in r.get('slices', [[0, r['size']]]))
-    if any(size <= 0 for _, size in selected) or any(
-            a + n > b for (a, n), (b, _) in zip(selected, selected[1:])):
-        raise ValueError('Overlapping historical CODE selections')
-    for start, size in selected:
-        covered = sum(max(0, min(start + size, a + n) - max(start, a)) for a, n in spans)
-        if covered != size:
-            raise ValueError('Historical CODE selection lacks assembly ownership')
-    return sum(size for _, size in selected)
-
-
-def default_library_counts(directory):
-    assembly = json.loads((directory / 'matching-assembly.json').read_text(encoding='utf-8'))
-    spans = assembly['spans'] + assembly.get('non_routine_code_spans', [])
-    libraries = (
-        ('Watcom GRAPH.LIB', 'historical-graphics105-bindings'),
-        ('Watcom CLIB3R.LIB', 'historical-clib105-bindings'),
-        ('Watcom EMU387.LIB', 'historical-emu387-bindings'),
-    )
-    rows = [(label, json.loads((directory / (name + '.json')).read_text(encoding='utf-8')))
-            for label, name in libraries]
-    complete = [row for _, members in rows for row in members]
-    library_code_bytes(complete, spans)
-    selected = [(label, library_code_bytes(members, spans)) for label, members in rows]
-    return selected, sum(row['size'] for row in complete)
-
-
 def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES,
                      libraries=None):
     total = c_bytes + asm_bytes
     compiler = c_bytes - inline - unknown - COMPILER_TABLE_BYTES
     if total != 414639 or min(compiler, inline, unknown, asm_bytes) < 0:
         raise ValueError('Invalid CODE attribution')
+    if libraries is None:
+        libraries, _ = default_library_counts(ROOT / 'tools/data')
+    counts = assembly_bytes(asm_bytes, inline, sum(n for _, n in libraries))
     rows = (
         ('Compiler-generated instructions', compiler),
         ('Compiler tables and alignment', COMPILER_TABLE_BYTES),
         ('Inline assembly in C objects', inline),
-        ('Standalone assembly, tables and alignment', asm_bytes),
+        ('Standalone assembly, tables and alignment', counts['standalone']),
+        ('Precompiled libraries', counts['precompiled']),
         ('Unattributed code', unknown),
-        ('**Known assembly including inline assembly**', asm_bytes + inline),
     )
     result = [ATTR_START,
         '| CODE attribution (bundled Watcom 10.5) | Bytes | Percent |',
         '| --- | ---: | ---: |',
         *(f'| {name} | {n:,} | {100*n/total:.3f}% |' for name, n in rows),
+        f'| **Total CODE** | **{total:,}** | **100.000%** |',
+        '',
+        f'**Remaining assembly is {counts["combined"]:,} bytes ({100*counts["combined"]/total:.3f}% of CODE).**',
+        'This combines standalone and inline assembly from source. Precompiled libraries count separately.',
         '',
         *(['Unresolved marker measurements may include assembly. The known assembly total',
            'excludes those bytes. If all unattributed bytes are assembly, the upper bound is',
-           f'{100*(asm_bytes + inline + unknown)/total:.3f}% of CODE.'] if unknown else
+           f'{100*(counts["combined"] + unknown)/total:.3f}% of CODE.'] if unknown else
           ['The audit accounts for every CODE byte, including tables and alignment.']),
         'The audit is recorded in `tools/data/watcom-attribution-audit.json`.']
-    if libraries is not None:
-        result.extend(('', 'Historical libraries supply the following subset of standalone',
-                       'assembly in the default build. These bytes receive no C source credit.',
+    if libraries:
+        result.extend(('', 'The default build uses the following precompiled CODE. Only selected',
+                       'ranges count here. Other matches still built from source retain their attribution.',
                        '', '| Dependency | Bytes | Percent of CODE |', '| --- | ---: | ---: |'))
         result.extend(f'| {name} | {size:,} | {100*size/total:.3f}% |' for name, size in libraries)
     return '\n'.join((*result, ATTR_END))
@@ -463,30 +440,33 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
 
 def readme_attribution_text(asm_bytes, libraries, font_bytes, matched):
     total = AUDIT['code_bytes']
-    known = asm_bytes + INLINE_BYTES
-    compiler = total - known - UNATTRIBUTED_BYTES - COMPILER_TABLE_BYTES
+    compiler = total - asm_bytes - INLINE_BYTES - UNATTRIBUTED_BYTES - COMPILER_TABLE_BYTES
     reused = sum(n for _, n in libraries)
+    counts = assembly_bytes(asm_bytes, INLINE_BYTES, reused)
+    standalone, known = counts['standalone'], counts['combined']
     if not reused <= matched <= total:
         raise ValueError('Invalid complete library match size')
     members = ', '.join(f'{label} ({size:,})' for label, size in libraries)
     return '\n'.join((ATTR_START,
-        '![Restored C instructions, assembly and conventional build coverage](docs/restoration-progress.svg)',
+        '![Restored C, remaining assembly, precompiled libraries and conventional build coverage](docs/restoration-progress.svg)',
+        '',
+        f'**Remaining assembly {100*known/total:.3f}%** ({known:,} bytes) · '
+        f'**Precompiled libraries {100*reused/total:.3f}%** ({reused:,} bytes)',
         '',
         '<details>',
         '<summary>CODE attribution and precompiled libraries</summary>',
         '',
-        f'**Known assembly remaining {100*known/total:.3f}%** of {total:,} CODE bytes.',
-        f'This includes {asm_bytes:,} standalone bytes ({100*asm_bytes/total:.3f}%, including tables and alignment)',
-        f'and {INLINE_BYTES:,} inline bytes ({100*INLINE_BYTES/total:.3f}%).',
+        f'Of {total:,} CODE bytes, the default build uses {standalone:,} standalone assembly bytes',
+        f'({100*standalone/total:.3f}%, including tables and alignment) and {INLINE_BYTES:,} inline bytes',
+        f'({100*INLINE_BYTES/total:.3f}%). Together they make up the remaining assembly.',
         '',
         f'C generated **{compiler:,} instruction bytes ({100*compiler/total:.3f}%)**.',
         f'Compiler tables and alignment account for {COMPILER_TABLE_BYTES:,} more bytes.',
         (f'Unattributed code accounts for {UNATTRIBUTED_BYTES:,} bytes ({100*UNATTRIBUTED_BYTES/total:.3f}%).'
          if UNATTRIBUTED_BYTES else 'All CODE bytes are now accounted for.'),
         '',
-        f'The default build uses **{reused:,} bytes ({100*reused/total:.3f}%)** of precompiled CODE',
-        f'from {members}.',
-        'These bytes are included in the standalone total and receive no C credit.',
+        f'Precompiled CODE comes from {members}.',
+        'These bytes count separately from both assembly and restored C.',
         f'The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match {matched:,} CODE bytes.',
         f'Our source supplies the other {matched-reused:,} bytes of those members.',
         f'GRAPH.LIB also supplies {font_bytes:,} bytes of font data outside CODE.',
@@ -506,7 +486,7 @@ def update_attribution(text, generated):
     return text[:start] + generated + text[end + len(ATTR_END):]
 
 
-def coverage_text(directory=ROOT / 'tools/data'):
+def coverage_text(directory=ROOT / 'tools/data', *, libraries=None):
     def read(name):
         report = json.loads((directory / (name + '.json')).read_text(encoding='utf-8'))
         if report['target_sha256'] != TARGET_SHA256:
@@ -518,14 +498,20 @@ def coverage_text(directory=ROOT / 'tools/data'):
     if total != 414639:
         raise ValueError('CODE coverage total differs')
     data, fonts = read('matching-initialized'), read('matching-graphics-font-dependency')
+    if libraries is None:
+        libraries, _ = default_library_counts(directory)
+    counts = assembly_bytes(asm['unique_code_bytes'], 0, sum(n for _, n in libraries))
     return '\n'.join((
         START,
         f'- [C CODE inventory](../tools/data/matching-routines.json) covers {c["routines"]:,} routines',
         f'  and compiler-generated tables, totaling {c["unique_code_bytes"]:,} bytes '
         f'({100*c["unique_code_bytes"]/total:.2f}% of CODE).',
         '  This includes mixed C/inline-assembly objects, not just assembly-free C.',
-        '- [Assembly CODE inventory](../tools/data/matching-assembly.json) covers',
-        f'  {asm["unique_code_bytes"]:,} bytes ({100*asm["unique_code_bytes"]/total:.2f}% of CODE).',
+        '- [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.',
+        f'  The default build uses {counts["standalone"]:,} bytes ({100*counts["standalone"]/total:.3f}% of CODE)',
+        '  from standalone assembly, including its tables and alignment.',
+        f'- [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply',
+        f'  {counts["precompiled"]:,} bytes ({100*counts["precompiled"]/total:.3f}% of CODE) in place of those fallbacks.',
         '- [Source DATA inventory](../tools/data/matching-initialized.json) covers',
         f'  {data["initialized_data_bytes"]:,} stored bytes.',
         '- [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies',
@@ -562,7 +548,7 @@ def main():
         if path == chart:
             result = progress_svg(AUDIT, libraries)
         elif path.name == 'RECONSTRUCTION.md':
-            result = update_document(text, coverage_text())
+            result = update_document(text, coverage_text(libraries=libraries))
         else:
             result = update_attribution(text, readme if path.name == 'README.md' else attribution)
         if args.write:

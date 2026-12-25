@@ -11,9 +11,9 @@ from restoration_diagram import progress_svg, scope_bytes, trial_details
 import restoration_coverage
 
 from compare_exe import TARGET_SHA256
+from code_attribution import library_code_bytes
 from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_text,
-                                  coverage_text, update_document, update_attribution, text_sha_matches,
-                                  library_code_bytes)
+                                  coverage_text, update_document, update_attribution, text_sha_matches)
 
 
 class CoverageRendering(unittest.TestCase):
@@ -66,7 +66,9 @@ class CoverageRendering(unittest.TestCase):
             text = restoration_coverage.readme_attribution_text(
                 20000, [('First', 200), ('Second', 800)], 500, 2200)
         self.assertIn('391,239 instruction bytes', text)
-        self.assertIn('20,000 standalone', text)
+        self.assertIn('19,000 standalone', text)
+        self.assertIn('(21,000 bytes)', text)
+        self.assertIn('Precompiled libraries 0.241%', text)
         self.assertIn('2,000 inline', text)
         self.assertIn('First (200), Second (800)', text)
         self.assertIn('500 bytes of font data outside CODE', text)
@@ -83,10 +85,14 @@ class CoverageRendering(unittest.TestCase):
         root = ElementTree.fromstring(chart)
         labels = [node.text for node in root.findall('.//{*}text')]
         self.assertIn('75.000%', labels)
-        self.assertIn('23.000%', labels)
+        self.assertIn('21.600%', labels)
+        self.assertNotIn('23.000%', labels)
+        self.assertIn('1.400%', labels)
+        self.assertIn('Precompiled libraries', labels)
+        self.assertIn('108,000 bytes in total', labels)
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
-        self.assertIn('7,000 B', labels)
+        self.assertIn('7,000 bytes', labels)
         self.assertIn('14,239 / 22,549', labels)
         self.assertIn('63.147%', labels)
         self.assertNotIn('Unclassified', labels)
@@ -273,13 +279,16 @@ class CoverageRendering(unittest.TestCase):
                 self.assertEqual(restoration_coverage.read_attribution_audit()['code_bytes'], 414639)
 
     def test_renders_independent_inventories_and_mixed_code_caveat(self):
-        text = coverage_text(self.directory)
+        text = coverage_text(self.directory, libraries=[])
         for expected in ('1,234 routines', '100,000 bytes', '24.12%', '314,639 bytes',
-                         '75.88%', '2,345 stored bytes', '6,789 stored bytes',
+                         '75.883%', '2,345 stored bytes', '6,789 stored bytes',
                          'mixed C/inline-assembly'):
             self.assertIn(expected, text)
         self.assertTrue(text.startswith(START))
         self.assertTrue(text.endswith(END))
+        split = coverage_text(self.directory, libraries=[('Runtime', 1000)])
+        self.assertIn('313,639 bytes', split)
+        self.assertIn('1,000 bytes (0.241% of CODE)', split)
 
     def test_wrong_target_in_any_inventory_is_rejected(self):
         for path in sorted(self.directory.glob('*.json')):
@@ -299,7 +308,7 @@ class CoverageRendering(unittest.TestCase):
 
     def test_replacement_preserves_handwritten_sections_and_is_idempotent(self):
         text = 'Introduction\n' + START + '\nold\n' + END + '\nNotes\n'
-        generated = coverage_text(self.directory)
+        generated = coverage_text(self.directory, libraries=[])
         result = update_document(text, generated)
         self.assertEqual(result, 'Introduction\n' + generated + '\nNotes\n')
         self.assertEqual(update_document(result, generated), result)
@@ -312,10 +321,14 @@ class CoverageRendering(unittest.TestCase):
 
     @patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 2607)
     def test_attribution_balances_and_replaces_only_its_block(self):
-        block = attribution_text(353234, 61405, inline=18907, unknown=1388)
+        block = attribution_text(353234, 61405, inline=18907, unknown=1388, libraries=[])
         self.assertIn('| 330,332 | 79.667% |', block)
         self.assertIn('| Compiler tables and alignment | 2,607 | 0.629% |', block)
-        self.assertIn('| 80,312 | 19.369% |', block)
+        self.assertIn('80,312 bytes (19.369% of CODE)', block)
+        adjusted = attribution_text(353234, 61405, inline=18907, unknown=1388, libraries=[('Runtime', 1000)])
+        self.assertIn('79,312 bytes (19.128% of CODE)', adjusted)
+        self.assertIn('| Precompiled libraries | 1,000 | 0.241% |', adjusted)
+        self.assertIn('19.463% of CODE.', adjusted)
         self.assertIn('19.704% of CODE.', block)
         original = 'before\n' + ATTR_START + '\nstale\n' + ATTR_END + '\nafter'
         self.assertEqual(update_attribution(original, block), 'before\n' + block + '\nafter')

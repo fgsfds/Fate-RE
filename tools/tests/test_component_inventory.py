@@ -16,6 +16,7 @@ class ComponentTests(unittest.TestCase):
             rows = [first.copy(), second.copy(), dict(first, raw_offset=start+4)]
             counts = audit.mark_library_code(rows, image, [selection], watcom100a=historical)
             self.assertEqual(counts, {'vendor': 4})
+            self.assertEqual(audit.selected_libraries(rows), {} if historical else {'vendor': 4})
             self.assertEqual([audit.next_step(r) for r in rows], [step, step, 'identify provider'])
             self.assertEqual(rows[0]['library_member'], 'blit')
             self.assertEqual(rows[0]['source'], 'blit.asm')

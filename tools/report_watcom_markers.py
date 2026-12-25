@@ -650,5 +650,10 @@ if __name__ == '__main__':
     args = parser.parse_args()
     result = report(args.build, args.marker_dir, args.retry_marker_dir, incremental=args.incremental)
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
-    for section in ('code_segment', 'totals', 'unknown_by_reason'):
+    # Keep the saved marker evidence independent of the provider selected at link time.
+    from code_attribution import default_library_counts, marker_progress
+    libraries, _ = default_library_counts(Path(__file__).resolve().parent / 'data')
+    display = marker_progress(result['code_segment'], CODE_SIZE, sum(n for _, n in libraries))
+    print(json.dumps(display, indent=2))
+    for section in ('totals', 'unknown_by_reason'):
         print(json.dumps(result[section], indent=2))

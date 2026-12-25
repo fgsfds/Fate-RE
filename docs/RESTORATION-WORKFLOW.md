@@ -361,8 +361,9 @@ inputs during gates. Game smoke requires explicit `--full --smoke`; skip it here
 
 Refresh updates the generated coverage block in `RECONSTRUCTION.md`. Run separate
 [marker attribution](RECONSTRUCTION.md#inline-assembly-audit) for native C,
-inline ASM, standalone ASM and unknown/data bytes; mixed C-object coverage is
-not assembly-free C. Observe exact-SHA CI after authorized pushes.
+inline assembly and unresolved bytes. The saved marker inventory includes
+standalone fallbacks. Use the checkpoint for the providers selected at link
+time. Observe exact-SHA CI after authorized pushes.
 
 After a default exact build, generate fresh marker inputs from the verified
 reference and current objects. Keep these reports in the build directory.
@@ -376,8 +377,12 @@ After an authorized push, run `python tools/watch_push.py <full-pushed-sha>`
 in a separate terminal while doing independent work. Confirm success for
 that commit before the next push. A timeout or network error leaves CI
 unconfirmed. Inspect the run or restart the watcher for the same SHA.
-Use `checkpoint.json` for fixture counts, link coverage and percentages of
-CODE in standalone, inline and combined assembly for each verified profile.
+Use `checkpoint.json` for fixture counts, link coverage and each verified
+profile's CODE percentages. Report `combined` as remaining assembly, with
+`standalone` and `inline` as its two parts. Report `precompiled` separately.
+The denominator stays the entire CODE segment. Only ranges supplied by
+the selected libraries move out of standalone assembly. Candidate matches,
+font DATA and the DOS stub do not count as precompiled CODE.
 
 ### Check several changes together
 

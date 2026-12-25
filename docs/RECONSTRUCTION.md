@@ -43,8 +43,11 @@ from reconstructed operands.
 - [C CODE inventory](../tools/data/matching-routines.json) covers 8,474 routines
   and compiler-generated tables, totaling 394,197 bytes (95.07% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
-- [Assembly CODE inventory](../tools/data/matching-assembly.json) covers
-  20,442 bytes (4.93% of CODE).
+- [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.
+  The default build uses 11,358 bytes (2.739% of CODE)
+  from standalone assembly, including its tables and alignment.
+- [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
+  9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
@@ -129,9 +132,12 @@ The complete executable still uses the exact build described above.
 ## Inline assembly audit
 
 See [current attribution](C-RESTORATION-PROGRESS.md) for the measured split
-between compiler-generated C, inline assembly, standalone assembly, and
-unattributed bytes. The generated inventories above track object placement
-and include mixed C and inline assembly.
+between C instructions, compiler tables, inline assembly, standalone
+assembly, precompiled libraries and any unattributed bytes. The saved
+marker file measures the raw objects, including all assembler fallbacks.
+Progress reports remove only the fallbacks replaced in the selected build.
+The default build uses the selected library ranges. The alternate 10.0a
+build retains their standalone assembly instead.
 
 Start with a successful exact build and its fresh `c.json` and `assembly.json`.
 Run with Capstone on Python's import path and use the pinned DOSBox executable.

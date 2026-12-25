@@ -166,3 +166,34 @@ I/O and player initialization, checks failed opens and partial animation
 tables, and covers empty and maximum-sized maps. The 55 previous pieces
 remain independent controls. Replacing their placements with two complete
 routines changes the routine count and leaves byte ownership unchanged.
+
+### Original Watcom 11.0 comparison
+
+The original 1997 DOS compiler is a separate control from 11.0c. It was
+worth checking because it reproduced the full Build engine and cache in
+the Deer-RE source comparison. The Fate trial used the same flat staged
+sources and per-unit flags as the bundled 10.5 build at `969ecd65`. It ran
+the DOS tools in an isolated directory and used no 11.0 game objects as
+production inputs.
+
+| File | SHA-256 |
+| --- | --- |
+| `BINW/WCC386.EXE` | `ffb9d956b1e0832a0c1c8e0f980915797562e6e33e32b744cf1f50a48e9bdf68` |
+| `BINW/W32RUN.EXE` | `7fadea2e43a3b9ac9a7bfad479670f4cdd0203a3a8533b3f79f1ff2828898ade` |
+
+| Result against the 10.5 control | Units | With warnings |
+| --- | ---: | ---: |
+| Same CODE and symbolic records | 638 | 2 |
+| Same total CODE size, different contents | 105 | 2 |
+| Different total CODE size | 390 | 6 |
+| Neither object has nonempty CODE | 37 | 0 |
+| Rejected by compiler | 1 | 0 |
+
+The screen covered 1,171 units, including the two new slot routines.
+`initseq` retained 18,114 bytes. `gamekeys` grew to 1,088 bytes and
+`wanim` grew to 1,371. The reader and writer were two and four bytes
+short respectively. The 14-byte `rtfmtfp.obj` was rejected. The compiler
+printed E1121 and E1119 **after** its zero-error summary. Check the DOS
+exit status and full diagnostic log before counting any objects from
+`omf-screen`. A matching control does not establish the compiler release
+used for the original game.

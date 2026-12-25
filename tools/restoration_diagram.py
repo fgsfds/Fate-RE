@@ -1,6 +1,8 @@
 """Render README coverage from the CODE audit and verified WMAKE experiments."""
 from html import escape
 
+from code_attribution import assembly_bytes
+
 
 # Additional demo CODE bytes and unique LE sites in each link trial.
 # Recount with experiments/conventional/check_scope.py. The baseline link
@@ -48,13 +50,13 @@ def progress_svg(audit, libraries):
     compiler = audit['compiler_instructions']
     tables = audit['compiler_tables_and_alignment']
     inline = audit['inline_assembly']
-    standalone = audit['standalone_assembly']
     unknown = audit['unattributed']
     vendor = sum(n for _, n in libraries)
-    assembly = inline + standalone
+    counts = assembly_bytes(audit['standalone_assembly'], inline, vendor)
+    standalone, assembly = counts['standalone'], counts['combined']
     compiled, linked = scope_bytes()
-    if (min(compiler, tables, inline, standalone - vendor, vendor, unknown) < 0
-            or compiler + tables + assembly + unknown != total or not 0 < linked <= compiled <= total):
+    if (min(compiler, tables, unknown) < 0 or any(n < 0 for _, n in libraries)
+            or compiler + tables + assembly + vendor + unknown != total or not 0 < linked <= compiled <= total):
         raise ValueError('Inconsistent restoration diagram counts')
 
     def pct(n):
@@ -67,7 +69,8 @@ def progress_svg(audit, libraries):
         '     role="img" aria-labelledby="title desc">',
         '  <title id="title">Fate-RE source restoration and conventional build coverage</title>',
         f'  <desc id="desc">Of {total:,} CODE bytes, C generated {compiler:,} instruction bytes. '
-        f'Assembly accounts for {assembly:,} bytes, including {inline:,} inline and {vendor:,} precompiled. '
+        f'Source assembly accounts for {assembly:,} bytes ({pct(assembly)}), including {inline:,} inline '
+        f'and {standalone:,} standalone. Precompiled libraries supply {vendor:,} bytes ({pct(vendor)}). '
         f'Compiler tables and alignment use {tables:,} bytes. {unknown:,} bytes remain unclassified. '
         f'WMAKE trials cover {compiled:,} bytes, including {linked:,} linked by WLINK. '
         f'The linked ranges contain {linked_sites():,} of {DEMO_CODE_SITES:,} LE sites in CODE.</desc>',
@@ -85,25 +88,24 @@ def progress_svg(audit, libraries):
 
     label(36, 45, 'Source restoration', 26, weight=700)
     label(924, 44, f'{total:,} CODE bytes', 18, muted, end=True)
-    parts = [('C instructions', compiler, mint), ('Assembly', assembly, gold),
-             ('Compiler tables & alignment', tables, lilac)]
+    parts = [('C instructions', compiler, mint), ('Remaining assembly', assembly, gold),
+             ('Precompiled libraries', vendor, blue), ('C tables & alignment', tables, lilac)]
     if unknown:
         parts.append(('Unclassified', unknown, muted))
     x = 36
     for i, (name, count, color) in enumerate(parts):
         col = 36 + i * (888 // len(parts))
-        label(col, 103, pct(count), 36, color, 700)
-        label(col, 131, name, 18 if len(parts) == 3 else 14, weight=600)
+        label(col, 103, pct(count), 36 if len(parts) == 4 else 30, color, 700)
+        label(col, 131, name, 18 if len(parts) == 4 else 15, weight=600)
         label(col, 155, f'{count:,} bytes', 16, muted)
         w = 888 * count / total
         bar(x, 178, w, 14, color)
         x += w
 
-    label(36, 234, 'Assembly breakdown', 20, weight=700)
+    label(36, 234, 'Assembly from source', 20, weight=700)
     label(924, 233, f'{assembly:,} bytes in total', 16, muted, end=True)
     for x, name, n in ((36, 'Inline assembly', inline),
-                       (332, 'Standalone ASM & tables', standalone - vendor),
-                       (628, 'Vendor libraries', vendor)):
+                       (480, 'Standalone assembly, tables & alignment', standalone)):
         label(x, 266, name, 17, muted)
         label(x, 295, f'{n:,} B', 21, gold, 600)
         label(x + 121, 295, pct(n), 18)

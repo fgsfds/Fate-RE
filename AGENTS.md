@@ -17,7 +17,9 @@
 - Prefer readable C. Require exact bytes and LE sites, classes and targets.
   Freeze inputs before acceptance. For a single exact check use
   `python tools/restore.py validate --build work/<batch>`.
-  Report [inline assembly separately](docs/RECONSTRUCTION.md#inline-assembly-audit).
+  Report [remaining assembly](docs/RECONSTRUCTION.md#inline-assembly-audit)
+  as standalone plus inline source, showing each share of total CODE.
+  Report selected precompiled libraries separately for each build.
   Preserve source attribution and licenses.
 - Apply the [binary dependency policy](docs/BINARY-DEPENDENCIES.md).
   Keep source-built objects distinct from verified vendor dependencies.

@@ -97,10 +97,10 @@ link recipe.
   WLINK produces the exact prepared prefix without any game image. The
   bundled DOS4GW.EXE matches the tested distribution by SHA-256 and is a
   separate executable. It contributes zero bytes to FATE.EXE.
-- Production CODE still comes from the repository's source inventories.
-  Reconstructed runtime code stays in the measured implementation totals
-  while it is built. Treat compatible library members as alternatives
-  until they actually replace those sources in the production link.
+- Production CODE comes from the source inventories and the
+  [selected library ranges](#complete-library-matches). Only bytes supplied
+  by precompiled members count as library CODE. Source-built portions of
+  matching members retain their measured attribution.
 
 ## Component inventory
 
@@ -124,11 +124,14 @@ The [coverage report](C-RESTORATION-PROGRESS.md) tracks changing measurements.
 
 The auditor rebinds the default libraries and verifies each selected member
 against the built image and the underlying assembly owners. The
-`default_library_code` totals count these selections once. The
+`default_library_code` totals describe the available default selections.
+`selected_library_code` counts the bytes actually used in this profile. The
 `library_provider`, `library_member` and `library_role` fields distinguish
 the default link from the optional 10.0a link, which uses assembly fallbacks.
-The assembly source stays visible in both profiles. The default selection
-earns no C credit.
+The raw implementation inventory keeps the assembler fallbacks visible.
+The checkpoint subtracts the selected ranges from standalone assembly
+before adding inline assembly. It reports precompiled CODE separately
+using the same denominator. A library selection earns no C credit.
 
 ### Complete library matches
 
@@ -953,10 +956,10 @@ candidate. Review the generated ownership ranges before updating the inventory.
 The pinned Watcom 10.0a `GRAPH.LIB` and `MATH387R.LIB` provide another
 2,250 and 593 assembly-owned CODE bytes respectively. Existing C and DATA
 owners remain in place. These bytes receive zero reconstructed C credit.
-With the optional CRT and vendor selections, 15,347 assembly bytes have
+In the earlier optional CRT and vendor experiment, 15,347 bytes had
 historical library owners, including the default graphics and emulator
-bindings. The remaining 52,588 bytes outside those libraries account for
-12.683% of CODE. The known assembly total still includes the library bytes.
+bindings. The [current breakdown](C-RESTORATION-PROGRESS.md#code-attribution)
+uses only the library selections in the default build.
 
 The [vendor binder](../tools/historical_vendor.py) checks archive and member
 hashes and OMF fixups. The [graphics inventory](../tools/data/historical-graphics-bindings.json)

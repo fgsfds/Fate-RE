@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
+from code_attribution import assembly_bytes
 from compare_exe import TARGET_SHA256
 from component_inventory import CODE, CODE_END, inventory
 from restoration_build import digest, write_json
@@ -10,17 +11,16 @@ from restoration_diagram import scope_bytes, linked_sites, DEMO_CODE_SITES
 from validation_workflow import validation_inputs
 
 
-def breakdown(counts):
+def breakdown(counts, precompiled=0):
     standalone = counts['standalone assembly'] + counts.get('assembly table or alignment', 0)
     inline = counts['inline assembly']
     total = CODE_END - CODE
     if (counts['compiler instructions'] + counts['compiler table or alignment']
             + standalone + inline != total or any(n < 0 for n in counts.values())):
         raise ValueError('Incomplete CODE attribution')
-    return {name: dict(bytes=n, percent=round(n * 100 / total, 3))
-            for name, n in [('compiler', counts['compiler instructions']),
-                            ('standalone', standalone), ('inline', inline),
-                            ('combined', standalone + inline)]}
+    parts = dict(compiler=counts['compiler instructions'], tables=counts['compiler table or alignment'])
+    parts.update(assembly_bytes(standalone, inline, precompiled))
+    return {name: dict(bytes=n, percent=round(n * 100 / total, 3)) for name, n in parts.items()}
 
 
 def checkpoint(build, markers):
@@ -44,7 +44,8 @@ def checkpoint(build, markers):
         if old and 'wat100a/FATE.EXE' not in artifacts:
             continue
         data = inventory(build, markers, watcom100a=old)
-        summary['profiles'][name] = breakdown(data['implementation']['CODE'])
+        summary['profiles'][name] = breakdown(data['implementation']['CODE'],
+                                              sum(data['selected_library_code'].values()))
         write_json(build / (name + '-ownership.json'), data)
     write_json(build / 'checkpoint.json', summary)
     return summary

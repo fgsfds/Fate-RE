@@ -1625,15 +1625,19 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | Compiler-generated instructions | 373,714 | 90.130% |
 | Compiler tables and alignment | 5,323 | 1.284% |
 | Inline assembly in C objects | 15,160 | 3.656% |
-| Standalone assembly, tables and alignment | 20,442 | 4.930% |
+| Standalone assembly, tables and alignment | 11,358 | 2.739% |
+| Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,602 | 8.586% |
+| **Total CODE** | **414,639** | **100.000%** |
+
+**Remaining assembly is 26,518 bytes (6.395% of CODE).**
+This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
 
-Historical libraries supply the following subset of standalone
-assembly in the default build. These bytes receive no C source credit.
+The default build uses the following precompiled CODE. Only selected
+ranges count here. Other matches still built from source retain their attribution.
 
 | Dependency | Bytes | Percent of CODE |
 | --- | ---: | ---: |

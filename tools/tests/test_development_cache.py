@@ -44,6 +44,16 @@ class CheckpointTests(unittest.TestCase):
                   'compiler table or alignment': 1, 'assembly table or alignment': 2,
                   'standalone assembly': 3, 'inline assembly': 4}
         self.assertEqual(breakdown(counts)['combined']['bytes'], 9)
+        selected = breakdown(counts, 3)
+        self.assertEqual(selected['standalone']['bytes'], 2)
+        self.assertEqual(selected['inline']['bytes'], 4)
+        self.assertEqual(selected['combined']['bytes'], 6)
+        self.assertEqual(selected['precompiled']['bytes'], 3)
+        self.assertEqual(sum(row['bytes'] for name, row in selected.items() if name != 'combined'),
+                         CODE_END - CODE)
+        for bad in (-1, 6, True):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                breakdown(counts, bad)
         counts['inline assembly'] = 0
         with self.assertRaises(ValueError):
             breakdown(counts)

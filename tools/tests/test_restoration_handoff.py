@@ -35,7 +35,19 @@ class RestorationHandoffTests(unittest.TestCase):
         }
         self.inventory_bytes = json.dumps(inventory).encode()
         (self.build / 'c.json').write_bytes(self.inventory_bytes)
+        self.components = self.build / 'components.json'
+        self.components.write_text(json.dumps({
+            'target_sha256': self.target, 'default_library_code': {'vendor': 2},
+            'spans': [
+                dict(library_role='default', region='CODE', implementation='standalone assembly',
+                     bytes=2, library_provider='vendor'),
+                dict(library_role='alternative', region='CODE', implementation='standalone assembly',
+                     bytes=1, library_provider='other'),
+                dict(library_match={'package': 'vendor'}, region='CODE', implementation='inline assembly', bytes=1),
+            ],
+        }), encoding='utf-8')
         self.validation = {
+            'artifact_hashes': {'components.json': digest(self.components.read_bytes())},
             'status': 'passed', 'mode': 'full', 'whole_image_verified': True,
             'executable_sha256': self.target, 'fixtures': ['one', 'two'],
         }
@@ -67,11 +79,31 @@ class RestorationHandoffTests(unittest.TestCase):
     def test_success_recomputes_percentages_and_compact_fields(self):
         result = self.run_summary()
         self.assertEqual(result['fixture_count'], 2)
-        self.assertEqual(result['remaining_assembly_bytes'], 6)
+        self.assertEqual(result['remaining_assembly_bytes'], 4)
+        self.assertEqual(result['remaining_assembly_percent'], 40.0)
+        self.assertEqual(result['categories']['precompiled_libraries'], {'bytes': 2, 'percent': 20.0})
+        self.assertEqual(sum(row['bytes'] for row in result['categories'].values()), 10)
         self.assertEqual(result['categories']['compiler_generated']['percent'], 30.0)
-        self.assertEqual(result['categories']['standalone_assembly']['percent'], 40.0)
+        self.assertEqual(result['categories']['standalone_assembly']['percent'], 20.0)
         self.assertEqual(result['target_routines'], 11)
         self.assertIn('restore.py doctor', result['scope'])
+
+    def test_rejects_unverified_component_totals(self):
+        components = json.loads(self.components.read_bytes())
+        components['default_library_code']['vendor'] += 1
+        self.components.write_text(json.dumps(components), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Component inventory SHA-256'):
+            self.run_summary()
+        self.validation['artifact_hashes']['components.json'] = digest(self.components.read_bytes())
+        self._write_validation()
+        with self.assertRaisesRegex(ValueError, 'selections disagree'):
+            self.run_summary()
+
+    def test_exact_validation_requires_pinned_library_inputs(self):
+        self.validation.update(mode='exact', artifact_hashes={})
+        self._write_validation()
+        with self.assertRaisesRegex(ValueError, 'Cannot verify saved library'):
+            self.run_summary()
 
     def test_rejects_mismatched_executable_hashes(self):
         self.audit['target_sha256'] = 'bad'
@@ -161,7 +193,7 @@ class RestorationHandoffTests(unittest.TestCase):
     def test_cli_rejects_output_collision_with_saved_inputs(self):
         with patch.object(handoff, 'TARGET_SHA256', self.target), patch.object(handoff, 'CODE_SIZE', 10):
             inputs = [self.build / 'FATE.EXE', self.build / 'validation.json',
-                      self.build / 'c.json', self.audit_path, self.build / 'unit.obj']
+                      self.build / 'c.json', self.audit_path, self.build / 'unit.obj', self.components]
             for path in inputs:
                 with self.subTest(path=path), self.assertRaisesRegex(ValueError, 'overwrite an input artifact'):
                     handoff.main([str(self.build), '--audit', str(self.audit_path),

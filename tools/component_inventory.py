@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import build_inline_evidence as helpers
+from code_attribution import selected_libraries
 from compare_exe import TARGET_SHA256
 from restoration_build import ROOT, assert_fresh, load_units
 
@@ -677,7 +678,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
         roles[part][row['component']] += n
         methods[part][row['evidence']] += n
         row['next_step'] = next_step(row)
-        if row['implementation'] in ('standalone assembly', 'inline assembly'):
+        if row['implementation'] in ('standalone assembly', 'inline assembly') and row.get('library_role') != 'default':
             work[row['next_step']] += n
         if row.get('historical_assembly'):
             hand[row['implementation']] += n
@@ -685,7 +686,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
             original_helpers[row['historical_helper']] += n
     return dict(target_sha256=TARGET_SHA256, image_bytes=END, implementation=totals,
                 roles=roles, provenance=methods, default_library_code=default_bytes,
-                library_matches=matches,
+                selected_library_code=selected_libraries(final), library_matches=matches,
                 original_assembly_evidence=hand,
                 historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),
                 marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,

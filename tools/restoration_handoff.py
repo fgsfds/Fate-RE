@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from build_object_images import CODE_SIZE
+from code_attribution import LIBRARIES, default_library_counts, marker_progress, selected_libraries
 from compare_exe import TARGET_SHA256
 
 
@@ -27,6 +28,31 @@ def _object_path(build, name):
     if path == root or not path.is_relative_to(root):
         raise ValueError(f'Object path escapes build directory: {name}')
     return path
+
+
+def bundled_precompiled(build, validation):
+    """Read the providers that belong to this saved validation, even after later edits."""
+    expected = validation.get('artifact_hashes', {}).get('components.json')
+    if expected:
+        raw = (build / 'components.json').read_bytes()
+        if _digest(raw) != expected:
+            raise ValueError('Component inventory SHA-256 differs from validation')
+        inventory = json.loads(raw)
+        if inventory['target_sha256'] != TARGET_SHA256:
+            raise ValueError('Component inventory target differs')
+        selected = selected_libraries(inventory['spans'])
+        if selected != inventory['default_library_code']:
+            raise ValueError('Saved default library selections disagree')
+        return sum(selected.values())
+    # Exact-only checks pin the inputs without producing a component inventory.
+    data = Path(__file__).resolve().parent / 'data'
+    pins = validation.get('validation_inputs', {})
+    for name in ('matching-assembly', *(name for _, name in LIBRARIES)):
+        path = data / (name + '.json')
+        if pins.get('tools/data/' + path.name) != _digest(path.read_bytes()):
+            raise ValueError('Cannot verify saved library selection for ' + path.name)
+    libraries, _ = default_library_counts(data)
+    return sum(count for _, count in libraries)
 
 
 def summarize(build, audit_path):
@@ -79,6 +105,8 @@ def summarize(build, audit_path):
     if sum(item['bytes'] for item in categories.values()) != CODE_SIZE:
         raise ValueError('Marker audit categories do not sum to CODE_SIZE')
 
+    categories = marker_progress(categories, CODE_SIZE, bundled_precompiled(build, validation))
+    remaining = categories['inline_assembly']['bytes'] + categories['standalone_assembly']['bytes']
     totals = audit.get('totals', {})
     result = {
         'build_path': str(build),
@@ -89,7 +117,8 @@ def summarize(build, audit_path):
         'executable_sha256': executable_hash,
         'fixture_count': len(validation.get('fixtures', [])),
         'categories': categories,
-        'remaining_assembly_bytes': categories['inline_assembly']['bytes'] + categories['standalone_assembly']['bytes'],
+        'remaining_assembly_bytes': remaining,
+        'remaining_assembly_percent': 100 * remaining / CODE_SIZE,
         'scope': 'verified saved artifacts; current source freshness requires restore.py doctor',
     }
     for key in ('target_routines', 'measured_routines', 'unknown_routines'):
@@ -104,7 +133,7 @@ def _reject_output_collision(output, build, audit_path):
     inventory_path = build / 'c.json'
     inventory = _json(inventory_path)
     inputs = {
-        build / 'FATE.EXE', build / 'validation.json', inventory_path, audit_path,
+        build / 'FATE.EXE', build / 'validation.json', build / 'components.json', inventory_path, audit_path,
     }
     for row in inventory.get('spans', []) + inventory.get('non_routine_code_spans', []):
         inputs.add(_object_path(build, row.get('object')))
