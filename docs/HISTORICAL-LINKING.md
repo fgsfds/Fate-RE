@@ -595,15 +595,21 @@ as the save set. Omitting `setbrightness` changes the cleanup shared
 with `ceilspritescan` at offset 211. Without `completemirror` the return
 at `transmaskvline` offset 403 changes. Include both and use ordinary
 C returns. The separate controls preserve their explicit external exits.
-The verifier compares all 33 formerly external operands independently
-of the image digest.
+Compiling `clippoly` ahead of `fillpolygon` adds one more jump into
+`ceilspritescan` at offset 214. This recovers the five-byte tail without
+the explicit shared-return declaration used by the placement build.
+The verifier follows all 36 jumps between groups in both layouts.
 
-This C group adds 51,040 bytes and 3,024 demo LE sites. Deduct
+This C group adds 54,503 bytes and 3,220 demo LE sites. Deduct
 `engine_malloc`, `engine_free`, `clipinsideboxline` and `completemirror`
 from the renderer and count only the three new archive members.
+Separate objects add the rotation queue, drawing loop, four-corner
+sprite clipper and overhead map. These contribute 14,135 bytes and 612 sites.
+The map calls the same linked polygon clipper and filler for floors and
+sprites. WLINK resolves `setactivepage_` to the VESA page selector.
 The [TASM rasterizer](../src/engine/raster.asm) adds another 5,055
-bytes and 367 sites. The five library members, six other engine modules
-and all aliases are checked even where coverage overlaps. The host
+bytes and 367 sites. The verifier checks the five library members, the
+other engine modules and all aliases even where coverage overlaps. The host
 still supplies cache, file and timer callbacks and storage. Do not run
 the trial executable.
 

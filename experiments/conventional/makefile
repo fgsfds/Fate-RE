@@ -301,12 +301,15 @@ render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
              wallbnch.c prepwall.c planes.c wcols.c transwal.c hline.c &
              transcol.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
              maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c &
-             setbrigh.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &
+             setbrigh.c clpoly.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &
              bsprite.h scale4.h bufbyte.h vgaport.h dmul14.h
 
 rndhost.obj : rndhost.c bgeom.h bsprite.h vesa.h dpmiregs.h
     $(CC) rndhost.c $(HOSTFLAGS) /fo=$@
 
+rot100.obj : rot100.c
+clipfour.obj : clipfour.c
+map100.obj : map100.c
 clbox.obj : clbox.c
 updsect.obj : updsect.c
 getangle.obj : getangle.c
@@ -320,7 +323,8 @@ render.lib : animate.obj clbox.obj inside.obj updsect.obj getangle.obj
 
 render.exe : rndhost.obj returns.obj exitcb.obj exitreg.obj dpmirm.obj dpmifar.obj &
              render.obj sectwall.obj slphgt.obj align.obj &
-             wallproj.obj grouscan.obj pallook.obj raster.obj render.lib render.rsp
+             wallproj.obj grouscan.obj pallook.obj rot100.obj clipfour.obj &
+             map100.obj raster.obj render.lib render.rsp
     $(LD) @render.rsp
 
 # The collision trial uses the 10.0a compiler for all engine sources.

@@ -101,9 +101,9 @@ class BoardPulseSetup(unittest.TestCase):
         spans=[(raw-0x25600,raw-0x25600+size) for raw,size in LEAVES.values() if base<=raw-0x25600<end]
         import board_update_layout as layout
         self.assertFalse(any(base < address+size and address < end for _,_,_,address,size,_ in ROUTINES))
-        self.assertEqual(len(spans), 258+101)
-        self.assertEqual(len(layout.placements()), 101)
-        self.assertEqual(sum(n for _,_,_,_,n in layout.placements()), 660)
+        self.assertEqual(len(spans), 3)
+        self.assertEqual(len(layout.placements()), 2)
+        self.assertEqual(sum(n for _,_,_,_,n in layout.placements()), 3577)
         # The earlier C negation still owns the tail of the inlined absolute value.
         self.assertEqual(LEAVES['board_late_d18_'], (base+0x25600+0xd18, 2))
         inline = {i for _,_,start,_,n in layout.placements() for i in range(start,start+n)}

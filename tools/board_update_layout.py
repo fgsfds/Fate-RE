@@ -1,5 +1,4 @@
-"""Place compiler output only in the gaps between the earlier board phases."""
-from functools import lru_cache
+"""Use the full board update except for its compiler-generated absolute-value negation."""
 
 from placement_gaps import gaps
 
@@ -14,13 +13,11 @@ RECORDS = {
 }
 
 
-@lru_cache(maxsize=1)
+# The full C context inlines the six-byte Build klabs helper. Its last
+# instruction is also generated from ordinary C in the moving-train code.
+RETAIN = {'board_late_d18_': (0xd18, 2)}
+
+
 def placements():
-    from verify_c_leaf import LEAVES
-    base = ENTRY + 0x25600
-    prior = [(raw - base, length) for name, (raw, length) in LEAVES.items()
-             if name.startswith('board_') and base <= raw < base + LENGTH]
-    if len(prior) != 258 or sum(n for _, n in prior) != 2919:
-        raise ValueError('Unexpected board update placement inventory')
-    return tuple((f'tagcode_pass_{start:04x}_', OWNER, start, start, count)
-                 for start, count in gaps(prior, LENGTH, 'board update'))
+    return tuple((f'tagcode_body_{start:04x}_', OWNER, start, start, count)
+                 for start, count in gaps(RETAIN.values(), LENGTH, 'board update'))

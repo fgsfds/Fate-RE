@@ -77,6 +77,19 @@ char textfont[2048], smalltextfont[2048], tempbuf[16384];
 unsigned char pcx_header[128], capture_palette16[48];
 short capture_sequence;
 
+/* Permanent sprite ring shared by the rotation and presentation code. */
+typedef struct {
+    long x, y, z;
+    short angle, tile;
+    signed char shade;
+    unsigned char palette, flags, pagesleft;
+    long x1, y1, x2, y2;
+} PermanentSprite;
+typedef char CheckPermanentSprite[sizeof(PermanentSprite) == 36 ? 1 : -1];
+PermanentSprite permfifo[512];
+long permhead, permtail, numpages, page;
+unsigned char video_backend;
+
 void faketimerhandler(void) {}
 void allocache(void) {}
 void initcache(void) {}

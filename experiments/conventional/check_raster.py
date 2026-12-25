@@ -47,7 +47,8 @@ def check_raster(scope, positions, bound, demo):
                 require(ref['relative'] and ref['object'] == 1 and ref['addend'] == 0 and
                         ref['offset'] == base + public[name], f'Wrong raster entry {name}')
                 calls.append(name)
-    require(len(calls) == 67 and len(set(calls)) == 25, 'Renderer raster callers')
+    unused = {'setvlinebpl_', 'fixtransluscence_', 'setupslopevlin2_', 'slopevlin2_'}
+    require(len(calls) == 125 and public.keys() - set(calls) == unused, 'Renderer raster callers')
 
 
 def normalized(code, scope, *, historical):

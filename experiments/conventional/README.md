@@ -801,14 +801,14 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 32 source groups in demo order.
-WCC386 generates 44 public functions and 47 jumps between them. Of these,
-35 cross group boundaries. In particular, the mode initializer jumps to
-the six-byte return in `ceilspritescan`. The page selector and presenter
+[The translation unit](render.c) combines 33 source groups in demo order.
+WCC386 generates 45 public functions and 48 jumps between them. Of these,
+36 cross group boundaries. The mode initializer and the polygon clipper
+jump to the six-byte return in `ceilspritescan`. The page selector and presenter
 share the column restore, entering one byte apart.
 
-The [verifier](check_render.py) compares 51,812 CODE bytes and the ordered
-3,071 absolute and 280 relative OMF records. It reads the split controls
+The [verifier](check_render.py) compares 55,275 CODE bytes and the ordered
+3,267 absolute and 280 relative OMF records. It reads the split controls
 in one `omf-layouts` batch, checks the exact public positions, compares
 every literal run and follows the jumps in both layouts. The cleanup
 callback points into CODE. The other absolute references point into DATA.
@@ -822,11 +822,20 @@ after the renderer. The end of `completemirror` runs straight into
 sequence. The [test host](rndhost.c) provides storage and missing callbacks.
 The two [slope exits](returns.asm) remain temporary. Do not run this image.
 The two DPMI services and both exit handlers are complete C objects. WLINK
-resolves 39 pairs of data names and two function aliases. The verifier
+resolves 45 pairs of data names and three function aliases. The verifier
 checks these aliases against the map and demo.
 
-[The rasterizer](../../src/engine/raster.asm) supplies all 25 raster
-functions called by these units. The map and linked operands confirm 67
+The rotation queue and drawing loop share a translation unit. The
+four-corner sprite clipper follows at `0x59135` in the demo. Together
+these routines span 8,755 bytes and 323 relocation sites. Both drawing
+paths in the overhead map call the real `clippoly` and `fillpolygon`.
+Its 5,380 bytes carry another 289 sites. All three objects retain their
+symbolic data and function references. The [four-corner clipping
+fixture](../../tools/check_clippoly4.py) checks intermediate and final
+vertices at two load addresses, independently of the rotation callbacks.
+
+[The rasterizer](../../src/engine/raster.asm) supplies all 37 raster
+functions called by these units. The map and linked operands confirm 125
 calls into the module, including the four-column and slope loops. The
 [raster checks](check_raster.py) verify all 41 public offsets, 277
 self-references and 90 data references in the trial and the original.
@@ -838,11 +847,11 @@ The verifier resolves its 32 local branch displacements, compares the other
 367 fields by site, target and addend, and checks every remaining byte.
 WMAKE and WLINK never read that object.
 
-Both links produced 129,913 bytes with SHA-256
-`c1944ac97d6e36d5e3dd8af270d346d4a0526e0c28f9583329ab9d33228357a5`.
-All 19 loose objects matched. Only the five WLIB member timestamps and
+Both links produced 154,489 bytes with SHA-256
+`ea747f22d24e7f9911c9ffbe4bc2957bf29609b2b55c3abfe2b92b778ac5d855`.
+All 22 loose objects matched. Only the five WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 21 LE pages have 4,103 records at 4,102 unique sites. One four-byte
+The 25 LE pages have 4,911 records at 4,910 unique sites. One four-byte
 `_picking_x` field crosses a page boundary and accounts for two records.
 
 ## Linked presentation, sound and settings

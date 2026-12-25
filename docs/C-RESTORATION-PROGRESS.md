@@ -1726,12 +1726,17 @@ historical build also compiles those branches and tables.
 ### Board updates
 
 The [3,579-byte board update](../src/fate/tagcode.c) starts at raw
-offset `0x4fb6e`. Both builds keep the 2,919 bytes already supplied by
-12 C objects. The complete function contributes [656 additional C bytes
-and four inline bytes](../tools/data/watcom-tagcode-transfer.json) in
-101 placements. Only the test and branch of the absolute value helper
-come from inline assembly here. The existing C negation still supplies
-the final two bytes. No standalone assembly remains in the function.
+offset `0x4fb6e`. The [initial transfer](../tools/data/watcom-tagcode-transfer.json)
+removed the final 660 standalone bytes. The [complete function](../tools/data/watcom-tagcode-consolidation.json)
+now supplies two ranges of 3,352 and 225 bytes. The moving-train code
+still supplies the two-byte C negation in between. Only the test and
+branch of the absolute value helper come from inline assembly.
+
+This reduces 359 placements to three. The suite continues checking 257
+displaced fragments against their original bytes and LE records. The
+[environment control](../src/fate/board_environment.c) shares the complete
+function's names for 51 data symbols and four calls. All 3,493 bytes
+and 273 OMF fields agree after accounting for the symbol names.
 
 ### World sprite projection
 
@@ -1774,11 +1779,19 @@ eight bits of the mode field and the stack on both error paths.
 ### Automap polygon clipping
 
 The [linked polygon clipper](../src/engine/clip_automap_polygon.c) at raw
-offset `0x80830` covers 3,463 bytes. The original 2,825 C bytes are intact.
-Two complete builds supply [502 more C bytes and 136 inline bytes](../tools/data/watcom-clip-polygon-transfer.json)
-in 113 placements. This retires all 638 standalone assembly bytes and their
-ten manually recorded DATA pointers. The inline instructions are the
-multiply/divide pairs and parts of Build's absolute value helpers.
+offset `0x80830` covers 3,463 bytes. The [original transfer](../tools/data/watcom-clip-polygon-transfer.json)
+replaced 638 standalone bytes and ten manual DATA pointers. The
+[consolidated layout](../tools/data/watcom-clip-polygon-consolidation.json)
+now uses 41 spans of the ordinary function (3,118 bytes), one symbolic
+jump into `ceilspritescan` (five bytes) and 44 stitching spans (340 bytes).
+The stitching code preserves the compiler-generated sign tests and
+negations for all four edges. The 136 inline bytes are multiply/divide
+pairs and parts of Build's absolute value helpers.
+
+This reduces 371 placements to 86. The suite checks all 214 displaced
+fragments separately. The [sprite clipper](../src/engine/clippoly4.c)
+has its own [behavioral fixture](../tools/check_clippoly4.py) covering
+all 193 instructions, including early rejection and boundary crossings.
 
 ### Ceiling and floor spans
 

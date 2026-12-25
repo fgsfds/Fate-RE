@@ -10,7 +10,7 @@ from restoration_registry import switch_groups
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
-from verify_c_leaf import (LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
                            GROUSCAN_SHADE_SHARED_LEAVES,
                            CLIPPOLY_OPPOSITE_SHARED_LEAVES,
                            CLIPPOLY_TOP_SHARED_LEAVES,
@@ -5007,9 +5007,9 @@ OBJECT_NAMES.update({
     'menu_local52_390a0_': 'mnframe',
 })
 
-OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_env_trigger_')),'benvmdl'))
+OBJECT_NAMES.update(dict.fromkeys((name for name in CONTROL_LEAVES if name.startswith('board_env_trigger_')),'benvmdl'))
 
-OBJECT_NAMES.update(dict.fromkeys((name for name in LEAVES if name.startswith('board_pulse_')),'benvpuls'))
+OBJECT_NAMES.update(dict.fromkeys((name for name in CONTROL_LEAVES if name.startswith('board_pulse_')),'benvpuls'))
 
 OBJECT_NAMES.update(dict.fromkeys(('board_planes_142_',),'bplanes'))
 
@@ -6088,7 +6088,10 @@ if __name__ == '__main__':
     rows, covered = [], set()
     read_blob = lru_cache(maxsize=None)(lambda name: (args.directory/name).read_bytes())
     bind = production_binder(DATA_OFFSETS, FUNCTION_ADDRESSES, CODE_OFFSETS)
-    for symbol, (offset, size) in sorted(LEAVES.items(), key=lambda item: item[1][0]):
+    checks = {**LEAVES, **CONTROL_LEAVES}
+    if len(checks) != len(LEAVES) + len(CONTROL_LEAVES):
+        raise ValueError('Comparison control also contributes to CODE')
+    for symbol, (offset, size) in sorted(checks.items(), key=lambda item: item[1][0]):
         filename = OBJECT_NAMES.get(symbol, symbol[:-1])+'.obj'
         blob = read_blob(filename)
         code_bindings = {}
@@ -6097,6 +6100,8 @@ if __name__ == '__main__':
             raise ValueError(code_mismatch(symbol, code, exe[offset:offset+size], offset-0x25600))
         verify_leaf_relocations(code, bindings, pointers, offset-0x25600,
                                 code_bindings=code_bindings)
+        if symbol in CONTROL_LEAVES:
+            continue
         sites = set(range(offset, offset+size))
         if covered & sites:
             raise ValueError('Overlapping coverage spans')

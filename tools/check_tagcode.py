@@ -364,8 +364,9 @@ def check_bundled(executable, build):
                                        functions=FUNCTION_ADDRESSES)
         assert part == code[dest:dest + count]
         verify_leaf_relocations(part, refs, fields, ENTRY + dest)
-    assert (len(picked), len(picked.intersection(data)), len(picked.intersection(calls))) == (660, 28, 0)
-    print('PASS: complete board update and 101 placements')
+    assert (len(picked), len(picked.intersection(data)), len(picked.intersection(calls))) == (3577, 253, 21)
+    assert set(range(SIZE)) - picked == {0xd18, 0xd19}
+    print('PASS: two board update spans and the independent C negation')
 
 
 if __name__ == '__main__':

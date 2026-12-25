@@ -131,10 +131,16 @@ def bind_section(blob,symbol,address=None,code_bindings=None):
 
 
 def verified_context_tables(blob,rows):
-    by_symbol={row['symbol']:row for row in rows}
-    if len(rows)!=len(SECTIONS) or set(by_symbol)!={r[0] for r in SECTIONS}:
+    # verify_context still checks all 67 sections. Only the negation
+    # contributes to the linked image after consolidation into tagcode.
+    from board_update_layout import ENTRY, RETAIN
+    sections = [s for s in SECTIONS if s[0] in RETAIN]
+    by_symbol = {row['symbol']: row for row in rows}
+    if (len(rows) != len(RETAIN) or by_symbol.keys() != RETAIN.keys()
+            or {name: (address - ENTRY, end - begin)
+                for name, begin, end, address in sections} != RETAIN):
         raise ValueError('Late motion attribution ownership differs')
-    for symbol,begin,end,address in SECTIONS:
+    for symbol, begin, end, address in sections:
         code,refs=bind_section(blob,symbol,address,{})
         row=by_symbol[symbol]
         if (int(row['raw_offset'],16)!=address+0x25600 or row['bytes']!=end-begin

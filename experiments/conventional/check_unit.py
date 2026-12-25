@@ -115,16 +115,17 @@ def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None)
         require(all(publics[name] == base + point['offset'] for name, point in zip(names, layout['publics'])),
                 f'{unit} moved public')
         limit = base + len(code)
-        if unit == 'vesainit':
+        if unit in ('vesainit', 'clpoly'):
             # The separate compiler output has a private six-byte restore. In
             # the renderer WCC386 branches to the same bytes in ceilspritescan.
             limit -= 1
             site = limit - 4
             owner = publics['ceilspritescan_'] + 214
-            require(len(code) == 1073 and body[site - 1] == 0xe9
-                    and exits.get(site) == ('initialize_vesa_mode_', 'ceilspritescan_', 214)
+            size = 1073 if unit == 'vesainit' else 3464
+            require(len(code) == size and body[site - 1] == 0xe9
+                    and exits.get(site) == (names[0], 'ceilspritescan_', 214)
                     and limit + int.from_bytes(body[site:limit], 'little', signed=True) == owner
-                    and code[-6:] == body[owner:owner+6], 'VESA shared return')
+                    and code[-6:] == body[owner:owner+6], f'{unit} shared return')
             remaining.remove(site)
             code = code[:-6]
         extra = {s for s in remaining if base <= s < limit}

@@ -50,6 +50,7 @@
 #include "rotpoint.c"
 #include "text16.c"
 #include "setbrigh.c"
+#include "clpoly.c"
 #include "fillpoly.c"
 #undef min
 #undef max

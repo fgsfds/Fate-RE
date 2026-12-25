@@ -12,3 +12,16 @@ def gaps(spans, size, owner):
         cursor = start + count
     if cursor < size:
         yield cursor, size - cursor
+
+
+def comparison_slices(leaves, layout, prefix, expected):
+    """Separate old compiler controls while retaining every named C instruction span."""
+    base = layout.ENTRY + 0x25600
+    previous = {name: (address, size) for name, (address, size) in leaves.items()
+                if name.startswith(prefix) and base <= address < base + layout.LENGTH}
+    if (len(previous), sum(n for _, n in previous.values())) != expected:
+        raise ValueError(f'{layout.OWNER} split control inventory')
+    for name, (offset, size) in layout.RETAIN.items():
+        if previous.pop(name, None) != (base + offset, size):
+            raise ValueError(f'{layout.OWNER} retained C span {name}')
+    return previous

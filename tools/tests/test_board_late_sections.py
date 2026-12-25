@@ -106,8 +106,11 @@ class LateMotionSections(unittest.TestCase):
                 code,refs=motion.bind_section(blob,symbol,address,{})
                 rows.append(dict(symbol=symbol,bytes=b-a,raw_offset=hex(address+0x25600),
                                  sha256=sha256(code).hexdigest(),le_pointers=len(refs)))
-            self.assertEqual(motion.verified_context_tables(blob,rows),())
-            for bad in (rows[:-1],rows+[rows[0]],rows[1:]+[dict(rows[0],le_pointers=100)]):
+            selected, = (row for row in rows if row['symbol'] == 'board_late_d18_')
+            self.assertEqual(motion.verified_context_tables(blob, [selected]), ())
+            for bad in ([], rows, [rows[0]], [selected, selected],
+                        [dict(selected, le_pointers=100)], [dict(selected, bytes=3)],
+                        [dict(selected, raw_offset='0x0')], [dict(selected, sha256='0'*64)]):
                 with self.assertRaises(ValueError):motion.verified_context_tables(blob,bad)
 
     def test_wrong_placement_code_metadata_and_split_call_rejected(self):

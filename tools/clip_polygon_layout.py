@@ -1,5 +1,4 @@
-"""Use the complete polygon clipper between the earlier compiled sections."""
-from functools import lru_cache
+"""Use the full polygon clipper around the four compiled stitching paths."""
 
 from placement_gaps import gaps
 
@@ -17,17 +16,18 @@ RECORDS = {
 }
 
 
-@lru_cache(maxsize=1)
+# Each edge has the same sequence of C sign tests and negations. Keep
+# their complete instruction spans, including their adjacent C arithmetic.
+# All other instructions through ADD ESP come from the ordinary build.
+STITCH = ((0, 6), (8, 2), (35, 2), (51, 21), (74, 2), (110, 2),
+          (112, 42), (156, 2), (188, 2), (225, 2), (262, 2))
+RETAIN = {f'clippoly_stitch_{ENTRY+edge+pos:x}_': (edge+pos, size)
+          for edge in (0x252, 0x593, 0x8e0, 0xc23) for pos, size in STITCH}
+
+
 def placements():
-    from verify_c_leaf import LEAVES
-    base = ENTRY + 0x25600
-    prior = [(raw - base, length) for name, (raw, length) in LEAVES.items()
-             if name.startswith('clippoly_') and base <= raw < base + LENGTH]
-    if len(prior) != 258 or sum(n for _, n in prior) != 2825:
-        raise ValueError('Unexpected polygon clipping placements')
-    parts = [(f'clip_edge_{start:04x}_', OWNER, start, start, count)
-             for start, count in gaps(prior, JUMP, 'polygon clipper')]
-    # Keep the normal compiler-generated ADD ESP. Use just the symbolic
-    # jump into the ceiling sprite routine from the second complete build.
+    parts = [(f'clip_polygon_body_{start:04x}_', OWNER, start, start, count)
+             for start, count in gaps(RETAIN.values(), JUMP, 'polygon clipper')]
+    # Only the symbolic jump to ceilspritescan needs the shared-return build.
     parts.append(('clip_polygon_restore_', 'clreturn', JUMP, JUMP, LENGTH - JUMP))
     return tuple(parts)

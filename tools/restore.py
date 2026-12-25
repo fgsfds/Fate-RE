@@ -320,12 +320,16 @@ def verify_objects(reference, build, names):
     from le_fixups import read_le_fixups
     from leaf_batch import production_binder
     from verify_c_leaf import verify_leaf_relocations, DATA_OFFSETS, CODE_OFFSETS, FUNCTION_ADDRESSES
-    from verify_c_suite import verify_compiler_groups
+    from verify_c_suite import CONTROL_LEAVES, OBJECT_NAMES, verify_compiler_groups
     exe = verified_reference(reference)
     pointers = read_le_fixups(exe)['pointers']
     assert_fresh(build, names)
     verify_compiler_groups(exe, build, names)
-    entries = registrations()
+    # Focused checks also accept earlier controls. Keep them out of the
+    # placement registry, where overlapping ranges are an error.
+    entries = registrations().copy()
+    for symbol, (offset, size) in CONTROL_LEAVES.items():
+        entries[symbol] = dict(object=OBJECT_NAMES[symbol], raw_offset=offset, bytes=size)
     rows = []
     groups = switch_groups()
     from verify_c_suite import CODE_TABLES, verify_code_table

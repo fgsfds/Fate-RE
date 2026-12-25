@@ -21914,6 +21914,17 @@ LEAF_CODE_SLICES['input_cursor_mouse_delta_zero_'] = (
     'collect_input_actions_context_', 0x8fe, 0x900, 3195)
 
 
+# The isolated phases still undergo byte and LE checks. Only the new
+# complete contexts and their retained compiler instructions feed the link.
+from placement_gaps import comparison_slices
+CONTROL_LEAVES = {
+    **comparison_slices(LEAVES, _tagcode, 'board_', (258, 2919)),
+    **comparison_slices(LEAVES, _clip_poly, 'clippoly_', (258, 2825)),
+}
+for _symbol in CONTROL_LEAVES:
+    del LEAVES[_symbol]
+
+
 for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest

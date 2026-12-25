@@ -15,6 +15,9 @@ file align.obj
 file wallproj.obj
 file grouscan.obj
 file pallook.obj
+file rot100.obj
+file clipfour.obj
+file map100.obj
 file raster.obj
 library render.lib
 alias _open=open_
@@ -58,3 +61,10 @@ alias _raster_group_palettes=_palookupoffse
 alias _raster_group_texture_offsets=_bufplce
 alias _raster_group_increments=_vince
 alias _raster_group_positions=_vplce
+alias _globalpalwritten=_current_palookup
+alias _globalxshift=_tile_x_shift
+alias _globalyshift=_tile_y_shift
+alias setactivepage_=select_vesa_draw_page_
+alias _permanentupdate=_draw_single_page_sprite
+alias _origbuffermode=_skip_bank_switch
+alias _buffermode=_use_software_framebuffer

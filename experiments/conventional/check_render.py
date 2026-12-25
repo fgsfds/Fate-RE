@@ -55,13 +55,14 @@ PARTS = {
     'rotpoint': (0x5437c, 146, 2, ('rotatepoint_',)),
     'wat100a/ega100': (0x55e2c, 690, 3, ('draw_ega_text_',)),
     'setbrigh': (0x59bee, 318, 12, ('setbrightness_',)),
+    'clpoly': (0x5b230, 3463, 196, ('clippoly_',)),
     'fillpoly': (0x5bfb7, 2026, 79, ('fillpolygon_',)),
     'cmpmir': (0x5d91e, 1192, 56, ('completemirror_',)),
 }
-RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 51812, 3071, 280, 47, 35,
-               '1d11e7f8347f57d275425d338ed70a7c87c2b1a9aa19219b286aab4601f45b9d',
-               '482b68dc6fefe458fe76b9dc98a087c217447977c9353ee7284eaed16e8fe924')
-IMAGE = 'c1944ac97d6e36d5e3dd8af270d346d4a0526e0c28f9583329ab9d33228357a5'
+RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 55275, 3267, 280, 48, 36,
+               'dd4bbf20b4dd7b683e15fe26ff6279a1d4c9ba33a040cfaddcbf1d7e78344944',
+               'f947fb3de71f78b874efdfe264bd061423726e94b5b8e31769299faf94c136a4')
+IMAGE = 'ea747f22d24e7f9911c9ffbe4bc2957bf29609b2b55c3abfe2b92b778ac5d855'
 RUNTIME = tuple("""
 open printf cstrt386 set386 segread intx386 int386 exit fmemcpy strncpy strncmp
 div nmalloc nfree strcpy write close isatt seterrno dosret umaskval iomode iob
@@ -82,17 +83,24 @@ GEOMETRY = {k: v for k, v in BLOCK.items() if k != 'cmpmir'}
 GEOMETRY['pallook'] = SLOPES.units['pallook']
 
 
+DRAWING = {
+    'rot100': (8116, 2, 293, 67, 0x57181),
+    'clipfour': (639, 1, 30, 0, 0x59135),
+    'map100': (5380, 1, 289, 12, 0x59d2c),
+}
+
+
 def aliases(stage):
     # WLINK's map must independently confirm every spelling and provider.
     pairs = {}
     for line in (stage / 'render.rsp').read_text('ascii').splitlines():
         if line.startswith('alias '):
             source, target = line[6:].split('=')
-            names = FUNCTION_ADDRESSES if source in ('_open', 'print_runtime_message_') else DATA_OFFSETS
+            names = FUNCTION_ADDRESSES if source in FUNCTION_ADDRESSES else DATA_OFFSETS
             require(source != target and source not in pairs and names[source] == names[target],
                     f'Unmatched demo aliases {source}, {target}')
             pairs[source] = target
-    require(len(pairs) == 41 and pairs.get('_open') == 'open_', 'Renderer aliases changed')
+    require(len(pairs) == 48 and pairs.get('_open') == 'open_', 'Renderer aliases changed')
     return pairs
 
 
@@ -160,8 +168,8 @@ def check_renderer(rekit, obj, original, controls, linked):
             'Renderer CODE or ordered FIXUPP records changed')
     jumps, exits = split_exits(layout, RENDER)
     tails = layout['shared_return_candidates']
-    require(tails['decoded_publics'] == 44 and not tails['incomplete_publics']
-            and len(tails['jumps']) == 36, 'Incomplete shared-return scan')
+    require(tails['decoded_publics'] == 45 and not tails['incomplete_publics']
+            and len(tails['jumps']) == 37, 'Incomplete shared-return scan')
     targets = {j['next_site'] - 4: demo_address(j['target']) for j in jumps
                if j['immediate_width'] == 4 and j['next_site'] - 4 in exits}
     require(targets.keys() == exits.keys(), 'Missing inter-object jump')
@@ -183,15 +191,16 @@ def verify(stage, rekit, reference, controls):
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == IMAGE and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (10832, 2, 21, 4103, 4102, 1), 'Unexpected native LE')
+             le['cross_page_sites']) == (10832, 2, 25, 4911, 4910, 1), 'Unexpected native LE')
     original = reference.read_bytes()
     require(sha256(original).hexdigest() == DEMO and image.read_bytes()[:10832] == original[:10832],
             'Unexpected reference or DOS prefix')
     trial = Archive('render', LIBRARY, RUNTIME, {'rndhost.obj': (32, 0x10010), 'returns.obj': (14, 0x10030)},
-                    (19, 114, 380), experimental=('render', 'grouscan', 'raster'),
-                    control_paths={'align': 'slopes.obj'},
-                    direct={**SERVICES, 'render': (RENDER.size, 44, RENDER.absolute, RENDER.relative, None),
-                            **GEOMETRY, **RASTER}, aliases=aliases(stage))
+                    (22, 119, 409), experimental=('render', 'grouscan', 'raster'),
+                    control_paths={'align': 'slopes.obj', 'rot100': 'wat100a/rot100.obj',
+                                   'clipfour': 'clippoly.obj', 'map100': 'wat100a/map100.obj'},
+                    direct={**SERVICES, 'render': (RENDER.size, 45, RENDER.absolute, RENDER.relative, None),
+                            **GEOMETRY, **DRAWING, **RASTER}, aliases=aliases(stage))
     scopes = batch_scopes(rekit, stage / 'render.lib', LIBRARY, controls, direct=trial.direct,
                           experimental=trial.experimental, control_paths=trial.control_paths)
     bound, original_bindings = {}, {}
@@ -230,14 +239,25 @@ def verify(stage, rekit, reference, controls):
                 f'Geometry gap before {name}')
         cursor += size
     require(cursor - mirror == 9703, 'Geometry length')
+    for name, (size, *_) in DRAWING.items():
+        require(positions[name] == cursor, f'Drawing gap before {name}')
+        cursor += size
+    require(positions['clipfour'] - positions['rot100'] == 0x59135 - 0x57181, 'Rotation clipper offset')
     require(positions['raster'] == (cursor + 15) & ~15, 'Raster padding')
+    # Both sector and floor-sprite passes call the same clipper and filler.
+    for symbol in ('clippoly_', 'fillpolygon_'):
+        offset, = (s['offset'] for s in scopes['render']['symbols'] if s['name'] == symbol)
+        target = positions['render'] - 0x10000 + offset
+        calls = [b['offset'] for b in bound['map100'] if b['target'].get('external') == symbol]
+        require(calls == [target, target], f'Wrong overhead map target {symbol}')
     check_raster(scopes['raster'], positions, bound, False)
-    original_units = replace(trial, direct={**SERVICES, **GEOMETRY, **RASTER})
+    original_units = replace(trial, direct={**SERVICES, **GEOMETRY, **DRAWING, **RASTER})
     original_positions = check_units(original_units, rekit, stage, reference, demo=True, check_bindings=collect)
     check_raster(scopes['raster'], original_positions, original_bindings, True)
     renderer = check_renderer(rekit, stage / 'render.obj', original, controls, bound['render'])
     return dict(sha256=IMAGE, records=le['records'], sites=le['unique_sites'],
-                prefix=le['header_offset'], renderer=renderer, geometry=cursor - mirror, raster=RASTER['raster'][0])
+                prefix=le['header_offset'], renderer=renderer, geometry=positions['rot100'] - mirror,
+                drawing=cursor - positions['rot100'], raster=RASTER['raster'][0])
 
 
 if __name__ == '__main__':
@@ -254,7 +274,7 @@ if __name__ == '__main__':
     if args.repeat:
         require(args.stage.resolve() != args.repeat.resolve(), 'Need separate stages')
         require(verify(args.repeat, *checks) == result, 'Renderer link changed')
-        for unit in (*LIBRARY, *SERVICES, *GEOMETRY, *RASTER, 'rndhost', 'returns', 'render'):
+        for unit in (*LIBRARY, *SERVICES, *GEOMETRY, *DRAWING, *RASTER, 'rndhost', 'returns', 'render'):
             filename = unit + '.obj'
             require((args.stage / filename).read_bytes() == (args.repeat / filename).read_bytes(),
                     f'{filename} changed')

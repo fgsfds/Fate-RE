@@ -448,6 +448,10 @@ if ($Target -eq 'render') {
     Copy-PinnedInput $Tasm 'binw/tasm.exe' '80534cd6a1e2c2b4376ae3f21954c6dbfa77a6998d5e0bf8b8bee6153f3174ea'
     $sources = @{
         'src/engine/raster.asm' = 'raster.asm'
+        'src/engine/drawmapview.c' = 'map100.c'
+        'src/engine/rotated_sprite.c' = 'rot100.c'
+        'src/engine/clippoly4.c' = 'clipfour.c'
+        'src/engine/clip_automap_polygon.c' = 'clpoly.c'
         'src/fate/reset_vesa_state.c' = 'vesares.c'
         'src/fate/exit_callbacks.c' = 'exitcb.c'
         'src/fate/register_exit_callback.c' = 'exitreg.c'
@@ -598,7 +602,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'render') {
-        foreach ($object in 'rndhost', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
+        foreach ($object in 'rndhost', 'rot100', 'clipfour', 'map100', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'collide') {
@@ -754,7 +758,7 @@ $required = switch ($Target) {
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
-    'render' { 'render.exe', 'render.map', 'render.lib', 'raster.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
+    'render' { 'render.exe', 'render.map', 'render.lib', 'raster.obj', 'rot100.obj', 'clipfour.obj', 'map100.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
                'exitcb.obj', 'exitreg.obj', 'dpmirm.obj', 'dpmifar.obj',
                'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',
                'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }

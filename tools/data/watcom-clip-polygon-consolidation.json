@@ -1,0 +1,721 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "2508f5764977796b9f537ad9e715b4e2aeb851b817d9fdc0b3c1eaf61740b5b2",
+  "object": "clpoly.obj",
+  "ordinary_object_sha256": "e205ce428ae83c7743ee90da17501a0ec94d11f807daac2c1bbfd16bb8857a7a",
+  "marker_object_sha256": "ff28cc24ff942bd20a2f8e9791a08f1bb54b272d371e32036bf9aea636fd69a4",
+  "baseline_report_sha256": "47d9ad1f66f967db6f89f5bb425d17f3f1ab118d196821511824f5b3d343ee6b",
+  "updated_report_sha256": "ba68ec2896f0ef35fb0cd3b29c5ed47cf01a9d3b6777e8a713b552b3c22273d8",
+  "transfers": [
+    {
+      "symbol": "clip_polygon_body_0000_",
+      "raw_offset": 526384,
+      "bytes": 594,
+      "compiler_bytes": 586,
+      "inline_bytes": 8,
+      "inline_offsets": [
+        [
+          268,
+          272
+        ],
+        [
+          331,
+          335
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0000_",
+        "clip_edge_0060_",
+        "clip_edge_00a6_",
+        "clip_edge_00da_",
+        "clip_edge_010c_",
+        "clip_edge_013b_",
+        "clip_edge_014b_",
+        "clip_edge_0167_",
+        "clip_edge_0199_",
+        "clip_edge_019d_",
+        "clip_edge_01b0_",
+        "clip_edge_01c3_",
+        "clip_edge_01d8_",
+        "clip_edge_01e2_",
+        "clip_edge_01e5_",
+        "clip_edge_01eb_",
+        "clip_edge_01f6_",
+        "clip_edge_01fa_",
+        "clip_edge_0204_",
+        "clip_edge_020b_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0258_",
+      "raw_offset": 526984,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0258_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_025c_",
+      "raw_offset": 526988,
+      "bytes": 25,
+      "compiler_bytes": 21,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          21,
+          25
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0271_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0277_",
+      "raw_offset": 527015,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "clip_polygon_body_029a_",
+      "raw_offset": 527050,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_029a_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_029e_",
+      "raw_offset": 527054,
+      "bytes": 34,
+      "compiler_bytes": 30,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          30,
+          34
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_02b4_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_02ec_",
+      "raw_offset": 527132,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_02ec_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_02f0_",
+      "raw_offset": 527136,
+      "bytes": 30,
+      "compiler_bytes": 26,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          26,
+          30
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_030a_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0310_",
+      "raw_offset": 527168,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_032b_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0335_",
+      "raw_offset": 527205,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0354_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_035a_",
+      "raw_offset": 527242,
+      "bytes": 569,
+      "compiler_bytes": 561,
+      "inline_bytes": 8,
+      "inline_offsets": [
+        [
+          246,
+          250
+        ],
+        [
+          309,
+          313
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0360_",
+        "clip_edge_0397_",
+        "clip_edge_03a2_",
+        "clip_edge_03ea_",
+        "clip_edge_041e_",
+        "clip_edge_0450_",
+        "clip_edge_047f_",
+        "clip_edge_048f_",
+        "clip_edge_04ab_",
+        "clip_edge_04dd_",
+        "clip_edge_04e1_",
+        "clip_edge_04f4_",
+        "clip_edge_0507_",
+        "clip_edge_051c_",
+        "clip_edge_0526_",
+        "clip_edge_0529_",
+        "clip_edge_052f_",
+        "clip_edge_053a_",
+        "clip_edge_0545_",
+        "clip_edge_054c_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0599_",
+      "raw_offset": 527817,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0599_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_059d_",
+      "raw_offset": 527821,
+      "bytes": 25,
+      "compiler_bytes": 21,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          21,
+          25
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_05b2_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_05b8_",
+      "raw_offset": 527848,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "clip_polygon_body_05db_",
+      "raw_offset": 527883,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_05db_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_05df_",
+      "raw_offset": 527887,
+      "bytes": 34,
+      "compiler_bytes": 30,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          30,
+          34
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_05f5_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_062d_",
+      "raw_offset": 527965,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_062d_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0631_",
+      "raw_offset": 527969,
+      "bytes": 30,
+      "compiler_bytes": 26,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          26,
+          30
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_064b_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0651_",
+      "raw_offset": 528001,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_066c_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0676_",
+      "raw_offset": 528038,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0695_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_069b_",
+      "raw_offset": 528075,
+      "bytes": 581,
+      "compiler_bytes": 573,
+      "inline_bytes": 8,
+      "inline_offsets": [
+        [
+          258,
+          262
+        ],
+        [
+          321,
+          325
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_06a1_",
+        "clip_edge_06d8_",
+        "clip_edge_06df_",
+        "clip_edge_0737_",
+        "clip_edge_076b_",
+        "clip_edge_079d_",
+        "clip_edge_07cc_",
+        "clip_edge_07dc_",
+        "clip_edge_07f8_",
+        "clip_edge_082a_",
+        "clip_edge_082e_",
+        "clip_edge_0841_",
+        "clip_edge_0854_",
+        "clip_edge_0869_",
+        "clip_edge_0873_",
+        "clip_edge_0876_",
+        "clip_edge_087c_",
+        "clip_edge_0887_",
+        "clip_edge_0899_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_08e6_",
+      "raw_offset": 528662,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_08e6_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_08ea_",
+      "raw_offset": 528666,
+      "bytes": 25,
+      "compiler_bytes": 21,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          21,
+          25
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_08ff_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0905_",
+      "raw_offset": 528693,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "clip_polygon_body_0928_",
+      "raw_offset": 528728,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0928_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_092c_",
+      "raw_offset": 528732,
+      "bytes": 34,
+      "compiler_bytes": 30,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          30,
+          34
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0942_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_097a_",
+      "raw_offset": 528810,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_097a_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_097e_",
+      "raw_offset": 528814,
+      "bytes": 30,
+      "compiler_bytes": 26,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          26,
+          30
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0998_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_099e_",
+      "raw_offset": 528846,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_09b9_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_09c3_",
+      "raw_offset": 528883,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_09e2_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_09e8_",
+      "raw_offset": 528920,
+      "bytes": 571,
+      "compiler_bytes": 563,
+      "inline_bytes": 8,
+      "inline_offsets": [
+        [
+          248,
+          252
+        ],
+        [
+          311,
+          315
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_09ee_",
+        "clip_edge_0a25_",
+        "clip_edge_0a2c_",
+        "clip_edge_0a7a_",
+        "clip_edge_0aae_",
+        "clip_edge_0b0f_",
+        "clip_edge_0b17_",
+        "clip_edge_0b3b_",
+        "clip_edge_0b6d_",
+        "clip_edge_0b71_",
+        "clip_edge_0b84_",
+        "clip_edge_0b97_",
+        "clip_edge_0bac_",
+        "clip_edge_0bb6_",
+        "clip_edge_0bb9_",
+        "clip_edge_0bbf_",
+        "clip_edge_0bca_",
+        "clip_edge_0bdc_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0c29_",
+      "raw_offset": 529497,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0c29_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0c2d_",
+      "raw_offset": 529501,
+      "bytes": 25,
+      "compiler_bytes": 21,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          21,
+          25
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0c42_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0c48_",
+      "raw_offset": 529528,
+      "bytes": 14,
+      "compiler_bytes": 14,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "clip_polygon_body_0c6b_",
+      "raw_offset": 529563,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0c6b_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0c6f_",
+      "raw_offset": 529567,
+      "bytes": 34,
+      "compiler_bytes": 30,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          30,
+          34
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0c85_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0cbd_",
+      "raw_offset": 529645,
+      "bytes": 2,
+      "compiler_bytes": 0,
+      "inline_bytes": 2,
+      "inline_offsets": [
+        [
+          0,
+          2
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0cbd_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0cc1_",
+      "raw_offset": 529649,
+      "bytes": 30,
+      "compiler_bytes": 26,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          26,
+          30
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0cdb_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0ce1_",
+      "raw_offset": 529681,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0cfc_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0d06_",
+      "raw_offset": 529718,
+      "bytes": 35,
+      "compiler_bytes": 31,
+      "inline_bytes": 4,
+      "inline_offsets": [
+        [
+          31,
+          35
+        ]
+      ],
+      "absorbs": [
+        "clip_edge_0d25_"
+      ]
+    },
+    {
+      "symbol": "clip_polygon_body_0d2b_",
+      "raw_offset": 529755,
+      "bytes": 87,
+      "compiler_bytes": 87,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "absorbs": [
+        "clip_edge_0d31_",
+        "clip_edge_0d68_",
+        "clip_edge_0d6f_"
+      ]
+    }
+  ]
+}

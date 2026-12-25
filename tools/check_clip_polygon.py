@@ -231,7 +231,9 @@ def main(exe, build):
             part, fields = bind(symbol, leaf.DATA_OFFSETS, ENTRY+start)
             assert part == raw[source:source+length]
             leaf.verify_leaf_relocations(part, fields, pointers, ENTRY+start)
-    assert len(layout.placements()) == 113 and len(offsets) == 638
+    kept = {i for start, size in layout.RETAIN.values() for i in range(start, start + size)}
+    assert len(layout.placements()) == 42 and len(offsets) == 3123 and len(kept) == 340
+    assert set(range(SIZE)) - offsets == kept
     complete, isolated, tally = exercise(memory, bodies)
     print(f'PASS polygon clipper: {dict(tally)}, {complete} instructions in complete calls, '
           f'{isolated} additional negations in stitching tests, {len(offsets)} placed bytes')

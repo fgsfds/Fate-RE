@@ -316,6 +316,14 @@ tails and returns. Prove owner-frame handoffs, incoming edges, access order,
 branches and each placement. Keep retained ASM at original addresses.
 See [guard techniques](WATCOM-IDIOMS.md#partial-placements-and-context-guards).
 
+When a complete function matches, compare its compiler and inline offsets
+against the previous placements. Keep any earlier compiler-generated
+instructions that the whole build emits as inline assembly. The [board
+and polygon examples](../tools/tests/test_placement_controls.py) check
+that the ranges cover the function exactly once. `CONTROL_LEAVES` keeps
+displaced fragments under the same byte and relocation checks without
+adding them to the image or the coverage totals.
+
 After registration/inventory/coverage changes, compile current objects, then
 refresh before the production gate; await each successful result:
 
