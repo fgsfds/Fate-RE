@@ -34,6 +34,7 @@ fate/seqctx.h
 fate/routes.h
 fate/sndslot.h
 fate/svfields.h
+fate/svtext.h
 fate/terminal.h
 fate/vesa.h
 fate/vgapal.h

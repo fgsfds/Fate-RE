@@ -252,7 +252,8 @@ class CoverageRendering(unittest.TestCase):
         for name, values in (
                 ('matching-routines', dict(routines=1234, unique_code_bytes=100000)),
                 ('matching-assembly', dict(unique_code_bytes=314639)),
-                ('matching-initialized', dict(initialized_data_bytes=2345)),
+                ('matching-initialized', dict(initialized_data_bytes=2345, spans=[
+                    dict(object='strings.obj', bytes=2000), dict(binary='startup.bin', bytes=345)])),
                 ('matching-graphics-font-dependency', dict(dependency_data_bytes=6789))):
             self.write(name, **values)
 
@@ -282,6 +283,7 @@ class CoverageRendering(unittest.TestCase):
         text = coverage_text(self.directory, libraries=[])
         for expected in ('1,234 routines', '100,000 bytes', '24.12%', '314,639 bytes',
                          '75.883%', '2,345 stored bytes', '6,789 stored bytes',
+                         'C objects supply 2,000 bytes', 'assembled blocks supply 345 bytes',
                          'mixed C/inline-assembly'):
             self.assertIn(expected, text)
         self.assertTrue(text.startswith(START))
@@ -289,6 +291,13 @@ class CoverageRendering(unittest.TestCase):
         split = coverage_text(self.directory, libraries=[('Runtime', 1000)])
         self.assertIn('313,639 bytes', split)
         self.assertIn('1,000 bytes (0.241% of CODE)', split)
+
+    def test_source_data_has_one_owner_and_reconciles(self):
+        for span in (dict(bytes=4), dict(binary='a.bin', object='b.obj', bytes=4),
+                     dict(object='b.obj', bytes=3)):
+            with self.subTest(span=span), self.assertRaisesRegex(ValueError, 'DATA'):
+                self.write('matching-initialized', initialized_data_bytes=4, spans=[span])
+                coverage_text(self.directory, libraries=[])
 
     def test_wrong_target_in_any_inventory_is_rejected(self):
         for path in sorted(self.directory.glob('*.json')):

@@ -42,11 +42,23 @@ def verify_navigation(exe, blob):
     return verify_scalars(exe, blob, 0xa031c, 0x4d1c, 56008, [('_board_path_data', 0)])
 
 
+SLOT_PUBLICS = [
+    ('_load_slot_format', 0), ('_load_basename', 7), ('_load_mode', 16),
+    ('_save_loaded_message', 19), ('_save_slot_format', 32),
+    ('_save_basename', 39), ('_save_mode', 48), ('_save_saved_message', 51),
+]
+
+
+def verify_slot_strings(exe, blob):
+    return verify_scalars(exe, blob, 0x9bbdc, 0x5dc, 63, SLOT_PUBLICS)
+
+
 # Only single-segment DATA objects with no external bindings qualify here.
 # Use the same bounds, public layouts and LE checks for both validation modes.
 SCALAR_OBJECTS = {
     'animdefs': verify, 'mousedef': verify_mouse,
     'navdata': verify_navigation, 'framedat': verify_frames,
+    'svtext': verify_slot_strings,
 }
 
 

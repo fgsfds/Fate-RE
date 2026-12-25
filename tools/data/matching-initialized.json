@@ -259,11 +259,13 @@
     },
     {
       "kind": "save game file and status strings",
-      "binary": "save_game_strings.bin",
+      "object": "svtext.obj",
+      "object_sha256": "268eff2fc2d24e02227c4cc9ebf2039809e3de81130e60d8bc59f0094f58d44b",
       "bytes": 63,
-      "payload_sha256": "34c5922d01ae9274c6f5f2c358c5e23356fb7e606514d84bc0d05b2571ffccca",
       "raw_offset": "0x9bbdc",
-      "ds_offset": "0x5dc"
+      "ds_offset": "0x5dc",
+      "payload_sha256": "34c5922d01ae9274c6f5f2c358c5e23356fb7e606514d84bc0d05b2571ffccca",
+      "object_content_sha256": "5c503938e0282eeadc369304826846ca5a1a4bcda8c858660c607042cb26889a"
     },
     {
       "kind": "save slot menu strings",

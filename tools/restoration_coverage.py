@@ -498,6 +498,16 @@ def coverage_text(directory=ROOT / 'tools/data', *, libraries=None):
     if total != 414639:
         raise ValueError('CODE coverage total differs')
     data, fonts = read('matching-initialized'), read('matching-graphics-font-dependency')
+    c_data = asm_data = 0
+    for span in data['spans']:
+        if ('object' in span) == ('binary' in span):
+            raise ValueError('Expected one source for each initialized DATA span')
+        if 'object' in span:
+            c_data += span['bytes']
+        else:
+            asm_data += span['bytes']
+    if c_data + asm_data != data['initialized_data_bytes']:
+        raise ValueError('Initialized DATA coverage total differs')
     if libraries is None:
         libraries, _ = default_library_counts(directory)
     counts = assembly_bytes(asm['unique_code_bytes'], 0, sum(n for _, n in libraries))
@@ -513,7 +523,8 @@ def coverage_text(directory=ROOT / 'tools/data', *, libraries=None):
         f'- [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply',
         f'  {counts["precompiled"]:,} bytes ({100*counts["precompiled"]/total:.3f}% of CODE) in place of those fallbacks.',
         '- [Source DATA inventory](../tools/data/matching-initialized.json) covers',
-        f'  {data["initialized_data_bytes"]:,} stored bytes.',
+        f'  {data["initialized_data_bytes"]:,} stored bytes. C objects supply {c_data:,} bytes',
+        f'  and assembled blocks supply {asm_data:,} bytes.',
         '- [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies',
         f'  {fonts["dependency_data_bytes"]:,} stored bytes from the pinned `GRAPH.LIB`.',
         END))

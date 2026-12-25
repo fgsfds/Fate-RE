@@ -309,7 +309,7 @@ engine/spritelists sprlists
 engine/initspritelists initspr
 engine/loadtables loadtabl
 engine/ksqrt ksqrt
-engine/nsqrt nsqrt
+engine/krecip krecip
 engine/sectorofwall sectwall
 engine/rebuild_view_angle_table viewang
 engine/setview setview
@@ -519,6 +519,7 @@ fate/ripple_flow_context ripflow
 
 fate/save_game loadslot /4r /s /or /bt=dos /dLOAD_GAME
 fate/save_game saveslot
+fate/save_game_strings svtext
 
 # Regression controls for the former split save and load routines.
 fate/save_read_fields svread

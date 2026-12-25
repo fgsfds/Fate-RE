@@ -254,6 +254,22 @@ In `nextpage`, four `chainblit`, three `limitrate` and one `redblueblit`
 expansions cover 362 bytes. Lines 3909 and 4045 select mutually exclusive
 stereo paths. The earlier object contains one red and blue copy.
 
+The Build source in Deer-RE at `0d0c5f4e61ce031d73afd00a73d61f07246131fc`
+(`src/build/engine.c`, lines 376, 2014 and 2779) helped identify the
+[60-byte reciprocal](../src/engine/krecip.c) at CODE + `0x4ca6e`.
+The earlier name `nsqrt` was misleading. The wrapper converts a signed
+integer to binary32, indexes the table filled by [loadtables](../src/engine/loadtables.c),
+shifts by the exponent and complements the result for negative inputs.
+All five fixups agree with Fate's scratch word and reciprocal table.
+The [test](../tools/check_krecip.py) exercises both signs in all 2,048
+bins, zero, rounding boundaries and the signed 32-bit limits.
+
+Screening the Watcom 11.0 engine and cache public ranges with relocation
+fields masked also located `insertsprite`, `deletesprite`, `initmouse`,
+`getmousevalues` and `krand`. All six ranges were already covered by Fate
+sources. The comparison supplies names and behavior evidence. Neither
+the build nor the tests consume Deer objects.
+
 Compared with `8f9995bb`, 139 arithmetic expansions and the 120 Mode X
 instructions add 952 bytes of evidence. The bundled build accounts for
 784 of these as inline assembly and 144 as standalone assembly. The

@@ -95,6 +95,7 @@ check_dos_dta_copy {exe} {build}/dosdta.obj | dosdta
 check_write_stream_descriptor {exe} {build}/dwrite.obj | dwrite
 check_write_buffer_size {build}/wrbufsz.obj | wrbufsz
 check_initksqrt {exe} {build}/videoun.obj --initializer {build}/sqrtinit.obj | sqrtinit videoun
+check_krecip {exe} {build}/krecip.obj | krecip
 check_cansee_handoff {exe} {build} | vizporta tilecopy
 check_copytilepiece_candidate {exe} {build}/tilecopy.obj | tilecopy
 check_crt_arguments {exe} | crtparse
@@ -210,7 +211,7 @@ check_ripple_stack --exe {exe} --build {build} --output {build}/ripple-stack.jso
 
 check_ripple_control --exe {exe} --build {build} --output {build}/ripple-control.json | ripflow ripsum ripctl ripbord rippart riprad rippack ripout riploop ripbook ripidx riptest
 
-check_game_save {exe} {build} | loadslot saveslot crushers
+check_game_save {exe} {build} | loadslot saveslot crushers svtext
 check_save_field_io --exe {exe} --build {build} --output {build}/save-field-io.json | svread svwrite svbytes
 
 check_save_dynamic_io --exe {exe} --build {build} --output {build}/save-dynamic-io.json | svgeom svstep

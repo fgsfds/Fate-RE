@@ -47,7 +47,6 @@ def build(nasm, destination, incremental=False):
         units[binary] = source
     # Executable instructions stored in original DATA, excluded from CODE totals.
     units['level_modification_strings.bin'] = 'fate/level_modification_strings.asm'
-    units['save_game_strings.bin'] = 'fate/save_game_strings.asm'
     units['save_slot_menu_strings.bin'] = 'fate/save_slot_menu_strings.asm'
     units['game_timer_messages.bin'] = 'fate/game_timer_messages.asm'
     units['game_audio_strings.bin'] = 'fate/game_audio_strings.asm'

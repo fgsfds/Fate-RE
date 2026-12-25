@@ -1,27 +1,21 @@
 /* The two slot routines transfer the same fields in the same order. Compile
  * each direction separately so Watcom keeps both complete return paths. */
 #include "svfields.h"
+#include "svtext.h"
 #include "bgeom.h"
 
 typedef struct SaveStream SaveStream;
-typedef struct { char text[9]; } SlotBasename;
 typedef struct {
     SlotBasename basename;
     char gap[3];
     char suffix[8];
 } SlotFilename;
-typedef struct { char text[13]; } LoadedMessage;
-typedef struct { char text[12]; } SavedMessage;
 typedef char SaveLayout[
     sizeof(SlotFilename) == 20 && sizeof(long *) == 4 && sizeof(long) == 4 &&
     sizeof(LoadedMessage) == 13 && sizeof(SavedMessage) == 12 ? 1 : -1
 ];
 
 extern short player_count;
-extern const SlotBasename load_basename, save_basename;
-extern const char load_mode[], save_mode[], load_slot_format[], save_slot_format[];
-extern const LoadedMessage save_loaded_message;
-extern const SavedMessage save_saved_message;
 extern unsigned char message_text[255], message_length;
 extern unsigned long message_deadline;
 
@@ -120,14 +114,14 @@ int write_game_data(int slot)
     FIELD(keyboard_strafe);
     FIELD(keyboard_turn);
     FIELD(selection);
-    FIELD(input_forward);
-    FIELD(rotate_saved_local_a);
-    FIELD(input_strafe);
-    FIELD(rotate_saved_local_b);
-    FIELD(input_turn);
-    FIELD(rotate_saved_local_c);
-    FIELD(input_actions);
-    FIELD(rotate_saved_local_word);
+    FIELD(local_input.forward);
+    FIELD(previous_local_input.forward);
+    FIELD(local_input.strafe);
+    FIELD(previous_local_input.strafe);
+    FIELD(local_input.turn);
+    FIELD(previous_local_input.turn);
+    FIELD(local_input.buttons);
+    FIELD(previous_local_input.buttons);
     FIELD(second_player_selection);
     FIELD(second_player_input);
     FIELD(frame_current_input);

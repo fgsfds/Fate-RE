@@ -142,7 +142,7 @@ OBJECT_NAMES.update({symbol: 'menuhook' for symbol in DISABLED_MENU_HOOKS})
 OBJECT_NAMES.update({symbol: 'raspatch' for symbol in RASTER_SETUP})
 OBJECT_NAMES.update({'deletespritesect_': 'sprlists', 'deletespritestat_': 'sprlists'})
 OBJECT_NAMES['initspritelists_'] = 'initspr'
-OBJECT_NAMES['nsqrt_'] = 'nsqrt'
+OBJECT_NAMES['krecip_'] = 'krecip'
 SPRITE_INSERTION = ('insertsprite_', 'insertspritesect_', 'insertspritestat_')
 OBJECT_NAMES.update({symbol: 'insert' for symbol in SPRITE_INSERTION})
 SPRITE_COLUMN_SETUP = ('setupspritevline_', 'msetupspritevline_', 'tsetupspritevline_')
@@ -4113,7 +4113,7 @@ GROUPS = {
     'helppage': (344, HELP_PAGES),
     'raspatch': (504, RASTER_SETUP),
     'initspr': (213, ('initspritelists_',)),
-    'nsqrt': (60, ('nsqrt_',)),
+    'krecip': (60, ('krecip_',)),
     'insert': (337, SPRITE_INSERTION),
     'sprsetup': (138, SPRITE_COLUMN_SETUP),
     'revspan': (87, ('setup_sprite_horizontal_reverse_',)),

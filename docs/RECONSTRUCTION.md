@@ -49,12 +49,13 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes.
+  95,525 stored bytes. C objects supply 68,871 bytes
+  and assembled blocks supply 26,654 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
-C objects supply 64,840 initialized DATA bytes. The largest groups are
+The largest groups of initialized C data are
 56,008 bytes of board navigation layouts, 3,864 bytes of [terminal and inventory
 defaults](../src/fate/terminal_and_inventory_defaults.c), 2,431 bytes of
 [actor state and waypoints](../src/fate/actor_initial_state.c), 1,076 bytes of
@@ -73,6 +74,13 @@ public offsets and all 56 references into the block. The first four bytes
 hold the counter shared by animation and board saving.
 The [diagnostic check](../tools/verify_sequence_messages.py) verifies all ten
 array starts, nine compiler objects and one LE reference per message.
+
+The [complete save and load routines](../src/fate/save_game.c) share
+the packed [five-byte input](../src/fate/syncin.h) with frame processing.
+Each transfers the components separately. The two copies of the slot format
+and basename, modes and status messages occupy [63 bytes](../src/fate/save_game_strings.c).
+The [slot check](../tools/check_game_save.py) verifies all eight OMF bindings,
+237 transfers per direction, failure paths and partial transfers.
 
 The [GAMEDATA declarations](../src/fate/svfields.h) give all 465 fixed-size
 read and write operations a named buffer. Both compiler versions emitted

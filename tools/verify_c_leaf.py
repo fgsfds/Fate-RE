@@ -1027,6 +1027,7 @@ LEAVES['audio_volume_'] = (0x5a41b, 92)
 DATA_OFFSETS.update({'_audio_listener_index': 0x3cfa, '_audio_listener_angles': 0x6308c,
                      '_audio_pan_table': 0x12c40})
 FUNCTION_ADDRESSES['ksqrt_'] = 0x4ca38
+FUNCTION_ADDRESSES['krecip_'] = 0x4ca6e
 FUNCTION_ADDRESSES['wallfront_'] = 0x45313
 DATA_OFFSETS.update({
     '_bunchfirst': 0x1d7560,
@@ -4117,7 +4118,7 @@ CODE_OFFSETS.update({
     '_pair_second_palette_operand': 0x64e47,
 })
 
-DATA_OFFSETS.update({'_sqrt_float_bits': 0x286b20, '_sqrt_lookup': 0x1d3160})
+DATA_OFFSETS['_sqrt_float_bits'] = 0x286b20
 
 LEAVES.update({
     'setup_sprite_horizontal_reverse_': (0x9a8b0, 87),
@@ -4374,7 +4375,7 @@ LEAVES.update({
     'resample_scaled_swapped_stereo_to_stereo_unsigned_16_': (0x9329f, 90),
     'settransnormal_': (0x999d0, 127),
     'settransreverse_': (0x99a50, 127),
-    'nsqrt_': (0x7206e, 60),
+    'krecip_': (0x7206e, 60),
     'deletespritesect_': (0x7601d, 211),
     'deletespritestat_': (0x760f0, 211),
     'insertspritesect_': (0x75ecd, 158),
@@ -4919,13 +4920,13 @@ for _phase in COMPILER_CONTEXT_PHASES:
 LEAVES['read_game_data_'] = (0x54a6b, 5432)
 LEAVES['write_game_data_'] = (0x55fa3, 5409)
 LEAF_CONTEXT_SHA256['read_game_data_'] = (
-    '2376600f02c01a93c6c01414df1dec4f59fc5e63b4cc2c397a927586b7cdc294')
+    'f3d2aa042bacf43e06387b4c15751eea630e16894d74a37ca0e8162a6bfebb8c')
 LEAF_CONTEXT_RECORD_SHA256['read_game_data_'] = (
-    'f7f443f9fd66f736908447beb4f3e6392263c5d61fe1728971fd93cae117a8df')
+    'da6f451511186bc8439921d399ad1b2b00a1515dfd156638c02cb8525fde4d78')
 LEAF_CONTEXT_SHA256['write_game_data_'] = (
-    '17182007bd5a3698cd14016bf4458129cb930107f75a26c255cfa4ee6c7fe702')
+    'c5adba287e647c1673f8437dfe7a2175a77ada008f18167344f9d182540c5b20')
 LEAF_CONTEXT_RECORD_SHA256['write_game_data_'] = (
-    '7c2eb9a93d80c83f9ebee1f757971dc35986042f386569c57e18bfdcfbb47a1f')
+    '5629f6f7f1264652ce9533441dcec5589983a7fcf5996d875e8986b241269c0b')
 
 # The timer, audio and slideshow routines form a contiguous compiler group.
 # Shutdown falls through to the empty callback and both share the same RET.

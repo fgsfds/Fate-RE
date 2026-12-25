@@ -16,6 +16,8 @@ from check_save_field_io import loaded_data
 from check_save_players_finish import EXTENT, REGS, STACK, STOP, STREAM, guards, returned
 from check_start_hook import DS
 from le_fixups import read_le_fixups
+from verify_animation_defaults import SLOT_PUBLICS, verify_slot_strings
+from verify_shared_data import check_bindings
 
 ARGS = UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX
 MASK = 0xffffffff
@@ -29,8 +31,12 @@ def offset(name):
 def linked_image(exe, build):
     memory = bytearray(checked_image(exe, (build / 'crushers.obj').read_bytes()))
     pointers = read_le_fixups(exe)['pointers']
-    for unit, symbol, count in SLOTS:
+    strings = verify_slot_strings(exe, (build / 'svtext.obj').read_bytes())
+    ds = int(strings['ds_offset'], 16)
+    for index, (unit, symbol, count) in enumerate(SLOTS):
         blob = (build / (unit + '.obj')).read_bytes()
+        expected = [(name, 0) for name, _ in SLOT_PUBLICS[4*index:4*index+4]]
+        check_bindings(unit, blob, ds, strings['bytes'], SLOT_PUBLICS, expected)
         start, size = v.LEAVES[symbol]
         entry = v.FUNCTION_ADDRESSES[symbol]
         assert entry == start - 0x25600

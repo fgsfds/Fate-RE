@@ -41,12 +41,13 @@ def verify(exe, directory, binaries):
                      raw_offset=strings['raw_offset'], ds_offset=strings['ds_offset']))
     from verify_animation_defaults import SCALAR_OBJECTS
     for name, kind in [('animdefs', 'animation defaults'), ('mousedef', 'mouse sensitivity defaults'),
-                       ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables')]:
+                       ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables'),
+                       ('svtext', 'save game file and status strings')]:
         obj = name + '.obj'
         verified = SCALAR_OBJECTS[name](exe, (directory / obj).read_bytes())
         row = dict(kind=kind, object=obj, object_sha256=verified['object_sha256'], bytes=verified['bytes'],
                    raw_offset=verified['raw_offset'], ds_offset=verified['ds_offset'])
-        if name in ('navdata', 'framedat'):
+        if name in ('navdata', 'framedat', 'svtext'):
             row['payload_sha256'] = verified['payload_sha256']
         rows.append(row)
     from verify_sequence_messages import verify as verify_messages
@@ -134,7 +135,6 @@ def verify(exe, directory, binaries):
     rows.extend(verify_runtime_defaults(exe, (directory/'rtdefs.obj').read_bytes()))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
-        ('save game file and status strings', 'save_game_strings.bin', 0x9bbdc, 0x5dc, 63),
         ('save slot menu strings', 'save_slot_menu_strings.bin', 0x9c319, 0xd19, 107),
         ('game timer diagnostics', 'game_timer_messages.bin', 0x9bc1c, 0x61c, 184),
         ('game audio configuration and diagnostics', 'game_audio_strings.bin', 0x9bcd4, 0x6d4, 624),

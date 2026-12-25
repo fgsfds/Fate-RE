@@ -69,7 +69,7 @@ Keep probes in ignored `work/` and the hash-verified reference separate from
 output. New candidates need a compiler-unit entry and supported bindings.
 Research spans can use `--symbol`, `--raw-offset` and `--size`.
 Focused checks accept the single-segment DATA objects `animdefs`, `mousedef`,
-`framedat` and `navdata` alongside CODE. They use the same payload, public
+`framedat`, `navdata` and `svtext` alongside CODE. They use the same payload, public
 layout and relocation checks as full validation. The targeted report
 lists them under `initialized_data` and keeps them out of the CODE totals.
 Use whole-image validation for other DATA-only objects. Source, flag and

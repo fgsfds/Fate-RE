@@ -20064,7 +20064,7 @@
     {
       "symbol": "read_game_data_",
       "object": "loadslot.obj",
-      "object_sha256": "81a2485340ad52457145707973e9c4dbf1037c591981172ce626e7a3c64a075e",
+      "object_sha256": "2b5f5cf441a0fd1267519526706f2d66e039fddea163e23a73d67deff325d94c",
       "sha256": "616e6d8239b58c7791bed7daa820a549cbe4abca293fb32ea8cd87e89c2d0aa7",
       "raw_offset": "0x54a6b",
       "loaded_address": "0x2f46b",
@@ -20074,7 +20074,7 @@
     {
       "symbol": "write_game_data_",
       "object": "saveslot.obj",
-      "object_sha256": "57f92717a06675011e26ff0c20c1f731951fad8b81a50a878e7bbfb3089701d6",
+      "object_sha256": "3a139f2ad8c7f7aede200aea921cca55bdd75706556fb925eccd410902ffedb3",
       "sha256": "b23028ede23d522ff2c945bfdc2417756ec0f144356c4f49acebb3e2d662ec5b",
       "raw_offset": "0x55fa3",
       "loaded_address": "0x309a3",
@@ -30042,9 +30042,9 @@
       "le_pointers": 2
     },
     {
-      "symbol": "nsqrt_",
-      "object": "nsqrt.obj",
-      "object_sha256": "a6e666c50a9bde328ff7aa8bdc1a88e35b604743492cf24a805633482060cfe2",
+      "symbol": "krecip_",
+      "object": "krecip.obj",
+      "object_sha256": "73207a35cb241277e32c82f7e09e3b0d13b6a945a0b5a266aff0fb0f0b7890ee",
       "sha256": "e00ab783d4ceab3122f65f8ceae7987e089d17b6cfda4670a9c8af0a25dc3c72",
       "raw_offset": "0x7206e",
       "loaded_address": "0x4ca6e",

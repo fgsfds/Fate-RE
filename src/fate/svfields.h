@@ -4,20 +4,14 @@
 #include "actstate.h"
 #include "boardini.h"
 #include "bsprite.h"
+#include "syncin.h"
 
 /* Fixed GAMEDATA records. The extents are the serialized array lengths,
  * even when the active player, sprite or level count is smaller. */
-#pragma pack(1)
-typedef struct {
-    unsigned char forward, strafe, turn;
-    short buttons;
-} SavedInput;
-#pragma pack()
 typedef struct { short id, active; } SavedDoor;
 typedef struct { long x, y; } SavedCenter;
 typedef struct { short left, middle, right; } SavedIcons;
 typedef struct { short sprite; unsigned short target; } SavedTrigger;
-typedef char saved_input_stride[sizeof(SavedInput) == 5 ? 1 : -1];
 
 /* Player positions, view, movement and controls. */
 extern short local_player, first_player, next_player[16];
@@ -28,8 +22,7 @@ extern short board_state_6317c[16], board_state_6304c[16];
 extern unsigned char player_mode[16];
 extern long keyboard_forward, keyboard_strafe, keyboard_turn;
 extern long selection, second_player_selection;
-extern unsigned short input_actions, rotate_saved_local_word;
-extern SavedInput second_player_input, frame_current_input[16], previous_input[16];
+extern Input local_input, previous_local_input, second_player_input, previous_input[16];
 extern short listener_index, saved_mouse_buttons, brightness;
 extern short map_x, map_scale_or_y, map_offset_y, mouse_buttons, mouse_dx, mouse_dy;
 extern short button_latch_disabled, held_sprite, map_mode, mouse_motion_disabled;
@@ -110,6 +103,9 @@ extern volatile unsigned char horizontal_active[16];
 extern unsigned char save_state_5addc[32], save_state_5adfc[32];
 extern unsigned char save_state_5abbc[64], save_state_5abfc[64];
 extern unsigned char save_state_770ac[4];
+
+/* The split transfer controls still use the individual component names. */
+extern unsigned short input_actions, rotate_saved_local_word;
 
 /* One-byte fields keep the original shared count/size setup. */
 extern signed char input_forward, input_strafe, input_turn;
