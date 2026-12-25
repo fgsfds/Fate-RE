@@ -104,7 +104,7 @@ def witness(header, vesa, engine):
     declarations = {}
     for m in re.finditer(r'^#pragma aux (\w+) = *\\\n(.*?)(?=\n\n)', source, re.M | re.S):
         name = m[1]
-        if re.fullmatch(r'([dt]?mulscale|divscale)\d*|scale|clearbufbyte|copybufbyte|copybufreverse|'
+        if re.fullmatch(r'([dt]?mulscale|divscale)\d*|scale|mul5|clearbufbyte|copybufbyte|copybufreverse|'
                         r'chainblit|redblueblit|limitrate|qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
                         r'drawpixel16|fillscreen16|swap(char2?|short|long)|setupmouse|readmousexy|readmousebstatus', name):
             declarations.setdefault(name, m.group().rstrip('\\'))
@@ -432,6 +432,7 @@ def relocated_sites(source, engine, obj, rekit):
 # Short arithmetic forms also need an exact measured pragma,
 # matching source call count and full instruction boundaries in ENGINE.OBJ.
 SHORT = {
+    'mul5': (3, 'ff80bd472b7c64a72d4d7752ae5b2b651bc198bc2858104dbca7d139179ca8b3'),
     'divscale32': (4, 'f1330879d7bf1fd9b41b287d56b23f7126725fe4ec912033773da6ce4e8807cd'),
     'scale': (4, '591c84725ffbd3f4570bd6cff56431aa19e152b88f8da24a6bcc6163cc2a516e'),
     'mulscale': (5, '2bd44f131831e5cc5e37ed9429f1a2847d066f074e5bccef57a1b449219aee2d'),
@@ -846,6 +847,9 @@ def add_sprite_sites(table, source, engine, kit, reference):
 # the later ENGINE.C and the recovered caller precede offsets relative to
 # the original public. Some paths converge on one expansion in the object.
 DRAW_SITES = {
+    'drawline16': ('drawline16', {'mul5': (4, 4, (0x23f, 0x2ac, 0x3c9, 0x44e))}),
+    'draw2dscreen': ('draw_2d_screen', {'mul5': (2, 2, (0x386, 0x770))}),
+    'screencapture': ('screencapture', {'mul5': (1, 1, (0x1ff,))}),
     'drawalls': ('wall_bunch', {
         'mulscale16': (8, 2, (0x159, 0x794)),
         'copybufbyte': (4, 4, (0x15e0, 0x1b81)),
@@ -870,7 +874,16 @@ DRAW_SITES = {
 }
 
 
-def check_draw_sites(publics, counts, sites):
+def check_row_offsets(source, symbol, argument, count):
+    """Only the 640-pixel row calculation qualifies this three-byte LEA."""
+    body = re.sub(r'//[^\n]*|/\*.*?\*/', '', definition(source, symbol), flags=re.S)
+    args = re.findall(r'\bmul5\s*\(([^()]+)\)\s*<<\s*7\b', body)
+    if ([re.sub(r'\s+', '', arg) for arg in args] != [argument] * count or
+            body_calls(body).count('mul5') != count):
+        raise ValueError('Unexpected 640-pixel row calculation in ' + symbol)
+
+
+def check_draw_sites(publics, counts, sites, source=None):
     starts = {name.removesuffix('_'): off for seg, off, name in publics if seg == 1}
     reviewed = set()
     for symbol, (file, groups) in DRAW_SITES.items():
@@ -880,6 +893,11 @@ def check_draw_sites(publics, counts, sites):
             text = text[text.index('void rotatesprite('):]
         restored = calls(text, file if symbol == 'makeradarang' else symbol)
         for name, (early, current, positions) in groups.items():
+            if name == 'mul5':
+                arg = {'drawline16': 'y1', 'draw2dscreen': '200+yp1', 'screencapture': 'qsetmode'}[symbol]
+                check_row_offsets(text, symbol, arg, current)
+                if source is not None:
+                    check_row_offsets(source, symbol, arg, early)
             alias = 'wall_copybufbyte' if (symbol, name) == ('drawalls', 'copybufbyte') else name
             if (counts.get(symbol, {}).get(name) != early or restored[alias] != current or
                     symbol not in starts or sites.get((symbol, name)) != [starts[symbol]+i for i in positions]):
@@ -899,7 +917,7 @@ def generate(directory, obj, rekit=None, *, rotation=None):
     if len(code) != SIZE:
         raise ValueError('Wrong engine CODE extent')
     helpers = compile_helpers(header, vesa, source)
-    if len(helpers) != 158 or len(set(helpers.values())) != len(helpers):
+    if len(helpers) != 159 or len(set(helpers.values())) != len(helpers):
         raise ValueError('Ambiguous or incomplete helper set')
     for name, expected in SHORT.items():
         body = helpers[name]
@@ -912,9 +930,11 @@ def generate(directory, obj, rekit=None, *, rotation=None):
     for symbol, _ in sites:
         if symbol not in counts:
             counts[symbol] = engine_calls(source, symbol)
-    reviewed = check_draw_sites(publics, counts, sites)
+    reviewed = check_draw_sites(publics, counts, sites, source)
     for (symbol, name), offsets in sorted(sites.items()):
         count = counts[symbol][name]
+        if name == 'mul5' and (symbol, name) not in reviewed:
+            raise ValueError('Unreviewed mul5 caller ' + symbol)
         if ((symbol, name) not in reviewed and count != len(offsets) and
                 REVIEWED_COUNTS.get((name, symbol)) != (count, len(offsets))):
             continue
@@ -1069,11 +1089,41 @@ def game_calls(text, function, helpers):
     return order
 
 
+def mixed_absolute_values(rows, image, helper):
+    """Check all six bytes, then tag only the inline sign test and conditional jump."""
+    if helper.get('bytes') != 6 or not any(helper.get('sites', {}).values()):
+        return
+    for function, offsets, unit, obj, tail_unit, tail_obj, call in (
+            ('play_crusher_sound', (0x65af9, 0x65b0b), 'crushers', 'crushers',
+             'crushers', 'crushers', 'skip_nonnegative_distance'),
+            ('tagcode', (0x50882,), 'tagcode', 'tagcode', 'board_environment_late', 'blatemov', 'klabs')):
+        path = f'src/fate/{unit}.c'
+        region = [r for r in rows if offsets[0] <= int(r['raw_offset'], 0) < offsets[-1] + 6]
+        if (len(region) != len(offsets) * 2 or
+                calls((ROOT / path).read_text(encoding='ascii'), function)[call] != len(offsets)):
+            continue
+        for start, head, tail in zip(offsets, region[::2], region[1::2], strict=True):
+            if (any(r['region'] != 'CODE' or r['component'] != 'Fate' or r['evidence'] != 'source role only'
+                    for r in (head, tail))
+                    or head['implementation'] != 'inline assembly' or head['bytes'] != 4
+                    or head['source'] != path or head.get('object') != obj + '.obj'
+                    or tail['implementation'] != 'compiler instructions' or tail['bytes'] < 2
+                    or tail['source'] != f'src/fate/{tail_unit}.c' or tail.get('object') != tail_obj + '.obj'
+                    or int(head['raw_offset'], 0) != start or int(tail['raw_offset'], 0) != start + 4
+                    or digest(image[start:start+6]) != helper['sha256']):
+                break
+        else:
+            for head in region[::2]:
+                head.update(historical_assembly=True, historical_helper='klabs', historical_function=function,
+                            evidence='Build klabs sign test and branch with a verified compiler NEG')
+
+
 def game_evidence(rows, image, ledger):
     """Accept only complete marker groups with an independently verified witness."""
     if ledger.get('pins') != PINS:
         return
     helpers = ledger['helpers']
+    mixed_absolute_values(rows, image, helpers.get('klabs', {}))
     inline = [r for r in rows if r['implementation'] == 'inline assembly' and r['component'] == 'Fate']
     for unit, fn, offsets, names, profiles in GAME_GROUPS:
         path = f'src/fate/{unit}.c'

@@ -16,7 +16,9 @@ and never override Fate's exact machine code or LE relocations.
 
 - None of the six inspected engine C files contains Fate's 2,048-entry
   seed-128 Newton/correction square-root initializer. All use the later
-  4,096-entry `msqrtasm`/`shlookup` algorithm. Keep Fate's algorithm.
+  4,096-entry `msqrtasm`/`shlookup` algorithm. The separate
+  [version reconstruction](BUILD-SOURCE-REFERENCES.md#early-square-root-initializer)
+  includes the correct earlier path. Its adaptation matches both compilers.
 - The Duke and Redneck `loadtables` bodies corroborate one-time initialization,
   2,048 `divscale30` reciprocal entries, optional file loading, font/brightness
   reads, and setting `tablesloaded` even if opening fails. Their radar-angle

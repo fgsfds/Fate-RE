@@ -35,6 +35,26 @@ The raster readme calls `A.C` a nonexact C port of `A.ASM`: four-column variants
 are omitted, and its ksqrt/krecip can desynchronize demos/network games.
 Use it to understand behavior, not as a drop-in replacement.
 
+## Early square-root initializer
+
+The [restored initializer](../src/engine/initksqrt.c) adapts the branch
+before `19960427L` in [gamesrc-ver-recreation/build, ENGINE.C](https://github.com/gamesrc-ver-recreation/build/blob/88ffca1bdb8d93c731f6d02e62ae5119393bc73b/ENGINE.C#L4652-L4679).
+The pinned file has SHA-256
+`5efdbeef9c80c609dbd30b72bd0d19ee149ade4b65857471161caacaeac9f417`.
+The revision guard selects the older Newton loop. It does not establish
+the exact date of Fate's source. Keep the unsigned convergence expression
+and reuse the signed temporary for the previous estimate and squared error.
+Two locals changed register allocation even though the size stayed at 144.
+
+With `/4r /s /or /bt=dos`, WCC386 10.0a and 10.5 reproduced all 144
+bytes and both OMF references to the table and the shared return. The
+compiler generates the four-byte address calculation at `+0x5c`. The
+four original `klabs` expansions still account for 24 inline bytes.
+The [fixture](../tools/check_initksqrt.py) binds the return in the actual
+video object, checks the LE operands and executes all 2,048 writes with
+guards and saved registers. Two fresh conventional `render` builds also
+retained the full verified renderer image.
+
 ## Early assembly rasterizer
 
 [The conventional source](../src/engine/raster.asm) adapts `A_MASM/A.ASM`
@@ -71,7 +91,7 @@ python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.O
 
 The [audit](../tools/build_inline_evidence.py) verifies all four inputs and
 compiles ordinary and marked probes with Watcom 10.5. The first pass
-tests 154 definitions from `PRAGMAS.H`, two from `VES2.H` and the
+tests 155 definitions from `PRAGMAS.H`, two from `VES2.H` and the
 clip mask and message check from `ENGINE.C`. It rejects
 relocated operands and public boundary crossings and checks longer
 sequences first. The
@@ -134,7 +154,15 @@ return varies with layout. This proves 40 more sites covering 56 bytes,
 including the eight VGA latch reads and eight writes in `printext16`.
 Watcom combines two pairs of split-glyph paths.
 
-There are 923 expansions of 84 helpers covering 10,530 bytes.
+There are 930 expansions of 85 helpers covering 10,551 bytes.
+
+The three-byte `mul5` needs a stricter check because Watcom can also
+generate that instruction for ordinary arithmetic. In both sources the
+product shifts left by seven to form a 640-pixel row offset. The audit
+requires the same operands and all seven offsets within the original
+publics. Four use `y1` in `drawline16`, two use `200 + yp1` in
+`draw2dscreen` and one uses `qsetmode` in `screencapture`. The 21 bytes
+remain in the inline assembly total. No other three-byte match qualifies.
 
 The `DRAW_SITES` checks compare three things for each disputed group.
 They count calls on the selected revision path and in the restored
@@ -208,6 +236,14 @@ selection and interpolation add one fixed-point product each. Each
 sequence must match its restored source, object order, marker sites
 and all 205 bytes across the ten groups. These identify the Build helpers only. They
 establish neither the original game source nor any new compiler credit.
+
+Three more `klabs` sites combine an inline sign test and branch with a
+compiler-generated `NEG`. The [crusher sound](../src/fate/crushers.c) check
+uses both distances. The [train stop](../src/fate/tagcode.c) check retains
+the negation from the separate moving-train object. The audit verifies
+all six bytes, their order and both source owners. Only four bytes per
+site receive assembly attribution. The three negations keep their six
+bytes of compiler credit.
 
 Nine 55-byte `krecipasm` expansions contain the x87 conversion and
 reciprocal table lookup. One occurs in `krecip`, three in `drawsprite`

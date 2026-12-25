@@ -1,5 +1,6 @@
 """Execute the exact square-root initializer with its verified shared return."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import struct
 
@@ -10,6 +11,7 @@ from unicorn.x86_const import (
 )
 
 from check_ksqrt import table_value
+from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from verify_assembly_suite import verify
 from verify_c_leaf import (
@@ -21,7 +23,13 @@ TABLE, STACK, STOP = 0x25fa60, 0x3ff000, 0x3fff00
 
 
 def verified_tail(exe, directory, c_inventory, owner):
-    verify(exe, directory, c_inventory)
+    if (directory is None) != (c_inventory is None):
+        raise ValueError('Supply the assembly directory and C inventory together')
+    if directory is not None:
+        # Integration callers also exercise the full assembly inventory.
+        verify(exe, directory, c_inventory)
+    elif sha256(exe).hexdigest() != TARGET_SHA256:
+        raise ValueError('Unknown square-root comparison image')
     owner_code, refs = bind_leaf_details(
         owner, 'transmaskvline_', DATA_OFFSETS, address=OWNER,
         functions=FUNCTION_ADDRESSES,
@@ -81,12 +89,14 @@ def check(exe, directory, c_inventory, owner, initializer):
 if __name__ == '__main__':
     import json
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('executable', 'assembly_directory', 'c_inventory', 'tail_owner'):
-        parser.add_argument(name, type=Path)
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('assembly_directory', type=Path, nargs='?')
+    parser.add_argument('c_inventory', type=Path, nargs='?')
+    parser.add_argument('tail_owner', type=Path)
     parser.add_argument('--initializer', type=Path)
     args = parser.parse_args()
     initializer = args.initializer or args.tail_owner.with_name('sqrtinit.obj')
-    check(args.executable.read_bytes(), args.assembly_directory,
-          json.loads(args.c_inventory.read_text(encoding='utf-8')), args.tail_owner.read_bytes(),
-          initializer.read_bytes())
+    inventory = json.loads(args.c_inventory.read_bytes()) if args.c_inventory else None
+    check(args.executable.read_bytes(), args.assembly_directory, inventory,
+          args.tail_owner.read_bytes(), initializer.read_bytes())
     print('PASS: 2,048 square-root entries, guards, registers and shared return')

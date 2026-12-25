@@ -1036,6 +1036,25 @@
         ]
       }
     },
+    "mul5": {
+      "bytes": 3,
+      "sha256": "ff80bd472b7c64a72d4d7752ae5b2b651bc198bc2858104dbca7d139179ca8b3",
+      "sites": {
+        "draw2dscreen": [
+          "0x11da3",
+          "0x1218d"
+        ],
+        "drawline16": [
+          "0x11303",
+          "0x11370",
+          "0x1148d",
+          "0x11512"
+        ],
+        "screencapture": [
+          "0x8d5d"
+        ]
+      }
+    },
     "mulscale": {
       "bytes": 5,
       "sha256": "2bd44f131831e5cc5e37ed9429f1a2847d066f074e5bccef57a1b449219aee2d",

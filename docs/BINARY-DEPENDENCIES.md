@@ -832,10 +832,11 @@ python experiments/survey_members.py work/reference.exe $rekit C:\WATCOM100A C:\
 Use `--output work/new-survey.json` to create a separate comparison. The
 ledger records archive and member hashes, ordinals, sizes, CODE starts,
 FIXUPP counts, companion-segment results and excluded candidates. The nine
-inputs yield 199 candidates before exclusions. Reject three 18-byte
+inputs yield 199 ordinary candidates and two separately verified short
+members before exclusions. Reject three 18-byte
 graphics routines whose inferred globals disagree with setvideor, and
-the nomem member whose associated constant differs. The remaining 195
-entries cover 202,048 unique CODE bytes including startup BEGTEXT, and
+the nomem member whose associated constant differs. The remaining 197
+entries cover 202,052 unique CODE bytes including startup BEGTEXT, and
 3,628 stored data bytes. They overlap current source owners. The ledger
 also retains competing explanations such as atoi and atol and four
 floating-point helpers present in multiple archives.
@@ -849,6 +850,17 @@ floating-point helpers present in multiple archives.
   counterpart gives ten. A common member cannot establish the compiler
   used for the game. Preserve varying selectors, skipped members and
   patch evidence when comparing counts.
+- The separate interrupt check requires matching-decomp 2.5.215 or later.
+  It scans `CLIB3R.LIB` and `MULTI.OBJ` together with `--segment _TEXT
+  --min-literal-bytes 2 --peer-code --peer-code-brackets`. The `_disable_`
+  sequence occurs twice and `_enable_` occurs four times. `comon_` and
+  `comoff_` independently target the two entries at 0x603dc and 0x60409.
+  Each complete two-byte member fills one gap in the consecutive sequence
+  `d_getvec`, `disable`, `d_setvec`, `enable`, `fopen`. The check verifies
+  both neighbors against the ordinary scan and all alternative locations
+  against a second scan with companion checks. The [runtime source](../src/runtime/dos_interrupt_helpers.c)
+  stays in the exact build. Three bytes remain compiler instructions and
+  the single `sti` stays inline assembly. The comparison adds no dependency.
 - The local Corridor 8 SOS40 tree has HMI headers and the register
   archive SOSW1CR.LIB. Sixteen of its members fit whole CODE segments.
   The [Redneck Rampage archive](https://github.com/NBlood/Redneck-Rampage-RE/blob/main/sos/SOSW1CR.LIB)

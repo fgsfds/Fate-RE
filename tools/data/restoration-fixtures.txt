@@ -94,7 +94,7 @@ check_dos_search_status {exe} {build}/dossstat.obj | dossstat
 check_dos_dta_copy {exe} {build}/dosdta.obj | dosdta
 check_write_stream_descriptor {exe} {build}/dwrite.obj | dwrite
 check_write_buffer_size {build}/wrbufsz.obj | wrbufsz
-check_initksqrt {exe} {asm} {build}/c.json {build}/transcol.obj | sqrtinit transcol
+check_initksqrt {exe} {build}/videoun.obj --initializer {build}/sqrtinit.obj | sqrtinit videoun
 check_cansee_handoff {exe} {build} | vizporta tilecopy
 check_copytilepiece_candidate {exe} {build}/tilecopy.obj | tilecopy
 check_crt_arguments {exe} | crtparse

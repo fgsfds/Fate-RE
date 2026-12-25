@@ -6,8 +6,8 @@ extern void uninitmultiplayers(void), shutdown_step_b(void), shutdown_step_c(voi
 extern void shutdown_step_d(void), shutdown_step_e(void), uninitengine(void);
 extern void uninitgroupfile(void), shutdown_step_h(void);
 extern int printf(const char *, ...);
-void shutdown_textmode(void);
-#pragma aux shutdown_textmode = "mov eax, 3" "int 10h" modify [eax]
+extern void set_shutdown_video_mode(int);
+#pragma aux set_shutdown_video_mode = "int 10h" parm [eax] modify exact [eax];
 
 void main_run(void)
 {
@@ -18,7 +18,7 @@ void main_run(void)
     if (shutdown_e) shutdown_step_e();
     if (shutdown_video) {
         uninitengine();
-        shutdown_textmode();
+        set_shutdown_video_mode(3);
         printf(shutdown_message);
     }
     if (shutdown_group) uninitgroupfile();

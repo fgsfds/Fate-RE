@@ -119,6 +119,26 @@ class ComponentTests(unittest.TestCase):
         self.assertEqual(sum(hi - lo for (lo, hi), rows in claims.items()
                              if lo >= audit.DATA and rows[0][1].startswith('Build ')), 2688)
 
+    def test_interrupt_candidates_keep_source_ownership_and_distinct_serial_callers(self):
+        evidence = audit.read(audit.HISTORY)
+        claims, _, _ = audit.candidate_ranges(evidence)
+        for ordinal, address, sites, neighbors, other in (
+                (270, 0x603dc, ('0x628', '0x7dc'), [59, 61], 1),
+                (271, 0x60409, ('0x7a1', '0x822'), [61, 148], 3)):
+            member, = [m for m in evidence['members'] if m['package'] == 'crt' and m['ordinal'] == ordinal]
+            self.assertEqual(member['caller_package'], 'multi')
+            self.assertEqual(member['callers'], dict(zip(('comon_', 'comoff_'), sites)))
+            self.assertEqual(member['neighbors'], neighbors)
+            self.assertEqual(len(set(member['rejected_addresses'])), other)
+            self.assertNotIn(hex(address), member['rejected_addresses'])
+            raw = audit.CODE + address - 0x10000
+            entry = dict(raw_offset=raw, bytes=2, region='CODE', object='rtirq.obj',
+                         source='src/runtime/dos_interrupt_helpers.c', implementation='inline assembly')
+            row, = audit.split_regions([entry], claims)
+            self.assertEqual(row['alternatives'], ['crt/' + str(ordinal)])
+            self.assertEqual(row['source'], entry['source'])
+            self.assertEqual(audit.next_step(row), 'qualify historical library')
+
     def test_mixer_candidates_cover_whole_members_once(self):
         evidence = audit.read(audit.HISTORY)
         claims, _, _ = audit.candidate_ranges(evidence)

@@ -55,12 +55,55 @@ def dispatch_table(segment, placement):
     return result
 
 
+def interrupt_members(args, paths, packages, rows):
+    """Keep the ordinary scan intact. Only two complete short members have independent evidence."""
+    options = ('--segment', '_TEXT', '--min-literal-bytes', '2')
+    scan = report(args.rekit, 'omf-candidates', args.executable, paths['crt'], paths['multi'],
+                  *options, '--peer-code', '--peer-code-brackets')
+    check = report(args.rekit, 'omf-candidates', args.executable, paths['crt'], *options, '--companions')
+    archive, network = scan['inputs']
+    control, = check['inputs']
+    require(scan['image_sha256'] == check['image_sha256'] == TARGET_SHA256 and
+            archive['sha256'] == control['sha256'] == packages['crt']['sha256'] and
+            network['sha256'] == packages['multi']['sha256'], 'Changed interrupt provider inputs')
+    candidates = {m['member']['ordinal']: m for m in archive['matches'] if 'peer_code' in m}
+    require(scan['peer_code']['narrowed'] == 2 and set(candidates) == {270, 271},
+            'Changed interrupt provider candidates')
+    neighbors = {r['ordinal']: r for r in rows if r['package'] == 'crt' and r['status'] == 'candidate'}
+    for ordinal, match in candidates.items():
+        member = match['member']['name']
+        position, = match['placements']
+        proof = match['peer_code']
+        before, after = proof['brackets']
+        for witness in (before, after):
+            row = neighbors[witness['member']]
+            require(witness['input'] == 1 and witness['sha256'] == row['member_sha256'] and
+                    witness['offset'] + 0x10000 == int(row['address'], 16) and witness['size'] == row['size'],
+                    'Changed adjacent CRT provider')
+        require(before['offset'] + before['size'] == position['offset'] == after['offset'] - 2 and
+                match['segment']['size'] == match['literal_bytes'] == 2, 'Incomplete interrupt member')
+        calls = proof['evidence']
+        require([e['caller'] for e in calls] == ['comon_', 'comoff_'] and
+                all(e['input'] == 2 and e['public'] == '_' + member + '_' and e['public_offset'] == 0
+                    and e['inferred_base'] == position['offset'] for e in calls), 'Unexpected serial callers')
+        original, = [m for m in control['matches'] if m['member']['ordinal'] == ordinal]
+        require(original['sha256'] == match['sha256'] and
+                original['placements'] == [dict(p, companions=[]) for p in [position, *proof['rejected']]],
+                'Unexpected companion or alternate interrupt placement')
+        yield dict(package='crt', ordinal=ordinal, member=member, member_sha256=match['sha256'],
+                   address=hex(position['address']), size=2, references=0, status='candidate',
+                   callers={e['caller']: hex(e['site']) for e in calls}, caller_package='multi',
+                   neighbors=[before['member'], after['member']],
+                   rejected_addresses=[hex(p['address']) for p in proof['rejected']])
+
+
 def survey(args):
     reference = args.executable.read_bytes()
     require(sha(reference) == TARGET_SHA256, 'Unknown verification target')
-    packages, rows = {}, []
+    packages, rows, paths = {}, [], {}
     for key, path, pin, role, origin in inputs(args):
         require(sha(path.read_bytes()) == pin, f'Wrong input {key}')
+        paths[key] = path
         selector = '_TEXT' if key == 'crt' else 'CODE'
         # The SOS assembler initializes a zero table before emitting its entries.
         options = ['--lidata-overlays'] if key in ('sos40', 'sosrr') else []
@@ -102,6 +145,7 @@ def survey(args):
                          **(dict(object=s['object'], offset=hex(s['offset'])) if 'offset' in s else {}))
                     for s in companions]
             rows.append(item)
+    rows.extend(interrupt_members(args, paths, packages, rows))
     rows.sort(key=lambda r: (int(r['address'], 16), r['package'], r['member']))
     return dict(target_sha256=TARGET_SHA256, packages=packages, members=rows)
 

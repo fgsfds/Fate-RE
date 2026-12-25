@@ -182,6 +182,14 @@ mulscale16();
         with self.assertRaisesRegex(ValueError, 'layout'):
             verify(publics, counts, sites)
 
+    def test_three_byte_row_helper_requires_the_argument_shift_and_count(self):
+        source = 'void line(void)\n{\n p = (mul5(200 + yp1) << 7) + x;\n}\n'
+        helpers.check_row_offsets(source, 'line', '200+yp1', 1)
+        for text in [source.replace('200', '100'), source.replace('<< 7', '<< 6'),
+                     source.replace('p =', 'mul5(x); p ='), source.replace('p =', '// p =')]:
+            with self.assertRaisesRegex(ValueError, 'row calculation'):
+                helpers.check_row_offsets(text, 'line', '200+yp1', 1)
+
     def test_short_arithmetic_needs_the_exact_witness_and_instruction_edges(self):
         scale = bytes.fromhex('f7ebf7f9')
         pair = [(1, 0, 'proc_')]
@@ -523,6 +531,32 @@ void clipmove(void)
         self.assertEqual(hit['historical_helper'], 'ksgn')
         self.assertEqual(next_step(hit), 'preserve original assembly')
 
+    def test_mixed_absolute_value_checks_each_compiler_negation_without_relabeling_it(self):
+        doc = json.loads(helpers.LEDGER.read_bytes())
+        image = bytearray(0x66000)
+        for starts, source, obj, tail_source, tail_obj in (
+                ((0x65af9, 0x65b0b), 'crushers', 'crushers', 'crushers', 'crushers'),
+                ((0x50882,), 'tagcode', 'tagcode', 'board_environment_late', 'blatemov')):
+            rows = []
+            for start in starts:
+                image[start:start+6] = bytes.fromhex('85c07902f7d8')
+                head = dict(source=f'src/fate/{source}.c', object=obj+'.obj', region='CODE', component='Fate',
+                            raw_offset=hex(start), bytes=4, implementation='inline assembly', evidence='source role only')
+                rows += [head, dict(head, raw_offset=hex(start+4), bytes=2, implementation='compiler instructions',
+                                    source=f'src/fate/{tail_source}.c', object=tail_obj+'.obj')]
+            for change in (dict(object='other.obj'), dict(implementation='inline assembly'),
+                           dict(bytes=1), dict(raw_offset=hex(starts[-1]+5))):
+                bad = rows[:-1] + [dict(rows[-1], **change)]
+                helpers.game_evidence(bad, image, doc)
+                self.assertFalse(any('historical_helper' in r for r in bad))
+            image[starts[-1]+5] ^= 1
+            helpers.game_evidence(rows, image, doc)
+            self.assertFalse(any('historical_helper' in r for r in rows))
+            image[starts[-1]+5] ^= 1
+            helpers.game_evidence(rows, image, doc)
+            self.assertTrue(all(r['historical_helper'] == 'klabs' for r in rows[::2]))
+            self.assertFalse(any('historical_helper' in r for r in rows[1::2]))
+
     def test_game_helpers_require_the_entire_group_for_one_profile(self):
         doc = json.loads(helpers.LEDGER.read_bytes())
         image = bytearray(0x66000)
@@ -576,9 +610,9 @@ void clipmove(void)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (84, 923, 10530))
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (85, 930, 10551))
         self.assertEqual(doc['helpers'][helpers.INTERPOLATE]['sites']['dorotatesprite'], ['0x1408d'])
-        for name, total in [('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 94),
+        for name, total in [('mul5', 7), ('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 94),
                             ('koutp', 37), ('kinp', 15), ('drawpixel', 8), ('readpixel', 8)]:
             row = doc['helpers'][name]
             self.assertEqual(sum(map(len, row['sites'].values())), total)

@@ -25,6 +25,23 @@ from cache_contract import CompilerCacheContract
 
 
 class Registrations(unittest.TestCase):
+    def test_square_root_uses_the_linked_return_owner_without_a_full_build(self):
+        from verify_c_suite import OBJECT_NAMES
+        owners = {OBJECT_NAMES[name] for name in ('initksqrt_', 'transmaskvline_')}
+        for unit in owners:
+            case, = [c for c in fixtures({unit}) if c.script == 'check_initksqrt']
+            self.assertEqual(case.objects, owners)
+            self.assertEqual(case.arguments, ('{exe}', '{build}/videoun.obj', '--initializer',
+                                              '{build}/sqrtinit.obj'))
+
+    def test_square_root_rejects_an_unknown_image_and_partial_integration_inputs(self):
+        from check_initksqrt import verified_tail
+        with self.assertRaisesRegex(ValueError, 'comparison image'):
+            verified_tail(b'bad', None, None, b'')
+        for directory, inventory in ((Path('asm'), None), (None, {})):
+            with self.assertRaisesRegex(ValueError, 'together'):
+                verified_tail(b'bad', directory, inventory, b'')
+
     def test_all_registered_code_objects_have_build_units(self):
         units = build.load_units()
         names = {unit.name for unit in units}
