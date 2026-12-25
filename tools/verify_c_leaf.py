@@ -3308,7 +3308,10 @@ LEAF_CONTEXT_BYTES = {}
 LEAF_CONTEXT_SHA256 = {}
 LEAF_CONTEXT_RECORDS = {}
 LEAF_CONTEXT_RECORD_SHA256 = {}
-LEAF_CONTEXT_RECORD_SHA256['keyboard_interrupt_'] = '51a428835674f038961a13d29d1a6a66e68d33d555f1c1dcfeac78ba40452e21'
+# Check the full 105-field OMF stream when binding the keyboard functions.
+# Leave the portal research fixture free to exercise alternate C candidates.
+for _irq1_symbol in ('install_keyboard_interrupt_', 'restore_keyboard_interrupt_', 'keyboard_interrupt_'):
+    LEAF_CONTEXT_RECORD_SHA256[_irq1_symbol] = '9717fb963de1745e606226b846e66380e74135220fa3498798d7a7e315d45953'
 
 LEAF_CONTEXT_FIXUPS = {}
 
@@ -4974,7 +4977,6 @@ for _name, _offset in {
     '_selected_weapon': 0x2be0,
     '_displayed_weapon': 0x2be2,
     '_weapon_tile': 0x2be4,
-    '_weapon_input_bits': 0x5ac8f,
     '_weapon_x_offset': 0x7dee8,
     '_weapon_y_offset': 0x7deea,
     '_projectile_type': 0x8523c,
@@ -4992,9 +4994,9 @@ FUNCTION_ADDRESSES.update({'fire_player_projectile_': 0x124a1, 'update_weapon_an
 LEAVES['update_weapon_animation_'] = (0x4f2d4, 1307)
 LEAF_CONTEXT_LITERALS['update_weapon_animation_'] = (0, hashlib.sha256(b'').hexdigest(), {})
 LEAF_CONTEXT_SHA256['update_weapon_animation_'] = (
-    'fe1603c0bf87501b7e158154b0812da2dbcbeca6351966fa2a22cb2adf9698bb')
+    '4d82db594cfb29ff8df2c0c3c9dc976b33d87cf66f7d61254bfe5e48be2b9b5b')
 LEAF_CONTEXT_RECORD_SHA256['update_weapon_animation_'] = (
-    '6e538b9ec35fa179d714754ca9f1b7bb496d0d05067f6e12e3260898b2fc37c7')
+    'aefd67df53fea733c4414b5d3dc22d6f65be4ff5a08d1591c4d9d6cf51db348d')
 
 FUNCTION_ADDRESSES['initialize_board_actors_'] = 0x1e91a
 LEAVES['initialize_board_actors_'] = (0x43f1a, 32303)

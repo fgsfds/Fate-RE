@@ -47,9 +47,7 @@ fate/melee_trigger melee
 fate/crushers crushers
 fate/interpolation interp
 fate/interpolation_draw intdraw
-fate/restore_keyboard_interrupt kbdrest
-fate/install_keyboard_interrupt kbdinst
-fate/keyboard_interrupt kbdirq
+fate/game_input gamekeys
 fate/audio_settings audset /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/game_error gamerr
 fate/device_state devices
@@ -423,12 +421,10 @@ fate/write_vga_palette vgapal /4r /s /or /os /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/run_recorded_session playrec /3r /s /or /bt=dos
 fate/sprite_view sprview
 fate/synchronize_network_players netrsync
-fate/rotate_network_lead_player netlead
 fate/finalize_board_state boardfin
 fate/initialize_board_entry boardent
 fate/find_spawn_position spawnpos
 fate/resolve_teleport_destination telepdst
-fate/sectors_share_portal sectport /4r /s /bt=dos
 fate/lookup_record_value lookup
 engine/code_entry_helpers codehelp
 runtime/audio_driver_commands audcmds

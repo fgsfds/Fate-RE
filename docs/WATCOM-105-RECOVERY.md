@@ -106,3 +106,33 @@ python tools/compare_watcom_runtime_probes.py $original C:\WATCOM100A
 The report is written under `work/watcom-runtime-probes`. It records source
 hashes, compiler pins and matching body hashes. A version claim would require
 additional distinguishing evidence.
+
+## Watcom 11.0c comparison
+
+The Windows-hosted 11.0c compiler built all 1,169 units in the snapshot
+with the five-function `gamekeys` object. The trial staged the same flat
+source tree in a separate directory, kept each unit's DOS flags and ran
+`binnt/wcc386.exe` once per unit. Both version pins are SHA-256.
+
+| File | Digest |
+| --- | --- |
+| `wcc386.exe` | `61b3b0e0084522c8f9e9f9673f19a45b4f17fdd20cf06bbf39d11c9f9a187db2` |
+| `wccd386.dll` | `30f8b9bdbac0b413e574f805e706c6cca7b9e76d36051551e32691200805eca3` |
+
+The comparison pairs DOS basenames with the bundled 10.5 control. For
+each nonempty CODE segment in SEGDEF order, compare its definition, bytes,
+public names and offsets, and ordered symbolic fixups including addends
+and frames. The totals include ten compilations with warnings.
+
+| Result | Units | With warnings |
+| --- | ---: | ---: |
+| Same CODE and symbolic records | 571 | 2 |
+| Same total CODE size, different contents | 92 | 0 |
+| Different total CODE size | 469 | 8 |
+| Neither object has nonempty CODE | 37 | 0 |
+
+`initseq` matched all 18,114 bytes. The weapon animation object retained
+its 1,307-byte length but changed instructions. `gamekeys` shrank from
+1,078 to 1,047 bytes. These are compiler controls only. Overlapping trials
+and private compiler contexts prevent summing their bytes as game coverage.
+The 11.0c kit remains optional and supplies no production inputs.

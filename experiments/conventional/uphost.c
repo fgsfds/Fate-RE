@@ -2,11 +2,23 @@
  * Array capacities isolate symbols here and do not prescribe the demo layout. */
 #define FATE_BOARD_UPDATES
 #include "inithost.c"
+#include "syncin.h"
+#include "kbdvect.h"
 
 /* Shared player and sprite state. Sector, wall and sprite storage and
  * the first-player views come from the crusher host. */
 long player_z[16], lockclock, randomseed;
 short connecthead, connectpoint2[16], ocursectnum[16], ang[16];
+short myconnectindex;
+Input frame_current_input[16], current_input[16], previous_input[16];
+Input local_input, previous_local_input;
+long event_read_index, received_write_index, event_write_index;
+unsigned long input_clock, last_tick, message_deadline;
+unsigned char network_enabled, message_length;
+char message_text[255], rotate_local_lead_message[18], rotate_remote_lead_format[64];
+KeyboardHandler previous_keyboard_vector;
+volatile unsigned char key_state[256], key_fifo[64], key_fifo_read, key_fifo_write;
+volatile unsigned char scan_code, previous_scan_code, extended_scan_offset, keyboard_port_scratch;
 short hit_sprite_list_head, next_sprite_stat[4096], sintable[2048], radarang[1280];
 signed char current_board;
 char door_close_sound[64];
@@ -22,7 +34,7 @@ short item_enabled[8], item_stock[8], item_alternate_stock[8];
 long selected_inventory_slot;
 volatile unsigned long game_clock;
 unsigned long last_frame_tick;
-volatile short weapon_input_bits, weapon_action, weapon_animation_state;
+volatile short weapon_action, weapon_animation_state;
 volatile short selected_weapon, displayed_weapon, weapon_tile;
 volatile short frame_direction, animation_limit, requested_weapon;
 volatile short projectile_frame, projectile_type;
@@ -54,5 +66,4 @@ void dragpoint(int point, long x, long y) { last_call = 6; }
 void setsprite(int slot, long x, long y, long z) { last_call = 7; }
 void wsayfollow(char *name, int f, int v, long *x, long *y, int flags) { last_call = 8; }
 void rotatepoint(long x, long y, long px, long py, int angle, long *rx, long *ry) { last_call = 9; }
-int testneighborsectors(int a, int b) { last_call = 10; return a == b; }
 void activate_sector(int index) { last_call = 11; }

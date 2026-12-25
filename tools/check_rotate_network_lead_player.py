@@ -19,7 +19,7 @@ STACK, STOP = 0x3ff000, 0x3fff00
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_ESI)
 
 
-def exercise(memory, body, enabled, requests, local, tick):
+def exercise(memory, body, enabled, requests, local, tick, players=(3, 8, 1), noise=0):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
@@ -34,7 +34,6 @@ def exercise(memory, body, enabled, requests, local, tick):
     def get(name, fmt, offset=0):
         return unpack('<' + fmt, cpu.mem_read(address(name) + offset, len(pack('<' + fmt, 0))))[0]
 
-    players = (3, 8, 1)
     put('network_enabled', 'B', enabled)
     put('first_player', 'h', players[0])
     put('local_player', 'h', local)
@@ -42,7 +41,7 @@ def exercise(memory, body, enabled, requests, local, tick):
     for a, b in zip(players, players[1:]):
         put('next_player', 'h', b, 2 * a)
     for i in range(16):
-        put('player_input_word', 'H', 0x200 if i in requests else 0, 5 * i)
+        put('player_input_word', 'H', noise | (0x200 if i in requests else 0), 5 * i)
         for name, value in (('current_a', 254), ('current_b', 255), ('current_c', i)):
             put(name, 'B', value, 5 * i)
         put('current_word', 'H', 0xffff - i, 5 * i)
@@ -62,9 +61,10 @@ def exercise(memory, body, enabled, requests, local, tick):
     put('lead_text_length', 'B', 0xa5)
     calls = []
     expected_order = list(players)
-    promoted = enabled and len(requests) == 1 and requests[0] in players[1:]
+    active = [p for p in players if p in requests]
+    promoted = enabled and len(active) == 1 and active[0] != players[0]
     if promoted:
-        selected = requests[0]
+        selected = active[0]
         expected_order.remove(selected)
         expected_order.insert(0, selected)
     ordinal = expected_order.index(local) + 1
@@ -133,6 +133,9 @@ def exercise(memory, body, enabled, requests, local, tick):
         assert calls == []
         assert get('text_deadline', 'I') == 0x12345678
         assert cpu.mem_read(address('saved_local_a'), 5) == b'\xa5' * 5
+        assert all(get(name, 'I') == 0x12345678 for name in
+                   ('event_read', 'event_state', 'event_write', 'saved_clock', 'last_tick'))
+        assert cpu.mem_read(DS + DATA_OFFSETS['_totalclock'], 4) == pack('<I', 0x11223344)
 
 
 def main():
@@ -142,13 +145,20 @@ def main():
     args = parser.parse_args()
     exe, obj = args.executable.read_bytes(), args.object.read_bytes()
     code, refs = bind_leaf_details(obj, SYMBOL, DATA_OFFSETS, address=ENTRY, functions=FUNCTION_ADDRESSES)
-    assert len(code) == SIZE and code == exe[RAW:RAW + SIZE]
+    assert len(code) == SIZE and code == exe[RAW:RAW + SIZE] and len(refs) == 47
+    assert refs[37] == refs[103] == 0x5ac8f
     verify_leaf_relocations(code, refs, read_le_fixups(exe)['pointers'], ENTRY)
     relocated, _ = bind_leaf_details(obj, SYMBOL, {k: DS + v for k, v in DATA_OFFSETS.items()},
                                      address=ENTRY, functions=FUNCTION_ADDRESSES)
     memory = image(exe)
-    cases = ((False, (8,), 3, 100), (True, (), 3, 100), (True, (3, 8), 3, 100),
-             (True, (3,), 3, 100), (True, (8,), 8, 100), (True, (1,), 3, 0x7fffffe0))
+    cases = [(False, (8,), 3, 100), (True, (1,), 3, 0x7fffffe0),
+             (True, (8, 12), 1, 100), (True, (15,), 14, 0xffffffdf, tuple(range(16)), 0xfdff)]
+    players = (3, 8, 1)
+    # Try every request subset with all unrelated bits set and a wrapping deadline.
+    for mask in range(8):
+        requests = tuple(p for i, p in enumerate(players) if mask & (1 << i))
+        for local in players:
+            cases.append((True, requests, local, 0xfffffff0, players, 0xfdff))
     for body in (memory[ENTRY:ENTRY + SIZE], relocated):
         for case in cases:
             exercise(memory, body, *case)

@@ -12,7 +12,7 @@ from differential import (
 
 ENTRY, SIZE, STACK, STOP = 0x2f3ce, 157, 0x3f0000, 0x3ff000
 BASE, FIXTURE = 0x80000, 'sector-portal'
-OFFSETS = dict(_sector_wall_counts=0x27c3a2, _sector_wall_starts=0x27c3a0, _wall=0x2310a0)
+OFFSETS = dict(_sector=0x27c3a0, _wall=0x2310a0)
 FIRST, SECOND = 3, 7
 
 
@@ -56,7 +56,7 @@ def exercise(body, case):
     for sector, start, count, walls in (
             (FIRST, 0, case['count_first'], case['first']),
             (SECOND, 16, case['count_second'], case['second'])):
-        machine.write(BASE + OFFSETS['_sector_wall_starts'] + 40 * sector, pack('<hh', start, count))
+        machine.write(BASE + OFFSETS['_sector'] + 40 * sector, pack('<hh', start, count))
         for index, adjacent in enumerate(walls):
             machine.write(BASE + OFFSETS['_wall'] + 32 * (start + index) + 12, pack('<h', adjacent))
     # The public consumes signed short IDs in full-width ABI registers. Poison

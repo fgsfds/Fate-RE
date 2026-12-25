@@ -28,7 +28,7 @@ LINKED = (
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 7569, 261),
     ('Menus and save slots', 6399, 373),
-    ('Board updates and hit dispatch', 8098, 536),
+    ('Board updates, hit dispatch and input', 8098 + 1078, 536 + 97),
 )
 ARCHIVED = ()
 

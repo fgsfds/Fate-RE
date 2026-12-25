@@ -62,8 +62,8 @@ def trials():
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
     yield units(check_menus.PROVEN)
-    # All thirteen loose CODE objects were counted by earlier trials.
-    yield units(check_updates.UNITS)
+    # Only the game input object is new among the loose CODE objects.
+    yield units(check_updates.UNITS) + units(check_updates.INPUT)
 
 
 def verify(image):

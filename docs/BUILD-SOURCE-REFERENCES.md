@@ -1191,7 +1191,7 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
 | `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `ipxctx.c`, `serialin.c`, `src/fate/network_initialize.c`, `network_shutdown.c` |
-| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c`, `tagcode.c` |
+| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c`, `tagcode.c`, `game_input.c` |
 
 Lines 153–363 of `MULTI.C` cover initialization, shutdown, IPX, serial
 setup and socket close. Line 78 declares the two volatile queue indices.
@@ -1227,6 +1227,39 @@ a 64-byte queue. In Watcom 10.5 the uncast tests produce 324 bytes. Casting
 the results of both bit operations to unsigned restores the full-width
 comparisons and all 336 bytes. Watcom 10.0a accepts both forms. The 37 OMF
 fields comprise 36 DATA references and a relative call to `__GETDS`.
+
+The [game input unit](../src/fate/game_input.c) follows GAME.C order.
+Both Watcom 10.0a and 10.5 produce the same 1,078 bytes, five public
+offsets and 105 OMF fields with `/4r /s /or /bt=dos`. The first 457
+bytes adapt [the leader handoff](../src/fate/rotate_network_lead_player.c)
+from `checkmasterslaveswitch` at lines 4909–4961. Keep the unsigned test of
+the masked button word and the volatile timer. Watcom 10.5 otherwise tests
+a single byte or moves clock and player loads across the queue reset.
+The [packed input](../src/fate/syncin.h) is shared with weapon animation.
+Both tests in the handoff and the weapon request refer to the button word
+at offset three. These references use one external array and OMF addends.
+
+The installer, restore routine and handler start at offsets 457, 547
+and 585. They occupy 464 bytes and share 50 OMF fields, including
+43 DATA pointers, the handler CODE pointer
+and six calls. Watcom 10.5's `dos.h` declares a far interrupt handler for
+both vector services. Passing the function directly makes the compiler
+supply its offset in EBX and the current code selector in CX. Initializing
+the key loop counter before the `for` prevents a call to `__STOSB`.
+The [IRQ1 fixture](../tools/check_keyboard_interrupt.py) changes both the
+handler position and selector, checks that interrupts are disabled during
+installation, and verifies restoration of the previous vector and the BIOS
+keyboard flag mask. The five port operations remain inline.
+
+The last 157 bytes adapt [the portal search](../src/fate/sectors_share_portal.c)
+from `testneighborsectors` at lines 5035–5056. Signed short arguments,
+wall counts and loop indices suffice with the shared sector and wall types.
+Equal wall counts select the second sector. The differential fixture includes
+asymmetric neighbors and nonzero high halves in both argument registers.
+The two adapted function bodies and both vector routines also agree line
+for line with the local Build `GAME.C` revision with SHA-256
+`1bcee86e1ec25adee62811faee809fdba31d1134a4b83454f0ae04035739a758`.
+Line numbers above use the pinned archive.
 
 The timer adapts the input loop in GAME.C at line 5408. Fate uses packed
 five-byte inputs, a signed tick test after a wrapping addition, and

@@ -16,6 +16,8 @@ fate/boardini.h
 fate/cfgabi.h
 fate/copybuf.h
 fate/dosio.h
+fate/kbdvect.h
+fate/syncin.h
 fate/dpmiregs.h
 fate/levmods.h
 fate/menucall.h

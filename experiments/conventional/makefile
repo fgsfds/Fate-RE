@@ -122,21 +122,23 @@ defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
 updates : updates.exe .SYMBOLIC
 
 pickup.obj : pickup.c
-wanim.obj : wanim.c animrow.h
+wanim.obj : wanim.c animrow.h syncin.h
 sprview.obj : sprview.c
 tagcode.obj : tagcode.c
 hitdisp.obj : hitdisp.c
+gamekeys.obj : gamekeys.c netlead.c syncin.h kbdinst.c kbdrest.c kbdvect.h &
+               kbdirq.c sectport.c bgeom.h
 krand.obj : krand.c
 animdefs.obj : animdefs.c
 framedat.obj : framedat.c animrow.h
-uphost.obj : uphost.c inithost.c boardini.h objseq.h crush.h
+uphost.obj : uphost.c inithost.c boardini.h objseq.h crush.h syncin.h kbdvect.h
     $(CC) uphost.c $(HOSTFLAGS) /fo=$@
 
 updates.lib : pickup.obj wanim.obj sprview.obj tagcode.obj hitdisp.obj updates.lst
     $(AR) updates.lib /n /b @updates.lst
 
 updates.exe : updates.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
-              animstep.obj anim.obj prestep.obj interp.obj statadj.obj clbox.obj &
+              animstep.obj anim.obj gamekeys.obj prestep.obj interp.obj statadj.obj clbox.obj &
               krand.obj getangle.obj animdefs.obj framedat.obj uphost.obj updates.rsp
     $(LD) @updates.rsp
 

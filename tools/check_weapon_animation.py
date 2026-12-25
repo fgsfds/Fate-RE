@@ -183,11 +183,15 @@ def bind_production(exe, build):
     assert PUBLIC not in v.LEAF_CODE_SLICES and PUBLIC not in v.LEAF_SECTION_BRANCHES
     blob = (build / 'wanim.obj').read_bytes()
     verify_group_layout(blob, SIZE, [(PUBLIC, 0)])
-    segments, publics, _, _, fixups = v.parsed_leaf_object(blob)
+    segments, publics, external, _, fixups = v.parsed_leaf_object(blob)
     assert publics == ((1, 0, PUBLIC),)
     raw = bytes(segments[1]['data'])
     assert len(fixups) == 120 and sum(f.relative for f in fixups) == 1
     assert all(f.segment == 1 and f.width == 4 and f.target[0] == 2 for f in fixups)
+    # This reads the first packed input's button word, shared with the leader check.
+    buttons, = [f for f in fixups if external[f.target[1]] == '_frame_current_input']
+    assert not buttons.relative and not buttons.displacement and buttons.offset == 59
+    assert int.from_bytes(raw[buttons.offset:buttons.offset + 4], 'little') == 3
     operands = {i for f in fixups for i in range(f.offset, f.offset + f.width)}
     assert len(operands) == 4 * len(fixups)
 
@@ -202,6 +206,7 @@ def bind_production(exe, build):
         return code, refs
 
     exact, bindings = bind(ENTRY, 0)
+    assert bindings[buttons.offset] == 0x5ac8f
     assert exact == exe[ENTRY + 0x25600:ENTRY + 0x25600 + SIZE]
     pointers = read_le_fixups(exe)['pointers']
     v.verify_leaf_relocations(exact, bindings, pointers, ENTRY, code_bindings={})

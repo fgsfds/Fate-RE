@@ -1,48 +1,27 @@
-typedef void (__interrupt __far *KeyboardHandler)(void);
-extern KeyboardHandler previous_keyboard_vector;
-extern unsigned char key_fifo_read, key_fifo_write, key_state[];
-extern void keyboard_interrupt(void);
-extern KeyboardHandler dos_getvect(int);
+#include "kbdvect.h"
+
+extern volatile unsigned char key_fifo_read, key_fifo_write, key_state[256];
+extern void __interrupt __far keyboard_interrupt(void);
+extern KeyboardHandler dos_getvect(int vector);
 #pragma aux dos_getvect "_dos_getvect_" parm [eax] value [dx eax] modify exact [eax edx];
-extern void dos_setvect(int, void (*)(void), unsigned);
-#pragma aux dos_setvect "_dos_setvect_" parm [eax] [ebx] [ecx] modify exact [eax ebx ecx];
 extern void disable_interrupts(void), enable_interrupts(void);
 #pragma aux disable_interrupts modify exact [eax];
 #pragma aux enable_interrupts modify exact [eax];
 
-/* Read the current code selector with the original MOV ECX, CS encoding. */
-extern unsigned get_code_selector(void);
-#pragma aux get_code_selector = 0x8c 0xc9 value [ecx] modify exact [ecx];
-
-/* Keep the vector number and handler offset in Watcom argument registers. */
-extern void (*hold_keyboard_entry(void (*)(void)))(void);
-#pragma aux hold_keyboard_entry = parm [ebx] value [ebx] modify exact [];
-extern int remember_vector(int);
-#pragma aux remember_vector = parm [eax] value [eax] modify exact [];
-
 void install_keyboard_interrupt(void)
 {
-    int index, vector;
-    KeyboardHandler previous;
-    void (*handler)(void);
-    unsigned selector;
+    int index;
 
-    key_fifo_write = key_fifo_read = 0;
+    key_fifo_read = 0;
+    key_fifo_write = 0;
+    /* A separate initializer keeps Watcom from calling __STOSB. */
     index = 0;
-    goto check_key;
-    do {
-        ++index;
-        key_state[index - 1] = 0;
-    check_key:
-        ;
-    } while (index < 256);
+    for (; index < 256; ++index) {
+        key_state[index] = 0;
+    }
 
-    vector = remember_vector(9);
-    handler = hold_keyboard_entry(keyboard_interrupt);
-    previous = dos_getvect(vector);
-    selector = get_code_selector();
-    previous_keyboard_vector = previous;
+    previous_keyboard_vector = dos_getvect(9);
     disable_interrupts();
-    dos_setvect(9, handler, selector);
+    dos_setvect(9, keyboard_interrupt);
     enable_interrupts();
 }

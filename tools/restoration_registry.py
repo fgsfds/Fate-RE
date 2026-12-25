@@ -8,7 +8,7 @@ BEHAVIOR_FIXTURES = {
     'actmove': 'check_actor_movement',
     'tilecopy': 'check_copytilepiece_candidate',
     'mousebtn': 'check_mouse_button_menu',
-    'sectport': 'check_sector_portal',
+    'gamekeys': 'check_sector_portal',
     'bfront': 'check_bunchfront',
     'viewang': 'check_view_angle_table',
 }

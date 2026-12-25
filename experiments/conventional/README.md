@@ -730,7 +730,7 @@ differed only in the eight member timestamps.
 ## Linked board updates
 
 The [WLIB list](updates.lst) puts five complete objects in their demo order.
-The [response file](updates.rsp) links them with thirteen previously measured
+The [response file](updates.rsp) links them with fourteen loose
 CODE objects, two initialized DATA objects and a [link-only host](uphost.c).
 Do not run this executable. The host supplies missing callbacks and storage.
 
@@ -741,7 +741,7 @@ python experiments/conventional/check_updates.py $a $rekit --reference work/refe
 ```
 
 Add `-Watcom100a $watcom100a` to both builds for the older compiler,
-linker, extender and runtime. The optional controls are the twenty loose
+linker, extender and runtime. The optional controls are the 21 loose
 objects from a verified exact build. They enter only the post-link check.
 
 | Member | CODE bytes | Absolute | Relative | WLINK address | Demo address |
@@ -752,21 +752,28 @@ objects from a verified exact build. They enter only the post-link check.
 | `tagcode` | 3,579 | 253 | 21 | `0x11133` | `0x2a56e` |
 | `hitdisp` | 132 | 6 | 4 | `0x11f2e` | `0x2b369` |
 
-The [checker](check_updates.py) compares all 63,747 bytes of game and
+Immediately after `animstep` and `anim`, WLINK places `gamekeys.obj` at
+`0x1f4e0` (demo `0x2f035`). The three objects cover 1,469 consecutive
+bytes in both images. The input object contributes 1,078 bytes, 97 LE
+sites and eight calls. WLINK resolves the board's neighbor test to the
+restored portal search and binds the handler's CODE address in the
+installer. The CRT supplies the vector services and `__GETDS`.
+
+The [checker](check_updates.py) compares all 64,825 bytes of game and
 engine CODE and all 1,089 bytes of initialized game DATA. It verifies
-228 external names and their grouping into 220 distinct providers against
+263 external names and their grouping into 253 distinct providers against
 the demo. The sprite switch accounts for 53 destinations and two table
-references. Sixteen calls from the archive reach linked game or engine
-functions. The progress table gains only the five members above, with
-536 absolute fields and 52 relative calls.
+references. Seventeen calls from the archive reach linked game or engine
+functions. The progress table counts the five archive members and
+`gamekeys.obj` once, for 9,176 bytes and 633 absolute fields.
 
 Both clean stages for each runtime produced identical executables. WLIB
 archives differed only in the five member timestamps.
 
 | Runtime | LE records | Unique sites | SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 5,469 | 5,466 | `b5096ead407258aa6583e6184f31f72a464ff46671fa961418e2f9ce88dffd1a` |
-| 10.0a | 5,474 | 5,470 | `c911351058fc6b62f6006782fd36606755a85c5f87079fb8ffeaffc1306f5dee` |
+| 10.5 | 5,574 | 5,571 | `96b208ad0c94f90879471a80467893794626d664c8f6979a4365a5fc8f4d6ea5` |
+| 10.0a | 5,578 | 5,575 | `12a385ad3ecb643b61dfba4ba40387cb321cf50a3b9b929496410381b62cecdd` |
 
 ## Linked board paths
 

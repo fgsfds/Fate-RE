@@ -420,6 +420,15 @@ if ($Target -in 'defaults', 'updates') {
             'src/fate/sprite_view.c' = 'sprview.c'
             'src/fate/tagcode.c' = 'tagcode.c'
             'src/fate/dispatch_hit_event.c' = 'hitdisp.c'
+            'src/fate/game_input.c' = 'gamekeys.c'
+            'src/fate/rotate_network_lead_player.c' = 'netlead.c'
+            'src/fate/syncin.h' = 'syncin.h'
+            'src/fate/install_keyboard_interrupt.c' = 'kbdinst.c'
+            'src/fate/restore_keyboard_interrupt.c' = 'kbdrest.c'
+            'src/fate/kbdvect.h' = 'kbdvect.h'
+            'src/fate/keyboard_interrupt.c' = 'kbdirq.c'
+            'src/fate/sectors_share_portal.c' = 'sectport.c'
+            'src/engine/bgeom.h' = 'bgeom.h'
             'src/fate/animation_defaults.c' = 'animdefs.c'
             'src/fate/level_animation_data.c' = 'framedat.c'
             'src/engine/clipinsidebox.c' = 'clbox.c'
@@ -718,7 +727,7 @@ if ($isolated) {
         }
         if ($Target -eq 'collide') { $members += 'moveunit', 'mvhost' }
         if ($Target -eq 'updates') {
-            $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'animstep', 'anim', 'prestep',
+            $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'animstep', 'anim', 'gamekeys', 'prestep',
                         'interp', 'statadj', 'clbox', 'krand', 'getangle', 'animdefs', 'framedat', 'uphost'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }

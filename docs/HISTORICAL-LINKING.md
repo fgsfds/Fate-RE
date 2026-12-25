@@ -538,13 +538,24 @@ syntax in the [dispatcher](../src/fate/dispatch_hit_event.c). A local
 pack setting and reset work with both versions. The compile-time stride
 checks cover the 40-byte sector and 44-byte sprite views.
 
-WLINK resolves tag dispatch to the restored hit handler and both crusher
-callbacks to the existing crusher module. Three CODE and seven DATA
-aliases bind alternate spellings at link time. The linker also connects
+WLINK resolves tag dispatch to the restored hit handler, the two crusher
+callbacks to the crusher module and the neighbor test to the restored
+portal search. Six CODE and nine DATA aliases bind alternate spellings
+at link time. The linker also connects
 35 operands to initialized animation storage, even though the two DATA
 objects appear in the opposite order in the demo. The original DOS stub
 matches the first 10,832 bytes of the 10.0a image. The trial still needs
 real providers for the harness callbacks, final storage and CRT order.
+
+The [input object](../src/fate/game_input.c) follows both animation objects.
+Compiling all eight functions together with the normal flags added two
+bytes. Linking the three intact objects in sequence preserves all 1,469
+bytes, including 131 absolute references and 11 calls. Both WLINK builds
+emit the IRQ1 handler pointer, resolve two DOS vector services and bind
+the weapon and leader checks to the same packed input record. The extra
+runtime members increase the CONST segment by 36 bytes. In both trials
+the two initialized game objects now start at DATA offsets `0x58` and
+`0x68`. These offsets are post-link observations.
 
 ## Movement and collision queries
 

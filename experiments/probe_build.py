@@ -116,7 +116,7 @@ EVENT_NAMES = {
 
 FRAME_HOST = """\
 unsigned long last_frame_tick;
-volatile short weapon_input_bits, weapon_animation_state, selected_weapon, weapon_tile;
+volatile short weapon_animation_state, selected_weapon, weapon_tile;
 volatile short frame_direction, animation_limit, requested_weapon, projectile_frame, projectile_type;
 short weapon_x_offset, weapon_y_offset;
 """
@@ -241,6 +241,7 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if frames:
         extra += FRAME_HOST
         shutil.copyfile(ROOT / 'src/fate/animrow.h', d / 'animrow.h')
+        shutil.copyfile(ROOT / 'src/fate/syncin.h', d / 'syncin.h')
     if sequences:
         extra = '#define SEQUENCE_CONTROL\n' + extra + SEQUENCE_HOST
         shutil.copyfile(ROOT / 'src/fate/seqctx.h', d / 'seqctx.h')

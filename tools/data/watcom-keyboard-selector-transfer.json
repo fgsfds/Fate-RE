@@ -1,0 +1,50 @@
+{
+  "symbol": "install_keyboard_interrupt_",
+  "raw_offset": 346110,
+  "bytes": 90,
+  "previous_inline": 2,
+  "transferred_ranges": [
+    [
+      52,
+      54
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "8c53cc3c3c3c4eab03983ed0048200617268acac34b805f209632a0881616605",
+  "source_sha256": "40abef7ce0a69aebb7e111f2d2c9b57346e9727308bceec54768e79f8a93e11f",
+  "baseline_ordinary_sha256": "0b5b2cec869af4d299bf69e02404a4631039c668b329843e5f16cfebdce745c8",
+  "ordinary_object_sha256": "1b846a158dd8cc1819fff633044cf7f273a277893830dcfa6d2a40fbfd1ea16d",
+  "marker_object_sha256": "6a9d83c9f0419206d3f3bfa721ad489cd29205ffc71d8033cde3eeca46be79ab",
+  "baseline_marker_sha256": "59fde33691d511a3b9a61f0619ff42300566d7e8e6d6b13794be8d21d5550370",
+  "method": "The far IRQ1 handler argument makes Watcom generate MOV ECX, CS. The grouped object retains all three keyboard CODE bodies and their 50 OMF fixups, with offsets rebased and external indices compared by name. Only the 90-byte installer changes ownership. Watcom 10.0a and 10.5 emit identical 1078-byte CODE and all 105 fields for the five-function unit.",
+  "baseline_object": "kbdinst.obj",
+  "object": "gamekeys.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "15bdc1fba51c82ff8f05dab9093e30013eaeb6e6f8519cb92e9d6c8dee8760c3",
+  "inventory_sha256": "5e9cb1527b34d915d571434fc6d3d95a1766b53723112d36200d13294f512c24",
+  "baseline_report_sha256": "9ca894b98a76b2c91d7ab1eae3118a06b8e13a79f77b3834397bd3bb7807fc80",
+  "updated_report_sha256": "a2bbf66316b0836ca4e4eca4511d5b4f9491b1f50e7f46faf7efd589084bfd81",
+  "publics": [
+    {
+      "symbol": "install_keyboard_interrupt_",
+      "offset": 0,
+      "object_offset": 457,
+      "raw_offset": 346110,
+      "bytes": 90,
+      "previous_inline": 2,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ],
+  "source_headers": {
+    "src/fate/kbdvect.h": "02fba4303983a12d4eefa623936920f401689c4f0262e118a3f64643cb5599fc",
+    "src/fate/syncin.h": "9c2c1420f12e37d70e0964e7c57472d00159d73e5c27fd7493ca5e3b903e27cb",
+    "src/fate/game_input.c": "8b1c320e21d58a162852fcf09aadfd5dc0db6899d1b2b47460c2e53affa6a911",
+    "src/fate/rotate_network_lead_player.c": "dcf66a8192d3437943727f37a42bbdca00509e711670d3b9016fe480283579f6",
+    "src/fate/sectors_share_portal.c": "d8c7ccd08c75dbd2f0c6b982f508dc8d2e857865126c23e38ed7e392e4a62235",
+    "src/fate/restore_keyboard_interrupt.c": "ed235ac3d5f0a1d9517c8597d348d8c6288d67079e2445b8c4eb7b87ccb81564",
+    "src/fate/keyboard_interrupt.c": "e3c62c0722ecf4c86f1a2717243fb63c76963e42bbfe5a781915667716545571",
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44"
+  }
+}

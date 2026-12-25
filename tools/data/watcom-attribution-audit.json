@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "15bdc1fba51c82ff8f05dab9093e30013eaeb6e6f8519cb92e9d6c8dee8760c3",
-  "report_sha256": "9ca894b98a76b2c91d7ab1eae3118a06b8e13a79f77b3834397bd3bb7807fc80",
+  "build_inventory_sha256": "5e9cb1527b34d915d571434fc6d3d95a1766b53723112d36200d13294f512c24",
+  "report_sha256": "a2bbf66316b0836ca4e4eca4511d5b4f9491b1f50e7f46faf7efd589084bfd81",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373712,
+  "compiler_instructions": 373714,
   "compiler_tables_and_alignment": 5323,
-  "inline_assembly": 15162,
+  "inline_assembly": 15160,
   "standalone_assembly": 20442,
   "unattributed": 0,
   "measured_routines": 8527,
@@ -733,6 +733,11 @@
       "source": "src/engine/completemirror.c",
       "evidence": "tools/data/watcom-mirror-planes-transfer.json",
       "sha256": "d174837e4e55056ddd74ff1699418614d8d7f002dace293b8f79077f1e7435ee"
+    },
+    {
+      "source": "src/fate/install_keyboard_interrupt.c",
+      "evidence": "tools/data/watcom-keyboard-selector-transfer.json",
+      "sha256": "052a3c5a81572687eaf3ed820e4d1223a1f5f9111fec026bce260dd81512b4c1"
     }
   ],
   "standalone_transfers": [

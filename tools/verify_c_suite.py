@@ -390,11 +390,11 @@ OBJECT_NAMES['update_projectiles_'] = 'projup'
 OBJECT_NAMES['apply_sprite_blast_'] = 'blast'
 OBJECT_NAMES['run_recorded_session_'] = 'playrec'
 OBJECT_NAMES['synchronize_network_players_'] = 'netrsync'
-OBJECT_NAMES['rotate_network_lead_player_'] = 'netlead'
+OBJECT_NAMES['rotate_network_lead_player_'] = 'gamekeys'
 OBJECT_NAMES['finalize_board_state_'] = 'boardfin'
 OBJECT_NAMES['find_spawn_position_'] = 'spawnpos'
 OBJECT_NAMES['resolve_teleport_destination_'] = 'telepdst'
-OBJECT_NAMES['sectors_share_portal_'] = 'sectport'
+OBJECT_NAMES['sectors_share_portal_'] = 'gamekeys'
 OBJECT_NAMES['draw_status_banner_'] = 'menuunit'
 OBJECT_NAMES['draw_small_tile_text_'] = 'menuunit'
 OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
@@ -596,9 +596,9 @@ AUDIO_SETTINGS = ('get_audio_flag_a_', 'get_audio_flag_b_', 'set_audio_flag_a_',
                   'set_audio_flag_b_', *AUDIO_LEVELS)
 OBJECT_NAMES.update(dict.fromkeys(AUDIO_SETTINGS, 'audset'))
 
-OBJECT_NAMES['restore_keyboard_interrupt_'] = 'kbdrest'
-OBJECT_NAMES['install_keyboard_interrupt_'] = 'kbdinst'
-OBJECT_NAMES['keyboard_interrupt_'] = 'kbdirq'
+OBJECT_NAMES['install_keyboard_interrupt_'] = 'gamekeys'
+OBJECT_NAMES['restore_keyboard_interrupt_'] = 'gamekeys'
+OBJECT_NAMES['keyboard_interrupt_'] = 'gamekeys'
 
 DOS_RUNTIME_STATE = ('exchange_runtime_hook_', 'get_psp_selector_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_STATE, 'dosstate'))
@@ -4051,9 +4051,8 @@ GROUPS = {
     'rndsst': (24, ('round_single_store_', 'round_double_overflow_mask_')),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
     'dosstate': (22, DOS_RUNTIME_STATE),
-    'kbdrest': (38, ('restore_keyboard_interrupt_',)),
-    'kbdinst': (90, ('install_keyboard_interrupt_',)),
-    'kbdirq': (336, ('keyboard_interrupt_',)),
+    'gamekeys': (1078, ('rotate_network_lead_player_', 'install_keyboard_interrupt_',
+                        'restore_keyboard_interrupt_', 'keyboard_interrupt_', 'sectors_share_portal_')),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),
     'gfxlpre': (184, ('dispatch_device_line_prefix_',)),
     'slpcfg': (140, ('setupslopevlin_', 'setupslopevlin2_')),
@@ -4258,11 +4257,9 @@ GROUPS = {
     'blast': (532, ('apply_sprite_blast_',)),
     'playrec': (475, ('run_recorded_session_',)),
     'netrsync': (335, ('synchronize_network_players_',)),
-    'netlead': (457, ('rotate_network_lead_player_',)),
     'boardfin': (723, ('finalize_board_state_',)),
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
-    'sectport': (157, ('sectors_share_portal_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
     'cfmreset': (79, ('confirm_reset_key_bindings_',)),
     'mouseset': (98, ('run_mouse_settings_',)),

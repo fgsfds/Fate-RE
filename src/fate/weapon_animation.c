@@ -5,6 +5,7 @@
  * Definition slots and displayed/selected/requested slots must be 0..7.
  */
 #include "animrow.h"
+#include "syncin.h"
 
 enum {
     ROW_UNIT = 8,
@@ -19,7 +20,7 @@ enum {
 
 extern volatile unsigned long game_clock;
 extern unsigned long last_frame_tick;
-extern volatile short weapon_input_bits, weapon_action, weapon_animation_state;
+extern volatile short weapon_action, weapon_animation_state;
 extern volatile short selected_weapon, displayed_weapon, weapon_tile;
 extern volatile short frame_direction, animation_limit, requested_weapon;
 extern volatile short projectile_frame, projectile_type;
@@ -75,7 +76,7 @@ void update_weapon_animation(void)
         goto advance_animation;
 
     /* The mask retains bits 13 to 15 after signed promotion. */
-    request = in_ax((short)((weapon_input_bits >> 13) & 7));
+    request = in_ax((short)((frame_current_input[0].buttons >> 13) & 7));
     selected = in_bx(selected_weapon);
     requested_weapon = request;
     if (request != selected) {

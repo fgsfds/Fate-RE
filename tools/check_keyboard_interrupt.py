@@ -1,4 +1,4 @@
-"""Replay IRQ1 with modeled ports, non-flat interrupted DS and a real IRETD frame."""
+"""Replay IRQ1 installation, hardware input, interrupt return and vector restoration."""
 import argparse
 from dataclasses import replace
 from pathlib import Path
@@ -13,10 +13,14 @@ from check_ripple_stack import mutate_public_byte
 from check_start_hook import DS, image
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, parsed_leaf_object, verify_leaf_relocations,
+    CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, parsed_leaf_object,
+    verify_leaf_relocations,
 )
 
 NAME, ENTRY, SIZE = 'keyboard_interrupt_', 0x2f27e, 336
+INSTALL, RESTORE = 'install_keyboard_interrupt_', 'restore_keyboard_interrupt_'
+LAYOUT = ((INSTALL, 0, 90, 6), (RESTORE, 90, 38, 2), (NAME, 128, SIZE, 36))
+KEYBOARD_OFFSET = 457  # The leader handoff precedes the vector pair.
 MOVED, STOP, STACK, GDT = 0x210000, 0x220000, 0x240000, 0x250000
 GETDS = 0x601d4
 FIFO, KEYS, SCRATCH = 0xe78fc, 0xe793c, 0xff875
@@ -124,26 +128,98 @@ def replay(code, entry, reload_ds):
     return result
 
 
+def vectors(code, entry, original, selector):
+    """Run the vector pair with real CLI/STI and modeled DOS vector services."""
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x260000)
+    cpu.mem_write(entry, code)
+    text = bytearray(descriptor(0))
+    text[5] = 0x9b
+    cpu.mem_write(GDT + 8, bytes(text) + descriptor(0) + bytes(text))
+    cpu.reg_write(r.UC_X86_REG_GDTR, (0, GDT, 0x1f, 0))
+    cpu.reg_write(r.UC_X86_REG_CS, selector)
+    for reg in (r.UC_X86_REG_DS, r.UC_X86_REG_SS, r.UC_X86_REG_ES):
+        cpu.reg_write(reg, 0x10)
+    for pc in (0x603dc, 0x60409):
+        cpu.mem_write(pc, original[pc:pc + 2])
+    saved = DS + 0x7abb4
+    old_offset, old_selector = 0x8123f456, 0x2347
+    old = pack('<IH', old_offset, old_selector)
+    cpu.mem_write(saved, b'\xa5' * 6)
+    cpu.mem_write(KEYS - 1, b'\x55' * 258)
+    cpu.mem_write(SCRATCH + 3, b'\x77\x66\x55\x44')
+    cpu.mem_write(0x416, b'\xa5\xff\xff\x5a')
+    events = []
+
+    def service(u, pc, size, _):
+        assert u.reg_read(r.UC_X86_REG_EAX) == 9
+        enabled = bool(u.reg_read(r.UC_X86_REG_EFLAGS) & 0x200)
+        if pc == 0x603a8:
+            assert u.mem_read(KEYS - 1, 258) == b'\x55' + bytes(256) + b'\x55'
+            assert u.mem_read(SCRATCH + 3, 4) == b'\0\x66\x55\0'
+            events.append(('get', enabled))
+            u.reg_write(r.UC_X86_REG_EAX, old_offset)
+            u.reg_write(r.UC_X86_REG_EDX, 0xbeef0000 | old_selector)
+        else:
+            assert u.mem_read(saved, 6) == old
+            events.append(('set', enabled, u.reg_read(r.UC_X86_REG_EBX), u.reg_read(r.UC_X86_REG_CX)))
+
+    for pc in (0x603a8, 0x603de):
+        cpu.mem_write(pc, b'\xc3')
+        cpu.hook_add(UC_HOOK_CODE, service, begin=pc, end=pc)
+    cpu.reg_write(r.UC_X86_REG_EFLAGS, 0x202)
+    for pc in (entry, entry + 90):
+        cpu.mem_write(STACK, pack('<I', STOP))
+        cpu.reg_write(r.UC_X86_REG_ESP, STACK)
+        cpu.emu_start(pc, STOP, count=2000)
+        assert cpu.reg_read(r.UC_X86_REG_EIP) == STOP and cpu.reg_read(r.UC_X86_REG_ESP) == STACK + 4
+        assert cpu.reg_read(r.UC_X86_REG_EFLAGS) & 0x200
+        if pc == entry:
+            assert events == [('get', True), ('set', False, entry + 128, selector)]
+            assert cpu.mem_read(0x416, 4) == b'\xa5\xff\xff\x5a'
+    assert events[2:] == [('set', True, old_offset, old_selector)]
+    assert cpu.mem_read(0x416, 4) == b'\xa5\xf0\xfc\x5a'
+
+
 def check(exe, build):
     original = image(exe)
-    blob = (build / 'kbdirq.obj').read_bytes()
-    fields = parsed_leaf_object(blob)[4]
-    assert len(fields) == 37 and [f.offset for f in fields if f.relative] == [11]
+    blob = (build / 'gamekeys.obj').read_bytes()
+    records = parsed_leaf_object(blob)[4]
+    fields = [f for f in records if KEYBOARD_OFFSET <= f.offset < KEYBOARD_OFFSET + 464]
+    assert len(records) == 105 and len(fields) == 50
+    assert [f.offset - KEYBOARD_OFFSET for f in fields if f.relative] == [48, 67, 77, 82, 111, 139]
+    pointers = read_le_fixups(exe)['pointers']
+    loaded = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
 
-    def bind(obj, address=ENTRY, data=DATA_OFFSETS):
-        return bind_leaf_details(obj, NAME, data, address=address, functions=FUNCTION_ADDRESSES)
+    def bind(obj, irq=None):
+        result = bytearray()
+        for name, start, size, count in LAYOUT:
+            pc = (irq or ENTRY) - 128 + start
+            targets = {}
+            code, refs = bind_leaf_details(
+                obj, name, DATA_OFFSETS if irq is None else loaded, address=pc,
+                functions=FUNCTION_ADDRESSES, absolute_code=CODE_OFFSETS if irq is None else {NAME: irq},
+                code_bindings=targets)
+            assert len(code) == size and len(refs) == count
+            if irq is None:
+                verify_leaf_relocations(code, refs, pointers, pc, code_bindings=targets)
+            result.extend(code)
+        return bytes(result)
 
-    raw, refs = bind(blob)
-    assert raw == exe[0x5487e:0x5487e + SIZE] and len(refs) == 36
-    verify_leaf_relocations(raw, refs, read_le_fixups(exe)['pointers'], ENTRY)
+    raw = bind(blob)
+    assert raw == exe[0x547fe:0x5487e + SIZE]
     assert DS + DATA_OFFSETS['_key_state'] == KEYS and DS + DATA_OFFSETS['_key_fifo'] == FIFO
+    def corrupt(offset, **changes):
+        return rewrite_fixup(blob, lambda f: f.offset == KEYBOARD_OFFSET + offset,
+                             lambda f: replace(f, **changes))
+
     for damaged, found in (
             (mutate_public_byte(blob, NAME, 0x5e), True),
-            rewrite_fixup(blob, lambda f: f.offset == 11, lambda f: replace(f, relative=False)),
-            rewrite_fixup(blob, lambda f: f.offset == 24, lambda f: replace(f, displacement=1))):
+            corrupt(43, relative=True), corrupt(100, displacement=2),
+            corrupt(139, relative=False), corrupt(152, displacement=1)):
         assert found
         try:
-            changed, _ = bind(damaged)
+            changed = bind(damaged)
         except ValueError as exc:
             assert 'context fixup records' in str(exc) or 'context digest' in str(exc)
         else:
@@ -153,12 +229,13 @@ def check(exe, build):
     # Exercise the actual shared helper with a controlled selector in all runs.
     helper = bytes(original[GETDS:GETDS + 9])
     wanted = replay(bytes(original[ENTRY:ENTRY + SIZE]), ENTRY, helper)
-    loaded = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
-    for pc in (ENTRY, MOVED):
-        code, _ = bind(blob, pc, loaded)
-        assert replay(code, pc, helper) == wanted
+    vectors(original[ENTRY - 128:ENTRY], ENTRY - 128, original, 8)
+    for pc, selector in ((ENTRY, 8), (MOVED, 0x18)):
+        code = bind(blob, pc)
+        vectors(code[:128], pc - 128, original, selector)
+        assert replay(code[128:], pc, helper) == wanted
     print(f'PASS: {len(wanted)} keyboard cases on original and two Watcom placements, '
-          '36 LE fields, port order, key state, FIFO writes and interrupt return')
+          '44 LE fields, vector pair, BIOS flags, port order, key state, FIFO writes and interrupt return')
 
 
 if __name__ == '__main__':
