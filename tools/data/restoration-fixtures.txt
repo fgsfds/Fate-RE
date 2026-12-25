@@ -142,7 +142,7 @@ check_save_build_map {exe} {build}/savemap.obj | savemap
 check_load_build_map {exe} {build}/loadmap.obj | loadmap
 check_teleport_terminals {exe} {build}/telterm.obj | telterm
 verify_terminal_defaults {exe} {build} | termdata telterm savboard
-verify_actor_initial_state {exe} {build} | actstate agoal0 boardact svread svwrite
+verify_actor_initial_state {exe} {build} | actstate agoal0 boardact svread svwrite loadslot saveslot
 verify_interaction_configuration {exe} {build} | cfgdata playrec procfram sprview faketick interp
 check_resolve_teleport_destination {exe} {build}/telepdst.obj | telepdst
 check_find_spawn_position {exe} {build}/spawnpos.obj | spawnpos
@@ -210,6 +210,7 @@ check_ripple_stack --exe {exe} --build {build} --output {build}/ripple-stack.jso
 
 check_ripple_control --exe {exe} --build {build} --output {build}/ripple-control.json | ripflow ripsum ripctl ripbord rippart riprad rippack ripout riploop ripbook ripidx riptest
 
+check_game_save {exe} {build} | loadslot saveslot crushers
 check_save_field_io --exe {exe} --build {build} --output {build}/save-field-io.json | svread svwrite svbytes
 
 check_save_dynamic_io --exe {exe} --build {build} --output {build}/save-dynamic-io.json | svgeom svstep

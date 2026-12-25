@@ -4053,6 +4053,8 @@ GROUPS = {
     'dosstate': (22, DOS_RUNTIME_STATE),
     'gamekeys': (1078, ('rotate_network_lead_player_', 'install_keyboard_interrupt_',
                         'restore_keyboard_interrupt_', 'keyboard_interrupt_', 'sectors_share_portal_')),
+    'loadslot': (5432, ('read_game_data_',)),
+    'saveslot': (5409, ('write_game_data_',)),
     'gfxclip': (1080, GRAPHICS_CLIP_HELPERS),
     'gfxlpre': (184, ('dispatch_device_line_prefix_',)),
     'slpcfg': (140, ('setupslopevlin_', 'setupslopevlin2_')),
@@ -4768,6 +4770,8 @@ OBJECT_NAMES['ripple_mask_row_increment_phase_'] = 'riploop'
 OBJECT_NAMES['ripple_vertical_row_increment_phase_'] = 'riploop'
 OBJECT_NAMES['ripple_output_row_guard_phase_'] = 'riploop'
 
+OBJECT_NAMES['read_game_data_'] = 'loadslot'
+OBJECT_NAMES['write_game_data_'] = 'saveslot'
 for _routine in SAVE_IO_ROUTINES:
     for _run in _routine['runs']:
         OBJECT_NAMES[_run['phase']] = _routine['object']

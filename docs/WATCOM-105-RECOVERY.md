@@ -136,3 +136,33 @@ its 1,307-byte length but changed instructions. `gamekeys` shrank from
 1,078 to 1,047 bytes. These are compiler controls only. Overlapping trials
 and private compiler contexts prevent summing their bytes as game coverage.
 The 11.0c kit remains optional and supplies no production inputs.
+
+### Whole save and load routines
+
+Two later controls use [save_game.c](../src/fate/save_game.c) with
+`/4r /s /or /bt=dos`, adding `/dLOAD_GAME` for the reader. They are
+separate from the 1,169-unit comparison above.
+
+| Routine | 10.0a and 10.5 bytes | 11.0c bytes | OMF fixups | LE pointers |
+| --- | ---: | ---: | ---: | ---: |
+| `read_game_data_` | 5,432 | 5,430 | 498 | 254 |
+| `write_game_data_` | 5,409 | 5,405 | 495 | 253 |
+
+The two 10.x compilers agree on every CODE byte and ordered fixup.
+11.0c retains the fixup counts but changes the records. The LE column
+counts the verified 10.x DATA pointers. The other 486 OMF fixups are
+relative calls.
+
+In a combined trial both 10.x compilers shared a return path, shrinking
+the writer by 29 bytes. A 10.5 `/zm` trial kept both bodies but the object
+listed the writer's nonempty segment first. Two ordinary translation units
+keep the field order in one source and let the linker order the routines.
+Computing the message delay separately and keeping the two address terms
+local to the restore loop reproduced both schedules without inline code.
+
+The [round-trip check](../tools/check_game_save.py) exercises 237 transfers
+per successful path, including the linked crusher wrappers. It models file
+I/O and player initialization, checks failed opens and partial animation
+tables, and covers empty and maximum-sized maps. The 55 previous pieces
+remain independent controls. Replacing their placements with two complete
+routines changes the routine count and leaves byte ownership unchanged.

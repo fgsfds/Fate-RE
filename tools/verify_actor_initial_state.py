@@ -30,6 +30,8 @@ CONSUMERS = {
     'boardact': [('_actor_templates', offset) for offset in TEMPLATE_FIELDS],
     'svread': [(name, 0) for name, _ in PUBLICS],
     'svwrite': [(name, 0) for name, _ in PUBLICS],
+    'loadslot': [(name, 0) for name, _ in PUBLICS],
+    'saveslot': [(name, 0) for name, _ in PUBLICS],
 }
 
 

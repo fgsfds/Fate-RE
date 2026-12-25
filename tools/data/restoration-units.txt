@@ -517,6 +517,10 @@ fate/ripple_loop_control riptest
 
 fate/ripple_flow_context ripflow
 
+fate/save_game loadslot /4r /s /or /bt=dos /dLOAD_GAME
+fate/save_game saveslot
+
+# Regression controls for the former split save and load routines.
 fate/save_read_fields svread
 
 fate/save_write_fields svwrite

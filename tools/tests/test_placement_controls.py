@@ -5,15 +5,33 @@ import board_update_layout as board
 import clip_polygon_layout as polygon
 import player_move_layout as movement
 from placement_gaps import comparison_slices, gaps
-from verify_c_leaf import CONTROL_LEAVES, LEAVES
+from verify_c_leaf import CONTROL_LEAVES, LEAVES, SAVE_CONTROLS
 from verify_c_suite import OBJECT_NAMES
 
 
 class PlacementControls(unittest.TestCase):
+    def test_slot_routines_replace_every_split_transfer_once(self):
+        self.assertEqual(len(set(SAVE_CONTROLS)), 55)
+        phases = sorted(CONTROL_LEAVES[name] for name in SAVE_CONTROLS)
+        self.assertEqual(len({OBJECT_NAMES[name] for name in SAVE_CONTROLS}), 10)
+        cursor = 0x54a6b
+        for symbol, unit, size in (('read_game_data_', 'loadslot', 5432),
+                                  ('write_game_data_', 'saveslot', 5409)):
+            self.assertEqual(OBJECT_NAMES[symbol], unit)
+            self.assertEqual(LEAVES[symbol], (cursor, size))
+            end = cursor + size
+            while cursor < end:
+                offset, count = phases.pop(0)
+                self.assertEqual(offset, cursor)
+                self.assertGreater(count, 0)
+                cursor += count
+            self.assertEqual(cursor, end)
+        self.assertFalse(phases)
+
     def test_comparison_inputs_are_verified_but_never_placed(self):
         from video_unit import CONTROLS
         self.assertEqual(len(CONTROLS), 31)
-        self.assertEqual(len(CONTROL_LEAVES), 631)
+        self.assertEqual(len(CONTROL_LEAVES), 686)
         self.assertEqual(CONTROL_LEAVES['sprite_route_setup_control_'], (0x429ee, 1032))
         self.assertEqual(OBJECT_NAMES['sprite_route_setup_control_'], 'routedsp')
         self.assertLessEqual(set(CONTROLS.values()), CONTROL_LEAVES.keys())

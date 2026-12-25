@@ -4915,6 +4915,18 @@ for _phase in COMPILER_CONTEXT_PHASES:
     LEAVES[_phase['phase']] = (_phase['address']+0x25600, _phase['end']-_phase['begin'])
     LEAF_CODE_SLICES[_phase['phase']] = (_phase['public'], _phase['begin'], _phase['end'], _context['size'])
 
+# Each complete slot routine owns its entry, transfers and return path.
+LEAVES['read_game_data_'] = (0x54a6b, 5432)
+LEAVES['write_game_data_'] = (0x55fa3, 5409)
+LEAF_CONTEXT_SHA256['read_game_data_'] = (
+    '2376600f02c01a93c6c01414df1dec4f59fc5e63b4cc2c397a927586b7cdc294')
+LEAF_CONTEXT_RECORD_SHA256['read_game_data_'] = (
+    'f7f443f9fd66f736908447beb4f3e6392263c5d61fe1728971fd93cae117a8df')
+LEAF_CONTEXT_SHA256['write_game_data_'] = (
+    '17182007bd5a3698cd14016bf4458129cb930107f75a26c255cfa4ee6c7fe702')
+LEAF_CONTEXT_RECORD_SHA256['write_game_data_'] = (
+    '7c2eb9a93d80c83f9ebee1f757971dc35986042f386569c57e18bfdcfbb47a1f')
+
 # The timer, audio and slideshow routines form a contiguous compiler group.
 # Shutdown falls through to the empty callback and both share the same RET.
 PRESENTATION_ARRAY_BYTES = 15 * 2
@@ -21902,7 +21914,12 @@ LEAF_CODE_SLICES['input_cursor_mouse_delta_zero_'] = (
 # complete contexts and their retained compiler instructions feed the link.
 from placement_gaps import comparison_slices
 import player_move_layout as _move_prefix
+SAVE_CONTROLS = (
+    tuple(run['phase'] for routine in SAVE_IO_ROUTINES for run in routine['runs'])
+    + tuple(row['phase'] for row in COMPILER_CONTEXT_PHASES)
+)
 CONTROL_LEAVES = {
+    **{name: LEAVES[name] for name in SAVE_CONTROLS},
     **comparison_slices(LEAVES, _move_prefix, '', (139, 1109)),
     **comparison_slices(LEAVES, _tagcode, 'board_', (258, 2919)),
     **comparison_slices(LEAVES, _clip_poly, 'clippoly_', (258, 2825)),
