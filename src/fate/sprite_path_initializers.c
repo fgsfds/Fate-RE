@@ -1,18 +1,19 @@
+#include "navtypes.h"
 #include "navdata.h"
 
 extern unsigned char board_path_sectors[];
 #define BOARD_PATH_BYTES ((unsigned char *)&board_path_data)
 
-#define WRITE_ROUTE_FIELDS(route, points, sectors, hops, matrix_width, ceiling) \
-    (route)->waypoints = BOARD_PATH_BYTES + (points); \
-    (route)->sector_workspace = board_path_sectors + (sectors); \
+#define WRITE_ROUTE_FIELDS(route, point_offset, sector_offset, hops, matrix_width, floor) \
+    (route)->points = (Point *)(BOARD_PATH_BYTES + (point_offset)); \
+    (route)->sectors = (short *)(board_path_sectors + (sector_offset)); \
     (route)->next_hops = BOARD_PATH_BYTES + (hops); \
     (route)->width = (matrix_width); \
-    (route)->ceiling_trace = (ceiling)
+    (route)->floor_delta = (floor)
 
-#define WRITE_ROUTE(route, points, sectors, hops, matrix_width, ceiling, floor) \
-    WRITE_ROUTE_FIELDS(route, points, sectors, hops, matrix_width, ceiling); \
-    (route)->floor_trace = (floor)
+#define WRITE_ROUTE(route, points, sectors, hops, matrix_width, floor, ceiling) \
+    WRITE_ROUTE_FIELDS(route, points, sectors, hops, matrix_width, floor); \
+    (route)->ceiling_delta = (ceiling)
 
 /* Without BOARD_INDEX the conventional build compiles all 25 entries.
  * WCC386 10.5 /zm emits separate CODE segments in reverse definition
@@ -26,17 +27,17 @@ extern RouteRecord *final_path_record(RouteRecord *);
 #pragma aux final_path_record = parm [ecx] value [ecx] modify exact [];
 
 void initialize_sprite_path_board_25(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     RouteRecord *record;
     *route_limit = 10;
-    *descriptors = BOARD_PATH_BYTES + 0xcdb4;
-    *waypoints = BOARD_PATH_BYTES + 0xcd04;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0xcdb4);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0xcd04);
     WRITE_ROUTE_FIELDS(routes, 0xcf1f, 0x10c2, 0xcfe7, 24, -500);
     record = next_path_record(&routes[1]);
-    routes[0].floor_trace = 0;
+    routes[0].ceiling_delta = 0;
     WRITE_ROUTE(record, 0xd227, 0x10ba, 0xd24f, 4, -7000, 0);
     record = next_path_record(&routes[2]);
     WRITE_ROUTE(record, 0xd25f, 0x10ac, 0xd29f, 7, -500, 0);
@@ -55,7 +56,7 @@ void initialize_sprite_path_board_25(short *route_limit,
     record = next_path_record(&routes[9]);
     WRITE_ROUTE_FIELDS(record, 0xda81, 0x1024, 0xdaa1, 3, -7000);
     routes = final_path_record(&routes[10]);
-    record->floor_trace = 0;
+    record->ceiling_delta = 0;
     WRITE_ROUTE(routes, 0xdaaa, 0x1020, 0xdac2, 2, -316584, 0);
 }
 
@@ -64,13 +65,13 @@ void initialize_sprite_path_board_25(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 23
 
 void initialize_sprite_path_board_24(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 8;
-    *descriptors = BOARD_PATH_BYTES + 0xc65c;
-    *waypoints = BOARD_PATH_BYTES + 0xc5cc;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0xc65c);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0xc5cc);
     WRITE_ROUTE(&routes[ 0], 0xc74f, 0x100a, 0xc7a7, 10,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0xc80b, 0xff6, 0xc863, 10,  -1000, 0);
     WRITE_ROUTE(&routes[ 2], 0xc8c7, 0xfea, 0xc8ff,  6,  -1000, 0);
@@ -87,13 +88,13 @@ void initialize_sprite_path_board_24(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 22
 
 void initialize_sprite_path_board_23(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 8;
-    *descriptors = BOARD_PATH_BYTES + 0xc0b4;
-    *waypoints = BOARD_PATH_BYTES + 0xc024;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0xc0b4);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0xc024);
     WRITE_ROUTE(&routes[ 0], 0xc1a7, 0xf7e, 0xc1bf,  2,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0xc1c3, 0xf54, 0xc273, 21,  -1000, 0);
     WRITE_ROUTE(&routes[ 2], 0xc42c, 0xf4a, 0xc45c,  5,  -3000, 0);
@@ -110,13 +111,13 @@ void initialize_sprite_path_board_23(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 21
 
 void initialize_sprite_path_board_22(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 10;
-    *descriptors = BOARD_PATH_BYTES + 0xb764;
-    *waypoints = BOARD_PATH_BYTES + 0xb6b4;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0xb764);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0xb6b4);
     WRITE_ROUTE(&routes[ 0], 0xb8cf, 0xf1c, 0xb8e7,  2,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0xb8eb, 0xf06, 0xb94b, 11,  -1000, 0);
     WRITE_ROUTE(&routes[ 2], 0xb9c4, 0xf00, 0xb9e4,  3,  -1000, 0);
@@ -135,13 +136,13 @@ void initialize_sprite_path_board_22(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 20
 
 void initialize_sprite_path_board_21(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 15;
-    *descriptors = BOARD_PATH_BYTES + 0xa2a8;
-    *waypoints = BOARD_PATH_BYTES + 0xa1a8;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0xa2a8);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0xa1a8);
     WRITE_ROUTE(&routes[ 0], 0xa5a8, 0xe40, 0xa678, 25,  -4000, 0);
     WRITE_ROUTE(&routes[ 1], 0xa8e9, 0xe2a, 0xa949, 11,  -5000, 0);
     WRITE_ROUTE(&routes[ 2], 0xa9c2, 0xe22, 0xa9ea,  4,  -3000, 0);
@@ -165,13 +166,13 @@ void initialize_sprite_path_board_21(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 19
 
 void initialize_sprite_path_board_20(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 8;
-    *descriptors = BOARD_PATH_BYTES + 0x9c30;
-    *waypoints = BOARD_PATH_BYTES + 0x9ba0;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0x9c30);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0x9ba0);
     WRITE_ROUTE(&routes[ 0], 0x9d23, 0xcf8, 0x9d7b, 10,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0x9ddf, 0xcf2, 0x9dff,  3,  -1000, 0);
     WRITE_ROUTE(&routes[ 2], 0x9e08, 0xce4, 0x9e48,  7,  -2000, 0);
@@ -188,13 +189,13 @@ void initialize_sprite_path_board_20(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 18
 
 void initialize_sprite_path_board_19(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 14;
-    *descriptors = BOARD_PATH_BYTES + 0x933c;
-    *waypoints = BOARD_PATH_BYTES + 0x924c;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0x933c);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0x924c);
     WRITE_ROUTE(&routes[ 0], 0x95df, 0xc7e, 0x9607,  4,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0x9617, 0xc60, 0x9697, 15,  -3000, 0);
     WRITE_ROUTE(&routes[ 2], 0x9778, 0xc4e, 0x97c8,  9,  -8000, 0);
@@ -217,13 +218,13 @@ void initialize_sprite_path_board_19(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 17
 
 void initialize_sprite_path_board_18(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 23;
-    *descriptors = BOARD_PATH_BYTES + 0x7d1c;
-    *waypoints = BOARD_PATH_BYTES + 0x7b9c;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0x7d1c);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0x7b9c);
     WRITE_ROUTE(&routes[ 0], 0x83dc, 0xbc8, 0x843c, 11,  -3000, 0);
     WRITE_ROUTE(&routes[ 1], 0x84b5, 0xbb6, 0x8505,  9, -15000, 0);
     WRITE_ROUTE(&routes[ 2], 0x8556, 0xba6, 0x859e,  8,  -2000, 0);
@@ -255,13 +256,13 @@ void initialize_sprite_path_board_18(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 16
 
 void initialize_sprite_path_board_17(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 8;
-    *descriptors = BOARD_PATH_BYTES + 0x74f4;
-    *waypoints = BOARD_PATH_BYTES + 0x7464;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0x74f4);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0x7464);
     WRITE_ROUTE(&routes[ 0], 0x75e7, 0xa3a, 0x763f, 10,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0x76a3, 0xa26, 0x76fb, 10,  -1000, 0);
     WRITE_ROUTE(&routes[ 2], 0x775f, 0xa1a, 0x7797,  6,  -1000, 0);
@@ -278,13 +279,13 @@ void initialize_sprite_path_board_17(short *route_limit,
 #if !defined(BOARD_INDEX) || BOARD_INDEX == 15
 
 void initialize_sprite_path_board_16(short *route_limit,
-                                     unsigned char **descriptors,
-                                     unsigned char **waypoints,
+                                     Hop **descriptors,
+                                     Bounds **bounds,
                                      RouteRecord *routes)
 {
     *route_limit = 14;
-    *descriptors = BOARD_PATH_BYTES + 0x6d38;
-    *waypoints = BOARD_PATH_BYTES + 0x6c48;
+    *descriptors = (Hop *)(BOARD_PATH_BYTES + 0x6d38);
+    *bounds = (Bounds *)(BOARD_PATH_BYTES + 0x6c48);
     WRITE_ROUTE(&routes[ 0], 0x6fdb, 0x9ac, 0x7003,  4,  -1000, 0);
     WRITE_ROUTE(&routes[ 1], 0x7013, 0x996, 0x7073, 11,  -2000, 0);
     WRITE_ROUTE(&routes[ 2], 0x70ec, 0x984, 0x713c,  9,  -8000, 0);
@@ -319,15 +320,15 @@ enum {
 
 #define INIT_BOARD(suffix, index) \
     void initialize_sprite_path_board##suffix(short *route_limit, \
-                                               unsigned char **descriptors, \
-                                               unsigned char **waypoints, \
+                                               Hop **descriptors, \
+                                               Bounds **bounds, \
                                                RouteRecord *routes) \
     { \
         enum { path_offset = (index) * BOARD_PATH_STRIDE }; \
         enum { sector_offset = (index) * BOARD_SECTOR_STRIDE }; \
         *route_limit = 8; \
-        *descriptors = BOARD_PATH_BYTES + (path_offset + ROUTE_DESCRIPTOR_OFFSET); \
-        *waypoints = BOARD_PATH_BYTES + path_offset; \
+        *descriptors = (Hop *)(BOARD_PATH_BYTES + (path_offset + ROUTE_DESCRIPTOR_OFFSET)); \
+        *bounds = (Bounds *)(BOARD_PATH_BYTES + path_offset); \
         INIT_ROUTE(0, 0x183, 0x86, 0x1db, 10); \
         INIT_ROUTE(1, 0x23f, 0x72, 0x297, 10); \
         INIT_ROUTE(2, 0x2fb, 0x66, 0x333,  6); \

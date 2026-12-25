@@ -1,17 +1,5 @@
 /* Board route data shared by the exact routine and its typed control. */
-typedef struct { long x, y; } Point;
-typedef struct { unsigned char exit_index, dest_zone, dest_index; } Hop;
-typedef struct { long x1, y1, x2, y2; } Bounds;
-#pragma pack(1)
-typedef struct {
-    Point *points;
-    short *sectors;
-    unsigned char *next_hops;
-    short width;
-    long floor_delta, ceiling_delta;
-} RouteRecord;
-#pragma pack()
-typedef char CheckRouteStride[sizeof(RouteRecord) == 22 ? 1 : -1];
+#include "navtypes.h"
 extern short route_last_zone, route_actor_sprite[], route_loaded_board;
 extern signed char route_current_board;
 extern unsigned char route_actor_sequence[];
@@ -25,7 +13,7 @@ extern void updatesector(long, long, short *);
 extern void changespritesect(int, int);
 #pragma aux changespritesect parm [eax] [edx] modify exact [eax edx];
 extern char route_error_buffer[];
-extern const char route_bad_waypoint[], route_missing_terminator[];
+extern char route_bad_waypoint[], route_missing_terminator[];
 extern void format_route_error(char *, const char *, ...);
 #pragma aux format_route_error parm caller [] modify exact [eax];
 extern void report_route_error(const char *);
@@ -61,7 +49,7 @@ extern long absolute_long(long);
     X(25, _01)
 
 #define DECLARE_BOARD(number, suffix) \
-    extern void initialize_sprite_path_board##suffix(short *, Hop **, Bounds **, RouteRecord *);
+    extern BoardInitializer initialize_sprite_path_board##suffix;
 ROUTE_BOARDS(DECLARE_BOARD)
 #undef DECLARE_BOARD
 

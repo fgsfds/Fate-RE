@@ -21,6 +21,7 @@ from verify import DEMO, require
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from le_fixups import read_le_fixups
+import bind_sprite_routes as route
 from restoration_diagram import DEMO_CODE_SITES, LINKED
 from verify_c_leaf import FUNCTION_ADDRESSES, LEAVES, SPRITE_PATH_BOARDS
 
@@ -47,7 +48,7 @@ def trials():
     movement = leaves(name for group in MOVEMENT.groups.values() for name in group)
     require(sum(size for _, size, _ in movement) == MOVEMENT.size, 'Movement coverage changed')
     yield movement + units(COLLIDE.units)
-    yield leaves(SPRITE_PATH_BOARDS)
+    yield leaves(SPRITE_PATH_BOARDS) + [(route.BASE, route.SIZE, 176)]
     yield units(BLOCK) + units(GEOMETRY.units)
     yield units(check_netlink.UNITS) + units(check_netlink.DIRECT)
     renderer = [(start, size, absolute) for start, size, absolute, _ in check_render.PARTS.values()]

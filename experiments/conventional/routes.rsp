@@ -1,0 +1,7 @@
+system dos4g
+name routes.exe
+option verbose
+option map=routes.map
+file rtehost.obj
+file routesec.obj
+library paths.lib

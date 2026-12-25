@@ -863,6 +863,10 @@
       "bytes": 2,
       "sha256": "25b453f0dfa75c7e43a0a5d117beb8338a99b03180ac9a967004efa815eaf0db",
       "sites": {
+        "dorotatesprite": [
+          "0x157cc",
+          "0x157eb"
+        ],
         "setxmode": [
           "0x18fb7",
           "0x18fbe",
@@ -1662,6 +1666,9 @@
       "bytes": 71,
       "sha256": "30d5efd99747ad9e121ebde4581976b6474f1328da713074f1ddd6717f7f3604",
       "sites": {
+        "dorotatesprite": [
+          "0x1408d"
+        ],
         "drawsprite": [
           "0xc3b6",
           "0xc4a5"

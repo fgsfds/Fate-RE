@@ -3,6 +3,19 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Navigation and CD playback
+
+The board initializers and dispatcher use one [packed record](../src/fate/navtypes.h).
+Its last two fields are passed to the path selector in floor, ceiling order.
+Ten field-specific external names have been replaced by member offsets
+on `sprite` and `route_records`. The [native link](../experiments/conventional/README.md#linked-board-paths)
+verifies the full dispatcher and all 25 initializers against the demo.
+
+Watcom now emits the two-byte addition of the partial second in
+[CD playback](../src/fate/cd_track_play.c). The empty register constraints
+preserve the two operands and the original order of the packet stores.
+The 435-byte object retains its instructions and 23 OMF fields.
+
 ### Crusher banks and sector effects
 
 The [crusher unit](../src/fate/crushers.c) compiles 15 consecutive
@@ -1609,12 +1622,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,691 | 90.124% |
+| Compiler-generated instructions | 373,693 | 90.125% |
 | Compiler tables and alignment | 5,323 | 1.284% |
-| Inline assembly in C objects | 15,183 | 3.662% |
+| Inline assembly in C objects | 15,181 | 3.661% |
 | Standalone assembly, tables and alignment | 20,442 | 4.930% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,625 | 8.592% |
+| **Known assembly including inline assembly** | 35,623 | 8.591% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

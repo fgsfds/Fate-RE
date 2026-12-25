@@ -78,6 +78,35 @@ class ValidationCLI(unittest.TestCase):
 
 
 class TargetedFixtureModes(unittest.TestCase):
+    def test_scalar_objects_use_the_full_verifier_and_never_count_as_code(self):
+        from verify_animation_defaults import SCALAR_OBJECTS
+        self.assertEqual(set(SCALAR_OBJECTS), {'navdata', 'animdefs', 'mousedef', 'framedat'})
+        with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
+            build = Path(directory)
+            args = SimpleNamespace(build=build, reference=Path('original.exe'), command='batch',
+                                   fixtures=False, jobs=1)
+            (build / 'navdata.obj').write_bytes(b'new object')
+            stack.enter_context(patch.object(restore, 'verified_reference', return_value=b'original'))
+            stack.enter_context(patch.object(restore, 'compile_units', return_value={}))
+            stack.enter_context(patch.object(restore, 'assert_fresh', side_effect=lambda p, names:
+                                           {name: {'key': 'fresh'} for name in names}))
+            stack.enter_context(patch('validation_workflow.validation_inputs', return_value={}))
+            code = stack.enter_context(patch.object(restore, 'verify_objects', return_value=[{'symbol': 'leaf_'}]))
+            verified = Mock(return_value={'bytes': 56008})
+            stack.enter_context(patch.dict(SCALAR_OBJECTS, navdata=verified))
+            report = restore.targeted(args, ['navdata', 'leaf'])
+            verified.assert_called_once_with(b'original', b'new object')
+            code.assert_called_once_with(args.reference, build, {'leaf'})
+            self.assertEqual(report['initialized_data'], {'navdata': {'bytes': 56008}})
+            self.assertEqual(report['routines'], [{'symbol': 'leaf_'}])
+            code.reset_mock()
+            self.assertEqual(restore.targeted(args, ['navdata'])['routines'], [])
+            code.assert_not_called()
+            verified.side_effect = ValueError('Unexpected relocation')
+            with self.assertRaisesRegex(ValueError, 'Unexpected relocation'):
+                restore.targeted(args, ['navdata'])
+            self.assertEqual(json.loads((build / 'targeted-validation.json').read_bytes())['status'], 'pending')
+
     def test_targeted_dependencies_and_fixtures_are_only_loaded_on_request(self):
         for requested in (False, True):
             with self.subTest(fixtures=requested), TemporaryDirectory() as directory, \

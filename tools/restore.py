@@ -402,7 +402,7 @@ def targeted(args, names):
     from validation_workflow import (
         ensure_dependencies, python_environment, StageRunner, run_fixtures, validation_inputs,
     )
-    verified_reference(args.reference)
+    exe = verified_reference(args.reference)
     snapshot = validation_inputs()
     args.build.mkdir(parents=True, exist_ok=True)
     report_path = args.build / 'targeted-validation.json'
@@ -412,10 +412,16 @@ def targeted(args, names):
     for fixture in selected:
         build_names.update(fixture.objects)
     result = compile_units(args.build, sorted(build_names), incremental=True)
+    data = {}
     if args.command == 'probe' and args.symbol:
         rows = research_probe(args, select_units(load_units(), names)[0])
     else:
-        rows = verify_objects(args.reference, args.build, set(names))
+        from verify_animation_defaults import SCALAR_OBJECTS
+        for name in sorted(SCALAR_OBJECTS.keys() & set(names)):
+            assert_fresh(args.build, {name})
+            data[name] = SCALAR_OBJECTS[name](exe, (args.build / (name + '.obj')).read_bytes())
+        code = set(names) - data.keys()
+        rows = verify_objects(args.reference, args.build, code) if code else []
     # Byte/LE verification needs only stdlib; install/reuse emulator dependencies
     # only when fixtures are requested and this object has a registered fixture.
     checks = []
@@ -440,12 +446,12 @@ def targeted(args, names):
     report = dict(
         reused_fixtures=sorted(cache.hits) if cache else [],
         status='passed', mode='targeted', whole_image_verified=False,
-        reference_sha256=TARGET_SHA256, routines=rows, fixtures=checks,
+        reference_sha256=TARGET_SHA256, routines=rows, initialized_data=data, fixtures=checks,
         fixtures_requested=args.fixtures, compile=result,
         validation_inputs=snapshot,
         unit_keys={name: row['key'] for name, row in assert_fresh(args.build, build_names).items()})
     write_json(report_path, report)
-    print(f'PASS: {len(rows)} exact CODE spans, {len(checks)} fixtures; {report_path}')
+    print(f'PASS: {len(rows)} exact CODE spans, {len(data)} DATA objects, {len(checks)} fixtures; {report_path}')
     if not checks:
         print('Bytes and LE sites/targets only; '
               + ('no behavioral fixture registered.' if args.fixtures

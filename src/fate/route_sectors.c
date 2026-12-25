@@ -4,10 +4,7 @@
  * the register constraints used for the original point and sector loads.
  */
 #include "routes.h"
-
-typedef char CheckPointStride[sizeof(Point) == 8 ? 1 : -1];
-
-extern unsigned char route_sector_lists[];
+#include "bsprite.h"
 
 typedef struct {
     long old_floor, zone_number, new_floor, actor_y, exit_index;
@@ -58,13 +55,6 @@ extern short get_cx(void);
 extern short get_ax(void);
 #pragma aux get_ax = "" value [ax] modify exact [];
 
-extern short route_sprite_extra[];
-
-extern long route_sprite_x[], route_sprite_y[];
-#define SPRITE_FIELD(field, offset) (*(field##_type *)((char *)route_sprite_##field + (offset)))
-typedef long x_type;
-typedef long y_type;
-typedef short extra_type;
 extern short put_ax(short);
 #pragma aux put_ax = "" parm [ax] value [ax] modify exact [];
 extern unsigned char put_dl(unsigned char);
@@ -81,14 +71,13 @@ extern unsigned char put_al(unsigned char);
 extern unsigned char put_ah(unsigned char);
 #pragma aux put_ah = "" parm [ah] value [ah] modify exact [];
 
-extern unsigned char route_ceiling_offsets[], route_floor_offsets[], route_widths[], route_next_hops[];
-#define ROUTE_VALUE(type, column, offset) (*(type *)((char *)route_##column + (offset)))
 /* The path selector removes the nine arguments staged by either entry. */
 extern void push_path_argument(long);
 #pragma aux push_path_argument = "" parm routine [] modify exact [];
-extern short route_sprite_sector[];
-extern long route_sprite_z[];
-#define SPRITE_AT(type, field, offset) (*(type *)((char *)route_sprite_##field + (offset)))
+/* The original code scales each byte index once. Let OMF addends select
+ * fields within the shared record and sprite arrays. */
+#define ROUTE_AT(offset) ((RouteRecord *)((char *)route_records + (offset)))
+#define SPRITE_AT(offset) ((spritetype *)((char *)sprite + (offset)))
 #define FLOOR_AT(offset) (*(long *)((char *)route_sector_floor_z + (offset)))
 extern short get_dx(void);
 #pragma aux get_dx = "" value [dx] modify exact [];
@@ -166,14 +155,14 @@ void route_actor_toward_target(short actor, long target_x, long target_y, short 
     SLOT(long, actor_sprite, 0) = get_eax();
     put_eax(get_ax());
     put_eax(get_eax() * 44);
-    put_bx(SPRITE_FIELD(extra, get_eax()));
+    put_bx(SPRITE_AT(get_eax())->extra);
     put_ebx((short)(get_bx() & 0x4000));
     if (get_ebx() != 0)
         goto done;
     put_dl(route_actor_sequence[get_edx()]);
     SLOT(unsigned char, step, 0) = get_dl();
-    put_edx(SPRITE_FIELD(x, get_eax()));
-    put_eax(SPRITE_FIELD(y, get_eax()));
+    put_edx(SPRITE_AT(get_eax())->x);
+    put_eax(SPRITE_AT(get_eax())->y);
     put_ecx(0);
     SLOT(long, actor_y, 0) = get_eax();
     goto check_bounds;
@@ -256,17 +245,17 @@ check_bounds:
         push_path_argument(get_eax());
         put_eax(SLOT(short, current, 2));
         put_eax(get_eax() * sizeof(RouteRecord));
-        put_edi(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
+        put_edi(ROUTE_AT(get_eax())->ceiling_delta);
         push_path_argument(get_edi());
-        floor_offset = ROUTE_VALUE(long, floor_offsets, get_eax());
+        floor_offset = ROUTE_AT(get_eax())->floor_delta;
         retain_frame_value();
         push_path_argument(floor_offset);
-        put_edx(ROUTE_VALUE(short, widths, get_eax()));
+        put_edx(ROUTE_AT(get_eax())->width);
         push_path_argument(get_edx());
-        put_edx(ROUTE_VALUE(long, next_hops, get_eax()));
+        put_edx((long)ROUTE_AT(get_eax())->next_hops);
         push_path_argument(get_edx());
-        put_ebx(ROUTE_VALUE(long, sector_lists, get_eax()));
-        put_ecx(ROUTE_VALUE(long, records, get_eax()));
+        put_ebx((long)ROUTE_AT(get_eax())->sectors);
+        put_ecx((long)ROUTE_AT(get_eax())->points);
         push_path_argument(get_ebx());
         put_eax(SLOT(short, actor_sprite, 7));
         push_path_argument(get_ecx());
@@ -342,9 +331,9 @@ check_bounds:
     sector_index = hold_waypoint_x(points[point].x, point);
     put_edi(points[point].y);
     put_ebx(sprite_index * 44);
-    sectors = (short *)put_eax((long)*(short **)(route_sector_lists + get_eax()));
+    sectors = (short *)put_eax((long)ROUTE_AT(get_eax())->sectors);
     destination_sector(sectors[sector_index]);
-    put_edx(SPRITE_AT(short, sector, get_ebx()));
+    put_edx(SPRITE_AT(get_ebx())->sectnum);
     SLOT(long, sector, 0) = get_eax();
 
     /* Keep the sprite at the same height relative to the new sector floor. */
@@ -364,15 +353,15 @@ check_bounds:
     put_eax(FLOOR_AT(get_eax()));
     put_ecx(get_ecx() - get_eax());
     put_eax(get_ecx());
-    put_ecx(SPRITE_AT(long, z, get_ebx()));
+    put_ecx(SPRITE_AT(get_ebx())->z);
     put_ecx(get_ecx() + get_eax());
     put_eax(sprite_index);
-    SPRITE_AT(long, z, get_ebx()) = get_ecx();
+    SPRITE_AT(get_ebx())->z = get_ecx();
     changespritesect(get_eax(), get_edx());
     put_eax(actor);
-    SPRITE_AT(long, x, get_ebx()) = get_esi();
+    SPRITE_AT(get_ebx())->x = get_esi();
     put_esi(-1);
-    SPRITE_AT(long, y, get_ebx()) = get_edi();
+    SPRITE_AT(get_ebx())->y = get_edi();
     actor_route_cache[get_eax()].x = get_esi();
     goto done;
 
@@ -386,15 +375,15 @@ move_to_exit:
     push_path_argument(get_eax());
     put_eax(SLOT(short, current, 2));
     put_eax(get_eax() * sizeof(RouteRecord));
-    put_edx(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
+    put_edx(ROUTE_AT(get_eax())->ceiling_delta);
     push_path_argument(get_edx());
-    put_ebx(ROUTE_VALUE(long, floor_offsets, get_eax()));
+    put_ebx(ROUTE_AT(get_eax())->floor_delta);
     push_path_argument(get_ebx());
-    put_edx(ROUTE_VALUE(short, widths, get_eax()));
-    put_ecx(ROUTE_VALUE(long, next_hops, get_eax()));
+    put_edx(ROUTE_AT(get_eax())->width);
+    put_ecx((long)ROUTE_AT(get_eax())->next_hops);
     push_path_argument(get_edx());
-    put_esi(ROUTE_VALUE(long, sector_lists, get_eax()));
-    put_edi(ROUTE_VALUE(long, records, get_eax()));
+    put_esi((long)ROUTE_AT(get_eax())->sectors);
+    put_edi((long)ROUTE_AT(get_eax())->points);
     push_path_argument(get_ecx());
     put_eax(SLOT(short, exit_index, 6));
     push_path_argument(get_esi());

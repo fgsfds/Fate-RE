@@ -24,6 +24,7 @@ RESTORE = routes.BASE + routes.SIZE - 7
 FORMAT = FUNCTION_ADDRESSES['format_route_error_']
 REPORT = FUNCTION_ADDRESSES['report_route_error_']
 UPDATE = FUNCTION_ADDRESSES['updatesector_']
+SPRITE_SECTOR, SPRITE_EXTRA = 24, 42
 STACK, WAYPOINTS, SECTORS = 0x3f0000, 0x100000, 0x101000
 
 
@@ -88,8 +89,8 @@ def zone_selection(code, actor, destination, bounds, expected, *, scripted=False
     emulator.mem_write(DATA_OFFSETS['_route_actor_sprite'] + 4, pack('<h', 3))
     emulator.mem_write(DATA_OFFSETS['_route_actor_sequence'] + 2, b'\x19')
     sprite = 44 * 3
-    emulator.mem_write(DATA_OFFSETS['_route_sprite_x'] + sprite, pack('<ii', *actor))
-    emulator.mem_write(DATA_OFFSETS['_route_sprite_extra'] + sprite, pack('<h', 0x4000 if scripted else 0))
+    emulator.mem_write(DATA_OFFSETS['_sprite'] + sprite, pack('<ii', *actor))
+    emulator.mem_write(DATA_OFFSETS['_sprite'] + SPRITE_EXTRA + sprite, pack('<h', 0x4000 if scripted else 0))
     emulator.mem_write(DATA_OFFSETS['_route_zone_bounds'], pack('<I', WAYPOINTS))
     emulator.mem_write(DATA_OFFSETS['_route_last_zone'], pack('<h', len(bounds) - 1))
     emulator.mem_write(WAYPOINTS, b''.join(pack('<iiii', *row) for row in bounds))
@@ -139,8 +140,8 @@ def zone_crossing(code, x, y, expected, *, point_index=0):
         emulator.mem_write(SECTORS + 32 + index * 2, pack('<h', sector))
         emulator.mem_write(data['_route_sector_floor_z'] + sector * 40, pack('<i', height))
     sprite = 3 * 44
-    emulator.mem_write(data['_route_sprite_x'] + sprite, pack('<iii', x, y, 780))
-    emulator.mem_write(data['_route_sprite_sector'] + sprite, pack('<h', 3))
+    emulator.mem_write(data['_sprite'] + sprite, pack('<iii', x, y, 780))
+    emulator.mem_write(data['_sprite'] + SPRITE_SECTOR + sprite, pack('<h', 3))
     emulator.mem_write(data['_route_sector_floor_z'] + 3 * 40, pack('<i', 4000))
     cache = data['_actor_route_cache'] + 2 * 8
     emulator.mem_write(cache, pack('<ii', 23, 25))
@@ -162,7 +163,7 @@ def zone_crossing(code, x, y, expected, *, point_index=0):
     assert emulator.reg_read(UC_X86_REG_ESP) == STACK
     assert changes == ([(3, dest_sector)] if expected else [])
     expected_position = (dest_x, dest_y, 780 + floor - 4000) if expected else (x, y, 780)
-    assert unpack_from('<iii', emulator.mem_read(data['_route_sprite_x'] + sprite, 12)) == expected_position
+    assert unpack_from('<iii', emulator.mem_read(data['_sprite'] + sprite, 12)) == expected_position
     assert unpack_from('<ii', emulator.mem_read(cache, 8)) == ((-1, 25) if expected else (23, 25))
 
 
@@ -254,7 +255,7 @@ def run_route(code, *, cached, scripted, delta=None):
         cpu.mem_write(WAYPOINTS + 40, pack('<ii', -290, 340))
         cpu.mem_write(SECTORS + 34, pack('<h', 19))
         cpu.mem_write(sprite + 8, pack('<i', 780))
-        cpu.mem_write(data['_route_sprite_sector'] + 44 * 3, pack('<h', 3))
+        cpu.mem_write(data['_sprite'] + SPRITE_SECTOR + 44 * 3, pack('<h', 3))
         for sector, height in ((3, 4000), (19, 1200)):
             cpu.mem_write(data['_route_sector_floor_z'] + 40 * sector, pack('<i', height))
 

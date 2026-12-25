@@ -1,16 +1,7 @@
 #ifndef FATE_NAVDATA_H
 #define FATE_NAVDATA_H
 
-#pragma pack(push, 1)
-
-typedef struct {
-    unsigned char *waypoints;
-    unsigned char *sector_workspace;
-    unsigned char *next_hops;
-    short width;
-    long ceiling_trace;
-    long floor_trace;
-} RouteRecord;
+#pragma pack(1)
 
 typedef struct {
     long zone_bounds[36];
@@ -316,9 +307,7 @@ struct BoardNavigationLayouts {
     CommonNavigation board_24;
     NavigationBoard25 board_25;
 };
-#pragma pack(pop)
-
-typedef char RouteRecordSize[sizeof(RouteRecord) == 22 ? 1 : -1];
+#pragma pack()
 
 typedef char BoardNavigationDataSize[sizeof(struct BoardNavigationLayouts) == 56008 ? 1 : -1];
 

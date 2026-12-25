@@ -719,6 +719,10 @@ def vga_sites(name, sites):
               if name in counts}
     if name in PORTS:
         scopes['setxmode'] = MODE_X, MODE_X_SIZE, PORTS[name][2]
+    if name == 'koutpw':
+        scopes['dorotatesprite'] = SPRITE, ROTATE_END - SPRITE, len(SPRITE_PORTS)
+        if sites.get('dorotatesprite') != [hex(SPRITE + i) for i in SPRITE_PORTS]:
+            raise ValueError('Unexpected sprite VGA writes')
     if sites.keys() != scopes.keys():
         raise ValueError('Unexpected VGA helper functions')
     for public, (start, size, count) in scopes.items():
@@ -727,6 +731,115 @@ def vga_sites(name, sites):
                 or any(not start <= site <= start + size - len(opcode) for site in offsets)):
             raise ValueError('Unexpected VGA instruction range in ' + public)
     return len(opcode), digest(opcode)
+
+
+ROTATE, SPRITE, ROTATE_END = 0x13977, 0x13ba2, 0x1592b
+SPRITE_PORTS = (0x1c2a, 0x1c49)
+INTERPOLATE = 'qinterpolatedown16short'
+
+
+def rotation_signature(parsed, *, historical=False):
+    """Compare both publics, including unbound addends and ordered symbolic fields."""
+    segments, publics, externals, groups, fixups = parsed
+    code = segments[1]['data']
+    start = ROTATE if historical else 0
+    end = start + ROTATE_END - ROTATE
+    entries = sorted((o, n) for k, o, n in publics if k == 1)
+    expected = [(start, 'rotatesprite_'), (start + SPRITE - ROTATE, 'dorotatesprite_')]
+    if historical:
+        entries = [(o, n) for o, n in entries if start <= o <= end]
+        expected.append((end, 'clippoly4_'))
+    if entries != expected or len(code) < end or (not historical and len(code) != end):
+        raise ValueError('Unexpected rotation public layout')
+    fields = []
+    for f in fixups:
+        if f.segment != 1 or f.offset >= end or f.offset + f.width <= start:
+            continue
+        if (not start <= f.offset <= end - 4 or f.width != 4 or f.location != 9 or
+                f.displacement or f.frame != (1, 2) or 2 not in groups or
+                f.target[0] != 2 or not 0 < f.target[1] < len(externals)):
+            raise ValueError('Unexpected rotation fixup')
+        name = externals[f.target[1]]
+        if historical and name == '_vidoption':
+            name = '_video_backend'
+        fields.append((f.offset - start, f.relative, name))
+    if (len(fields) != 360 or len({i for i, _, _ in fields}) != 360 or
+            sum(rel for _, rel, _ in fields) != 67):
+        raise ValueError('Unexpected rotation reference counts')
+    return code[start:end], fields
+
+
+def check_sprite_paths(instructions, fields, body, image, pointers, data):
+    """Both clip arrays reach the same code by one jump and one fallthrough."""
+    lo, entry, end = 0x484, 0x4eb, 0x532
+    edges = []
+    for pc, (_, op, dest) in instructions.items():
+        if not op.startswith('j'):
+            continue
+        target = int(dest, 0) if dest.startswith('0x') else -1
+        if entry <= pc < end:
+            if not entry <= target <= end or target not in instructions:
+                raise ValueError('Unexpected interpolation helper branch')
+        elif lo <= pc < entry or lo <= target < end:
+            edges.append((pc, op, target))
+    if (edges != [(0x492, 'jle', 0x4be), (0x4bc, 'jmp', entry)] or
+            instructions.get(0x4e9) != (2, 'mov', 'ecx, edi') or
+            not {lo, 0x4be, entry, end} <= instructions.keys()):
+        raise ValueError('Unexpected sprite interpolation branches')
+    operands = [(0x4b8, False, '_uplc'), (0x4e5, False, '_dplc')]
+    caller = bytearray(body[lo:end])
+    if [(i, r, n) for i, r, n in fields if lo - 4 < i < end] != operands:
+        raise ValueError('Unexpected sprite interpolation operands')
+    targets = []
+    raw = RAW + SPRITE
+    base = raw - 0x25600
+    for off, _, name in operands:
+        if any(caller[off-lo:off-lo+4]):
+            raise ValueError('Unexpected sprite interpolation addend')
+        caller[off-lo:off-lo+4] = data[name].to_bytes(4, 'little')
+        targets.append((base + off, 0x80000 + data[name]))
+    if (caller != image[raw+lo:raw+end] or
+            list(pointers.between(base+lo, base+end)) != targets):
+        raise ValueError('Unexpected sprite interpolation context or LE targets')
+
+
+def add_sprite_sites(table, source, engine, kit, reference):
+    from build_watcom100a import compile_modules, rotated_sprite
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from compare_exe import TARGET_SHA256
+    from le_fixups import read_le_fixups
+    from verify_c_leaf import DATA_OFFSETS, parsed_leaf_object
+    image = reference.read_bytes()
+    if digest(image) != TARGET_SHA256:
+        raise ValueError('Expected exact demo image')
+    code, fields = rotation_signature(engine, historical=True)
+    module = rotated_sprite()
+    with TemporaryDirectory(prefix='rotation-', dir=ROOT / 'work') as tmp:
+        stage = Path(tmp)
+        compile_modules(kit, stage, [module])
+        rebuilt = parsed_leaf_object((stage / module.name).read_bytes())
+    if rotation_signature(rebuilt) != (code, fields):
+        raise ValueError('Restored rotation differs from ENGINE.OBJ')
+    text = (ROOT / 'src/engine/rotated_sprite.c').read_text(encoding='ascii')
+    restored = definition(text[text.index('void rotatesprite('):], 'dorotatesprite')
+    early = early_paths(definition(source, 'dorotatesprite'), 'dorotatesprite', DRAW_CUTOFFS)
+    for caller in (early, restored):
+        args = re.findall(r'\bqinterpolatedown16short\(([^;]+)\);', re.sub(r'\s+', '', caller))
+        if (args != ['(long)(&uplc[dax1]),dax2-dax1,yplc,yinc',
+                     '(long)(&dplc[dax2]),dax1-dax2,yplc,yinc'] or
+                body_calls(caller).count('koutpw') != 2):
+            raise ValueError('Unexpected sprite helper calls')
+    shift = SPRITE - ROTATE
+    body = code[shift:]
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    instructions = {pc: (size, op, args) for pc, size, op, args in decoder.disasm_lite(body, 0)}
+    check_sprite_paths(instructions, [(i-shift, r, n) for i, r, n in fields], body,
+                       image, read_le_fixups(image)['pointers'], DATA_OFFSETS)
+    writes = tuple(pc for pc, ins in instructions.items() if ins == (2, 'out', 'dx, ax'))
+    if (writes != SPRITE_PORTS or any(i-3 <= off-shift < i+2 for i in writes for off, _, _ in fields)
+            or any(image[RAW+SPRITE+i:RAW+SPRITE+i+2] != VGA_BYTES['koutpw'] for i in writes)):
+        raise ValueError('Unexpected sprite VGA instructions')
+    table['koutpw']['sites']['dorotatesprite'] = [hex(SPRITE+i) for i in writes]
 
 
 # For these revision differences check all three views together. Counts in
@@ -743,6 +856,7 @@ DRAW_SITES = {
         'divscale32': (1, 1, (0x3b3,)),
     }),
     'dorotatesprite': ('rotated_sprite', {
+        INTERPOLATE: (2, 2, (0x4eb,)),
         'scale': (3, 3, (0x14c, 0x15e)),
         'mulscale16': (9, 8, (0x185, 0x195, 0x1f6, 0x20d, 0x4a6, 0x4d0, 0x660, 0x677)),
         'divscale32': (1, 1, (0x605,)),
@@ -774,7 +888,7 @@ def check_draw_sites(publics, counts, sites):
     return reviewed
 
 
-def generate(directory, obj, rekit=None):
+def generate(directory, obj, rekit=None, *, rotation=None):
     from verify_c_leaf import parsed_leaf_object
     source = checked(directory / 'ENGINE.C', SOURCE).decode('cp437').replace('\r', '')
     header = checked(directory / 'PRAGMAS.H', PRAGMAS)
@@ -809,6 +923,10 @@ def generate(directory, obj, rekit=None):
         entry['sites'][symbol] = [hex(off) for off in offsets]
     table.update(mode_x_sites(source, header, engine))
     add_column_sites(table, source, header, engine)
+    if rotation:
+        add_sprite_sites(table, source, engine, *rotation)
+    else:
+        del table[INTERPOLATE]['sites']['dorotatesprite']
     check_boundaries(code, publics, table, fixups)
     return dict(pins=PINS, helpers=table)
 
@@ -1021,14 +1139,20 @@ if __name__ == '__main__':
     parser.add_argument('obj', type=Path, help='Original October 1995 ENGINE.OBJ for comparison')
     parser.add_argument('--game-source', type=Path, help='Optional pinned GAME.C for the overlay call sequence')
     parser.add_argument('--rekit', type=Path, help='Also recheck relocated helpers with matching-decomp 2.5.157+')
+    parser.add_argument('--rotation', type=Path, nargs=2, metavar=('WATCOM100A', 'REFERENCE'),
+                        help='Rebuild the full sprite unit and check both paths against the demo')
     args = parser.parse_args()
     if args.game_source:
         text = checked(args.game_source, GAME).decode('cp437').replace('\r', '')
         if overlay_calls(text, 'drawoverheadmap') != OVERLAY:
             raise ValueError('Unexpected overhead map helper sequence in the original GAME.C')
         print(f'PASS: {len(OVERLAY)} historical overhead map helper calls')
-    result = generate(args.directory, args.obj, args.rekit)
+    result = generate(args.directory, args.obj, args.rekit, rotation=args.rotation)
     expected = json.loads(LEDGER.read_bytes())
+    if not args.rotation:
+        for name in (INTERPOLATE, 'koutpw'):
+            del expected['helpers'][name]['sites']['dorotatesprite']
+        print('SKIPPED: supply --rotation to verify sprite interpolation and VGA writes')
     if args.rekit is None:
         for name in RELOCATED:
             del expected['helpers'][name]

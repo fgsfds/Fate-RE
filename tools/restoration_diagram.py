@@ -19,7 +19,7 @@ LINKED = (
     ('PCM mixer', 10408, 640),
     ('Board actors, sequences and crushers', 32303 + 18114 + 3766 + 391 + 181, 4535 + 133 + 34 + 17),
     ('Movement and collision queries', 10309 + 9057 - 823, 235 + 122 - 33),
-    ('Board path initializers', 13259, 839),
+    ('Board paths and actor routing', 13259 + 1886, 839 + 176),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
     ('Cache, networking and DPMI', 11881 + 10, 709),
     ('VESA, room and sprite renderer', 62605 - 10 - 225 - 1192 - 336 - 999, 3602 - 56 - 8 - 20),

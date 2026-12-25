@@ -66,7 +66,7 @@ its `PRAGMAS.H`, `VES2.H` and `ENGINE.C`, and the historical object listed in th
 checkout with the pinned Python dependencies available and DOSBox idle.
 
 ```powershell
-python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.OBJ> --rekit <matching-decomp/scripts/rekit.py>
+python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.OBJ> --rekit <matching-decomp/scripts/rekit.py> --rotation <Watcom-10.0a-directory> <reference.exe>
 ```
 
 The [audit](../tools/build_inline_evidence.py) verifies all four inputs and
@@ -82,6 +82,18 @@ require their pinned length and SHA-256, checked source counts and
 instruction boundaries. The
 audit disassembles each owning public from its start to check both ends
 of every accepted expansion, including those with relocations.
+
+The optional `--rotation` check builds the queue and renderer together with
+Watcom 10.0a. Both publics agree with the original over 8,116 unbound bytes
+and 360 ordered OMF fields, including 67 relative calls. The only external
+name change is `_vidoption` to `_video_backend`. The two clip array paths
+in `dorotatesprite` converge at `+0x4eb`. The audit verifies the jump and
+fallthrough, both symbolic operands, the 174-byte caller context and its
+two LE targets. It checks both VGA word writes separately. Of the 71 bytes
+in the shared interpolation helper, the bundled build already generates
+43 in C. Only its remaining 28 inline bytes and the four bytes of port I/O
+receive assembly provenance. The historical build has 75 inline bytes
+at these sites. Neither profile changes its compiler or assembly totals.
 
 Use matching-decomp 2.5.157 or later with Capstone for the second pass.
 It compiles the four relocated helpers from `ENGINE.C`. The plugin compares
@@ -122,7 +134,7 @@ return varies with layout. This proves 40 more sites covering 56 bytes,
 including the eight VGA latch reads and eight writes in `printext16`.
 Watcom combines two pairs of split-glyph paths.
 
-There are 920 expansions of 84 helpers covering 10,455 bytes.
+There are 923 expansions of 84 helpers covering 10,530 bytes.
 
 The `DRAW_SITES` checks compare three things for each disputed group.
 They count calls on the selected revision path and in the restored

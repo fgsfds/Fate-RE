@@ -736,6 +736,13 @@ WLINK places the entries in demo order with no return stubs or post-link
 changes. WMAKE reads [the linker response](paths.rsp) after the archive
 and caller are up to date.
 
+The [second response file](routes.rsp) links the complete
+[actor dispatcher](../../src/fate/route_sectors.c) to the same archive.
+Only the dispatcher refers to the 25 board entries. The
+[link harness](rtehost.c) supplies storage and services outside this
+group. Neither image is a runnable game. WCC386 10.5 builds the same
+five objects for both linker and C library versions.
+
 Build two fresh stages. Verification uses matching-decomp 2.5.197 or newer.
 The reference and exact build objects are optional inputs to the checker.
 
@@ -743,9 +750,12 @@ The reference and exact build objects are optional inputs to the checker.
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths
 $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths
 python experiments/conventional/check_paths.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
+$c = .experimentsconventionaluild.ps1 -Watcom $watcom -Target paths -Watcom100a $kit
+$d = .experimentsconventionaluild.ps1 -Watcom $watcom -Target paths -Watcom100a $kit
+python experiments/conventional/check_paths.py $c $rekit --repeat $d --reference work/reference.exe --controls work/exact
 ```
 
-Both stages reproduced the same three objects and 91,017-byte executable
+The 10.5 control stages reproduced the same 91,017-byte executable
 with SHA-256 `6d197d73b2e5d8ecbcea5eb2f55229193adbce0f69f6089ca41e6b2abff4a67d`.
 Only the WLIB member timestamps and their checksums differed. The linker
 generated 916 LE records for 915 sites across 18 pages in two objects.
@@ -755,6 +765,16 @@ against the linked image. With both optional inputs it also compares
 all 25 independent objects, their ordered fixups, and the demo placements.
 The [behavior test](../../tools/check_sprite_path_initializers.py) checks all
 263 route records separately.
+
+Each pair also reproduces its dispatcher image, 92,985 bytes for WLINK
+10.5 and 92,473 for WLINK 10.0. Both have 1,065 distinct LE sites.
+The dispatcher adds a 100-byte table and 1,786 instruction bytes.
+Its 26 local CODE fixups include the table reference. All 150 DATA
+references retain their target object. The 34 relative calls include
+the 25 board initializers in reverse board-number order. Each entry
+is checked against the corresponding call and its provider in the map.
+The combined demo coverage is 15,145 bytes and 1,015 unique LE sites.
+The control, harnesses, C runtime and data table add no CODE credit.
 
 ## Linked wall and slope geometry
 

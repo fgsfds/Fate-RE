@@ -250,6 +250,67 @@ mulscale16();
         with self.assertRaisesRegex(ValueError, 'VGA'):
             helpers.vga_sites('readpixel', reads)
 
+    def test_rotation_requires_both_publics_and_all_ordered_external_fields(self):
+        def verify(historical=False, *, name=None, drop=False, swap=False, frame=(1, 2)):
+            start = helpers.ROTATE if historical else 0
+            end = start + 8116
+            publics = [(1, start, 'rotatesprite_'), (1, start + 555, 'dorotatesprite_')]
+            if historical:
+                publics.append((1, end, 'clippoly4_'))
+            if drop:
+                del publics[1]
+            label = name or ('_vidoption' if historical else '_video_backend')
+            fixups = [SimpleNamespace(segment=1, offset=start+4*i, width=4, location=9,
+                                      displacement=0, frame=frame, target=(2, 1), relative=i < 67)
+                      for i in range(360)]
+            if swap:
+                fixups[0], fixups[1] = fixups[1], fixups[0]
+            return helpers.rotation_signature(([None, dict(data=bytes(end))], publics,
+                                               [None, label], {2}, fixups), historical=historical)
+        match = verify(True)
+        self.assertEqual(verify(), match)
+        self.assertNotEqual(verify(name='_other_backend'), match)
+        self.assertNotEqual(verify(swap=True), match)
+        with self.assertRaisesRegex(ValueError, 'public'):
+            verify(drop=True)
+        with self.assertRaisesRegex(ValueError, 'fixup'):
+            verify(frame=(1, 3))
+
+    def test_sprite_shared_helper_requires_paths_operands_and_le_targets(self):
+        raw = helpers.RAW + helpers.SPRITE
+        base = raw - 0x25600
+        fields = [(0x4b8, False, '_uplc'), (0x4e5, False, '_dplc')]
+        data = {'_uplc': 42, '_dplc': 64}
+        image = bytearray(raw + 0x532)
+        targets = []
+        for off, _, key in fields:
+            image[raw+off:raw+off+4] = data[key].to_bytes(4, 'little')
+            targets.append((base + off, 0x80000 + data[key]))
+        ins = {i: (1, 'nop', '') for i in (0x484, 0x4be, 0x4eb, 0x532)}
+        ins.update({0x492: (2, 'jle', '0x4be'), 0x4bc: (2, 'jmp', '0x4eb'),
+                    0x4e9: (2, 'mov', 'ecx, edi'), 0x4ed: (2, 'je', '0x532')})
+
+        def verify(changes=None, refs=fields, le=targets, body=bytes(0x532)):
+            pointers = SimpleNamespace(between=lambda lo, hi: [(a, v) for a, v in le if lo <= a < hi])
+            helpers.check_sprite_paths({**ins, **(changes or {})}, refs, body, image, pointers, data)
+        verify()
+        for edit in [{0x492: (2, 'jle', '0x4bf')}, {0x4bc: (2, 'jmp', '0x4ed')},
+                     {0x4e9: (2, 'mov', 'edi, ecx')}, {0x4ed: (2, 'je', '0x530')},
+                     {0x340: (2, 'jmp', '0x4ed')}]:
+            with self.assertRaisesRegex(ValueError, 'branch'):
+                verify(edit)
+        with self.assertRaisesRegex(ValueError, 'operands'):
+            verify(refs=[(0x4b8, False, '_dplc'), fields[1]])
+        with self.assertRaisesRegex(ValueError, 'LE'):
+            verify(le=[targets[0], (targets[1][0], targets[0][1])])
+        with self.assertRaisesRegex(ValueError, 'addend'):
+            verify(body=bytes(0x4b8) + b'\1' + bytes(0x79))
+        sites = json.loads(helpers.LEDGER.read_bytes())['helpers']['koutpw']['sites']
+        helpers.vga_sites('koutpw', sites)
+        sites['dorotatesprite'][0] = '0x157cd'
+        with self.assertRaisesRegex(ValueError, 'VGA'):
+            helpers.vga_sites('koutpw', sites)
+
     def test_mode_x_requires_six_flat_external_operands(self):
         code = bytes(helpers.MODE_X_SIZE)
         slots = (54, 412, 435, 451, 467, 1368)
@@ -515,8 +576,9 @@ void clipmove(void)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (84, 920, 10455))
-        for name, total in [('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 92),
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (84, 923, 10530))
+        self.assertEqual(doc['helpers'][helpers.INTERPOLATE]['sites']['dorotatesprite'], ['0x1408d'])
+        for name, total in [('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 94),
                             ('koutp', 37), ('kinp', 15), ('drawpixel', 8), ('readpixel', 8)]:
             row = doc['helpers'][name]
             self.assertEqual(sum(map(len, row['sites'].values())), total)

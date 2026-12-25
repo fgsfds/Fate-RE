@@ -39,27 +39,16 @@ def verify(exe, directory, binaries):
     rows.append(dict(kind='startup strings', object='maintext.obj',
                      object_sha256=strings['object_sha256'], bytes=strings['bytes'],
                      raw_offset=strings['raw_offset'], ds_offset=strings['ds_offset']))
-    from verify_animation_defaults import verify as animation_verify, verify_frames, verify_scalars
-    animation = animation_verify(exe, (directory/'animdefs.obj').read_bytes())
-    rows.append(dict(kind='animation defaults', object='animdefs.obj',
-                     object_sha256=animation['object_sha256'], bytes=animation['bytes'],
-                     raw_offset=animation['raw_offset'], ds_offset=animation['ds_offset']))
-    mouse = verify_scalars(exe, (directory/'mousedef.obj').read_bytes(), 0xaf081,
-                           0x13a81, 8, [('_mouse_x_scale', 0), ('_mouse_y_scale', 4)])
-    rows.append(dict(kind='mouse sensitivity defaults', object='mousedef.obj',
-                     object_sha256=mouse['object_sha256'], bytes=mouse['bytes'],
-                     raw_offset=mouse['raw_offset'], ds_offset=mouse['ds_offset']))
-    navigation = verify_scalars(exe, (directory/'navdata.obj').read_bytes(), 0xa031c,
-                                0x4d1c, 56008, [('_board_path_data', 0)])
-    rows.append(dict(kind='board navigation layouts', object='navdata.obj',
-                     object_sha256=navigation['object_sha256'], bytes=navigation['bytes'],
-                     payload_sha256=navigation['payload_sha256'],
-                     raw_offset=navigation['raw_offset'], ds_offset=navigation['ds_offset']))
-    frames = verify_frames(exe, (directory/'framedat.obj').read_bytes())
-    rows.append(dict(kind='board scripts and animation tables', object='framedat.obj',
-                     object_sha256=frames['object_sha256'], bytes=frames['bytes'],
-                     payload_sha256=frames['payload_sha256'],
-                     raw_offset=frames['raw_offset'], ds_offset=frames['ds_offset']))
+    from verify_animation_defaults import SCALAR_OBJECTS
+    for name, kind in [('animdefs', 'animation defaults'), ('mousedef', 'mouse sensitivity defaults'),
+                       ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables')]:
+        obj = name + '.obj'
+        verified = SCALAR_OBJECTS[name](exe, (directory / obj).read_bytes())
+        row = dict(kind=kind, object=obj, object_sha256=verified['object_sha256'], bytes=verified['bytes'],
+                   raw_offset=verified['raw_offset'], ds_offset=verified['ds_offset'])
+        if name in ('navdata', 'framedat'):
+            row['payload_sha256'] = verified['payload_sha256']
+        rows.append(row)
     from verify_sequence_messages import verify as verify_messages
     messages = verify_messages(exe, (directory/'seqtexts.obj').read_bytes())
     rows.append(dict(kind='sequence and sprite diagnostics', object='seqtexts.obj',

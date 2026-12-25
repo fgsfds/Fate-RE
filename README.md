@@ -16,11 +16,11 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.592%** of 414,639 CODE bytes.
+**Known assembly remaining 8.591%** of 414,639 CODE bytes.
 This includes 20,442 standalone bytes (4.930%, including tables and alignment)
-and 15,183 inline bytes (3.662%).
+and 15,181 inline bytes (3.661%).
 
-C generated **373,691 instruction bytes (90.124%)**.
+C generated **373,693 instruction bytes (90.125%)**.
 Compiler tables and alignment account for 5,323 more bytes.
 All CODE bytes are now accounted for.
 
@@ -36,13 +36,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 225,128 distinct CODE bytes (54.295%).
-WLINK placed 225,128 of those bytes (54.295% of demo CODE)
+WMAKE built 227,014 distinct CODE bytes (54.750%).
+WLINK placed 227,014 of those bytes (54.750% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **13,430 of 22,549 unique LE relocation
-sites in demo CODE (59.559%)**. This measures the
+The linked ranges contain **13,606 of 22,549 unique LE relocation
+sites in demo CODE (60.340%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -56,7 +56,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | PCM mixer | WLINK | 10,408 | 640 |
 | Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |
 | Movement and collision queries | WLINK | 18,543 | 324 |
-| Board path initializers | WLINK | 13,259 | 839 |
+| Board paths and actor routing | WLINK | 15,145 | 1,015 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Cache, networking and DPMI | WLINK | 11,891 | 709 |
 | VESA, room and sprite renderer | WLINK | 59,843 | 3,518 |

@@ -69,15 +69,15 @@ gchost.obj : gchost.c
 startup.exe : gamecore.lib ksqrt.obj gchost.obj startup.rsp
     $(LD) @startup.rsp
 
-paths : paths.exe .SYMBOLIC
+paths : paths.exe routes.exe .SYMBOLIC
 
 # Keep each board entry intact without coalescing common instruction tails.
-brdpath.obj : brdpath.c navdata.h
+brdpath.obj : brdpath.c navdata.h navtypes.h
     $(CC) brdpath.c /4r /s /zm /bt=dos /fo=$@
 
 navdata.obj : navdata.c navdata.h
 
-pathhost.obj : pathhost.c navdata.h
+pathhost.obj : pathhost.c navtypes.h
     $(CC) pathhost.c $(HOSTFLAGS) /fo=$@
 
 paths.lib : brdpath.obj navdata.obj
@@ -85,6 +85,15 @@ paths.lib : brdpath.obj navdata.obj
 
 paths.exe : pathhost.obj paths.lib paths.rsp
     $(LD) @paths.rsp
+
+# Link the actual dispatcher against the same 25 providers as the control.
+routesec.obj : routesec.c routes.h bsprite.h navtypes.h
+
+rtehost.obj : rtehost.c routes.h bsprite.h navtypes.h
+    $(CC) rtehost.c $(HOSTFLAGS) /fo=$@
+
+routes.exe : rtehost.obj routesec.obj paths.lib routes.rsp
+    $(LD) @routes.rsp
 
 defaults : defaults.exe .SYMBOLIC
 

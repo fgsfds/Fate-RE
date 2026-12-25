@@ -66,9 +66,14 @@ source, ABI, spans, flags, fixtures and blockers. `doctor --build` checks report
 and artifact freshness. Follow those locations rather than reading all registries.
 
 Keep probes in ignored `work/` and the hash-verified reference separate from
-output. New candidates need a compiler-unit entry and supported bindings;
-research spans can use `--symbol`, `--raw-offset` and `--size`. DATA-only objects
-need whole-image validation. Source, flag and header changes invalidate the affected objects.
+output. New candidates need a compiler-unit entry and supported bindings.
+Research spans can use `--symbol`, `--raw-offset` and `--size`.
+Focused checks accept the single-segment DATA objects `animdefs`, `mousedef`,
+`framedat` and `navdata` alongside CODE. They use the same payload, public
+layout and relocation checks as full validation. The targeted report
+lists them under `initialized_data` and keeps them out of the CODE totals.
+Use whole-image validation for other DATA-only objects. Source, flag and
+header changes invalidate the affected objects.
 Register staged headers in the [header manifest](../tools/data/restoration-headers.txt).
 Register included C sources and their DOS names in the
 [include manifest](../tools/data/restoration-includes.txt). Keep the original

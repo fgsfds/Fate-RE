@@ -33,6 +33,23 @@ def verify(exe, blob):
     return verify_scalars(exe, blob, RAW, DS, SIZE, PUBLICS)
 
 
+def verify_mouse(exe, blob):
+    return verify_scalars(exe, blob, 0xaf081, 0x13a81, 8,
+                          [('_mouse_x_scale', 0), ('_mouse_y_scale', 4)])
+
+
+def verify_navigation(exe, blob):
+    return verify_scalars(exe, blob, 0xa031c, 0x4d1c, 56008, [('_board_path_data', 0)])
+
+
+# Only single-segment DATA objects with no external bindings qualify here.
+# Use the same bounds, public layouts and LE checks for both validation modes.
+SCALAR_OBJECTS = {
+    'animdefs': verify, 'mousedef': verify_mouse,
+    'navdata': verify_navigation, 'framedat': verify_frames,
+}
+
+
 def verify_scalars(exe, blob, raw, ds, size, symbols, *, allow_fills=False):
     if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
         raise ValueError('Unknown FATE.EXE')

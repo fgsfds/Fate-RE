@@ -24,7 +24,7 @@ if ($SosLibrary -and $Target -ne 'pcm') {
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -53,7 +53,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -69,7 +69,9 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
         $bundled[$Matches[2]] = $Matches[1]
     }
 }
-if ($Watcom100a) {
+# The route dispatcher needs the 10.5 stack argument schedule. Isolate
+# the linker/CRT difference by keeping both paths compilations on 10.5.
+if ($Watcom100a -and $Target -ne 'paths') {
     $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
         ConvertFrom-Json
     foreach ($path in 'binb/wcc386.exe', 'bin/w32run.exe', 'bin/dos4gw.exe') {
@@ -83,7 +85,12 @@ if ($Watcom100a) {
 }
 if ($legacyLink) {
     # DOS WLINK 10.0 reads WLSYSTEM.LNK from BINB. Keep WMAKE and WLIB
-    # on 10.5 and select the compiler, libraries and linker as a group.
+    # on 10.5 and select the libraries and linker together.
+    if ($Target -eq 'paths') {
+        $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
+            ConvertFrom-Json
+        Copy-PinnedInput (Join-Path $Watcom100a 'bin/dos4gw.exe') 'binw/dos4gw.exe' $pins.'bin/dos4gw.exe'
+    }
     New-Item -ItemType Directory -Path (Join-Path $stage 'binb') | Out-Null
     $legacy = @{
         'bin/wlink.exe' = '33379379fe3034b0083c4455b61600a841c7e97d9bd2dbb016176fd4536fb797'
@@ -376,6 +383,12 @@ if ($Target -eq 'paths') {
         'src/fate/sprite_path_initializers.c' = 'brdpath.c'
         'src/fate/sprite_navigation_data.c' = 'navdata.c'
         'src/fate/navdata.h' = 'navdata.h'
+        'src/fate/navtypes.h' = 'navtypes.h'
+        'src/fate/route_sectors.c' = 'routesec.c'
+        'src/fate/routes.h' = 'routes.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'experiments/conventional/rtehost.c' = 'rtehost.c'
+        'experiments/conventional/routes.rsp' = 'routes.rsp'
         'experiments/conventional/pathhost.c' = 'pathhost.c'
         'experiments/conventional/paths.rsp' = 'paths.rsp'
     }
@@ -642,7 +655,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'paths') {
-        foreach ($object in 'brdpath', 'navdata', 'pathhost') {
+        foreach ($object in 'brdpath', 'navdata', 'pathhost', 'routesec', 'rtehost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'pcm') {
@@ -800,7 +813,8 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
-    'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj' }
+    'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj',
+                'routes.exe', 'routes.map', 'routesec.obj', 'rtehost.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib'; $objects }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }

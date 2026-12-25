@@ -23,9 +23,12 @@ extern void stop_cd_driver_playback(void);
 extern long hold_frame_count(long);
 #pragma aux hold_frame_count = parm [eax] value [eax] modify exact [];
 
-/* Keep the lead-out frame addition in its original registers. */
-extern long leadout_lba(long minutes_and_seconds, unsigned frame);
-#pragma aux leadout_lba = "add eax, ebx" parm [eax] [ebx] value [eax] modify exact [eax];
+/* Preserve the whole seconds in EAX and the last partial second in EBX.
+ * Both constraints are empty. Watcom emits the frame addition in C. */
+extern long lead_out_seconds(long whole_frames, unsigned frame);
+#pragma aux lead_out_seconds = "" parm [eax] [ebx] value [eax] modify exact [];
+extern unsigned lead_out_frames(void);
+#pragma aux lead_out_frames = "" value [ebx] modify exact [];
 
 int play_cd_track(unsigned char track)
 {
@@ -62,7 +65,8 @@ int play_cd_track(unsigned char track)
 
     /* Play from the track start to the disc lead-out. */
     duration = cd_lead_out[2] * 4500L + cd_lead_out[1] * 75L;
-    duration = leadout_lba(duration, cd_lead_out[0]) - 150;
+    duration = lead_out_seconds(duration, cd_lead_out[0]);
+    duration = hold_frame_count(duration + lead_out_frames()) - 150;
     duration = hold_frame_count(duration - start);
     packet[0x13] = (unsigned char)(duration >> 8);
     packet[0x12] = (unsigned char)duration;

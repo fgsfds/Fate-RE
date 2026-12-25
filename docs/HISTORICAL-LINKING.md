@@ -38,6 +38,16 @@ both names for the first font width. The verifier counts only the two
 matching public ranges. The remaining 1,702 bytes include `show_intro_`,
 its following table and the private row pass.
 
+The [board path trial](../experiments/conventional/README.md#linked-board-paths)
+connects the complete actor dispatcher to all 25 board initializers. The
+packed records and sprite fields use ordinary OMF addends. Both linkers
+generate all 176 dispatcher sites. Compiling the dispatcher with 10.0a
+instead of 10.5 shortened the object from 1,886 to 1,876 bytes and changed
+the argument loads around both calls to the path selector. Keep 10.5 for
+these objects when testing the older linker and C library. The messages
+in the link harness use DATA storage because 10.5 puts constant arrays
+in CODE. The verifier checks the target object as well as the address.
+
 - Prefer credible declarations, named fields, ordinary expressions, symbolic
   calls and relocatable OMF symbols. Preserve FIXUPP records. Check natural
   code with the right ABI and optimization before using register constraints.
