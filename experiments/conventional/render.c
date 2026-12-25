@@ -8,6 +8,7 @@
 #include "vesainit.c"
 #include "vesapage.c"
 #include "presregs.c"
+#include "vesares.c"
 #include "engheap.c"
 #include "rooms.c"
 #include "scanfull.c"

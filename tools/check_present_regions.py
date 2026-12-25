@@ -54,6 +54,11 @@ def scenarios():
         yield 'clip', len(columns), 3, 0, HEIGHT - 1, -1, columns
 
 
+# Five expanded COPY_SPAN calls, one full-width copy and two banked copies.
+# An unsplit banked row jumps to the same copy as the tail after a window switch.
+COPY_SITES = (0x114, 0x160, 0x1bc, 0x219, 0x28b, 0x2d3, 0x3e3, 0x478)
+
+
 def run(code, pc, restore, case, pm_bank, pm_display, skip, page):
     mode, width, x1, y1, y2, bank, columns = case
     full, banked = mode in ('full', 'bank-full'), mode.startswith('bank')
@@ -116,6 +121,15 @@ def run(code, pc, restore, case, pm_bank, pm_display, skip, page):
                 events.append(('display-pm', c, d))
         u.reg_write(UC_X86_REG_EAX, 0xface004f)
 
+    copies = []
+
+    def copy(u, at, size, _):
+        source, dest, length = (u.reg_read(reg) for reg in (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_ECX))
+        copies.append((at - pc, source, dest, length))
+
+    for site in COPY_SITES:
+        cpu.hook_add(UC_HOOK_CODE, copy, begin=pc + site, end=pc + site)
+
     def port(u, number, size, _):
         assert (number, size) == (0x3da, 1)
         ports.append(number)
@@ -151,6 +165,7 @@ def run(code, pc, restore, case, pm_bank, pm_display, skip, page):
     # This does not use the original span traversal or the VBE copy split.
     expected = bytearray(len(pixels))
     wanted = []
+    row_copies = []
     if mode == 'clip':
         for x, (top, bottom) in enumerate(columns, x1):
             for y in range(top, bottom):
@@ -165,6 +180,11 @@ def run(code, pc, restore, case, pm_bank, pm_display, skip, page):
             start = y * PITCH + x1
             expected[start:start + width] = pixels[start:start + width]
             if banked:
+                pos = start & 65535
+                first = min(width, 65536 - pos)
+                row_copies.append((0x478 if first == width else 0x3e3, SCREEN + start, WINDOW + pos, first))
+                if first < width:
+                    row_copies.append((0x478, SCREEN + start + first, WINDOW, width - first))
                 for index in range(start >> 16, ((start + width - 1) >> 16) + 1):
                     if index != bank:
                         bank = index
@@ -181,7 +201,9 @@ def run(code, pc, restore, case, pm_bank, pm_display, skip, page):
     if not banked:
         actual = cpu.mem_read(LINEAR, len(pixels))
     assert actual == expected, (case, next(i for i, pair in enumerate(zip(actual, expected)) if pair[0] != pair[1]))
-    return writes
+    if banked:
+        assert copies == row_copies, (case, copies, row_copies)
+    return writes, copies
 
 
 def check_controls(build, raw, refs):
@@ -268,17 +290,20 @@ def check(exe, build):
         code, _ = bind(blob, address=pc, data=loaded)
         runs.append((pc, code))
     count = 0
+    covered = set()
     for case in scenarios():
         for options in ((0, 0, 0, 2), (1, 1, 0, 1), (0, 1, 0, 0), (1, 0, 1, 2)):
             stores = None
             for pc, code in runs:
-                writes = run(code, pc, restore, case, *options)
+                result = run(code, pc, restore, case, *options)
                 if stores is None:
-                    stores = writes
-                assert writes == stores, (case, options, hex(pc))
+                    stores = result
+                assert result == stores, (case, options, hex(pc))
+                covered.update(site for site, *_ in result[1])
             count += 1
+    assert covered == set(COPY_SITES), set(COPY_SITES) - covered
     print(f'PASS: {count} cases on original and two Watcom placements, 56 LE fields, '
-          'pixel coverage, ordered stores, timers, VBE callbacks, BIOS requests and stack restore')
+          'all eight copy sites, pixel coverage, ordered stores, timers, VBE callbacks, BIOS requests and stack restore')
 
 
 if __name__ == '__main__':

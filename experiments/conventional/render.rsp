@@ -15,6 +15,7 @@ file align.obj
 file wallproj.obj
 file grouscan.obj
 file pallook.obj
+file raster.obj
 library render.lib
 alias _open=open_
 alias print_runtime_message_=printf_

@@ -29324,7 +29324,7 @@
     {
       "symbol": "restore_text_video_mode_",
       "object": "textvid.obj",
-      "object_sha256": "c8ce694ff070af3260a8cf022a4eb3851ea409b87542c90bcccf8c45af16c030",
+      "object_sha256": "a1c15c1b9e12e1c619fea0ca88a81b7215489bc1de7fcb5e0c90f11ec599c662",
       "sha256": "c028c58f0521a49f52ff197ff4e0143feaa58895d8c5c971695a1fbae9e0f685",
       "raw_offset": "0x5c0c2",
       "loaded_address": "0x36ac2",
@@ -29714,7 +29714,7 @@
     {
       "symbol": "trim_and_uppercase_",
       "object": "textvid.obj",
-      "object_sha256": "c8ce694ff070af3260a8cf022a4eb3851ea409b87542c90bcccf8c45af16c030",
+      "object_sha256": "a1c15c1b9e12e1c619fea0ca88a81b7215489bc1de7fcb5e0c90f11ec599c662",
       "sha256": "f3147fc92769775df8bc1fba6c7060da753d2db483a0a3aaf3c0ba891cad0f3d",
       "raw_offset": "0x5d9a0",
       "loaded_address": "0x383a0",
@@ -33143,8 +33143,8 @@
     },
     {
       "symbol": "reset_vesa_state_",
-      "object": "textvid.obj",
-      "object_sha256": "c8ce694ff070af3260a8cf022a4eb3851ea409b87542c90bcccf8c45af16c030",
+      "object": "vesares.obj",
+      "object_sha256": "a389b5a908072366a4a92bbdcb61110894131f9a5664d2f43bf3f4e06a477616",
       "sha256": "0cbeb4712f10b0dac9131a9f8deb5c8252ec471782ba510b9a3d4007cd62ea7a",
       "raw_offset": "0x69d6c",
       "loaded_address": "0x4476c",

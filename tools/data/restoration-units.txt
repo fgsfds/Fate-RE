@@ -77,6 +77,7 @@ fate/dpmi_real_mode_far_call dpmifar
 fate/cd_track_navigation cdskip
 fate/dos_memory dosmem
 fate/vesa_bios vesabios
+fate/reset_vesa_state vesares
 fate/float_sprite_spawn floatnew
 fate/sprite_collision_move mvspr
 fate/float_sprite_update floupd

@@ -20,7 +20,7 @@ navigation data. The
 [geometry target](#linked-wall-and-slope-geometry) joins wall projection
 and slope rendering in demo order. The
 [render target](#linked-room-and-sprite-renderer) adds the room, wall
-and sprite passes and supplies the mirror return. The
+and sprite passes, the mirror return and the complete TASM rasterizer. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -791,23 +791,24 @@ matches all 10,832 bytes before the demo LE header.
 The `render` trial needs the [10.0a kit](#linked-movement-and-collision-queries)
 and the fully built controls, including `wat100a`. WMAKE, WASM and WLIB
 come from the 10.5 kit. WCC386, WLINK, the stub and CLIB3R come from
-the older kit. Use the same matching-decomp installation for both checks
-(tested with 2.5.213).
+the older kit. Set `$tasm` to a local Turbo Assembler 3.1 executable
+with SHA-256 `80534cd6a1e2c2b4376ae3f21954c6dbfa77a6998d5e0bf8b8bee6153f3174ea`.
+It is an external build tool. Both checks used matching-decomp 2.5.213.
 
 ```powershell
-$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Target render
-$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Target render
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Target render -Tasm $tasm
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Target render -Tasm $tasm
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 31 source groups in demo order.
-WCC386 generates 43 public functions and 47 jumps between them. Of these,
+[The translation unit](render.c) combines 32 source groups in demo order.
+WCC386 generates 44 public functions and 47 jumps between them. Of these,
 35 cross group boundaries. In particular, the mode initializer jumps to
 the six-byte return in `ceilspritescan`. The page selector and presenter
 share the column restore, entering one byte apart.
 
-The [verifier](check_render.py) compares 51,780 CODE bytes and the ordered
-3,068 absolute and 280 relative OMF records. It reads the split controls
+The [verifier](check_render.py) compares 51,812 CODE bytes and the ordered
+3,071 absolute and 280 relative OMF records. It reads the split controls
 in one `omf-layouts` batch, checks the exact public positions, compares
 every literal run and follows the jumps in both layouts. The cleanup
 callback points into CODE. The other absolute references point into DATA.
@@ -824,12 +825,25 @@ The two DPMI services and both exit handlers are complete C objects. WLINK
 resolves 39 pairs of data names and two function aliases. The verifier
 checks these aliases against the map and demo.
 
-Both links produced 118,649 bytes with SHA-256
-`52f0f2e37d6e2c662977fd3d871a3b37d7ac57c49517bd88737b855d4309094f`.
-All 18 loose objects matched. Only the five WLIB member timestamps and
+[The rasterizer](../../src/engine/raster.asm) supplies all 25 raster
+functions called by these units. The map and linked operands confirm 67
+calls into the module, including the four-column and slope loops. The
+[raster checks](check_raster.py) verify all 41 public offsets, 277
+self-references and 90 data references in the trial and the original.
+The CODE segment is paragraph aligned. Its 5,055 bytes come from source.
+
+Pass `--raster-control path/to/A.OBJ` to the verifier for an additional
+comparison with the [pinned period object](../../docs/BINARY-DEPENDENCIES.md).
+The verifier resolves its 32 local branch displacements, compares the other
+367 fields by site, target and addend, and checks every remaining byte.
+WMAKE and WLINK never read that object.
+
+Both links produced 129,913 bytes with SHA-256
+`c1944ac97d6e36d5e3dd8af270d346d4a0526e0c28f9583329ab9d33228357a5`.
+All 19 loose objects matched. Only the five WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 19 LE pages have 3,733 records at 3,732 unique sites. One four-byte
-`_uwall` field crosses a page boundary and accounts for two records.
+The 21 LE pages have 4,103 records at 4,102 unique sites. One four-byte
+`_picking_x` field crosses a page boundary and accounts for two records.
 
 ## Linked presentation, sound and settings
 

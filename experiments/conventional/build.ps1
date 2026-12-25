@@ -4,6 +4,7 @@ param(
     [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a,
+    [ValidateNotNullOrEmpty()][string]$Tasm,
     [ValidateNotNullOrEmpty()][string]$SosLibrary
 )
 # Stage an isolated DOS filesystem. WMAKE owns compilation, archiving and linking.
@@ -14,6 +15,9 @@ $unit = switch ($Target) {
     'movement' { 'moveunit' }
 }
 $archiveOnly = $unit -or $Target -eq 'gamecore'
+if (($Target -eq 'render') -ne $PSBoundParameters.ContainsKey('Tasm')) {
+    throw 'Supply -Tasm with the path to Turbo Assembler 3.1 for the render target only.'
+}
 if ($SosLibrary -and $Target -ne 'pcm') {
     throw 'Only the PCM comparison accepts -SosLibrary.'
 }
@@ -441,7 +445,10 @@ if ($Target -eq 'collide') {
     }
 }
 if ($Target -eq 'render') {
+    Copy-PinnedInput $Tasm 'binw/tasm.exe' '80534cd6a1e2c2b4376ae3f21954c6dbfa77a6998d5e0bf8b8bee6153f3174ea'
     $sources = @{
+        'src/engine/raster.asm' = 'raster.asm'
+        'src/fate/reset_vesa_state.c' = 'vesares.c'
         'src/fate/exit_callbacks.c' = 'exitcb.c'
         'src/fate/register_exit_callback.c' = 'exitreg.c'
         'src/fate/dpmi_real_mode_interrupt.c' = 'dpmirm.c'
@@ -527,9 +534,12 @@ foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay
 # Check literal local includes at every depth in this flat stage. Read only
 # the copies DOS sees. Do this before starting the emulator.
 $files = Get-ChildItem -LiteralPath $stage -File | Where-Object { $_.Extension -in '.c', '.h' }
-# WCC386 records local DOS file times in OMF dependency comments.
+# WCC386 and TASM record local DOS file times in OMF dependency comments.
 # Normalize only these fresh source copies. Incremental edits keep their times.
 $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
+if ($Target -eq 'render') {
+    (Get-Item -LiteralPath (Join-Path $stage 'raster.asm')).LastWriteTime = $sourceTime
+}
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
@@ -709,6 +719,14 @@ $log = Join-Path $stage 'build.log'
 if (Select-String -LiteralPath $log -Pattern '^\s*(warning|(?:fatal )?error)[(!:]|[1-9][0-9]* (?:warnings?|errors?)\b') {
     throw "Reported tool diagnostic. Inspect $log"
 }
+if ($Target -eq 'render') {
+    $assembly = Get-Content -LiteralPath $log
+    foreach ($kind in 'Error', 'Warning') {
+        if (@($assembly -match "^$kind messages:\s+None\s*$").Count -ne 1) {
+            throw "Expected a clean Turbo Assembler report. Inspect $log"
+        }
+    }
+}
 $required = switch ($Target) {
     'all'     {
         'direct/trial.exe', 'direct/trial.map', 'archive/trial.exe', 'archive/trial.map',
@@ -736,7 +754,7 @@ $required = switch ($Target) {
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
-    'render' { 'render.exe', 'render.map', 'render.lib', 'rndhost.obj', 'returns.obj', 'render.obj',
+    'render' { 'render.exe', 'render.map', 'render.lib', 'raster.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
                'exitcb.obj', 'exitreg.obj', 'dpmirm.obj', 'dpmifar.obj',
                'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',
                'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }

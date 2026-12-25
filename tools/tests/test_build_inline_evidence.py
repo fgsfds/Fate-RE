@@ -1,6 +1,7 @@
 """Guard physical byte ownership when adding historical helper evidence."""
 from collections import Counter
 import json
+import re
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -17,6 +18,48 @@ class HistoricalHelpers(unittest.TestCase):
         fixup = SimpleNamespace(segment=1, offset=18, width=4)
         self.assertEqual(helpers.match_sites(signatures, code, publics, [fixup]),
                          {('first', 'long'): [0], ('last', 'prefix'): [24]})
+
+    def test_square_root_prefix_cannot_be_a_second_absolute_value(self):
+        absolute = bytes.fromhex('85c07902f7d8')
+        code = absolute + b'\x0f\xbd\xc8' + absolute
+        longer = {'ksqrtasm': dict(bytes=9, sites={'hitscan': ['0x0']})}
+        result = helpers.match_sites({'klabs': absolute}, code, [(1, 0, 'hitscan_')], [], longer)
+        self.assertEqual(result, {('hitscan', 'klabs'): [9]})
+        ledger = json.loads(helpers.LEDGER.read_bytes())['helpers']
+        short = ledger['klabs']['sites']['hitscan']
+        roots = ledger['ksqrtasm']['sites']['hitscan']
+        self.assertEqual((len(short), len(roots)), (30, 2))
+        self.assertTrue(set(short).isdisjoint(roots))
+
+    def test_shared_copy_requires_a_real_branch_and_fallthrough(self):
+        entry = 0xa16
+        sites = [entry + off for off in (0x114, 0x160, 0x1bc, 0x219, 0x28b, 0x2d3, 0x3e3, 0x478)]
+        body = bytearray(entry + 1356)
+        branch = entry + 0x3cb
+        body[branch:branch+5] = b'\xe9\xa8\x00\x00\x00'
+        body[sites[-1]-2:sites[-1]] = b'\x01\xc6'
+        helpers.check_banked_copies(body, sites)
+        for change in (branch, branch + 1, sites[-1] - 1):
+            bad = body.copy()
+            bad[change] ^= 1
+            with self.assertRaisesRegex(ValueError, 'shared banked copy'):
+                helpers.check_banked_copies(bad, sites)
+        with self.assertRaisesRegex(ValueError, 'shared banked copy'):
+            helpers.check_banked_copies(body, sites[1:])
+
+    def test_presenter_expands_five_spans_and_four_direct_copies(self):
+        source = (helpers.ROOT / 'src/engine/present_regions.c').read_text(encoding='ascii')
+        macro, = re.findall(r'^#define COPY_SPAN\(row, end\) (.*)$', source.replace('\\\n', ' '), re.M)
+        self.assertEqual(helpers.body_calls(macro).count('copy_screen_bytes'), 1)
+        order = [fn for fn in helpers.call_order(source, 'present_regions')
+                 if fn in ('COPY_SPAN', 'copy_screen_bytes', 'wait_horizontal_blank')]
+        self.assertEqual(order, ['COPY_SPAN'] * 5 + ['copy_screen_bytes'] * 4 + ['wait_horizontal_blank'] * 2)
+        doc = json.loads(helpers.LEDGER.read_bytes())['helpers']
+        self.assertEqual(len(doc['copybufbyte']['sites']['setvisualpage']), 8)
+        self.assertEqual(len(doc['qlimitrate']['sites']['setvisualpage']), 2)
+        restore = doc['restoresegs']['sites']
+        self.assertEqual({fn: len(v) for fn, v in restore.items()},
+                         {'DPMI_int86': 1, 'DPMI_int86x': 2, 'VBE_callESDI': 1, 'GetPtrToLFB': 5})
 
     def test_count_calls_in_one_definition_and_ignore_comments(self):
         source = ('void draw(int n);\nvoid redraw(int n)\n{\n   fill();\n}\n'
@@ -361,7 +404,7 @@ void clipmove(void)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (75, 792, 9659))
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (77, 841, 10031))
         for name, total in [('scale', 74), ('mulscale', 12), ('koutpw', 92), ('koutp', 15), ('kinp', 13)]:
             row = doc['helpers'][name]
             self.assertEqual(sum(map(len, row['sites'].values())), total)

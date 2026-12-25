@@ -35,6 +35,23 @@ The raster readme calls `A.C` a nonexact C port of `A.ASM`: four-column variants
 are omitted, and its ksqrt/krecip can desynchronize demos/network games.
 Use it to understand behavior, not as a drop-in replacement.
 
+## Early assembly rasterizer
+
+[The conventional source](../src/engine/raster.asm) adapts `A_MASM/A.ASM`
+from the [Build tree](https://github.com/gamesrc-ver-recreation/build/tree/88ffca1bdb8d93c731f6d02e62ae5119393bc73b).
+The reviewed file has SHA-256
+`367b3713b0d4acf15306a01e421a279e45d9003e9598d8e88b80cc4ef0dc2b8c`.
+Use the branch before `LIBVER_BUILDREV 19960319` through `qrhlineasm4`.
+The later slab and stretch routines lie outside the 41-public `A.OBJ`.
+
+The TASM source retains the self-modifying labels and paragraph alignment.
+Four near conditional branches, the signed `cmp cx, -1` and the x87 wait
+before `ffree` select the original encodings. The branches use label
+differences throughout. The [comparison](HISTORICAL-LINKING.md#relocating-the-self-modifying-rasterizer)
+covers all 5,055 bytes, including the alignment between routines.
+This source-built link has no effect on the C and inline-assembly audit
+of the exact builds.
+
 ## Original inline helpers
 
 [Helper evidence](../tools/data/build-inline-helpers.json) records matching
@@ -44,7 +61,7 @@ size and the enclosing public. The ledger contains no object payloads and
 has no role in emitting the executable.
 
 For an independent check, use the pinned [Build source tree](https://github.com/gamesrc-ver-recreation/build/tree/88ffca1bdb8d93c731f6d02e62ae5119393bc73b),
-its `PRAGMAS.H` and `ENGINE.C`, and the historical object listed in the
+its `PRAGMAS.H`, `VES2.H` and `ENGINE.C`, and the historical object listed in the
 [member audit](../tools/data/historical-members.json). Run this from the
 checkout with the pinned Python dependencies available and DOSBox idle.
 
@@ -52,10 +69,11 @@ checkout with the pinned Python dependencies available and DOSBox idle.
 python tools/build_inline_evidence.py <Build-source-directory> <path-to-ENGINE.OBJ> --rekit <matching-decomp/scripts/rekit.py>
 ```
 
-The [audit](../tools/build_inline_evidence.py) verifies all three inputs and
+The [audit](../tools/build_inline_evidence.py) verifies all four inputs and
 compiles ordinary and marked probes with Watcom 10.5. The first pass
-tests 152 definitions from `PRAGMAS.H`. It rejects relocated operands
-and public boundary crossings and checks longer sequences first. The
+tests 152 definitions from `PRAGMAS.H` and two from `VES2.H`. It rejects
+relocated operands and public boundary crossings and checks longer
+sequences first. The
 27-byte VGA fill starts with the same instructions as setting the color.
 Only the full fill is counted there. The usual minimum is six bytes.
 The four-byte `scale` and five-byte `mulscale` also require their pinned
@@ -67,20 +85,20 @@ Use matching-decomp 2.5.157 or later with Capstone for the second pass.
 It compiles the four relocated helpers from `ENGINE.C`. The plugin compares
 their complete instruction bytes and named OMF fixups in the pinned object.
 It reports the local square-root table separately. The audit checks both
-references in each root helper against four independent BSS symbols. Without `--rekit` the
-command explicitly skips these four helpers. The regular build only reads
-the reviewed ledger.
+references in each root helper against four independent BSS symbols.
+Without `--rekit` it skips the four relocated helpers and the overlapping
+`hitscan` search for `klabs`. The regular build reads the reviewed ledger.
 
 Each expansion needs a named call in the historical source function.
 For `ceilscan`, `florscan` and `grouscan` the audit selects the early
 short-sector declarations and their pre-March 1996 paths. It rejects
-unreviewed revision guards. Fourteen other drawing functions use the
+unreviewed revision guards. Fifteen other drawing functions use the
 same checks on nested alternatives. These select the six `mulscale14`
 calls in the [earlier grid](../src/engine/draw2dgrid.c), both mirror
-copies and the single red and blue path in `nextpage`. Five count
+copies and the single red and blue path in `nextpage`. Six count
 differences remain in `REVIEWED_COUNTS`. They cover `clearbufbyte`
 in `owallmost` and `wallmost`, the shared `clear2dscreen` tail and
-`mulscale16` in the slope scan and `drawrooms`. The latter scales
+`mulscale16` in the slope scan and `drawrooms`, and a shared banked copy. The room renderer scales
 visibility directly by `xdimenscale` in October 1995. The later
 reciprocal correction adds one multiply. The early `getcliplines` square root
 corresponds to the unique clip radius expression now inside `clipmove`.
@@ -94,8 +112,32 @@ calls each produce one instruction. These 120 sites cover 212 bytes.
 Searching for one- or two-byte patterns in arbitrary code cannot establish
 this provenance.
 
-There are 792 expansions of 75 helpers covering 9,659 bytes.
-The latest 35 account for 294 inline bytes in both builds.
+There are 841 expansions of 77 helpers covering 10,031 bytes.
+
+The [VESA presenter](../src/engine/present_regions.c) expands five clipped
+span copies and issues four direct copies. The early `setvisualpage` in
+`VES2.H` has the same nine calls. Watcom emits eight complete `copybufbyte`
+sequences. At offset `0x3cb` a row inside one bank jumps to the copy at
+`0x478`. A row crossing a bank first uses `0x3e3`, switches banks and falls
+through to `0x478`. The [replay](../tools/check_present_regions.py) records
+ESI, EDI and ECX at all eight sites in three placements. It checks the two
+banked paths against the source, destination and length of each row.
+
+`VES2.H` also supplies two display waits and nine segment restores. The
+October build uses the second `qlimitrate` definition and the first
+`restoresegs` definition. The static `ExitVBEBuf` follows `DPMI_int86x`
+before the next public. Each contributes one restore. In `hitscan`,
+two relocated `ksqrtasm` expansions begin with the same six bytes as
+`klabs`. Reserving the full square-root ranges before matching shorter
+helpers leaves exactly 30 absolute values. Run the audit with `--rekit`
+for these sites.
+
+These 49 expansions span 372 bytes. The bundled build emits 102 of the
+absolute-value bytes as C instructions. Historical evidence identifies
+270 inline bytes in the bundled build and 372 in the optional build.
+Both profiles retain their previous compiler and assembly totals.
+
+The preceding 35 account for 294 inline bytes in both builds.
 
 | Historical public | Expansions | Bytes | Source boundary |
 | --- | ---: | ---: | --- |

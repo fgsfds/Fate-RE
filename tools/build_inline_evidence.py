@@ -18,12 +18,14 @@ from restoration_build import ROOT, TOOLS
 ENGINE = '42559c74a9cd3bc22e11e6e123f3c72ac345326b66076250eab9c1915e4d8561'
 SOURCE = '5efdbeef9c80c609dbd30b72bd0d19ee149ade4b65857471161caacaeac9f417'
 PRAGMAS = 'b5e5dfafa92d1496165a28490e4dc2f13a54edf096a51568bf26fbd103b911a9'
+VESA = '474574a6a1e65a84e507e80e05b2cb0cbcceec093ba4450cd26408085cba013b'
 LEDGER = TOOLS / 'data/build-inline-helpers.json'
 RAW, SIZE = 0x68e0a, 116475
-PINS = {'engine_object': ENGINE, 'engine_source': SOURCE, 'pragma_header': PRAGMAS}
+PINS = {'engine_object': ENGINE, 'engine_source': SOURCE, 'pragma_header': PRAGMAS, 'vesa_header': VESA}
 # Only the named pairs have a reviewed difference between the number of
 # source calls (including alternate revisions) and complete object sites.
 REVIEWED_COUNTS = {
+    ('copybufbyte', 'setvisualpage'): (9, 8),  # Shared final copy in banked mode.
     ('clearbufbyte', 'owallmost'): (6, 3),
     ('clearbufbyte', 'wallmost'): (6, 3),
     ('fillscreen16', 'clear2dscreen'): (3, 1),  # One shared tail for all three sizes.
@@ -43,7 +45,50 @@ def checked(path, pin):
     return b
 
 
-def witness(header):
+def vesa_pragmas(source):
+    """Select the original display-status poll and the flat DOS segment restore."""
+    definitions = {}
+    for name, occurrence in (('restoresegs', 0), ('qlimitrate', 1)):
+        pragmas = re.findall(r'^#pragma aux ' + name + r' =\\\n(?:[^\n]+\\\n)+', source, re.M)
+        if len(pragmas) != 2:
+            raise ValueError('Unexpected VES2.H definitions of ' + name)
+        definitions[name] = pragmas[occurrence].rstrip('\\\n')
+    return definitions
+
+
+def vesa_calls(source):
+    """Count early VBE calls by the containing public in the historical object."""
+    symbols = ('DPMI_int86', 'DPMI_int86x', 'ExitVBEBuf', 'VBE_callESDI',
+               'GetPtrToLFB', 'setvisualpage')
+    counts = {}
+    for name in symbols:
+        body = definition(source, name)
+        if name == 'GetPtrToLFB':
+            body = body.replace('#define LIMIT (4096*1024)-1', '')
+        body = early_paths(body, name, ('19960427', '19970720'))
+        counts[name] = Counter(body_calls(body))
+    # The compiler emitted the static exit callback after DPMI_int86x.
+    # Its 51 bytes precede the next public, VBE_callESDI.
+    if [counts[s]['restoresegs'] for s in symbols] != [1, 1, 1, 1, 5, 0]:
+        raise ValueError('Unexpected DPMI register restores')
+    counts['DPMI_int86x'] += counts.pop('ExitVBEBuf')
+    if (counts['setvisualpage']['copybufbyte'], counts['setvisualpage']['qlimitrate']) != (9, 2):
+        raise ValueError('Unexpected setvisualpage helper calls')
+    return counts
+
+
+def check_banked_copies(code, copies):
+    """The unsplit row jumps into the copy at the end of a split row."""
+    start = 0xa16  # setvisualpage_ in ENGINE.OBJ
+    branch = start + 0x3cb
+    if (len(copies) != 8 or copies[-2:] != [start + 0x3e3, start + 0x478]
+            or code[branch] != 0xe9
+            or branch + 5 + int.from_bytes(code[branch+1:branch+5], 'little', signed=True) != copies[-1]
+            or code[copies[-1]-2:copies[-1]] != b'\x01\xc6'):
+        raise ValueError('Unexpected shared banked copy')
+
+
+def witness(header, vesa):
     from mark_watcom_aux import instrument
     # The first copy is the earlier arithmetic ABI and pre-March byte copy.
     source = header.decode('ascii').replace('\r', '')
@@ -54,10 +99,11 @@ def witness(header):
                         r'chainblit|redblueblit|limitrate|qinterpolatedown16(short)?|klabs|ksgn|setcolor16|vlin16(first)?|'
                         r'drawpixel16|fillscreen16|swap(char2?|short|long)|readmousexy', name):
             declarations.setdefault(name, m.group().rstrip('\\'))
+    declarations.update(vesa_pragmas(vesa))
     fragments = []
     for name, pragma in declarations.items():
         parameters = re.search(r'parm (?:nomemory )?((?:\[\w+\])+)', pragma)
-        if not parameters and name != 'limitrate':
+        if not parameters and name not in ('limitrate', 'restoresegs', 'qlimitrate'):
             raise ValueError('Check parameters for ' + name)
         n = parameters[1].count('[') if parameters else 0
         args = [f'a{i}' for i in range(n)]
@@ -113,8 +159,8 @@ def compile_pair(normal, marked, *, headers=()):
     return blobs
 
 
-def compile_helpers(header):
-    normal, marked, names = witness(header)
+def compile_helpers(header, vesa):
+    normal, marked, names = witness(header, vesa)
     return compiled_helpers(*compile_pair(normal, marked), names)
 
 
@@ -159,7 +205,7 @@ def early_scan(source, name):
 # Single-definition functions with alternative drawing paths in ENGINE.C.
 EARLY_DRAW = ('drawsprite', 'drawalls', 'drawmapview', 'wallscan', 'maskwallscan',
               'alignceilslope', 'alignflorslope', 'draw2dgrid', 'preparemirror',
-              'completemirror', 'nextpage', 'scansector', 'drawmasks', 'drawrooms')
+              'completemirror', 'nextpage', 'scansector', 'drawmasks', 'drawrooms', 'hitscan')
 DRAW_CUTOFFS = ('19960320', '19960427', '19960820', '19961006', '19961112',
                 '19970212', '19970522', '19970602', '20000614')
 
@@ -414,11 +460,18 @@ def check_boundaries(code, publics, table, fixups=()):
                     raise ValueError(f'Partial {name} instruction in {symbol}')
 
 
-def match_sites(helpers, code, publics, fixups):
+def match_sites(helpers, code, publics, fixups, relocated=None):
     """Exclude relocated operands and shorter prefixes of larger expansions."""
     entries = sorted((o, n) for k, o, n in publics if k == 1)
     offsets = [o for o, _ in entries] + [len(code)]
     taken = {i for f in fixups if f.segment == 1 for i in range(f.offset, f.offset + f.width)}
+    # ksqrtasm starts with the complete six-byte klabs instruction sequence.
+    # Reserve the entire relocated witness before looking for shorter helpers.
+    for entry in (relocated or {}).values():
+        for positions in entry['sites'].values():
+            for offset in positions:
+                start = int(offset, 0)
+                taken.update(range(start, start + entry['bytes']))
     sites = {}
     for name, body in sorted(helpers.items(), key=lambda pair: -len(pair[1])):
         if len(body) < 6 and SHORT.get(name) != (len(body), digest(body)):
@@ -504,21 +557,26 @@ def generate(directory, obj, rekit=None):
     from verify_c_leaf import parsed_leaf_object
     source = checked(directory / 'ENGINE.C', SOURCE).decode('cp437').replace('\r', '')
     header = checked(directory / 'PRAGMAS.H', PRAGMAS)
+    vesa = checked(directory / 'VES2.H', VESA).decode('cp437').replace('\r', '')
     engine = parsed_leaf_object(checked(obj, ENGINE))
     segments, publics, _, _, fixups = engine
     code = segments[1]['data']
     if len(code) != SIZE:
         raise ValueError('Wrong engine CODE extent')
-    helpers = compile_helpers(header)
-    if len(helpers) != 152 or len(set(helpers.values())) != len(helpers):
+    helpers = compile_helpers(header, vesa)
+    if len(helpers) != 154 or len(set(helpers.values())) != len(helpers):
         raise ValueError('Ambiguous or incomplete helper set')
     for name, expected in SHORT.items():
         body = helpers[name]
         if (len(body), digest(body)) != expected:
             raise ValueError('Unexpected short arithmetic witness ' + name)
-    sites = match_sites(helpers, code, publics, fixups)
-    table = {}
-    counts = {symbol: engine_calls(source, symbol) for symbol in sorted({s for s, _ in sites})}
+    table = relocated_sites(source, engine, obj, rekit) if rekit is not None else {}
+    sites = match_sites(helpers, code, publics, fixups, table)
+    check_banked_copies(code, sites.get(('setvisualpage', 'copybufbyte'), []))
+    counts = vesa_calls(vesa)
+    for symbol, _ in sites:
+        if symbol not in counts:
+            counts[symbol] = engine_calls(source, symbol)
     for (symbol, name), offsets in sorted(sites.items()):
         count = counts[symbol][name]
         if count != len(offsets) and REVIEWED_COUNTS.get((name, symbol)) != (count, len(offsets)):
@@ -526,8 +584,6 @@ def generate(directory, obj, rekit=None):
         body = helpers[name]
         entry = table.setdefault(name, dict(bytes=len(body), sha256=digest(body), sites={}))
         entry['sites'][symbol] = [hex(off) for off in offsets]
-    if rekit is not None:
-        table.update(relocated_sites(source, engine, obj, rekit))
     table.update(mode_x_sites(source, header, engine))
     check_boundaries(code, publics, table, fixups)
     return dict(pins=PINS, helpers=table)
@@ -750,7 +806,9 @@ if __name__ == '__main__':
     if args.rekit is None:
         for name in RELOCATED:
             del expected['helpers'][name]
-        print('SKIPPED: supply --rekit to verify the relocated helpers')
+        # Without the two ksqrtasm witnesses we cannot separate their klabs prefixes.
+        del expected['helpers']['klabs']['sites']['hitscan']
+        print('SKIPPED: supply --rekit to verify relocated helpers and hitscan klabs')
     if result != expected:
         raise ValueError('Historical helper evidence differs from the reviewed ledger')
     print(f'PASS: {len(result["helpers"])} historical Build helpers')

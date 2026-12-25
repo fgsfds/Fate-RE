@@ -437,7 +437,8 @@ CONFIGURATION = (
     'parse_hexadecimal_', 'parse_hex_digits_',
 )
 OBJECT_NAMES.update(dict.fromkeys(CONFIGURATION, 'cfgunit'))
-TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_', 'reset_vesa_state_')
+TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_')
+OBJECT_NAMES['reset_vesa_state_'] = 'vesares'
 OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
 GAME_CONFIG = ('load_game_configuration_', 'save_game_configuration_')
 OBJECT_NAMES.update({symbol: 'gamecfg' for symbol in GAME_CONFIG})
@@ -4304,7 +4305,8 @@ GROUPS = {
     'keyset': (98, ('run_keyboard_settings_',)),
     'keyvalid': (124, ('validate_key_binding_',)),
     'gamemenu': (199, ('initialize_game_menus_',)),
-    'textvid': (111, TEXT_VIDEO),
+    'textvid': (79, TEXT_VIDEO),
+    'vesares': (32, ('reset_vesa_state_',)),
     'gamecfg': (532, GAME_CONFIG),
     'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),

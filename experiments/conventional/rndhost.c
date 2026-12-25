@@ -28,7 +28,7 @@ long globalorientation, globalpal, globalshade, globalyscale, globalbufplc;
 long globalx, globalx1, globalx2, globalx3, globaly, globaly1, globaly2, globaly3;
 long globalz, globalzd, globalzx, globalxpanning, globalypanning;
 short globalang, globalpicnum, globalshiftval, sintable[2048], radarang[1280];
-long asm1, asm2, asm3, fpuasm, reciptable[2048], slopalookup[2048], pow2long[32];
+long asm1, asm2, asm3, asm4, ebpbak, espbak, fpuasm, reciptable[2048], slopalookup[2048], pow2long[32];
 unsigned short sqrtable[2048];
 char globalpolytype, pow2char[9], parallaxtype;
 long parallaxyoffs, parallaxyscale, sky_values[1600], sky_columns[1600];
@@ -84,33 +84,6 @@ void open_tile_art(void) {}
 void read_tile_art(void) {}
 void seek_tile_art(void) {}
 void shutdown_close_art(void) {}
-
-/* Rasterizer entry points outside this translation unit. */
-void setuphlineasm4(void) {}
-void hlineasm4(void) {}
-void mhline(void) {}
-void mhlineskipmodify(void) {}
-void msethlineshift(void) {}
-void mvlineasm1(void) {}
-void mvlineasm4(void) {}
-void prevlineasm1(void) {}
-void sethlinesizes(void) {}
-void setpalookupaddress(void) {}
-void settransnormal(void) {}
-void settransreverse(void) {}
-void setupmvlineasm(void) {}
-void setupslopevlin(void) {}
-void setuptvlineasm2(void) {}
-void setuptvlineasm(void) {}
-void setupvlineasm(void) {}
-void slopevlin(void) {}
-void thline(void) {}
-void thlineskipmodify(void) {}
-void tsethlineshift(void) {}
-void tvlineasm1(void) {}
-void tvlineasm2(void) {}
-void vlineasm1(void) {}
-void vlineasm4(void) {}
 
 extern void drawrooms(long, long, long, short, long, short);
 extern void drawmasks(void);

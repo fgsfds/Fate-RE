@@ -297,7 +297,7 @@ editor.exe : edhost.obj editor.lib editor.rsp
 render : render.exe .SYMBOLIC
 
 render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
-             presregs.c engheap.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
+             presregs.c vesares.c engheap.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
              wallbnch.c prepwall.c planes.c wcols.c transwal.c hline.c &
              transcol.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
              maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c &
@@ -311,12 +311,16 @@ clbox.obj : clbox.c
 updsect.obj : updsect.c
 getangle.obj : getangle.c
 
+# One pass retains the historical branch reservations and ALIGN fills.
+raster.obj : raster.asm
+    tasm /ml raster.asm
+
 render.lib : animate.obj clbox.obj inside.obj updsect.obj getangle.obj
     $(AR) render.lib /n /b +animate.obj +clbox.obj +inside.obj +updsect.obj +getangle.obj
 
 render.exe : rndhost.obj returns.obj exitcb.obj exitreg.obj dpmirm.obj dpmifar.obj &
              render.obj sectwall.obj slphgt.obj align.obj &
-             wallproj.obj grouscan.obj pallook.obj render.lib render.rsp
+             wallproj.obj grouscan.obj pallook.obj raster.obj render.lib render.rsp
     $(LD) @render.rsp
 
 # The collision trial uses the 10.0a compiler for all engine sources.

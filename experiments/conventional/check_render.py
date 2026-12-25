@@ -10,6 +10,7 @@ import sys
 from check_geometry import BLOCK
 from check_library import Archive, LEGACY, batch_scopes, check_units, compare_archive
 from check_netlink import UNITS as NETWORK
+from check_raster import RASTER, check_raster, compare_original
 from check_slopes import SLOPES
 from check_unit import Trial, check_controls, split_exits
 from verify import DEMO, report, require
@@ -28,6 +29,7 @@ PARTS = {
     'vesainit': (0x43d0c, 1072, 59, ('initialize_vesa_mode_',)),
     'vesapage': (0x4413c, 228, 13, ('set_vesa_dac_width_', 'select_vesa_draw_page_')),
     'presregs': (0x44220, 1356, 56, ('present_regions_',)),
+    'vesares': (0x4476c, 32, 3, ('reset_vesa_state_',)),
     'engheap': (0x4478c, 10, 0, ('engine_malloc_', 'engine_free_')),
     'rooms': (0x44796, 1088, 112, ('drawrooms_',)),
     'scanfull': (0x44bd6, 1853, 112, ('scansector_',)),
@@ -56,10 +58,10 @@ PARTS = {
     'fillpoly': (0x5bfb7, 2026, 79, ('fillpolygon_',)),
     'cmpmir': (0x5d91e, 1192, 56, ('completemirror_',)),
 }
-RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 51780, 3068, 280, 47, 35,
-               'f4c75448e7b6f7dd7d0cb25ef936ea4af517b6d3a3a56f612622963796a0baec',
-               '83db8c0f2a0ed58370a183b94b3bc6c9fec0e75b6334e3c167e4a00a413d33a6')
-IMAGE = '52f0f2e37d6e2c662977fd3d871a3b37d7ac57c49517bd88737b855d4309094f'
+RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 51812, 3071, 280, 47, 35,
+               '1d11e7f8347f57d275425d338ed70a7c87c2b1a9aa19219b286aab4601f45b9d',
+               '482b68dc6fefe458fe76b9dc98a087c217447977c9353ee7284eaed16e8fe924')
+IMAGE = 'c1944ac97d6e36d5e3dd8af270d346d4a0526e0c28f9583329ab9d33228357a5'
 RUNTIME = tuple("""
 open printf cstrt386 set386 segread intx386 int386 exit fmemcpy strncpy strncmp
 div nmalloc nfree strcpy write close isatt seterrno dosret umaskval iomode iob
@@ -158,7 +160,7 @@ def check_renderer(rekit, obj, original, controls, linked):
             'Renderer CODE or ordered FIXUPP records changed')
     jumps, exits = split_exits(layout, RENDER)
     tails = layout['shared_return_candidates']
-    require(tails['decoded_publics'] == 43 and not tails['incomplete_publics']
+    require(tails['decoded_publics'] == 44 and not tails['incomplete_publics']
             and len(tails['jumps']) == 36, 'Incomplete shared-return scan')
     targets = {j['next_site'] - 4: demo_address(j['target']) for j in jumps
                if j['immediate_width'] == 4 and j['next_site'] - 4 in exits}
@@ -181,20 +183,22 @@ def verify(stage, rekit, reference, controls):
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == IMAGE and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (10832, 2, 19, 3733, 3732, 1), 'Unexpected native LE')
+             le['cross_page_sites']) == (10832, 2, 21, 4103, 4102, 1), 'Unexpected native LE')
     original = reference.read_bytes()
     require(sha256(original).hexdigest() == DEMO and image.read_bytes()[:10832] == original[:10832],
             'Unexpected reference or DOS prefix')
     trial = Archive('render', LIBRARY, RUNTIME, {'rndhost.obj': (32, 0x10010), 'returns.obj': (14, 0x10030)},
-                    (18, 97, 377), experimental=('render', 'grouscan'), control_paths={'align': 'slopes.obj'},
-                    direct={**SERVICES, 'render': (RENDER.size, 43, RENDER.absolute, RENDER.relative, None),
-                            **GEOMETRY}, aliases=aliases(stage))
+                    (19, 114, 380), experimental=('render', 'grouscan', 'raster'),
+                    control_paths={'align': 'slopes.obj'},
+                    direct={**SERVICES, 'render': (RENDER.size, 44, RENDER.absolute, RENDER.relative, None),
+                            **GEOMETRY, **RASTER}, aliases=aliases(stage))
     scopes = batch_scopes(rekit, stage / 'render.lib', LIBRARY, controls, direct=trial.direct,
                           experimental=trial.experimental, control_paths=trial.control_paths)
-    bound = {}
+    bound, original_bindings = {}, {}
 
     def collect(name, position, demo):
-        bound[name] = position['bindings']
+        bindings = original_bindings if demo else bound
+        bindings[name] = position['bindings']
 
     positions = check_units(trial, rekit, stage, image, scopes=scopes, check_bindings=collect)
     cursor = 0x1003e
@@ -202,11 +206,22 @@ def verify(stage, rekit, reference, controls):
         require(positions[name] == cursor, f'Wrong service placement for {name}')
         cursor += spec[0]
     require(positions['render'] == cursor, 'Wrong renderer base')
+    # From the two DPMI entries through transmaskwallscan there are no
+    # gaps between the original CODE ranges or between linked functions.
+    start = SERVICES['dpmirm'][4]
+    origin = positions['dpmirm']
+    for address, size, _, _ in PARTS.values():
+        require(cursor - origin == address - start, 'Nonconsecutive renderer prefix')
+        cursor += size
+        if address == PARTS['transwal'][0]:
+            break
+    require(cursor - origin == 26495, 'DPMI through translucent wall scan')
+    cursor = positions['render']
     callback, = (b for b in bound['render'] if not b['relative'] and b['object'] == 1)
     require(callback['offset'] == cursor - 0x10000, 'Cleanup callback misses the VESA entry')
-    crossing = [(name, f['site'], f['target']['external']) for name, fields in bound.items()
+    crossing = [(name, f['site'], f['target'].get('external')) for name, fields in bound.items()
                 for f in fields if not f['relative'] and (positions[name] + f['site']) % 4096 > 4092]
-    require(crossing == [('render', 40249, '_uwall')], 'Wrong cross-page field')
+    require(crossing == [('render', 40249, '_picking_x')], 'Wrong cross-page field')
     # The final mirror function now runs directly into the six geometry objects.
     mirror = positions['render'] + RENDER.size - PARTS['cmpmir'][1]
     cursor = positions['render'] + RENDER.size
@@ -215,10 +230,14 @@ def verify(stage, rekit, reference, controls):
                 f'Geometry gap before {name}')
         cursor += size
     require(cursor - mirror == 9703, 'Geometry length')
-    check_units(replace(trial, direct={**SERVICES, **GEOMETRY}), rekit, stage, reference, demo=True)
+    require(positions['raster'] == (cursor + 15) & ~15, 'Raster padding')
+    check_raster(scopes['raster'], positions, bound, False)
+    original_units = replace(trial, direct={**SERVICES, **GEOMETRY, **RASTER})
+    original_positions = check_units(original_units, rekit, stage, reference, demo=True, check_bindings=collect)
+    check_raster(scopes['raster'], original_positions, original_bindings, True)
     renderer = check_renderer(rekit, stage / 'render.obj', original, controls, bound['render'])
     return dict(sha256=IMAGE, records=le['records'], sites=le['unique_sites'],
-                prefix=le['header_offset'], renderer=renderer, geometry=cursor - mirror)
+                prefix=le['header_offset'], renderer=renderer, geometry=cursor - mirror, raster=RASTER['raster'][0])
 
 
 if __name__ == '__main__':
@@ -228,15 +247,19 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--controls', type=Path, required=True, help='Exact build including wat100a')
     parser.add_argument('--repeat', type=Path)
+    parser.add_argument('--raster-control', type=Path, help='Optional original A.OBJ for OMF comparison')
     args = parser.parse_args()
     checks = args.rekit, args.reference, args.controls
     result = verify(args.stage, *checks)
     if args.repeat:
         require(args.stage.resolve() != args.repeat.resolve(), 'Need separate stages')
         require(verify(args.repeat, *checks) == result, 'Renderer link changed')
-        for unit in (*LIBRARY, *SERVICES, *GEOMETRY, 'rndhost', 'returns', 'render'):
+        for unit in (*LIBRARY, *SERVICES, *GEOMETRY, *RASTER, 'rndhost', 'returns', 'render'):
             filename = unit + '.obj'
             require((args.stage / filename).read_bytes() == (args.repeat / filename).read_bytes(),
                     f'{filename} changed')
         result['library'] = compare_archive(args.rekit, args.stage, args.repeat, 'render.lib')
+    if args.raster_control:
+        compare_original(args.rekit, args.stage / 'raster.obj', args.raster_control)
+        result['raster_control'] = True
     print(json.dumps(result, indent=2))

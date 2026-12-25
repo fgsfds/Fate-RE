@@ -25,8 +25,9 @@ adds the seven VESA procedures immediately after the DPMI services. WCC386
 10.0a generates the mode setup jump into the ceiling sprite return and the
 page selector jump into the column return. The split exact build still
 needs a five-byte assembly jump and a three-byte frame release at those
-sites. Count the 2,051 new bytes and 88 LE sites once. The DPMI services,
-cleanup registration and engine heap already occur in the network trial.
+sites. The 32-byte state reset after presentation closes the last gap
+before the heap wrappers. The DPMI services, cleanup registration and
+engine heap already occur in the network trial.
 
 The [menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
 now preserves the original three switch-table alignments and six jumps
@@ -581,9 +582,10 @@ the respective providers in each image. Neither stand-in earns coverage.
 
 The [renderer trial](../experiments/conventional/README.md#linked-room-and-sprite-renderer)
 compiles the room, wall and sprite passes together with their shared
-return sequences. In the original order the section from `drawrooms`
-through `transmaskwallscan` spans 22,515 consecutive bytes at
-`0x44796..0x49f89` (exclusive end). A second run from `completemirror`
+return sequences. The two DPMI routines, VESA services, presentation,
+state reset, heap wrappers and room code through `transmaskwallscan`
+occupy 26,495 consecutive bytes in both layouts. The demo range
+`0x4380a..0x49f89` (exclusive end) contains 1,757 LE pointer sites. A second run from `completemirror`
 through the palette lookup spans 9,703 bytes at `0x5d91e..0x5ff05`.
 The 10.0a compiler now emits the mirror branches without the separate
 geometry trial's temporary exit.
@@ -596,13 +598,32 @@ C returns. The separate controls preserve their explicit external exits.
 The verifier compares all 33 formerly external operands independently
 of the image digest.
 
-The new coverage is 48,957 bytes and 2,933 demo LE sites. Deduct
-`clipinsideboxline` and `completemirror` from the renderer and count
-only the three new archive members. The five library members, six
-other engine modules and all aliases are checked even where coverage
-overlaps. The host still supplies the raster, cache, file and timer
-interfaces. Resolve them against the engine and game before treating
-this as a runtime configuration.
+This C group adds 51,040 bytes and 3,024 demo LE sites. Deduct
+`engine_malloc`, `engine_free`, `clipinsideboxline` and `completemirror`
+from the renderer and count only the three new archive members.
+The [TASM rasterizer](../src/engine/raster.asm) adds another 5,055
+bytes and 367 sites. The five library members, six other engine modules
+and all aliases are checked even where coverage overlaps. The host
+still supplies cache, file and timer callbacks and storage. Do not run
+the trial executable.
+
+### Relocating the self-modifying rasterizer
+
+The assembler must preserve paragraph alignment and use 32-bit flat
+addresses for both code operands and data imports. Turbo Assembler 3.1
+defaults to dword alignment with `.model flat`. Declare the paragraph
+segment first, then use `.data` for externals and `.code` for instructions.
+Declaring the imports inside `_TEXT` instead produced a link with invalid
+data targets. The linker's exit status alone did not catch it.
+
+The [original-object comparison](../experiments/conventional/check_raster.py)
+checks the instructions and alignment against `A.OBJ`. The period object
+stores the targets of 32 local branches in FIXUPP records. TASM resolves
+them at assembly time. All remaining fields keep their individual targets
+and addends. Forward references can change the order of FIXUPP records,
+so the comparison rejects overlapping fields and pairs them by site.
+This proves the linked code, without identifying the original assembler.
+The default exact build still uses the existing C and NASM providers.
 
 ## Presentation and video settings
 
