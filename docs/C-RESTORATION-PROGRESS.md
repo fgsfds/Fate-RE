@@ -505,10 +505,20 @@ its saves or cleanup into the game. Tests cover the 17-sample ring,
 signed word overflow, division toward zero, angle wrapping and idle
 clearing. The idle store uses the history symbol with a signed −2 addend.
 
-A longer 367-byte collision and turning trial places a load at ESP+8
-before three pushes. The original reads the same slot at ESP+20 after
-the pushes. The instruction order still differs, so the collision setup
-remains separate.
+The [movement prefix](../src/fate/player_motion.c) now covers input,
+deferred movement, forward and sideways motion, collision and mouse look
+in four calls. Together with keyboard turning and two short windows from
+earlier C, the entire first 1,152 bytes use 18 placements, down from 155.
+The new bodies supply 895 bytes, including the last 43 standalone bytes.
+All 128 superseded compiler sections remain checked as comparison cases.
+
+The [fixture](../tools/check_player_motion.py) verifies 81 DATA operands
+and all 244 instructions in the four complete calls. It compares 146
+paths at two private addresses, including deferred clipping, updated
+coordinates, negative player status and both horizon buttons pressed.
+The [frame description](EXACT-BUILD.md#player-movement) explains why
+two windows retain earlier code. All 4,176 bytes of the player update
+now come from C units, including the eight inline bytes of `ksgn` below.
 
 [Vertical movement, Z integration and pose](../src/fate/player_vertical_pose.c)
 and [wall use and activation](../src/fate/player_activation_motion.c) cover
@@ -1486,12 +1496,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,502 | 90.079% |
+| Compiler-generated instructions | 373,545 | 90.089% |
 | Compiler tables and alignment | 5,321 | 1.283% |
 | Inline assembly in C objects | 15,312 | 3.693% |
-| Standalone assembly, tables and alignment | 20,504 | 4.945% |
+| Standalone assembly, tables and alignment | 20,461 | 4.935% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,816 | 8.638% |
+| **Known assembly including inline assembly** | 35,773 | 8.628% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

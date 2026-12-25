@@ -455,6 +455,7 @@ check_board_hinge_fields {exe} {build}/bhgfield.obj | bhgfield
 check_board_late {exe} {build} | blatemov blatefld benvpuls bplanes bpprims bmfields bhgfield
 check_board_late_fields {exe} {build}/blatefld.obj | blatefld
 check_player_horizontal {exe} {build} | phoriz pmfields
+check_player_motion {exe} {build} | pmotion pentry pprefix pgeom pgfields pptail pturn
 check_player_motion_fields {exe} {build}/pmfields.obj | pmfields
 check_player_turn {exe} {build}/pturn.obj | pturn
 check_player_geometry {exe} {build} | pturn pgeom pgfields phoriz pmfields

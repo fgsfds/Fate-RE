@@ -21908,12 +21908,23 @@ LEAF_CODE_SLICES['input_cursor_mouse_delta_zero_'] = (
 # The isolated phases still undergo byte and LE checks. Only the new
 # complete contexts and their retained compiler instructions feed the link.
 from placement_gaps import comparison_slices
+import player_move_layout as _move_prefix
 CONTROL_LEAVES = {
+    **comparison_slices(LEAVES, _move_prefix, '', (139, 1109)),
     **comparison_slices(LEAVES, _tagcode, 'board_', (258, 2919)),
     **comparison_slices(LEAVES, _clip_poly, 'clippoly_', (258, 2825)),
 }
 for _symbol in CONTROL_LEAVES:
     del LEAVES[_symbol]
+
+DATA_OFFSETS.update(_move_prefix.DATA)
+FUNCTION_ADDRESSES.update(_move_prefix.FUNCTIONS)
+for _public, (_, _size, _digest) in _move_prefix.PUBLICS.items():
+    LEAF_CONTEXT_SHA256[_public] = _digest
+    LEAF_CONTEXT_RECORD_SHA256[_public] = _move_prefix.RECORDS
+for _symbol, _public, _start, _offset, _length in _move_prefix.RUNS:
+    LEAVES[_symbol] = (_move_prefix.ENTRY + 0x25600 + _start, _length)
+    LEAF_CODE_SLICES[_symbol] = (_public, _offset, _offset + _length, _move_prefix.PUBLICS[_public][1])
 
 
 for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _panning, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):

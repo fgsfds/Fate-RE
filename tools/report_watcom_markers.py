@@ -58,7 +58,17 @@ def verified_switch_tables(inventory, filename, obj):
             if len(modules)!=1 or contexts!=selected:
                 raise ValueError('Mixed selected switch contexts in attribution')
             from importlib import import_module
-            return import_module(modules.pop()).verified_context_tables(obj,routine_rows)
+            module = import_module(modules.pop())
+            if filename in {'pentry.obj', 'pprefix.obj', 'pgeom.obj', 'pgfields.obj', 'pptail.obj'}:
+                # The full comparison fixtures still check all original sections.
+                # Marker rows must cover precisely the subset used by the link.
+                from player_motion_context import verified_context_tables
+                from verify_c_leaf import CONTROL_LEAVES
+                placed = tuple(section for section in module.SECTIONS
+                               if section[0] not in CONTROL_LEAVES)
+                return verified_context_tables(obj, routine_rows, sections=placed,
+                                               bind=module.bind_section)
+            return module.verified_context_tables(obj, routine_rows)
         return ()
     segments, public_rows = read_object(obj)
     by_name = {name: (seg, offset) for seg, offset, name in public_rows}

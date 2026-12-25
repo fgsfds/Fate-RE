@@ -250,51 +250,6 @@ AUDIO_SERVICE_POINTERS = {
 ROUTINES = [
     ('initialize_vesa_mode_return', 'fate/initialize_vesa_mode.asm', 'initialize_vesa_mode.bin',
      0x44137, 5, {}),
-    ('update_player_motion', 'fate/player_motion.asm', 'player_motion.bin', 0x2b3ed, 4176,
-     {24: 0xdac8f, 38: 0xf09bc, 59: 0xdacfc, 80: 0xf093c, 88: 0xdad1c, 94: 0xf097c, 106: 0xdad5c, 117: 0xdad9c,
-      129: 0xef87c, 135: 0xe30ac, 143: 0xe2f2c, 155: 0x2840c0, 162: 0x2840c2, 169: 0x2840c4, 181: 0xdac8d, 188:
-      0xdac8c, 203: 0x8203e, 254: 0xdac8c, 270: 0xe308c, 290: 0x2b00a0, 297: 0xdac8c, 313: 0xe308c, 327:
-      0x2b00a0, 352: 0xdac8d, 375: 0xe308c, 389: 0x2b00a0, 403: 0xe308c, 421: 0x2b00a0, 449: 0xdad1c, 462:
-      0xdad5c, 468: 0xdacfc, 487: 0xdad9c, 513: 0xe2f2c, 523: 0x2840c0, 535: 0x2840c2, 544: 0xe2f2c, 556:
-      0x2840c0, 563: 0x2840c2, 570: 0x2840c4, 605: 0xe30ac, 616: 0xe30ac, 633: 0xe2f2c, 648: 0xdacfc, 658:
-      0xdad1c, 676: 0x2840ac, 689: 0x2840ac, 694: 0xdad5c, 699: 0xdad9c, 717: 0xf70b0, 722: 0xf70b4, 727:
-      0xf70a8, 734: 0xdacfc, 740: 0xdad1c, 745: 0xf70a4, 751: 0xdad5c, 757: 0xdad9c, 769: 0xe2f2c, 778:
-      0x2840ac, 796: 0xdac8e, 853: 0x105258, 864: 0x105258, 878: 0x105258, 885: 0x105258, 895: 0x10525a, 907:
-      0x10525a, 943: 0xe308c, 953: 0xe308c, 960: 0xe308d, 978: 0x105258, 990: 0xfdef2, 1010: 0xe308c, 1020:
-      0xe308c, 1027: 0xe308d, 1042: 0xe308d, 1048: 0xe319c, 1061: 0xf7118, 1066: 0xe793d, 1093: 0xe2f8c, 1106:
-      0xe2f8c, 1131: 0xe2f8c, 1148: 0xe2f8c, 1160: 0xf70b4, 1167: 0xef89c, 1183: 0xdacfc, 1200: 0x2fc3c2, 1214:
-      0xf70b0, 1236: 0xf70b4, 1244: 0xf70b4, 1259: 0xdad1c, 1285: 0xdacfc, 1295: 0xdad1c, 1318: 0xdad5c, 1334:
-      0xdad9c, 1346: 0x9ba64, 1363: 0x9ba64, 1376: 0x9ba64, 1396: 0x9ba64, 1401: 0xdad5c, 1411: 0xdad9c, 1437:
-      0x80548, 1449: 0xf70a4, 1463: 0xf70b4, 1469: 0xf70a4, 1485: 0xe319c, 1518: 0xf70b8, 1526: 0xe2edc, 1539:
-      0xf70b4, 1545: 0xdad1c, 1582: 0xe2f4c, 1597: 0xe2f4c, 1613: 0xe2f4c, 1639: 0xf70b8, 1650: 0xe2edc, 1684:
-      0xe2f4c, 1699: 0xe2f4c, 1715: 0xe2f4c, 1727: 0xf70b8, 1733: 0xe2edc, 1741: 0xdad1c, 1751: 0xe2f4c, 1774:
-      0xe2f4c, 1782: 0xe2f4c, 1788: 0xe2f4c, 1799: 0xe2f4c, 1813: 0xe2f4c, 1827: 0xe2f4c, 1833: 0xdad1c, 1843:
-      0xdacfc, 1859: 0x2fc3a8, 1865: 0xdad1c, 1881: 0xdad1c, 1887: 0xf097c, 1896: 0xf093c, 1909: 0xf097c, 1916:
-      0xf09bc, 1925: 0xf097c, 1932: 0xf093c, 1938: 0xf093c, 1947: 0xf097c, 1957: 0xf093c, 1977: 0xf097c, 1982:
-      0xf093c, 2002: 0xf093c, 2011: 0xef89c, 2018: 0xe2f4c, 2039: 0xf09bc, 2045: 0xef89c, 2054: 0xf70b4, 2069:
-      0xdad1c, 2077: 0xdad1c, 2085: 0xe2f4c, 2094: 0xf70a4, 2109: 0xdad1c, 2119: 0xdad1c, 2125: 0xe2f4c, 2136:
-      0xdacfc, 2150: 0x2fc3a8, 2167: 0xdad1c, 2175: 0xdad1c, 2186: 0xe2f1c, 2216: 0xdae1c, 2236: 0xdae1c, 2261:
-      0xdae1c, 2283: 0xdae1c, 2304: 0xdad1c, 2310: 0xdad5c, 2316: 0xdad9c, 2323: 0xe2f2c, 2341: 0xe2f2c, 2351:
-      0xe308c, 2358: 0x2840bc, 2364: 0xe319c, 2378: 0xdacfc, 2390: 0x309154, 2402: 0xdad5c, 2414: 0xdad9c, 2441:
-      0x80552, 2460: 0xf70a4, 2466: 0xf70b4, 2480: 0xdad5c, 2490: 0xdad9c, 2516: 0x80552, 2546: 0x999e4, 2560:
-      0xe319c, 2574: 0xfded6, 2584: 0x2b10ba, 2614: 0x999e4, 2624: 0x2b10b2, 2636: 0x2b10b2, 2647: 0x2b10b0,
-      2659: 0x2b10b0, 2672: 0x999e4, 2704: 0xf70a0, 2712: 0xfded4, 2722: 0xdad1c, 2727: 0xfded6, 2734: 0xe308c,
-      2739: 0xfded2, 2746: 0xdacfc, 2754: 0xdad5c, 2761: 0xdad9c, 2773: 0xfded2, 2785: 0xdacfc, 2800: 0x2fc3c4,
-      2810: 0x2fc3c2, 2823: 0xfded2, 2830: 0xfded6, 2840: 0x2b10ba, 2856: 0x2b10b2, 2871: 0xdad5c, 2883:
-      0xdad9c, 2910: 0x8055b, 2927: 0xfded6, 2934: 0xfded6, 2945: 0x999e4, 2952: 0x2b10b2, 2961: 0x2b10b0, 2976:
-      0xdad5c, 2988: 0xdad9c, 3015: 0x8055b, 3032: 0xfded6, 3039: 0xfded6, 3050: 0x999e4, 3057: 0x2b10b0, 3069:
-      0x999e4, 3079: 0x9ba44, 3092: 0x9ba44, 3102: 0x9ba44, 3124: 0x9ba44, 3129: 0xdad5c, 3139: 0xdad9c, 3165:
-      0x8055b, 3195: 0xe306c, 3216: 0xfded2, 3239: 0x2fc3c4, 3259: 0xfded6, 3279: 0x2b10ba, 3295: 0x2b10bc,
-      3319: 0xfded6, 3329: 0x2b10b2, 3348: 0xfded6, 3358: 0x2b10b2, 3367: 0xfded6, 3379: 0x2b10a8, 3385:
-      0x2b10a0, 3394: 0x2b10a4, 3400: 0x2b10a0, 3406: 0x2b10a4, 3457: 0x80565, 3469: 0xfded4, 3491: 0x2840c6,
-      3512: 0x2840c8, 3527: 0xfded4, 3537: 0x2840ae, 3556: 0x2840ae, 3575: 0xfded4, 3585: 0x2840ae, 3620:
-      0xfded4, 3637: 0x2840ae, 3643: 0x2840c6, 3649: 0x2840c8, 3656: 0xfded4, 3665: 0x2840a0, 3675: 0x2840a4,
-      3716: 0x80565, 3728: 0x93643, 3734: 0xe793c, 3748: 0x82be2, 3759: 0xe793c, 3766: 0x82be2, 3779: 0x82277,
-      3789: 0x82bdc, 3798: 0x82bfc, 3808: 0x82be2, 3821: 0x82277, 3831: 0x82bdc, 3840: 0x82be2, 3849: 0x82277,
-      3859: 0x82287, 3876: 0x82bdc, 3885: 0x9364f, 3891: 0xe793c, 3902: 0xe793c, 3909: 0x82be2, 3922: 0x82287,
-      3932: 0x82bdc, 3941: 0x82be2, 3950: 0x82277, 3960: 0x82287, 3977: 0x82bdc, 3986: 0x93652, 3992: 0xe793c,
-      4002: 0x92c28, 4013: 0x92c28, 4029: 0x8225f, 4037: 0x8225f, 4049: 0x8225f, 4068: 0x92c28, 4074: 0x82bdc,
-      4085: 0xe306c, 4116: 0x82261, 4127: 0xe2f1c, 4135: 0xe2f1c, 4146: 0xe2f1c, 4162: 0xe306c}),
     ('initialize_environment', 'runtime/environment_init.asm', 'environment_init.bin', 0x6e6b9, 27,
      {0xa: 0x973d8, 0x17: 0x944a1}),
     ('square_root_extended', 'runtime/fpu_sqrt.asm', 'fpu_sqrt.bin', 0x6aae4, 204, {}),
@@ -1309,23 +1264,6 @@ DATA_POINTER_SITES = {
 
     'initialize_vesa_mode_return': (),
     'load_video_settings': (18, 44, 83, 95, 125, 143, 148, 153, 158, 163, 168, 174,),
-    'update_player_motion': (24, 38, 59, 80, 88, 94, 106, 117, 129, 135, 143, 155, 162, 169, 181, 188, 203, 254,
-     270, 290, 297, 313, 327, 352, 375, 389, 403, 421, 449, 462, 468, 487, 513, 523, 535, 544, 556, 563, 570,
-     605, 616, 633, 648, 658, 676, 689, 694, 699, 717, 722, 727, 734, 740, 745, 751, 757, 769, 778, 796, 853,
-     864, 878, 885, 895, 907, 943, 953, 960, 978, 990, 1010, 1020, 1027, 1042, 1048, 1061, 1066, 1093, 1106,
-     1131, 1148, 1160, 1167, 1183, 1200, 1214, 1236, 1244, 1259, 1285, 1295, 1318, 1334, 1346, 1363, 1376, 1396,
-     1401, 1411, 1437, 1449, 1463, 1469, 1485, 1518, 1526, 1539, 1545, 1582, 1597, 1613, 1639, 1650, 1684, 1699,
-     1715, 1727, 1733, 1741, 1751, 1774, 1782, 1788, 1799, 1813, 1827, 1833, 1843, 1859, 1865, 1881, 1887, 1896,
-     1909, 1916, 1925, 1932, 1938, 1947, 1957, 1977, 1982, 2002, 2011, 2018, 2039, 2045, 2054, 2069, 2077, 2085,
-     2094, 2109, 2119, 2125, 2136, 2150, 2167, 2175, 2186, 2216, 2236, 2261, 2283, 2304, 2310, 2316, 2323, 2341,
-     2351, 2358, 2364, 2378, 2390, 2402, 2414, 2441, 2460, 2466, 2480, 2490, 2516, 2546, 2560, 2574, 2584, 2614,
-     2624, 2636, 2647, 2659, 2672, 2704, 2712, 2722, 2727, 2734, 2739, 2746, 2754, 2761, 2773, 2785, 2800, 2810,
-     2823, 2830, 2840, 2856, 2871, 2883, 2910, 2927, 2934, 2945, 2952, 2961, 2976, 2988, 3015, 3032, 3039, 3050,
-     3057, 3069, 3079, 3092, 3102, 3124, 3129, 3139, 3165, 3195, 3216, 3239, 3259, 3279, 3295, 3319, 3329, 3348,
-     3358, 3367, 3379, 3385, 3394, 3400, 3406, 3457, 3469, 3491, 3512, 3527, 3537, 3556, 3575, 3585, 3620, 3637,
-     3643, 3649, 3656, 3665, 3675, 3716, 3728, 3734, 3748, 3759, 3766, 3779, 3789, 3798, 3808, 3821, 3831, 3840,
-     3849, 3859, 3876, 3885, 3891, 3902, 3909, 3922, 3932, 3941, 3950, 3960, 3977, 3986, 3992, 4002, 4013, 4029,
-     4037, 4049, 4068, 4074, 4085, 4116, 4127, 4135, 4146, 4162),
     'encounter_spawn_prefix': (106, 76, 58, 47, 19, 3, 143, 273, 260, 244, 231, 221, 213, 199, 175, 417, 575, 555, 529, 523, 515, 508, 487),
     'write_text_window': (49, 55, 61, 68, 91, 119, 156, 166, 178, 193, 200, 233, 245, 255, 266,
                           273, 282, 291, 297, 303, 310, 333, 341, 349, 375, 382, 397),
@@ -1575,30 +1513,6 @@ for _row in _spawn_layout['retained']:
     ROUTINES.append((_row['symbol'], 'fate/level_encounter.asm', 'level_encounter.bin', _row['address'], _row['size'], _fixups))
     GROUP_SLICES[_row['symbol']] = (_row['binary_offset'], _spawn_layout['assembly_size'])
     DATA_POINTER_SITES[_row['symbol']] = tuple(_fixups)
-
-# Split the remaining player-motion owner around exact C placements.
-_player_original=next(row for row in ROUTINES if row[0]=='update_player_motion')
-ROUTINES.remove(_player_original)
-_player_name,_player_source,_player_file,_player_base,_player_size,_player_fields=_player_original
-DATA_POINTER_SITES.pop(_player_name,None)
-_player_sections=[]
-for _name in ('player-horizontal-context','player-motion-fields','player-geometry-context','player-geometry-fields','player-entry-context','player-strafe-context','player-mouse-context','player-turn','player-vertical-pose','player-activation-context','player-weapon-context','player-entry-fields','player-entry-input','player-prefix-fields','player-horizontal-lane-fields','player-prefix-tail-fields'):
-    _model=json.loads((Path(__file__).parent/f'data/{_name}.json').read_text(encoding='utf-8'))
-    _player_sections.extend((name,address-_player_base,address-_player_base+b-a,address) for name,a,b,address in _model['sections'])
-_position=0
-for _,_begin,_end,_address in sorted(_player_sections,key=lambda row:row[1])+[(None,_player_size,_player_size,_player_base+_player_size)]:
-    if not 0<=_position<=_begin<=_end<=_player_size or _address!=_player_base+_begin:
-        raise ValueError('Player motion C/assembly partition differs')
-    if _position<_begin:
-        _symbol=f'player_motion_retained_{_position:x}'
-        _fields={site-_position:target for site,target in _player_fields.items() if _position<=site<_begin}
-        if any(site<bound<site+4 for site in _player_fields for bound in (_position,_begin)):
-            raise ValueError('Player motion split crosses a fixup')
-        ROUTINES.append((_symbol,_player_source,_player_file,_player_base+_position,_begin-_position,_fields))
-        GROUP_SLICES[_symbol]=(_position,_player_size)
-        DATA_POINTER_SITES[_symbol]=tuple(_fields)
-    _position=_end
-
 
 # Translated newline handling is compiled separately from the text output loop.
 _original = next(row for row in ROUTINES if row[0] == 'write_text_window')

@@ -5334,6 +5334,13 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
     for _symbol, _unit, *_ in _ranged.placements():
         OBJECT_NAMES[_symbol] = _unit
 
+import player_move_layout as _move_prefix
+GROUPS[_move_prefix.OWNER] = (953, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS[_move_prefix.OWNER] = tuple(
+    (name, start) for name, (start, _, _) in _move_prefix.PUBLICS.items())
+for _symbol, *_ in _move_prefix.RUNS:
+    OBJECT_NAMES[_symbol] = _move_prefix.OWNER
+
 GROUPS[_hitscan.OWNER] = (_hitscan.GROUP_SIZE, ())
 for _offset, _symbol in _hitscan.FOLLOWING:
     OBJECT_NAMES[_symbol] = _hitscan.OWNER

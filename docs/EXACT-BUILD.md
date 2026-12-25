@@ -39,6 +39,34 @@ byte of the final CRT relocation.
 See the [independent WLINK experiment](HISTORICAL-LINKING.md) for the
 separate source-only probe and the criteria for retiring the packer.
 
+## Player movement
+
+The 4,176-byte update at loaded `0x2b3ed` shares one stack frame from
+entry to return. Watcom 10.5 compiles the [first four calls](../src/fate/player_motion.c)
+with `/4r /s /or /bt=dos`. Their 953-byte object supplies seven runs
+in the first 1,152 bytes. The [layout](../tools/player_move_layout.py)
+pins each public, the object records and the eleven retained runs.
+
+| Entry | Input | Continuation in the shared frame |
+| --- | --- | --- |
+| `begin_player_move` | EAX player | +0xb2 with EAX input offset, or +0x26c after deferred clipping |
+| `move_player_axes` | EAX input offset, ESI raw player, EDI signed player | +0x273 with the geometry player saved |
+| `resolve_player_collision` | EAX player and stack copy | +0x313 for keyboard turning |
+| `apply_player_look` | ESI player, buttons at ESP+24 | +0x480 for vertical movement, or +0x1046 for early return |
+
+The private entry reserves four bytes and spills the Z pointer there.
+The game uses ESP+16. Collision setup reads the player before three
+pushes in the compiler output and after them in the game. Earlier C
+retains both instruction sequences, the original entry and the
+200-byte turn. The other phases and the common return follow in four
+placements.
+
+The [test](../tools/check_player_motion.py) first rebinds all 18 prefix
+placements and all 81 DATA operands. It then runs the four unsliced
+calls at two addresses. It checks the private returns and the two
+jump exits, maps the deferred spill back to the game frame and compares
+the resulting state and callbacks with the original prefix.
+
 ## Optional Watcom 10.0a modules
 
 To build a second exact executable, supply a local copy of the DOS Watcom

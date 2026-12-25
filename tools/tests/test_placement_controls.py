@@ -3,6 +3,7 @@ import unittest
 
 import board_update_layout as board
 import clip_polygon_layout as polygon
+import player_move_layout as movement
 from placement_gaps import comparison_slices, gaps
 from verify_c_leaf import CONTROL_LEAVES, LEAVES
 from verify_c_suite import OBJECT_NAMES
@@ -10,7 +11,7 @@ from verify_c_suite import OBJECT_NAMES
 
 class PlacementControls(unittest.TestCase):
     def test_comparison_inputs_are_verified_but_never_placed(self):
-        self.assertEqual(len(CONTROL_LEAVES), 471)
+        self.assertEqual(len(CONTROL_LEAVES), 599)
         self.assertFalse(CONTROL_LEAVES.keys() & LEAVES.keys())
         self.assertFalse(CONTROL_LEAVES.keys() - OBJECT_NAMES.keys())
         for module, count, placed, kept in ((board, 257, 2, 2), (polygon, 214, 42, 340)):
@@ -29,6 +30,56 @@ class PlacementControls(unittest.TestCase):
                 self.assertEqual(dest, source)
                 spans.append((dest, size))
             self.assertEqual(list(gaps(spans, module.LENGTH, module.OWNER)), [])
+
+    def test_player_prefix_covers_the_frame_and_both_movement_paths(self):
+        from verify_c_leaf import LEAF_CODE_SLICES
+        base = movement.ENTRY + 0x25600
+        controls = [(raw, n) for raw, n in CONTROL_LEAVES.values()
+                    if base <= raw < base + movement.LENGTH]
+        self.assertEqual((len(controls), sum(n for _, n in controls)), (128, 852))
+        placed = list(movement.RETAIN.values())
+        self.assertEqual(sum(n for _, n in placed), 257)
+        for name, (pos, n) in movement.RETAIN.items():
+            self.assertEqual(LEAVES[name], (base + pos, n))
+        public_starts = dict(zip(movement.PUBLICS, (6, 0xb2, 0x273, 0x3db)))
+        for name, public, pos, src, n in movement.RUNS:
+            self.assertEqual(OBJECT_NAMES[name], movement.OWNER)
+            self.assertEqual(LEAVES[name], (base + pos, n))
+            self.assertEqual(LEAF_CODE_SLICES[name], (public, src, src + n, movement.PUBLICS[public][1]))
+            self.assertEqual(pos - src, public_starts[public])
+            placed.append((pos, n))
+        self.assertEqual(len(placed), 18)
+        self.assertEqual(list(gaps(placed, 1152, movement.OWNER)), [])
+
+    def test_marker_rows_for_retained_geometry_exclude_comparison_sections(self):
+        from hashlib import sha256
+        from unittest.mock import patch
+        import bind_player_geometry_sections as geometry
+        from test_player_geometry_sections import fixture
+        from report_watcom_markers import verified_switch_tables
+        blob, model = fixture(geometry)
+        geometry.verify_context.cache_clear()
+        self.addCleanup(geometry.verify_context.cache_clear)
+        with patch.dict(geometry.MODEL, model):
+            rows = []
+            for symbol, a, b, address in geometry.SECTIONS:
+                body, refs = geometry.bind_section(blob, symbol, address, {})
+                rows.append(dict(object='pgeom.obj', symbol=symbol, bytes=b-a,
+                                 raw_offset=hex(address+0x25600),
+                                 sha256=sha256(body).hexdigest(), le_pointers=len(refs)))
+
+            def verify(spans):
+                inventory = dict(spans=spans, non_routine_code_spans=[])
+                return verified_switch_tables(inventory, 'pgeom.obj', blob)
+
+            placed = [row for row in rows if row['symbol'] in LEAVES]
+            self.assertEqual(len(placed), 2)
+            self.assertEqual(verify(placed), ())
+            for bad in (rows, placed[:-1], placed[:1] * 2, placed + placed[:1]):
+                with self.assertRaisesRegex(ValueError, 'ownership'):
+                    verify(bad)
+            with self.assertRaisesRegex(ValueError, 'extent'):
+                verify([dict(placed[0], bytes=1), placed[1]])
 
     def test_retained_instructions_cannot_move_or_change_size(self):
         base = board.ENTRY + 0x25600
