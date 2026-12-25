@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "ab6794550b60b0c9a62a8d85ed5d5252a5e6f09a329a45a96e0726be92ad219b",
-  "report_sha256": "7708534c0866c737e93f0840839af292eebfc3327148cff8953cdedb76f787d0",
+  "build_inventory_sha256": "15bdc1fba51c82ff8f05dab9093e30013eaeb6e6f8519cb92e9d6c8dee8760c3",
+  "report_sha256": "9ca894b98a76b2c91d7ab1eae3118a06b8e13a79f77b3834397bd3bb7807fc80",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373702,
+  "compiler_instructions": 373712,
   "compiler_tables_and_alignment": 5323,
-  "inline_assembly": 15172,
+  "inline_assembly": 15162,
   "standalone_assembly": 20442,
   "unattributed": 0,
   "measured_routines": 8527,
@@ -718,6 +718,21 @@
       "source": "src/engine/nextpage.c",
       "evidence": "tools/data/watcom-render-pgshow-revision.json",
       "sha256": "0cdad6cddf42f3306ea893eb9346d0c1b4f8bc454777a115b9d782dede8332f5"
+    },
+    {
+      "source": "src/engine/nextpage.c",
+      "evidence": "tools/data/watcom-planar-ports-transfer.json",
+      "sha256": "897d550feb04d3631c843ec555b8cb9a2737e81d4b613816b3a0f0a79f3acc81"
+    },
+    {
+      "source": "src/engine/set_vga_vertical_timing.c",
+      "evidence": "tools/data/watcom-crtc-indices-transfer.json",
+      "sha256": "3cd9e556a191b02bd105b1ac16086716a36fc2cdb14368e6b47fc2db64f836ae"
+    },
+    {
+      "source": "src/engine/completemirror.c",
+      "evidence": "tools/data/watcom-mirror-planes-transfer.json",
+      "sha256": "d174837e4e55056ddd74ff1699418614d8d7f002dace293b8f79077f1e7435ee"
     }
   ],
   "standalone_transfers": [

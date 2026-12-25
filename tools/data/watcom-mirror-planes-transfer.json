@@ -1,0 +1,107 @@
+{
+  "bytes": 1192,
+  "previous_inline": 138,
+  "transferred_ranges": [
+    [
+      131,
+      132
+    ],
+    [
+      199,
+      200
+    ],
+    [
+      397,
+      398
+    ]
+  ],
+  "inline_bytes": 135,
+  "inline_offsets": [
+    [
+      32,
+      33
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      432,
+      447
+    ],
+    [
+      556,
+      557
+    ],
+    [
+      591,
+      642
+    ],
+    [
+      1056,
+      1071
+    ],
+    [
+      1103,
+      1154
+    ]
+  ],
+  "before_source_sha256": "a721f7c06b329979d74d5580c91a80c674edd283cb223e65c4d61a4475e378e6",
+  "source_sha256": "5a94fe12f315c4cf699c1c54bf5da0bcaf678cf58fc57e80e8e9976422ef0b23",
+  "baseline_ordinary_sha256": "2fd0512f4349e3d60c129c8754c88e0c2d6f68258b2b85db535c4fc46e6934ef",
+  "ordinary_object_sha256": "6bbabc2b2b70ef314c9f7418f6a17a03789702740d9aa009292ff1240798f84f",
+  "marker_object_sha256": "eb2130a205ad2fcc032cd5161e06536dcd71393f849857a1cb85098fa87cc4c8",
+  "baseline_marker_sha256": "79b7b5bf34bec38795e9c764183c30f8c61652b187b040b0375806d956f6e7ce",
+  "method": "Changed routines in file order, concatenated without gaps. Ordinary OMF segments, symbols and fixups are identical. Each removed inline byte is an OUT DX,AL emitted by the Watcom outp intrinsic.",
+  "object": "cmpmir.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "ab6794550b60b0c9a62a8d85ed5d5252a5e6f09a329a45a96e0726be92ad219b",
+  "inventory_sha256": "15bdc1fba51c82ff8f05dab9093e30013eaeb6e6f8519cb92e9d6c8dee8760c3",
+  "baseline_report_sha256": "7708534c0866c737e93f0840839af292eebfc3327148cff8953cdedb76f787d0",
+  "updated_report_sha256": "9ca894b98a76b2c91d7ab1eae3118a06b8e13a79f77b3834397bd3bb7807fc80",
+  "publics": [
+    {
+      "symbol": "completemirror_",
+      "offset": 0,
+      "raw_offset": 536350,
+      "bytes": 1192,
+      "previous_inline": 138,
+      "inline_bytes": 135,
+      "inline_offsets": [
+        [
+          32,
+          33
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          432,
+          447
+        ],
+        [
+          556,
+          557
+        ],
+        [
+          591,
+          642
+        ],
+        [
+          1056,
+          1071
+        ],
+        [
+          1103,
+          1154
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44"
+  },
+  "symbol": "completemirror_",
+  "raw_offset": 536350
+}

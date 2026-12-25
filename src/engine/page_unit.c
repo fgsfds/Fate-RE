@@ -9,8 +9,6 @@
 
 extern unsigned long screen;
 extern void select_vesa_draw_page(long);
-extern void koutp();
-#pragma aux koutp = "out dx,al" parm [edx][eax] modify exact [];
 
 #define nextpage nextpage_return
 #include "pgshow.c"

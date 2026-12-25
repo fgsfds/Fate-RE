@@ -11,6 +11,10 @@ extern long window_left, window_top, window_right, window_bottom;
 extern long mirror_row, mirror_z;
 extern short mirror_sector;
 
+/* WCC emits the read-plane selection directly from outp. */
+extern unsigned outp(unsigned, unsigned);
+#pragma intrinsic(outp)
+
 #pragma aux mirror_port =\
 	"out dx, al",\
 	parm [edx][eax]\
@@ -75,14 +79,14 @@ void completemirror(void)
 		{
 			while (x2 >= x1)
 			{
-				mirror_port(0x3cf, x1&3);
+				outp(0x3cf, x1&3);
 				ptr = (char *)chainplace+ylookup[mirror_row]+(x1>>2);
 				if ((long)ptr[0] != 255) break;
 				x1++;
 			}
 			while (x2 >= x1)
 			{
-				mirror_port(0x3cf, x2&3);
+				outp(0x3cf, x2&3);
 				ptr = (char *)chainplace+ylookup[mirror_row]+(x2>>2);
 				if ((long)ptr[0] != 255) break;
 				x2--;
@@ -102,7 +106,7 @@ void completemirror(void)
 				{
 					j = ((x2+1-(x1+l)+3)>>2);
 					templong = x1+l;
-					mirror_port(0x3cf, templong&3);
+					outp(0x3cf, templong&3);
 					ptr = (char *)chainplace+ylookup[dy]+(templong>>2);
 					mirror_copybufbyte(ptr, &tempbuf[k], j);
 					k += j;

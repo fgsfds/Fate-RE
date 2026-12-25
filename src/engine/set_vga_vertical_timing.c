@@ -2,7 +2,7 @@
 #include "vgaport.h"
 
 #ifndef FATE_ENGINE_UNIT
-/* The index writes still need the original full-register calling sequence. */
+/* Some index writes still need the original full-register calling sequence. */
 extern void koutp(long port, long data);
 extern long kinp(long port);
 #pragma aux koutp = "out dx,al" parm [edx] [eax] modify exact []
@@ -45,9 +45,9 @@ void set_vga_vertical_timing(long total, long blank_start, long blank_end,
     outp(DATA, (kinp(DATA) & 0x10) | overflow);
 
     /* The high bit of vertical blank start lives in the scanline register. */
-    koutp(CRTC, 9);
+    outp(CRTC, vga_index(9));
     outp(DATA, (kinp(DATA) & 0xdf) | ((blank_start & 0x200) >> 4));
-    koutp(CRTC, 0x10);
+    outp(CRTC, vga_index(0x10));
     outp(DATA, retrace_start & 255);
     koutp(CRTC, 0x11);
     outp(DATA, (retrace_end & 15) + (kinp(DATA) & 0xf0));

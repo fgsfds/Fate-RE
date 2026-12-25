@@ -1,0 +1,154 @@
+{
+  "bytes": 403,
+  "previous_inline": 15,
+  "transferred_ranges": [
+    [
+      217,
+      218
+    ],
+    [
+      255,
+      256
+    ]
+  ],
+  "inline_bytes": 13,
+  "inline_offsets": [
+    [
+      19,
+      20
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      188,
+      189
+    ],
+    [
+      194,
+      195
+    ],
+    [
+      223,
+      224
+    ],
+    [
+      283,
+      284
+    ],
+    [
+      292,
+      293
+    ],
+    [
+      311,
+      312
+    ],
+    [
+      337,
+      338
+    ],
+    [
+      361,
+      362
+    ],
+    [
+      385,
+      386
+    ],
+    [
+      391,
+      392
+    ]
+  ],
+  "before_source_sha256": "56235fc81db750781a2e4d778f8c0a672def7b8e28b038d39d37d5813b177eea",
+  "source_sha256": "c48e8f8447f5d3f9bd09e342132e879ae0fea6895de3dcd063d8ce889e831bdc",
+  "baseline_ordinary_sha256": "05d954ec3f13b916ff7e18c340666bbcbeedff06b97b2440b905e5bfa0675ec2",
+  "ordinary_object_sha256": "3f240b8461b7aa649dfebf1706de1fb42c68edc81bc9134e01331e4a9d522654",
+  "marker_object_sha256": "27d22a811b80ca3664efac719fcd3f54c354d6a4bb88ac4060357cbc263fc4fd",
+  "baseline_marker_sha256": "be7d208c22602cfba437a3469e313e22e6b35d2c27ca04754bf37276d400894e",
+  "method": "Changed routines in file order, concatenated without gaps. Ordinary OMF segments, symbols and fixups are identical. Each removed inline byte is an OUT DX,AL emitted by the Watcom outp intrinsic.",
+  "object": "vgavtime.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "ab6794550b60b0c9a62a8d85ed5d5252a5e6f09a329a45a96e0726be92ad219b",
+  "inventory_sha256": "15bdc1fba51c82ff8f05dab9093e30013eaeb6e6f8519cb92e9d6c8dee8760c3",
+  "baseline_report_sha256": "7708534c0866c737e93f0840839af292eebfc3327148cff8953cdedb76f787d0",
+  "updated_report_sha256": "9ca894b98a76b2c91d7ab1eae3118a06b8e13a79f77b3834397bd3bb7807fc80",
+  "publics": [
+    {
+      "symbol": "set_vga_vertical_timing_",
+      "offset": 0,
+      "raw_offset": 520133,
+      "bytes": 403,
+      "previous_inline": 15,
+      "inline_bytes": 13,
+      "inline_offsets": [
+        [
+          19,
+          20
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          188,
+          189
+        ],
+        [
+          194,
+          195
+        ],
+        [
+          223,
+          224
+        ],
+        [
+          283,
+          284
+        ],
+        [
+          292,
+          293
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          337,
+          338
+        ],
+        [
+          361,
+          362
+        ],
+        [
+          385,
+          386
+        ],
+        [
+          391,
+          392
+        ]
+      ]
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  },
+  "symbol": "set_vga_vertical_timing_",
+  "raw_offset": 520133,
+  "before_source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

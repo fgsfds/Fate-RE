@@ -1,0 +1,104 @@
+{
+  "bytes": 180,
+  "previous_inline": 19,
+  "transferred_ranges": [
+    [
+      127,
+      128
+    ],
+    [
+      155,
+      156
+    ],
+    [
+      163,
+      164
+    ],
+    [
+      171,
+      172
+    ],
+    [
+      179,
+      180
+    ]
+  ],
+  "inline_bytes": 14,
+  "inline_offsets": [
+    [
+      88,
+      102
+    ]
+  ],
+  "before_source_sha256": "c649db543a91493cf06077105da3e895be5e0c93db2e105f34e0d12a9a675d16",
+  "source_sha256": "30960294d2b9b44de7d694476a22fc6e0dd721d896c2ec51cd95b73680673046",
+  "baseline_ordinary_sha256": "9121ea37a5a96a8407268a78e7ff75821e38486f1bebbe31da5ef41fc93544e7",
+  "ordinary_object_sha256": "02df20ab621140870f4bc2302f06cf4dc02bb8572ecd9a4298f61ef051df01ae",
+  "marker_object_sha256": "1749ae60555229f7728ccf3b3cc410f089b643d260e08f112aca3434a08533b8",
+  "baseline_marker_sha256": "c3785f3cfac04ca23239b8d93ff4d7dcdafa36db652acc791cef0b91d4f728b6",
+  "method": "Changed routines in file order, concatenated without gaps. Ordinary OMF segments, symbols and fixups are identical. Each removed inline byte is an OUT DX,AL emitted by the Watcom outp intrinsic.",
+  "object": "pgshow.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "ab6794550b60b0c9a62a8d85ed5d5252a5e6f09a329a45a96e0726be92ad219b",
+  "inventory_sha256": "15bdc1fba51c82ff8f05dab9093e30013eaeb6e6f8519cb92e9d6c8dee8760c3",
+  "baseline_report_sha256": "7708534c0866c737e93f0840839af292eebfc3327148cff8953cdedb76f787d0",
+  "updated_report_sha256": "9ca894b98a76b2c91d7ab1eae3118a06b8e13a79f77b3834397bd3bb7807fc80",
+  "publics": [
+    {
+      "symbol": "page_display_186_",
+      "offset": 0,
+      "raw_offset": 461852,
+      "bytes": 152,
+      "previous_inline": 15,
+      "inline_bytes": 14,
+      "inline_offsets": [
+        [
+          88,
+          102
+        ]
+      ]
+    },
+    {
+      "symbol": "page_display_223_",
+      "offset": 152,
+      "raw_offset": 462009,
+      "bytes": 4,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "page_display_283_",
+      "offset": 156,
+      "raw_offset": 462105,
+      "bytes": 8,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "page_display_2e4_",
+      "offset": 164,
+      "raw_offset": 462202,
+      "bytes": 8,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "page_display_347_",
+      "offset": 172,
+      "raw_offset": 462301,
+      "bytes": 8,
+      "previous_inline": 1,
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ],
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  },
+  "before_source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  }
+}

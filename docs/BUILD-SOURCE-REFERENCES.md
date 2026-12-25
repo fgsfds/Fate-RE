@@ -600,8 +600,9 @@ the movement unit. The separate object keeps its symbolic external.
 In `completemirror`, widening each unsigned horizon sample to `long`
 preserves the comparisons with 255 under Watcom 10.5 and 10.0a. The
 planar loop selects each VGA plane before reading or writing its row.
-The scaling operations, port writes and string helpers from `PRAGMAS.H`
-remain visible in the inline count.
+Watcom now emits the [three read-plane writes](../tools/data/watcom-mirror-planes-transfer.json)
+to port `0x3cf` from `outp`. The remaining index and mask writes, scaling
+operations and string helpers from `PRAGMAS.H` still count as inline.
 
 | Public | ENGINE.C lines | CODE offset | Bytes | Original fixups | Shared return | Unbound SHA-256 |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -1130,6 +1131,17 @@ cache aging and frame bookkeeping. Check Fate's video dispatch and hardware
 waits independently. The epilogue jumps to `restore_ebp_edi_esi_edx_ecx_ebx`.
 Preserve that frame contract and the symbolic port operations. Keep the
 external object in scratch as a comparison control.
+
+The [five planar writes](../tools/data/watcom-planar-ports-transfer.json)
+now use Watcom's `outp` intrinsic. Empty argument constraints preserve the
+full EDX port and EAX value. Declaring the source pointer first in the
+index pass keeps the original stack slots in all three passes. The
+[vertical timing routine](../src/engine/set_vga_vertical_timing.c) also
+uses `outp` for [two more CRTC indices](../tools/data/watcom-crtc-indices-transfer.json).
+The first write to index 9 and the write to index 16 preserve the
+surrounding register allocation. The final index 9 still uses `koutp`.
+All ten instructions retain the same bytes in the complete 62,605-byte
+renderer and in the separate game objects.
 
 [Watcom 10.0a now compiles the complete function](../src/engine/nextpage.c)
 and the six-entry table at `0x4b47e`. Watcom 10.5 emits the same table from

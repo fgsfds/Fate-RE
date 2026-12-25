@@ -44,22 +44,17 @@ extern void select_vesa_draw_page(long);
 #endif
 extern void faketimerhandler(void);
 extern void agecache(void);
-#ifndef FATE_ENGINE_UNIT
-extern void koutp(long, long);
-#endif
 extern void limitrate(void);
 extern void chainblit(Byte *, Byte *, long);
 extern void redblueblit(Byte *, Byte *, long);
 extern void copybuf(Byte *, Byte *, long);
 
-/* The port, retrace and pixel loops follow the Build PRAGMAS.H helpers. */
-#ifndef FATE_ENGINE_UNIT
-#pragma aux koutp = \
-    "out dx, al" \
-    parm [edx][eax] \
-    modify exact [];
-#endif
+/* Preserve the full EDX port and EAX index used for the planar writes.
+ * Both register constraints emit no instructions. Watcom supplies OUT. */
+extern unsigned plane_port(unsigned port);
+#pragma aux plane_port = parm [edx] value [edx] modify exact [];
 
+/* The retrace and pixel loops follow the Build PRAGMAS.H helpers. */
 #pragma aux limitrate = \
     "mov dx, 0x3da" \
     "wait1: in al, dx" \
@@ -179,13 +174,12 @@ extern Byte in_al(Byte);
 void nextpage(void)
 {
     long i, remaining;
-#ifdef PAGE_GUARD
+    /* Preserve the two local stack slots in each 10.5 dispatch pass. */
+#ifdef PAGE_INDEX
     Byte *src, *dst;
+    Byte backend;
 #else
     Byte *dst, *src;
-#endif
-#ifdef PAGE_INDEX
-    Byte backend;
 #endif
 #if defined(PAGE_DISPLAY) || defined(PAGE_INDEX)
     long crtc;
@@ -238,18 +232,18 @@ void nextpage(void)
                     faketimerhandler();
                 }
             } else {
-                koutp(0x3c4, 2);
+                outp(plane_port(0x3c4), vga_index(2));
                 src = (Byte *)frameplace;
                 dst = VGA;
                 /* Each call copies a single plane of two scanlines. */
                 for (i = 0; i < ydim; i += 2) {
-                    koutp(0x3c5, 1);
+                    outp(plane_port(0x3c5), vga_index(1));
                     chainblit(src, dst, xdim >> 3);
-                    koutp(0x3c5, 2);
+                    outp(plane_port(0x3c5), vga_index(2));
                     chainblit(src + 1, dst, xdim >> 3);
-                    koutp(0x3c5, 4);
+                    outp(plane_port(0x3c5), vga_index(4));
                     chainblit(src + 2, dst, xdim >> 3);
-                    koutp(0x3c5, 8);
+                    outp(plane_port(0x3c5), vga_index(8));
                     chainblit(src + 3, dst, xdim >> 3);
                     src += xdim << 1;
                     dst += xdim >> 1;
