@@ -528,6 +528,24 @@ keeps three callbacks distinct so the checker can verify every external
 provider against the demo. The final data order and the remaining error,
 audio and sequence providers still need full integration.
 
+## Board updates and hit dispatch
+
+The [updates trial](../experiments/conventional/README.md#linked-board-updates)
+preserves the 8,098 consecutive bytes from inventory refresh through hit
+dispatch. Both compilers emit the same five complete WLIB members with
+the same ordered fixups. WCC386 10.0a rejected the newer packing stack
+syntax in the [dispatcher](../src/fate/dispatch_hit_event.c). A local
+pack setting and reset work with both versions. The compile-time stride
+checks cover the 40-byte sector and 44-byte sprite views.
+
+WLINK resolves tag dispatch to the restored hit handler and both crusher
+callbacks to the existing crusher module. Three CODE and seven DATA
+aliases bind alternate spellings at link time. The linker also connects
+35 operands to initialized animation storage, even though the two DATA
+objects appear in the opposite order in the demo. The original DOS stub
+matches the first 10,832 bytes of the 10.0a image. The trial still needs
+real providers for the harness callbacks, final storage and CRT order.
+
 ## Movement and collision queries
 
 The [collision trial](../experiments/conventional/README.md#linked-movement-and-collision-queries)

@@ -117,6 +117,29 @@ defaults.lib : actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
 defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
     $(LD) @defaults.rsp
 
+# Five consecutive game objects with the existing startup, animation
+# and crusher modules. The frame tables come from initialized C storage.
+updates : updates.exe .SYMBOLIC
+
+pickup.obj : pickup.c
+wanim.obj : wanim.c animrow.h
+sprview.obj : sprview.c
+tagcode.obj : tagcode.c
+hitdisp.obj : hitdisp.c
+krand.obj : krand.c
+animdefs.obj : animdefs.c
+framedat.obj : framedat.c animrow.h
+uphost.obj : uphost.c inithost.c boardini.h objseq.h crush.h
+    $(CC) uphost.c $(HOSTFLAGS) /fo=$@
+
+updates.lib : pickup.obj wanim.obj sprview.obj tagcode.obj hitdisp.obj updates.lst
+    $(AR) updates.lib /n /b @updates.lst
+
+updates.exe : updates.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
+              animstep.obj anim.obj prestep.obj interp.obj statadj.obj clbox.obj &
+              krand.obj getangle.obj animdefs.obj framedat.obj uphost.obj updates.rsp
+    $(LD) @updates.rsp
+
 pcm : pcm.exe .SYMBOLIC
 
 pcmpair : pcm.exe pcmsos.exe .SYMBOLIC

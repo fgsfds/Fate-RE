@@ -13,6 +13,8 @@ continuous block from interpolation through video settings. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
 [defaults target](#linked-board-and-sequence-initializers) links the board
 actor and object sequence initializers with the crusher and animation code. The
+[updates target](#linked-board-updates) connects inventory, weapon and sprite
+updates to tag dispatch, crushers, interpolation and engine helpers. The
 [collision target](#linked-movement-and-collision-queries) links movement,
 height queries and collision detection from two archives. The
 [paths target](#linked-board-paths) links all 25 board paths and their
@@ -724,6 +726,47 @@ differed only in the eight member timestamps.
 | --- | ---: | ---: | --- |
 | 10.5 | 4,917 | 4,913 | `9037c008102580ead16c3e4112f4a2378d83c67674691d7ce7d5134eddfdc511` |
 | 10.0a | 4,921 | 4,917 | `667c787e1f39b2bb21560e51ec979ffcd3acb78b0ac7d35caef053e38e4228c5` |
+
+## Linked board updates
+
+The [WLIB list](updates.lst) puts five complete objects in their demo order.
+The [response file](updates.rsp) links them with thirteen previously measured
+CODE objects, two initialized DATA objects and a [link-only host](uphost.c).
+Do not run this executable. The host supplies missing callbacks and storage.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target updates
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target updates
+python experiments/conventional/check_updates.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
+```
+
+Add `-Watcom100a $watcom100a` to both builds for the older compiler,
+linker, extender and runtime. The optional controls are the twenty loose
+objects from a verified exact build. They enter only the post-link check.
+
+| Member | CODE bytes | Absolute | Relative | WLINK address | Demo address |
+| --- | ---: | ---: | ---: | --- | --- |
+| `pickup` | 2,185 | 89 | 25 | `0x10010` | `0x2944b` |
+| `wanim` | 1,307 | 119 | 1 | `0x10899` | `0x29cd4` |
+| `sprview` | 895 | 69 | 1 | `0x10db4` | `0x2a1ef` |
+| `tagcode` | 3,579 | 253 | 21 | `0x11133` | `0x2a56e` |
+| `hitdisp` | 132 | 6 | 4 | `0x11f2e` | `0x2b369` |
+
+The [checker](check_updates.py) compares all 63,747 bytes of game and
+engine CODE and all 1,089 bytes of initialized game DATA. It verifies
+228 external names and their grouping into 220 distinct providers against
+the demo. The sprite switch accounts for 53 destinations and two table
+references. Sixteen calls from the archive reach linked game or engine
+functions. The progress table gains only the five members above, with
+536 absolute fields and 52 relative calls.
+
+Both clean stages for each runtime produced identical executables. WLIB
+archives differed only in the five member timestamps.
+
+| Runtime | LE records | Unique sites | SHA-256 |
+| --- | ---: | ---: | --- |
+| 10.5 | 5,469 | 5,466 | `b5096ead407258aa6583e6184f31f72a464ff46671fa961418e2f9ce88dffd1a` |
+| 10.0a | 5,474 | 5,470 | `c911351058fc6b62f6006782fd36606755a85c5f87079fb8ffeaffc1306f5dee` |
 
 ## Linked board paths
 

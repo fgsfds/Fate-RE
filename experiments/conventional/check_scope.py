@@ -17,6 +17,7 @@ from check_pcm import PCM
 import check_render
 from check_slopes import SLOPES
 from check_unit import EDITOR, MOVEMENT
+import check_updates
 from verify import DEMO, require
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
@@ -61,6 +62,8 @@ def trials():
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
     yield units(check_menus.PROVEN)
+    # All thirteen loose CODE objects were counted by earlier trials.
+    yield units(check_updates.UNITS)
 
 
 def verify(image):

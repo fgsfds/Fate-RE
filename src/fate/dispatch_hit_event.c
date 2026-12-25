@@ -1,4 +1,4 @@
-#pragma pack(push, 1)
+#pragma pack(1)
 typedef struct {
     char prefix[36];
     short hit_tag;
@@ -9,7 +9,10 @@ typedef struct {
     short hit_tag;
     char tail[2];
 } HitSprite;
-#pragma pack(pop)
+#pragma pack()
+
+typedef char HitSectorSize[sizeof(HitSector) == 40 ? 1 : -1];
+typedef char HitSpriteSize[sizeof(HitSprite) == 44 ? 1 : -1];
 
 extern HitSector hit_sectors[];
 extern HitSprite hit_sprites[];
