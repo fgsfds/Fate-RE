@@ -1,18 +1,26 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "6d725cdbc6a5c62b03990963cdf85148d4ac360a5d4ad84222e3415d5c28e2ce",
+  "source_sha256": "38b51a043ea99864f8dd7afb430a7fdf8e1e13a191e38f1321eee668b3f2602c",
   "objects": {
     "frcamera.obj": {
-      "object_sha256": "b49f4bb4ba5f60cc4be1b46077f09afa753d489817165a45e4c6126cca24d2c9",
-      "marker_object_sha256": "bd34eca6cb6c5c9e7829d38e8750a51fd82a3bd50556cf82744a25969c712f28"
-    },
-    "frover.obj": {
-      "object_sha256": "42b4baf1c8a13e053e09476965046cc6e258f0d966bfbed8bd963a3017abc392",
-      "marker_object_sha256": "ff055852b3c9cefd9ad026ec78802f024eea466cb4a4335d882fd543d5b2c212"
+      "object_sha256": "26bf7c2f5284e715ef0848b3550af5c0d8146da7fd3fd6438d19668f8a86021a",
+      "marker_object_sha256": "b99ee76d8aa59c66023e4ccb587430200ccb1e763daf7769bdb1a52dc2d3efd2"
     },
     "frselect.obj": {
-      "object_sha256": "28f6701bcc65e9205c3e83bb0c31b79e986585b72d19a6e83452735ad26995bb",
-      "marker_object_sha256": "2b6d29816610df68905810a440375ca6fe6716dd09ca32e9d80a85eb351e2dec"
+      "object_sha256": "9352e28ff5678bb6dccd152f764529be8b093a6278d0bff8f3362441b637c53f",
+      "marker_object_sha256": "203ee5d6574e1d2897f7989113163535194d7364e42c8ae2e779444618355d1c"
+    },
+    "frover.obj": {
+      "object_sha256": "72458a5ac8a269ac70163ab58745ee41ad6f5504dd20bcb5b61684062ba3948e",
+      "marker_object_sha256": "a6157c76dffcb28329ac55f6d99014655715f7e62bde104f4c362ab9c9a187b3"
+    },
+    "frviews.obj": {
+      "object_sha256": "66daf5cc1a057e8e7489268bb654687bace4e6edecdcd846cdb672d565263ac6",
+      "marker_object_sha256": "5a886e8fd5cbcb2f5ed1d9d7ec2037e52fabd85e62bb1ead38336281b0cc2e15"
+    },
+    "frcheck.obj": {
+      "object_sha256": "f73302abc9a0892c767cf9cebe8b536b431585604b4cfb4d8fab3242c058d9d8",
+      "marker_object_sha256": "772e79b9a8dbdda5d4f918e369b338c8b2da36dafafb2b27ce0b35b0013255ce"
     }
   },
   "transfers": [
@@ -485,6 +493,381 @@
         857
       ],
       "compiler_public_bytes": 3376
+    },
+    {
+      "symbol": "frame_pass_0394_",
+      "object": "frviews.obj",
+      "raw_offset": 335393,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        916,
+        918
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_039b_",
+      "object": "frviews.obj",
+      "raw_offset": 335400,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        923,
+        929
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_03a5_",
+      "object": "frviews.obj",
+      "raw_offset": 335410,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        933,
+        940
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_03b2_",
+      "object": "frviews.obj",
+      "raw_offset": 335423,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        946,
+        948
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_03ba_",
+      "object": "frviews.obj",
+      "raw_offset": 335431,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        954,
+        956
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_03c0_",
+      "object": "frviews.obj",
+      "raw_offset": 335437,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        960,
+        965
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_03d0_",
+      "object": "frviews.obj",
+      "raw_offset": 335453,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        976,
+        981
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_03da_",
+      "object": "frcheck.obj",
+      "raw_offset": 335463,
+      "bytes": 6,
+      "compiler_bytes": 6,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_grid_check_",
+      "compiler_slice": [
+        943,
+        949
+      ],
+      "compiler_public_bytes": 3337
+    },
+    {
+      "symbol": "frame_pass_043e_",
+      "object": "frviews.obj",
+      "raw_offset": 335563,
+      "bytes": 7,
+      "compiler_bytes": 7,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1086,
+        1093
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_044d_",
+      "object": "frviews.obj",
+      "raw_offset": 335578,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1101,
+        1106
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_045c_",
+      "object": "frviews.obj",
+      "raw_offset": 335593,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1116,
+        1121
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_0469_",
+      "object": "frviews.obj",
+      "raw_offset": 335606,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1129,
+        1134
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_047a_",
+      "object": "frviews.obj",
+      "raw_offset": 335623,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1146,
+        1151
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_0487_",
+      "object": "frviews.obj",
+      "raw_offset": 335636,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1159,
+        1164
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_0496_",
+      "object": "frviews.obj",
+      "raw_offset": 335651,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1174,
+        1179
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04a3_",
+      "object": "frviews.obj",
+      "raw_offset": 335664,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1187,
+        1192
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04b4_",
+      "object": "frviews.obj",
+      "raw_offset": 335681,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1204,
+        1209
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04c1_",
+      "object": "frviews.obj",
+      "raw_offset": 335694,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1217,
+        1222
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04ca_",
+      "object": "frviews.obj",
+      "raw_offset": 335703,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1226,
+        1228
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04d4_",
+      "object": "frviews.obj",
+      "raw_offset": 335713,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1236,
+        1241
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04e1_",
+      "object": "frviews.obj",
+      "raw_offset": 335726,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1249,
+        1251
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04ef_",
+      "object": "frviews.obj",
+      "raw_offset": 335740,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1263,
+        1268
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_04fe_",
+      "object": "frviews.obj",
+      "raw_offset": 335755,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1278,
+        1280
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_0506_",
+      "object": "frviews.obj",
+      "raw_offset": 335763,
+      "bytes": 2,
+      "compiler_bytes": 2,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1286,
+        1288
+      ],
+      "compiler_public_bytes": 3373
+    },
+    {
+      "symbol": "frame_pass_0510_",
+      "object": "frviews.obj",
+      "raw_offset": 335773,
+      "bytes": 5,
+      "compiler_bytes": 5,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "render_viewport_pass_",
+      "compiler_slice": [
+        1296,
+        1301
+      ],
+      "compiler_public_bytes": 3373
     },
     {
       "symbol": "frame_pass_051f_",
@@ -1465,6 +1848,20 @@
         3339
       ],
       "compiler_public_bytes": 3339
+    }
+  ],
+  "tables": [
+    {
+      "object": "frviews.obj",
+      "raw_offset": 334397,
+      "bytes": 16,
+      "le_pointers": 4
+    },
+    {
+      "object": "frviews.obj",
+      "raw_offset": 334413,
+      "bytes": 64,
+      "le_pointers": 16
     }
   ]
 }

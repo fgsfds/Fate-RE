@@ -6,6 +6,26 @@ from renderer_placements import compare_loaded
 
 
 class RendererCalls(unittest.TestCase):
+    def test_indirect_jump_preserves_the_table_address_at_both_bases(self):
+        def jump(value):
+            return b'\x2e\xff\xa7' + pack('<I', value)
+
+        # The second table starts 64 bytes before the function's public.
+        placed = jump(0x5000 - 64)
+        trial = b'\x90' + jump(0x3000 - 64)
+        fields = {4: 0x3000 - 64}
+
+        def compare(source=trial, expected=placed, tables=fields, calls=None):
+            compare_loaded(expected, 0x5001, source, 0x3000, 1, calls or {}, tables=tables)
+
+        compare()
+        for change in (dict(source=b'\x90' + jump(0x3000 - 80)),
+                       dict(expected=jump(0x5000 - 80)), dict(expected=placed[:-1]),
+                       dict(expected=b'\x90' + placed[1:]), dict(tables={4: 0x3000 - 80}),
+                       dict(calls={4: 0x6000})):
+            with self.assertRaises(AssertionError):
+                compare(**change)
+
     def test_only_a_declared_terminal_jump_can_share_an_epilogue(self):
         def jump(start):
             return b'\xe9' + pack('<i', 0x6000 - start - 5)

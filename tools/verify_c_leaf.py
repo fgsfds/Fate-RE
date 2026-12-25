@@ -1215,12 +1215,6 @@ LEAVES.update({
     'stop_sprite_sound_': (0x5a30e, 168),
     'register_pan_sector_': (0x37594, 73),
     'build_palette_fade_tables_': (0x5b905, 649),
-    'update_sector_panning_': (0x3748e, 18),
-    'pan_prepare_sector_': (0x374a0, 86),
-    'pan_floor_cases_': (0x374f6, 50),
-    'pan_ceiling_cases_': (0x37528, 77),
-    'pan_advance_': (0x37575, 23),
-    'pan_ceiling_y_normal_': (0x3758c, 8),
     'setuptvlineasm_': (0x99910, 6),
     'setupvlineasm_': (0x998d0, 31),
     'setupmvlineasm_': (0x998f0, 26),
@@ -4083,13 +4077,6 @@ DATA_OFFSETS.update({
     '_chainsiz': 0x286b48, '_chainnumpages': 0x14004, '_origbuffermode': 0x286b54,
     '_totalarea': 0x1400c, '_buffermode': 0x286b84, '_numframes': 0x287e74,
     '_beforedrawrooms': 0x14010,
-})
-
-CODE_OFFSETS['_pan_dispatch'] = 0x1e5e
-FUNCTION_ADDRESSES.update({
-    'pan_check_count_': 0x11f76,
-    'pan_advance_': 0x11f75,
-    'pan_prepare_sector_': 0x11ea0,
 })
 
 CODE_OFFSETS.update({
@@ -21680,6 +21667,7 @@ import board_setup as _setup
 import moving_sprite_motion as _physics
 import actor_projectile as _shot
 import page_presentation as _pages
+import sector_panning_layout as _panning
 import hitscan_layout as _hitscan
 import map_view_layout as _map_view
 import overlay_layout as _overlay
@@ -21800,6 +21788,7 @@ LEAF_CONTEXT_RECORD_SHA256.update(_player_shot.RECORDS)
 LEAF_SWITCH_PREFIXES = {name: (_shot.BASE, _shot.SIZE, digest)
                         for name, digest in _shot.PREFIXES.items()}
 LEAF_CONTEXT_RECORD_SHA256.update(_pages.RECORDS)
+LEAF_CONTEXT_RECORD_SHA256.update(_panning.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_hitscan.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_map_view.RECORDS)
 LEAF_CONTEXT_RECORD_SHA256.update(_overlay.RECORDS)
@@ -21868,6 +21857,8 @@ for _unit, (_name, _, _) in _menu_rows.PUBLICS.items():
         _menu_rows.PRECEDING.get(_unit, ()), _menu_rows.TABLE_OFFSETS.get(_unit, 0))
 LEAF_SWITCH_PREFIXES.update({name: (_pages.BASE, _pages.SIZE, digest)
                              for name, digest in _pages.PREFIXES.items()})
+LEAF_SWITCH_PREFIXES.update({name: (_panning.BASE, _panning.SIZE, digest)
+                             for name, digest in _panning.PREFIXES.items()})
 LEAF_CODE_SLICES['address_cga_two_bit_prefix_'] = (
     'address_cga_mono_pixel_', 0, 22, 126)
 LEAVES['input_action_keys_2_load_store_'] = (0x534de, 12)
@@ -21925,7 +21916,7 @@ for _symbol in CONTROL_LEAVES:
     del LEAVES[_symbol]
 
 
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _panning, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):
     for _public, _size, _digest in _ranged.PUBLICS.values():
         LEAF_CONTEXT_SHA256[_public] = _digest
     for _symbol, _unit, _start, _offset, _length in _ranged.placements():

@@ -55,6 +55,8 @@ def switch_groups():
             (970, 1078, 'print_command_line_help_', None, 7),
             (1078, None, 'parse_startup_arguments_', None, 6)], (59, 21, 33)),
         ('mnswitch', 'menu_renderer', [(0, 28, None, table, 7)], (0, 7, 0)),
+        ('sectpan', 'sector_panning_layout', [(0, 48, None, table, 12)], (0, 12, 0)),
+        ('frviews', 'frame_layout', [(0, 80, None, table, 20)], (0, 20, 0)),
         ('pgshow', 'page_presentation', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('actshot', 'actor_projectile', [(0, 24, None, table, 6)], (0, 6, 0)),
         ('vmoddsp', 'bind_setgamemode_dispatch', [(0, 32, None, table, 8)], (0, 8, 0)),

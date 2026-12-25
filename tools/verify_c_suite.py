@@ -175,15 +175,6 @@ OBJECT_NAMES.update(dict.fromkeys(ENV_COPY_ENTRIES, 'envcopy'))
 OBJECT_NAMES.update(dict.fromkeys(('owallmost_', 'wallmost_'), 'wallproj'))
 OBJECT_NAMES['hline_'] = 'hline'
 OBJECT_NAMES['clearview_'] = 'viewfill'
-PAN_ENTRIES = (
-    'update_sector_panning_',
-    'pan_prepare_sector_',
-    'pan_floor_cases_',
-    'pan_ceiling_cases_',
-    'pan_advance_',
-    'pan_ceiling_y_normal_',
-)
-OBJECT_NAMES.update(dict.fromkeys(PAN_ENTRIES, 'sectpan'))
 ROUTE_ENTRIES = ('route_find_actor_sprite_',)
 OBJECT_NAMES.update(dict.fromkeys(ROUTE_ENTRIES, 'routesec'))
 OBJECT_NAMES.update(dict.fromkeys(('ceilscan_', 'florscan_'), 'planes'))
@@ -4151,7 +4142,6 @@ GROUPS = {
     'loadart': (1321, ('loadtile_', 'allocatepermanenttile_', 'load_art_files_')),
     'routesec': (754, ROUTE_ENTRIES),
     'wallproj': (3752, ('owallmost_', 'wallmost_')),
-    'sectpan': (262, PAN_ENTRIES),
     'planes': (3281, ('ceilscan_', 'florscan_')),
     'grougeom': (330, ('grouscan_tile_geometry_',)),
     'envcopy': (185, ENV_COPY_ENTRIES),
@@ -5316,6 +5306,7 @@ import board_setup as _setup
 import moving_sprite_motion as _physics
 import actor_projectile as _shot
 import page_presentation as _pages
+import sector_panning_layout as _panning
 import hitscan_layout as _hitscan
 import map_view_layout as _map_view
 import overlay_layout as _overlay
@@ -5332,7 +5323,7 @@ import slope_flow as _slope_flow
 import frame_layout as _frame
 import menu_renderer as _menu_rows
 import player_projectile as _player_shot
-for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):
+for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _physics, _shot, _player_shot, _pages, _panning, _hitscan, _map_view, _overlay, _rotation, _worldsprite, _tagcode, _clip_poly, _path_target, _path_motion, _panel_runs, _input_runs, _slope_flow, _frame, _menu_rows, *_patrols.CONTEXTS):
     _prefix = _ranged.SIZE if hasattr(_ranged, 'PREFIXES') else 0
     for _unit, (_public, _size, _) in _ranged.PUBLICS.items():
         _table = getattr(_ranged, 'TABLE_OFFSETS', {}).get(_unit, 0)

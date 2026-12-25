@@ -153,15 +153,19 @@ at its original and an alternate address. It checks interpolated camera
 coordinates, view assignment, weapon clipping and restoration, offscreen
 tile locks, timed text and HUD call arguments with bounded callbacks.
 
-Watcom 10.5 compiles the same file three ways. The camera pass preserves
-the zoom spill, the selection pass supplies player and clipping loops,
-and the overlay pass keeps the longer conditional branches. The
-[layout](../tools/frame_layout.py) splits only gaps between earlier C
-placements. The fixture runs all three complete objects twice at different
-addresses and checks their 94 placements, 20 absolute DATA references
-and three calls. It checks both private dispatch tables in each object.
-The bundled image uses the original [assembly viewport switches](../src/fate/gameplay_frame.asm)
-for the remaining 110 branch bytes and the 20 table slots.
+Watcom 10.5 compiles the same file five ways. The camera pass preserves
+the zoom spill, the selection pass supplies the player and clipping loops,
+and the overlay pass keeps the longer conditional branches. The viewport
+pass supplies all 20 table slots and 24 of the 25 viewport branches.
+The grid check supplies the unsigned branch that skips the quarter-screen
+calculations. Both placed dispatches use EDI. The grid check uses ESI in
+its private dispatches.
+
+The [layout](../tools/frame_layout.py) fills the gaps between earlier C
+placements. The fixture runs all five complete objects at two addresses
+and checks their 119 placements, 20 absolute DATA references, two CODE
+references and three calls. It also checks the two tables in every object
+and all 20 CODE references in the linked tables.
 
 The sixteenth module, [world sprite projection](../src/engine/world_sprite.c),
 has 582 DATA references and 15 relative transfers. The last transfer

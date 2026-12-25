@@ -3,22 +3,24 @@ import argparse
 from pathlib import Path
 from struct import pack, unpack_from
 
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI, UC_X86_REG_EDX,
     UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
+import sector_panning_layout as layout
+from bind_melee_group import bind_switch_group
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    CODE_OFFSETS, DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details,
+    DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details,
     verify_leaf_relocations,
 )
-from verify_c_suite import PAN_ENTRIES
 
-RAW = LEAVES['update_sector_panning_'][0]
-ENTRY = RAW - 0x25600
-TABLE = CODE_OFFSETS['_pan_dispatch']
+ENTRY = layout.ENTRY
+RAW = ENTRY + 0x25600
+TABLE = layout.BASE - 0x10000
 STACK, STOP = 0x3f0000, 0x3ff000
 PAN_FIELDS = ('_pan_floor_x', '_pan_floor_y', '_pan_ceiling_x', '_pan_ceiling_y')
 SAVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI)
@@ -64,49 +66,71 @@ def check_case(code, destinations, clock, count):
         assert actual == tuple(expected), (clock, count, index, actual, expected)
 
 
-def check_generated(module, blob):
-    """Use only the new object's generated table, instruction stream and fixups."""
-    group = module.bind(blob)[0]
-    assert len(group) == 48 + 262
+def exercise(group):
     destinations = [value + 0x10000 for value in unpack_from('<12I', group)]
     scenarios = ((0x12b, 14), (-19, 14), (0x12b, 0), (7, -1), (0, 1),
                  (0x7fffffff, 14), (-0x80000000, 14), (0xff, 6), (0x400, 12))
     for clock, count in scenarios:
         check_case(group[48:], destinations, clock, count)
-    print(f'PASS: generated panning table and code, {len(scenarios)} scenarios')
+    return len(scenarios)
 
 
-def check(executable, obj):
-    expected, restored = bytearray(), bytearray()
+def check_generated(module, blob):
+    group = module.bind(blob)[0]
+    assert len(group) == layout.SIZE + layout.LENGTH
+    print(f'PASS: generated panning table and code, {exercise(group)} scenarios')
+
+
+def boundaries(code):
+    edges = {i.address for i in Cs(CS_ARCH_X86, CS_MODE_32).disasm(code, 0)}
+    return edges | {len(code)}
+
+
+def check(executable, build):
     pointers = read_le_fixups(executable)['pointers']
-    sites = 0
-    for symbol in PAN_ENTRIES:
-        raw, size = LEAVES[symbol]
-        entry = raw - 0x25600
-        code_bindings = {}
-        code, bindings = bind_leaf_details(
-            obj, symbol, DATA_OFFSETS, address=entry, functions=FUNCTION_ADDRESSES,
-            absolute_code=CODE_OFFSETS, code_bindings=code_bindings,
-        )
-        assert code == executable[raw:raw + size], symbol
-        verify_leaf_relocations(code, bindings, pointers, entry, code_bindings=code_bindings)
-        expected.extend(executable[raw:raw + size])
-        restored.extend(code)
-        sites += len(bindings)
-    destinations = [value + 0x10000 for value in unpack_from('<12I', executable, RAW - 48)]
-    for code in (bytes(expected), bytes(restored)):
-        for clock, count in ((0x12b, 14), (-19, 14), (0x12b, 0)):
-            check_case(code, destinations, clock, count)
-    print(f'PASS: {len(expected)} exact bytes, {sites} LE relocations, '
-          '12 panning modes plus count and invalid-tag cases for original and restored code')
+    blobs = {unit: (build / (unit + '.obj')).read_bytes() for unit in layout.PUBLICS}
+    edges = {}
+    for unit, (public, size, _) in layout.PUBLICS.items():
+        # Run the whole compiler control with its own table before selecting spans.
+        group, _, slots, calls = bind_switch_group(
+            blobs[unit], base=layout.BASE, loaded=False, symbol=public,
+            prefix_size=layout.SIZE, data_targets=DATA_OFFSETS, call_targets={})
+        assert len(group) == layout.SIZE + size and not calls and len(slots) == 13
+        edges[unit] = boundaries(group[layout.SIZE:])
+        assert all(slots[off] - TABLE - layout.SIZE in edges[unit] - {size}
+                   for off in range(0, layout.SIZE, 4))
+        scenarios = exercise(group)
+
+    table, _, targets, _ = layout.bind(blobs[layout.OWNER])
+    assert len(targets) == 12 and table == executable[RAW - layout.SIZE:RAW]
+    verify_leaf_relocations(table, targets, pointers, layout.BASE, code_bindings=targets)
+    expected = executable[RAW:RAW + layout.LENGTH]
+    native = boundaries(expected)
+    restored = bytearray()
+    sites = len(targets)
+    for symbol, unit, start, source, count in layout.placements():
+        assert start == len(restored) and {start, start + count} <= native
+        assert {source, source + count} <= edges[unit]
+        codes = {}
+        part, refs = bind_leaf_details(blobs[unit], symbol, DATA_OFFSETS,
+                                       address=ENTRY + start, functions=FUNCTION_ADDRESSES,
+                                       code_bindings=codes)
+        assert part == expected[start:start + count], symbol
+        verify_leaf_relocations(part, refs, pointers, ENTRY + start, code_bindings=codes)
+        restored.extend(part)
+        sites += len(refs)
+    assert restored == expected and sites == 30
+    exercise(table + bytes(restored))
+    print(f'PASS: sector panning, {sites} LE sites, {scenarios} scenarios on '
+          f'{len(blobs)} complete controls and the placed loop')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    parser.add_argument('object', type=Path)
+    parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes())
+    check(args.executable.read_bytes(), args.build)
 
 
 if __name__ == '__main__':

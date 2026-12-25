@@ -42,13 +42,14 @@ def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
     return code[start:end], refs
 
 
-def bind_prefix(blob, public, base, size):
+def bind_prefix(blob, public, base, size, *, dense_counts=()):
     from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
-    from bind_melee_group import bind_switch_group
+    from bind_melee_group import bind_switch_groups
     bind_leaf_details(blob, public, DATA_OFFSETS, address=base + size,
                       functions=FUNCTION_ADDRESSES, code_bindings={})
-    code, _, pointers, _ = bind_switch_group(
-        blob, base=base, loaded=False, symbol=public, prefix_size=size,
+    code, _, pointers, _ = bind_switch_groups(
+        blob, base=base, loaded=False, tables=[(0, size, None, public)],
+        dense_counts={0: dense_counts} if dense_counts else None,
         data_targets=DATA_OFFSETS, call_targets=FUNCTION_ADDRESSES)
     # The primary object's compiler-generated case offsets are already exact.
     # No slot translation or target list participates in the link.

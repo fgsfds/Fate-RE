@@ -343,13 +343,17 @@ def exercise(base, code, unit=None):
     return seen | {len(code) - PREFIX}
 
 
-def check_switches(base, code, pointers, cuts):
+def check_switches(base, code, pointers, cuts, unit=None):
+    import frame_layout as layout
     slots = set(range(0, PREFIX, 4))
     assert slots <= pointers.keys()
     dispatch = sorted(pointers.keys() - slots)
     assert [pointers[i] for i in dispatch] == [base, base + 16]
+    # The guard control keeps the pre-scaled slot in ESI. All selected
+    # dispatches, including both in the historical build, use EDI.
+    opcode = bytes.fromhex('2effa6' if unit == layout.GUARD else '2effa7')
     for pos in dispatch:
-        assert code[pos-3:pos] == bytes.fromhex('2effa7') and pos - PREFIX - 3 in cuts
+        assert code[pos-3:pos] == opcode and pos - PREFIX - 3 in cuts
     for pos in slots:
         pc = pointers[pos] - base
         assert pc < len(code) and pc - PREFIX in cuts
@@ -375,7 +379,13 @@ def check_bundled(executable, build):
     assert sum(calls.values()) == 36
     assert module.switch_tables == layout.TABLES
     check_passes(executable, build, module, layout, exercise, references=dict.fromkeys(layout.PUBLICS, 215),
-                 calls=calls, totals=(94, 647, 20), switch_check=check_switches)
+                 calls=calls, totals=(119, 757, 22), switch_check=check_switches)
+    from le_fixups import read_le_fixups
+    from verify_c_leaf import verify_leaf_relocations
+    table, _, fields, _ = layout.bind((build / (layout.OWNER + '.obj')).read_bytes())
+    assert table == executable[module.raw:module.raw + PREFIX] and len(fields) == 20
+    verify_leaf_relocations(table, fields, read_le_fixups(executable)['pointers'],
+                            layout.BASE, code_bindings=fields)
 
 
 if __name__ == '__main__':

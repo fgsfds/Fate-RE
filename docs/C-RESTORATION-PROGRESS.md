@@ -1486,12 +1486,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,105 | 89.983% |
-| Compiler tables and alignment | 5,193 | 1.252% |
-| Inline assembly in C objects | 15,390 | 3.712% |
-| Standalone assembly, tables and alignment | 20,951 | 5.053% |
+| Compiler-generated instructions | 373,293 | 90.028% |
+| Compiler tables and alignment | 5,321 | 1.283% |
+| Inline assembly in C objects | 15,312 | 3.693% |
+| Standalone assembly, tables and alignment | 20,713 | 4.995% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 36,341 | 8.764% |
+| **Known assembly including inline assembly** | 36,025 | 8.688% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1717,11 +1717,14 @@ Watcom 10.0a builds [the full gameplay frame](../src/fate/render_gameplay_frame.
 in one object at raw offsets `0x51a3d` through `0x527bc`. It emits 3,321
 instruction bytes from C, 55 inline bytes in eight arithmetic calls and
 80 bytes of viewport tables. The bundled build keeps the 2,619 bytes
-from 23 earlier C objects. Three complete Watcom 10.5 passes now supply
-[592 more C bytes and the same 55 inline bytes](../tools/data/watcom-gameplay-frame-transfer.json)
-across 94 placements. The [remaining assembly](../src/fate/gameplay_frame.asm)
-provides 110 instruction bytes and 80 bytes of viewport tables. The
-historical build also compiles those branches and tables.
+from 23 earlier C objects. Five complete Watcom 10.5 passes supply
+[702 more C bytes and the same 55 inline bytes](../tools/data/watcom-gameplay-frame-transfer.json)
+across 119 placements. The compiler also emits both viewport tables. The
+last 110 standalone branch bytes and 80 bytes of handwritten tables have
+been removed. The [fixture](../tools/check_render_gameplay_frame.py)
+checks all five passes at two addresses. The stale-player case depends
+on the [original stack slot](BUILD-SOURCE-REFERENCES.md) when all scores
+tie at the minimum signed integer.
 
 ### Board updates
 
@@ -2050,7 +2053,23 @@ instructions across 945 scenarios at each placement. It checks the
 waypoint loop, inclusive and exclusive view angles, sound selection,
 movement arguments, timer wrap and state changes. External calls are modeled.
 
-The [optional 10.0a build](EXACT-BUILD.md#optional-watcom-100a-modules) compiles [sector panning](../src/fate/sector_panning.c) into a single object. Its 262 instruction bytes retain the 184 bytes already generated from C and recover the other 78 from inline assembly. The compiler also emits the 48-byte dispatch table. The [nine scenarios](../tools/check_sector_panning.py) exercise the generated table and loop, including tag 23 falling through to tag 24. A separate rebuild matched the entire executable with both former panning inputs absent.
+The [optional 10.0a build](EXACT-BUILD.md#optional-watcom-100a-modules)
+compiles [sector panning](../src/fate/sector_panning.c) into one object.
+The [bundled build](../src/fate/update_sector_panning.c) also compiles all
+262 instruction bytes and the 48-byte jump table. One layout supplies
+all twelve case destinations, the entry, the cases and the loop back.
+Three register layouts supply the sector lookup, unsigned tag guard,
+clock values and switch index. Their empty register identities emit no
+instructions. The [marker comparison](../tools/data/watcom-sector-panning-transfer.json)
+records the removal of all 78 inline bytes. No handwritten table or
+branch displacements remain.
+
+The [nine scenarios](../tools/check_sector_panning.py) run each of the
+four complete 10.5 layouts, the placed loop and the 10.0a object. They
+exercise all twelve tags, including tag 23 falling through to tag 24,
+out-of-range inputs, extreme clocks, zero counts and negative counts.
+The placement check also verifies all 30 LE sites, including the switch
+and each of the twelve CODE pointers.
 
 The [interaction configuration](../src/fate/interaction_configuration.c) supplies 280 initialized DATA bytes under Watcom 10.0a and 10.5. The gameplay and replay functions share the configuration symbols. Replay reads two elements of a single key array. Both functions retain all 1,207 code bytes and 104 LE references. The [configuration check](../tools/verify_interaction_configuration.py) covers all 28 public offsets and 140 incoming references. Names for unused fields are provisional. This changes DATA ownership only.
 
@@ -2328,8 +2347,8 @@ Both builds produce the same 414,639-byte CODE segment. The optional
 compiles seven [actor patrol functions](../src/fate/actor_patrol.c), the
 [sector panning loop and table](../src/fate/sector_panning.c) and the entire
 [input routine](../src/fate/collect_input.c) from ordinary C.
-The bundled build combines C placements for the input routine and all
-seven patrols. Sector panning still uses a mixture of C and inline assembly.
+The bundled build combines C placements for these same routines.
+Both profiles generate the entire sector panning loop and table.
 
 ## Presentation span lengths
 

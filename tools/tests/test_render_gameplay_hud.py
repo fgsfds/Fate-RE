@@ -69,20 +69,19 @@ class RenderGameplayHud(unittest.TestCase):
         with patch.dict(hud.MODEL,dict(model,branches=branches)),self.assertRaises(ValueError):
             hud.verify_context(blob)
 
-    def test_renderer_table_pointers_keep_code_class_and_group_prefix(self):
+    def test_renderer_dispatches_use_the_generated_tables(self):
+        import frame_layout as layout
+        from restoration_registry import switch_groups
         import verify_assembly_suite as assembly
-        rows=[r for r in assembly.ROUTINES if r[0].startswith('gameplay_renderer_retained_')]
-        self.assertEqual(sum(r[4] for r in rows),110)
-        for site,target in ((936,0x2c43d),(1089,0x2c44d)):
-            address=0x2c48d+site
-            row=next(r for r in rows if r[3]<=address<r[3]+r[4])
-            local=address-row[3]
-            self.assertEqual(row[5][local],target)
-            self.assertNotIn(local,assembly.DATA_POINTER_SITES[row[0]])
-        for row in rows:
-            self.assertEqual(assembly.GROUP_SLICES[row[0]],(80+row[3]-0x2c821,465))
-        self.assertEqual(assembly.GROUP_SLICES['quadrant_view_dispatch'],(0,465))
-        self.assertEqual(assembly.GROUP_SLICES['grid_view_dispatch'],(16,465))
+        self.assertFalse(any('gameplay_frame.asm' in row[1]
+                             for row in (*assembly.ROUTINES, *assembly.NON_ROUTINE_UNITS)))
+        self.assertIn(layout.OWNER + '.obj', switch_groups())
+        self.assertEqual(layout.TABLES, ((1, 0, 16), (1, 16, 64)))
+        for site in (936, 1089):
+            matches = [(unit, start, source, size)
+                       for _, unit, start, source, size in layout.placements()
+                       if start <= site < start + size]
+            self.assertEqual(matches, [(layout.OWNER, site - 3, site - 3, 7)])
 
     def test_literal_bypass_and_compare_claims_are_required(self):
         blob,model=fixture()

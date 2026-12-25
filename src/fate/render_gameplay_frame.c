@@ -89,14 +89,40 @@ extern long scale(long,short,long);
 /* The historical build uses the expressions at each case. Watcom 10.5
  * needs explicit common edges to avoid reloading the dimensions.
  * Each bundled pass still renders an entire frame. */
-#if defined(FRAME_CAMERA)
+/* Keep the half-screen edges in the argument registers. The compiler can
+ * share the final setview call across both switches. */
+#if defined(FRAME_VIEWS) || defined(FRAME_GRID_CHECK)
+extern long hold_eax(long);
+#pragma aux hold_eax = "" parm [eax] value [eax] modify exact [];
+extern long hold_ebx(long);
+#pragma aux hold_ebx = "" parm [ebx] value [ebx] modify exact [];
+extern long hold_ecx(long);
+#pragma aux hold_ecx = "" parm [ecx] value [ecx] modify exact [];
+extern long hold_edx(long);
+#pragma aux hold_edx = "" parm [edx] value [edx] modify exact [];
+extern long hold_esi(long);
+#pragma aux hold_esi = "" parm [esi] value [esi] modify exact [];
+extern long hold_edi(long);
+#pragma aux hold_edi = "" parm [edi] value [edi] modify exact [];
+#endif
+#if defined(FRAME_VIEWS)
+# define render_playback_frame render_viewport_pass
+#elif defined(FRAME_GRID_CHECK)
+# define render_playback_frame render_grid_check
+#elif defined(FRAME_CAMERA)
 # define render_playback_frame render_camera_pass
 #elif defined(FRAME_SELECTION)
 # define render_playback_frame render_selection_pass
 #elif defined(FRAME_OVERLAY)
 # define render_playback_frame render_overlay_pass
 #endif
-#if defined(FRAME_SELECTION) || defined(FRAME_OVERLAY)
+#if defined(FRAME_VIEWS)
+# define BYTE_VALUE(x) ((unsigned)(x))
+# define SIGNED_VALUE(x) (x)
+#elif defined(FRAME_GRID_CHECK)
+# define BYTE_VALUE(x) (x)
+# define SIGNED_VALUE(x) ((long)(x))
+#elif defined(FRAME_SELECTION) || defined(FRAME_OVERLAY)
 # define BYTE_VALUE(x) ((unsigned)(x))
 # define SIGNED_VALUE(x) ((long)(x))
 #else
@@ -173,7 +199,28 @@ void render_playback_frame(short snum, long dasmoothratio)
             for(i=connecthead,j=0;i>=0;i=connectpoint2[i],j++)
                 if (frame2draw[i] != 0)
                 {
-#if defined(FRAME_SELECTION)
+#if defined(FRAME_VIEWS) || defined(FRAME_GRID_CHECK)
+# if defined(FRAME_VIEWS)
+#  define VIEW_RIGHT(x) hold_eax(x)
+#  define VIEW_COUNT(x) (x)
+# else
+#  define VIEW_RIGHT(x) (x)
+#  define VIEW_COUNT(x) hold_edi(x)
+# endif
+                    long count, xlast, ylast, xmid, ymid, yend2, xend2;
+                    count = VIEW_COUNT(numplayers);
+                    xlast = VIEW_RIGHT(xdim);
+                    ylast = hold_ebx(ydim);
+                    ymid = hold_edx(ydim);
+                    xlast = VIEW_RIGHT(xlast-1);
+                    ylast = hold_ebx(ylast-1);
+                    ymid = hold_edx(ymid>>1);
+                    xmid = hold_eax(xdim>>1);
+                    yend2 = hold_ecx(ymid-1);
+                    xend2 = hold_esi(xmid-1);
+# define MID_RIGHT xend2
+                    if (count <= 4)
+#elif defined(FRAME_SELECTION)
                     long count = numplayers;
                     long xlast = xdim-1, ylast = ydim-1;
                     long ymid = ydim>>1, xmid = xdim>>1;
@@ -205,11 +252,34 @@ void render_playback_frame(short snum, long dasmoothratio)
                         }
                     }
                     else
-#ifdef FRAME_OVERLAY
+#if defined(FRAME_OVERLAY) || defined(FRAME_GRID_CHECK)
                     if ((unsigned)j <= 15)
 #endif
                     {
-#if defined(FRAME_CAMERA) || defined(FRAME_OVERLAY) || defined(FRAME_SELECTION)
+#if defined(FRAME_VIEWS)
+                        long xquarter, yquarter, xend1, yend1;
+                        long xthird, ythird, xend3, yend3;
+                        xquarter = hold_edi(xdim>>2);
+                        yquarter = hold_edi(ydim>>2);
+                        xend1 = hold_edi(xquarter-1);
+                        yend1 = hold_edi(yquarter-1);
+                        xthird = hold_edi(xdim-xquarter);
+                        ythird = hold_edi(ydim-yquarter);
+                        xend3 = hold_edi(xthird-1);
+                        yend3 = hold_edi(ythird-1);
+#elif defined(FRAME_GRID_CHECK)
+                        /* Keep the range check ahead of all quarter-screen calculations. */
+                        volatile long xquarter, yquarter, xend1, yend1;
+                        volatile long xthird, ythird, xend3, yend3;
+                        xquarter = xdim>>2;
+                        yquarter = ydim>>2;
+                        xend1 = hold_edi(xquarter-1);
+                        yend1 = hold_eax(yquarter-1);
+                        xthird = hold_eax(xdim-xquarter);
+                        ythird = hold_eax(ydim-yquarter);
+                        xend3 = hold_eax(xthird-1);
+                        yend3 = hold_eax(ythird-1);
+#elif defined(FRAME_CAMERA) || defined(FRAME_OVERLAY) || defined(FRAME_SELECTION)
                         long xquarter = xdim>>2, yquarter = ydim>>2;
                         long xend1 = xquarter-1, yend1 = yquarter-1;
                         long xthird = xdim-xquarter, ythird = ydim-yquarter;

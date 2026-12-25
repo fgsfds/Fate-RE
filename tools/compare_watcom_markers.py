@@ -30,9 +30,6 @@ FIXED_SHORT_BRANCHES = {
     'env_scan_strings_': {19: b'\x74\x13'},
     'env_allocate_and_copy_': {43: b'\x74\x54', 64: b'\x74\x1a'},
     'env_finish_vector_': {35: b'\xeb\x07'},
-    'pan_floor_cases_': {34: b'\xeb\x5b', 42: b'\xeb\x53'},
-    'pan_ceiling_cases_': {38: b'\xeb\x25', 46: b'\xeb\x1d', 54: b'\xeb\x15'},
-    'pan_ceiling_y_normal_': {6: b'\xeb\xe1'},
 }
 
 MARK_BEGIN, MARK_END = b'\xf1', b'\xf4'

@@ -825,18 +825,10 @@ NON_ROUTINE_UNITS = [
      {}),
     ('prompt_video_mode_alignment', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf1, 1,
      {}),
-    ('quadrant_view_dispatch', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c43d, 16,
-     {0: 0x2c839, 4: 0x2c841, 8: 0x2c849, 12: 0x2c852}),
-    ('grid_view_dispatch', 'fate/gameplay_frame.asm', 'gameplay_frame.bin', 0x2c44d, 64,
-     {0: 0x2c8d2, 4: 0x2c8df, 8: 0x2c8ee, 12: 0x2c8fb, 16: 0x2c90c, 20: 0x2c919, 24: 0x2c928, 28: 0x2c935, 32:
-      0x2c946, 36: 0x2c953, 40: 0x2c959, 44: 0x2c966, 48: 0x2c970, 52: 0x2c981, 56: 0x2c98d, 60: 0x2c995}),
     ('encounter_save_ebp', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df33, 1, {}),
     ('encounter_restore_ebp', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1e416, 1, {}),
     ('level_encounter_spawn_positions', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1de8e, 128, {}),
     ('level_encounter_spawn_counts', 'fate/level_encounter.asm', 'level_encounter.bin', 0x1df0e, 32, {}),
-    ('sector_panning_dispatch', 'fate/sector_panning.asm', 'sector_panning.bin', 0x11e5e, 48,
-     {0: 0x11ef6, 4: 0x11f04, 8: 0x11ef9, 12: 0x11f0f, 16: 0x11f1a, 20: 0x11f22,
-      24: 0x11f28, 28: 0x11f50, 32: 0x11f58, 36: 0x11f60, 40: 0x11f8c, 44: 0x11f6f}),
     ('banked_layout_table', 'runtime/graphics_banked_mode.asm', 'graphics_banked_mode.bin', 0x70b06, 24,
      {0: 0x70ba0, 4: 0x70be4, 8: 0x70c28, 12: 0x70c6c, 16: 0x70c91, 20: 0x70cb6}),
     ('extended_mode_table', 'runtime/graphics_extended_mode.asm', 'graphics_extended_mode.bin', 0x70744, 48,
@@ -990,8 +982,6 @@ GROUP_SLICES = {
     'difficulty_dispatch_alignment': (0, 1),
     'audio_dispatch_alignment': (0, 1),
     'help_dispatch_alignment': (0, 1),
-    'quadrant_view_dispatch': (0, 465),
-    'grid_view_dispatch': (16, 465),
     'level_encounter_spawn_positions': (0, 759),
     'level_encounter_spawn_counts': (128, 759),
     'encounter_spawn_prefix': (161, 759),
@@ -1654,20 +1644,6 @@ for _,_begin,_end,_address in sorted(_player_sections,key=lambda row:row[1])+[(N
         DATA_POINTER_SITES[_symbol]=tuple(_fields)
     _position=_end
 
-
-# Only the viewport switch branches and tables still use the NASM image.
-import frame_layout as _frame
-_view_targets = {0x3a8: _frame.BASE, 0x441: _frame.BASE + 16}
-for _unit, _start, _, _count in _frame.ranges():
-    if _unit is not None:
-        continue
-    _symbol = f'gameplay_renderer_retained_{_start:x}'
-    _fields = {site - _start: target for site, target in _view_targets.items()
-               if _start <= site < _start + _count}
-    ROUTINES.append((_symbol, 'fate/gameplay_frame.asm', 'gameplay_frame.bin',
-                     _frame.ENTRY + _start, _count, _fields))
-    GROUP_SLICES[_symbol] = (_frame.SIZE + _start - _frame.VIEW_START, 465)
-    DATA_POINTER_SITES[_symbol] = ()
 
 # Translated newline handling is compiled separately from the text output loop.
 _original = next(row for row in ROUTINES if row[0] == 'write_text_window')

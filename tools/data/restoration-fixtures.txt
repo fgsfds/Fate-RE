@@ -127,7 +127,7 @@ check_sprite_path_initializers {exe} {build} | path01 path02 path03 path04 path0
 check_sprite_route_dispatch {exe} {build}/routedsp.obj | routedsp
 check_route_sectors {exe} {build}/routesec.obj {build}/routedsp.obj | routesec routedsp
 check_nextpage {exe} {build} | pgshow pgcheck pgindex nppairs nprb nptail nptfrm pbyteval planpack planpair planstep plnmask pqflags pqoffset
-check_sector_panning {exe} {build}/sectpan.obj | sectpan
+check_sector_panning {exe} {build} | sectpan panset panguard panidx
 check_update_level_effects {exe} {build}/crushupd.obj | crushupd
 check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
 check_edit_save_slot_name {exe} {build}/menuunit.obj | menuunit
@@ -490,7 +490,7 @@ check_render_gameplay_close_hit {exe} {build}/closehit.obj | closehit
 
 check_render_gameplay_finish {exe} {build}/rfinish.obj | rfinish
 check_render_gameplay_middle {exe} {build}/rmid.obj | rmid
-check_render_gameplay_frame {exe} {build} | closehit frcamera frover frselect rangle rangsum rcamera rcamfld rclip rfinish rhud rlfinish rlisten rmid rparam rsector rselect rsetup rtimed rview rviewfld rweapon rworld vpcase vport vwzfld
+check_render_gameplay_frame {exe} {build} | closehit frcamera frcheck frover frselect frviews rangle rangsum rcamera rcamfld rclip rfinish rhud rlfinish rlisten rmid rparam rsector rselect rsetup rtimed rview rviewfld rweapon rworld vpcase vport vwzfld
 check_render_gameplay_setup {exe} {build}/rsetup.obj | rsetup
 check_render_gameplay_coordinates {exe} {build}/rcamera.obj | rcamera
 check_render_camera_z_fields {exe} {build}/rcamfld.obj | rcamfld

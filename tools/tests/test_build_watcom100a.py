@@ -359,12 +359,14 @@ class HistoricalModules(unittest.TestCase):
     def test_bundled_frame_passes_preserve_every_prior_input(self):
         import frame_layout as layout
         rows = layout.placements()
-        self.assertEqual((len(rows), sum(n for *_, n in rows)), (94, 647))
+        self.assertEqual((len(rows), sum(n for *_, n in rows)), (119, 757))
         self.assertEqual({u: sum(n for _, owner, _, _, n in rows if owner == u)
-                          for u in layout.PUBLICS}, {'frcamera': 55, 'frselect': 231, 'frover': 361})
+                          for u in layout.PUBLICS}, {'frcamera': 55, 'frselect': 231, 'frover': 361,
+                                                    'frviews': 104, 'frcheck': 6})
         self.assertEqual({s for _, _, s, _, _ in rows if 0x343 <= s < 0x34c}, {0x343, 0x347})
-        self.assertEqual(sum(n for unit, _, _, n in layout.ranges() if not unit), 110)
-        self.assertFalse(any(s < layout.VIEW_END and s + n > layout.VIEW_START for _, _, s, _, n in rows))
+        self.assertTrue(all(unit in layout.PUBLICS for unit, _, _, _ in layout.ranges()))
+        covered = [(s, n) for _, _, s, _, n in rows if layout.VIEW_START <= s < layout.VIEW_END]
+        self.assertEqual((len(covered), sum(n for _, n in covered)), (25, 110))
         self.assertEqual(alt.gameplay_frame().switch_tables, layout.TABLES)
         for previous in ([(0, 2), (1, 3)], [(-1, 4)], [(10, 0)], [(layout.LENGTH, 2)]):
             with self.assertRaisesRegex(ValueError, 'Invalid gameplay placement'):
@@ -465,16 +467,21 @@ class HistoricalModules(unittest.TestCase):
     def test_coverage_replaces_complete_owners_once(self):
         module = next(m for m in alt.MODULES if m.name == 'pan100.obj')
         start = module.raw
-        rows = [dict(region='CODE', raw_offset=start, bytes=48, binary='sector_panning.bin'),
-                dict(region='CODE', raw_offset=start + 48, bytes=78, object='sectpan.obj'),
-                dict(region='CODE', raw_offset=start + 126, bytes=184, object='sectpan.obj')]
+        import sector_panning_layout as layout
+        rows = [dict(region='CODE', raw_offset=start, bytes=48, object='sectpan.obj')]
+        rows.extend(dict(region='CODE', raw_offset=start + 48 + dest, bytes=size,
+                         object=unit + '.obj')
+                    for _, unit, dest, _, size in layout.placements())
+        self.assertEqual(set(module.replaces), {'sectpan.obj', 'panset.obj', 'panidx.obj', 'panguard.obj'})
         extra = dict(region='DATA', raw_offset=start + 310, bytes=10, object='sectpan.obj')
         result = replace_owners([*rows, extra], (module,))
         self.assertEqual([(r['implementation'], r['bytes']) for r in result[:-1]],
                          [('compiler table or alignment', 48), ('compiler instructions', 262)])
         self.assertEqual(result[-1], extra)
         self.assertEqual(result[1]['source'], 'src/fate/sector_panning.c')
-        for invalid in (rows[:-1], rows[1:], [*rows, rows[-1]]):
+        missing_guard = [dict(r, object='sectpan.obj') if r['object'] == 'panguard.obj' else r
+                         for r in rows]
+        for invalid in (rows[:-1], rows[1:], [*rows, rows[-1]], missing_guard):
             with self.assertRaises(ValueError):
                 replace_owners(invalid, (module,))
         with self.assertRaises(ValueError):

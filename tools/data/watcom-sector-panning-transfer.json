@@ -1,0 +1,97 @@
+{
+  "symbol": "update_sector_panning_",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "raw_offset": 226446,
+  "bytes": 262,
+  "previous_inline": 78,
+  "transferred_ranges": [
+    [
+      0,
+      8
+    ],
+    [
+      13,
+      18
+    ],
+    [
+      52,
+      62
+    ],
+    [
+      70,
+      73
+    ],
+    [
+      96,
+      104
+    ],
+    [
+      113,
+      118
+    ],
+    [
+      124,
+      129
+    ],
+    [
+      138,
+      140
+    ],
+    [
+      146,
+      148
+    ],
+    [
+      192,
+      194
+    ],
+    [
+      200,
+      202
+    ],
+    [
+      208,
+      210
+    ],
+    [
+      232,
+      254
+    ],
+    [
+      260,
+      262
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "d3b6d469e584d818d3eace5bbcec214d6ae9b8f5815b298644f324058f7c9b5d",
+  "source_sha256": "7cdf2e6242f0820865ec6df9460d6251c9d62897685c8f623f416eb44d5a868c",
+  "baseline_report_sha256": "ba68ec2896f0ef35fb0cd3b29c5ed47cf01a9d3b6777e8a713b552b3c22273d8",
+  "updated_report_sha256": "3b435db5bca4c493a391d387e31e95dabc5baf1037d4e53b1e0635bf68c6e34b",
+  "baseline_marker_sha256": "3705e4a15ca242a70f49fd8d0b4424fa48e8e5cf6e1abb7c1d5ed9dcfb586ff4",
+  "objects": {
+    "sectpan.obj": {
+      "ordinary_object_sha256": "57af907cc65040908057c310bc3bbd913eaa2f4e94adbfcb35ea672564fa789e",
+      "marker_object_sha256": "d8136a399f2cb79ebf11d0e1db0c283c973e5a2430377d21998f0d83e476904f"
+    },
+    "panset.obj": {
+      "ordinary_object_sha256": "2b9a0f8c441eb5a9c96ad25a4772f2e1cc2a246afd7aca55b1624ae19ff35d42",
+      "marker_object_sha256": "1f6b4b353e41cc29a4af25ff2a9e91b50b2c6c0b60e7dcd57f6b38b814f896a1"
+    },
+    "panguard.obj": {
+      "ordinary_object_sha256": "ac455f1fe9b78e04abcfc4976eae67c4623a0d33124eb01d6b7d0632a2fc52dc",
+      "marker_object_sha256": "ee6e39676901550174666b38b091d7c85e3f1f876cf75be2943a5034c8316e8d"
+    },
+    "panidx.obj": {
+      "ordinary_object_sha256": "8afc2eb0cb3cc98455949017c819089941d71c4dad72bef9f7ef9314fcd66cf0",
+      "marker_object_sha256": "3678fef079985674cc8616a93ad828255418e8663e438c05cb3ea8905f61e55f"
+    }
+  },
+  "table": {
+    "raw_offset": 226398,
+    "bytes": 48,
+    "le_pointers": 12,
+    "object": "sectpan.obj"
+  },
+  "method": "Per-byte comparison of all placed marker spans. The switch table is separate compiler data."
+}

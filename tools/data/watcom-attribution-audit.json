@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "0d87da6bb743825aad073543f58b9362085f69f52900f4971a1cc5d29655dced",
-  "report_sha256": "ba68ec2896f0ef35fb0cd3b29c5ed47cf01a9d3b6777e8a713b552b3c22273d8",
+  "build_inventory_sha256": "051451845a5276cded2201ace8d5e286ee38ccf35355b84da0824a9b4c4388f7",
+  "report_sha256": "a182601ce35186fa8d4e374275c6bb36228a36af5b0502cb9207f31896fc7f84",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373105,
-  "compiler_tables_and_alignment": 5193,
-  "inline_assembly": 15390,
-  "standalone_assembly": 20951,
+  "compiler_instructions": 373293,
+  "compiler_tables_and_alignment": 5321,
+  "inline_assembly": 15312,
+  "standalone_assembly": 20713,
   "unattributed": 0,
-  "measured_routines": 8615,
+  "measured_routines": 8642,
   "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -698,6 +698,11 @@
       "source": "src/runtime/graphics_move_rows.c",
       "evidence": "tools/data/watcom-row-stack-transfer.json",
       "sha256": "8fc9a60edb0a43df554754b1da5aac56c4f6304c3808be91c61bee021b4ba23c"
+    },
+    {
+      "source": "src/fate/update_sector_panning.c",
+      "evidence": "tools/data/watcom-sector-panning-transfer.json",
+      "sha256": "a9d1e1b9b2509570a7b4ee084146e9c3dbbdce4a9438f3a795a6ae47043966ec"
     }
   ],
   "standalone_transfers": [
@@ -1234,7 +1239,7 @@
     {
       "source": "src/fate/render_gameplay_frame.c",
       "evidence": "tools/data/watcom-gameplay-frame-transfer.json",
-      "sha256": "f96f8870454984b870dedb7b675fbb1d783224cd49592d2f28288e69b00c357d"
+      "sha256": "9be7976a1212da7e82b10c04b31dac89233ea67e38bad70572bb543135c252f4"
     },
     {
       "source": "src/fate/tagcode.c",

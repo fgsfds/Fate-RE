@@ -349,6 +349,9 @@ runtime/environment_copy envcopy
 fate/sprite_route_dispatch routedsp
 fate/route_sectors routesec
 fate/update_sector_panning sectpan
+fate/update_sector_panning panset /4r /s /or /bt=dos /dPAN_SETUP
+fate/update_sector_panning panguard /4r /s /or /bt=dos /dPAN_GUARD
+fate/update_sector_panning panidx /4r /s /or /bt=dos /dPAN_INDEX
 fate/proximity_sprites proxupd /3r /s /or /bt=dos
 fate/sprite_sequence_state sprseq /3r /s /or /bt=dos
 fate/spawn_counted_player_effect peffspn /3r /s /or /oa /bt=dos
@@ -808,6 +811,8 @@ fate/player_prefix_tail_fields pptail
 fate/render_gameplay_frame frcamera /4r /s /or /bt=dos /dFRAME_CAMERA
 fate/render_gameplay_frame frselect /4r /s /or /bt=dos /dFRAME_SELECTION
 fate/render_gameplay_frame frover /4r /s /or /bt=dos /dFRAME_OVERLAY
+fate/render_gameplay_frame frviews /4r /s /or /bt=dos /dFRAME_VIEWS
+fate/render_gameplay_frame frcheck /4r /s /or /bt=dos /dFRAME_GRID_CHECK
 fate/render_gameplay_hud rhud
 fate/render_gameplay_view rview
 fate/render_gameplay_view_fields rviewfld
