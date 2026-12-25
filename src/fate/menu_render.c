@@ -19,18 +19,7 @@
 /* Draw the heading art and each enabled row of a menu.
  * Watcom 386 uses 32-bit longs and pointers, signed arithmetic right shifts,
  * and low-bit truncation for the explicit integer conversions below. */
-#pragma pack(1)
-typedef struct MenuEntry {
-    unsigned char flags;
-    unsigned short type;
-    const unsigned char *caption;
-    long value;
-    long limit;
-    short x;
-    short y;
-    short font;
-} MenuEntry;
-#pragma pack()
+#include "menurec.h"
 
 enum {
     MENU_PLAIN = 0,
@@ -42,11 +31,11 @@ enum {
     MENU_RIGHT = 6
 };
 
-extern MenuEntry *options_entries[], *difficulty_entries[], *demo_entries[];
-extern MenuEntry *help_entries[], *confirm_entries[], *controller_entries[];
-extern MenuEntry *mouse_entries[], *mouse_button_entries[], *audio_entries[];
-extern MenuEntry *limits_entries[], *help_extra_entries[], *key_confirm_entries[];
-extern MenuEntry *pause_entries[];
+extern MenuRecord *options_entries[], *difficulty_entries[], *demo_entries[];
+extern MenuRecord *help_entries[], *confirm_entries[], *controller_entries[];
+extern MenuRecord *mouse_entries[], *mouse_button_entries[], *audio_entries[];
+extern MenuRecord *limits_entries[], *help_extra_entries[], *key_confirm_entries[];
+extern MenuRecord *pause_entries[];
 extern const unsigned char menu_on_caption[], menu_off_caption[];
 extern unsigned char editing_save_slot_name;
 extern long menu_color_frame, menu_first_row_y;
@@ -62,7 +51,7 @@ extern short tilesizx[];
 /* The original routine shares the small-text return. These empty register
  * constraints keep actual menu values live without emitting instructions.
  * All builds run the entire renderer, including every row type. */
-extern MenuEntry *entry_in_eax(MenuEntry *);
+extern MenuRecord *entry_in_eax(MenuRecord *);
 #pragma aux entry_in_eax = "" parm [eax] value [eax] modify exact [];
 extern unsigned short height_kind(unsigned short);
 #pragma aux height_kind = "" parm [dx] value [dx] modify exact [];
@@ -72,17 +61,17 @@ extern long check_count(long);
 #pragma aux check_count = "" parm [eax] value [eax] modify exact [];
 extern long focus_index(long);
 #pragma aux focus_index = "" parm [edx] value [edx] modify exact [];
-extern MenuEntry *right_entry(MenuEntry *);
+extern MenuRecord *right_entry(MenuRecord *);
 #pragma aux right_entry = "" parm [edx] value [edx] modify exact [];
 extern unsigned right_width(unsigned);
 #pragma aux right_width = "" parm [esi] value [esi] modify exact [];
-extern MenuEntry **right_slot(MenuEntry **);
+extern MenuRecord **right_slot(MenuRecord **);
 #pragma aux right_slot = "" parm [edx] value [edx] modify exact [];
 extern long right_edge(long);
 #pragma aux right_edge = "" parm [ebx] value [ebx] modify exact [];
-extern MenuEntry **row_address(MenuEntry **);
+extern MenuRecord **row_address(MenuRecord **);
 #pragma aux row_address = "" parm [edx] value [edx] modify exact [];
-extern MenuEntry **rows_in_esi(MenuEntry **);
+extern MenuRecord **rows_in_esi(MenuRecord **);
 #pragma aux rows_in_esi = "" parm [esi] value [esi] modify exact [];
 extern long center_x(long);
 #pragma aux center_x = "" parm [edx] value [edx] modify exact [];
@@ -98,7 +87,7 @@ extern long render_y(long);
 #pragma aux render_y = "" parm [edi] value [edi] modify exact [];
 extern void measured_height(long);
 #pragma aux measured_height = "" parm [esi] modify exact [];
-extern MenuEntry **title_rows_in_edx(MenuEntry **);
+extern MenuRecord **title_rows_in_edx(MenuRecord **);
 #pragma aux title_rows_in_edx = "" parm [edx] value [edx] modify exact [];
 
 extern unsigned caption_length(const unsigned char *);
@@ -117,14 +106,14 @@ extern void rotatesprite(long, long, long, short, short, signed char, unsigned c
 #define CENTRED_X(length, font) \
     (160 - ((long)((length) * (unsigned long)small_text_character_widths[font]) >> 1))
 
-typedef struct MenuRows {
-    MenuEntry **right_slot;
+typedef struct MenuRenderFrame {
+    MenuRecord **right_slot;
     long right_margin;
-    MenuEntry **plain_slot;
+    MenuRecord **plain_slot;
     long shade;
-    MenuEntry **dispatch_slot;
+    MenuRecord **dispatch_slot;
     long index;
-} MenuRows;
+} MenuRenderFrame;
 
 #if defined(PASS_RETURN)
 #define RENDER_MENU menu_shared_return
@@ -154,8 +143,15 @@ typedef struct MenuRows {
 #define INITIAL_Y(v) render_y(v)
 #define ROW_KIND(v) (v)
 #define PAUSE_ROWS(v) (v)
+#if defined(FATE_MENU_GROUP) && __WATCOMC__ < 1050
+/* In 10.0a keep the centered row in EDX and its X in EBX. This
+ * preserves the renderer's extent before the shared menu exits. */
+#define CENTER_ENTRY(v) right_entry(v)
+#define CENTER_X(v) right_edge(v)
+#else
 #define CENTER_ENTRY(v) (v)
 #define CENTER_X(v) (v)
+#endif
 #else
 #define INITIAL_Y(v) (v)
 #define ROW_KIND(v) height_kind(v)
@@ -182,9 +178,9 @@ typedef struct MenuRows {
 #endif
 
 void RENDER_MENU(long selected, short count, short heading_tile,
-                 const void *context, MenuEntry **rows)
+                 const void *context, MenuRecord **rows)
 {
-    MenuRows frame;
+    MenuRenderFrame frame;
     long heading_y, y, total_height;
 
     switch ((unsigned short)heading_tile) {
@@ -201,7 +197,7 @@ void RENDER_MENU(long selected, short count, short heading_tile,
         DRAW_MENU_TILE(0, heading_y, 65536L, heading_tile, 0, 0x92);
 
     if ((long)heading_tile == 0x820) {
-        MenuEntry **title_rows = title_rows_in_edx(rows);
+        MenuRecord **title_rows = title_rows_in_edx(rows);
         short title_tile = 0x822;
         if (title_rows == options_entries)
             title_tile = 0x823;
@@ -228,20 +224,20 @@ void RENDER_MENU(long selected, short count, short heading_tile,
 #else
     for (frame.index = 0; frame.index < count; ++frame.index) {
 #endif
-        MenuEntry *entry = rows[frame.index];
+        MenuRecord *entry = rows[frame.index];
 #ifndef PASS_RETURN
         entry = entry_in_eax(entry);
 #endif
-        if (entry->flags) {
-            if (ROW_KIND(entry->type) == MENU_SLIDER)
-                total_height = (long)((unsigned long)total_height + 2UL * (unsigned long)menu_row_height[entry->font]);
+        if (entry->enabled) {
+            if (ROW_KIND(entry->kind) == MENU_SLIDER)
+                total_height = (long)((unsigned long)total_height + 2UL * (unsigned long)menu_row_height[entry->marker_scale]);
             else
-                total_height = (long)((unsigned long)total_height + (unsigned long)menu_row_height[entry->font]);
+                total_height = (long)((unsigned long)total_height + (unsigned long)menu_row_height[entry->marker_scale]);
         }
     }
     measured_height(total_height);
 
-    if (rows[0]->font == 0) {
+    if (rows[0]->marker_scale == 0) {
         y = INITIAL_Y(0);
     } else if (rows == audio_entries) {
 #ifdef PASS_FOCUS
@@ -263,10 +259,10 @@ void RENDER_MENU(long selected, short count, short heading_tile,
     for (frame.index = 0; frame.index < count; ++frame.index) {
         long x, step;
         unsigned length;
-        MenuEntry *entry;
+        MenuRecord *entry;
         const unsigned char *caption;
 #ifdef PASS_SLIDER
-        MenuEntry **bar;
+        MenuRecord **bar;
 #endif
 
         frame.shade = 8;
@@ -277,34 +273,34 @@ void RENDER_MENU(long selected, short count, short heading_tile,
 #endif
             frame.shade = -1;
         entry = VISIBLE_ROW(rows[frame.index]);
-        if (!entry->flags)
+        if (!entry->enabled)
             continue;
 
-        if (entry->font != 0)
+        if (entry->marker_scale != 0)
             entry->y = (short)y;
-        caption = CAPTION_ROWS(rows)[frame.index]->caption;
+        caption = CAPTION_ROWS(rows)[frame.index]->text.caption;
         if ((long)editing_save_slot_name == 1L && selected == frame.index && menu_color_frame >= 2)
             DRAW_MENU_TILE(164, (unsigned long)y - 2UL, 16384L, 0x2a2, -32, 0x12);
 
         frame.dispatch_slot = &rows[frame.index];
         entry = entry_in_eax(*frame.dispatch_slot);
-        switch (entry->type) {
+        switch (entry->kind) {
         default:
         case MENU_PLAIN:
             frame.plain_slot = &rows[frame.index];
             entry = *frame.plain_slot;
-            if (entry->font == 0) {
-                draw_menu_text(entry->x, entry->y, frame.shade, caption, entry->font);
+            if (entry->marker_scale == 0) {
+                draw_menu_text(entry->x, entry->y, frame.shade, caption, entry->marker_scale);
             } else {
                 length = caption_length(caption);
                 entry = *frame.plain_slot;
-                x = CENTRED_X(length, entry->font);
-                draw_menu_text(x, y, frame.shade, caption, entry->font);
+                x = CENTRED_X(length, entry->marker_scale);
+                draw_menu_text(x, y, frame.shade, caption, entry->marker_scale);
                 if (PAUSE_ROWS(rows) == pause_entries) {
 #if defined(PASS_LOOP) || defined(PASS_SLIDER)
-                    step = pause_step(menu_plain_row_height[(*frame.plain_slot)->font]);
+                    step = pause_step(menu_plain_row_height[(*frame.plain_slot)->marker_scale]);
 #else
-                    step = menu_plain_row_height[(*frame.plain_slot)->font];
+                    step = menu_plain_row_height[(*frame.plain_slot)->marker_scale];
 #endif
                     /* The pause menu closes up one eighth of each line. */
 #if defined(PASS_SLIDER)
@@ -316,7 +312,7 @@ void RENDER_MENU(long selected, short count, short heading_tile,
                     y = (long)((unsigned long)y - (unsigned long)(step >> 3));
 #endif
                 } else {
-                    y = (long)((unsigned long)y + (unsigned long)menu_plain_row_height[(*frame.plain_slot)->font]);
+                    y = (long)((unsigned long)y + (unsigned long)menu_plain_row_height[(*frame.plain_slot)->marker_scale]);
                 }
             }
             continue;
@@ -330,31 +326,31 @@ void RENDER_MENU(long selected, short count, short heading_tile,
 #endif
             frame.right_slot = &rows[frame.index];
             entry = CENTER_ENTRY(*frame.right_slot);
-            x = CENTRED_X(length, entry->font);
+            x = CENTRED_X(length, entry->marker_scale);
             x = CENTER_X(x);
             entry->x = (short)x;
-            draw_menu_text(x, y, frame.shade, caption, (*frame.right_slot)->font);
-            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.right_slot)->font]);
+            draw_menu_text(x, y, frame.shade, caption, (*frame.right_slot)->marker_scale);
+            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.right_slot)->marker_scale]);
             continue;
 
         case MENU_LEFT:
-            x = (long)(32UL + (unsigned long)small_text_character_widths[entry->font]);
+            x = (long)(32UL + (unsigned long)small_text_character_widths[entry->marker_scale]);
             entry->x = (short)x;
-            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->font);
-            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.dispatch_slot)->font]);
+            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->marker_scale);
+            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.dispatch_slot)->marker_scale]);
             continue;
 
         case MENU_SLIDER:
             length = caption_length(caption);
             entry = *frame.dispatch_slot;
-            x = CENTRED_X(length, entry->font);
+            x = CENTRED_X(length, entry->marker_scale);
             entry->x = (short)x;
-            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->font);
+            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->marker_scale);
 
 #ifdef PASS_FOCUS
-            step = bar_step(menu_row_height[(*frame.dispatch_slot)->font]);
+            step = bar_step(menu_row_height[(*frame.dispatch_slot)->marker_scale]);
 #else
-            step = menu_row_height[(*frame.dispatch_slot)->font];
+            step = menu_row_height[(*frame.dispatch_slot)->marker_scale];
 #endif
             x = 160 - ((long)tilesizx[0x876] >> 1);
             y = (long)((unsigned long)y + (unsigned long)step);
@@ -363,17 +359,17 @@ void RENDER_MENU(long selected, short count, short heading_tile,
 #endif
             DRAW_MENU_TILE(x, y, 65536L, 0x876, 0, 0x12);
 #ifdef PASS_SLIDER
-            if ((*bar)->limit != 0) {
-                long spacing = ((long)tilesizx[0x876] - 8) / (*bar)->limit;
+            if ((*bar)->detail.slider.limit != 0) {
+                long spacing = ((long)tilesizx[0x876] - 8) / (*bar)->detail.slider.limit;
                 x = (long)((unsigned long)x +
-                           (unsigned long)spacing * (unsigned long)(*bar)->value);
+                           (unsigned long)spacing * (unsigned long)(*bar)->detail.slider.value);
             }
 #else
             entry = *frame.dispatch_slot;
-            if (entry->limit != 0) {
-                long spacing = ((long)tilesizx[0x876] - 8) / SLIDER_LIMIT(entry->limit);
+            if (entry->detail.slider.limit != 0) {
+                long spacing = ((long)tilesizx[0x876] - 8) / SLIDER_LIMIT(entry->detail.slider.limit);
                 x = (long)((unsigned long)x +
-                           (unsigned long)spacing * (unsigned long)entry->value);
+                           (unsigned long)spacing * (unsigned long)entry->detail.slider.value);
             }
 #endif
             /* Slide the handle three pixels right and one down. The switch
@@ -387,9 +383,9 @@ void RENDER_MENU(long selected, short count, short heading_tile,
             DRAW_MENU_TILE((unsigned long)x + 3, (unsigned long)y + 1UL, 65536L, 0x877, 0, 0x12);
 #endif
 #ifdef PASS_FOCUS
-            y = (long)((unsigned long)y + (unsigned long)menu_row_height[rows_in_esi(rows)[frame.index]->font]);
+            y = (long)((unsigned long)y + (unsigned long)menu_row_height[rows_in_esi(rows)[frame.index]->marker_scale]);
 #else
-            y = (long)((unsigned long)y + (unsigned long)menu_row_height[rows[frame.index]->font]);
+            y = (long)((unsigned long)y + (unsigned long)menu_row_height[rows[frame.index]->marker_scale]);
 #endif
             continue;
 
@@ -398,40 +394,40 @@ void RENDER_MENU(long selected, short count, short heading_tile,
             length = right_width(caption_length(caption));
             entry = right_entry(*right_slot(frame.dispatch_slot));
             x = (long)((unsigned long)right_edge(320UL - length *
-                       (unsigned long)small_text_character_widths[entry->font])
-                    - (unsigned long)small_text_character_widths[entry->font]);
+                       (unsigned long)small_text_character_widths[entry->marker_scale])
+                    - (unsigned long)small_text_character_widths[entry->marker_scale]);
 #else
             length = caption_length(caption);
             entry = *frame.dispatch_slot;
-            x = (long)(320UL - length * (unsigned long)small_text_character_widths[entry->font]
-                    - (unsigned long)small_text_character_widths[entry->font]);
+            x = (long)(320UL - length * (unsigned long)small_text_character_widths[entry->marker_scale]
+                    - (unsigned long)small_text_character_widths[entry->marker_scale]);
 #endif
             entry->x = (short)x;
-            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->font);
-            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.dispatch_slot)->font]);
+            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->marker_scale);
+            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.dispatch_slot)->marker_scale]);
             continue;
 
         case MENU_TOGGLE:
             frame.right_margin = 128;
-            x = (long)(32UL + (unsigned long)small_text_character_widths[entry->font]);
+            x = (long)(32UL + (unsigned long)small_text_character_widths[entry->marker_scale]);
             entry->x = (short)x;
-            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->font);
+            draw_menu_text(x, y, frame.shade, caption, (*frame.dispatch_slot)->marker_scale);
 
 #ifdef PASS_FOCUS
             entry = entry_in_eax(*frame.dispatch_slot);
 #else
             entry = *frame.dispatch_slot;
 #endif
-            caption = entry->value != 0 ? menu_on_caption : menu_off_caption;
+            caption = entry->detail.slider.value != 0 ? menu_on_caption : menu_off_caption;
             frame.right_slot = &rows[frame.index];
-            step = (*frame.right_slot)->font;
+            step = (*frame.right_slot)->marker_scale;
             length = caption_length(caption);
             entry = *frame.right_slot;
             x = (long)((unsigned long)frame.right_margin + 160UL
                 - length * (unsigned long)small_text_character_widths[step]
-                - (unsigned long)small_text_character_widths[entry->font]);
-            draw_menu_text(x, y, frame.shade, caption, entry->font);
-            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.right_slot)->font]);
+                - (unsigned long)small_text_character_widths[entry->marker_scale]);
+            draw_menu_text(x, y, frame.shade, caption, entry->marker_scale);
+            y = (long)((unsigned long)y + (unsigned long)menu_row_height[(*frame.right_slot)->marker_scale]);
             continue;
         }
     }

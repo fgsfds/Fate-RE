@@ -3,11 +3,13 @@ import argparse
 from pathlib import Path
 from struct import pack, unpack
 
+from bind_menus import BASE, UNIT, bind as bind_menus, function_view
 from check_runtime_copy_interiors import mutate_code
 from check_start_hook import DS, image
-from differential import Contract, Machine
+from differential import Contract, Machine, Region
 from le_fixups import read_le_fixups
-from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
+from match_objects import read_object
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
 
 SMALL, MENU, END = 0x385f4, 0x386d3, 0x38800
 ROUTINES = (('draw_small_tile_text_', SMALL, 223, 8), ('draw_menu_text_', MENU, 301, 6))
@@ -117,7 +119,109 @@ def expected(small, font, shade, text):
     return tuple(events)
 
 
+def check_shared_returns(executable, obj):
+    """Follow both the direct and the chained returns into update_menu_selection."""
+    banner, intro, restore = 0x3850e, 0x388d7, 0x39481
+    loaded = image(executable)
+    original = (bytes(loaded[banner:banner + 230]), bytes(loaded[intro:intro + 319]),
+                bytes(loaded[restore:restore + 7]))
+    values = {key: DS + value for key, value in DATA_OFFSETS.items()}
+    placements = [(0, original)]
+    for delta in (0, 0x340000 - banner):
+        def body(symbol, address):
+            return bind_leaf_details(obj, symbol, values, address=address + delta,
+                                     functions=FUNCTION_ADDRESSES)[0]
+
+        bound = bind_menus(obj, base=BASE + delta, loaded=True)
+        selection = function_view(bound, 'update_menu_selection_')[0]
+        bodies = (body('draw_status_banner_', banner), body('draw_animated_intro_', intro),
+                  selection[-7:])
+        if not delta:
+            assert bodies == original
+        placements.append((delta, bodies))
+
+    preserved = ('ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp')
+    saved = {name: 0x22550000 + i for i, name in enumerate(preserved)}
+    writes = [Region(key, values[key], 4)
+              for key in ('_intro_visibility', '_player_z', '_player_horizon')]
+
+    def machine(is_intro):
+        addr = (intro if is_intro else banner) + delta
+        m = Machine(Contract(addr, STOP, STACK, 4, preserved, stack_scratch=64),
+                    intro_body if is_intro else banner_body, writes)
+        if is_intro:
+            m.add_code(banner + delta + 222, banner_body[-8:])
+        m.add_code(restore + delta, selection_tail)
+
+        def glyph(cpu):
+            args = unpack('<8i', cpu.read(cpu.register('esp') + 4, 32))
+            cpu.record('tile', *(cpu.register(reg) for reg in ('eax', 'edx', 'ebx', 'ecx')), args)
+            return dict(eax=0x11, ebx=0x22, ecx=0x33, edx=0x44)
+
+        rotate = FUNCTIONS['rotatesprite_']
+        m.add_code(rotate, b'\xc2\x20\x00')
+        m.stubs[rotate] = glyph
+        return m
+
+    for delta, (banner_body, intro_body, selection_tail) in placements:
+        # Letters and digits use different tile offsets. Unmapped spaces
+        # still advance the pen, and the classification index wraps at 255.
+        for text in (b'', b' ', b'A 7', b'\xffA7'):
+            m = machine(False)
+            m.write(TEXT, text + b'\0')
+            m.write(values['_active_text_message'], pack('<I', TEXT))
+            m.write(values['_status_character_width'], pack('<I', 9))
+            for key, value in zip(('left', 'top', 'right', 'bottom'), WINDOW):
+                m.write(values['_window_' + key], pack('<i', value))
+            for ch, mask in ((65, 0x40), (55, 0x20), (255, 0x80)):
+                m.write(values['_character_types'] + ((ch + 1) & 255), bytes([mask]))
+            m.stub(FUNCTIONS['strlen_'], lambda cpu: {'eax': len(text)})
+            x = 160 - 9 * len(text) // 2
+            expected_tiles = tuple(
+                ('tile', (x + 9*i) << 16, 54 << 16, 65536, 0,
+                 (ch + (0x7c9 if ch == 55 else 0x816), -64, 0, 0x92, *WINDOW))
+                for i, ch in enumerate(text) if ch != 32)
+            assert m.run(saved).calls == expected_tiles
+
+        for ticks, hit in ((0, False), (1, False), (1, True)):
+            m = machine(True)
+            for key, value in (('_intro_visibility', 84), ('_player_z', 90),
+                               ('_player_horizon', 198), ('_presentation_width', WIDTH),
+                               ('_presentation_height', HEIGHT)):
+                m.write(values[key], pack('<i', value))
+            m.write(values['_sector'] + 8, pack('<i', 4096))
+            m.stub(FUNCTION_ADDRESSES['dispatch_ticks_'], lambda cpu: {'eax': ticks})
+            m.stub(FUNCTION_ADDRESSES['classify_sector_hit_'], lambda cpu: {'eax': int(hit)})
+            m.add_code(FUNCTION_ADDRESSES['drawrooms_'], b'\xc2\x08\x00')
+            m.stub(FUNCTION_ADDRESSES['drawmasks_'], lambda cpu: {})
+
+            def flip(cpu):
+                assert unpack('<i', cpu.read(values['_intro_visibility'], 4))[0] == 116
+                cpu.write(values['_totalclock'], pack('<i', 1))
+                return {}
+
+            m.stub(FUNCTION_ADDRESSES['nextpage_'], flip)
+            tiles = m.run(saved).calls
+            tile = ('tile', 160 << 16, 100 << 16, 256, 0,
+                    (0x839, 0, 0, 3, 0, 0, WIDTH - 1, HEIGHT - 1))
+            assert tiles == ((tile,) if ticks else ())
+            for key, value in (('_intro_visibility', 84), ('_player_z', 90 if hit else 3072),
+                               ('_player_horizon', 200 if ticks and not hit else 198)):
+                assert m.read(values[key], 4) == pack('<i', value)
+
+
 def check(executable, obj):
+    check_shared_returns(executable, obj)
+    # Mutate actual OMF bytes, including the private table and row context.
+    # Those bytes must be checked even though other passes supply the rows.
+    raw = read_object(obj)[0][1]['data']
+    for site in (588, 591, 813, 1331, 1653, 1794, 1796, 1824, 3355,
+                 3732, 4321, 4449, 4451, 4762, 5045):
+        try:
+            bind_menus(mutate_code(obj, site, raw[site] ^ 1))
+        except ValueError:
+            continue
+        raise AssertionError(f'Menu context mutation accepted at {site}')
     pointers = read_le_fixups(executable)['pointers']
     verify(executable, obj, pointers)
     original = image(executable)[SMALL:END]
@@ -145,11 +249,11 @@ def check(executable, obj):
 
     # Include the shared six-byte epilogue and the jump back from the menu text.
     for offset in (0, MENU - SMALL - 6, MENU - SMALL, len(original) - 5):
-        reject(mutate_code(obj, offset, original[offset] ^ 1))
+        reject(mutate_code(obj, SMALL - UNIT + offset, original[offset] ^ 1))
     reject(obj, dict(OFFSETS, _window_top=OFFSETS['_window_left']))
     reject(obj, dict(OFFSETS, _menu_font_zoom=OFFSETS['_small_text_character_widths']))
-    print(f'PASS: 524 exact text renderer bytes, 14 LE references and shared return, '
-          f'{len(cases)} cases at {len(placements)} placements, 6 negatives')
+    print(f'PASS: 524 exact text renderer bytes, 14 LE references, 21 intro/banner return cases, '
+          f'{len(cases)} cases at {len(placements)} placements, 21 negatives')
 
 
 if __name__ == '__main__':

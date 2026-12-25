@@ -17,7 +17,7 @@ typedef struct {
         struct { long value, limit; } slider;
         struct { long tile, scale; } preview;
     } detail;
-    short reserved, y, marker_scale;
+    short x, y, marker_scale;
 } MenuRecord;
 #pragma pack()
 typedef char CheckMenuRecord[sizeof(MenuRecord) == 21 ? 1 : -1];

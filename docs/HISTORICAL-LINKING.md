@@ -30,13 +30,13 @@ before the heap wrappers. The DPMI services, cleanup registration and
 engine heap already occur in the network trial.
 
 The [menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
-now preserves the original three switch-table alignments and six jumps
-into the selection return. Both WCC386 versions generate them when the
-clock reset starts the unit and the dialogs stage BX before their other
-arguments. The tile cache still needs `menu_return_`. A plain C return
-chooses the nearer RET in the selection routine and shortens the branch
-by four bytes. Keep the marker's RET as the control. The frame and loop
-also return into the earlier small-text renderer outside this unit.
+now starts with text trimming. Both WCC386 versions reproduce the marker
+RET, the shared text and selection exits, and the three switch alignments.
+In 10.0a, keeping the centered row in EDX and its X in EBX preserves the
+private renderer's length. WLINK resolves the frame's renderer call and
+both names for the first font width. The verifier counts only the two
+matching public ranges. The remaining 1,702 bytes include `show_intro_`,
+its following table and the private row pass.
 
 - Prefer credible declarations, named fields, ordinary expressions, symbolic
   calls and relocatable OMF symbols. Preserve FIXUPP records. Check natural

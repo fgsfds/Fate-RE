@@ -15,9 +15,11 @@ extern int presentation_input(void);
 #pragma aux presentation_input modify exact [eax];
 extern void rotatesprite(long, long, long, short, short, signed char, unsigned char, unsigned char, long, long, long, long);
 #pragma aux rotatesprite modify exact [eax ebx ecx edx];
+#ifndef FATE_MENU_GROUP
 /* This existing epilogue restores the registers saved by the intro frame. */
 extern void restore_saved_registers(void);
 #pragma aux restore_saved_registers aborts modify exact [];
+#endif
 
 void draw_intro_screen(void)
 {
@@ -41,5 +43,7 @@ void draw_intro_screen(void)
     presentation_reset();
     while (!presentation_input())
         continue;
+#ifndef FATE_MENU_GROUP
     restore_saved_registers();
+#endif
 }

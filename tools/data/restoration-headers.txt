@@ -20,6 +20,7 @@ fate/dpmiregs.h
 fate/levmods.h
 fate/menucall.h
 fate/menurec.h
+fate/menusect.h
 fate/navdata.h
 fate/objseq.h
 fate/palfade.h
@@ -27,6 +28,7 @@ fate/plgeom.h
 fate/saveio.h
 fate/saverow.h
 fate/seqctx.h
+fate/routes.h
 fate/sndslot.h
 fate/svfields.h
 fate/terminal.h

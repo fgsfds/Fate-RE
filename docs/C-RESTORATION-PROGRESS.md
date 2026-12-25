@@ -120,22 +120,27 @@ compiled CRT. The signed width and unsigned repeat enter the historical
 of the signed product before truncation to the clip-distance byte.
 The [movement proof](#sequence-start-and-movement) covers the second range.
 
-Both Watcom compilers now build the [menu unit](../src/fate/menus.c) as
-one 4,745-byte contribution. It starts with the animation clock reset and
-ends with the main menu dispatcher. The 18 functions share a [21-byte
-row](../src/fate/menurec.h) and three compiler-generated jump tables.
-The [exact build](../tools/bind_menus.py) checks all 278 DATA fields,
-22 CODE fields and 105 relative references. The [WLINK trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
-uses the same source, order and flags.
+The [menu unit](../src/fate/menus.c) now builds 29 functions in 8,101
+bytes with both DOS compilers. Ten presentation functions precede the
+row renderer and the 18 menu functions. Combining these sources saves
+eight compilations per clean build. Watcom now releases the stack for
+the banner, frame and loop, removing nine inline bytes. Both intro
+frames use ordinary returns. The cached tile path reaches the marker's
+RET with the original six-byte conditional branch.
 
-Watcom emits both alignment gaps that used to require assembly and the
-three-byte stack release in [preview rendering](../src/fate/save_slot_preview.c).
-The preview, save and main menus now use ordinary C returns. Six branches
-reach three different points in the selection epilogue. The [main menu
-fixture](../tools/check_main_menu.py) still verifies all 1,442 cases.
-Nine fixtures cover this unit, including relocated menu loops, save-name
-editing and rendering. This consolidation saves eleven C compilations
-and two NASM invocations per clean build.
+The [exact build](../tools/bind_menus.py) checks the entire object,
+including the renderer context. The six existing renderer passes still
+supply its linked instructions. The last 4,745 bytes have three jump
+tables, 278 DATA fields, 22 CODE fields and 102 relative references.
+The [WLINK trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
+independently verifies 6,399 demo bytes and 373 LE sites in two public
+ranges. The intervening renderer and its preceding public are excluded.
+
+The [text fixture](../tools/check_menu_text.py) checks the direct and
+chained returns in 21 banner and intro cases. It also rejects changes to
+the unplaced table, row renderer, cached tile branch and shared targets.
+The [main menu fixture](../tools/check_main_menu.py) covers 1,442 cases,
+including the dispatcher's return through the selection epilogue.
 
 The [configuration reader and writer](../src/fate/configuration.c) now
 compile together in 2,836 bytes with 20 public functions. Sharing the
@@ -415,24 +420,19 @@ position buffer, the sprite ID with nonzero upper bits on return from
 the spawner, all 27 LE sites and the exit stack. Three incorrect slot
 displacements and a missing sign extension are rejected.
 
-The [actor route continuation](../src/fate/route_sectors.c) now compiles
-as one 754-byte public in Watcom 10.5. Its eight former fragments used
-96 inline bytes. Only the seven-byte return that unwinds the shared
-frame remains inline. Both builds use this object after the separate
-[board setup and waypoint scan](../src/fate/sprite_route_dispatch.c).
+The [actor route](../src/fate/route_sectors.c) now compiles as one
+1,786-byte function with a 100-byte switch table under Watcom 10.5.
+Both profiles use it. Its named 44-byte frame lives across the board
+dispatch, waypoint scan, signed sector tests and target selection.
+The compiler emits the final seven-byte return. The [binder](../tools/bind_sprite_routes.py)
+checks all 150 DATA fields, 26 CODE fields and 34 calls.
 
-The compiler now emits the signed bounds loop, both distance checks
-and the indexed waypoint and sector loads. Keeping the actor's X and
-the last zone live through the direct-path comparison preserves the
-original register allocation. All internal branches are local. The
-object has 36 symbolic data references and four calls. It needs no
-literal short jump or marker exception.
-
-The [routing tests](../tools/check_route_sectors.py) compare the last
-961 instruction bytes and 45 LE sites, then exercise the full frame
-through the shared return. Eighteen isolated cases cover signed limits,
-empty and overlapping zones, the 255/256 boundary and nonzero point
-indices. Three mutations test signedness and both array strides.
+The [routing tests](../tools/check_route_sectors.py) run 18 isolated
+cases and 11 full calls each on the original, matching and typed
+implementations. They cover both signs of the 255/256 boundary on each
+axis, floor changes and nonzero point indices. Three mutations test
+signedness and array strides. The [dispatch tests](../tools/check_sprite_route_dispatch.py)
+also cover all 25 board slots, six cache cases and six OMF mutations.
 
 The [status panel](../src/fate/status_panel.c) and
 [gameplay update](../src/fate/gameplay_update.c) each compile as a
@@ -459,9 +459,9 @@ signed products, aliased coordinates and x87 stack balance. The
 still selects the same runtime providers.
 
 The [menu loop](../src/fate/run_menu_loop.c) now supplies its entire
-283-byte object. Both Watcom compilers generate the 17-byte entry and
-the two-byte enabled-row shift. The three-byte stack release remains
-inline before the shared return. The [menu test](../tools/check_run_menu_loop.py)
+283-byte body. Both Watcom compilers generate the 17-byte entry,
+the two-byte enabled-row shift and the three-byte stack release
+before the shared return. The [menu test](../tools/check_run_menu_loop.py)
 checks 19 LE fields and covers all 32 mask bits, demo backgrounds,
 previews and cancellation at the original and independent placements.
 
@@ -843,10 +843,10 @@ Both CODE segments have SHA-256
 The reconstructed public and heap globals still have project-specific names.
 
 The [save-slot preview](../src/fate/save_slot_preview.c) now builds as
-one 579-byte function with both Watcom versions. Its 540 compiler bytes
+one 579-byte function with both Watcom versions. Its 543 compiler bytes
 include all 501 bytes from the previous 23 C fragments. Six original
-fixed-point multiplies occupy 36 inline bytes. Releasing the two locals
-takes another three bytes before the jump to the shared menu return.
+fixed-point multiplies occupy 36 inline bytes. Watcom releases both
+locals before the jump to the shared menu return.
 The [preview fixture](../tools/check_save_slot_preview.py) verifies the
 five calls, 51 LE references and shared return at two addresses. It
 exercises all 127 instructions, including angle wrap and negative scale.
@@ -1609,12 +1609,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,675 | 90.121% |
+| Compiler-generated instructions | 373,691 | 90.124% |
 | Compiler tables and alignment | 5,323 | 1.284% |
-| Inline assembly in C objects | 15,199 | 3.666% |
+| Inline assembly in C objects | 15,183 | 3.662% |
 | Standalone assembly, tables and alignment | 20,442 | 4.930% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,641 | 8.596% |
+| **Known assembly including inline assembly** | 35,625 | 8.592% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -2143,7 +2143,7 @@ Both builds use one 935-byte [numbered-board loader](../src/fate/numbered_board_
 
 Watcom 10.0a compiles [the input collector](../src/fate/collect_input.c) into one exact 3,097-byte object. The bundled compiler now supplies every instruction from eight C objects. Both builds have the same 278 DATA references and three calls.
 
-The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. Only this prefix and table enter the link from this object.
+The [board routing setup](../src/fate/sprite_route_dispatch.c) now compiles the cache reset, the 25-way dispatch and the waypoint scan as one continuous 1,032-byte prefix. Watcom 10.5 and 10.0a both generate those bytes and the 100-byte jump table. That retains 833 compiler bytes and replaces 199 inline bytes. The full typed version now serves as a comparison control. The matching route function supplies both ranges to the link.
 
 The [sprite effect](../src/fate/sprite_blast.c) now matches all 532 bytes from ordinary C under Watcom 10.0a and 10.5. It retains 324 compiler bytes and replaces 208 inline bytes, including the frame setup, coordinate handling and x87 conversions. Watcom emits the three `__CHP` calls for the casts to the velocity fields. The original doubles `clipdist` at byte 18 of the sprite and leaves `xrepeat` at byte 20 unchanged. The [fixture](../tools/check_apply_sprite_blast.py) covers ten cases at three placements, including coincident coordinates and both sides of the scale clamp. It rejects both accesses when redirected to the adjacent field. The [historical link](BINARY-DEPENDENCIES.md#sprite-blast-and-x87-control) independently resolves the four float operands and all three conversion calls.
 
@@ -2157,11 +2157,11 @@ The [marker audit](../tools/compare_watcom_markers.py) now verifies loops that j
 
 The [palette transitions](../src/fate/palette_fade.c) and [palette update](../src/fate/update_palette_fade.c) match 335 and 574 bytes under both Watcom versions. The four transition sources now compile together. Watcom places the first 64 bytes of loop code after the dimmed test and shares its return. The loop starts at `0x366a5`. The update still exits through the existing register restore in the fade table builder. These changes preserve 782 compiler bytes and replace 127 inline bytes. The [transition tests](../tools/check_palette_fade_dispatch.py) and [update tests](../tools/check_update_palette_fade.py) cover 67 LE references, 24 transition cases and 16 update cases with two clock pairs. They exercise three placements and reject 11 mutations.
 
-The [small text](../src/fate/draw_small_tile_text.c) and [menu text](../src/fate/draw_menu_text.c) sources now compile together. Watcom emits the shared return and all 524 bytes in one object. This preserves the earlier 410 compiler bytes and replaces 114 inline bytes. The [renderer fixture](../tools/check_menu_text.py) checks 14 LE references and exercises 19 cases at three placements. Six negative controls cover both bodies, the return and DATA bindings.
+The [small text](../src/fate/draw_small_tile_text.c) and [menu text](../src/fate/draw_menu_text.c) sources now compile together. Watcom emits the shared return and all 524 bytes in one object. This preserves the earlier 410 compiler bytes and replaces 114 inline bytes. The [renderer fixture](../tools/check_menu_text.py) checks 14 LE references and exercises 19 cases at three placements. The 21 negative controls cover the fonts, DATA bindings, private renderer context and shared returns.
 
 The [selection marker](../src/fate/draw_menu_selection_marker.c) now compiles to 242 bytes with no inline instructions, replacing 57 inline bytes. The [marker fixture](../tools/check_menu_marker.py) checks nine LE references, both renderer calls, 22 cases at three placements and four negative controls. It changes the row, viewport and animation frame between calls to check that the second marker reads them again.
 
-The [menu frame](../src/fate/draw_menu_frame.c) matches all 298 bytes under both compilers. Watcom now generates the frame setup, entries and marker calls, replacing 60 inline bytes. Three inline bytes still release the local highlight before the shared return in the small text renderer. The [fixture](../tools/check_menu_frame.py) checks all eight LE references, six calls and the tail jump. It runs 38 cases on the original, compiled and relocated code and rejects five mutations.
+The [menu frame](../src/fate/draw_menu_frame.c) matches all 298 bytes under both compilers. Watcom now generates the frame setup, entries and marker calls, replacing 60 inline bytes. Watcom releases the local highlight before the shared return in the small text renderer. The [fixture](../tools/check_menu_frame.py) checks all eight LE references, six calls and the tail jump. It runs 38 cases on the original, compiled and relocated code and rejects five mutations.
 
 The [save-slot name editor](../src/fate/edit_save_slot_name.c) now compiles as one 370-byte function under both DOS compiler versions. This preserves 251 compiler-generated bytes and replaces 119 inline bytes. Six placements from two compilations became one, reducing the placement count by five without losing any coverage. The [fixture](../tools/check_edit_save_slot_name.py) checks 17 LE sites and 12 calls. It exercises 44 cases on the original, compiled and relocated editor and rejects seven mutations.
 

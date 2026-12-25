@@ -89,6 +89,17 @@ def verified_switch_tables(inventory, filename, obj):
         result.append(extent + (keys.pop(address),) if address in keys else extent)
     if keys:
         raise ValueError('Switch keys must immediately precede their table')
+    if filename == 'menuunit.obj':
+        # The private renderer determines distances between shared returns.
+        # Its table is needed to walk the marked object, but mnswitch owns
+        # the linked table and the six renderer passes own the instructions.
+        import bind_menus as menus
+        menus.bind(obj)
+        if (segment != 1 or base != menus.UNIT + 0x25600
+                or sorted(result) != [(1, menus.PREFIX + start, size)
+                                     for start, size, _, _ in menus.TABLES if size]):
+            raise ValueError('Menu switch placements differ from the complete context')
+        result.insert(0, (1, menus.ROW_TABLE, 28))
     return tuple(result)
 
 

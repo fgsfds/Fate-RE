@@ -4,8 +4,8 @@ from pathlib import Path
 from struct import pack, unpack
 
 from check_start_hook import image
-from bind_menus import BASE as UNIT
-from check_runtime_copy_interiors import mutate_code, mutate_external
+from bind_menus import UNIT
+from check_runtime_copy_interiors import mutate_code
 from differential import Contract, Machine
 from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
@@ -17,7 +17,7 @@ PREVIEW, FLIP, RETURN = 0x39c45, 0x4b496, 0x386cd
 FUNCTIONS = {
     'advance_menu_animation_': ADVANCE, 'rotatesprite_': ROTATE,
     'draw_menu_entries_': ENTRIES, 'draw_menu_selection_marker_': MARKER,
-    'draw_save_slot_preview_': PREVIEW, 'nextpage_': FLIP, 'small_text_return_': RETURN,
+    'draw_save_slot_preview_': PREVIEW, 'nextpage_': FLIP,
 }
 OFFSETS = {
     '_game_in_progress': 0x772b8, '_presentation_width': 0x287e90,
@@ -42,7 +42,7 @@ def verify(executable, obj, pointers, offsets=OFFSETS):
 def exercise(entry, body, tail, animation, redraw, tile, rows):
     # Three saves, one local, eight stack arguments and a return address.
     machine = Machine(Contract(entry, STOP, STACK, cleanup=8, stack_scratch=52), body)
-    machine.add_code(RETURN, tail)
+    machine.add_code(RETURN + entry - ENTRY, tail)
     for name, value in (('_game_in_progress', redraw), ('_presentation_width', 641),
                         ('_presentation_height', 479)):
         machine.write(DATA + OFFSETS[name], pack('<I', value))
@@ -122,7 +122,8 @@ def check(executable, obj):
 
     for offset in (0, SIZE - 8, SIZE - 5):
         reject(mutate_code(obj, ENTRY - UNIT + offset, original[offset] ^ 1))
-    reject(mutate_external(obj, b'small_text_return_', b'small_text_returx_'))
+    # WCC emits the jump within the segment, with no external operand.
+    reject(mutate_code(obj, ENTRY - UNIT + SIZE - 4, original[-4] ^ 1))
     reject(obj, dict(OFFSETS, _save_slot_menu_rows=OFFSETS['_save_slot_menu_rows'] + 4))
     print(f'PASS: {SIZE} exact menu frame bytes, 8 LE targets, 6 calls and shared return, '
           f'{len(cases)} cases at {len(placements)} placements, 5 negatives')

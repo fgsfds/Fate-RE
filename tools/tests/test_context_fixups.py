@@ -91,7 +91,7 @@ class CompleteMenu(unittest.TestCase):
     def test_menu_is_one_switch_group(self):
         from restoration_registry import switch_groups
         _, _, size, parts, counts = switch_groups()['menuunit.obj']
-        self.assertEqual((size, counts), (4745, (278, 22, 105)))
+        self.assertEqual((size, counts), (4745, (278, 22, 102)))
         self.assertEqual([part[2] for part in parts[-2:]], [None, 'dispatch_main_menu_'])
         symbols = [s for _, _, s, _, _ in parts if s]
         self.assertEqual(len(symbols), 18)

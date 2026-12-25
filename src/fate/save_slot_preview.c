@@ -5,17 +5,13 @@
 /* Render, display and transfer the preview for a saved game. */
 #include "dosio.h"
 #include "saverow.h"
+#include "menusect.h"
 
 #pragma pack(1)
 typedef struct {
     signed char forward, side, turn;
     short buttons;
 } FrameInput;
-typedef struct {
-    unsigned char before_floor_shade[28];
-    signed char floorshade;
-    unsigned char after_floor_shade[11];
-} FrameSector;
 typedef struct { unsigned char bytes[13], flags, rest[30]; } PreviewSprite;
 #pragma pack()
 
@@ -28,7 +24,6 @@ extern unsigned long preview_previous_horizon[], preview_previous_phase[];
 extern long preview_scale;
 extern PreviewSprite sprite[];
 extern FrameInput weapon_input[];
-extern FrameSector sector[];
 
 extern void setviewtotile(short, long, long);
 #pragma aux setviewtotile modify exact [eax edx ebx ecx];

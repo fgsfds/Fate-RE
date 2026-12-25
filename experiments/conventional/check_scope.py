@@ -59,7 +59,7 @@ def trials():
     # Interpolation is already counted per function. The palette and input
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
-    yield units(check_menus.UNITS)
+    yield units(check_menus.PROVEN)
 
 
 def verify(image):

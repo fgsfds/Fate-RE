@@ -1,13 +1,29 @@
-/* Continue the waypoint scan in sprite_route_dispatch.c. The actor and
- * destination share its 0x3c-byte frame. frame_slot names the word at ESP.
+/* Route an actor toward a target. The board dispatch, waypoint scan and
+ * two calls to the path selector share one Watcom stack frame. The typed
+ * control in sprite_route_dispatch.c describes the same decisions without
+ * the register constraints used for the original point and sector loads.
  */
-typedef struct { long x, y; } RoutePoint;
-typedef char CheckRoutePoint[sizeof(RoutePoint) == 8 ? 1 : -1];
+#include "routes.h"
 
-extern short route_last_zone;
-extern unsigned char route_records[], route_sector_lists[];
-#define ROUTE_STACK(type, offset) (*(volatile type *)((char *)&frame_slot + (offset)))
-#define ROUTE_POINTS(offset) (*(long **)(route_records + (offset)))
+typedef char CheckPointStride[sizeof(Point) == 8 ? 1 : -1];
+
+extern unsigned char route_sector_lists[];
+
+typedef struct {
+    long old_floor, zone_number, new_floor, actor_y, exit_index;
+    long sector, actor_sprite, current, zone, destination, step;
+} RouteLocals;
+typedef char CheckRouteFrame[sizeof(RouteLocals) == 44 ? 1 : -1];
+
+/* The path selector pops nine arguments. Each staged push moves ESP by
+ * four bytes before Watcom reads the next field from the caller's frame. */
+#define STAGED(type, field, pushes) (*(volatile type *)((char *)&(field) + 4 * (pushes)))
+/* The four saved register arguments precede the locals. Use the same
+ * base for all volatile aliases, even as Watcom stages the two calls. */
+#define SLOT(type, field, pushes) \
+    (*(volatile type *)((char *)&target_sector + (4 + (pushes)) * 4 + \
+                       (unsigned)&((RouteLocals *)0)->field))
+#define ROUTE_POINTS(offset) (*(long **)((char *)route_records + (offset)))
 
 extern long get_eax(void);
 #pragma aux get_eax = "" value [eax] modify exact [];
@@ -42,9 +58,8 @@ extern short get_cx(void);
 extern short get_ax(void);
 #pragma aux get_ax = "" value [ax] modify exact [];
 
-extern short route_actor_sprite[];
 extern short route_sprite_extra[];
-extern unsigned char route_actor_sequence[];
+
 extern long route_sprite_x[], route_sprite_y[];
 #define SPRITE_FIELD(field, offset) (*(field##_type *)((char *)route_sprite_##field + (offset)))
 typedef long x_type;
@@ -60,34 +75,24 @@ extern short put_bx(short);
 #pragma aux put_bx = "" parm [bx] value [bx] modify exact [];
 extern short get_bx(void);
 #pragma aux get_bx = "" value [bx] modify exact [];
-extern long *route_zone_bounds;
-
-extern unsigned char *route_zone_routes;
-extern long absolute_long(long);
-#pragma aux absolute_long parm [eax] modify exact [eax];
 
 extern unsigned char put_al(unsigned char);
 #pragma aux put_al = "" parm [al] value [al] modify exact [];
 extern unsigned char put_ah(unsigned char);
 #pragma aux put_ah = "" parm [ah] value [ah] modify exact [];
 
-typedef struct {
-    long waypoint, next;
-} RouteCacheEntry;
-extern RouteCacheEntry actor_route_cache[];
 extern unsigned char route_ceiling_offsets[], route_floor_offsets[], route_widths[], route_next_hops[];
-#define ROUTE_VALUE(type, column, offset) (*(type *)(route_##column + (offset)))
+#define ROUTE_VALUE(type, column, offset) (*(type *)((char *)route_##column + (offset)))
 /* The path selector removes the nine arguments staged by either entry. */
 extern void push_path_argument(long);
 #pragma aux push_path_argument = "" parm routine [] modify exact [];
 extern short route_sprite_sector[];
-extern long route_sprite_z[], route_sector_floor_z[];
+extern long route_sprite_z[];
 #define SPRITE_AT(type, field, offset) (*(type *)((char *)route_sprite_##field + (offset)))
 #define FLOOR_AT(offset) (*(long *)((char *)route_sector_floor_z + (offset)))
 extern short get_dx(void);
 #pragma aux get_dx = "" value [dx] modify exact [];
-extern void changespritesect(int,int);
-#pragma aux changespritesect parm [eax] [edx] modify exact [eax edx];
+
 extern unsigned char put_bl(unsigned char);
 #pragma aux put_bl = "" parm [bl] value [bl] modify exact [];
 /* The same point selects a coordinate pair and a 16-bit sector.
@@ -99,37 +104,78 @@ extern void destination_sector(short);
 #pragma aux destination_sector = "" parm nomemory [ax] modify exact [eax];
 extern void select_sprite_path_target(void);
 #pragma aux select_sprite_path_target modify exact [eax ebx ecx edx esi edi];
-extern void restore_path_frame(void);
-#pragma aux restore_path_frame = "add esp,3ch" "pop ebp" "pop edi" "pop esi" "ret" aborts modify exact [];
 
-void route_find_actor_sprite(long frame_slot);
-#pragma aux route_find_actor_sprite parm routine [] aborts modify exact [eax ebx ecx edx esi edi];
-void route_find_actor_sprite(long frame_slot)
+void route_actor_toward_target(short actor, long target_x, long target_y, short target_sector)
 {
+    short j;
+    long x, y;
     unsigned char *row;
-    long column, point, sector_index;
-    long actor_x, last_zone, actor_y, sprite, floor_offset;
-    RoutePoint *points;
+    long far_y, column, point, sector_index;
+    long actor_x, last_zone, actor_y, sprite_index, floor_offset;
+    Point *points;
     short *sectors;
     long first_x, second_x, min_x, max_x, left;
-    long first_y, second_y, min_y, max_y, zone;
+    long first_y, second_y, min_y, max_y, found_zone;
 
-    put_edx(ROUTE_STACK(short, 0xc));
+    RouteLocals path;
+
+    if (route_loaded_board != route_current_board) {
+        route_loaded_board = route_current_board;
+        for (j = 0; (long)j < 500; ++j)
+            actor_route_cache[j].x = -1;
+
+        switch (route_current_board) {
+        ROUTE_BOARDS(INIT_BOARD)
+        }
+
+        for (path.zone = put_ebx(0); (short)path.zone <= route_last_zone; ++path.zone) {
+            /* X alone marks the end. Entry 50 is still a valid point. */
+            for (j = 0; (long)j <= 50; ++j) {
+                path.zone_number = (short)path.zone;
+                x = route_records[path.zone_number].points[j].x;
+                if (x == -1L)
+                    goto found_end;
+                y = route_records[path.zone_number].points[j].y;
+                updatesector(x, y, (short *)&path.sector);
+                if (*(short *)&path.sector < 0) {
+                    format_route_error(route_error_buffer, route_bad_waypoint,
+                                       path.zone_number, j, put_esi(x), y);
+                    report_route_error(route_error_buffer);
+                }
+
+                {
+                    long record, column;
+                    short *entries;
+                    /* Reload the zone after a possible error report. */
+                    record = put_eax(put_eax((short)path.zone) * sizeof(RouteRecord));
+                    column = waypoint_index(j);
+                    entries = sector_list(((RouteRecord *)((char *)route_records + record))->sectors);
+                    entries[column] = *(short *)&path.sector;
+                }
+            }
+            format_route_error(route_error_buffer, route_missing_terminator, (short)path.zone);
+            report_route_error(route_error_buffer);
+        found_end:
+            ;
+        }
+    }
+
+    /* Scripted actors bypass both path-selection cases. */
+    put_edx(actor);
     put_ax(route_actor_sprite[get_edx()]);
-    ROUTE_STACK(long, 0x28) = get_eax();
+    SLOT(long, actor_sprite, 0) = get_eax();
     put_eax(get_ax());
     put_eax(get_eax() * 44);
     put_bx(SPRITE_FIELD(extra, get_eax()));
     put_ebx((short)(get_bx() & 0x4000));
-    /* Scripted actors bypass both path-selection cases. */
     if (get_ebx() != 0)
         goto done;
     put_dl(route_actor_sequence[get_edx()]);
-    ROUTE_STACK(unsigned char, 0x38) = get_dl();
+    SLOT(unsigned char, step, 0) = get_dl();
     put_edx(SPRITE_FIELD(x, get_eax()));
     put_eax(SPRITE_FIELD(y, get_eax()));
     put_ecx(0);
-    ROUTE_STACK(long, 0x1c) = get_eax();
+    SLOT(long, actor_y, 0) = get_eax();
     goto check_bounds;
 
 read_bounds:
@@ -169,23 +215,24 @@ read_bounds:
     put_eax(max_y);
     put_ebx(get_eax());
 
-    zone = get_ecx();
-    if (left > ROUTE_STACK(long, 8))
+    far_y = get_eax();
+    found_zone = get_ecx();
+    if (left > target_x)
         goto check_actor;
-    if (get_edi() < ROUTE_STACK(long, 8))
+    if (get_edi() < target_x)
         goto check_actor;
-    if (get_esi() > ROUTE_STACK(long, 4))
+    if (get_esi() > target_y)
         goto check_actor;
-    if (get_eax() < ROUTE_STACK(long, 4))
+    if (far_y < target_y)
         goto check_actor;
-    ROUTE_STACK(long, 0x34) = zone;
+    SLOT(long, destination, 0) = found_zone;
 check_actor:
     if (get_edx() < left || get_edx() > get_edi())
         goto advance;
-    put_edi(ROUTE_STACK(long, 0x1c));
+    put_edi(SLOT(long, actor_y, 0));
     if (get_esi() > get_edi() || get_ebx() < get_edi())
         goto advance;
-    ROUTE_STACK(long, 0x2c) = get_ecx();
+    SLOT(long, current, 0) = get_ecx();
 advance:
     put_ecx(get_ecx() + 1);
 check_bounds:
@@ -196,18 +243,19 @@ check_bounds:
     /* The direct path can reuse EDX and BX. The other path needs both. */
     actor_x = get_edx();
     last_zone = get_ebx();
-    put_eax(ROUTE_STACK(long, 0x2c));
+    put_eax(SLOT(long, current, 0));
+
     /* A shared zone takes the direct path to the target. */
-    if (get_ax() == ROUTE_STACK(short, 0x34)) {
-        put_eax(ROUTE_STACK(short, 0xc));
+    if (get_ax() == SLOT(short, destination, 0)) {
+        put_eax(actor);
         put_eax(get_eax() << 3);
         put_eax(get_eax() + (long)actor_route_cache);
         push_path_argument(get_eax());
         put_eax(0);
-        put_al(ROUTE_STACK(unsigned char, 0x3c));
+        put_al(SLOT(unsigned char, step, 1));
         push_path_argument(get_eax());
-        put_eax(ROUTE_STACK(short, 0x34));
-        put_eax(get_eax() * 22);
+        put_eax(SLOT(short, current, 2));
+        put_eax(get_eax() * sizeof(RouteRecord));
         put_edi(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
         push_path_argument(get_edi());
         floor_offset = ROUTE_VALUE(long, floor_offsets, get_eax());
@@ -220,18 +268,18 @@ check_bounds:
         put_ebx(ROUTE_VALUE(long, sector_lists, get_eax()));
         put_ecx(ROUTE_VALUE(long, records, get_eax()));
         push_path_argument(get_ebx());
-        put_eax(ROUTE_STACK(short, 0x44));
+        put_eax(SLOT(short, actor_sprite, 7));
         push_path_argument(get_ecx());
-        put_edx(ROUTE_STACK(long, 0x28));
-        put_ebx(ROUTE_STACK(long, 0x24));
+        put_edx(STAGED(long, target_x, 8));
+        put_ebx(STAGED(long, target_y, 8));
         push_path_argument(-1);
-        put_ecx(ROUTE_STACK(short, 0x24));
+        put_ecx(STAGED(short, target_sector, 9));
         goto select_target;
     }
 
     /* Each source/destination pair has a three-byte route record. */
     put_eax((short)last_zone);
-    put_ebx(ROUTE_STACK(short, 0x2c));
+    put_ebx(SLOT(short, current, 0));
     put_eax(get_eax() + 1);
     put_ecx(get_ebx());
     put_ecx(get_ecx() * get_eax());
@@ -239,7 +287,7 @@ check_bounds:
     put_esi(get_esi() << 2);
     put_eax((long)route_zone_routes);
     put_esi(get_esi() - get_ecx());
-    put_ecx(ROUTE_STACK(short, 0x34));
+    put_ecx(SLOT(short, destination, 0));
     put_esi(get_esi() + get_eax());
 
     put_eax(get_ecx());
@@ -249,9 +297,9 @@ check_bounds:
     put_al(((unsigned char *)get_esi())[get_ecx()]);
     put_ah(0);
     put_eax(get_eax() - 1);
-    ROUTE_STACK(long, 0x20) = get_eax();
+    SLOT(long, exit_index, 0) = get_eax();
     put_eax(get_ebx() * 22);
-    put_esi(ROUTE_STACK(short, 0x20));
+    put_esi(SLOT(short, exit_index, 0));
     put_esi(get_esi() << 3);
     put_edi((long)ROUTE_POINTS(get_eax()));
     put_edi(get_edi() + get_esi());
@@ -261,7 +309,7 @@ check_bounds:
     /* Crossing requires both deltas to be strictly less than 256. */
     if (absolute_long(get_eax()) >= 256)
         goto move_to_exit;
-    actor_y = ROUTE_STACK(long, 0x1c);
+    actor_y = SLOT(long, actor_y, 0);
     retain_frame_value();
     put_eax(get_edi());
     if (absolute_long(get_eax() - actor_y) >= 256)
@@ -285,59 +333,59 @@ check_bounds:
     put_edx(get_edx() - 1);
     put_bl(row[column + 2]);
     put_eax(get_dx());
-    put_eax(get_eax() * 22);
+    put_eax(get_eax() * sizeof(RouteRecord));
     put_ebx(get_ebx() - 1);
     put_edx(get_bx());
     point = put_ebx(get_edx());
-    points = (RoutePoint *)put_edi((long)ROUTE_POINTS(get_eax()));
-    sprite = ROUTE_STACK(short, 0x28);
+    points = (Point *)put_edi((long)ROUTE_POINTS(get_eax()));
+    sprite_index = SLOT(short, actor_sprite, 0);
     sector_index = hold_waypoint_x(points[point].x, point);
     put_edi(points[point].y);
-    put_ebx(sprite * 44);
+    put_ebx(sprite_index * 44);
     sectors = (short *)put_eax((long)*(short **)(route_sector_lists + get_eax()));
     destination_sector(sectors[sector_index]);
     put_edx(SPRITE_AT(short, sector, get_ebx()));
-    ROUTE_STACK(long, 0x24) = get_eax();
+    SLOT(long, sector, 0) = get_eax();
 
     /* Keep the sprite at the same height relative to the new sector floor. */
     put_eax(get_edx());
     put_eax(get_eax() << 2);
     put_eax(get_eax() + get_edx());
     put_eax(get_eax() << 3);
-    put_edx(ROUTE_STACK(short, 0x24));
-    ROUTE_STACK(long, 0x10) = get_eax();
+    put_edx(SLOT(short, sector, 0));
+    SLOT(long, old_floor, 0) = get_eax();
     put_eax(get_edx());
     put_eax(get_eax() << 2);
     put_eax(get_eax() + get_edx());
     put_eax(route_sector_floor_z[get_eax()*2]);
-    ROUTE_STACK(long, 0x18) = get_eax();
-    put_eax(ROUTE_STACK(long, 0x10));
-    put_ecx(ROUTE_STACK(long, 0x18));
+    SLOT(long, new_floor, 0) = get_eax();
+    put_eax(SLOT(long, old_floor, 0));
+    put_ecx(SLOT(long, new_floor, 0));
     put_eax(FLOOR_AT(get_eax()));
     put_ecx(get_ecx() - get_eax());
     put_eax(get_ecx());
     put_ecx(SPRITE_AT(long, z, get_ebx()));
     put_ecx(get_ecx() + get_eax());
-    put_eax(sprite);
+    put_eax(sprite_index);
     SPRITE_AT(long, z, get_ebx()) = get_ecx();
     changespritesect(get_eax(), get_edx());
-    put_eax(ROUTE_STACK(short, 0xc));
+    put_eax(actor);
     SPRITE_AT(long, x, get_ebx()) = get_esi();
     put_esi(-1);
     SPRITE_AT(long, y, get_ebx()) = get_edi();
-    actor_route_cache[get_eax()].waypoint = get_esi();
+    actor_route_cache[get_eax()].x = get_esi();
     goto done;
 
 move_to_exit:
-    put_eax(ROUTE_STACK(short, 0xc));
+    put_eax(actor);
     put_eax(get_eax() << 3);
     put_eax(get_eax() + (long)actor_route_cache);
     push_path_argument(get_eax());
     put_eax(0);
-    put_al(ROUTE_STACK(unsigned char, 0x3c));
+    put_al(SLOT(unsigned char, step, 1));
     push_path_argument(get_eax());
-    put_eax(ROUTE_STACK(short, 0x34));
-    put_eax(get_eax() * 22);
+    put_eax(SLOT(short, current, 2));
+    put_eax(get_eax() * sizeof(RouteRecord));
     put_edx(ROUTE_VALUE(long, ceiling_offsets, get_eax()));
     push_path_argument(get_edx());
     put_ebx(ROUTE_VALUE(long, floor_offsets, get_eax()));
@@ -348,16 +396,16 @@ move_to_exit:
     put_esi(ROUTE_VALUE(long, sector_lists, get_eax()));
     put_edi(ROUTE_VALUE(long, records, get_eax()));
     push_path_argument(get_ecx());
-    put_eax(ROUTE_STACK(short, 0x38));
+    put_eax(SLOT(short, exit_index, 6));
     push_path_argument(get_esi());
-    put_ebx(ROUTE_STACK(long, 0x20));
-    put_edx(ROUTE_STACK(long, 0x24));
+    put_ebx(STAGED(long, target_y, 7));
+    put_edx(STAGED(long, target_x, 7));
     push_path_argument(get_edi());
-    put_ecx(ROUTE_STACK(short, 0x20));
+    put_ecx(STAGED(short, target_sector, 8));
     push_path_argument(get_eax());
-    put_eax(ROUTE_STACK(short, 0x4c));
+    put_eax(SLOT(short, actor_sprite, 9));
 select_target:
     select_sprite_path_target();
 done:
-    restore_path_frame();
+    return;
 }

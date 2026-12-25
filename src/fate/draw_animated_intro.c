@@ -13,19 +13,15 @@ extern void drawmasks(void), nextpage(void);
 extern void rotatesprite(long, long, long, short, short, signed char, unsigned char, unsigned char, long, long, long, long);
 #pragma aux rotatesprite modify exact [eax ebx ecx edx];
 
-typedef struct {
-    short first_wall, wall_count;
-    long ceiling_z, floor_z;
-    unsigned char rest[28];
-} IntroSector;
-
-extern IntroSector sector[];
+#include "menusect.h"
 extern long intro_visibility;
 extern int classify_sector_hit(short);
 #pragma aux classify_sector_hit modify exact [eax];
+#ifndef FATE_MENU_GROUP
 /* The banner cleanup releases one stack word and the six saved registers. */
 extern void status_banner_cleanup(void);
 #pragma aux status_banner_cleanup aborts modify exact [];
+#endif
 
 void draw_animated_intro(void)
 {
@@ -56,5 +52,7 @@ void draw_animated_intro(void)
         nextpage();
     }
     intro_visibility = saved_visibility;
+#ifndef FATE_MENU_GROUP
     status_banner_cleanup();
+#endif
 }

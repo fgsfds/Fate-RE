@@ -10,21 +10,17 @@ from unicorn.x86_const import (
 )
 
 import bind_sprite_routes as routes
-from check_sprite_route_dispatch import ARGUMENT_REGISTERS, ARGUMENTS, checked_prefix
+from check_sprite_route_dispatch import ARGUMENT_REGISTERS, ARGUMENTS, checked_route
 from le_fixups import read_le_fixups
-from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
-)
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details
 
 START = FUNCTION_ADDRESSES['resolve_route_sectors_']
-TAIL = 'route_find_actor_sprite_'
-STOP = FUNCTION_ADDRESSES[TAIL]
-# Internal points for isolated emulator checks. The compiler now emits one
-# continuation, so none of these points require a symbol or a placement.
+STOP = routes.BASE + routes.LOOKUP
+# Addresses inside the one public for isolated emulator checks.
 CHOOSE = STOP + 219
 CROSS = CHOOSE + 108
 EXIT = CROSS + 319
-RESTORE = STOP + LEAVES[TAIL][1] - 7
+RESTORE = routes.BASE + routes.SIZE - 7
 FORMAT = FUNCTION_ADDRESSES['format_route_error_']
 REPORT = FUNCTION_ADDRESSES['report_route_error_']
 UPDATE = FUNCTION_ADDRESSES['updatesector_']
@@ -207,17 +203,7 @@ def path_arguments(code, *, same):
     )
 
 
-def bind_tail(executable, obj):
-    raw, size = LEAVES[TAIL]
-    assert raw == STOP + 0x25600
-    expected = executable[raw:raw + size]
-    code, bindings = bind_leaf_details(obj, TAIL, DATA_OFFSETS, address=STOP, functions=FUNCTION_ADDRESSES)
-    assert code == expected
-    verify_leaf_relocations(code, bindings, read_le_fixups(executable)['pointers'], STOP)
-    return expected, code, len(bindings)
-
-
-def run_route(code, *, cached, scripted):
+def run_route(code, *, cached, scripted, delta=None):
     """Enter with four register arguments, leave through the real shared RET."""
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x400000)
@@ -249,11 +235,42 @@ def run_route(code, *, cached, scripted):
     cpu.mem_write(SECTORS, pack('<hh', -3, -3))
     board = FUNCTION_ADDRESSES['initialize_sprite_path_board_25_']
     select = FUNCTION_ADDRESSES['select_sprite_path_target_']
+    absolute = FUNCTION_ADDRESSES['absolute_long_']
+    change = FUNCTION_ADDRESSES['changespritesect_']
     calls = []
+    crossing = False
+    if delta is not None:
+        # Actor in zone 0, target in zone 1. Both point indices are nonzero.
+        assert cached and not scripted
+        dx, dy = delta
+        crossing = abs(dx) < 256 and abs(dy) < 256
+        hops = WAYPOINTS + 0x400
+        cpu.mem_write(data['_route_last_zone'], pack('<h', 1))
+        cpu.mem_write(data['_route_zone_routes'], pack('<I', hops))
+        cpu.mem_write(bounds, pack('<8i', 10, 10, 0, 0, 12, 80, 40, 100))
+        cpu.mem_write(hops + 3, bytes((2, 2, 2)))
+        cpu.mem_write(WAYPOINTS + 8, pack('<ii', 3 + dx, 4 + dy))
+        cpu.mem_write(data['_route_records'] + 22, pack('<II', WAYPOINTS + 32, SECTORS + 32))
+        cpu.mem_write(WAYPOINTS + 40, pack('<ii', -290, 340))
+        cpu.mem_write(SECTORS + 34, pack('<h', 19))
+        cpu.mem_write(sprite + 8, pack('<i', 780))
+        cpu.mem_write(data['_route_sprite_sector'] + 44 * 3, pack('<h', 3))
+        for sector, height in ((3, 4000), (19, 1200)):
+            cpu.mem_write(data['_route_sector_floor_z'] + 40 * sector, pack('<i', height))
 
     def observe(machine, address, size, context):
         args = tuple(machine.reg_read(reg) for reg in ARGUMENT_REGISTERS)
         calls.append(address)
+        if address == absolute:
+            value, = unpack_from('<i', pack('<I', args[0]))
+            assert value == delta[calls.count(absolute) - 1]
+            machine.reg_write(UC_X86_REG_EAX, abs(value))
+            return
+        if address == change:
+            assert args[:2] == (3, 19)
+            machine.reg_write(UC_X86_REG_EAX, 0xdeadbeef)
+            machine.reg_write(UC_X86_REG_EDX, 0xdeadbeef)
+            return
         if address == board:
             assert args == tuple(value + 0x80000 for value in ARGUMENTS)
         elif address == UPDATE:
@@ -262,48 +279,59 @@ def run_route(code, *, cached, scripted):
         else:
             assert args == (3, 32, 92, 8)
             assert unpack_from('<9i', machine.mem_read(STACK - 0x48 - 36, 36)) == (
-                -1, WAYPOINTS, SECTORS, SECTORS + 512, 8, 440, 380, 19, cache)
+                -1 if delta is None else 1, WAYPOINTS, SECTORS, SECTORS + 512, 8, 440, 380, 19, cache)
         # updatesector preserves the inner loop counter in ECX.
         for reg in ARGUMENT_REGISTERS[:3 if address == UPDATE else 4]:
             machine.reg_write(reg, 0xdeadbeef)
 
-    for target in (board, UPDATE, select):
+    for target in (board, UPDATE, select, absolute, change):
         cpu.mem_write(target, b'\xc2\x24\x00' if target == select else b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, observe, begin=target, end=target)
     cpu.emu_start(routes.ENTRY, ret, count=5000)
     assert cpu.reg_read(UC_X86_REG_EIP) == ret
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert tuple(cpu.reg_read(reg) for reg in saved) == (0x123, 0x456, 0x765)
-    assert calls == ([] if cached else [board, UPDATE]) + ([] if scripted else [select])
+    if delta is None:
+        assert calls == ([] if cached else [board, UPDATE]) + ([] if scripted else [select])
+    else:
+        assert calls == [absolute] * (1 if abs(dx) >= 256 else 2) + [change if crossing else select]
+        expected = (-290, 340, 780 + 1200 - 4000) if crossing else (3, 4, 780)
+        assert unpack_from('<iii', cpu.mem_read(sprite, 12)) == expected
     assert cpu.mem_read(SECTORS, 4) == pack('<hh', -3 if cached else 12, -3)
-    assert cpu.mem_read(cache, 8) == pack('<ii', 23 if cached else -1, 25)
+    assert cpu.mem_read(cache, 8) == pack('<ii', 23 if cached and not crossing else -1, 25)
 
 
-def check_frame(executable, tail_obj, prefix_obj):
-    """Compare LE relocation with OMF binding across the two compiler inputs."""
+def check_frame(executable, obj, model):
+    """Run the original, complete matching unit and independent typed model."""
     raw = routes.BASE + 0x25600
-    size = routes.SIZE + LEAVES[TAIL][1]
-    original = bytearray(executable[raw:raw + size])
+    original = bytearray(executable[raw:raw + routes.SIZE])
     pointers = read_le_fixups(executable)['pointers']
-    for address, value in pointers.between(routes.BASE, routes.BASE + size):
+    for address, value in pointers.between(routes.BASE, routes.BASE + routes.SIZE):
         pack_into('<I', original, address - routes.BASE, value)
-    loaded, *_ = routes.bind(prefix_obj, loaded=True)
-    values = {key: offset + 0x80000 for key, offset in DATA_OFFSETS.items()}
-    assert routes.BASE + len(loaded) == STOP
-    tail, _ = bind_leaf_details(tail_obj, TAIL, values, address=STOP, functions=FUNCTION_ADDRESSES)
-    reconstructed = loaded + tail
+    reconstructed, *_ = routes.bind(obj, loaded=True)
     assert reconstructed == original
-    for code in (bytes(original), bytes(reconstructed)):
+    # Check the control's complete context and all its OMF records before
+    # binding the full model, including its distinct one-byte-longer tail.
+    setup, _ = bind_leaf_details(model, 'sprite_route_setup_control_', DATA_OFFSETS,
+                                 address=routes.ENTRY, functions=FUNCTION_ADDRESSES, code_bindings={})
+    assert len(setup) == STOP - routes.ENTRY
+    typed, *_ = routes.bind_switch_group(
+        model, base=routes.BASE, loaded=True, symbol=routes.PUBLIC, prefix_size=routes.PREFIX,
+        data_targets=DATA_OFFSETS, call_targets=FUNCTION_ADDRESSES)
+    assert typed[:routes.LOOKUP] == reconstructed[:routes.LOOKUP]
+    for code in (bytes(original), reconstructed, typed):
         for cached in (False, True):
             for scripted in (False, True):
                 run_route(code, cached=cached, scripted=scripted)
+        for delta in ((0, 0), (255, -255), (-255, 255), (256, 0), (-256, 0), (0, 256), (0, -256)):
+            run_route(code, cached=True, scripted=False, delta=delta)
 
 
-def check(executable, obj, prefix_obj):
-    expected, actual = checked_prefix(executable, prefix_obj)
-    original, restored = expected[START - routes.BASE:], actual[START - routes.BASE:]
+def check(executable, obj, model):
+    expected, actual = checked_route(executable, obj)
+    original, restored = (image[START - routes.BASE:routes.LOOKUP] for image in (expected, actual))
     assert len(original) == STOP - START
-    sites = sum(1 for _ in read_le_fixups(executable)['pointers'].between(START, STOP))
+    sites = sum(1 for _ in read_le_fixups(executable)['pointers'].between(START, routes.BASE + routes.SIZE))
     for body in (original, restored):
         calls, logs, output = scan(body, [[(4, 7), (2, 9), (-1, 0)], [(3, 5), (-1, 0)]])
         assert calls == [(4, 7), (2, 9), (3, 5)] and not logs
@@ -315,7 +343,7 @@ def check(executable, obj, prefix_obj):
         assert calls == [(i, 1) for i in range(51)]
         assert logs == [(DATA_OFFSETS['_route_missing_terminator'], 0)]
         assert output == [tuple(range(1, 52)) + (-3,)]
-    old_tail, new_tail, tail_sites = bind_tail(executable, obj)
+    old_tail, new_tail = (image[routes.LOOKUP:] for image in (expected, actual))
     bounds = [(10, 10, 0, 0), (7, 7, 20, 20)]
     low, high = -(1 << 31), (1 << 31) - 1
     wide = [(high, -9, low, 9)]
@@ -353,10 +381,10 @@ def check(executable, obj, prefix_obj):
             pass
         else:
             raise AssertionError(f'Route mutation at {offset:#x} escaped')
-    check_frame(executable, obj, prefix_obj)
+    check_frame(executable, obj, model)
     size = len(original) + len(old_tail)
-    print(f'PASS: {size} exact bytes, {sites + tail_sites} LE relocations, '
-          '18 isolated cases and 4 complete routing calls on both original and restored code, '
+    print(f'PASS: {size} exact bytes, {sites} LE relocations, '
+          '18 isolated cases, 11 full calls each on original, restored and typed code, '
           '3 rejected mutations')
 
 
@@ -364,9 +392,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('prefix', type=Path)
+    parser.add_argument('model', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes(), args.prefix.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes(), args.model.read_bytes())
 
 
 if __name__ == '__main__':

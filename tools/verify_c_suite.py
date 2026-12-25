@@ -170,8 +170,7 @@ OBJECT_NAMES.update(dict.fromkeys(ENV_COPY_ENTRIES, 'envcopy'))
 OBJECT_NAMES.update(dict.fromkeys(('owallmost_', 'wallmost_'), 'wallproj'))
 OBJECT_NAMES['hline_'] = 'hline'
 OBJECT_NAMES['clearview_'] = 'viewfill'
-ROUTE_ENTRIES = ('route_find_actor_sprite_',)
-OBJECT_NAMES.update(dict.fromkeys(ROUTE_ENTRIES, 'routesec'))
+OBJECT_NAMES['sprite_route_setup_control_'] = 'routedsp'
 OBJECT_NAMES.update(dict.fromkeys(('ceilscan_', 'florscan_'), 'planes'))
 OBJECT_NAMES['prepwall_'] = 'prepwall'
 OBJECT_NAMES['drawrooms_'] = 'rooms'
@@ -230,7 +229,7 @@ OBJECT_NAMES['audio_driver_shutdown_'] = 'hmibuf'
 OBJECT_NAMES['allocate_audio_buffer_'] = 'hmibuf'
 OBJECT_NAMES['allocate_dpmi_audio_buffer_'] = 'hmidpmi'
 OBJECT_NAMES['release_dpmi_audio_buffer_'] = 'hmidpmi'
-OBJECT_NAMES['draw_menu_text_'] = 'menutext'
+OBJECT_NAMES['draw_menu_text_'] = 'menuunit'
 OBJECT_NAMES['audio_driver_init_'] = 'drvinit'
 OBJECT_NAMES['initialize_audio_backend_'] = 'hmilock'
 OBJECT_NAMES['shutdown_audio_backend_'] = 'hmilock'
@@ -333,7 +332,7 @@ OBJECT_NAMES['output_clipped_swapped_stereo_unsigned_16_'] = 'pcmaudio'
 TRANSLUCENCY_MODES = ('settransnormal_', 'settransreverse_')
 OBJECT_NAMES.update({symbol: 'transmod' for symbol in TRANSLUCENCY_MODES})
 OBJECT_NAMES.update({'register_pan_sector_': 'panreg'})
-OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
+OBJECT_NAMES.update({'menu_glyph_tile_': 'menuunit',
                      'refresh_inventory_': 'pickup', 'load_palette_tables_': 'loadpal',
                      'faketimerhandler_': 'faketick',
                      'snapshot_input_': 'inpsnap', 'getoutputcirclesize_': 'outqueue',
@@ -396,14 +395,14 @@ OBJECT_NAMES['finalize_board_state_'] = 'boardfin'
 OBJECT_NAMES['find_spawn_position_'] = 'spawnpos'
 OBJECT_NAMES['resolve_teleport_destination_'] = 'telepdst'
 OBJECT_NAMES['sectors_share_portal_'] = 'sectport'
-OBJECT_NAMES['draw_status_banner_'] = 'statusbn'
-OBJECT_NAMES['draw_small_tile_text_'] = 'menutext'
+OBJECT_NAMES['draw_status_banner_'] = 'menuunit'
+OBJECT_NAMES['draw_small_tile_text_'] = 'menuunit'
 OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
 OBJECT_NAMES['confirm_reset_key_bindings_'] = 'cfmreset'
 OBJECT_NAMES['run_mouse_settings_'] = 'mouseset'
 OBJECT_NAMES['run_keyboard_settings_'] = 'keyset'
 OBJECT_NAMES['validate_key_binding_'] = 'keyvalid'
-OBJECT_NAMES['initialize_game_menus_'] = 'gamemenu'
+OBJECT_NAMES['initialize_game_menus_'] = 'menuunit'
 CONFIG_READERS = ('read_configuration_boolean_', 'read_configuration_integer_',
                   'read_configuration_string_')
 CONFIGURATION = (
@@ -415,7 +414,8 @@ CONFIGURATION = (
     'parse_hexadecimal_', 'parse_hex_digits_',
 )
 OBJECT_NAMES.update(dict.fromkeys(CONFIGURATION, 'cfgunit'))
-TEXT_VIDEO = ('trim_and_uppercase_', 'restore_text_video_mode_')
+OBJECT_NAMES['trim_and_uppercase_'] = 'menuunit'
+TEXT_VIDEO = ('restore_text_video_mode_',)
 OBJECT_NAMES['reset_vesa_state_'] = 'vesares'
 OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
 GAME_CONFIG = ('load_game_configuration_', 'save_game_configuration_')
@@ -436,7 +436,7 @@ PRESENTATION = (
 OBJECT_NAMES.update(dict.fromkeys(PRESENTATION, 'presgrp'))
 OBJECT_NAMES.update({symbol: 'engheap' for symbol in ENGINE_HEAP})
 OBJECT_NAMES.update({symbol: 'crushvw' for symbol in CRUSH_VIEW})
-OBJECT_NAMES['request_menu_redraw_'] = 'menudraw'
+OBJECT_NAMES['request_menu_redraw_'] = 'menuunit'
 
 GRAPHICS_AVAILABILITY = ('graphics_available_', 'check_graphics_and_hide_cursor_')
 OBJECT_NAMES.update(dict.fromkeys(GRAPHICS_AVAILABILITY, 'gfxavail'))
@@ -482,9 +482,9 @@ PALETTE_REPLACEMENT = (
 )
 OBJECT_NAMES.update(dict.fromkeys(PALETTE_REPLACEMENT, 'palrepl'))
 
-OBJECT_NAMES['show_intro_'] = 'showintr'
-OBJECT_NAMES['draw_intro_screen_'] = 'drawintr'
-OBJECT_NAMES['draw_animated_intro_'] = 'animint'
+OBJECT_NAMES['show_intro_'] = 'menuunit'
+OBJECT_NAMES['draw_intro_screen_'] = 'menuunit'
+OBJECT_NAMES['draw_animated_intro_'] = 'menuunit'
 OBJECT_NAMES['fatal_runtime_error_'] = 'rootfatl'
 OBJECT_NAMES['notify_debugger_'] = 'rtdbg'
 OBJECT_NAMES['allocate_stream_buffer_'] = 'strmbuf'
@@ -4062,9 +4062,6 @@ GROUPS = {
     'coordmap': (370, COORDINATE_TRANSFORMS),
     'viewbdf': (201, ('draw_view_border_',)),
     'sttext': (197, ('draw_status_message_',)),
-    'showintr': (140, ('show_intro_',)),
-    'drawintr': (207, ('draw_intro_screen_',)),
-    'animint': (319, ('draw_animated_intro_',)),
     'rootfatl': (29, ('fatal_runtime_error_',)),
     'rtdbg': (38, ('notify_debugger_',)),
     'strmbuf': (119, ('allocate_stream_buffer_',)),
@@ -4127,7 +4124,6 @@ GROUPS = {
     'tilecopy': (336, ('copytilepiece_',)),
     'prepmir': (712, ('preparemirror_',)),
     'loadart': (1321, ('loadtile_', 'allocatepermanenttile_', 'load_art_files_')),
-    'routesec': (754, ROUTE_ENTRIES),
     'wallproj': (3752, ('owallmost_', 'wallmost_')),
     'planes': (3281, ('ceilscan_', 'florscan_')),
     'grougeom': (330, ('grouscan_tile_geometry_',)),
@@ -4177,7 +4173,6 @@ GROUPS = {
     'hmiimage': (680, ('load_audio_driver_image_', 'unload_audio_driver_image_')),
     'hmibuf': (678, ('audio_driver_shutdown_', 'allocate_audio_buffer_')),
     'hmidpmi': (397, ('allocate_dpmi_audio_buffer_', 'release_dpmi_audio_buffer_')),
-    'menutext': (524, ('draw_small_tile_text_', 'draw_menu_text_')),
     'drvinit': (1123, ('audio_driver_init_',)),
     'timercb': (1858, TIMER_CALLBACK_ROUTINES),
     'hmilock': (1764, ('initialize_audio_backend_', 'shutdown_audio_backend_')),
@@ -4240,7 +4235,6 @@ GROUPS = {
     'exitcb': (55, ('run_exit_callbacks_',)),
     'exitreg': (60, ('register_exit_callback_',)),
     'plyrdist': (106, PLAYER_DISTANCE),
-    'menugly': (117, ('menu_glyph_tile_',)),
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
     'state': (8, MENU_STATE),
@@ -4269,20 +4263,17 @@ GROUPS = {
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
     'sectport': (157, ('sectors_share_portal_',)),
-    'statusbn': (230, ('draw_status_banner_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
     'cfmreset': (79, ('confirm_reset_key_bindings_',)),
     'mouseset': (98, ('run_mouse_settings_',)),
     'keyset': (98, ('run_keyboard_settings_',)),
     'keyvalid': (124, ('validate_key_binding_',)),
-    'gamemenu': (199, ('initialize_game_menus_',)),
-    'textvid': (79, TEXT_VIDEO),
+    'textvid': (29, TEXT_VIDEO),
     'vesares': (32, ('reset_vesa_state_',)),
     'gamecfg': (532, GAME_CONFIG),
     'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
-    'menudraw': (8, ('request_menu_redraw_',)),
     'sprchang': (160, ('changespritesect_', 'changespritestat_')),
     'presinp': (191, ('presentation_reset_', 'presentation_input_')),
     'presgrp': (3657, PRESENTATION),

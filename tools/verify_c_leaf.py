@@ -1115,7 +1115,6 @@ LEAVES.update(zip(SPRITE_PATH_BOARDS[15:], SPRITE_PATH_VARIANTS))
 FUNCTION_ADDRESSES.update({name: LEAVES[name][0] - 0x25600 for name in SPRITE_PATH_BOARDS})
 FUNCTION_ADDRESSES['resolve_route_sectors_'] = 0x1d727
 FUNCTION_ADDRESSES['route_find_actor_sprite_'] = 0x1d7f6
-LEAVES['route_find_actor_sprite_'] = (0x42df6, 754)
 FUNCTION_ADDRESSES.update({
     'select_sprite_path_target_': 0x19c7d,
     'format_route_error_': 0x601f3,
@@ -3332,8 +3331,8 @@ LEAF_CODE_SLICES = {
     'configure_other_text_font_bios_setup_': ('configure_ega_text_font_', 10, 62, 149),
     'move_text_rows_far_copy_': ('_fmemcpy_', 10, 35, 40),
     'sbrk_dpmi_allocation_slice_': ('allocate_dpmi_heap_', 20, 49, 49),
-    # The switch binder verifies the whole object before placing the setup.
-    'route_actor_toward_target_': ('route_actor_toward_target_', 0, 1032, 1787),
+    # Only compare the setup of the independent typed route control.
+    'sprite_route_setup_control_': ('route_actor_toward_target_', 0, 1032, 1787),
     # Reuse the defined TEST prefix from Watcom's native abs() implementation.
     # The following JNS remains owned by sprite_interaction.asm.
     'extend_single_store_': ('store_extended_value', 0, 9, 10),
@@ -3810,6 +3809,10 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     if (public_name == 'configure_other_text_font_'
             and (seg, end, 'set_banked_graphics_mode_') in publics):
         end -= 24
+    # The grouped menu renderer follows show_intro with two alignment
+    # bytes and a seven-entry switch, both checked in bind_menus.
+    if public_name == 'show_intro_' and (seg, end, 'menu_shared_return_') in publics:
+        end -= 30
     code = bytearray(segments[seg]['data'][start:end])
     expected_context = LEAF_CONTEXT_BYTES.get(public_name)
     if expected_context is not None and bytes(code) != expected_context:
@@ -21914,6 +21917,17 @@ CONTROL_LEAVES = {
 }
 for _symbol in CONTROL_LEAVES:
     del LEAVES[_symbol]
+
+# The typed route model agrees through the waypoint scan. Its table and
+# all unplaced instructions and OMF records stay pinned. The exact unit
+# uses its own full switch binder and supplies the only linked function.
+CONTROL_LEAVES['sprite_route_setup_control_'] = (0x429ee, 1032)
+LEAF_CONTEXT_SHA256['route_actor_toward_target_'] = (
+    'c079bcb0b214ad59f6345806f207cbc90fac7079952990036dccac9f2b877d99')
+LEAF_CONTEXT_RECORD_SHA256['route_actor_toward_target_'] = (
+    '1965f4c27fa50943ca12456e660677a69bb89cfcad93bf07b100b1b592b5de95')
+LEAF_SWITCH_PREFIXES['route_actor_toward_target_'] = (
+    0x1d38a, 100, 'a4bf0978e809f6129e3d39560276c23f761edc89340c1403f29fdb9150246686')
 
 DATA_OFFSETS.update(_move_prefix.DATA)
 FUNCTION_ADDRESSES.update(_move_prefix.FUNCTIONS)

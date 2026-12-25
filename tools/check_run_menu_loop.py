@@ -33,7 +33,7 @@ def exercise(body, shared_tail, rows, start, updates, *, origin=ADDRESS, row_cou
     # The internal calls move with the menu translation unit.
     delta = origin - ADDRESS
     frame, update, preview = FRAME + delta, UPDATE + delta, PREVIEW + delta
-    engine.mem_write(TAIL, bytes(shared_tail))
+    engine.mem_write(TAIL + delta, bytes(shared_tail))
     for target, instruction in ((RESET, b'\xc3'), (frame, b'\xc2\x04\x00'),
                                 (update, b'\xc3'), (preview, b'\xc3')):
         engine.mem_write(target, instruction)

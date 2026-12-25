@@ -1,10 +1,25 @@
-"""Verify the complete menu unit, including alignment and three jump tables."""
+"""Check the shared menu unit and select its final three switch tables."""
+from hashlib import sha256
+
 from bind_main_menu import DATA as MAIN_DATA, FUNCTIONS as MAIN_CALLS, verify_dispatch
 from bind_melee_group import bind_switch_groups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, parsed_leaf_object, parsed_record_digest
 
 
 BASE, SIZE = 0x390bc, 4745
+# The first ten functions have normal LEAF placements. Their shared
+# epilogues also serve the menu functions after the private row renderer.
+# Its six existing compiler passes still supply the linked renderer.
+UNIT = 0x383a0
+PREFIX = BASE - UNIT
+ROW_TABLE = 1796
+PRESENTATION = (
+    (0, 'trim_and_uppercase_'), (50, 'initialize_game_menus_'),
+    (249, 'menu_glyph_tile_'), (366, 'draw_status_banner_'),
+    (596, 'draw_small_tile_text_'), (819, 'draw_menu_text_'),
+    (1120, 'request_menu_redraw_'), (1128, 'draw_intro_screen_'),
+    (1335, 'draw_animated_intro_'), (1654, 'show_intro_'),
+)
 TABLE = 'compiler-generated jump table'
 ALIGN = 'compiler alignment'
 # Contiguous ownership, in compiler order. The last column counts absolute
@@ -45,6 +60,10 @@ def public_groups():
 
 
 TABLES = tuple(public_groups())
+LAYOUT = (tuple((start, 0, end, name) for (start, name), end in zip(
+    PRESENTATION, [position for position, _ in PRESENTATION[1:]] + [ROW_TABLE - 2], strict=True))
+    + ((ROW_TABLE, 28, PREFIX, 'menu_shared_return_'),)
+    + tuple((PREFIX + start, size, PREFIX + end, name) for start, size, end, name in TABLES))
 SETTINGS = {
     '_settings_entries': 0x1740d0, '_settings_selection': 0x1740cc, '_settings_menu_title': 0xc77,
     '_gore_mode': 0x770f8, '_options_entries': 0x174010, '_options_selection': 0x1740e8,
@@ -64,12 +83,52 @@ def function_view(bound, symbol):
                                for fields in maps))
 
 
+def check_shared_returns(code):
+    # Verify the actual WCC near jumps and the destinations they share.
+    # Neither an instruction nor its displacement is supplied by the binder.
+    if len(code) < PREFIX + 1692:
+        raise ValueError('Truncated shared menu returns')
+    # A cached tile skips the tail call via the selection marker's RET.
+    end = PREFIX + 1099
+    if (code[end - 6:end - 4] != b'\x0f\x85'
+            or end + int.from_bytes(code[end - 4:end], 'little', signed=True) != PREFIX + 376
+            or code[PREFIX + 376] != 0xc3):
+        raise ValueError('Invalid menu tile cache exit')
+    for end, target, tail in (
+        (596, 4321, '5d5f5e5a595bc3'),       # banner -> selection
+        (1335, 4321, '5d5f5e5a595bc3'),      # intro -> selection
+        (1654, 588, '83c404e9'),              # animated intro -> banner
+        (PREFIX, 813, '5d5f5ec20400'),        # row renderer -> small text
+        (PREFIX + 1407, 813, '5d5f5ec20400'), # frame -> small text
+        (PREFIX + 1690, 813, '5d5f5ec20400'), # loop -> small text
+    ):
+        restore = bytes.fromhex(tail)
+        if (code[end - 5] != 0xe9
+                or end + int.from_bytes(code[end - 4:end], 'little', signed=True) != target
+                or code[target:target + len(restore)] != restore):
+            raise ValueError('Invalid shared menu return')
+
+
 def bind(blob, loaded=False, base=BASE, *, offsets=None):
-    group = bind_switch_groups(
-        blob, base=base, loaded=loaded, tables=TABLES,
+    code, *maps = bind_switch_groups(
+        blob, base=base - PREFIX, loaded=loaded, tables=LAYOUT,
         data_targets=DATA_OFFSETS | SETTINGS | MAIN_DATA | (offsets or {}),
         call_targets=FUNCTION_ADDRESSES | CALLS | MAIN_CALLS)
-    if len(group[0]) != SIZE or tuple(map(len, group[1:])) != (278, 22, 105):
-        raise ValueError('Unexpected menu unit extent or fixup counts')
+    if len(code) != PREFIX + SIZE or tuple(map(len, maps)) != (404, 30, 162):
+        raise ValueError('Unexpected complete menu unit extent or fixup counts')
+    check_shared_returns(code)
+    segments, _, externals, flat, fixups = parsed_leaf_object(bytes(blob))
+    records = tuple(fix for fix in fixups if fix.offset < PREFIX)
+    context = segments[1]['data'][ROW_TABLE - 2:PREFIX]
+    if (sha256(context).hexdigest() != '57743d7507221664e69c123014699820db8f7c6c603cd4242835469c6f2d4207'
+            or parsed_record_digest(externals, flat, records) !=
+            '17906026780b379c86995e8c2fb37490b34aef717f279659e3764f271e8ca0ad'):
+        raise ValueError('Unexpected menu presentation context or OMF records')
+    if any(site < PREFIX < site + 4 for values in maps for site in values):
+        raise ValueError('Menu fixup crosses placement boundary')
+    group = (code[PREFIX:], *({k - PREFIX: v for k, v in fields.items() if k >= PREFIX}
+                               for fields in maps))
+    if tuple(map(len, group[1:])) != (278, 22, 102):
+        raise ValueError('Unexpected menu switch group fixup counts')
     verify_dispatch(*function_view(group, 'dispatch_main_menu_'), base + TABLES[-1][0])
     return group

@@ -87,8 +87,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
         self.assertIn('7,000 B', labels)
-        self.assertIn('13,357 / 22,549', labels)
-        self.assertIn('59.235%', labels)
+        self.assertIn('13,430 / 22,549', labels)
+        self.assertIn('59.559%', labels)
         self.assertNotIn('Unclassified', labels)
         with self.assertRaises(ValueError):
             progress_svg(audit, [('Oversized', 28001)])
@@ -204,7 +204,7 @@ class CoverageRendering(unittest.TestCase):
         drawing = 8116 + 639 + 5380
         startup = 0x111a1 - 0x10010  # ksqrt follows these objects and is already in the baseline.
         frontend = 0x36ac2 - 0x344e4 - (200 + 129) - (191 + 1605)
-        menus = 0x3a345 - 0x390bc  # Includes the reset entry and the switch alignment.
+        menus = (0x38a16 - 0x383a0) + (0x3a345 - 0x390bc)  # Exclude the private renderer scope.
         network = 0x43a1d - 0x40bb4 + (0x44796 - 0x4478c)
         self.assertEqual(linked, other_links + collision - 823 + 13259 + geometry + renderer +
                          startup + frontend + menus + network + 5055 + drawing)
@@ -212,16 +212,16 @@ class CoverageRendering(unittest.TestCase):
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('53.896%).\nWLINK placed', details)
-        self.assertIn('53.896% of demo CODE', details)
+        self.assertIn('54.295%).\nWLINK placed', details)
+        self.assertIn('54.295% of demo CODE', details)
         self.assertIn('| Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 18,543 | 324 |', details)
         self.assertIn('| Board path initializers | WLINK | 13,259 | 839 |', details)
         self.assertIn('| Wall and slope geometry | WLINK | 5,539 | 242 |', details)
-        self.assertIn('13,357 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (59.235%)', details)
+        self.assertIn('13,430 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (59.559%)', details)
         self.assertIn('| Cache, networking and DPMI | WLINK | 11,891 | 709 |', details)
-        self.assertIn('| Menus and save slots | WLINK | 4,745 | 300 |', details)
+        self.assertIn('| Menus and save slots | WLINK | 6,399 | 373 |', details)
         self.assertIn('| Presentation, sound and settings | WLINK | 7,569 | 261 |', details)
         self.assertIn('| Startup and gameplay | WLINK | 4,497 | 274 |', details)
         self.assertIn('| VESA, room and sprite renderer | WLINK | 59,843 | 3,518 |', details)

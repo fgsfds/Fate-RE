@@ -9,7 +9,7 @@ from unicorn.x86_const import (
     UC_X86_REG_EIP, UC_X86_REG_ESP,
 )
 
-from bind_sprite_routes import BASE, ENTRY, PREFIX, SIZE, bind
+from bind_sprite_routes import BASE, ENTRY, LOOKUP, PREFIX, SIZE, bind
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from le_fixups import read_le_fixups
 from match_objects import read_object
@@ -80,9 +80,9 @@ def check_route_cache(code, destinations):
         assert emulator.mem_read(cache, 501 * len(seed)) == expected_cache * 500 + seed
 
 
-def checked_prefix(executable, obj):
+def checked_route(executable, obj):
     restored, data, refs, calls = bind(obj)
-    assert (len(data), len(refs), len(calls)) == (114, 26, 30)
+    assert (len(data), len(refs), len(calls)) == (150, 26, 34)
     raw = BASE + 0x25600
     expected = executable[raw:raw + SIZE]
     assert restored == expected
@@ -93,8 +93,8 @@ def checked_prefix(executable, obj):
 
 def reject_changes(obj):
     text = read_object(obj)[0][1]['data']
-    # Cover the table, last loop edge and first unplaced instruction.
-    for offset in (0, SIZE - 1, SIZE):
+    # Table, last scan edge, first actor lookup, frame size and return.
+    for offset in (0, LOOKUP - 1, LOOKUP, SIZE - 5, SIZE - 1):
         try:
             bind(mutate_code(obj, offset, text[offset] ^ 1))
         except ValueError as error:
@@ -111,7 +111,7 @@ def reject_changes(obj):
 
 
 def check(executable, obj):
-    for code in checked_prefix(executable, obj):
+    for code in checked_route(executable, obj):
         destinations = [offset + 0x10000 for offset in unpack_from('<25I', code)]
         assert destinations[0] == FIRST_CASE and len(set(destinations)) == 25
         assert all(FIRST_CASE <= dest < RESOLVE for dest in destinations)
@@ -126,8 +126,8 @@ def main():
     parser.add_argument('object', type=Path)
     args = parser.parse_args()
     check(args.executable.read_bytes(), args.object.read_bytes())
-    print(f'PASS: {SIZE} exact bytes including waypoint scan, 140 LE relocations, '
-          '25 dispatch and 6 cache cases per image, 4 rejected OMF mutations')
+    print(f'PASS: {SIZE} exact bytes including the actor lookup and return, 176 LE relocations, '
+          '25 dispatch and 6 cache cases per image, 6 rejected OMF mutations')
 
 
 if __name__ == '__main__':

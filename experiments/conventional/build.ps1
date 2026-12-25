@@ -187,6 +187,18 @@ if ($Target -eq 'netlink') {
 if ($Target -eq 'menus') {
     $sources = @{
         'src/fate/menus.c' = 'menuunit.c'
+        'src/fate/trim_and_uppercase.c' = 'trimtext.c'
+        'src/fate/game_menus.c' = 'gamemenu.c'
+        'src/fate/menu_glyphs.c' = 'menugly.c'
+        'src/fate/draw_status_banner.c' = 'statusbn.c'
+        'src/fate/menu_render.c' = 'mnreturn.c'
+        'src/fate/draw_menu_text.c' = 'menutext.c'
+        'src/fate/draw_small_tile_text.c' = 'drawsml.c'
+        'src/fate/menu_redraw.c' = 'menudraw.c'
+        'src/fate/draw_intro_screen.c' = 'drawintr.c'
+        'src/fate/draw_animated_intro.c' = 'animint.c'
+        'src/fate/show_intro.c' = 'showintr.c'
+        'src/fate/menusect.h' = 'menusect.h'
         'src/fate/advance_menu_animation.c' = 'menuanim.c'
         'src/fate/draw_menu_selection_marker.c' = 'mkrdraw.c'
         'src/fate/update_menu_selection.c' = 'menusel.c'

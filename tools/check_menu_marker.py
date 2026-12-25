@@ -4,7 +4,7 @@ from pathlib import Path
 from struct import pack, unpack
 
 from check_start_hook import image
-from bind_menus import BASE as UNIT
+from bind_menus import UNIT
 from check_runtime_copy_interiors import mutate_code
 from differential import Contract, Machine
 from le_fixups import read_le_fixups

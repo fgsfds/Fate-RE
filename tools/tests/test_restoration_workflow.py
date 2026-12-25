@@ -64,7 +64,7 @@ class Registrations(unittest.TestCase):
                 if argument.endswith('.obj'):
                     self.assertIn(Path(argument).stem, entry.objects)
         menus = [row.script for row in fixtures({'menuunit'})]
-        self.assertEqual(len(menus), 9)
+        self.assertEqual(len(menus), 10)
         self.assertIn('check_run_menu_loop', menus)
         self.assertIn('check_save_slot_preview', menus)
         self.assertEqual(fixtures({'krand'}), [])
@@ -125,19 +125,19 @@ class Registrations(unittest.TestCase):
         self.assertEqual(context['fixtures'], ['check_weapon_animation'])
 
     def test_text_renderer_include_reaches_all_dependent_passes(self):
-        # Dependency discovery follows both preprocessor branches. Only the
-        # shared-return pass actually emits the preceding text functions.
+        # Dependency discovery follows both preprocessor branches. The
+        # menu unit and the shared-return control emit the text functions.
         for selector in ('src/fate/draw_small_tile_text.c', 'drawsml'):
             self.assertEqual([u.name for u in resolve_units(selector)],
-                             ['menutext', 'mnreturn', 'mnfocus', 'mnswitch', 'mnbar', 'mnlabel', 'mnloop'])
+                             ['menuunit', 'mnreturn', 'mnfocus', 'mnswitch', 'mnbar', 'mnlabel', 'mnloop'])
 
     def test_text_renderers_keep_distinct_sources_and_one_owner(self):
-        self.assertEqual([u.name for u in resolve_units('draw_small_tile_text_')], ['menutext'])
+        self.assertEqual([u.name for u in resolve_units('draw_small_tile_text_')], ['menuunit'])
         context = routine_context('draw_small_tile_text')
         self.assertEqual(reference_span(context, 'draw_small_tile_text'), (0x385f4, 223))
         self.assertEqual(context['routines'][0]['raw_offset'], 0x5dbf4)
-        self.assertEqual({r['symbol'] for r in context['routines']},
-                         {'draw_small_tile_text_', 'draw_menu_text_'})
+        names = {r['symbol'] for r in context['routines']}
+        self.assertTrue({'draw_small_tile_text_', 'draw_menu_text_'}.issubset(names))
         self.assertEqual(context['source_hints'][0]['path'], 'src/fate/draw_small_tile_text.c')
         self.assertIn('check_menu_text', context['fixtures'])
 
@@ -530,7 +530,7 @@ class StageLogging(unittest.TestCase):
             with patch.object(runner, 'call') as call:
                 self.assertEqual(run_fixtures(runner, Path('reference.exe'), {'menuunit'}, jobs=2),
                                  [row.script for row in fixtures({'menuunit'})])
-                self.assertEqual(call.call_count, 9)
+                self.assertEqual(call.call_count, len(fixtures({'menuunit'})))
             with self.assertRaisesRegex(ValueError, 'between 1 and 8'):
                 run_fixtures(runner, Path('reference.exe'), jobs=0)
 

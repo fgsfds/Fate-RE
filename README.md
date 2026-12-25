@@ -16,11 +16,11 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.596%** of 414,639 CODE bytes.
+**Known assembly remaining 8.592%** of 414,639 CODE bytes.
 This includes 20,442 standalone bytes (4.930%, including tables and alignment)
-and 15,199 inline bytes (3.666%).
+and 15,183 inline bytes (3.662%).
 
-C generated **373,675 instruction bytes (90.121%)**.
+C generated **373,691 instruction bytes (90.124%)**.
 Compiler tables and alignment account for 5,323 more bytes.
 All CODE bytes are now accounted for.
 
@@ -36,13 +36,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 223,474 distinct CODE bytes (53.896%).
-WLINK placed 223,474 of those bytes (53.896% of demo CODE)
+WMAKE built 225,128 distinct CODE bytes (54.295%).
+WLINK placed 225,128 of those bytes (54.295% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **13,357 of 22,549 unique LE relocation
-sites in demo CODE (59.235%)**. This measures the
+The linked ranges contain **13,430 of 22,549 unique LE relocation
+sites in demo CODE (59.559%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -64,7 +64,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
 | Presentation, sound and settings | WLINK | 7,569 | 261 |
-| Menus and save slots | WLINK | 4,745 | 300 |
+| Menus and save slots | WLINK | 6,399 | 373 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte

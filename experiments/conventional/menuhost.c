@@ -30,17 +30,36 @@ long preview_scale, waloff[4096];
 short listener_index, weapon_tile, weapon_x_offset, weapon_y_offset, tilesizy[4096];
 unsigned char sprite[44 * 32], sector[40 * 32], weapon_input[5 * 16];
 
-/* The tile cache and frame code still use these two return labels.
- * Watcom resolves the six jumps into update_menu_selection itself. */
-void menu_return(void) {}
-void small_text_return(void) {}
+MenuRecord main_menu_records[8], pause_records[8], options_records[6];
+MenuRecord confirm_records[2], controller_records[8];
+MenuRecord *difficulty_entries[8], *help_entries[8], *controller_entries[8];
+MenuRecord *mouse_entries[8], *mouse_button_entries[8], *audio_entries[8];
+MenuRecord *limits_entries[8], *help_extra_entries[8], *key_confirm_entries[8];
+unsigned char *active_text_message, menu_redraw_pending;
+unsigned char menu_off_caption[8], menu_on_caption[8];
+volatile unsigned char character_types[256];
+long small_text_character_widths[256];
+long menu_first_row_y, menu_font_zoom[3], menu_row_height[3], menu_plain_row_height[3];
+long status_right_tenths, intro_visibility;
+long window_bottom, window_top, window_right, window_left;
+short tilesizx[4096], player_sector, player_angle;
+long player_x, player_y, player_z, player_horizon;
 
 /* External subsystems are outside this trial. */
 void allocache(void) {}
+void classify_sector_hit(void) {}
+void dispatch_ticks(void) {}
+void draw_screen_text(void) {}
+void initialize_audio_menu(void) {}
+void initialize_control_limits_menu(void) {}
+void initialize_demo_menu(void) {}
+void initialize_difficulty_menu(void) {}
+void initialize_help_menus(void) {}
+void initialize_key_menu(void) {}
+void initialize_mouse_menus(void) {}
+void load_game_configuration(void) {}
 void clearview(void) {}
 void dispatch_period(void) {}
-void draw_menu_entries(void) {}
-void draw_menu_text(void) {}
 void draw_weapon_overlay(void) {}
 void drawmasks(void) {}
 void drawrooms(void) {}
@@ -62,5 +81,4 @@ void run_mouse_settings(void) {}
 void save_game_configuration(void) {}
 void setviewback(void) {}
 void setviewtotile(void) {}
-void trim_and_uppercase(void) {}
 int main(void) { return 0; }

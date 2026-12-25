@@ -230,9 +230,6 @@ runtime/replace_graphics_palette palrepl /4r /s /or /os /bt=dos
 runtime/coordinate_transforms coordmap /4r /s /or /os /fpc /bt=dos
 runtime/coordinate_pairs coordpr /4r /s /or /os /fpc /bt=dos
 runtime/unmap_coordinate_pair coordun /4r /s /or /os /ms /fpc /bt=dos
-fate/show_intro showintr
-fate/draw_intro_screen drawintr
-fate/draw_animated_intro animint
 fate/draw_view_border viewbdf
 fate/draw_status_text sttext
 runtime/print_runtime_message rtprint
@@ -248,7 +245,6 @@ fate/palette_fade palfade /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/frame_timing frmtime
 fate/menu_state state
 fate/help_pages helppage
-fate/menu_glyphs menugly
 fate/empty_game_hooks lvlstub
 fate/disabled_menu_hooks menuhook
 fate/pan_sector_registration panreg
@@ -273,7 +269,6 @@ fate/menu_entries menuinit
 fate/menus menuunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/select_vesa_draw_page vesapage
 fate/draw_weapon_overlay weapover
-fate/draw_status_banner statusbn
 fate/preload_game_tiles pretiles
 fate/validate_key_binding keyvalid
 fate/run_difficulty_menu diffmenu
@@ -285,7 +280,6 @@ fate/run_audio_menu audmenu /4r /s /bt=dos
 fate/run_control_limits_menu ctlmenu /4r /s /bt=dos
 fate/run_mouse_sensitivity_menu mousesen /4r /s /bt=dos
 fate/run_mouse_button_menu mousebtn
-fate/game_menus gamemenu
 fate/game_config gamecfg
 fate/initialize_game_subsystems gameinit
 fate/initialize_ripple_tables ripinit
@@ -300,7 +294,6 @@ fate/player_projectile ppaim /4r /s /or /bt=dos /dPLAYER_SHOT_AIM=1
 fate/initialize_board_sprite_state boardvp
 fate/video_settings vidcfg /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/text_video textvid
-fate/menu_redraw menudraw
 fate/presentation_group presgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/animation anim
 fate/advance_animation animstep
@@ -387,7 +380,6 @@ runtime/audio_detector hmindet /3r /s /od /bt=dos
 runtime/audio_backend hmilock /3r /s /od /bt=dos
 runtime/timer_callbacks timercb /3r /s /od /bt=dos
 runtime/audio_driver_init drvinit /3r /s /od /bt=dos
-fate/draw_menu_text menutext /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 runtime/audio_detector_scan hmiscan /3r /s /od /bt=dos
 runtime/audio_driver_image hmiimage /3r /s /od /bt=dos
 runtime/audio_driver_buffers hmibuf /3r /s /od /bt=dos

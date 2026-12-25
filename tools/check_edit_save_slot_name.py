@@ -5,7 +5,7 @@ from struct import pack, unpack
 
 from check_start_hook import image
 from le_fixups import read_le_fixups
-from bind_menus import BASE as UNIT, bind, function_view
+from bind_menus import BASE, UNIT, bind, function_view
 from verify_c_leaf import verify_leaf_relocations
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
@@ -40,7 +40,7 @@ SAVED = {
 
 
 def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
-    draw = DRAW + entry - ENTRY
+    draw, trim = DRAW + entry - ENTRY, TRIM + entry - ENTRY
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(entry, body)
@@ -65,7 +65,7 @@ def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
             write_string(eax, source)
             if eax == TEXT:
                 events.append(('restore', source))
-        elif address == TRIM:
+        elif address == trim:
             assert eax == STACK - 60 and string(eax) == original_name
             write_string(eax, original_name.upper())
         elif address == FILL:
@@ -98,7 +98,7 @@ def exercise(body, keys, original_name=ORIGINAL_NAME, *, entry=ENTRY):
             machine.reg_write(UC_X86_REG_EAX, bytes([eax]).upper()[0])
 
     for target in FUNCTIONS.values():
-        address = draw if target == DRAW else target
+        address = {DRAW: draw, TRIM: trim}.get(target, target)
         cpu.mem_write(address, b'\xc2\x04\x00' if address == draw else b'\xc3')
         cpu.hook_add(UC_HOOK_CODE, hook, begin=address, end=address)
     cpu.mem_write(DATA['_save_slot_menu_rows'] + 4 * SLOT, pack('<I', ROW))
@@ -154,9 +154,9 @@ def expected(keys, original_name=ORIGINAL_NAME):
 
 def bind_editor(obj, *, base=ENTRY, loaded=False, offsets=OFFSETS):
     delta = base - ENTRY
-    group = bind(obj, base=UNIT + delta, loaded=loaded, offsets=offsets)
+    group = bind(obj, base=BASE + delta, loaded=loaded, offsets=offsets)
     body, refs, local, calls = function_view(group, 'edit_save_slot_name_')
-    expected_calls = [COPY, COPY, TRIM, FILL, FORMAT, RESET, DRAW + delta, INPUT, COPY, FORMAT, UPPER, FORMAT]
+    expected_calls = [COPY, COPY, TRIM + delta, FILL, FORMAT, RESET, DRAW + delta, INPUT, COPY, FORMAT, UPPER, FORMAT]
     if local or len(refs) != 17 or [calls[site] for site in sorted(calls)] != expected_calls:
         raise ValueError('Editor references or calls differ')
     return body, refs

@@ -27,7 +27,7 @@ LINKED = (
     ('TASM rasterizer', 5055, 367),
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 7569, 261),
-    ('Menus and save slots', 4745, 300),
+    ('Menus and save slots', 6399, 373),
 )
 ARCHIVED = ()
 

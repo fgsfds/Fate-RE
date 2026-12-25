@@ -931,11 +931,11 @@ earlier trials, leaving 7,569 new CODE bytes and 261 new LE sites.
 
 WCC386 builds [the menu unit](../../src/fate/menus.c) in one pass with
 `/4r /s /or /bt=dos`. WLIB archives it with [menus.lst](menus.lst).
-WLINK reads [menus.rsp](menus.rsp) and selects 57 CLIB3R members. The
-[harness](menuhost.c) supplies storage, callbacks and two return labels.
+WLINK reads [menus.rsp](menus.rsp) and selects 59 CLIB3R members. The
+[harness](menuhost.c) supplies storage and external callbacks.
 **Never run this image.**
 
-Use matching-decomp 2.5.208 or newer and a Python environment with
+Use matching-decomp 2.5.213 or newer and a Python environment with
 Capstone for verification. Add `-Watcom100a work/historical-kit` to
 both builds for the older compiler, linker and CRT. Only the verifier
 uses the demo and the loose exact-build object.
@@ -946,20 +946,29 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target menus
 python experiments/conventional/check_menus.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
 ```
 
-Both links place 4,745 bytes at `[0x10010, 0x11299)` with 18 publics,
-300 absolute fields and 105 relative fields. The [verifier](check_menus.py)
-checks all 138 external names, 22 internal pointers and 26 internal calls.
-WCC386 supplies the switch alignment and six more direct jumps into
-`update_menu_selection`. The main menu enters at `MOV EAX,ESI`. The
-preview and save menus enter at the following register restores.
-One cache branch still needs a temporary target in place of the marker's
-last RET. Two more branches lead to the small-text renderer outside this
-unit. Only these return labels remain in the harness.
+Both links place 8,101 bytes at `[0x10010, 0x11fb5)` with 29 publics,
+434 absolute fields and 162 relative fields. The [verifier](check_menus.py)
+checks the complete object, 12 direct shared exits and two WLINK aliases.
+The frame calls the row renderer in the archive. The status character
+width is the first element of the small-font width table.
+
+The two independent demo matches preserve all 22 internal pointers and
+30 internal relative targets. They cover the following public ranges.
+
+| Demo CODE | Bytes | LE sites | External names | Providers |
+| --- | ---: | ---: | ---: | ---: |
+| `trim_and_uppercase_` through `draw_animated_intro_` | 1,654 | 73 | 51 | 50 |
+| `reset_menu_animation_clock_` through `dispatch_main_menu_` | 4,745 | 300 | 136 | 136 |
+
+The 1,702 intervening bytes receive no credit. The span of `show_intro_`
+includes the row jump table, and the two compilers emit distinct private
+renderer instructions. The exact build checks the intro separately and
+uses six passes for the row renderer.
 
 | Compiler and linker | Unique LE sites in trial image | Repeat executable SHA-256 |
 | --- | ---: | --- |
-| 10.5 | 466 | `0915080510f5c3ea3b79af28dec1af312e82f4f7d018f2c0a83d5cdfaef6a7db` |
-| 10.0a and 10.0 | 465 | `cd18ad62dcc9ba4b189d033be225a9e34096b7fe318b17fb3d971c2b30f31911` |
+| 10.5 | 600 | `915fc8980b13465a7ba591f12f83de957070e3abac15db94b783f5377182825b` |
+| 10.0a and 10.0 | 599 | `4aa44ce9052ce2bb5ab56a2a3b63c7e82948a1af8f6db8b74de0c75861c209da` |
 
 No field crosses a page. Each pair of clean stages gave identical
 objects and executable bytes. Only the WLIB member timestamp changed.

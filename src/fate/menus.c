@@ -1,6 +1,24 @@
-/* Keep the three switch tables and the shared return sequences in one
- * Watcom translation unit. The preview, save and main menu functions
- * reuse the register restores at the end of update_menu_selection. */
+/* Build the original menu functions in address order. Watcom shares
+ * stack cleanup between the banner, both intro frames and the selection
+ * loop, and folds both menu returns into draw_small_tile_text. PASS_RETURN
+ * keeps the renderer's original extent and table alignment. Its other
+ * passes still supply the verified row drawing instructions. */
+#define FATE_MENU_GROUP
+#define PASS_RETURN
+#ifdef FATE_DOS_SHORT_NAMES
+#include "trimtext.c"
+#include "gamemenu.c"
+#include "menugly.c"
+#include "statusbn.c"
+#include "mnreturn.c"
+#else
+#include "trim_and_uppercase.c"
+#include "game_menus.c"
+#include "menu_glyphs.c"
+#include "draw_status_banner.c"
+#include "menu_render.c"
+#endif
+
 extern void reset_menu_animation_clock(void);
 #pragma aux reset_menu_animation_clock modify exact [eax];
 extern unsigned long menu_animation_clock;

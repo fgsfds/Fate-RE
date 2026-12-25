@@ -10,7 +10,7 @@ extern long menu_entry_count, menu_loop_state;
 extern unsigned *menu_selection_storage;
 extern unsigned long enabled_menu_entries;
 extern MenuRecord *active_menu_entries[];
-extern long presentation_input(void);
+extern int presentation_input(void);
 #pragma aux presentation_input modify exact [eax];
 extern void play_sound(int, long, long, int);
 #pragma aux play_sound parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];

@@ -12,13 +12,6 @@ extern void draw_save_slot_preview(void);
 extern void nextpage(void);
 #pragma aux nextpage modify exact [eax];
 
-/* The shared return in draw_small_tile_text restores EBP, EDI and ESI.
- * Drop this function's local highlight slot before the tail jump. */
-extern void release_frame(void);
-#pragma aux release_frame = "add esp,4" modify exact [];
-extern void menu_frame_return(void);
-#pragma aux menu_frame_return "small_text_return_" aborts modify exact [];
-
 /* Watcom uses signed 32-bit tests, including two bounds for the
  * single-tile range. The following range shares its draw path. */
 #define heading_tile(n) ((long)(short)(n))
@@ -49,6 +42,4 @@ void draw_menu_frame(long selected, long highlight, long background,
             draw_save_slot_preview();
         nextpage();
     }
-    release_frame();
-    menu_frame_return();
 }

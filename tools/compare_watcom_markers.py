@@ -324,6 +324,17 @@ def decode(blob, symbol, marked, tables=()):
                   and direct_branch(raw[-1]) and 0 <= start + raw[-1].operands[0].imm - (1 << 32) < start
                   and any(t.target_frame and t.segment == segment and t.offset == table_stop
                           for t in tables))
+        # The menu loop jumps back into draw_small_tile_text before
+        # the two-byte alignment for the next five-way switch. Require the
+        # complete cleanup and exact destination in both compiler objects.
+        if (symbol == 'run_menu_loop_' and end == -1 and padding == 2 and raw
+                and bytes(body[-2:]) == b'\x8b\xc0' and bytes(raw[-1].bytes[:1]) == b'\xe9'
+                and direct_branch(raw[-1]) and any(
+                    t.segment == segment and t.offset == table_stop for t in tables)):
+            from bind_menus import check_shared_returns, PREFIX
+            if start == PREFIX + 1407 and table_stop == PREFIX + 1692:
+                check_shared_returns(segments[segment]['data'])
+                shared = True
         # A shared epilogue outside the unit can also precede padding.
         # Require its operand to be a complete external FIXUPP below.
         external_tail = bool(raw and end == -1 and bytes(raw[-1].bytes) == b'\xe9' + bytes(4))
@@ -566,6 +577,21 @@ def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
         # still require a section-wide branch/relocation model.
         if direct_branch(a):
             refs = owner_a.references.get(i, ())
+            # The introduction enters the banner's ADD ESP,4, which
+            # jumps again to the selection routine's six pops and RET.
+            # Follow precisely this second edge. Both instruction strings,
+            # the destination boundaries and the final suffix must agree.
+            if (symbol == 'draw_animated_intro_' and name_a == 'draw_status_banner_'
+                    and not refs and i == index_a + 1 and len(suffix_a) == 2
+                    and bytes(suffix_a[0].bytes) == b'\x83\xc4\x04'
+                    and a.bytes[0] == 0xe9 and direct_branch(b)
+                    and ordinary_tables and marked_tables):
+                from bind_menus import check_shared_returns
+                for blob in (ordinary, marked):
+                    check_shared_returns(object_metadata(blob)[0][1]['data'])
+                return branch_target_pair(ordinary, marked, name_a, owner_a, owner_b,
+                                          a.operands[0].imm, b.operands[0].imm,
+                                          ordinary_tables, marked_tables)
             if a.group(CS_GRP_JUMP) and not ordinary_tables and not marked_tables:
                 return identical_jump_group(ordinary, marked)
             if not flat_external_call(a, refs, ordinary, marked):

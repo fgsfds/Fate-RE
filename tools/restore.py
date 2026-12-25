@@ -340,6 +340,7 @@ def verify_objects(reference, build, names):
         if not selected:
             raise ValueError(f'{name}: no exact CODE registration; use full validation for DATA-only '
                              'objects, or supply --symbol, --raw-offset and --size for a research probe')
+        leaves = []
         if name in CODE_TABLES:
             verify_code_table(name, blob, exe, pointers)
         elif name == 'fpudisp':
@@ -354,15 +355,22 @@ def verify_objects(reference, build, names):
             if code != expected:
                 raise ValueError(code_mismatch(name, code, expected, base))
             verify_leaf_relocations(code, data_refs | code_refs, pointers, base, code_bindings=code_refs)
+            # As in build_object_images, an object may also supply routines
+            # outside its contiguous switch group. Check those leaves too.
+            start = base + 0x25600
+            leaves = [(symbol, row) for symbol, row in selected
+                      if not (start <= row['raw_offset']
+                              and row['raw_offset'] + row['bytes'] <= start + size)]
         else:
-            for symbol, row in selected:
-                offset, size = row['raw_offset'], row['bytes']
-                code_refs = {}
-                code, refs = bind(blob, symbol, offset-0x25600, code_refs)
-                expected = exe[offset:offset+size]
-                if code != expected:
-                    raise ValueError(code_mismatch(symbol, code, expected, offset-0x25600))
-                verify_leaf_relocations(code, refs, pointers, offset-0x25600, code_bindings=code_refs)
+            leaves = selected
+        for symbol, row in leaves:
+            offset, size = row['raw_offset'], row['bytes']
+            code_refs = {}
+            code, refs = bind(blob, symbol, offset-0x25600, code_refs)
+            expected = exe[offset:offset+size]
+            if code != expected:
+                raise ValueError(code_mismatch(symbol, code, expected, offset-0x25600))
+            verify_leaf_relocations(code, refs, pointers, offset-0x25600, code_bindings=code_refs)
         rows.extend(dict(symbol=symbol, **row) for symbol, row in selected)
     return rows
 

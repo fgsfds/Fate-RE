@@ -126,7 +126,7 @@ check_board_5_script {exe} {build}/board5.obj | board5
 check_board_7_script {exe} {build}/board7.obj | board7
 check_level_script_dispatch {exe} {build}/brdsp.obj | brdsp
 check_sprite_path_initializers {exe} {build} | path01 path02 path03 path04 path05 path06 path07 path08 path09 path10 path11 path12 path13 path14 path15 path16 path17 path18 path19 path20 path21 path22 path23 path24 path25
-check_sprite_route_dispatch {exe} {build}/routedsp.obj | routedsp
+check_sprite_route_dispatch {exe} {build}/routesec.obj | routesec
 check_route_sectors {exe} {build}/routesec.obj {build}/routedsp.obj | routesec routedsp
 check_nextpage {exe} {build} | pgshow pgreturn pgcheck pgindex nppairs nprb nptail nptfrm pbyteval planpack planpair planstep plnmask pqflags pqoffset
 check_sector_panning {exe} {build} | sectpan panset panguard panidx
@@ -151,7 +151,7 @@ check_rotatesprite {exe} {build}/rotspr.obj | rotspr
 check_rotation {exe} {build} | rotpair rotbasis rotdisp rotentry rotfin rotfour rotgedge rotgtail rotscan rotspr rotsweep rotvert
 check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
 check_column_text {exe} {build} | walltext wallcols scrntxt palookmk loadmap savemap egatext
-check_menu_text {exe} {build}/menutext.obj | menutext
+check_menu_text {exe} {build}/menuunit.obj | menuunit
 check_menu_marker {exe} {build}/menuunit.obj | menuunit
 check_menu_frame {exe} {build}/menuunit.obj | menuunit
 check_draw_ega_text {exe} {build}/egatext.obj | egatext

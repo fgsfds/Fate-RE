@@ -10,12 +10,6 @@ extern void presentation_reset(void);
 extern void read_save_slot_preview(int);
 #pragma aux read_save_slot_preview modify exact [eax];
 
-/* The original epilogue is shared with the preceding menu routines. */
-extern void release_menu_loop_frame(void);
-#pragma aux release_menu_loop_frame = "add esp,8" modify exact [];
-extern int menu_loop_return(int);
-#pragma aux menu_loop_return "small_text_return_" parm [eax] aborts modify exact [];
-
 /* Keep the input key live in EAX through the selection comparison.
  * Promote the preview flag before the comparison on both Watcom versions.
  * These register bindings do not emit instructions. */
@@ -84,6 +78,5 @@ int run_menu_loop(unsigned *selection, int count, short background, const char *
     } else {
         result = 1;
     }
-    release_menu_loop_frame();
-    return menu_loop_return(result);
+    return result;
 }

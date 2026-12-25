@@ -23,6 +23,15 @@ network/uninstallbicomhandlers uninstbc
 fate/network_shutdown netstop
 network/ipxctx ipxctx
 network/serialin serialin
+fate/trim_and_uppercase trimtext
+fate/show_intro showintr
+fate/draw_intro_screen drawintr
+fate/draw_animated_intro animint
+fate/menu_glyphs menugly
+fate/draw_status_banner statusbn
+fate/game_menus gamemenu
+fate/menu_redraw menudraw
+fate/draw_menu_text menutext
 fate/draw_small_tile_text drawsml
 fate/palette_fade_tables fadetab
 fate/palette_adjust paladj

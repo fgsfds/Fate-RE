@@ -8,18 +8,11 @@ extern unsigned status_strlen(const unsigned char *);
 extern void rotatesprite(long, long, long, short, short, signed char, unsigned char,
                          unsigned char, long, long, long, long);
 #pragma aux rotatesprite modify exact [eax ebx ecx edx];
-/* This entry shares its four-byte stack cleanup with the animated intro. */
-extern void release_banner_frame(void);
-#pragma aux release_banner_frame = "add esp, 4" modify exact [];
-extern void restore_saved_registers(void);
-#pragma aux restore_saved_registers aborts modify exact [];
-
 /* Preserve the byte masks from the Watcom character classification table. */
 extern unsigned char keep_alpha_mask(unsigned char);
 #pragma aux keep_alpha_mask = parm [cl] value [cl] modify exact [];
 extern unsigned char keep_digit_mask(unsigned char);
 #pragma aux keep_digit_mask = parm [bl] value [bl] modify exact [];
-
 
 extern void retain_alpha(unsigned);
 #pragma aux retain_alpha = parm [ecx] modify exact [];
@@ -53,7 +46,4 @@ void draw_status_banner(void)
             x += status_character_width;
         }
     }
-
-    release_banner_frame();
-    restore_saved_registers();
 }

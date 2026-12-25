@@ -5,8 +5,6 @@ extern void loadtile(int);
 #pragma aux loadtile modify exact [eax];
 extern void loadtile_tail(int);
 #pragma aux loadtile_tail "loadtile_" aborts modify exact [eax];
-extern void menu_return(void);
-#pragma aux menu_return aborts modify exact [];
 
 void cache_menu_tiles(void)
 {
@@ -25,6 +23,6 @@ void cache_menu_tiles(void)
 
     /* The cached path uses the menu's shared RET instruction. */
     if (waloff[0x821])
-        menu_return();
+        return;
     loadtile_tail(0x821);
 }

@@ -171,7 +171,9 @@ front.exe : front.lib ksqrt.obj getangle.obj mouse.obj vgapal.obj &
 # Preserve the cross-function epilogues and switch table alignment.
 menus : menus.exe .SYMBOLIC
 
-menuunit.obj : menuunit.c menuanim.c mkrdraw.c menusel.c ctile.c mnuframe.c &
+menuunit.obj : menuunit.c trimtext.c gamemenu.c menugly.c statusbn.c &
+               mnreturn.c menutext.c drawsml.c menudraw.c drawintr.c &
+               animint.c showintr.c menusect.h menuanim.c mkrdraw.c menusel.c ctile.c mnuframe.c &
                menuloop.c setmenu.c savename.c svprev.c savmenu.c cfmact.c &
                mainmenu.c menurec.h menucall.h saverow.h dosio.h
     $(CC) menuunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
