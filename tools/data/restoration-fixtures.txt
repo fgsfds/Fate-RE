@@ -148,6 +148,7 @@ check_run_recorded_session {exe} {build}/playrec.obj | playrec
 check_rotatesprite {exe} {build}/rotspr.obj | rotspr
 check_rotation {exe} {build} | rotpair rotbasis rotdisp rotentry rotfin rotfour rotgedge rotgtail rotscan rotspr rotsweep rotvert
 check_draw_screen_text {exe} {build}/scrntxt.obj | scrntxt
+check_column_text {exe} {build} | walltext wallcols scrntxt palookmk
 check_menu_text {exe} {build}/menutext.obj | menutext
 check_menu_marker {exe} {build}/menuunit.obj | menuunit
 check_menu_frame {exe} {build}/menuunit.obj | menuunit

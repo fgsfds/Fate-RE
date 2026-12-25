@@ -189,9 +189,7 @@ OBJECT_NAMES['wallfront_geometry_'] = 'walfrnt'
 OBJECT_NAMES['wallfront_'] = 'walfrnt'
 OBJECT_NAMES['cansee_'] = 'vizporta'
 OBJECT_NAMES['draw_ega_text_'] = 'egatext'
-OBJECT_NAMES['draw_screen_text_'] = 'scrntxt'
 OBJECT_NAMES['rotatesprite_'] = 'rotspr'
-OBJECT_NAMES['makepalookup_'] = 'palookmk'
 OBJECT_NAMES['getclosestcol_'] = 'palinit'
 OBJECT_NAMES['initialize_color_lookup_'] = 'palinit'
 OBJECT_NAMES['setxmode_'] = 'setxmode'
@@ -6044,10 +6042,14 @@ OBJECT_NAMES['planar_step_up_tail_'] = 'gfxplane'
 
 import video_unit as _video
 COMPILER_GROUP_PUBLIC_LAYOUTS['walfrnt'] = (('wallfront_', 0), ('wallfront_geometry_', 5))
+GROUPS[_video.COLUMN_UNIT] = (_video.COLUMN_SIZE, _video.COLUMN_PUBLICS)
+OBJECT_NAMES['draw_screen_text_'] = 'scrntxt'
+OBJECT_NAMES['makepalookup_'] = 'palookmk'
 GROUPS[_video.UNIT] = (_video.SIZE, _video.PUBLICS)
-for _name, _split in _video.SPLIT.items():
+for _name, _split in (_video.SPLIT | _video.COLUMN_SPLIT).items():
     OBJECT_NAMES[_split] = OBJECT_NAMES.pop(_name)
 OBJECT_NAMES.update(dict.fromkeys(_video.PUBLICS, _video.UNIT))
+OBJECT_NAMES.update(dict.fromkeys(_video.COLUMN_PUBLICS[2:], _video.COLUMN_UNIT))
 
 # Complete read-only segments. These preserve the same public order under
 # both compilers and can be checked without any routine or address binding.

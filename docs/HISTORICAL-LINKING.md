@@ -598,7 +598,9 @@ C returns. The separate controls preserve their explicit external exits.
 Compiling `clippoly` ahead of `fillpolygon` adds one more jump into
 `ceilspritescan` at offset 214. This recovers the five-byte tail without
 the explicit shared-return declaration used by the placement build.
-The verifier follows all 42 jumps between groups in both layouts.
+The verifier follows all 43 jumps between groups in both layouts.
+The two text routines occupy 1,209 consecutive bytes from `0x55e2c`.
+Both return through `wallscan`+3076, as does `makepalookup`.
 Page display jumps to `transmaskvline` at offset 406. The six-entry
 switch table precedes `nextpage`. Its six absolute entries and the
 dispatch field address the render unit's CODE segment.
@@ -612,7 +614,7 @@ register allocation if that prototype reaches the tint loop. In the
 same unit, declaring the clock volatile from its first use in `drawrooms`
 preserves both clock comparisons in `nextpage`.
 
-This C group adds 58,569 bytes and 3,408 demo LE sites. Deduct
+This C group adds 59,088 bytes and 3,421 demo LE sites. Deduct
 `engine_malloc`, `engine_free`, `clipinsideboxline` and `completemirror`
 from the renderer and count only the three new archive members.
 Separate objects add the rotation queue, drawing loop, four-corner

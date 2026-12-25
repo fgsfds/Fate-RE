@@ -24,14 +24,14 @@ def fields(parsed, start, size):
                segments[1]['data'][f.offset:f.offset+4])
 
 
-def check_controls(build, parsed, jumps):
+def check_controls(build, parsed, jumps, controls):
     segments, publics, *_ = parsed
     split = {}
     shared = 0
     for _, start, name in publics:
         size = LEAVES[name][1]
         code = segments[1]['data'][start:start+size]
-        obj = OBJECT_NAMES[unit.SPLIT[name]]
+        obj = controls[name]
         if obj not in split:
             split[obj] = parsed_leaf_object((build / (obj + '.obj')).read_bytes())
         prior = split[obj]
@@ -58,10 +58,10 @@ def check_controls(build, parsed, jumps):
         if (same != list(fields(parsed, start, size)) or len(old) != size or
                 any(a != b and pc not in skip for pc, (a, b) in enumerate(zip(old, code)))):
             raise ValueError('Changed video instructions or operands in ' + name)
-    assert len(split) == 11 and shared == 13
+    return len(split), shared
 
 
-def place(blob, parsed, base):
+def place_group(blob, parsed, base, size, absolute, relative):
     # At a contiguous placement the original compiler-local branches must
     # work without a single changed bit. Only OMF operands may differ.
     segments, publics, _, _, fixes = parsed
@@ -78,9 +78,14 @@ def place(blob, parsed, base):
         result.extend(code)
     original = segments[1]['data']
     allowed = {i for f in fixes for i in range(f.offset, f.offset+f.width)}
-    assert len(result) == len(original) == unit.SIZE
+    assert len(result) == len(original) == size
     assert all(a == b or i in allowed for i, (a, b) in enumerate(zip(result, original)))
-    assert len(allowed) == 4 * (680+113) and sum(f.relative for f in fixes) == 113
+    assert len(allowed) == 4 * (absolute+relative) and sum(f.relative for f in fixes) == relative
+    return bytes(result), targets
+
+
+def place(blob, parsed, base):
+    result, targets = place_group(blob, parsed, base, unit.SIZE, 680, 113)
     entry = targets['wallfront_']
     restore = targets['ceilspritescan_'] + wall.RESTORE - FUNCTION_ADDRESSES['ceilspritescan_']
     body = bytes(result[entry-base:entry-base+wall.SIZE])
@@ -95,7 +100,8 @@ def check(build):
     segments, publics, names, groups, fixes = parsed
     code = segments[1]['data']
     jumps = unit.checked_returns(code, publics, parsed_record_digest(names, groups, fixes), unit.layout(LEAVES))
-    check_controls(build, parsed, jumps)
+    controls = {name: OBJECT_NAMES[unit.SPLIT[name]] for name in unit.PUBLICS}
+    assert check_controls(build, parsed, jumps, controls) == (11, 13)
     for base in (0x220000, 0x330000):
         place(blob, parsed, base)
 

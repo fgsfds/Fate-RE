@@ -3842,13 +3842,17 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
     expected_context = LEAF_CONTEXT_BYTES.get(public_name)
     if expected_context is not None and bytes(code) != expected_context:
         raise ValueError('Compiler private context bytes differ')
-    # A single pinned group replaces the isolated video contexts in the
-    # image. The original controls retain their own CODE and OMF checks.
+    # Pinned groups replace isolated video contexts in the image.
+    # The original controls retain their own CODE and OMF checks.
     video = None
     if public_name in _video.PUBLICS and len(publics) > 3:
         video = _video.checked_returns(segments[seg]['data'], publics,
                                        parsed_record_digest(externals, flat_groups, fixups),
                                        _video.layout(LEAVES))
+    elif public_name in _video.COLUMN_PUBLICS and len(publics) > 2:
+        video = _video.column_returns(
+            segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
+            _video.layout(LEAVES, _video.COLUMN_PUBLICS, _video.COLUMN_SIZE))
     expected_digest = LEAF_CONTEXT_SHA256.get(public_name) if video is None else None
     if expected_digest is not None and hashlib.sha256(code).hexdigest() != expected_digest:
         raise ValueError('Compiler private context digest differs')
@@ -24484,7 +24488,7 @@ for _raw, _public in PLANAR_CONSTANTS:
 
 # The split objects remain comparison controls. They supply no image bytes.
 import video_unit as _video
-for _name, _split in _video.SPLIT.items():
+for _name, _split in (_video.SPLIT | _video.COLUMN_SPLIT).items():
     if _name == 'wallfront_geometry_':
         _raw, _length = 0x6a918, 527
     else:

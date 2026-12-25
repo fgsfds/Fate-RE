@@ -504,6 +504,7 @@ if ($Target -eq 'render') {
         'src/engine/wall_push.c' = 'pushmove.c'
         'src/engine/rotatepoint.c' = 'rotpoint.c'
         'src/engine/setbrightness.c' = 'setbrigh.c'
+        'src/engine/draw_screen_text.c' = 'text256.c'
         'src/engine/print_text_16.c' = 'text16.c'
         'src/engine/completemirror.c' = 'cmpmir.c'
         'src/engine/fillpolygon.c' = 'fillpoly.c'

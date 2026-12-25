@@ -32,6 +32,30 @@ class CompilerGroups(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'lengths'):
             unit.layout(dict(LEAVES, wallfront_=(0x6a913, 5)))
 
+    def test_column_callers_keep_the_split_controls_and_wall_pair(self):
+        import video_unit as unit
+        from verify_c_leaf import CONTROL_LEAVES
+        self.assertEqual(GROUPS[unit.COLUMN_UNIT], (7200, unit.COLUMN_PUBLICS))
+        layout = unit.layout(LEAVES, unit.COLUMN_PUBLICS, unit.COLUMN_SIZE)
+        self.assertEqual([start for _, start, _ in layout], [0, 3082, 6219, 6738])
+        for name in unit.COLUMN_PUBLICS[:2]:
+            self.assertEqual(OBJECT_NAMES[name], 'wallcols')
+        for name, obj in (('draw_screen_text_', 'scrntxt'), ('makepalookup_', 'palookmk')):
+            self.assertEqual(OBJECT_NAMES[name], unit.COLUMN_UNIT)
+            isolated = unit.COLUMN_SPLIT[name]
+            self.assertEqual(OBJECT_NAMES[isolated], obj)
+            self.assertEqual(CONTROL_LEAVES[isolated], LEAVES[name])
+        symbols = ((1, 0, 'wallscan_'), (1, 6, 'maskwallscan_'),
+                   (1, 8, 'draw_screen_text_'), (1, 13, 'makepalookup_'))
+        code = bytes.fromhex('5d5f5ec20800 ebf8 e9f3ffffff e9eeffffff')
+        self.assertEqual(unit.decode_returns(code, symbols, columns=True),
+                         {name: {0: ('wallscan_', 0)} for name in unit.COLUMN_SPLIT})
+        for site in (0, 4, 9, 14):
+            broken = bytearray(code)
+            broken[site] ^= 1
+            with self.assertRaises(ValueError):
+                unit.decode_returns(bytes(broken), symbols, columns=True)
+
     def test_video_shared_branches_decode_only_complete_restore_entries(self):
         from video_unit import decode_returns
         # Three entry points, with the last two sharing a suffix.

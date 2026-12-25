@@ -38,12 +38,12 @@ def address(name):
 
 
 def exercise(memory, body, *, shades, remap, slot=17, loaded=1, build=1,
-             tint=(0, 0, 0), allocation='preallocated'):
+             tint=(0, 0, 0), allocation='preallocated', entry=ENTRY):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
     cpu.mem_map(SCRATCH, SCRATCH_SIZE)
-    cpu.mem_write(ENTRY, body)
+    cpu.mem_write(entry, body)
     assert len(remap) == 256 and 1 <= slot <= 255
     assert -32768 <= shades <= 32767
     storage_shades = max(1, shades) if 0 <= shades <= 256 else 1
@@ -121,7 +121,7 @@ def exercise(memory, body, *, shades, remap, slot=17, loaded=1, build=1,
     cpu.hook_add(UC_HOOK_CODE, nearest, begin=lookup, end=lookup)
     cpu.hook_add(UC_HOOK_CODE, malloc, begin=MALLOC, end=MALLOC)
     cpu.hook_add(UC_HOOK_CODE, cache, begin=CACHE, end=CACHE)
-    cpu.emu_start(ENTRY, STOP, count=1_500_000)
+    cpu.emu_start(entry, STOP, count=1_500_000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP, 'did not return'
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 12, 'shared RET 8 cleanup'
     assert cpu.mem_read(STACK + 4, len(stack_tail)) == stack_tail, 'incoming stack arguments'

@@ -52,6 +52,7 @@
 #include "pushmove.c"
 #include "rotpoint.c"
 #include "text16.c"
+#include "text256.c"
 #undef FP_OFF
 #include "palookmk.c"
 #include "palinit.c"

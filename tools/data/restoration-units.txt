@@ -332,6 +332,7 @@ engine/setview setview
 engine/cansee vizporta
 engine/wall_push pushmove
 engine/draw_screen_text scrntxt
+engine/column_text walltext
 engine/draw_ega_text egatext
 engine/rotatesprite rotspr
 engine/rotated_sprite rotpair

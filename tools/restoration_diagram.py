@@ -22,7 +22,7 @@ LINKED = (
     ('Board path initializers', 13259, 839),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
     ('Cache, networking and DPMI', 11881 + 10, 709),
-    ('VESA, room and sprite renderer', 59341 - 10 - 225 - 1192 + 236 + 184 + 235, 3455 - 56 + 2 + 5 + 2),
+    ('VESA, room and sprite renderer', 59860 - 10 - 225 - 1192 + 236 + 184 + 235, 3468 - 56 + 2 + 5 + 2),
     ('Rotated sprites and overhead map', 8116 + 639 + 5380, 293 + 30 + 289),
     ('TASM rasterizer', 5055, 367),
     ('Startup and gameplay', 4497, 274),

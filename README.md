@@ -16,11 +16,11 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-**Known assembly remaining 8.617%** of 414,639 CODE bytes.
+**Known assembly remaining 8.610%** of 414,639 CODE bytes.
 This includes 20,444 standalone bytes (4.931%, including tables and alignment)
-and 15,284 inline bytes (3.686%).
+and 15,255 inline bytes (3.679%).
 
-C generated **373,590 instruction bytes (90.100%)**.
+C generated **373,619 instruction bytes (90.107%)**.
 Compiler tables and alignment account for 5,321 more bytes.
 All CODE bytes are now accounted for.
 
@@ -36,13 +36,13 @@ GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 214,678 distinct CODE bytes (51.775%).
-WLINK placed 214,678 of those bytes (51.775% of demo CODE)
+WMAKE built 215,197 distinct CODE bytes (51.900%).
+WLINK placed 215,197 of those bytes (51.900% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **12,981 of 22,549 unique LE relocation
-sites in demo CODE (57.568%)**. This measures the
+The linked ranges contain **12,994 of 22,549 unique LE relocation
+sites in demo CODE (57.626%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -59,7 +59,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Board path initializers | WLINK | 13,259 | 839 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Cache, networking and DPMI | WLINK | 11,891 | 709 |
-| VESA, room and sprite renderer | WLINK | 58,569 | 3,408 |
+| VESA, room and sprite renderer | WLINK | 59,088 | 3,421 |
 | Rotated sprites and overhead map | WLINK | 14,135 | 612 |
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |

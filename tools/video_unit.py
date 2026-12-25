@@ -14,22 +14,31 @@ PUBLICS = (
     'allocatepermanenttile_', 'load_art_files_', 'readpixel16_', 'screencapture_',
     'drawmaskwall_', 'fillpolygon_',
 )
+# Two more procedures use the final six bytes of wallscan, which
+# remains adjacent to maskwallscan in both the unit and the image.
+COLUMN_UNIT = 'walltext'
+COLUMN_SIZE = 7200
+COLUMN_PUBLICS = ('wallscan_', 'maskwallscan_', 'draw_screen_text_', 'makepalookup_')
+COLUMN_CODE = '8aec4fc524aec7859bb177c0c933d4d98f320931e07c9dcd565904c52717641a'
+COLUMN_RECORDS = '894b6cedefc3f4de27a03f55b34c9e4ff2bddda7ca6735708d749d2141e881f8'
+
 # Compare all split procedures independently, including the private VBE
 # restore and the two separate parts of the old wall order function.
 SPLIT = {name: 'split_' + name for name in PUBLICS + ('wallfront_geometry_',)}
+COLUMN_SPLIT = {name: 'split_' + name for name in COLUMN_PUBLICS[2:]}
 
 
-def layout(leaves):
+def layout(leaves, publics=PUBLICS, size=SIZE):
     offset, result = 0, []
-    for name in PUBLICS:
+    for name in publics:
         result.append((1, offset, name))
         offset += leaves[name][1]
-    if offset != SIZE:
+    if offset != size:
         raise ValueError('Video public lengths differ')
     return tuple(result)
 
 
-def decode_returns(code, publics):
+def decode_returns(code, publics, *, columns=False):
     """Find cross-public edges in the emitted code. Never infer a new destination."""
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
     from capstone.x86 import X86_OP_IMM
@@ -40,6 +49,8 @@ def decode_returns(code, publics):
         ('transmaskvline_', bytes.fromhex('5d5f5e5a595bc3')): 9,
         ('transmaskvline_', bytes.fromhex('5f5e5a595bc3')): 2,
     }
+    if columns:
+        restores = {('wallscan_', bytes.fromhex('5d5f5ec20800')): 2}
     ends = [p[1] for p in publics[1:]] + [len(code)]
     targets = {}
     for (_, start, name), end in zip(publics, ends):
@@ -58,6 +69,10 @@ def decode_returns(code, publics):
                 continue
             target = ins.operands[0].imm
             if start <= target < end:
+                continue
+            if columns and name == 'maskwallscan_' and 0 <= target < start:
+                # The pair is placed as a block. Its local short and near
+                # jumps are checked unchanged against the two-scan control.
                 continue
             if target not in targets:
                 raise ValueError('Unexpected video return destination in ' + name)
@@ -82,3 +97,11 @@ def checked_returns(code, publics, records, expected):
             publics != expected or records != RECORDS):
         raise ValueError('Video CODE, public layout or symbolic OMF records differ')
     return decode_returns(code, publics)
+
+
+@lru_cache(maxsize=4)
+def column_returns(code, publics, records, leaves_layout):
+    if (len(code) != COLUMN_SIZE or sha256(code).hexdigest() != COLUMN_CODE or
+            publics != leaves_layout or records != COLUMN_RECORDS):
+        raise ValueError('Column CODE, public layout or symbolic OMF records differ')
+    return decode_returns(code, publics, columns=True)

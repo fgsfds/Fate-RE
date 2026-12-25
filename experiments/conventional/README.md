@@ -801,18 +801,19 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 38 groups in demo order.
-WCC386 generates 53 public functions and 54 jumps between them. Of these,
-42 cross group boundaries. The mode initializer and the polygon clipper
+[The translation unit](render.c) combines 39 groups in demo order.
+WCC386 generates 54 public functions and 55 jumps between them. Of these,
+43 cross group boundaries. The mode initializer and the polygon clipper
 jump to the six-byte return in `ceilspritescan`. The page selector and presenter
-share the column restore, entering one byte apart.
+share the column restore, entering one byte apart. Both text routines
+and the palette builder use `wallscan`+3076.
 
-The [verifier](check_render.py) compares 59,341 CODE bytes and all
-3,455 absolute and 306 relative OMF records in order. It reads the split
+The [verifier](check_render.py) compares 59,860 CODE bytes and all
+3,468 absolute and 306 relative OMF records in order. It reads the split
 controls in one `omf-layouts` batch, checks each public position, compares
 every literal run and follows the jumps in both layouts. Eight absolute
 operands address CODE. They include the cleanup callback, the six page
-switch entries and the indexed dispatch operand. The other 3,447 point
+switch entries and the indexed dispatch operand. The other 3,460 point
 into DATA. The verifier checks the table at its local object offset,
 its linked address and the original `0x4b47e`.
 
@@ -860,12 +861,12 @@ The verifier resolves its 32 local branch displacements, compares the other
 WMAKE and WLINK never read that object.
 
 Both links produced 165,913 bytes with SHA-256
-`cf1d5fe24477c424ef958faf945a11706f2dbb08eabd88da28eef2cd5af82f4a`.
+`cacf40a605b4f256f9206da24973ecc799d9136bfc827eaf226a1080906c1be0`.
 All 23 loose objects matched. Only the five WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 27 LE pages have 5,240 records at 5,238 distinct sites. One reference
-to `_window_bottom` in the renderer and one to `_globalposx` in the map
-each span two pages.
+The 27 LE pages have 5,254 records at 5,251 distinct sites. Three
+fields cross pages. Wall projection refers to `_sector`+12, the map
+refers to `_globaly1` and the rasterizer refers to its own CODE+688.
 
 ## Linked presentation, sound and settings
 

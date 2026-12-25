@@ -265,6 +265,26 @@ The compiler generates the frame, both loops, masks and address arithmetic.
 The standalone unit releases 44 local bytes explicitly before the transfer
 to `wallscan_`. The original object shares that epilogue at `wallscan_`+3076.
 
+### 256-color text
+
+[Screen text](../src/engine/draw_screen_text.c) follows `printext256` from
+`ENGINE.C` lines 8513–8570, before the April 27, 1996 change. The early
+planar path selects the write plane on the sequencer. The linear path
+uses `frameplace`, also known as `draw_page_address` in the game. The
+low byte of the font selector controls the width and mask index. The
+background test uses the sign bit of the short color argument.
+
+The 519-byte entry at CODE+0x128d4 in the pinned `ENGINE.OBJ` has
+SHA-256 `e6547726e8f97519ecdf7bb92bde0be4d74e5a9cc1177e45c6a90d79a3e3e4fa`.
+Both Watcom versions emit identical code for the [wall and text
+unit](../src/engine/column_text.c). The 7,200 bytes match the four
+historical publics after accounting for 395 absolute and 48 relative
+operands and the two local jumps. At offsets 514 in `printext256` and
+457 in `makepalookup` the jumps target `wallscan`+3076. The separate
+controls use external destinations. The [verifier](../tools/video_unit.py)
+decodes the local branches and checks the six-byte restore before the
+exact linker places the callers at their original addresses.
+
 ### Slope heights
 
 The [single-plane and combined queries](../src/engine/slope_height.c)
@@ -582,7 +602,7 @@ Two branches in the separate object now refer to the shared exit at
 `0x4918a`. The verifier checks both before accepting the linked bytes
 and 112 LE pointers. In the [combined renderer](../experiments/conventional/render.c)
 WCC386 branches directly to `wallscan` offset 3076. Both drawing exits
-and the EGA text routine use the same register pops and `ret 8`.
+and both text routines use the same register pops and `ret 8`.
 
 ### Wall projection
 

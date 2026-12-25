@@ -3,6 +3,21 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Bitmap text and palette returns
+
+The [256-color text renderer](../src/engine/draw_screen_text.c) draws each
+glyph with two nested C loops. Only the three VGA port writes remain inline.
+The [combined unit](../src/engine/column_text.c) lets Watcom release the text
+and palette frames and use the same `ret 8` in `wallscan`. This replaces
+26 inline bytes in the text renderer and three in the palette builder.
+The existing wall pair stays adjacent and supplies all 6,219 bytes once.
+
+The [fixture](../tools/check_column_text.py) compares all four functions
+against the three separate objects and executes the grouped callers at
+two addresses. Twelve text cases cover all 159 instructions and check
+the port sequence, pixel writes and guards. Forty-five palette cases
+check allocation, tinting and remapping at each address.
+
 ### Shared video returns
 
 The [video unit](../src/engine/video_unit.c) supplies 12,541 bytes across
@@ -1549,12 +1564,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,590 | 90.100% |
+| Compiler-generated instructions | 373,619 | 90.107% |
 | Compiler tables and alignment | 5,321 | 1.283% |
-| Inline assembly in C objects | 15,284 | 3.686% |
+| Inline assembly in C objects | 15,255 | 3.679% |
 | Standalone assembly, tables and alignment | 20,444 | 4.931% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,728 | 8.617% |
+| **Known assembly including inline assembly** | 35,699 | 8.610% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

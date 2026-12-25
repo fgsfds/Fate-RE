@@ -8,7 +8,7 @@ import argparse
 from pathlib import Path
 from struct import pack
 
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_INSN, UC_HOOK_MEM_WRITE
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (
     UC_X86_INS_OUT, UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EIP,
@@ -27,7 +27,7 @@ TEXT, LINEAR, PLANAR = 0x3a0010, 0x3c2010, 0x3b1010
 BUFFER_SIZE = 8192
 DATA = {
     name: DS + DATA_OFFSETS['_' + name]
-    for name in ('chainstat', 'chainplace', 'draw_page_address', 'ylookup', 'textfont',
+    for name in ('chainstat', 'chainplace', 'frameplace', 'ylookup', 'textfont',
                  'smalltextfont', 'pow2char', 'pow2long')
 }
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
@@ -86,17 +86,18 @@ def model(planar, small, text, x, y, stride, foreground, background):
     return ports, writes
 
 
-def check_case(code, tail, planar, small, text, x, y, stride, foreground, background):
+def check_case(code, tail, planar, small, text, x, y, stride, foreground, background,
+               *, entry=ENTRY, restore=TAIL, coverage=None):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
-    machine.mem_write(ENTRY, code)
-    machine.mem_write(TAIL, tail)
+    machine.mem_write(entry, code)
+    machine.mem_write(restore, tail)
     machine.mem_write(TEXT - 4, b'left' + text + b'\0edge')
     machine.mem_write(DATA['textfont'], FONTS[0])
     machine.mem_write(DATA['smalltextfont'], FONTS[1])
     machine.mem_write(DATA['chainstat'], bytes([planar]))
     machine.mem_write(DATA['chainplace'], pack('<I', PLANAR))
-    machine.mem_write(DATA['draw_page_address'], pack('<I', LINEAR))
+    machine.mem_write(DATA['frameplace'], pack('<I', LINEAR))
     machine.mem_write(DATA['ylookup'], pack('<32i', *(row * stride for row in range(32))))
     machine.mem_write(DATA['pow2char'], MASKS)
     machine.mem_write(DATA['pow2long'], pack('<8I', *MASKS))
@@ -121,7 +122,12 @@ def check_case(code, tail, planar, small, text, x, y, stride, foreground, backgr
         machine.reg_write(reg, value & 0xffffffff)
     machine.reg_write(UC_X86_REG_ESP, STACK)
     machine.mem_write(STACK, pack('<IIi', STOP, TEXT, small))
-    machine.emu_start(ENTRY, STOP, count=24000)
+    if coverage is not None:
+        def record(_machine, address, size, _data):
+            coverage.add((address-entry, size))
+
+        machine.hook_add(UC_HOOK_CODE, record, begin=entry, end=entry+len(code)-1)
+    machine.emu_start(entry, STOP, count=24000)
 
     expected_ports, expected_writes = model(planar, small, text, x, y, stride, foreground, background)
     assert ports == expected_ports

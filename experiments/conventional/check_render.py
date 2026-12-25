@@ -57,6 +57,7 @@ PARTS = {
     'pushmove': (0x53edd, 999, 20, ('pushmove_',)),
     'rotpoint': (0x5437c, 146, 2, ('rotatepoint_',)),
     'wat100a/ega100': (0x55e2c, 690, 3, ('draw_ega_text_',)),
+    'scrntxt': (0x560de, 519, 13, ('draw_screen_text_',)),
     'palookmk': (0x593b4, 462, 14, ('makepalookup_',)),
     'palinit': (0x59582, 968, 42, ('initialize_color_lookup_', 'getclosestcol_')),
     'stereo': (0x5994a, 676, 5, ('stereoinit_', 'set_vga_vertical_timing_', 'stereoblit_')),
@@ -65,10 +66,10 @@ PARTS = {
     'fillpoly': (0x5bfb7, 2026, 79, ('fillpolygon_',)),
     'cmpmir': (0x5d91e, 1192, 56, ('completemirror_',)),
 }
-RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 59341, 3455, 306, 54, 42,
-               '329e8ddbd03a077925c5e54b67ca2fccdc73765937ad564373834ca99fc056bf',
-               '0723b58337481a1ebb63a4f423f99dfe843626768442f373a12cb12ac5f1dcd8')
-IMAGE = 'cf1d5fe24477c424ef958faf945a11706f2dbb08eabd88da28eef2cd5af82f4a'
+RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 59860, 3468, 306, 55, 43,
+               'f88e26a6789b88bee7d3f5ecaf84ab3361213fb42df1a5125e0bc253f57e22f9',
+               '804b1ea6864daaef6f582aa8f7f17ea3a2157e58fac33b39bc1804a9b88acf52')
+IMAGE = 'cacf40a605b4f256f9206da24973ecc799d9136bfc827eaf226a1080906c1be0'
 RUNTIME = tuple("""
 open printf cstrt386 exit read close lseek min filelen set386 segread intx386 int386
 fmemcpy strncpy strncmp div nmalloc nfree strcpy write isatt seterrno dosret umaskval iomode iob
@@ -235,8 +236,8 @@ def check_renderer(rekit, obj, original, controls, linked):
             'Renderer CODE or ordered FIXUPP records changed')
     jumps, exits = split_exits(layout, RENDER)
     tails = layout['shared_return_candidates']
-    require(tails['decoded_publics'] == 53 and not tails['incomplete_publics']
-            and len(tails['jumps']) == 43, 'Incomplete shared-return scan')
+    require(tails['decoded_publics'] == 54 and not tails['incomplete_publics']
+            and len(tails['jumps']) == 44, 'Incomplete shared-return scan')
     targets = {j['next_site'] - 4: demo_address(j['target']) for j in jumps
                if j['immediate_width'] == 4 and j['next_site'] - 4 in exits}
     require(targets.keys() == exits.keys(), 'Missing inter-object jump')
@@ -295,15 +296,15 @@ def verify(stage, rekit, reference, controls):
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == IMAGE and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (10832, 2, 27, 5240, 5238, 2), 'Unexpected native LE')
+             le['cross_page_sites']) == (10832, 2, 27, 5254, 5251, 3), 'Unexpected native LE')
     original = reference.read_bytes()
     require(sha256(original).hexdigest() == DEMO and image.read_bytes()[:10832] == original[:10832],
             'Unexpected reference or DOS prefix')
     trial = Archive('render', LIBRARY, RUNTIME, {'rndhost.obj': (32, 0x10010), 'returns.obj': (14, 0x10030)},
-                    (23, 132, 480), experimental=('render', 'grouscan', 'raster'),
+                    (23, 133, 480), experimental=('render', 'grouscan', 'raster'),
                     control_paths={'align': 'slopes.obj', 'rot100': 'wat100a/rot100.obj',
                                    'clipfour': 'clippoly.obj', 'map100': 'wat100a/map100.obj'},
-                    direct={**SERVICES, 'render': (RENDER.size, 53, RENDER.absolute, RENDER.relative, None),
+                    direct={**SERVICES, 'render': (RENDER.size, 54, RENDER.absolute, RENDER.relative, None),
                             **GEOMETRY, **DRAWING, **RASTER}, aliases=aliases(stage))
     scopes = batch_scopes(rekit, stage / 'render.lib', LIBRARY, controls, direct=trial.direct,
                           experimental=trial.experimental, control_paths=trial.control_paths)
@@ -335,7 +336,8 @@ def verify(stage, rekit, reference, controls):
     require(callback['offset'] == cursor - 0x10000, 'Cleanup callback misses the VESA entry')
     crossing = [(name, f['site'], f['target'].get('external')) for name, fields in bound.items()
                 for f in fields if not f['relative'] and (positions[name] + f['site']) % 4096 > 4092]
-    require(crossing == [('render', 58458, '_window_bottom'), ('map100', 2330, '_globalposx')],
+    require(crossing == [('wallproj', 1276, '_sector'), ('map100', 1811, '_globaly1'),
+                         ('raster', 527, None)],
             'Wrong cross-page fields')
     # The final mirror function now runs directly into the six geometry objects.
     mirror = positions['render'] + RENDER.size - PARTS['cmpmir'][1]
