@@ -14,3 +14,4 @@ extern void allocache(void *, long, void *);
 /* The two map functions share the same RET 8 as text and palette setup. */
 #include "loadmap.c"
 #include "savemap.c"
+#include "egatext.c"

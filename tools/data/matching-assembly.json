@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1036,
-  "unique_code_bytes": 20444,
+  "unique_code_bytes": 20442,
   "le_pointers": 431,
   "non_routine_code_spans": [
     {
@@ -651,18 +651,6 @@
       "binary_offset": 40,
       "le_pointers": 0,
       "kind": "alignment between raster routines"
-    },
-    {
-      "symbol": "page_present_alignment",
-      "source": "src/engine/page_present_alignment.asm",
-      "binary": "page_present_alignment.bin",
-      "sha256": "12c0cfa778b88a4292b39b4764612a6e7bf9ef8b3e1ba92526f50155f9716cf6",
-      "bytes": 2,
-      "raw_offset": "0x70a7c",
-      "loaded_address": "0x4b47c",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "alignment before dispatch table"
     },
     {
       "symbol": "retrace_alignment",

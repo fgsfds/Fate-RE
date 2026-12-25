@@ -1,19 +1,13 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman.
  * See BUILDLIC.TXT for license terms. */
-#pragma pack(push, 1)
-typedef struct {
-    long x, y, z;
-    char attributes[12];
-    short sectnum;
-    char rest[18];
-} Sprite;
-#pragma pack(pop)
+#include "bsprite.h"
 
-extern Sprite sprite[];
 extern void updatesector(long x, long y, short *sector);
 #pragma aux updatesector modify exact [eax];
 extern int changespritesect(short slot, short sector);
+#ifndef FATE_RENDER_UNIT
 #pragma aux changespritesect modify exact [eax edx];
+#endif
 
 int setsprite(short slot, long x, long y, long z)
 {

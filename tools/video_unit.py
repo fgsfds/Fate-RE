@@ -14,14 +14,14 @@ PUBLICS = (
     'allocatepermanenttile_', 'load_art_files_', 'readpixel16_', 'screencapture_',
     'drawmaskwall_', 'fillpolygon_', 'rebuild_view_angle_table_',
 )
-# Four more procedures use the final six bytes of wallscan, which
+# Five more procedures use the final six bytes of wallscan, which
 # remains adjacent to maskwallscan in both the unit and the image.
 COLUMN_UNIT = 'walltext'
-COLUMN_SIZE = 7979
+COLUMN_SIZE = 8669
 COLUMN_PUBLICS = ('wallscan_', 'maskwallscan_', 'draw_screen_text_', 'makepalookup_',
-                  'load_build_map_', 'save_build_map_')
-COLUMN_CODE = 'b5f3906444b1f5a0a801f3c524941c9316a66b3580a6323fa638b58d31a96b94'
-COLUMN_RECORDS = 'd6cf3374bb7f2faec74780dcf6289170554fb1fff6368169fb22941b54ce7154'
+                  'load_build_map_', 'save_build_map_', 'draw_ega_text_')
+COLUMN_CODE = 'aeda6d43cf17f6dcc56a19bbd3c507b35beaf1908f1d45ac0aac2529644fe869'
+COLUMN_RECORDS = '9de80bc0ad1b8862767511f75ecdafe18135c7c68318b660eeb26e6afa6f0eee'
 
 MOVE_UNIT = 'movegeo'
 MOVE_SIZE = 10309
@@ -44,7 +44,7 @@ RESTORES = {
         ('transmaskvline_', bytes.fromhex('5d5f5e5a595bc3')): 9,
         ('transmaskvline_', bytes.fromhex('5f5e5a595bc3')): 3,
     },
-    COLUMN_UNIT: {('wallscan_', bytes.fromhex('5d5f5ec20800')): 4},
+    COLUMN_UNIT: {('wallscan_', bytes.fromhex('5d5f5ec20800')): 5},
     MOVE_UNIT: {
         ('copytilepiece_', bytes.fromhex('5d5f5ec21000')): 2,
         ('clipmove_', bytes.fromhex('5d5f5ec21800')): 3,

@@ -1,0 +1,408 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "d1bd617cf37226049cf603ad132d7715ba92e966d4821f1138d740a245f23272",
+  "source_headers": {
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bsprite.h": "9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813",
+    "src/engine/draw_screen_text.c": "0cb7316b30da1d2493cc717dd4169038651c01997b2c98cef0fe728839e4ffd0",
+    "src/engine/makepalookup.c": "687255fd616a6ea5ed848ca2bb3cfb55d24fcc2ca969b3dc256713199ea6bb72",
+    "src/engine/print_text_16.c": "e902faf24e9ea37c36ec878703cabd3d5e1b6f6dfa98e38578c455da20a80980",
+    "src/engine/wall_columns.c": "8004b5440021ece03af0b6ee3a922b3c713e8638d833c90cba631226473cdcf6",
+    "src/fate/load_build_map.c": "3304616a0583e85c18bbd1ed03f74e82543a3fcb0f937a7e8dd0fd58cdffee24",
+    "src/fate/save_build_map.c": "6cd3cae80f381e020ce21061da85062f2b403f83e1964d0d948e57c3cb8de3f3"
+  },
+  "objects": {
+    "walltext.obj": {
+      "object_sha256": "0e3c15221d5c9c4b53a4405105c79deb4b04f92b0663c99b32570de927b14ef2",
+      "marker_object_sha256": "06f0833c2c60dd121f901f0be556e90ffef3099e309d14db1058023c00fa9315"
+    }
+  },
+  "baseline_inventory_sha256": "efe82d2c467d43af1260275d87df0df206b4ae9992e5a2fb1f3fe1e461e83a5b",
+  "inventory_sha256": "5cf2b593b8144d9eff79cdc672ed9316cb3a8243143fcfc4d874a5f3022ecc6a",
+  "previous_inline_transferred": 65,
+  "restored_historical_bytes": 47,
+  "net_compiler_bytes": 18,
+  "transfers": [
+    {
+      "symbol": "draw_ega_text_",
+      "object": "walltext.obj",
+      "raw_offset": 504876,
+      "bytes": 690,
+      "compiler_bytes": 641,
+      "inline_bytes": 49,
+      "inline_offsets": [
+        [
+          24,
+          25
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          224,
+          225
+        ],
+        [
+          237,
+          238
+        ],
+        [
+          240,
+          242
+        ],
+        [
+          245,
+          247
+        ],
+        [
+          280,
+          281
+        ],
+        [
+          296,
+          297
+        ],
+        [
+          299,
+          301
+        ],
+        [
+          309,
+          311
+        ],
+        [
+          366,
+          369
+        ],
+        [
+          372,
+          374
+        ],
+        [
+          411,
+          414
+        ],
+        [
+          417,
+          419
+        ],
+        [
+          439,
+          442
+        ],
+        [
+          445,
+          447
+        ],
+        [
+          537,
+          540
+        ],
+        [
+          548,
+          550
+        ],
+        [
+          593,
+          596
+        ],
+        [
+          604,
+          606
+        ],
+        [
+          614,
+          617
+        ],
+        [
+          621,
+          623
+        ],
+        [
+          669,
+          670
+        ],
+        [
+          675,
+          676
+        ],
+        [
+          681,
+          682
+        ]
+      ],
+      "compiler_public": "draw_ega_text_",
+      "compiler_public_bytes": 690,
+      "compiler_slice": [
+        0,
+        690
+      ],
+      "previous_inline_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          100,
+          102
+        ],
+        [
+          201,
+          203
+        ],
+        [
+          247,
+          252
+        ],
+        [
+          256,
+          263
+        ],
+        [
+          305,
+          309
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          347,
+          350
+        ],
+        [
+          407,
+          409
+        ],
+        [
+          435,
+          437
+        ],
+        [
+          453,
+          457
+        ],
+        [
+          492,
+          495
+        ],
+        [
+          520,
+          522
+        ],
+        [
+          554,
+          556
+        ],
+        [
+          589,
+          591
+        ],
+        [
+          610,
+          612
+        ],
+        [
+          675,
+          676
+        ],
+        [
+          682,
+          685
+        ]
+      ],
+      "transferred_ranges": [
+        [
+          0,
+          19
+        ],
+        [
+          100,
+          102
+        ],
+        [
+          201,
+          203
+        ],
+        [
+          247,
+          252
+        ],
+        [
+          256,
+          263
+        ],
+        [
+          305,
+          309
+        ],
+        [
+          311,
+          312
+        ],
+        [
+          347,
+          350
+        ],
+        [
+          407,
+          409
+        ],
+        [
+          435,
+          437
+        ],
+        [
+          453,
+          457
+        ],
+        [
+          492,
+          495
+        ],
+        [
+          520,
+          522
+        ],
+        [
+          554,
+          556
+        ],
+        [
+          589,
+          591
+        ],
+        [
+          610,
+          612
+        ],
+        [
+          682,
+          685
+        ]
+      ],
+      "restored_inline_ranges": [
+        [
+          24,
+          25
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          224,
+          225
+        ],
+        [
+          237,
+          238
+        ],
+        [
+          240,
+          242
+        ],
+        [
+          245,
+          247
+        ],
+        [
+          280,
+          281
+        ],
+        [
+          296,
+          297
+        ],
+        [
+          299,
+          301
+        ],
+        [
+          309,
+          311
+        ],
+        [
+          366,
+          369
+        ],
+        [
+          372,
+          374
+        ],
+        [
+          411,
+          414
+        ],
+        [
+          417,
+          419
+        ],
+        [
+          439,
+          442
+        ],
+        [
+          445,
+          447
+        ],
+        [
+          537,
+          540
+        ],
+        [
+          548,
+          550
+        ],
+        [
+          593,
+          596
+        ],
+        [
+          604,
+          606
+        ],
+        [
+          614,
+          617
+        ],
+        [
+          621,
+          623
+        ],
+        [
+          669,
+          670
+        ],
+        [
+          681,
+          682
+        ]
+      ],
+      "historical_function": "printext16",
+      "consolidates": {
+        "source": "src/engine/draw_ega_text.c",
+        "symbol": "draw_ega_text_",
+        "object": "egatext.obj",
+        "source_sha256": "396b584971bc883b3a55744568013e5954d42b98434f3b66dbbffcbd5067ee99"
+      }
+    }
+  ]
+}

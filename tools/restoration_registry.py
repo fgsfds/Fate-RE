@@ -108,8 +108,10 @@ def switch_groups():
         # Function ends are defined by the binder, not duplicated here.
         parts[-1] = (parts[-1][0], module.SIZE, *parts[-1][2:])
         rows[name + '.obj'] = (module.bind, module.BASE, module.SIZE, parts, counts)
-    from menu_renderer import BASE, alignment
-    rows['mnreturn.obj'] = (alignment, BASE - 2, 2, [(0, 2, None, 'compiler alignment', 0)], (0, 0, 0))
+    for name, module_name in (('mnreturn', 'menu_renderer'), ('pgreturn', 'page_presentation')):
+        module = import_module(module_name)
+        rows[name + '.obj'] = (module.alignment, module.BASE - 2, 2,
+                               [(0, 2, None, 'compiler alignment', 0)], (0, 0, 0))
     return rows
 
 def section_binders():

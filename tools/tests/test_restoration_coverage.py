@@ -35,6 +35,24 @@ class CoverageRendering(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Consolidated'):
             check([], row)
 
+    def test_consolidation_accounts_for_each_inline_site(self):
+        inline = dict(inline_bytes=5, inline_offsets=[[0, 3], [9, 11]])
+        public = dict(symbol='text_', raw_offset=200, offset=0, bytes=15, **inline)
+        prior = dict(target_sha256=TARGET_SHA256, object='old.obj', source_sha256='abc',
+                     bytes=15, publics=[public], **inline)
+        row = dict(symbol='text_', raw_offset=200, bytes=15, inline_bytes=2,
+                   inline_offsets=[[9, 11]], transferred_ranges=[[0, 3]],
+                   consolidates=dict(source='old.c', object='old.obj', source_sha256='abc', symbol='text_'))
+        check = restoration_coverage.check_consolidated_public
+        check([prior], row)
+        for change in (dict(inline_offsets=[[8, 10]]), dict(inline_offsets=[[14, 16]]),
+                       dict(transferred_ranges=[[0, 2]]), dict(transferred_ranges=[[0, 3], [9, 10]]),
+                       dict(transferred_ranges=[[0, 2], [1, 3]])):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'Consolidated'):
+                check([prior], {**row, **change})
+        with self.assertRaisesRegex(ValueError, 'Consolidated'):
+            check([dict(prior, inline_offsets=[[1, 4], [9, 11]])], row)
+
     def test_complete_audit_has_no_uncertainty_bound(self):
         complete = attribution_text(386046, 28593, 18503, 0)
         self.assertIn('accounts for every CODE byte', complete)
@@ -69,8 +87,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
         self.assertIn('7,000 B', labels)
-        self.assertIn('13,223 / 22,549', labels)
-        self.assertIn('58.641%', labels)
+        self.assertIn('13,357 / 22,549', labels)
+        self.assertIn('59.235%', labels)
         self.assertNotIn('Unclassified', labels)
         with self.assertRaises(ValueError):
             progress_svg(audit, [('Oversized', 28001)])
@@ -182,6 +200,7 @@ class CoverageRendering(unittest.TestCase):
         geometry = 1192 + 170 + 425 + 3752
         renderer = 49719 + (0x44220 - 0x43a1d) + 32 - 225 - 1192 - 336 - 999 + 3463
         renderer += 281 + 1679 + 519 + 462 + 490 + 478 + 123 + 403 + 150
+        renderer += 401 + 378 + 211 + 238 + 144 + 98 + 213 + 337 + 442 + 160 + 123
         drawing = 8116 + 639 + 5380
         startup = 0x111a1 - 0x10010  # ksqrt follows these objects and is already in the baseline.
         frontend = 0x36ac2 - 0x344e4 - (200 + 129) - (191 + 1605)
@@ -193,19 +212,19 @@ class CoverageRendering(unittest.TestCase):
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('53.234%).\nWLINK placed', details)
-        self.assertIn('53.234% of demo CODE', details)
+        self.assertIn('53.896%).\nWLINK placed', details)
+        self.assertIn('53.896% of demo CODE', details)
         self.assertIn('| Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 18,543 | 324 |', details)
         self.assertIn('| Board path initializers | WLINK | 13,259 | 839 |', details)
         self.assertIn('| Wall and slope geometry | WLINK | 5,539 | 242 |', details)
-        self.assertIn('13,223 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (58.641%)', details)
+        self.assertIn('13,357 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (59.235%)', details)
         self.assertIn('| Cache, networking and DPMI | WLINK | 11,891 | 709 |', details)
         self.assertIn('| Menus and save slots | WLINK | 4,745 | 300 |', details)
         self.assertIn('| Presentation, sound and settings | WLINK | 7,569 | 261 |', details)
         self.assertIn('| Startup and gameplay | WLINK | 4,497 | 274 |', details)
-        self.assertIn('| VESA, room and sprite renderer | WLINK | 57,098 | 3,384 |', details)
+        self.assertIn('| VESA, room and sprite renderer | WLINK | 59,843 | 3,518 |', details)
         self.assertIn('| Rotated sprites and overhead map | WLINK | 14,135 | 612 |', details)
         self.assertIn('| TASM rasterizer | WLINK | 5,055 | 367 |', details)
         self.assertNotIn('| Color lookup | WLIB |', details)

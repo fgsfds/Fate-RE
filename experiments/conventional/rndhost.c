@@ -7,7 +7,13 @@
 sectortype sector[1024];
 walltype wall[8192];
 spritetype sprite[4096], tsprite[1024], tempsprite;
-short numsectors, numwalls, globalcursectnum, headspritesect[1024], nextspritesect[4096];
+short numsectors, numwalls, globalcursectnum;
+/* Index 1024 heads the unused list in each of the two sprite chains. */
+short headspritesect[1025], headspritestat[1025];
+short prevspritesect[4096], nextspritesect[4096];
+short prevspritestat[4096], nextspritestat[4096];
+long map_version;
+char tablesloaded, tables_filename[11];
 short clipsectnum, clipsectorlist[1024], scan_sector_stack[1024], scan_sector_depth;
 short bunchfirst[2048], bunchlast[2048], thewall[2048], scan_sector[2048], p2[2048];
 short numhits, numscans, numbunches, maskwall[2048], maskwallcnt, smostcnt;

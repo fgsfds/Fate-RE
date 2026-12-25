@@ -7,7 +7,12 @@ All DATA references, calls and CODE pointers come from the compiled objects.
 BASE, SIZE = 0x4b47e, 24
 ENTRY, LENGTH = BASE + SIZE, 1655
 OWNER = 'pgshow'
+PRECEDING = {'pgreturn': (('transmaskvline_', 0), ('transmaskvline2_', 413),
+                          ('shutdown_video_engine_', 1542))}
+TABLE_OFFSETS = {'pgreturn': 1780}
 PUBLICS = {
+    'pgreturn': ('nextpage_return_', 1655,
+                 '76dfae30a8984fe1d9aa0eff0456665fff84016af53d04cfb4674b90bb6d36dc'),
     'pgshow': ('nextpage_', 1655,
                 '68c0cf46033e87fb69bf95d9f4c7908839fc1018bded629a87881e6838038c27'),
     'pgcheck': ('nextpage_guard_', 1655,
@@ -16,11 +21,13 @@ PUBLICS = {
                 '7135dddbc7af7d806d72ed15dc91d745639afc433a34b256655042ed5a7805f2'),
 }
 PREFIXES = {
+    'nextpage_return_': '28a285f7beec725297acb3c0389e9dbad1061647c82bb4b0f37e2d1731bba8ea',
     'nextpage_': '64ea1906702a6074913eeeab21b2f30764cea51bc1139e302eaea9952d1c6d88',
     'nextpage_guard_': '8cbb6306066f12609949ad406cc4e799e511e892ca55ecd170b8c35ff41d2a29',
     'nextpage_index_': '08d5b3cfa4d21595dc7da9a61c4ad034c923bb94c6f4fdd0ba3d5ac1e53c0fbf',
 }
 RECORDS = {
+    'nextpage_return_': '3e38afc158bd58e2ca9b25c635cd65bdfe39ad6d16637d1a04da3d881fbf82fa',
     'nextpage_': 'b817dfde3586f5eeb1d1acb810ee575420dc6af89f67531cbd5ef52e40f3f4bf',
     'nextpage_guard_': 'f182c79f914d95a637346ee4ac0a7e28b10183c2751351ee476c0c46f07991f3',
     'nextpage_index_': '84f24d4d3d9f0d664cc171c80079f3277f3aeaab6601bec7f5e3fc5a6328c832',
@@ -47,9 +54,21 @@ DISPLAY = (
 )
 
 
+def alignment(blob):
+    from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, parsed_leaf_object
+    bind_leaf_details(blob, PUBLICS['pgreturn'][0], DATA_OFFSETS, address=ENTRY,
+                      functions=FUNCTION_ADDRESSES, code_bindings={})
+    segments, _, _, _, records = parsed_leaf_object(blob)
+    stop = TABLE_OFFSETS['pgreturn']
+    if any(r.segment == 1 and r.offset < stop and r.offset + r.width > stop - 2 for r in records):
+        raise ValueError('Relocation overlaps page switch alignment')
+    return segments[1]['data'][stop-2:stop], {}, {}, {}
+
+
 def placements():
     for lo, hi in DISPLAY:
-        yield f'page_display_{lo:03x}_', OWNER, lo, lo, hi-lo
+        owner = 'pgreturn' if hi == LENGTH else OWNER
+        yield f'page_display_{lo:03x}_', owner, lo, lo, hi-lo
     # The guard must run before zero-extension overwrites the flags. The
     # precomputed CRTC value must follow the copy out of AL. Keep the original
     # branch displacement and select complete instructions at each join.

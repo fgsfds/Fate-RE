@@ -150,6 +150,17 @@ def check_controls(rekit, obj, directory, fields, exits, trial, check_exit=None,
                     and code[pos:pos+4] != body[site:site+4], f'{unit} return at {pos:#x}')
             cursor = pos + 4
         require(code[cursor:] == body[base + cursor:base + len(code)], f'{unit} literal bytes')
+        # A split control may already share a local return. Check both
+        # destinations without introducing an external relocation.
+        for pos, (symbol, delta, tail) in scope.get('local_returns', {}).items():
+            site = base + pos
+            target = publics[symbol] + delta
+            require(site in extra and exits[site][1:] == (symbol, delta)
+                    and body[site-1] == 0xe9 and body[target:target+len(tail)] == tail
+                    and site + 4 + int.from_bytes(body[site:site+4], 'little', signed=True) == target
+                    and all(f['site']+f['width'] <= pos-1 or f['site'] >= pos+4 for f in scope['fields']),
+                    f'{unit} shared local restore')
+            remaining.remove(site)
         for field in scope['fields']:
             site = base + field['site']
             require(0 <= field['site'] <= len(code) - field['width']

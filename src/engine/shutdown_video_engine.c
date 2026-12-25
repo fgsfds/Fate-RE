@@ -2,9 +2,11 @@
 
 extern unsigned char video_backend;
 extern long shutdown_art_handle;
-extern void *translucency_table, *art_tile_cache, *software_framebuffer;
+extern unsigned char *translucency_table;
+extern long art_tile_cache;
+extern void *software_framebuffer;
 extern void *horizon_reciprocals, *horizon_aspect;
-extern void *palookup[];
+extern char *palookup[];
 
 extern void kfree(void *buffer);
 #pragma aux kfree parm [eax] modify exact [eax];
@@ -12,8 +14,10 @@ extern void shutdown_video_backend(void);
 #pragma aux shutdown_video_backend modify exact [eax];
 extern void shutdown_close_art(long handle);
 #pragma aux shutdown_close_art parm [eax] modify exact [eax];
+#ifndef FATE_ENGINE_UNIT
 extern void finish_video_shutdown(void);
 #pragma aux finish_video_shutdown aborts modify exact [];
+#endif
 
 extern unsigned outp(unsigned, unsigned);
 #pragma intrinsic(outp)
@@ -42,7 +46,7 @@ void shutdown_video_engine(void)
         translucency_table = 0;
     }
     if (art_tile_cache) {
-        kfree(art_tile_cache);
+        kfree((void *)art_tile_cache);
         art_tile_cache = 0;
     }
     if (software_framebuffer) {
@@ -64,6 +68,8 @@ void shutdown_video_engine(void)
             palookup[i] = 0;
         }
     }
-    /* Use the shared six-register return in the raster code. */
+#ifndef FATE_ENGINE_UNIT
+    /* The grouped build shares this return with transmaskvline. */
     finish_video_shutdown();
+#endif
 }

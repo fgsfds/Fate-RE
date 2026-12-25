@@ -42,22 +42,33 @@ PARTS = {
     'planes': (0x478b5, 3281, 301, ('ceilscan_', 'florscan_')),
     'wallcols': (0x48586, 6219, 368, ('wallscan_', 'maskwallscan_')),
     'transwal': (0x49dd1, 440, 20, ('transmaskwallscan_',)),
+    'loadmap': (0x49f89, 401, 15, ('load_build_map_',)),
+    'savemap': (0x4a11a, 378, 12, ('save_build_map_',)),
+    'loadtabl': (0x4a294, 211, 10, ('loadtables_',)),
     'loadpal': (0x4a367, 281, 21, ('load_palette_tables_',)),
     'hline': (0x4a7f3, 565, 38, ('hline_',)),
     'transcol': (0x4aa28, 1542, 132, ('transmaskvline_', 'transmaskvline2_')),
+    'vidshut': (0x4b390, 238, 14, ('shutdown_video_engine_',)),  # Includes table alignment.
     'wat100a/page100': (0x4b47e, 1679, 106, ('nextpage_',)),
     'loadart': (0x4bb0d, 1321, 80, ('loadtile_', 'allocatepermanenttile_', 'load_art_files_')),
     'clipline': (0x4c1b2, 225, 0, ('clipinsideboxline_',)),
     'scrncap': (0x4c293, 1532, 73, ('readpixel16_', 'screencapture_')),
+    'sqrtinit': (0x4caaa, 144, 1, ('initksqrt_',)),
     'tilecopy': (0x4cb3a, 336, 8, ('copytilepiece_',)),
     'drawproj': (0x4cc8a, 1289, 71, ('drawmasks_',)),
     'maskdraw': (0x4d193, 1335, 106, ('drawmaskwall_',)),
     'wat100a/spr100': (0x4d6ca, 11175, 582, ('drawsprite_',)),
     'ceilspr': (0x50271, 1157, 52, ('ceilspritescan_', 'ceilspritehline_')),
+    'sprpos': (0x506f6, 98, 5, ('setsprite_',)),
+    'initspr': (0x507e3, 213, 14, ('initspritelists_',)),
+    'insert': (0x508b8, 337, 22, ('insertsprite_', 'insertspritesect_', 'insertspritestat_')),
+    'sprlists': (0x50a09, 442, 34, ('deletesprite_', 'deletespritesect_', 'deletespritestat_')),
+    'sprchang': (0x50bc3, 160, 2, ('changespritesect_', 'changespritestat_')),
     'pushmove': (0x53edd, 999, 20, ('pushmove_',)),
     'rotpoint': (0x5437c, 146, 2, ('rotatepoint_',)),
     'wat100a/ega100': (0x55e2c, 690, 3, ('draw_ega_text_',)),
     'scrntxt': (0x560de, 519, 13, ('draw_screen_text_',)),
+    'viewang': (0x56e8f, 123, 5, ('rebuild_view_angle_table_',)),
     'palookmk': (0x593b4, 462, 14, ('makepalookup_',)),
     'palinit': (0x59582, 968, 42, ('initialize_color_lookup_', 'getclosestcol_')),
     'stereo': (0x5994a, 676, 5, ('stereoinit_', 'set_vga_vertical_timing_', 'stereoblit_')),
@@ -66,13 +77,13 @@ PARTS = {
     'fillpoly': (0x5bfb7, 2026, 79, ('fillpolygon_',)),
     'cmpmir': (0x5d91e, 1192, 56, ('completemirror_',)),
 }
-RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 59860, 3468, 306, 55, 43,
-               'f88e26a6789b88bee7d3f5ecaf84ab3361213fb42df1a5125e0bc253f57e22f9',
-               '804b1ea6864daaef6f582aa8f7f17ea3a2157e58fac33b39bc1804a9b88acf52')
-IMAGE = 'cacf40a605b4f256f9206da24973ecc799d9136bfc827eaf226a1080906c1be0'
+RENDER = Trial('render', None, {k: v[3] for k, v in PARTS.items()}, 62605, 3602, 364, 69, 57,
+               'a36796f5e094b4bbaa6ad0503d266a0e8e2d0a731f1d58d9d829db4df5c98a41',
+               '3c105c7f332bc8d91073f7f33c4911f99cb3107857503a225a3ecbdf6d242080')
+IMAGE = '3ee6286dc937ec90df230192d6b883a294b041dee258f77cf3e440460686e2bf'
 RUNTIME = tuple("""
 open printf cstrt386 exit read close lseek min filelen set386 segread intx386 int386
-fmemcpy strncpy strncmp div nmalloc nfree strcpy write isatt seterrno dosret umaskval iomode iob
+fmemcpy strncpy strncmp div nmalloc nfree write strcpy isatt seterrno dosret umaskval iomode iob
 fprtf cmain386 inirt386 seg386 crwd386 _clse __stos intxa386 memalloc grownear nmemneed
 heapmod stack386 stk386 errno stinit fputc ioalloc prtf flush cinit ___argc
 minreal heapen sbrk386 amblksiz xmsg initfile ioexit chktty itoa noefgfmt ltoa
@@ -107,7 +118,7 @@ def aliases(stage):
             require(source != target and source not in pairs and names[source] == names[target],
                     f'Unmatched demo aliases {source}, {target}')
             pairs[source] = target
-    require(len(pairs) == 57 and pairs.get('_open') == 'open_', 'Renderer aliases changed')
+    require(len(pairs) == 66 and pairs.get('_open') == 'open_', 'Renderer aliases changed')
     return pairs
 
 
@@ -202,9 +213,49 @@ def page_control(code, scope, base):
     return bytes(page), dict(scope, fields=fields), 24
 
 
+def deletion_control(code, scope):
+    # Only the deletions come from sprlists. Each exits twice through
+    # the last six bytes of the private insertion helper in that control.
+    split, restore = 332, 171
+    publics = scope['layout']['publics']
+    require(len(code) == 774 and [p['offset'] for p in publics] == [0, 21, 177, 332, 352, 563]
+            and [p['name'] for p in publics[:3]] == list(PARTS['insert'][3])
+            and code[restore:restore+6] == bytes.fromhex('5f5e5a595bc3'), 'Sprite list split')
+    jumps = {}
+    for pos in (383, 558, 594, 769):
+        require(code[pos] == 0xe9 and pos + 5 + unpack_from('<i', code, pos+1)[0] == restore,
+                'Deletion control misses the insertion restore')
+        jumps[pos+1-split] = ('transmaskvline_', 407, code[restore:restore+6])
+    tail = [dict(p, offset=p['offset']-split) for p in publics[3:]]
+    fields = [dict(f, site=f['site']-split) for f in scope['fields'] if f['site'] >= split]
+    require(len(fields) == 36 and all(f['site'] + f['width'] <= split
+                                     for f in scope['fields'] if f['site'] < split), 'Deletion fixups')
+    layout = dict(scope['layout'], publics=tail, size=len(code)-split)
+    return code[split:], dict(scope, layout=layout, fields=fields, local_returns=jumps), 0
+
+
 def renderer_control(unit, controls, base):
     """Place the independent controls in compiler order for post-link checks only."""
     code, scope = controls[unit]
+    if unit == 'sprlists':
+        return deletion_control(code, scope)
+    if unit == 'vidshut':
+        grouped, extra = controls['pgreturn']
+        require(len(code) == 236 and grouped[1542:1774] == code[:-4]
+                and grouped[1778:1780] == bytes.fromhex('8bc0')
+                and extra['layout']['publics'][-1]['offset'] == 1804,
+                'Grouped shutdown or page alignment')
+        return code + grouped[1778:1780], scope, 0
+    if unit == 'savemap':
+        # Watcom spells the cdecl symbol differently when the screen
+        # capture declaration is present. The WLINK alias is checked too.
+        fields = list(scope['fields'])
+        index, = [i for i, f in enumerate(fields) if f['target'].get('external') == 'open_']
+        field = fields[index]
+        require(field['relative'] and FUNCTION_ADDRESSES['open_'] == FUNCTION_ADDRESSES['_open'],
+                'Map save open alias')
+        fields[index] = dict(field, target=dict(field['target'], external='_open'))
+        return code, dict(scope, fields=fields), 0
     if unit == 'wat100a/page100':
         return page_control(code, scope, base)
     if unit != 'stereo':
@@ -236,8 +287,8 @@ def check_renderer(rekit, obj, original, controls, linked):
             'Renderer CODE or ordered FIXUPP records changed')
     jumps, exits = split_exits(layout, RENDER)
     tails = layout['shared_return_candidates']
-    require(tails['decoded_publics'] == 54 and not tails['incomplete_publics']
-            and len(tails['jumps']) == 44, 'Incomplete shared-return scan')
+    require(tails['decoded_publics'] == 70 and not tails['incomplete_publics']
+            and len(tails['jumps']) == 58, 'Incomplete shared-return scan')
     targets = {j['next_site'] - 4: demo_address(j['target']) for j in jumps
                if j['immediate_width'] == 4 and j['next_site'] - 4 in exits}
     require(targets.keys() == exits.keys(), 'Missing inter-object jump')
@@ -246,7 +297,7 @@ def check_renderer(rekit, obj, original, controls, linked):
         require(targets[site] == FUNCTION_ADDRESSES[external], f'Wrong shared exit for {external}')
 
     check_controls(rekit, obj, controls, fields, exits, RENDER, check_exit=verify_return,
-                   companions=('vgavtime',), adjust=renderer_control)
+                   companions=('vgavtime', 'pgreturn'), adjust=renderer_control)
     segments, _ = read_object(obj.read_bytes())
     check_original(original, bytes(segments[1]['data']), linked, targets)
     return dict(code=RENDER.size, absolute=RENDER.absolute, relative=RENDER.relative,
@@ -281,11 +332,15 @@ def check_presentation(scopes, positions, bound, aliases):
             calls[name] += 1
     require(dispatch == PAGE_TARGETS, 'The linked switch disagrees with the page control')
     require(sum(count for name, count in calls.items()
-                if cache <= providers[name] < cache + SERVICES['cacheunt'][0]) == 26,
-            'Expected all cache, tile and palette file calls')
+                if cache <= providers[name] < cache + SERVICES['cacheunt'][0]) == 49,
+            'Expected all cache, ART, map, table and palette calls')
     for name, count in {'agecache_': 1, 'dorotatesprite_': 2, 'stereoblit_': 1,
                         'present_regions_': 1, 'set_vga_vertical_timing_': 1,
-                        'getclosestcol_': 1, 'initialize_color_lookup_': 1}.items():
+                        'getclosestcol_': 1, 'initialize_color_lookup_': 1,
+                        'initksqrt_': 1, 'initspritelists_': 1, 'insertsprite_': 1,
+                        'deletespritesect_': 2, 'deletespritestat_': 2, 'changespritesect_': 1,
+                        'insertspritesect_': 2, 'insertspritestat_': 2,
+                        'engine_free_': 6, 'reset_vesa_state_': 1}.items():
         require(calls[name] == count, f'Missing presentation link to {name}')
 
 
@@ -296,15 +351,15 @@ def verify(stage, rekit, reference, controls):
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == IMAGE and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (10832, 2, 27, 5254, 5251, 3), 'Unexpected native LE')
+             le['cross_page_sites']) == (10832, 2, 27, 5388, 5385, 3), 'Unexpected native LE')
     original = reference.read_bytes()
     require(sha256(original).hexdigest() == DEMO and image.read_bytes()[:10832] == original[:10832],
             'Unexpected reference or DOS prefix')
     trial = Archive('render', LIBRARY, RUNTIME, {'rndhost.obj': (32, 0x10010), 'returns.obj': (14, 0x10030)},
-                    (23, 133, 480), experimental=('render', 'grouscan', 'raster'),
+                    (23, 149, 505), experimental=('render', 'grouscan', 'raster'),
                     control_paths={'align': 'slopes.obj', 'rot100': 'wat100a/rot100.obj',
                                    'clipfour': 'clippoly.obj', 'map100': 'wat100a/map100.obj'},
-                    direct={**SERVICES, 'render': (RENDER.size, 54, RENDER.absolute, RENDER.relative, None),
+                    direct={**SERVICES, 'render': (RENDER.size, 70, RENDER.absolute, RENDER.relative, None),
                             **GEOMETRY, **DRAWING, **RASTER}, aliases=aliases(stage))
     scopes = batch_scopes(rekit, stage / 'render.lib', LIBRARY, controls, direct=trial.direct,
                           experimental=trial.experimental, control_paths=trial.control_paths)
@@ -320,24 +375,24 @@ def verify(stage, rekit, reference, controls):
         require(positions[name] == cursor, f'Wrong service placement for {name}')
         cursor += spec[0]
     require(positions['render'] == cursor, 'Wrong renderer base')
-    # From the two DPMI entries through transmaskwallscan there are no
+    # From the two DPMI entries through palette loading there are no
     # gaps between the original CODE ranges or between linked functions.
     start = SERVICES['dpmirm'][4]
     origin = positions['dpmirm']
     for address, size, _, _ in PARTS.values():
         require(cursor - origin == address - start, 'Nonconsecutive renderer prefix')
         cursor += size
-        if address == PARTS['transwal'][0]:
+        if address == PARTS['loadpal'][0]:
             break
-    require(cursor - origin == 26495, 'DPMI through translucent wall scan')
+    require(cursor - origin == 27766, 'DPMI through palette loading')
     cursor = positions['render']
     callback, = (b for b in bound['render'] if not b['relative'] and b['object'] == 1
                  and b['target'].get('external') == 'free_video_dos_memory_')
     require(callback['offset'] == cursor - 0x10000, 'Cleanup callback misses the VESA entry')
     crossing = [(name, f['site'], f['target'].get('external')) for name, fields in bound.items()
                 for f in fields if not f['relative'] and (positions[name] + f['site']) % 4096 > 4092]
-    require(crossing == [('wallproj', 1276, '_sector'), ('map100', 1811, '_globaly1'),
-                         ('raster', 527, None)],
+    require(crossing == [('render', 29786, '_permtail'), ('render', 42073, '_tilesizy'),
+                         ('grouscan', 2969, '_globalx1')],
             'Wrong cross-page fields')
     # The final mirror function now runs directly into the six geometry objects.
     mirror = positions['render'] + RENDER.size - PARTS['cmpmir'][1]

@@ -1,20 +1,14 @@
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
-// Adapted from pinned historical ENGINE.C; unaccessed fields remain reserved.
+// Adapted from the pinned historical ENGINE.C.
 // Watcom shares the deletion epilogue with the local insertion helpers.
-// Only deletion code is linked from this object. The exact build binds its
-// jumps to the identical register-restore epilogue shared by the game.
-#pragma pack(push, 1)
-typedef struct {
-    char reserved_position[24];
-    short sectnum, statnum;
-    char reserved_tail[16];
-} insert_spritetype;
-#pragma pack(pop)
+// The split build uses the deletions here and a separate insertion control.
+// The conventional renderer uses all six procedures and shares its column return.
+#include "bsprite.h"
+
 #define MAXSECTORS 1024
 #define MAXSTATUS 1024
-extern insert_spritetype sprite[];
 extern short headspritesect[], prevspritesect[], nextspritesect[];
 extern short headspritestat[], prevspritestat[], nextspritestat[];
 int insertspritesect(short), insertspritestat(short);

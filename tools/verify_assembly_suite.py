@@ -713,8 +713,6 @@ NON_ROUTINE_UNITS = [
     ('raster_alignment_7524e', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x7524e, 2, {}),
     ('raster_alignment_752a4', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x752a4, 12, {}),
     ('raster_alignment_75307', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x75307, 9, {}),
-    ('page_present_alignment', 'engine/page_present_alignment.asm', 'page_present_alignment.bin',
-     0x4b47c, 2, {}),
     ('retrace_alignment', 'fate/wait_vertical_retrace.asm', 'wait_vertical_retrace.bin', 0x40b81, 1, {}),
     ('difficulty_dispatch_alignment', 'fate/run_difficulty_menu.asm', 'run_difficulty_menu.bin', 0x3ae6b, 1,
      {}),
@@ -809,7 +807,6 @@ NON_ROUTINE_KINDS['raster_alignment_7522f'] = 'alignment between raster routines
 NON_ROUTINE_KINDS['raster_alignment_7524e'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_752a4'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_75307'] = 'alignment between raster routines'
-NON_ROUTINE_KINDS['page_present_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['interrupt_vector_thunks'] = 'indexed interrupt instruction thunks'
 NON_ROUTINE_KINDS['parse_video_mode_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['prompt_video_mode_alignment'] = 'alignment before dispatch table'

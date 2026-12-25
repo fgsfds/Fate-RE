@@ -6,9 +6,13 @@ enum { MAP_OPEN_FLAGS = 0x261, MAP_WRITE_MODE = 0x80 };
 #define MAX_STATUS 1024
 extern long map_version;
 extern short numsectors, numwalls, headspritestat[], nextspritestat[];
+#ifdef FATE_RENDER_UNIT
+extern int __cdecl open(const char *, int, ...);
+#else
 extern int open(const char *, int, ...);
 #pragma aux open parm caller [] modify exact [eax ebx ecx edx];
-extern int write(int, const void *, unsigned);
+#endif
+extern int write(int, const void *, int);
 #pragma aux write parm [eax] [edx] [ebx] modify exact [eax ebx];
 extern int close(int);
 #pragma aux close parm [eax] modify exact [eax];

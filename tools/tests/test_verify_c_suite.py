@@ -35,24 +35,26 @@ class CompilerGroups(unittest.TestCase):
     def test_column_callers_keep_the_split_controls_and_wall_pair(self):
         import video_unit as unit
         from verify_c_leaf import CONTROL_LEAVES
-        self.assertEqual(GROUPS[unit.COLUMN_UNIT], (7979, unit.COLUMN_PUBLICS))
+        self.assertEqual(GROUPS[unit.COLUMN_UNIT], (8669, unit.COLUMN_PUBLICS))
         layout = unit.layout(LEAVES, unit.COLUMN_PUBLICS, unit.COLUMN_SIZE)
-        self.assertEqual([start for _, start, _ in layout], [0, 3082, 6219, 6738, 7200, 7601])
+        self.assertEqual([start for _, start, _ in layout], [0, 3082, 6219, 6738, 7200, 7601, 7979])
         for name in unit.COLUMN_PUBLICS[:2]:
             self.assertEqual(OBJECT_NAMES[name], 'wallcols')
         for name, obj in (('draw_screen_text_', 'scrntxt'), ('makepalookup_', 'palookmk'),
-                          ('load_build_map_', 'loadmap'), ('save_build_map_', 'savemap')):
+                          ('load_build_map_', 'loadmap'), ('save_build_map_', 'savemap'),
+                          ('draw_ega_text_', 'egatext')):
             self.assertEqual(OBJECT_NAMES[name], unit.COLUMN_UNIT)
             isolated = unit.COLUMN_SPLIT[name]
             self.assertEqual(OBJECT_NAMES[isolated], obj)
             self.assertEqual(CONTROL_LEAVES[isolated], LEAVES[name])
         symbols = ((1, 0, 'wallscan_'), (1, 6, 'maskwallscan_'),
                    (1, 8, 'draw_screen_text_'), (1, 13, 'makepalookup_'),
-                   (1, 18, 'load_build_map_'), (1, 23, 'save_build_map_'))
-        code = bytes.fromhex('5d5f5ec20800 ebf8 e9f3ffffff e9eeffffff e9e9ffffff e9e4ffffff')
+                   (1, 18, 'load_build_map_'), (1, 23, 'save_build_map_'),
+                   (1, 28, 'draw_ega_text_'))
+        code = bytes.fromhex('5d5f5ec20800 ebf8 e9f3ffffff e9eeffffff e9e9ffffff e9e4ffffff e9dfffffff')
         self.assertEqual(unit.decode_returns(code, symbols, unit.COLUMN_UNIT),
                          {name: {0: ('wallscan_', 0)} for name in unit.COLUMN_SPLIT})
-        for site in (0, 4, 9, 14, 19, 24):
+        for site in (0, 4, 9, 14, 19, 24, 29):
             broken = bytearray(code)
             broken[site] ^= 1
             with self.assertRaises(ValueError):

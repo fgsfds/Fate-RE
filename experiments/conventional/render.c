@@ -1,6 +1,6 @@
 /* October engine paths in original relative order. Grouping lets WCC386
  * share the VESA, presentation, wall, column and ceiling return sequences.
- * All includes are staged directly from the engine sources. */
+ * All includes are staged from the restored sources. */
 #define FATE_ENGINE_UNIT
 #define FATE_WALL_UNIT
 #define FATE_RENDER_UNIT
@@ -29,16 +29,21 @@
 #undef umost
 #undef dmost
 #include "transwal.c"
+#include "loadmap.c"
+#include "savemap.c"
+#include "loadtabl.c"
 #include "loadpal.c"
 #include "hline.c"
 #include "transcol.c"
 #undef min
 #undef max
 
+#include "vidshut.c"
 #include "page100.c"
 #include "loadart.c"
 #include "clipline.c"
 #include "scrncap.c"
+#include "sqrtinit.c"
 #include "tilecopy.c"
 #include "drawproj.c"
 #include "maskdraw.c"
@@ -49,11 +54,18 @@
 #undef max
 #include "ceilspr.c"
 
+#include "sprpos.c"
+#include "initspr.c"
+#include "sprlists.c"
+#undef MAXSECTORS
+#undef MAXSTATUS
+#include "sprchang.c"
 #include "pushmove.c"
 #include "rotpoint.c"
 #include "text16.c"
 #include "text256.c"
 #undef FP_OFF
+#include "viewang.c"
 #include "palookmk.c"
 #include "palinit.c"
 #undef min

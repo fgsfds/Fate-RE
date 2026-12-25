@@ -51,10 +51,20 @@ and palette frames and use the same `ret 8` in `wallscan`. This replaces
 26 inline bytes in the text renderer and three in the palette builder.
 The existing wall pair stays adjacent and supplies all 6,219 bytes once.
 
-The [fixture](../tools/check_column_text.py) compares all six functions
-against five separate objects and executes the grouped callers at
+Both builds use the same [16-color text source](../src/engine/print_text_16.c).
+In the grouped 10.5 build Watcom emits 641 of 690 bytes. The remaining
+49 belong to 17 port instructions, eight latch reads and eight writes.
+The [measurement](../tools/data/watcom-column-text-transfer.json)
+records 65 frame, address and loop bytes recovered in C and 47 bytes
+returned to the original hardware helpers. Two port reads were already
+inline. The net gain is 18 compiler bytes. The separate 10.0a object
+still needs three inline bytes for stack cleanup.
+
+The [fixture](../tools/check_column_text.py) compares all seven functions
+against six separate objects and executes the grouped callers at
 two addresses. Twelve text cases cover all 159 instructions and check
-the port sequence, pixel writes and guards. Forty-five palette cases
+the port sequence, pixel writes and guards. Another 44 cases exercise all
+226 planar text instructions and verify the VGA latches. Forty-five palette cases
 check allocation, tinting and remapping at each address. Five load and
 seven save scenarios check the two map functions at both addresses.
 
@@ -586,17 +596,12 @@ The [whole-function tests](../tools/check_fillpolygon.py) exercise all
 raster arguments, accumulated translucent area and the full shared
 return. The five narrower polygon fixtures still run.
 
-The optional [Watcom 10.0a EGA text function](../src/engine/print_text_16.c)
-supplies 638 compiler bytes and 52 inline bytes. There are 17 port
-instructions, eight two-byte latch reads, eight two-byte pixel writes
-and a three-byte frame release. The [bundled C function](../src/engine/draw_ega_text.c)
-now has 623 compiler bytes and 67 inline bytes. Volatile C accesses
-generate the 32 pixel bytes. Port intrinsics recovered 35 more bytes,
-and [eight measured ranges](../tools/data/watcom-ega-loop-transfer.json)
-account for another 37 in the split-row loop, mask setup and addressing.
-Both builds have three DATA references and a single jump to the shared
-return. The [test](../tools/check_draw_ega_text.py) checks both versions
-against the same controller model at two addresses.
+The [16-color text test](../tools/check_draw_ega_text.py) checks both
+independent Watcom objects against the same controller model at two
+addresses. The [grouped check](../tools/check_column_text.py) also runs
+the shared wall return. The [port](../tools/data/watcom-ega-ports-transfer.json)
+and [loop](../tools/data/watcom-ega-loop-transfer.json) measurements of
+the earlier register-based version remain linked to the current audit.
 
 [Keyboard turning](../src/fate/player_turn.c) covers 200 consecutive
 bytes, including all twelve branches and eleven symbolic data references.
@@ -1604,12 +1609,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,654 | 90.115% |
-| Compiler tables and alignment | 5,321 | 1.283% |
-| Inline assembly in C objects | 15,220 | 3.671% |
-| Standalone assembly, tables and alignment | 20,444 | 4.931% |
+| Compiler-generated instructions | 373,675 | 90.121% |
+| Compiler tables and alignment | 5,323 | 1.284% |
+| Inline assembly in C objects | 15,199 | 3.666% |
+| Standalone assembly, tables and alignment | 20,442 | 4.930% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,664 | 8.601% |
+| **Known assembly including inline assembly** | 35,641 | 8.596% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
@@ -1741,20 +1746,22 @@ The `nextpage_` routine now supplies a 54-byte clock-aging slice and a 25-byte f
 
 ### Frame presentation
 
-The [bundled layout](../tools/page_presentation.py) keeps every earlier C
-placement (523 bytes) and uses three complete compilations of
-[nextpage](../src/engine/nextpage.c) for the remaining 1,132 instruction
-bytes. The [marker audit](../tools/data/watcom-nextpage-transfer.json)
-counts 1,013 new compiler bytes and 119 inline bytes. All six cases in the
-24-byte table come from the display object. No standalone assembly remains
-in this function. The linked instruction totals are 1,536 compiler bytes
-and 119 inline bytes.
+The [bundled layout](../tools/page_presentation.py) keeps 523 bytes
+from earlier controls and uses four complete compilations of
+[nextpage](../src/engine/nextpage.c) for the remaining 1,132 bytes.
+The [earlier measurement](../tools/data/watcom-nextpage-transfer.json)
+counted 119 inline bytes. [Port intrinsics](../tools/data/watcom-page-ports-transfer.json)
+recovered 15 of those bytes. Compiling the two column routines, video
+shutdown and page display [together](../src/engine/page_unit.c) returns
+the last three frame bytes to C. The grouped object also emits the two
+alignment bytes before the six-entry switch. The bundled result has
+1,554 compiler instruction bytes and 101 inline bytes. The alignment
+is counted separately from the routine in both profiles.
 
-The optional Watcom 10.0a build replaces all 153 placements with one
-object from the same source. It retains 387 bytes of original hand-written
-helpers, including 268 bytes reproduced by C in the bundled build.
-The other 1,268 instruction bytes and the switch table come from the
-compiler. Both builds match exactly.
+The optional Watcom 10.0a build replaces 152 instruction placements
+and the table with one object from the same source. Its 372 inline
+bytes include 271 reproduced by C in the bundled build. Watcom emits
+the other 1,283 instruction bytes and the switch table. Both builds match exactly.
 
 ### Ray tracing
 

@@ -114,7 +114,15 @@ calls each produce one instruction. These 120 sites cover 212 bytes.
 Searching for one- or two-byte patterns in arbitrary code cannot establish
 this provenance.
 
-There are 880 expansions of 82 helpers covering 10,399 bytes.
+The same audit checks both text modes and the two wall scans as a
+7,428-byte group. The historical and restored sources must reproduce
+every instruction and all 429 OMF fields. The two text jumps must reach
+the same six-byte return in `wallscan`. Only the distance to that
+return varies with layout. This proves 40 more sites covering 56 bytes,
+including the eight VGA latch reads and eight writes in `printext16`.
+Watcom combines two pairs of split-glyph paths.
+
+There are 920 expansions of 84 helpers covering 10,455 bytes.
 
 The `DRAW_SITES` checks compare three things for each disputed group.
 They count calls on the selected revision path and in the restored
@@ -262,8 +270,11 @@ reproduces the original instruction order. Combining them into a
 postincrement lengthens this version by 14 bytes. The old-style port
 and pixel declarations preserve the integer promotions in `PRAGMAS.H`.
 The compiler generates the frame, both loops, masks and address arithmetic.
-The standalone unit releases 44 local bytes explicitly before the transfer
-to `wallscan_`. The original object shares that epilogue at `wallscan_`+3076.
+Watcom 10.5 needs an explicit promotion of `fontsize` to `long`.
+Without it the comparison uses a byte and the aligned loop changes
+registers. The separate controls release 44 local bytes explicitly.
+In the grouped build Watcom emits the release and jumps directly to
+`wallscan_`+3076, as it does in the original object.
 
 ### 256-color text
 
@@ -277,10 +288,11 @@ background test uses the sign bit of the short color argument.
 The 519-byte entry at CODE+0x128d4 in the pinned `ENGINE.OBJ` has
 SHA-256 `e6547726e8f97519ecdf7bb92bde0be4d74e5a9cc1177e45c6a90d79a3e3e4fa`.
 Both Watcom versions emit identical code for the [wall and text
-unit](../src/engine/column_text.c). The 7,979 bytes match six historical publics
-after accounting for 422 absolute and 79 relative operands and local
-branches. The jumps at offsets 514 in `printext256`, 457 in `makepalookup`,
-396 in `loadboard` and 373 in `saveboard` all target `wallscan`+3076. The separate
+unit](../src/engine/column_text.c). The 8,669 bytes match seven historical publics
+after accounting for 425 absolute and 79 relative operands and local
+branches. The jumps at offsets 685 in `printext16`, 514 in `printext256`,
+457 in `makepalookup`, 396 in `loadboard` and 373 in `saveboard` all
+target `wallscan`+3076. The separate
 controls use external destinations. The [verifier](../tools/video_unit.py)
 decodes the local branches and checks the six-byte restore before the
 exact linker places the callers at their original addresses.
@@ -1073,7 +1085,12 @@ external object in scratch as a comparison control.
 
 [Watcom 10.0a now compiles the complete function](../src/engine/nextpage.c)
 and the six-entry table at `0x4b47e`. Watcom 10.5 emits the same table from
-the display pass. The 28 bytes before the indirect jump use three complete
+the display pass. With both translucent column procedures and video
+shutdown before the table, Watcom emits `8b c0` at `0x4b47c` to align it.
+The [grouped build](../src/engine/page_unit.c) also restores the local
+stack release and jump to `transmaskvline`+406. Both the entire relocated
+page routine and the destination bytes must match the separate control.
+The 28 bytes before the indirect jump use three complete
 compilations of the same function, with the guard ahead of the flag-changing
 register clear and the CRTC calculation after the backend byte is copied.
 The historical object calls the reader

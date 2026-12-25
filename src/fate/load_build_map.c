@@ -12,20 +12,25 @@ extern void z_stays_in_ecx(long *);
 #pragma aux z_stays_in_ecx = "" parm [ecx] modify exact [];
 extern int kopen4load(const char *, int);
 #pragma aux kopen4load parm [eax] [edx] modify exact [eax ebx ecx edx];
-extern int kread(int, void *, unsigned);
+extern long kread(int, void *, long);
 #pragma aux kread parm [eax] [edx] [ebx] modify exact [eax ebx];
 extern void kclose(int);
 #pragma aux kclose parm [eax] modify exact [eax];
 extern void initspritelists(void);
+#ifdef FATE_RENDER_UNIT
+/* These two functions are defined later in the same Build unit. */
+extern int insertsprite(short, short);
+#else
 #pragma aux initspritelists modify exact [eax];
 extern int insertsprite(int, int);
 #pragma aux insertsprite parm [eax] [edx] modify exact [eax];
+#endif
 extern void updatesector(long, long, short *);
 #pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax];
 
 /* Build clearbuf preserves EAX, so all three maps share one zero. */
-extern void clearbuf(void *, unsigned, unsigned);
-#pragma aux clearbuf = "rep stosd" parm [edi] [ecx] [eax] modify exact [edi ecx];
+extern void clear_map(void *, unsigned, unsigned);
+#pragma aux clear_map = "rep stosd" parm [edi] [ecx] [eax] modify exact [edi ecx];
 
 #ifndef FATE_WALL_UNIT
 extern void release_load_map(void);
@@ -40,7 +45,9 @@ extern int load_result_in_eax(int);
 extern int size_in_ebx(int);
 #pragma aux size_in_ebx = parm [ebx] value [ebx] modify exact [];
 extern int load_build_map(const char *, long *, long *, long *, short *, short *);
+#ifndef FATE_RENDER_UNIT
 #pragma aux load_build_map parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+#endif
 
 int load_build_map(const char *name, long *x, long *y, long *z, short *angle, short *start_sector)
 {
@@ -71,9 +78,9 @@ int load_build_map(const char *name, long *x, long *y, long *z, short *angle, sh
     }
 
     initspritelists();
-    clearbuf(show_2d_sectors, sizeof show_2d_sectors / sizeof(unsigned long), 0);
-    clearbuf(sprite_visibility, sizeof sprite_visibility / sizeof(unsigned long), 0);
-    clearbuf(show_2d_walls, sizeof show_2d_walls / sizeof(unsigned long), 0);
+    clear_map(show_2d_sectors, sizeof show_2d_sectors / sizeof(unsigned long), 0);
+    clear_map(sprite_visibility, sizeof sprite_visibility / sizeof(unsigned long), 0);
+    clear_map(show_2d_walls, sizeof show_2d_walls / sizeof(unsigned long), 0);
     kread(fd, x, size_in_ebx(sizeof *x));
     kread(fd, y, sizeof *y);
     kread(fd, frame.saved_z, sizeof *z);

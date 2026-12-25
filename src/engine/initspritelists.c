@@ -1,21 +1,18 @@
 // Build Engine & Tools copyright (c) 1993-1997 Ken Silverman. See BUILDLIC.TXT.
-typedef struct {
-    char reserved_position[24];
-    short sectnum, statnum;
-    char reserved_tail[16];
-} Sprite;
+#include "bsprite.h"
 
 #define MAXSECTORS 1024
 #define MAXSTATUS 1024
 #define MAXSPRITES 4096
 
-extern Sprite sprite[];
 extern short headspritesect[], prevspritesect[], nextspritesect[];
 extern short headspritestat[], prevspritestat[], nextspritestat[];
 
+#ifndef FATE_RENDER_UNIT
 /* Restore the saved registers through the existing rasterizer tail. */
 extern void shared_graphics_epilogue(void);
 #pragma aux shared_graphics_epilogue aborts modify exact [];
+#endif
 
 void initspritelists(void)
 {
@@ -43,5 +40,7 @@ void initspritelists(void)
     }
     prevspritestat[0] = -1;
     nextspritestat[MAXSPRITES - 1] = -1;
+#ifndef FATE_RENDER_UNIT
     shared_graphics_epilogue();
+#endif
 }

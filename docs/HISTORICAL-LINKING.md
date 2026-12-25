@@ -585,9 +585,9 @@ the respective providers in each image. Neither stand-in earns coverage.
 The [renderer trial](../experiments/conventional/README.md#linked-room-and-sprite-renderer)
 compiles the room, wall and sprite passes together with their shared
 return sequences. The two DPMI routines, VESA services, presentation,
-state reset, heap wrappers and room code through `transmaskwallscan`
-occupy 26,495 consecutive bytes in both layouts. The demo range
-`0x4380a..0x49f89` (exclusive end) contains 1,757 LE pointer sites. A second run from `completemirror`
+state reset, heap wrappers, room code, map I/O and table and palette
+loading occupy 27,766 consecutive bytes in both layouts. The demo range
+`0x4380a..0x4a480` (exclusive end) contains 1,815 LE pointer sites. A second run from `completemirror`
 through the palette lookup spans 9,703 bytes at `0x5d91e..0x5ff05`.
 The 10.0a compiler now emits the mirror branches without the separate
 geometry trial's temporary exit.
@@ -600,9 +600,13 @@ C returns. The separate controls preserve their explicit external exits.
 Compiling `clippoly` ahead of `fillpolygon` adds one more jump into
 `ceilspritescan` at offset 214. This recovers the five-byte tail without
 the explicit shared-return declaration used by the placement build.
-The verifier follows all 43 jumps between groups in both layouts.
+The verifier follows all 57 jumps between groups in both layouts.
 The two text routines occupy 1,209 consecutive bytes from `0x55e2c`.
-Both return through `wallscan`+3076, as does `makepalookup`.
+Both return through `wallscan`+3076 along with `makepalookup` and the map
+reader and writer. With the list functions in this unit, the reader
+can use their normal register conventions. Forcing the external
+control's clobber list added a save of GS. The view angle loop, square
+root table and five sprite-list operations share `transmaskvline`+407.
 Page display jumps to `transmaskvline` at offset 406. The six-entry
 switch table precedes `nextpage`. Its six absolute entries and the
 dispatch field address the render unit's CODE segment.
@@ -616,9 +620,11 @@ register allocation if that prototype reaches the tint loop. In the
 same unit, declaring the clock volatile from its first use in `drawrooms`
 preserves both clock comparisons in `nextpage`.
 
-This C group adds 59,088 bytes and 3,421 demo LE sites. Deduct
-`engine_malloc`, `engine_free`, `clipinsideboxline` and `completemirror`
-from the renderer and count only the three new archive members.
+This C group adds 59,843 bytes and 3,518 demo LE sites. The other trials
+already cover `engine_malloc`, `engine_free`, `clipinsideboxline`,
+`completemirror`, `copytilepiece`, `pushmove` and the five archive members.
+The [scope check](../experiments/conventional/check_scope.py) counts
+each byte and relocation site once.
 Separate objects add the rotation queue, drawing loop, four-corner
 sprite clipper and overhead map. These contribute 14,135 bytes and 612 sites.
 The map calls the same linked polygon clipper and filler for floors and

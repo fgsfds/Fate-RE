@@ -586,6 +586,149 @@ def mode_x_sites(source, header, engine):
     return table
 
 
+# These one- and two-byte helpers have no useful standalone signature.
+# Validate the whole four-public unit and both returns to wallscan first.
+# The last column gives source calls and distinct emitted instructions.
+COLUMN_TEXT = {
+    'wallscan':     (0x4d7c, 3082, 200, {'koutp': (2, 2)}),
+    'maskwallscan': (0x5986, 3137, 213, {'koutp': (2, 2)}),
+    'printext16':   (0x12622, 690, 3, {'koutp': (17, 15), 'kinp': (2, 2),
+                                      'readpixel': (10, 8), 'drawpixel': (10, 8)}),
+    'printext256':  (0x128d4, 519, 13, {'koutp': (3, 3)}),
+}
+VGA_BYTES = {name: spec[0] for name, spec in PORTS.items()}
+VGA_BYTES.update(readpixel=b'\x8a\x07', drawpixel=b'\x88\x07')
+TEXT_NAMES = {'draw_ega_text': 'printext16', 'draw_screen_text': 'printext256'}
+CLIP_NAMES = {'_room_upper_clip': '_umost', '_room_lower_clip': '_dmost'}
+
+
+def column_signature(parsed, *, historical=False):
+    """Compare every instruction and OMF field, including the local jump targets."""
+    segments, publics, externals, groups, fixups = parsed
+    code = segments[1]['data']
+    entries = sorted((pos, name.removesuffix('_')) for seg, pos, name in publics if seg == 1)
+    entries = [(pos, TEXT_NAMES.get(name, name)) for pos, name in entries]
+    spans = {name: (a, b) for (a, name), (b, _) in zip(entries, entries[1:]+[(len(code), '')])}
+    if (len(spans) != len(entries) or not COLUMN_TEXT.keys() <= spans.keys()
+            or not historical and set(spans) != COLUMN_TEXT.keys()):
+        raise ValueError('Unexpected column text public list')
+    restore = spans['wallscan'][0] + 3076
+    if code[restore:restore+6] != bytes.fromhex('5d5f5ec20800'):
+        raise ValueError('Unexpected wallscan return')
+    expected, result = 0, {}
+    for name, (off, size, count, _) in COLUMN_TEXT.items():
+        start, end = spans[name]
+        if start != (off if historical else expected) or end != start + size:
+            raise ValueError('Unexpected column text layout in ' + name)
+        expected += size
+        body = bytes(code[start:end])
+        if name.startswith('printext'):
+            if body[-5] != 0xe9 or end + int.from_bytes(body[-4:], 'little', signed=True) != restore:
+                raise ValueError('Text jump misses wallscan return')
+            body = body[:-4]  # Distance checked above, different layouts.
+        fields = []
+        for f in fixups:
+            if f.segment != 1 or f.offset >= end or f.offset + f.width <= start:
+                continue
+            if (not start <= f.offset <= start + len(body) - 4 or f.width != 4
+                    or f.location != 9 or f.displacement or f.target[0] != 2
+                    or f.frame[0] != 1 or f.frame[1] not in groups):
+                raise ValueError('Invalid column text fixup')
+            target = externals[f.target[1]]
+            fields.append((f.offset - start, f.relative, CLIP_NAMES.get(target, target)))
+        if len(fields) != count or len({site for site, _, _ in fields}) != count:
+            raise ValueError('Column text reference count differs in ' + name)
+        result[name] = (body, fields)
+    return result
+
+
+def text_probes(source, header):
+    """Use the original helper declarations and make 10.5 promote the font selector."""
+    directory = ROOT / 'src/engine'
+
+    def read(name):
+        return (directory / (name + '.c')).read_text(encoding='ascii') + '\n'
+
+    common = ('#define FATE_ENGINE_UNIT\n#define FATE_WALL_UNIT\n' +
+              read('wall_columns') + '#undef min\n#undef max\n#undef FP_OFF\n')
+    original = ('extern char textfont[], smalltextfont[];\n'
+                'extern void readpixel(), drawpixel();\nextern long kinp();\n')
+    pragmas = header.decode('ascii').replace('\r', '')
+    for name in ('koutp', 'kinp', 'drawpixel', 'readpixel'):
+        start = pragmas.index('#pragma aux ' + name + ' =')
+        pragma = pragmas[start:pragmas.index('\n\n', start)].rstrip('\\') + ';\n'
+        if name == 'koutp':
+            a = common.index('#pragma aux koutp')
+            common = common[:a] + pragma + common[common.index(';', a)+1:]
+        else:
+            original += pragma
+    original += 'void ' + definition(source, 'printext16').replace(
+        'if (fontsize == 1)', 'if ((long)fontsize == 1)') + '\n'
+    original += 'void ' + definition(source, 'printext256') + '\n'
+    return common + original, common + read('print_text_16') + read('draw_screen_text')
+
+
+def add_column_sites(table, source, header, engine):
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+    from verify_c_leaf import parsed_leaf_object
+    signature = column_signature(engine, historical=True)
+    for blob in compile_pair(*text_probes(source, header)):
+        if column_signature(parsed_leaf_object(blob)) != signature:
+            raise ValueError('Original or restored column text differs')
+    decoder = Cs(CS_ARCH_X86, CS_MODE_32)
+    for public, (start, size, _, counts) in COLUMN_TEXT.items():
+        code = engine[0][1]['data'][start:start+size]
+        instructions = list(decoder.disasm(code, start))
+        if sum(i.size for i in instructions) != size:
+            raise ValueError('Incomplete column text disassembly')
+        uses = calls(source, public)
+        for helper, (count, n) in counts.items():
+            opcode = VGA_BYTES[helper]
+            offsets = [hex(i.address) for i in instructions if bytes(i.bytes) == opcode]
+            if uses[helper] != count or len(offsets) != n:
+                raise ValueError('Column text call count differs in ' + public)
+            entry = table.setdefault(helper, dict(bytes=len(opcode), sha256=digest(opcode), sites={}))
+            entry['sites'][public] = offsets
+
+
+def column_inline_sites(name, raw, size):
+    """Return all proven hardware sites relative to a measured text public."""
+    if name not in COLUMN_TEXT:
+        raise ValueError('Missing column text evidence')
+    start, length, _, counts = COLUMN_TEXT[name]
+    ledger = json.loads(LEDGER.read_bytes())
+    if (raw, size) != (RAW + start, length) or ledger['pins'] != PINS:
+        raise ValueError('Column text address or evidence differs')
+    result = set()
+    for helper in counts:
+        row = ledger['helpers'][helper]
+        if vga_sites(helper, row['sites']) != (row['bytes'], row['sha256']):
+            raise ValueError('Invalid column text helper')
+        for offset in row['sites'][name]:
+            lo = int(offset, 0) - start
+            result.update(range(lo, lo + row['bytes']))
+    if len(result) != sum(len(VGA_BYTES[h]) * n for h, (_, n) in counts.items()):
+        raise ValueError('Overlapping column text helpers')
+    return result
+
+
+def vga_sites(name, sites):
+    """Validate the per-public scope in the portable ledger without running DOS."""
+    opcode = VGA_BYTES[name]
+    scopes = {fn: (a, size, counts[name][1]) for fn, (a, size, _, counts) in COLUMN_TEXT.items()
+              if name in counts}
+    if name in PORTS:
+        scopes['setxmode'] = MODE_X, MODE_X_SIZE, PORTS[name][2]
+    if sites.keys() != scopes.keys():
+        raise ValueError('Unexpected VGA helper functions')
+    for public, (start, size, count) in scopes.items():
+        offsets = [int(site, 0) for site in sites[public]]
+        if (len(offsets) != count or offsets != sorted(set(offsets))
+                or any(not start <= site <= start + size - len(opcode) for site in offsets)):
+            raise ValueError('Unexpected VGA instruction range in ' + public)
+    return len(opcode), digest(opcode)
+
+
 # For these revision differences check all three views together. Counts in
 # the later ENGINE.C and the recovered caller precede offsets relative to
 # the original public. Some paths converge on one expansion in the object.
@@ -665,6 +808,7 @@ def generate(directory, obj, rekit=None):
         entry = table.setdefault(name, dict(bytes=len(body), sha256=digest(body), sites={}))
         entry['sites'][symbol] = [hex(off) for off in offsets]
     table.update(mode_x_sites(source, header, engine))
+    add_column_sites(table, source, header, engine)
     check_boundaries(code, publics, table, fixups)
     return dict(pins=PINS, helpers=table)
 
@@ -680,13 +824,8 @@ def ranges(image, evidence, ledger):
     for name, entry in ledger['helpers'].items():
         size = entry['bytes']
         expected = SHORT.get(name)
-        if name in PORTS:
-            opcode, _, count = PORTS[name]
-            expected = (len(opcode), digest(opcode))
-            if (set(entry['sites']) != {'setxmode'} or len(entry['sites']['setxmode']) != count or
-                    any(not MODE_X <= int(site, 0) <= MODE_X + MODE_X_SIZE - len(opcode)
-                        for site in entry['sites']['setxmode'])):
-                raise ValueError('Unexpected Mode X instruction range')
+        if name in VGA_BYTES:
+            expected = vga_sites(name, entry['sites'])
         if type(size) is not int or (expected is None and size < 6):
             raise ValueError(f'Invalid {name} helper size')
         if expected and expected != (size, entry['sha256']):

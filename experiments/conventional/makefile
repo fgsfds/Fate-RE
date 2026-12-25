@@ -307,7 +307,9 @@ render : render.exe .SYMBOLIC
 render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
              presregs.c vesares.c engheap.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
              wallbnch.c prepwall.c planes.c wcols.c transwal.c loadpal.c hline.c &
-             transcol.c page100.c loadart.c clipline.c scrncap.c tilecopy.c drawproj.c &
+             loadmap.c savemap.c loadtabl.c transcol.c vidshut.c page100.c loadart.c &
+             clipline.c scrncap.c sqrtinit.c tilecopy.c drawproj.c &
+             sprpos.c initspr.c sprlists.c sprchang.c viewang.c &
              maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c text256.c &
              palookmk.c palinit.c stereo.c vgavtime.c &
              setbrigh.c clpoly.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &

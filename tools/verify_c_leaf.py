@@ -2609,6 +2609,7 @@ FUNCTION_ADDRESSES.update({
     'nextsectorneighborz_': 0x50c63,
     'finish_video_shutdown_': 0x4abbe,
     'shutdown_video_backend_': 0x4476c,
+    'reset_vesa_state_': 0x4476c,
     'shutdown_close_art_': 0x41503,
     'finish_tile_load_': 0x4abbe,
     'open_tile_art_': 0x41281,
@@ -21849,8 +21850,11 @@ for _unit, (_name, _, _) in _menu_rows.PUBLICS.items():
     LEAF_SWITCH_PREFIXES[_name] = (
         _menu_rows.BASE, _menu_rows.SIZE, _menu_rows.PREFIXES[_name],
         _menu_rows.PRECEDING.get(_unit, ()), _menu_rows.TABLE_OFFSETS.get(_unit, 0))
-LEAF_SWITCH_PREFIXES.update({name: (_pages.BASE, _pages.SIZE, digest)
-                             for name, digest in _pages.PREFIXES.items()})
+for _unit, (_name, _, _) in _pages.PUBLICS.items():
+    _return = ('transmaskvline_', 406, bytes.fromhex('5d5f5e5a595bc3')) if _unit == 'pgreturn' else ()
+    LEAF_SWITCH_PREFIXES[_name] = (
+        _pages.BASE, _pages.SIZE, _pages.PREFIXES[_name], _pages.PRECEDING.get(_unit, ()),
+        _pages.TABLE_OFFSETS.get(_unit, 0), (), _return)
 LEAF_SWITCH_PREFIXES.update({name: (_panning.BASE, _panning.SIZE, digest)
                              for name, digest in _panning.PREFIXES.items()})
 LEAF_CODE_SLICES['address_cga_two_bit_prefix_'] = (

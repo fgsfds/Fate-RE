@@ -1,17 +1,11 @@
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
-// Adapted from pinned historical ENGINE.C; unaccessed fields remain reserved.
-#pragma pack(push, 1)
-typedef struct {
-    char reserved_position[24];
-    short sectnum, statnum;
-    char reserved_tail[16];
-} change_spritetype;
-#pragma pack(pop)
+// Adapted from the pinned historical ENGINE.C.
+#include "bsprite.h"
+
 #define MAXSECTORS 1024L
 #define MAXSTATUS 1024L
-extern change_spritetype sprite[];
 extern int deletespritesect(short), deletespritestat(short);
 extern int insertspritesect(short), insertspritestat(short);
 

@@ -110,11 +110,11 @@ class MenuEntrySections(unittest.TestCase):
 
 class GroupedMenuRenderer(unittest.TestCase):
     @staticmethod
-    def grouped(*, first=0xc3, case=16):
+    def grouped(*, first=0xc3, case=16, tail=b'\xc3'):
         # A previous return, alignment, one dense table slot and a dispatch
         # that reaches the last byte. Both CODE fixups are segment relative.
         code = (bytes([first]) + bytes.fromhex('90 8b c0') + case.to_bytes(4, 'little') +
-                bytes.fromhex('2e ff 24 85 04 00 00 00 c3'))
+                bytes.fromhex('2e ff 24 85 04 00 00 00') + tail)
         blob = record(0x96, b'\x05_TEXT\x04CODE\x06DGROUP\x04FLAT')
         blob += record(0x99, b'\x69' + len(code).to_bytes(4, 'little') + b'\1\2\0')
         blob += record(0x9a, b'\3') + record(0x9a, b'\4')
@@ -144,6 +144,27 @@ class GroupedMenuRenderer(unittest.TestCase):
         malformed, new_pin = self.grouped(case=0)
         with self.assertRaisesRegex(ValueError, 'Switch table'):
             check(malformed, pin=new_pin)
+
+    def test_grouped_switch_rebinds_only_the_verified_final_jump(self):
+        from switch_context import bind_slice
+
+        def check(*, displacement=-21, tail=b'\xc3', bounds=(8, 13), target=0x12480):
+            blob, pin = self.grouped(tail=b'\xe9' + displacement.to_bytes(4, 'little', signed=True))
+            refs = {}
+            body, fields = bind_slice(blob, 'new_', bounds, 0x21008+bounds[0], {}, {'old_': target}, refs,
+                                      0x21004, 4, pin, (('old_', 0),), 4,
+                                      shared_return=('old_', 0, tail))
+            self.assertEqual(fields, {})
+            return body
+
+        for address in (0x12480, 0x330000):
+            code = check(target=address)
+            self.assertEqual(code[0], 0xe9)
+            self.assertEqual(0x21015 + int.from_bytes(code[1:], 'little', signed=True), address)
+        for options in (dict(displacement=-20), dict(tail=b'\x90'),
+                        dict(bounds=(9, 13)), dict(bounds=(8, 12))):
+            with self.assertRaisesRegex(ValueError, 'shared switch return'):
+                check(**options)
 
     def test_menu_table_is_one_complete_pass_and_all_runs_are_distinct(self):
         import menu_renderer as layout

@@ -41,7 +41,13 @@ void draw_ega_text(long xpos, long ypos, short col, short backcol, const char *n
     koutp(0x3cf, (kinp(0x3cf) & 0xfc) + 2);
     koutp(0x3ce, 8);
 
+    /* Keep the promotion explicit for 10.5. Its byte comparison changes
+     * the register allocation throughout the aligned glyph loop. */
+#if __WATCOMC__ >= 1050
+    if ((long)fontsize == 1) {
+#else
     if (fontsize == 1) {
+#endif
         fontptr = smalltextfont;
         charxsiz = 4;
     } else {

@@ -13,8 +13,10 @@ extern unsigned sqrt_change_in_eax(unsigned delta);
 extern unsigned sqrt_current_index(void);
 #pragma aux sqrt_current_index = value [edi] modify exact [];
 extern unsigned short sqrtable[];
+#ifndef FATE_RENDER_UNIT
 extern void finish_sqrt_table(void);
 #pragma aux finish_sqrt_table "shared_graphics_epilogue_" aborts modify exact [eax];
+#endif
 extern unsigned sqrt_number_set(unsigned);
 #pragma aux sqrt_number_set = "" parm [esi] value [esi] modify exact [];
 extern long abs_sqrt_error(long value);
@@ -92,5 +94,7 @@ void initksqrt(void)
     check_index:
         ;
     } while (sqrt_current_index() < 2048);
+#ifndef FATE_RENDER_UNIT
     finish_sqrt_table();
+#endif
 }

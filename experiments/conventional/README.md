@@ -813,23 +813,28 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 39 groups in demo order.
-WCC386 generates 54 public functions and 55 jumps between them. Of these,
-43 cross group boundaries. The mode initializer and the polygon clipper
+[The translation unit](render.c) combines 50 groups in demo order.
+WCC386 generates 70 public functions and 69 jumps between them. Of these,
+57 cross group boundaries. The mode initializer and the polygon clipper
 jump to the six-byte return in `ceilspritescan`. The page selector and presenter
-share the column restore, entering one byte apart. Both text routines
-and the palette builder use `wallscan`+3076.
+share the column restore, entering one byte apart. Both text routines,
+the two map functions and the palette builder use `wallscan`+3076.
+The map reader calls the real sprite-list initializer and insertion
+function. Each deletion helper has two exits. The split compiler
+control shares those exits with an insertion helper, while the full
+renderer uses the identical six bytes at `transmaskvline`+407.
+The extra sector and status list heads at index 1,024 hold free slots.
 
-The [verifier](check_render.py) compares 59,860 CODE bytes and all
-3,468 absolute and 306 relative OMF records in order. It reads the split
+The [verifier](check_render.py) compares 62,605 CODE bytes and all
+3,602 absolute and 364 relative OMF records in order. It reads the split
 controls in one `omf-layouts` batch, checks each public position, compares
 every literal run and follows the jumps in both layouts. Eight absolute
 operands address CODE. They include the cleanup callback, the six page
-switch entries and the indexed dispatch operand. The other 3,460 point
+switch entries and the indexed dispatch operand. The other 3,594 point
 into DATA. The verifier checks the table at its local object offset,
 its linked address and the original `0x4b47e`.
 
-The palette loader and the page and tile routines make 26 calls into
+The map, table, palette, page, shutdown and tile routines make 49 calls into
 the same 2,273-byte cache module used by `netlink`. Its initialized
 281 bytes, 387 constant bytes and 49,424-byte BSS are checked separately.
 Both page redraws call `dorotatesprite`. The timing function sits between
@@ -847,7 +852,7 @@ after the renderer. The end of `completemirror` runs straight into
 sequence. The [test host](rndhost.c) provides storage and a timer callback.
 The two [slope exits](returns.asm) remain temporary. Do not run this image.
 The two DPMI services and both exit handlers are complete C objects. WLINK
-resolves 47 pairs of data names and ten function aliases. The verifier
+resolves 54 pairs of data names and 12 function aliases. The verifier
 checks these aliases against the map and demo.
 
 The rotation queue and drawing loop share a translation unit. The
@@ -872,13 +877,15 @@ The verifier resolves its 32 local branch displacements, compares the other
 367 fields by site, target and addend, and checks every remaining byte.
 WMAKE and WLINK never read that object.
 
-Both links produced 165,913 bytes with SHA-256
-`cacf40a605b4f256f9206da24973ecc799d9136bfc827eaf226a1080906c1be0`.
+Both links produced 167,449 bytes with SHA-256
+`3ee6286dc937ec90df230192d6b883a294b041dee258f77cf3e440460686e2bf`.
 All 23 loose objects matched. Only the five WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 27 LE pages have 5,254 records at 5,251 distinct sites. Three
-fields cross pages. Wall projection refers to `_sector`+12, the map
-refers to `_globaly1` and the rasterizer refers to its own CODE+688.
+The 27 LE pages have 5,388 records at 5,385 distinct sites. Two fields
+in the renderer cross pages at the references to `_permtail` and
+`_tilesizy`. A third crosses a page at `_globalx1` in the slope renderer.
+WLINK selects the same 70 runtime modules, with `write` appearing before
+`strcpy` because the map writer now precedes screen capture.
 
 ## Linked presentation, sound and settings
 

@@ -240,10 +240,32 @@ def check(executable, build):
     fields = 0
     for unit, (public, size, _) in pages.PUBLICS.items():
         blob = (build / (unit + '.obj')).read_bytes()
-        context = replace(module, symbol=public, instructions=size)
-        check_generated(context, blob, base=start)
-        body, _, _, _ = context.bind(blob, base=start)
-        source = body[pages.SIZE:]
+        if unit == 'pgreturn':
+            # Compare the complete relocated caller with the separate
+            # control, including the table dispatch and final jump.
+            source, refs = bind_leaf_details(blob, public, DATA_OFFSETS, address=pages.ENTRY,
+                                             functions=FUNCTION_ADDRESSES, code_bindings={})
+            split = (build / (pages.OWNER + '.obj')).read_bytes()
+            control, fields_split = bind_leaf_details(
+                split, pages.PUBLICS[pages.OWNER][0], DATA_OFFSETS, address=pages.ENTRY,
+                functions=FUNCTION_ADDRESSES, code_bindings={})
+            assert (source, refs) == (control, fields_split)
+            from check_runtime_copy_interiors import mutate_code
+            from verify_c_leaf import parsed_leaf_object
+            unbound = parsed_leaf_object(blob)[0][1]['data']
+            for site in (406, 1778, 1780, len(unbound)-4):
+                try:
+                    pages.alignment(mutate_code(blob, site, unbound[site] ^ 1))
+                except ValueError:
+                    continue
+                raise AssertionError('Accepted a changed page return, padding or switch')
+            pad = pages.alignment(blob)[0]
+            assert pad == executable[module.raw-2:module.raw] == bytes.fromhex('8bc0')
+        else:
+            context = replace(module, symbol=public, instructions=size)
+            check_generated(context, blob, base=start)
+            body, _, _, _ = context.bind(blob, base=start)
+            source = body[pages.SIZE:]
         edges = boundaries(source)
         if unit == pages.OWNER:
             table, _, slots, _ = pages.bind(blob)

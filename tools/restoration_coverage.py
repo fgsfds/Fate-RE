@@ -120,8 +120,36 @@ def check_consolidated_public(changes, row):
             or prior.get('object') != old['object']
             or prior.get('bytes') != row['bytes'] or len(publics) != 1
             or (publics[0]['symbol'], publics[0]['raw_offset'], publics[0]['bytes']) != expected
-            or publics[0]['offset'] != 0 or prior['inline_bytes'] or row['inline_bytes']):
+            or publics[0]['offset'] != 0):
         raise ValueError('Consolidated C public differs from its recorded measurement')
+
+    # Account for the exact sites moving in both directions. A return to
+    # the original hardware macros requires full public evidence in the
+    # historical engine. Equal totals could conceal unrelated changes.
+    def sites(ranges):
+        result = set()
+        end = 0
+        for a, b in ranges:
+            if not end <= a < b <= row['bytes']:
+                raise ValueError('Consolidated inline range outside public or overlapping')
+            result.update(range(a, b))
+            end = b
+        return result
+
+    before = sites(prior.get('inline_offsets', ()))
+    current = sites(row.get('inline_offsets', ()))
+    gained = sites(row.get('transferred_ranges', ()))
+    restored = sites(row.get('restored_inline_ranges', ()))
+    if restored:
+        from build_inline_evidence import column_inline_sites
+        proven = column_inline_sites(row.get('historical_function'), row['raw_offset'], row['bytes'])
+        if current != proven:
+            raise ValueError('Consolidated helpers differ from historical engine')
+    if (len(before) != prior['inline_bytes'] or len(current) != row['inline_bytes']
+            or before != sites(publics[0].get('inline_offsets', ()))
+            or len(before) != publics[0].get('inline_bytes', 0)
+            or before - current != gained or current - before != restored):
+        raise ValueError('Consolidated inline sites differ from prior measurement')
 
 
 def read_attribution_audit():

@@ -7,7 +7,10 @@ extern long reciptable[];
 extern short sintable[], radarang[];
 extern char textfont[],smalltextfont[],britable[];
 extern void initksqrt(void);
-extern long kopen4load(char *,long),kread(long,void *,long),klseek(long,long,long),kclose(long);
+extern long klseek(long, long, long);
+extern int kopen4load(const char *, int);
+extern long kread(int, void *, long);
+extern void kclose(int);
 /* Register-only boundaries preserve the original reciprocal-loop allocation.
  * The signed high word and low-word shift are generated from C below. */
 long reciprocal_denominator(long),reciprocal_numerator(long,long);
@@ -15,7 +18,7 @@ long reciprocal_current_index(void);
 #pragma aux reciprocal_denominator = parm nomemory [ebx] value [ebx] modify exact [eax ebx];
 #pragma aux reciprocal_numerator = parm nomemory [eax][ecx] value [eax] modify exact [eax];
 #pragma aux reciprocal_current_index = value [ecx] modify exact [];
-#pragma aux divscale30 = \
+#pragma aux divide_reciprocal = \
  "idiv ebx",\
  parm nomemory [eax][edx][ebx]\
  modify exact [eax edx]
@@ -28,7 +31,7 @@ loadtables()
    d=reciprocal_denominator(i+2048);
    n=reciprocal_numerator(2048L,i+1);
    i=reciprocal_current_index();
-   reciptable[i-1]=divscale30((unsigned long)n<<30,n>>2,d);
+   reciptable[i-1]=divide_reciprocal((unsigned long)n<<30,n>>2,d);
   }
   if((fil=kopen4load(tables_filename,0))!=-1) {
    kread(fil,sintable,2048*2);

@@ -326,7 +326,7 @@ engine/cansee vizporta
 engine/wall_push pushmove
 engine/draw_screen_text scrntxt
 engine/column_text walltext
-engine/draw_ega_text egatext
+engine/print_text_16 egatext
 engine/rotatesprite rotspr
 engine/rotated_sprite rotpair
 engine/initialize_color_lookup palinit
@@ -482,6 +482,7 @@ engine/drawmasks_projection drawproj
 engine/present_regions presregs
 engine/screencapture scrncap
 engine/nextpage pgshow /4r /s /or /bt=dos /dPAGE_DISPLAY
+engine/page_unit pgreturn /4r /s /or /bt=dos /dPAGE_DISPLAY
 engine/nextpage pgcheck /4r /s /or /bt=dos /dPAGE_GUARD
 engine/nextpage pgindex /4r /s /or /bt=dos /dPAGE_INDEX
 engine/capture_header pcxhdr

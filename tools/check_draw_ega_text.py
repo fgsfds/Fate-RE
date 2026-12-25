@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 from struct import pack
 
-from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_INSN, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
+from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (
     UC_X86_INS_IN, UC_X86_INS_OUT, UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX,
     UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_ESP, UC_X86_REG_EBP, UC_X86_REG_EIP,
@@ -24,7 +24,7 @@ SYMBOL = 'draw_ega_text_'
 ENTRY, STACK, STOP = 0x55e2c, 0x3ff000, 0x3fff00
 TAIL = FUNCTION_ADDRESSES['finish_ega_text_']
 TEXT, VIDEO, VIDEO_SIZE = 0x3a0010, 0xa0000, 4096
-DATA = {name: DS + DATA_OFFSETS['_' + name] for name in ('pow2char', 'textfont', 'smalltextfont', 'engine_data')}
+DATA = {name: DS + DATA_OFFSETS['_' + name] for name in ('pow2char', 'textfont', 'smalltextfont')}
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 ARGS = (UC_X86_REG_EAX, UC_X86_REG_EDX, UC_X86_REG_EBX, UC_X86_REG_ECX)
 
@@ -98,11 +98,16 @@ def model(small, text, x, y, foreground, background, mode):
     return events
 
 
-def check_case(code, tail, small, text, x, y, foreground, background, mode, *, start=ENTRY):
+def check_case(code, tail, small, text, x, y, foreground, background, mode, *,
+               start=ENTRY, restore=TAIL, coverage=None):
     machine = Uc(UC_ARCH_X86, UC_MODE_32)
     machine.mem_map(0x10000, 0x3f0000)
     machine.mem_write(start, code)
-    machine.mem_write(TAIL, tail)
+    machine.mem_write(restore, tail)
+    if coverage is not None:
+        def visit(_machine, address, size, _data):
+            coverage.add((address - start, size))
+        machine.hook_add(UC_HOOK_CODE, visit, None, start, start + len(code) - 1)
     machine.mem_write(TEXT - 4, b'left' + text + b'\0edge')
     machine.mem_write(DATA['textfont'], FONTS[0])
     machine.mem_write(DATA['smalltextfont'], FONTS[1])

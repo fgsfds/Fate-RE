@@ -3,7 +3,8 @@ from hashlib import sha256
 
 
 def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
-               table_address, size, digest, preceding=(), table_offset=0, dense_counts=()):
+               table_address, size, digest, preceding=(), table_offset=0, dense_counts=(),
+               shared_return=()):
     # The leaf verifier already checked the complete public and OMF record
     # hashes. Include the private prefix so a changed case addend also fails.
     from verify_c_leaf import parsed_leaf_object
@@ -30,6 +31,20 @@ def bind_slice(blob, public, bounds, address, values, functions, code_bindings,
         blob, base=base, loaded=False, tables=tables,
         dense_counts={table_offset: dense_counts} if dense_counts else None,
         data_targets=values, call_targets=functions or {})
+    if shared_return:
+        # WCC emits a local near jump when a preceding public owns the
+        # register restore. Rebind only its displacement when placed apart.
+        name, offset, tail = shared_return
+        entry = dict(preceding)[name] + offset
+        site = len(code) - 4
+        if (code[site-1] != 0xe9 or code[entry:entry+len(tail)] != tail
+                or len(code) + int.from_bytes(code[site:], 'little', signed=True) != entry
+                or any(k + 4 > site - 1 for k in data.keys() | pointers.keys() | calls.keys())
+                or name not in (functions or {}) or site - 1 < start < len(code)
+                or site - 1 < end < len(code)):
+            raise ValueError('Invalid shared switch return')
+        distance = functions[name] + offset - (base + len(code))
+        code = code[:site] + distance.to_bytes(4, 'little', signed=True)
     for site in data.keys() | pointers.keys() | calls.keys():
         if site < start < site + 4 or site < end < site + 4:
             raise ValueError('Switch slice crosses a relocation')

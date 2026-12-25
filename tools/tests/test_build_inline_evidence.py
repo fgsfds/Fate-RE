@@ -202,6 +202,54 @@ mulscale16();
         with self.assertRaisesRegex(ValueError, 'Ambiguous'):
             check(5, symbols=pair + [(1, 5, 'proc_')])
 
+    def test_column_text_requires_both_local_returns_and_each_omf_field(self):
+        code = bytearray(7428)
+        code[3076:3082] = bytes.fromhex('5d5f5ec20800')
+        for end in (6909, 7428):
+            code[end-5:end] = b'\xe9' + (3076-end).to_bytes(4, 'little', signed=True)
+        refs, pubs = [], []
+        pos = 0
+        for name, (_, size, count, _) in helpers.COLUMN_TEXT.items():
+            pubs.append((1, pos, name + '_'))
+            for i in range(count):
+                refs.append(SimpleNamespace(segment=1, offset=pos+i*4, width=4, relative=False,
+                                            location=9, frame=(1, 2), target=(2, 1), displacement=0))
+            pos += size
+
+        def verify():
+            return helpers.column_signature((({}, {'data': code}), pubs, (None, '_font'), {2}, refs))
+
+        result = verify()
+        self.assertEqual(sum(len(fields) for _, fields in result.values()), 429)
+        for at in (3076, 6904, 6905, 7424):
+            code[at] ^= 1
+            with self.assertRaisesRegex(ValueError, 'wallscan'):
+                verify()
+            code[at] ^= 1
+        for field, bad in [('offset', 4), ('frame', (1, 1)), ('target', (1, 1)), ('width', 2)]:
+            previous = getattr(refs[0], field)
+            setattr(refs[0], field, bad)
+            with self.assertRaisesRegex(ValueError, 'column text|Column text'):
+                verify()
+            setattr(refs[0], field, previous)
+        refs.pop()
+        with self.assertRaisesRegex(ValueError, 'reference count'):
+            verify()
+
+    def test_planar_text_requires_the_exact_hardware_sites(self):
+        check = helpers.column_inline_sites
+        raw = helpers.RAW + 0x12622
+        sites = check('printext16', raw, 690)
+        self.assertEqual(len(sites), 49)
+        self.assertTrue({24, 30, 240, 241, 681} <= sites)
+        for change in [('printext16', raw, 691), ('printext16', raw+1, 690), ('other', raw, 690)]:
+            with self.assertRaises(ValueError):
+                check(*change)
+        reads = json.loads(helpers.LEDGER.read_bytes())['helpers']['readpixel']['sites']
+        reads['printext16'].pop()
+        with self.assertRaisesRegex(ValueError, 'VGA'):
+            helpers.vga_sites('readpixel', reads)
+
     def test_mode_x_requires_six_flat_external_operands(self):
         code = bytes(helpers.MODE_X_SIZE)
         slots = (54, 412, 435, 451, 467, 1368)
@@ -275,17 +323,18 @@ void clipmove(void)
                       status='candidate', address=hex(-0x25600), size=len(image))
         entry = json.loads(helpers.LEDGER.read_bytes())['helpers']['kinp']
         offsets = entry['sites']['setxmode']
-        for off in offsets:
-            image[int(off, 0)] = 0xec
+        for group in entry['sites'].values():
+            for off in group:
+                image[int(off, 0)] = 0xec
         def ranges(name, row):
             return helpers.ranges(image, dict(members=[member]), dict(pins=helpers.PINS, helpers={name: row}))
         with patch.object(helpers, 'RAW', 0):
-            self.assertEqual(len(ranges('kinp', entry)), 13)
+            self.assertEqual(len(ranges('kinp', entry)), 15)
             for name, change in [('kinp', dict(sites={'other': offsets})),
-                                 ('kinp', dict(sites={'setxmode': offsets[1:]})),
-                                 ('kinp', dict(sites={'setxmode': [hex(start-1)] + offsets[1:]})),
+                                 ('kinp', dict(sites=dict(entry['sites'], setxmode=offsets[1:]))),
+                                 ('kinp', dict(sites=dict(entry['sites'], setxmode=[hex(start-1)]+offsets[1:]))),
                                  ('kinp', dict(sha256='0' * 64)), ('other', {}), ('scale', {})]:
-                with self.assertRaisesRegex(ValueError, 'Mode X|signature|helper size'):
+                with self.assertRaisesRegex(ValueError, 'VGA|signature|helper size'):
                     ranges(name, dict(entry, **change))
 
     def test_square_root_change_needs_both_operands_and_all_anchors(self):
@@ -466,14 +515,15 @@ void clipmove(void)
         doc = json.loads(helpers.LEDGER.read_bytes())
         self.assertEqual(doc['pins'], helpers.PINS)
         sites = [e['bytes'] for e in doc['helpers'].values() for group in e['sites'].values() for _ in group]
-        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (82, 880, 10399))
-        for name, total in [('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 92), ('koutp', 15), ('kinp', 13)]:
+        self.assertEqual((len(doc['helpers']), len(sites), sum(sites)), (84, 920, 10455))
+        for name, total in [('scale', 76), ('mulscale', 12), ('divscale32', 4), ('koutpw', 92),
+                            ('koutp', 37), ('kinp', 15), ('drawpixel', 8), ('readpixel', 8)]:
             row = doc['helpers'][name]
             self.assertEqual(sum(map(len, row['sites'].values())), total)
             if name in helpers.SHORT:
                 self.assertEqual((row['bytes'], row['sha256']), helpers.SHORT[name])
             else:
-                self.assertEqual(list(row['sites']), ['setxmode'])
+                self.assertEqual(helpers.vga_sites(name, row['sites']), (row['bytes'], row['sha256']))
         for name, size, counts in (
                 ('getclipmask', 24, {'drawmapview': 5}),
                 ('getkensmessagecrc', 19, {'drawrooms': 1, 'setgamemode': 1}),
