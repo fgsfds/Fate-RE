@@ -506,14 +506,18 @@ consecutive objects. The chart counts the same 10,408 source bytes once.
 ## Board actors and object sequences
 
 The [defaults trial](../experiments/conventional/README.md#linked-board-and-sequence-initializers)
-places 50,417 bytes of startup C in a single WLIB archive. The two members
-are adjacent in the trial and separate in the demo. WLINK generated the
-data relocations directly. The first 13-byte caller had only five literal
-bytes after call operands were excluded. It fell below the verifier's
-eight-byte threshold. Reading one initialized field from each module
-gave a 39-byte caller with a unique placement under the same checks.
-Two clean links agreed. Final storage layout, object order and startup
-for the complete demo remain open.
+places 54,755 game bytes in eight archive members. The object sequence
+initializer, crushers, sprite flattening and view kick retain their
+21,880-byte adjacency from the demo. Animation stepping and goal lookup
+also stay together. WLINK connects these routines to the real interpolation
+and status objects, already counted in earlier trials. This adds 4,338
+distinct CODE bytes and 184 sites to the conventional build.
+
+The two compiler versions agree on all ten game objects, including
+ordered fixups. Each DOS runtime yields a repeatable image. The harness
+keeps three callbacks distinct so the checker can verify every external
+provider against the demo. The final data order and the remaining error,
+audio and sequence providers still need full integration.
 
 ## Movement and collision queries
 

@@ -9,6 +9,7 @@ engine/vgaport.h
 engine/viewfill.h
 fate/actstate.h
 fate/acttempl.h
+fate/crush.h
 fate/animrow.h
 fate/bindmenu.h
 fate/boardini.h

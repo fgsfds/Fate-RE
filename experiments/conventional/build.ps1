@@ -24,7 +24,7 @@ if ($SosLibrary -and $Target -ne 'pcm') {
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -53,7 +53,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -372,9 +372,19 @@ if ($Target -eq 'defaults') {
     $sources = @{
         'src/fate/initialize_board_actors.c' = 'actinit.c'
         'src/fate/init_object_sequences.c' = 'initseq.c'
+        'src/fate/crushers.c' = 'crushers.c'
+        'src/fate/crush.h' = 'crush.h'
+        'src/fate/flatten_sprite.c' = 'flatsp.c'
+        'src/fate/crush_view.c' = 'crushvw.c'
+        'src/fate/advance_animation.c' = 'animstep.c'
+        'src/fate/animation.c' = 'anim.c'
+        'src/fate/animation_prestep.c' = 'prestep.c'
+        'src/fate/interpolation.c' = 'interp.c'
+        'src/fate/adjust_status_value.c' = 'statadj.c'
         'src/fate/boardini.h' = 'boardini.h'
         'src/fate/objseq.h' = 'objseq.h'
         'experiments/conventional/inithost.c' = 'inithost.c'
+        'experiments/conventional/defaults.lst' = 'defaults.lst'
         'experiments/conventional/defaults.rsp' = 'defaults.rsp'
     }
 }
@@ -605,10 +615,6 @@ if ($isolated) {
         foreach ($object in 'brdpath', 'navdata', 'pathhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -eq 'defaults') {
-        foreach ($object in 'actinit', 'initseq', 'inithost') {
-            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
-        }
     } elseif ($Target -eq 'pcm') {
         foreach ($object in 'pcminput', 'pcmaudio', 'pcmhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
@@ -631,11 +637,12 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'netlink') {
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'netlink', 'defaults') {
         $library = switch ($Target) {
             'frontend' { 'front' }
             'menus' { 'menus' }
             'netlink' { 'netlink' }
+            'defaults' { 'defaults' }
             default { 'gamecore' }
         }
         if ($rules -notmatch "(?mi)^$library\.lib\s*:\s*([^\r\n]+)") { throw "Missing $library.lib rule" }
@@ -649,6 +656,10 @@ if ($isolated) {
         if (($members | Sort-Object -Unique).Count -ne $members.Count -or
             ($objects + "$library.lst") -join ' ' -ne ($deps -join ' ')) {
             throw "WLIB order differs from the $library.lib prerequisites"
+        }
+        if ($Target -eq 'defaults') {
+            $members += 'interp', 'statadj', 'inithost'
+            $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'netlink') {
             $members += 'engheap', 'netstate', 'nethost'
@@ -762,7 +773,7 @@ $required = switch ($Target) {
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj' }
-    'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib', 'inithost.obj', 'actinit.obj', 'initseq.obj' }
+    'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib'; $objects }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }

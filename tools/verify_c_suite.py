@@ -23,7 +23,7 @@ from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_GAME_HOOKS, DISABLED_ME
                            PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
 from leaf_batch import production_binder
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'activate_crush_sector_': 'crushact', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -56,15 +56,11 @@ OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'addclipline_': 'clipadd',
  'append_sprite_event_': 'event',
  'comhandler_': 'comhandl',
- 'activate_initial_crushers_': 'crdisp',
- 'find_crush_sector_': 'crdisp',
  'getanimationgoal_': 'anim',
  'setanimation_': 'anim',
  'dispatch_menu_': 'dispatch',
  'main_step_d_': 'dispatch',
  'game_loop_': 'frameprf',
- 'is_crush_sector_': 'crushchk',
- 'clear_crush_bank_': 'crushclr',
  'init_object_sequences_': 'initseq',
  'main_load_selection_': 'frameprf',
  'main_run_': 'frameprf',
@@ -133,7 +129,6 @@ GRAPHICS_STATE = (
     'get_background_color_',
 )
 MENU_STATE = ('video_mode_name_',)
-CRUSHER_SAVE = ('write_crusher_state_', 'read_crusher_state_', 'is_first_player_sprite_')
 MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initialize_audio_menu_',
                 'initialize_control_limits_menu_', 'initialize_help_menus_',
                 'initialize_mouse_menus_', 'initialize_key_menu_', 'reset_key_bindings_')
@@ -337,7 +332,7 @@ OBJECT_NAMES['output_clipped_swapped_stereo_unsigned_8_'] = 'pcmaudio'
 OBJECT_NAMES['output_clipped_swapped_stereo_unsigned_16_'] = 'pcmaudio'
 TRANSLUCENCY_MODES = ('settransnormal_', 'settransreverse_')
 OBJECT_NAMES.update({symbol: 'transmod' for symbol in TRANSLUCENCY_MODES})
-OBJECT_NAMES.update({'trigger_crusher_on_entry_': 'crdisp', 'register_pan_sector_': 'panreg'})
+OBJECT_NAMES.update({'register_pan_sector_': 'panreg'})
 OBJECT_NAMES.update({'menu_glyph_tile_': 'menugly',
                      'refresh_inventory_': 'pickup', 'load_palette_tables_': 'loadpal',
                      'faketimerhandler_': 'faketick',
@@ -374,11 +369,9 @@ OBJECT_NAMES.update({'print_runtime_message_': 'rtprint', 'flatten_sprite_': 'fl
                      'crush_sprite_': 'flatsp'})
 OBJECT_NAMES.update({symbol: 'vidhelp' for symbol in VIDEO_SETTINGS_HELP})
 OBJECT_NAMES.update({'setsprite_': 'sprpos',
-                     'report_game_error_': 'gamerr',
-                     'check_crushed_player_': 'crushply'})
+                     'report_game_error_': 'gamerr'})
 OBJECT_NAMES['register_exit_callback_'] = 'exitreg'
 OBJECT_NAMES.update({symbol: 'state' for symbol in MENU_STATE})
-OBJECT_NAMES.update({symbol: 'crushio' for symbol in CRUSHER_SAVE})
 OBJECT_NAMES.update({symbol: 'menuinit' for symbol in MENU_ENTRIES})
 OBJECT_NAMES['initialize_board_sprite_state_'] = 'boardvp'
 OBJECT_NAMES['initialize_game_subsystems_'] = 'gameinit'
@@ -391,10 +384,6 @@ OBJECT_NAMES['run_mouse_sensitivity_menu_'] = 'mousesen'
 OBJECT_NAMES['run_mouse_button_menu_'] = 'mousebtn'
 OBJECT_NAMES['run_control_limits_menu_'] = 'ctlmenu'
 OBJECT_NAMES['dispatch_hit_event_'] = 'hitdisp'
-OBJECT_NAMES['check_crushed_sprites_'] = 'crushspr'
-OBJECT_NAMES['play_crusher_sound_'] = 'crushsnd'
-OBJECT_NAMES['trigger_tagged_crushers_'] = 'crushtag'
-OBJECT_NAMES['update_level_effects_'] = 'crushupd'
 OBJECT_NAMES['draw_weapon_overlay_'] = 'weapover'
 OBJECT_NAMES['teleport_sprite_'] = 'telepspr'
 OBJECT_NAMES['restore_board_actor_sprites_'] = 'boardact'
@@ -4254,11 +4243,9 @@ GROUPS = {
     'menugly': (117, ('menu_glyph_tile_',)),
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
-    'crushply': (170, ('check_crushed_player_',)),
     'state': (8, MENU_STATE),
     'cfgunit': (2836, CONFIGURATION),
     'audset': (175, AUDIO_SETTINGS),
-    'crushio': (92, CRUSHER_SAVE),
     'menuinit': (466, MENU_ENTRIES),
     'boardvp': (209, ('initialize_board_sprite_state_',)),
     'gameinit': (219, ('initialize_game_subsystems_',)),
@@ -4269,10 +4256,6 @@ GROUPS = {
     'mousebtn': (550, ('run_mouse_button_menu_',)),
     'ctlmenu': (240, ('run_control_limits_menu_',)),
     'hitdisp': (132, ('dispatch_hit_event_',)),
-    'crushspr': (162, ('check_crushed_sprites_',)),
-    'crushsnd': (89, ('play_crusher_sound_',)),
-    'crushupd': (487, ('update_level_effects_',)),
-    'crushtag': (170, ('trigger_tagged_crushers_',)),
     'vesapage': (228, VESA_PAGE),
     'weapover': (169, ('draw_weapon_overlay_',)),
     'telepspr': (182, ('teleport_sprite_',)),
@@ -4306,7 +4289,6 @@ GROUPS = {
     'intdraw': (129, ('dointerpolations_', 'restoreinterpolations_')),
     'interp': (200, ('setinterpolation_', 'stopinterpolation_', 'updateinterpolations_')),
     'anim': (148, ('getanimationgoal_', 'setanimation_')),
-    'crdisp': (335, ('activate_initial_crushers_', 'find_crush_sector_', 'trigger_crusher_on_entry_')),
     'dispatch': (127, ('dispatch_menu_', 'main_step_d_')),
     'frameprf': (700, ('main_run_', 'main_load_selection_', 'game_loop_')),
     'startgrp': (272, ('main_prepare_callback_', 'main_')),

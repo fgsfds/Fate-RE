@@ -4,7 +4,8 @@ from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
 import verify_c_leaf as v
-from check_start_hook import image,DS
+from check_start_hook import DS
+from check_crushers import checked_image
 from check_ripple_stack import mutate_public_byte
 from check_ripple_control import rename_external
 from le_fixups import read_le_fixups
@@ -98,7 +99,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--exe',type=Path,required=True);p.add_argument('--build',type=Path,required=True)
  p.add_argument('--output',type=Path,required=True);a=p.parse_args()
- exe=a.exe.read_bytes();memory=image(exe);pointers=read_le_fixups(exe)['pointers']
+ exe=a.exe.read_bytes();memory=checked_image(exe,(a.build/'crushers.obj').read_bytes());pointers=read_le_fixups(exe)['pointers']
  blob=(a.build/'svmsg.obj').read_bytes()
  obj=next(row for row in v.SAVE_DYNAMIC_LAYOUT['objects'] if row['object']=='svmsg')
  phases=[row for row in v.SAVE_DYNAMIC_LAYOUT['phases'] if row['object']=='svmsg'];placed={}

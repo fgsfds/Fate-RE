@@ -129,8 +129,9 @@ check_sprite_route_dispatch {exe} {build}/routedsp.obj | routedsp
 check_route_sectors {exe} {build}/routesec.obj {build}/routedsp.obj | routesec routedsp
 check_nextpage {exe} {build} | pgshow pgcheck pgindex nppairs nprb nptail nptfrm pbyteval planpack planpair planstep plnmask pqflags pqoffset
 check_sector_panning {exe} {build} | sectpan panset panguard panidx
-check_update_level_effects {exe} {build}/crushupd.obj | crushupd
-check_crusher_sound {exe} {build}/crushsnd.obj | crushsnd
+check_crushers {exe} {build}/crushers.obj | crushers
+check_update_level_effects {exe} {build}/crushers.obj | crushers
+check_crusher_sound {exe} {build}/crushers.obj | crushers
 check_edit_save_slot_name {exe} {build}/menuunit.obj | menuunit
 check_run_save_game_menu {exe} {build}/menuunit.obj | menuunit
 check_run_load_game_menu {exe} {build}/menuunit.obj | menuunit
@@ -216,11 +217,11 @@ check_save_restore_steps --exe {exe} --build {build} --output {build}/save-resto
 
 check_save_status_completion --exe {exe} --build {build} --output {build}/save-status-completion.json | svstat
 
-check_save_status_message --exe {exe} --build {build} --output {build}/save-status-message.json | svmsg svfinish crushio stdwrap rtstrlen
+check_save_status_message --exe {exe} --build {build} --output {build}/save-status-message.json | svmsg svfinish crushers stdwrap rtstrlen
 
 check_save_slot_open --exe {exe} --build {build} --output {build}/save-slot-open.json | svoread svowrite
 
-check_save_players_finish --exe {exe} --build {build} --output {build}/save-players-finish.json | svoread svfinish crushio
+check_save_players_finish --exe {exe} --build {build} --output {build}/save-players-finish.json | svoread svfinish crushers
 check_encounter_actor --exe {exe} --build {build} --output {build}/encounter-actor.json | enclatch actreset
 check_weapon_animation --exe {exe} --build {build} --output {build}/weapon-animation.json | wanim framedat
 verify_sequence_messages {exe} {build} | seqtexts event reclook panreg startseq playproj actshot add floatnew telterm

@@ -472,19 +472,12 @@ FUNCTION_ADDRESSES.update({
 })
 
 
-LEAVES['activate_initial_crushers_'] = (0x65868, 111)
-LEAVES['find_crush_sector_'] = (0x658d7, 87)
 DATA_OFFSETS.update({
-    '_dispatch_crush_banks': 0x174640,
     '_dispatch_crush_silent': 0x13bb0,
     '_dispatch_invalid_bank': 0x13e6,
     '_dispatch_disabled_bank': 0x1406,
     '_lookup_invalid_bank': 0x1429,
     '_lookup_disabled_bank': 0x1441,
-})
-FUNCTION_ADDRESSES.update({
-    'dispatch_crush_error_': 0x26a03,
-    'dispatch_crush_activate_': 0x40849,
 })
 LEAVES['loop_finish_'] = (0x5a86c, 425)
 LEAVES['getanimationgoal_'] = (0x545a1, 31)
@@ -564,17 +557,17 @@ FUNCTION_ADDRESSES.update({
     'loop_timing_': 0x2c48d,
     'loop_finish_': 0x3526c,
 })
-LEAVES['is_crush_sector_'] = (0x652cb, 70)
-LEAVES['clear_crush_bank_'] = (0x65311, 206)
 DATA_OFFSETS.update({
-    '_crush_num_sectors': 0x289154,
-    '_crush_sectors': 0x27c3a0,
+    '_crush_init_invalid_text': 0x13a6,
+    '_crush_init_limit_text': 0x13c5,
+    '_crush_current_sector': 0x17ab08,
     '_crush_invalid_sector_text': 0x1368,
     '_crush_banks': 0x174640,
     '_crush_invalid_bank_text': 0x1387,
 })
 FUNCTION_ADDRESSES.update({
-    'crush_report_error_': 0x26a03,
+    'is_crush_sector_': 0x3fccb, 'clear_crush_bank_': 0x3fd11,
+    'is_first_player_sprite_': 0x4037a, 'trigger_crusher_on_entry_': 0x4052f,
 })
 LEAVES['init_object_sequences_'] = (0x60c09, 18114)
 DATA_OFFSETS['_object_sequence_definitions'] = 0x6807c
@@ -976,18 +969,10 @@ LEAVES['preload_game_tiles_'] = (0x6074b, 295)
 LEAVES['confirm_reset_key_bindings_'] = (0x5fa43, 79)
 LEAVES['run_mouse_settings_'] = (0x603e2, 98)
 LEAVES['run_keyboard_settings_'] = (0x5fc5c, 98)
-LEAVES['trigger_tagged_crushers_'] = (0x65bb8, 170)
-LEAVES['check_crushed_sprites_'] = (0x65a34, 162)
-LEAVES['play_crusher_sound_'] = (0x65ad6, 89)
-LEAVES['update_level_effects_'] = (0x65c62, 487)
 DATA_OFFSETS.update({
     '_crusher_update_bad_bank': 0x1634,
     '_crusher_update_disabled': 0x1651,
     '_crusher_update_bad_sector': 0x1675,
-    '_update_crusher_banks': 0x174640,
-    '_crusher_update_sectors': 0x27c3a0,
-    '_crusher_update_sector_ceiling': 0x27c3a4,
-    '_crusher_update_floor_shade': 0x27c3bc,
 })
 LEAVES['dispatch_hit_event_'] = (0x50969, 132)
 LEAVES['run_control_limits_menu_'] = (0x6065b, 240)
@@ -1062,9 +1047,8 @@ FUNCTION_ADDRESSES.update({'deletespritesect_': 0x50a1d, 'insertspritesect_': 0x
                            'deletespritestat_': 0x50af0, 'insertspritestat_': 0x5096b})
 
 
-LEAVES.update({'activate_crush_sector_': (0x65e49, 328),
-               'deletesprite_': (0x76009, 20), 'loadtables_': (0x6f894, 211)})
-DATA_OFFSETS.update({'_activate_crush_banks': 1525312, '_activate_crush_sectors': 2605984, '_activate_crush_numsectors': 2658644, '_activate_crush_goals': 111156, '_activate_crush_velocity': 109108, '_activate_crush_silent': 80816, '_activate_bad_bank': 5776, '_activate_disabled': 5805, '_activate_bad_sector': 5837, '_activate_bad_slot': 5868, '_tablesloaded': 82105, '_tables_filename': 6716, '_reciptable': 1913184, '_sintable': 2293920, '_radarang': 2653844, '_textfont': 1841504, '_smalltextfont': 1921376, '_britable': 1842528})
+LEAVES.update({'deletesprite_': (0x76009, 20), 'loadtables_': (0x6f894, 211)})
+DATA_OFFSETS.update({'_activate_bad_bank': 5776, '_activate_disabled': 5805, '_activate_bad_sector': 5837, '_activate_bad_slot': 5868, '_tablesloaded': 82105, '_tables_filename': 6716, '_reciptable': 1913184, '_sintable': 2293920, '_radarang': 2653844, '_textfont': 1841504, '_smalltextfont': 1921376, '_britable': 1842528})
 FUNCTION_ADDRESSES.update({
     'windows_driver_interrupt_': 0x6684c,
     'windows_driver_interrupt_stop_': 0x66881,
@@ -1107,7 +1091,7 @@ FUNCTION_ADDRESSES.update({
     'initialize_audio_backend_': 0x65802,
     'shutdown_audio_backend_': 0x65b74,
 })
-FUNCTION_ADDRESSES.update({'activate_crush_error_': 158211, 'activate_crush_lookup_': 262871, 'activate_find_animation_': 192417, 'activate_set_animation_': 192448, 'activate_crush_sound_': 263382, 'initksqrt_': 314026, 'kopen4load_': 266881, 'kread_': 267133, 'klseek_': 267345, 'kclose_': 267523})
+FUNCTION_ADDRESSES.update({'initksqrt_': 314026, 'kopen4load_': 266881, 'kread_': 267133, 'klseek_': 267345, 'kclose_': 267523})
 
 SPRITE_PATH_BOARDS = tuple(f'initialize_sprite_path_board_{board + 1:02}_' for board in range(25))
 SPRITE_PATH_INITIALIZER_SIZE = 443
@@ -1207,7 +1191,6 @@ LEAVES.update({
     'run_second_help_pages_': (0x5fe00, 113),
     'menu_glyph_tile_': (0x5da99, 117),
     'run_help_submenu_': (0x5fe71, 58),
-    'trigger_crusher_on_entry_': (0x65b2f, 137),
     'stop_sound_': (0x5a282, 140),
     'initialize_sound_slots_': (0x5a113, 227),
     'initialize_game_audio_': (0x5a05a, 185),
@@ -1648,9 +1631,6 @@ LEAVES.update({
     'get_audio_flag_a_': (0x5ac83, 16),
     'get_audio_flag_b_': (0x5ac93, 9),
     'video_mode_name_': (0x5c1f4, 8),
-    'write_crusher_state_': (0x6592e, 38),
-    'read_crusher_state_': (0x65954, 38),
-    'is_first_player_sprite_': (0x6597a, 16),
     'initialize_demo_menu_': (0x5fcbe, 39),
     'initialize_difficulty_menu_': (0x60444, 39),
     'initialize_audio_menu_': (0x60504, 39),
@@ -1687,7 +1667,6 @@ LEAVES.update({
     'engine_free_': (0x69d91, 5),
     'schedule_crush_view_kick_': (0x66114, 53),
     'apply_crush_view_kick_': (0x66149, 56),
-    'check_crushed_player_': (0x6598a, 170),
 })
 EMPTY_LEVEL_SCRIPTS = {
     f'empty_level_script_{board + index:02}_': (raw + index, 1)
@@ -1735,8 +1714,6 @@ DATA_OFFSETS.update({
     '_menu_tile_frame': 0x12de0,
     '_menu_marker_scale': 0x12de8,
     '_menu_color_frame': 0x12de4,
-    '_crusher_state': 0x174640,
-    '_tagged_crush_banks': 0x174640,
     '_hit_sectors': 0x27c3a0,
     '_hit_sprites': 0x2040a0,
     '_hit_sprite_list_head': 0x28811c,
@@ -2409,10 +2386,6 @@ DATA_OFFSETS.update({
     '_crusher_bad_sector': 0x145c,
     '_headspritesect': 0x28891e,
     '_nextspritesect': 0x1f9ca0,
-    '_crusher_floor': 0x27c3a8,
-    '_crusher_ceiling': 0x27c3a4,
-    '_crusher_sprite_tile': 0x2040ae,
-    '_crusher_sprite_repeat': 0x2040b5,
     '_crushed_sprite_bad_sector': 0x14a3,
     '_crushed_sprite_null_record': 0x14c8,
     '_crusher_null_record': 0x1481,
@@ -2498,7 +2471,6 @@ FUNCTION_ADDRESSES.update({
     'crush_sprite_': 0x40a48,
     'activate_crush_sector_': 0x40849,
     'update_level_effects_': 0x40662,
-    'get_animation_goal_': 0x2efa1,
     'restore_crusher_registers_': 0x40261,
     'check_crushed_player_': 0x4038a,
     'check_crushed_sprites_': 0x40434,

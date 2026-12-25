@@ -776,8 +776,8 @@ GAME_GROUPS = (
     ('find_spawn_position', 'find_spawn_position', (0x53c22,), (SINGLE,), (('spawnpos.obj',),)),
     ('initialize_ripple_tables', 'initialize_ripple_tables', (0x5412e,), ('klabs',), (('ripinit.obj',),)),
     ('interpolation_draw', 'dointerpolations', (0x59be5,), (SINGLE,), (('intdraw.obj',),)),
-    ('init_crush_bank', 'init_crush_bank', (0x65563,), ('klabs',), (('crushini.obj',),)),
-    ('update_level_effects', 'update_level_effects', (0x65d0c,), ('klabs',), (('crushupd.obj',),)),
+    ('crushers', 'init_crush_bank', (0x65563,), ('klabs',), (('crushers.obj',),)),
+    ('crushers', 'update_level_effects', (0x65d0c,), ('klabs',), (('crushers.obj',),)),
     ('moving_sprite_physics', 'update_moving_sprite_physics',
      (0x39013, 0x3904d, 0x39073), ('mulscale13', 'dmulscale14', 'dmulscale14'),
      (('mpkick.obj',) * 3,)),
@@ -797,10 +797,6 @@ GAME_GROUPS = (
 def game_calls(text, function, helpers):
     """Check the restored calls without assuming the game's historical source."""
     order = call_order(text, function)
-    if function == 'update_level_effects':
-        if order.count('absolute_delta') != 1:
-            return ()
-        order = ['klabs' if k == 'absolute_delta' else k for k in order]
     if function == 'update_sprite_view':
         # INTERPOLATE expands once for each coordinate.
         macro = re.findall(r'^#define INTERPOLATE\(field, reg\) (.*)$', text.replace('\\\n', ' '), re.M)

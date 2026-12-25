@@ -7,8 +7,8 @@ from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32, Uc
 from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESP
 
 from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations
+from check_crushers import checked_image, extent
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 SYMBOL = 'play_crusher_sound_'
 STACK, STOP, POSITION = 0x3ff000, 0x3fff00, 0x3fc000
@@ -67,17 +67,13 @@ def main():
     parser.add_argument('object', type=Path)
     args = parser.parse_args()
     exe, obj = args.executable.read_bytes(), args.object.read_bytes()
-    raw, size = LEAVES[SYMBOL]
-    entry = raw - 0x25600
-    code, refs = bind_leaf_details(obj, SYMBOL, DATA_OFFSETS, address=entry, functions=FUNCTION_ADDRESSES)
-    assert len(code) == size and code == exe[raw:raw + size]
-    verify_leaf_relocations(code, refs, read_le_fixups(exe)['pointers'], entry)
-    loaded = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
-    restored, _ = bind_leaf_details(obj, SYMBOL, loaded, address=entry, functions=FUNCTION_ADDRESSES)
+    entry = FUNCTION_ADDRESSES[SYMBOL]
+    size, relocations = extent(SYMBOL)
+    restored = checked_image(exe, obj)[entry:entry+size]
     memory = image(exe)
     count = exercise(memory, memory[entry:entry + size], entry)
     assert exercise(memory, restored, entry) == count
-    print(f'PASS: {size} bytes, {len(refs)} LE relocations, {count} original and {count} restored crusher sound cases')
+    print(f'PASS: {size} bytes, {relocations} LE relocations, {count} original and {count} restored crusher sound cases')
 
 
 if __name__ == '__main__':

@@ -3,6 +3,22 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Crusher banks and sector effects
+
+The [crusher unit](../src/fate/crushers.c) compiles 15 consecutive
+functions into one 3,270-byte object. Watcom generates 3,190 instruction
+bytes and a 60-byte sector tag table. The 20 inline bytes come from
+absolute values in initialization, sound distance and shade updates.
+Both compilers generate the stack release in `update_level_effects`
+when it can jump back to the return in `init_crush_bank`.
+
+The [fixture](../tools/check_crushers.py) exercises all 15 tags and all
+15 entry points in the demo, in the restored image and at a second
+address. It checks 17 internal calls, the relocated switch, bank guards
+and the saved record layout. The [packed records](../src/fate/crush.h)
+also supply the sprite flattening code. The [link trial](../experiments/conventional/README.md#linked-board-and-sequence-initializers)
+connects crushers to the real animation, interpolation and status functions.
+
 ### Bitmap text and palette returns
 
 The [256-color text renderer](../src/engine/draw_screen_text.c) draws each
@@ -734,20 +750,19 @@ check wall order, strict comparisons and signed limits. The
 [palette tests](../tools/check_plain_palookup.py) compare each color
 query against a fixed-point calculation, including darkening channels.
 
-Three complete functions now generate 439 more bytes from C in both
+Three complete functions now generate 442 more bytes from C in both
 builds. Both Watcom compilers match the same source with `/4r /s /or /bt=dos`.
 
 | Function | Bytes | Generated instructions | Remaining inline | Recovered from inline |
 | --- | ---: | ---: | ---: | ---: |
-| [Crusher update](../src/fate/update_level_effects.c) | 487 | 478 | 9 | 38 |
+| [Crusher update](../src/fate/crushers.c) | 487 | 481 | 6 | 41 |
 | [Horizontal spans](../src/engine/hline.c) | 565 | 498 | 67 | 199 |
 | [Translucent walls](../src/engine/transmaskwallscan.c) | 440 | 427 | 13 | 202 |
 
 The crusher update uses typed bank, sector and entry records in two loops.
 A signed comparison preserves the shade limit. The first loop checks
 collisions and finishes sounds before the second loop restarts queued
-crushers. Only the six-byte absolute value and three-byte release of the
-saved bank argument remain inline. The [crusher checks](../tools/check_update_level_effects.py)
+crushers. Only the six-byte absolute value remains inline. The [crusher checks](../tools/check_update_level_effects.py)
 exercise 14 cases including both signs at the shade threshold and both
 invalid bank boundaries.
 
@@ -1564,12 +1579,12 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,619 | 90.107% |
+| Compiler-generated instructions | 373,622 | 90.108% |
 | Compiler tables and alignment | 5,321 | 1.283% |
-| Inline assembly in C objects | 15,255 | 3.679% |
+| Inline assembly in C objects | 15,252 | 3.678% |
 | Standalone assembly, tables and alignment | 20,444 | 4.931% |
 | Unattributed code | 0 | 0.000% |
-| **Known assembly including inline assembly** | 35,699 | 8.610% |
+| **Known assembly including inline assembly** | 35,696 | 8.609% |
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.

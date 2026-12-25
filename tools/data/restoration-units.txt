@@ -44,8 +44,7 @@ fate/append_sprite_event event
 fate/start_sequence startseq
 fate/start_sequence seqmove /3r /s /ot /bt=dos /dSEQUENCE_MOVE_LAYOUT=1
 fate/melee_trigger melee
-fate/activate_crush_sector crushact
-fate/crush_dispatch crdisp
+fate/crushers crushers
 fate/interpolation interp
 fate/interpolation_draw intdraw
 fate/restore_keyboard_interrupt kbdrest
@@ -244,10 +243,6 @@ fate/register_exit_callback exitreg
 fate/player_distance plyrdist
 fate/engine_heap engheap
 fate/crush_view crushvw
-fate/check_crushed_player crushply
-fate/check_crushed_sprites crushspr
-fate/crusher_sound crushsnd
-fate/trigger_tagged_crushers crushtag
 fate/dispatch_hit_event hitdisp
 fate/palette_fade palfade /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/frame_timing frmtime
@@ -276,7 +271,6 @@ engine/reverse_span_setup revspan
 engine/translucency_mode transmod /4r /s /os /bt=dos
 fate/menu_entries menuinit
 fate/menus menuunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
-fate/update_level_effects crushupd
 fate/select_vesa_draw_page vesapage
 fate/draw_weapon_overlay weapover
 fate/draw_status_banner statusbn
@@ -306,7 +300,6 @@ fate/player_projectile ppaim /4r /s /or /bt=dos /dPLAYER_SHOT_AIM=1
 fate/initialize_board_sprite_state boardvp
 fate/video_settings vidcfg /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/text_video textvid
-fate/crusher_save crushio
 fate/menu_redraw menudraw
 fate/presentation_group presgrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/animation anim
@@ -408,10 +401,7 @@ runtime/segread segread
 engine/getangle getangle
 fate/presentation_input presinp
 fate/dispatcher dispatch
-fate/init_crush_bank crushini
 fate/game_loop gameloop
-fate/is_crush_sector crushchk
-fate/clear_crush_bank crushclr
 fate/init_object_sequences initseq
 fate/select_map selmap
 fate/shutdown shutdown

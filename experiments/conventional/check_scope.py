@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from check_collide import COLLIDE
-from check_defaults import DEFAULTS
+import check_defaults
 import check_front
 import check_menus
 import check_netlink
@@ -42,7 +42,8 @@ def trials():
     yield units(PALETTE.units)
     yield units(SLOPES.units)
     yield units(PCM.units)
-    yield units(DEFAULTS.units)
+    # Interpolation and status adjustment already have their own placements.
+    yield units(check_defaults.UNITS)
     movement = leaves(name for group in MOVEMENT.groups.values() for name in group)
     require(sum(size for _, size, _ in movement) == MOVEMENT.size, 'Movement coverage changed')
     yield movement + units(COLLIDE.units)

@@ -6,7 +6,8 @@ from pathlib import Path
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import *
 import verify_c_leaf as v
-from check_start_hook import image, DS
+from check_start_hook import DS
+from check_crushers import checked_image
 from check_save_status_message import private_image
 from check_ripple_stack import mutate_public_byte
 from le_fixups import read_le_fixups
@@ -149,7 +150,7 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     a = p.parse_args()
     exe = a.exe.read_bytes()
-    memory = image(exe)
+    memory = checked_image(exe, (a.build / 'crushers.obj').read_bytes())
     pointers = read_le_fixups(exe)['pointers']
     phases = [r for r in v.SAVE_DYNAMIC_LAYOUT['phases'] if r['phase'].startswith('save_players_') or r['object']=='svfinish']
     blobs = {name: (a.build/(name+'.obj')).read_bytes() for name in ('svoread', 'svfinish')}

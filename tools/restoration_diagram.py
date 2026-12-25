@@ -17,7 +17,7 @@ LINKED = (
     ('Palette and input', 1936, 107),
     ('Slope renderer', 4303 - 823, 254),
     ('PCM mixer', 10408, 640),
-    ('Board actors and object sequences', 32303 + 18114, 4535),
+    ('Board actors, sequences and crushers', 32303 + 18114 + 3766 + 391 + 181, 4535 + 133 + 34 + 17),
     ('Movement and collision queries', 16182 - 823, 242),
     ('Board path initializers', 13259, 839),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),

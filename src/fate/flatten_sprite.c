@@ -1,29 +1,6 @@
-#pragma pack(push, 1)
-typedef struct {
-    long x, y, z;
-    short cstat, tile;
-    char shade_palette_clip[2];
-    unsigned char xrepeat;
-    char reserved[2];
-    unsigned char yrepeat;
-    char reserved2[2];
-    short sector;
-    char remaining[12];
-    short lotag;
-    char tail[4];
-} CollisionSprite;
+#include "crush.h"
 
-typedef struct {
-    short wall_start, wall_count;
-    long ceiling_z, floor_z;
-    char reserved[28];
-} CollisionSector;
-
-#pragma pack(pop)
-
-extern CollisionSprite sprite[];
-extern CollisionSector sector[];
-extern short numsectors, tilesizy[];
+extern short tilesizy[];
 extern const char invalid_flatten_sector[];
 extern void report_game_error(const char *);
 #pragma aux report_game_error modify exact [eax];
@@ -32,8 +9,8 @@ extern void adjust_status_value(short);
 
 void flatten_sprite(short slot)
 {
-    CollisionSprite *target = &sprite[slot];
-    CollisionSector *where;
+    CrusherSprite *target = &sprite[slot];
+    CrusherSector *where;
     long height, middle;
     long flags;
     if (target->sector < 0 || target->sector >= numsectors)
@@ -69,7 +46,7 @@ extern void start_sequence(short);
 #pragma aux flatten_sprite modify exact [eax];
 void crush_sprite(short slot)
 {
-    CollisionSprite *target;
+    CrusherSprite *target;
     short actor_id;
     int actor;
     if (slot < 0 || (int)slot >= 4096)

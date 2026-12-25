@@ -12,7 +12,7 @@ complete game objects in demo order using the game's own main. The
 continuous block from interpolation through video settings. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
 [defaults target](#linked-board-and-sequence-initializers) links the board
-actor and object sequence initializers. The
+actor and object sequence initializers with the crusher and animation code. The
 [collision target](#linked-movement-and-collision-queries) links movement,
 height queries and collision detection from two archives. The
 [paths target](#linked-board-paths) links all 25 board paths and their
@@ -683,13 +683,12 @@ target nor the exact build needs an SOS archive.
 
 ## Linked board and sequence initializers
 
-`defaults` compiles two complete C files under `/4r /s /or /bt=dos`.
-The [board](../../src/fate/boardini.h) and [sequence](../../src/fate/objseq.h)
-headers give the initializers and [test caller](inithost.c) the same types.
-The caller supplies 501 actor slots and enough storage for sequence rows
-0 through 73. It references the first configured actor and the last
-sequence so the map checker can identify the caller as well as both
-archive members. These test arrays establish no final game data order.
+The `defaults` archive contains eight C modules. The [caller](inithost.c)
+provides 501 actor slots, sequence rows 0 through 73 and storage for
+the shared [crusher records](../../src/fate/crush.h). Its error, audio
+and sequence callbacks record distinct arguments to prevent Watcom from
+folding empty functions. This is a link-only trial. Do not run the image.
+The storage capacities and order belong to the trial.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target defaults
@@ -697,21 +696,36 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target defaults
 python experiments/conventional/check_defaults.py $a $rekit --repeat $b --reference work/reference.exe
 ```
 
-Use `--controls` with the exact build directory to compare the loose objects
-too. The reference executable and controls enter only the post-link checks.
-The two WMAKE stages used separate directories, WLIB archives and WLINK maps.
+Use `-Watcom100a work/historical-kit` on both build commands to repeat
+with the older compiler and DOS runtime. Use `--controls` on the verifier
+to compare all ten game objects with the exact build. Neither the demo
+nor the exact objects participate in compilation or linking.
 
-| Member | CODE bytes | DATA references | Trial address | Demo address |
-| --- | ---: | ---: | ---: | ---: |
-| `actinit.obj` | 32,303 | 2,579 | `0x10037` | `0x1e91a` |
-| `initseq.obj` | 18,114 | 1,956 | `0x17e66` | `0x3b609` |
+| Object | CODE bytes | Absolute | Relative | Trial address | Demo address |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `actinit` | 32,303 | 2,579 | 0 | `0x10010` | `0x1e91a` |
+| `initseq` | 18,114 | 1,956 | 0 | `0x17e3f` | `0x3b609` |
+| `crushers` | 3,270 | 106 | 53 | `0x1c501` | `0x3fccb` |
+| `flatsp` | 387 | 15 | 5 | `0x1d1c7` | `0x40991` |
+| `crushvw` | 109 | 12 | 0 | `0x1d34a` | `0x40b14` |
+| `animstep` | 243 | 24 | 2 | `0x1d3b7` | `0x2eeae` |
+| `anim` | 148 | 10 | 1 | `0x1d4aa` | `0x2efa1` |
+| `prestep` | 181 | 17 | 0 | `0x1d53e` | `0x37ee0` |
+| `interp` (loose) | 200 | 20 | 0 | `0x1d5f3` | `0x344e4` |
+| `statadj` (loose) | 203 | 14 | 2 | `0x1d6bb` | `0x1092e` |
 
-WLINK resolved all 4,535 references to 14 data symbols. The full trial
-image has 4,592 LE records for 4,587 distinct sites. Five fields cross page
-boundaries. Both executables have SHA-256
-`17e96dbabc6e4fa023a4aab4d1d67723aa9ded39a4571599757e53de02bb6bdb`.
-The strict archive comparison found only two WLIB timestamp differences.
-The [verifier](check_defaults.py) reports those differences separately.
+The [verifier](check_defaults.py) checks all 106 distinct external
+symbols against the demo. Of 63 calls, 28 reach restored game functions,
+two reach `fread` and `fwrite`, and 33 reach the three host callbacks.
+The 4,753 absolute fields comprise 4,737 data references and 16 local
+switch references. Both runtimes have four page splits across 17 pages.
+Two clean builds per runtime gave identical executables. The archives
+differed only in the eight member timestamps.
+
+| Runtime | LE records | Unique sites | SHA-256 |
+| --- | ---: | ---: | --- |
+| 10.5 | 4,917 | 4,913 | `9037c008102580ead16c3e4112f4a2378d83c67674691d7ce7d5134eddfdc511` |
+| 10.0a | 4,921 | 4,917 | `667c787e1f39b2bb21560e51ec979ffcd3acb78b0ac7d35caef053e38e4228c5` |
 
 ## Linked board paths
 

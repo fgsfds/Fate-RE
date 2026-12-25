@@ -10,23 +10,21 @@ from unicorn.x86_const import (
 )
 
 from check_start_hook import image
-from le_fixups import read_le_fixups
-from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
-)
+from check_crushers import checked_image, extent
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
 SYMBOL = 'update_level_effects_'
 ENTRY = FUNCTION_ADDRESSES[SYMBOL]
 DATA_BASE = 0x80000
 STACK, STOP = 0x3e0000, 0x3ff000
 BANK_INDEX = 3
-BANK = DATA_BASE + DATA_OFFSETS['_update_crusher_banks'] + 1032 * BANK_INDEX
-SECTORS = DATA_BASE + DATA_OFFSETS['_crusher_update_sectors']
+BANK = DATA_BASE + DATA_OFFSETS['_crush_banks'] + 1032 * BANK_INDEX
+SECTORS = DATA_BASE + DATA_OFFSETS['_sector']
 NUM_SECTORS = DATA_BASE + DATA_OFFSETS['_numsectors']
 DATA = {name: DATA_BASE + offset for name, offset in DATA_OFFSETS.items()}
 CALLBACKS = {
     'error': FUNCTION_ADDRESSES['report_game_error_'],
-    'goal': FUNCTION_ADDRESSES['get_animation_goal_'],
+    'goal': FUNCTION_ADDRESSES['getanimationgoal_'],
     'player': FUNCTION_ADDRESSES['check_crushed_player_'],
     'sprites': FUNCTION_ADDRESSES['check_crushed_sprites_'],
     'sound': FUNCTION_ADDRESSES['play_crusher_sound_'],
@@ -111,14 +109,8 @@ def exercise(mapped, body, records, goals, *, enabled=1, index=BANK_INDEX, error
 
 
 def check(executable, obj):
-    raw, size = LEAVES[SYMBOL]
-    code, refs = bind_leaf_details(obj, SYMBOL, DATA_OFFSETS, address=ENTRY,
-                                   functions=FUNCTION_ADDRESSES)
-    assert len(refs) == 8 and code == executable[raw:raw + size]
-    verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=FUNCTION_ADDRESSES)
-    mapped = image(executable)
-    original = bytes(mapped[ENTRY:ENTRY + size])
+    size, relocations = extent(SYMBOL)
+    original, restored = image(executable), checked_image(executable, obj)
 
     moving = dict(active=1, direction=2, opening=100, floor=4000, interval=16)
     no_shade = dict(moving, opening=1000)
@@ -147,7 +139,8 @@ def check(executable, obj):
         ([(10, 300, dict(restart=1))],
          {}, ([(0, 0, 0, 0, 0, 0, 0)], [('activate', BANK_INDEX, 10)])),
     )
-    for body in (original, relocated):
+    for mapped in (original, restored):
+        body = mapped[ENTRY:ENTRY + size]
         for entries, goals, expected in cases:
             actual = exercise(mapped, body, entries, goals)
             assert actual == expected, (actual, expected)
@@ -155,7 +148,7 @@ def check(executable, obj):
         exercise(mapped, body, [], {}, index=25, error='_crusher_update_bad_bank')
         exercise(mapped, body, [], {}, enabled=0, error='_crusher_update_disabled')
         exercise(mapped, body, [(16, 500, {})], {}, error='_crusher_update_bad_sector')
-    print(f'PASS: {size} exact bytes, {len(refs)} LE relocations, {len(cases) + 4} crusher scenarios for original and C')
+    print(f'PASS: {size} exact bytes, {relocations} LE relocations, {len(cases) + 4} crusher scenarios for original and C')
 
 
 if __name__ == '__main__':

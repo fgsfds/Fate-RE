@@ -91,13 +91,21 @@ defaults : defaults.exe .SYMBOLIC
 actinit.obj : actinit.c boardini.h
 initseq.obj : initseq.c objseq.h
 
-inithost.obj : inithost.c boardini.h objseq.h
+crushers.obj : crushers.c crush.h
+flatsp.obj : flatsp.c crush.h
+crushvw.obj : crushvw.c
+animstep.obj : animstep.c
+anim.obj : anim.c
+prestep.obj : prestep.c
+
+inithost.obj : inithost.c boardini.h objseq.h crush.h
     $(CC) inithost.c $(HOSTFLAGS) /fo=$@
 
-defaults.lib : actinit.obj initseq.obj
-    $(AR) defaults.lib /n /b +initseq.obj +actinit.obj
+defaults.lib : actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
+               animstep.obj anim.obj prestep.obj defaults.lst
+    $(AR) defaults.lib /n /b @defaults.lst
 
-defaults.exe : inithost.obj defaults.lib defaults.rsp
+defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
     $(LD) @defaults.rsp
 
 pcm : pcm.exe .SYMBOLIC
