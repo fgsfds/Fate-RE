@@ -58,7 +58,10 @@ class Registrations(unittest.TestCase):
         units = {unit.name: unit for unit in build.load_units()}
         self.assertEqual(units['timercb'].flags, '/3r /s /od /bt=dos')
         self.assertEqual(units['peffspn'].flags, '/3r /s /or /oa /bt=dos')
-        self.assertEqual(units['rtmemcpy'].flags, '/4r /s /or /ot /ms /r /bt=dos')
+        # /ot changes the alignment of these members even when their CODE agrees.
+        for name, module in (('rtmemcpy', 'memcpy'), ('rtfmemcp', 'fmemcpy')):
+            self.assertEqual(units[name].flags, f'/4r /ms /r /s /or /fpc /zl /zld /nm={module} /bt=dos')
+        self.assertEqual(units['rtmemst'].flags, '/4r /s /or /ot /ms /r /bt=dos')
         self.assertIn('/dFATE_DOS_SHORT_NAMES', units['cacheunt'].flags)
         self.assertEqual(units['path01'].filename, 'brdpath.c')
         self.assertIn('/dBOARD_INDEX=24', units['path25'].flags)

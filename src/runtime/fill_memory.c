@@ -20,7 +20,7 @@ extern unsigned pattern_in_edx(unsigned);
 extern unsigned fill_count(void);
 #pragma aux fill_count = value [ebx] modify exact [];
 extern void fill_byte_pattern(void *, unsigned, unsigned);
-#pragma aux fill_byte_pattern parm [eax] [edx] [ecx] modify exact [eax edx ecx];
+#pragma aux fill_byte_pattern "__STOSB" parm [eax] [edx] [ecx] modify exact [eax edx ecx];
 
 void *memset(void *, int, unsigned);
 #pragma aux memset modify exact [eax edx ecx];

@@ -449,6 +449,29 @@ The 10.5 `nfree` adds two fields. Together they explain the increase from
 above and provide no additional source credit. They distinguish the runtime
 libraries even where both compilers produce identical game code.
 
+### String library controls
+
+The [string trial](../experiments/conventional/README.md#linked-strings-and-memory)
+uses WCC386 and WASM 10.5 with no C library. Both linkers accept the
+entry point from the OMF MODEND record emitted by `end strstart`. WLINK
+10.0 rejected the `option start` spelling tested with 10.5.
+
+All 21 linked CODE modules match the 10.0a CLIB3R member layouts,
+instructions and fixups after accounting for same-address aliases.
+Eleven also match 10.5. Seven source objects reproduce the complete
+10.5 member byte for byte, including the OMF records. These are
+`strcpy`, `strlen`, `strtok`, `_fmemmove`, `strncpy`, `strncmp` and
+the delimiter bitmap builder. Both libraries contain the same 257-byte
+character table. The [post-link comparison](../experiments/conventional/check_strings.py)
+reads each archive by physical ordinal.
+
+Changing `/ot` changes alignment without changing the instructions in
+these three objects. With `/or`, both near and far `memcpy` use byte
+alignment, while `memset` needs `/or /ot` for paragraph alignment.
+The original `__STOSB` and `__STOSD` share one paragraph-aligned object.
+The stream link now uses this same source and selects one fewer CLIB3R
+member. Both linkers place every stream relocation within a single page.
+
 ## Palette link and DOS prefix
 
 The [conventional palette build](../experiments/conventional/README.md#linked-palette-and-input)

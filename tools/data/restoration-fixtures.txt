@@ -130,6 +130,7 @@ check_mouse_scale {exe} {build}/mouseui.obj | mouseui
 check_mouse_button_menu {exe} {build}/mouseui.obj | mouseui
 check_crt_tables {exe} {build} | crtinit crtfinal
 check_string_search {exe} {build}/strfind.obj | strfind rtstrchr
+check_runtime_strings {exe} | rtctype rtatoi rtstrcpy rtstrlen rtstric rtnicmp rtncpy rtncmp rtstrupr catseg rtstrchr rtmemst
 check_tokenize {exe} {build} | delimmap rttok rtmemst
 check_board_5_script {exe} {build}/boards.obj | boards
 check_board_7_script {exe} {build}/boards.obj | boards

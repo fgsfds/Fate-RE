@@ -375,7 +375,6 @@ FUNCTION_ADDRESSES.update({
 
 FUNCTION_ADDRESSES['__GETDS'] = 0x601d4
 FUNCTION_ADDRESSES['memset_'] = 0x61350
-FUNCTION_ADDRESSES['fill_byte_pattern_'] = 0x62de0
 FUNCTION_ADDRESSES['sopen_'] = 0x6138c
 
 
@@ -2890,6 +2889,9 @@ CODE_OFFSETS.update({
 
 # These small-model operands address the original DATA object through DS.
 # Each entry identifies the exact routine, operand, external, and opcode.
+# Menu objects use the descriptive name for the same CRT character table.
+DATA_OFFSETS['__IsTable'] = DATA_OFFSETS['_character_types']
+
 SMALL_MODEL_DATA_REFERENCES = {
     'sopen_': {
         238: ('_file_creation_mask', b'\x33\x05'),
@@ -21369,15 +21371,15 @@ LEAF_CODE_SLICES['resize_heap_growth_segment_'] = ('resize_heap_growth_segment_'
 LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_', True)}
 
 LEAVES['strcat_prologue_'] = (0x85823, 7)
-LEAF_CODE_SLICES['strcat_prologue_'] = ('strcat_', 0, 7, 47)
+LEAF_CODE_SLICES['strcat_prologue_'] = ('runtime_strcat_segmented_', 0, 7, 51)
 LEAVES['strcat_scan_copy_'] = (0x8582d, 15)
-LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 7, 22, 47)
+LEAF_CODE_SLICES['strcat_scan_copy_'] = ('runtime_strcat_segmented_', 10, 25, 51)
 LEAVES['strcat_copy_pair_'] = (0x85842, 14)
-LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
+LEAF_CODE_SLICES['strcat_copy_pair_'] = ('runtime_strcat_segmented_', 27, 41, 51)
 LEAVES['strcat_restore_dest_'] = (0x85852, 1)
-LEAF_CODE_SLICES['strcat_restore_dest_'] = ('strcat_', 40, 41, 47)
+LEAF_CODE_SLICES['strcat_restore_dest_'] = ('runtime_strcat_segmented_', 43, 44, 51)
 LEAVES['strcat_epilogue_'] = (0x85854, 6)
-LEAF_CODE_SLICES['strcat_epilogue_'] = ('strcat_', 41, 47, 47)
+LEAF_CODE_SLICES['strcat_epilogue_'] = ('runtime_strcat_segmented_', 45, 51, 51)
 LEAF_CONTEXT_SHA256['runtime_strcat_segmented_'] = '8d9e36460d9b4d8e15baf476b10b63ba133544ad37125dfc25680a64283e64c7'
 LEAF_CONTEXT_FIXUPS['runtime_strcat_segmented_'] = {}
 LEAVES['strcat_segment_enter_'] = (0x8582a, 3)
@@ -21385,8 +21387,7 @@ LEAF_CODE_SLICES['strcat_segment_enter_'] = ('runtime_strcat_segmented_', 7, 10,
 LEAVES['strcat_segment_restore_'] = (0x85853, 1)
 LEAF_CODE_SLICES['strcat_segment_restore_'] = ('runtime_strcat_segmented_', 44, 45, 51)
 
-LEAVES['copy_string_pair_'] = (0x85933, 31)
-LEAF_CODE_SLICES['copy_string_pair_'] = ('copy_string_pair_', 0, 31, 31)
+LEAVES['strcpy_'] = (0x85933, 31)
 
 LEAVES['round_allocation_size_'] = (0x8a5a8, 21)
 LEAF_CODE_SLICES['round_allocation_size_'] = ('round_allocation_size_', 0, 21, 21)
@@ -21783,7 +21784,7 @@ LEAVES['near_allocate_'] = (0x8686d, 227)
 # These runtime objects use target-framed near calls and DATA in DGROUP.
 # Require whole CODE, the complete public layout and ordered FIXUPP names.
 WHOLE_DGROUP_PUBLICS = {
-    'near_allocate_': (), 'free_': (), 'strtok_': (),
+    'near_allocate_': (), 'free_': (), 'strtok_': (), 'atoi_': (),
     '__setbits_': ((3, 0, '__Bits'),),
 }
 LEAF_CONTEXT_SHA256['near_allocate_'] = '59021df45a39d61bf83b6c3f95b15b684211b7b6eba09678421c439c5bc18ff8'
@@ -21791,11 +21792,13 @@ LEAF_CONTEXT_RECORD_SHA256['near_allocate_'] = 'e108d8cffecc57e2a71365f161eb2be2
 LEAF_CONTEXT_SHA256['free_'] = 'f872cf9e9cc4681fe34a5b1ea5bced4a588cdb14bf3e3fedcaa35349f2d240f0'
 LEAF_CONTEXT_RECORD_SHA256['free_'] = 'f93af38f0320a303749eedd4ccc1b05173783931070a8dc1bfc9e17d023d0c0a'
 LEAF_CONTEXT_SHA256['memset_'] = '1375112f4506731219a65b00cc60b6528052ad6340b85c536d1bc4e55fb6f707'
-LEAF_CONTEXT_RECORD_SHA256['memset_'] = '2718ce9d05a2b89b9360268a30b1337f68f8c5fc6dbbe4982aec6d14005e1226'
+LEAF_CONTEXT_RECORD_SHA256['memset_'] = 'f0bf9e732b20a2b12986366e72131cfc30333c96b0a20fcb4130f8c4dae427fa'
 
 # Near search, tokenizer and delimiter table.
 LEAF_CONTEXT_SHA256['strstr_'] = '171be38107a07f478f46485f7b5d88044ead4db1ef28a95470bef8d3c5200f35'
 LEAF_CONTEXT_RECORD_SHA256['strstr_'] = 'd2388097d5c4c45ad16bdc36ac42722cf6f596e4f7ed1ef035782d90667c3f2f'
+LEAF_CONTEXT_SHA256['atoi_'] = '027111dcb71bcdb84d3b9636ff2c9adf6be9f1d2085d9f44315213ff52224776'
+LEAF_CONTEXT_RECORD_SHA256['atoi_'] = 'c436ff41ebfe0ec03afc6476474e38a15aaa88755968f03b48e4e998a7ecadd5'
 LEAF_CONTEXT_SHA256['strtok_'] = '1da2cc9e536d588f187e1a7f1d155380faa27f26d32b8c46df4335798c0e76ae'
 LEAF_CONTEXT_RECORD_SHA256['strtok_'] = '40214746f1424b8ab57c666c28edb1cb6e00b634d588930fdc96aa02e69c3ca2'
 LEAF_CONTEXT_SHA256['__setbits_'] = '3e3bd01b7fe37807b4916af02df35fcc2322d708ecda16a8a80857020380f36d'

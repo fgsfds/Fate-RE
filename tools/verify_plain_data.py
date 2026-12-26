@@ -11,6 +11,7 @@ from omf_fixups import read_fixups
 UNITS = {
     name: (kind, raw, ds, size, publics)
     for kind, name, raw, ds, size, publics in (
+        ('CRT character classes', 'rtctype', 0x9d520, 0x1f20, 257, (('__IsTable', 0),)),
         ('Build video strings and renderer diagnostics', 'vidmsgs', 0x9cf44, 0x1944, 696,
          (('_video_dos_allocation_error', 0), ('_map_video_allocate_error', 27),
           ('_map_video_linear_error', 57), ('_map_video_base_error', 93), ('_map_video_limit_error', 125),

@@ -6,6 +6,7 @@ LD = wlink
 CFLAGS = /4r /s /or /bt=dos
 HOSTFLAGS = /4r /s /os /bt=dos
 STREAMFLAGS = /4r /s /or /ms /r /bt=dos
+STRINGFLAGS = /4r /ms /r /s /fpc /zl /zld /bt=dos
 GAME = interp.obj intdraw.obj
 BUILD = ksqrt.obj krand.obj slphgt.obj
 SUPPORT = host.obj state.obj returns.obj
@@ -118,6 +119,55 @@ defaults.lib : actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
 defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
     $(LD) @defaults.rsp
 
+# Self-contained string and memory routines. Keep the CODE order in strings.rsp.
+strings : strings.exe .SYMBOLIC
+
+rtstrcpy.obj : rtstrcpy.c
+    $(CC) rtstrcpy.c $(STRINGFLAGS) /or /nm=strcpy /fo=$@
+rtstrlen.obj : rtstrlen.c
+    $(CC) rtstrlen.c $(STRINGFLAGS) /or /os /nm=strlen /fo=$@
+rtatoi.obj : rtatoi.c rtctype.h
+    $(CC) rtatoi.c $(STRINGFLAGS) /os /nm=atoi /fo=$@
+rtitoa.obj : rtitoa.c rtdigits.h
+    $(CC) rtitoa.c $(STRINGFLAGS) /or /nm=itoa /fo=$@
+rtmemmv.obj : rtmemmv.c
+    $(CC) rtmemmv.c $(STRINGFLAGS) /or /nm=memmove /fo=$@
+rtstric.obj : rtstric.c rtdiff.h
+    $(CC) rtstric.c $(STRINGFLAGS) /or /nm=stricmp /fo=$@
+rtfill.obj : rtfill.asm rtfill.inc
+strstart.obj : strstart.asm
+rtstrupr.obj : rtstrupr.c
+    $(CC) rtstrupr.c $(STRINGFLAGS) /or /nm=strupr /fo=$@
+strfind.obj : strfind.c
+    $(CC) strfind.c $(STRINGFLAGS) /or /nm=strstr /fo=$@
+rttok.obj : rttok.c
+    $(CC) rttok.c $(STRINGFLAGS) /or /ol /nm=strtok /fo=$@
+# /ot keeps the instructions but changes both alignments to paragraph.
+# /or alone reproduces the byte-aligned CODE in the historical library.
+rtmemcpy.obj : rtmemcpy.c
+    $(CC) rtmemcpy.c $(STRINGFLAGS) /or /nm=memcpy /fo=$@
+rtfmemcp.obj : rtfmemcp.c
+    $(CC) rtfmemcp.c $(STRINGFLAGS) /or /nm=fmemcpy /fo=$@
+rtncpy.obj : rtncpy.c
+    $(CC) rtncpy.c $(STRINGFLAGS) /or /nm=strncpy /fo=$@
+rtncmp.obj : rtncmp.c
+    $(CC) rtncmp.c $(STRINGFLAGS) /or /nm=strncmp /fo=$@
+rtctype.obj : rtctype.c rtctype.h
+    $(CC) rtctype.c $(STRINGFLAGS) /or /nm=istable /fo=$@
+delimmap.obj : delimmap.c
+    $(CC) delimmap.c $(STRINGFLAGS) /or /nm=bits /fo=$@
+rtltoa.obj : rtltoa.c rtdigits.h
+    $(CC) rtltoa.c $(STRINGFLAGS) /or /nm=ltoa /fo=$@
+rtnicmp.obj : rtnicmp.c rtdiff.h
+    $(CC) rtnicmp.c $(STRINGFLAGS) /or /nm=strnicmp /fo=$@
+rtstrchr.obj : rtstrchr.c
+    $(CC) rtstrchr.c $(STRINGFLAGS) /or /nm=strchr /fo=$@
+strings.exe : rtstrcpy.obj rtstrlen.obj rtmemst.obj rtatoi.obj rtitoa.obj rtmemmv.obj &
+              rtstric.obj asciiup.obj rtfill.obj rtstrupr.obj strfind.obj rttok.obj &
+              rtfmove.obj rtmemcpy.obj rtfmemcp.obj rtncpy.obj rtncmp.obj rtctype.obj &
+              delimmap.obj rtltoa.obj rtnicmp.obj rtstrchr.obj strstart.obj strings.rsp
+    $(LD) @strings.rsp
+
 # Stream services stay in demo order, including adjacent helper entries.
 streams : streams.exe .SYMBOLIC
 
@@ -134,7 +184,7 @@ rtfwrite.obj : rtfwrite.c rtstream.h
 nearmal.obj : nearmal.c heapreg.h
     $(CC) nearmal.c $(STREAMFLAGS) /fo=$@
 rtmemst.obj : rtmemst.c
-    $(CC) rtmemst.c $(STREAMFLAGS) /fo=$@
+    $(CC) rtmemst.c $(STREAMFLAGS) /ot /fo=$@
 dosfree.obj : dosfree.c heapreg.h
     $(CC) dosfree.c $(STREAMFLAGS) /ol /fo=$@
 heapvars.obj : heapvars.c heapreg.h
@@ -197,7 +247,7 @@ dossstat.obj : dossstat.c
 
 streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj rtfwrite.obj &
               nearmal.obj rtmemst.obj rtopen.obj rtlseek.obj rtread.obj dosfree.obj clthunk.obj rtwrite.obj &
-              asciiup.obj stdwrap.obj rtgetch.obj segread.obj dosint.obj rtfmove.obj dosacc.obj rtflen.obj &
+              asciiup.obj rtfill.obj stdwrap.obj rtgetch.obj segread.obj dosint.obj rtfmove.obj dosacc.obj rtflen.obj &
               asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj rtfgetc.obj &
               pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj rtstack.obj &
               dosframe.obj erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj dosio.obj dossstat.obj &

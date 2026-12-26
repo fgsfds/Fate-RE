@@ -1,4 +1,4 @@
-extern const unsigned char character_types[];
+#include "rtctype.h"
 /* Match the CRT character-table index and its eight-bit wraparound. */
 extern unsigned char byte_in_dl(unsigned char);
 #pragma aux byte_in_dl = parm [dl] value [dl] modify exact [];
@@ -20,7 +20,7 @@ int atoi(const char *text)
     union { unsigned whole; unsigned char byte[4]; } digit;
     for (;;) {
         index = byte_register(byte_in_dl((unsigned char)*text) + 1) & 0xff;
-        if (!(character_types[index] & 2))
+        if (!(_IsTable[index] & RT_SPACE))
             break;
         ++text;
     }
@@ -31,7 +31,7 @@ int atoi(const char *text)
     sum = sum_in_ebx(0);
     for (;;) {
         index = byte_register(byte_in_dl((unsigned char)*text) + 1) & 0xff;
-        if (!(character_types[index] & 0x20))
+        if (!(_IsTable[index] & RT_DIGIT))
             break;
         sum = sum_in_ebx(sum * 10);
         digit.whole = value_in_edx(0);

@@ -189,13 +189,16 @@ caches the last region used by free and tests address order.
 Use WCC386 10.5 with `/4r /s /or /ms /r /bt=dos` and add `/ol` for
 release. All 20 symbolic fixups in these two wrappers and
 [memset](../src/runtime/fill_memory.c) use the target as their frame.
+Add `/ot` for the fill wrapper to match the paragraph alignment of
+`set386` in both archives. Its call targets `__STOSB` directly.
+[The two pattern fills](../src/runtime/rtfill.inc) assemble in both
+NASM and WASM, replacing the 163-byte `__stos` library member.
+
 The [stream experiment](../experiments/conventional/check_streams.py)
-checks these three contributions alongside seven file I/O units.
-The ten Watcom 10.0a CLIB3R members match 2,775 CODE bytes and 61 fixups
-after mapping external names and same-address aliases. Only `set386`
-matches from 10.5. Both archives request paragraph alignment for that
-member, while the C object requests byte alignment. The library comparison
-checks this difference explicitly. This evidence identifies matching
+checks these four contributions alongside seven file I/O units.
+The eleven Watcom 10.0a CLIB3R members match 2,938 CODE bytes and 61
+fixups after mapping external names and same-address aliases. Of these,
+`set386` and `__stos` also match in 10.5. These results identify matching
 runtime implementations without establishing a unique game compiler.
 
 ## Far-memory move

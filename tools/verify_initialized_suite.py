@@ -309,7 +309,8 @@ def verify(exe, directory, binaries):
         (0x1ec0, 48, ()),
         (0x1efb, 1, ()),
         (0x1f17, 1, ()),
-        (0x1f1d, 263, ()),
+        (0x1f1d, 3, ()),  # before the EOF and character class table
+        (0x2021, 3, ()),  # before the delimiter masks
         (0x12d91, 3, ()),  # dword alignment before the archive state
         (0x12dd2, 2, ()),  # dword alignment after the 46-byte text record
         (0x13bb0, 16, ()),

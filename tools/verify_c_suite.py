@@ -538,8 +538,8 @@ OBJECT_NAMES.update({'abs_': 'intabs',
                      '__null_int23_exit_': 'rtirq', '_disable_': 'rtirq', '_enable_': 'rtirq'})
 OBJECT_NAMES['fpu_address_absolute_context_'] = 'absaddr'
 
-UPPERCASE_STRINGS = ('uppercase_output_', 'strupr_')
-OBJECT_NAMES.update(dict.fromkeys(UPPERCASE_STRINGS, 'rtstr'))
+OBJECT_NAMES['uppercase_output_'] = 'rtstr'
+OBJECT_NAMES['strupr_'] = 'rtstrupr'
 
 
 OBJECT_NAMES['shutdown_serial_network_'] = 'serstop'
@@ -549,8 +549,11 @@ OBJECT_NAMES['discard_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES['save_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES.update({'restore_level_modifications_': 'levrest', 'save_level_modifications_': 'levsave'})
 
-STRING_FORMAT_HELPERS = ('strncpy_', 'strncmp_', 'strcat_prologue_', 'strcat_scan_copy_', 'strcat_copy_pair_', 'strcat_restore_dest_', 'strcat_epilogue_', 'copy_string_pair_')
-OBJECT_NAMES.update(dict.fromkeys(STRING_FORMAT_HELPERS, 'strmore'))
+OBJECT_NAMES.update({'strncpy_': 'rtncpy', 'strncmp_': 'rtncmp', 'strcpy_': 'rtstrcpy'})
+STRCAT_INTRINSIC = ('strcat_prologue_', 'strcat_segment_enter_', 'strcat_scan_copy_',
+                    'strcat_copy_pair_', 'strcat_restore_dest_', 'strcat_segment_restore_',
+                    'strcat_epilogue_')
+OBJECT_NAMES.update(dict.fromkeys(STRCAT_INTRINSIC, 'catseg'))
 
 FORMATTED_OUTPUT = ('vsprintf_', 'vsprintf_putc_', 'stream_format_putc_')
 OBJECT_NAMES.update(dict.fromkeys(FORMATTED_OUTPUT, 'printfmt'))
@@ -565,8 +568,8 @@ OBJECT_NAMES['write_stream_format_'] = 'streamfm'
 OBJECT_NAMES.update(dict.fromkeys(('split_path_', 'path_noop_', 'make_path_'), 'pathutil'))
 OBJECT_NAMES.update(dict.fromkeys(('utoa_', 'itoa_'), 'rtitoa'))
 OBJECT_NAMES.update(dict.fromkeys(('ultoa_', 'ltoa_'), 'rtltoa'))
-ASCII_CASE_COMPARISONS = ('stricmp_', 'strnicmp_')
-OBJECT_NAMES.update(dict.fromkeys(ASCII_CASE_COMPARISONS, 'rtstric'))
+OBJECT_NAMES['stricmp_'] = 'rtstric'
+OBJECT_NAMES['strnicmp_'] = 'rtnicmp'
 OBJECT_NAMES['memmove_'] = 'rtmemmv'
 OBJECT_NAMES['memset_'] = 'rtmemst'
 DOS_OPEN = ('open_', 'sopen_', '__set_binary_')
@@ -3893,7 +3896,8 @@ GROUPS = {
     'pathutil': (341, ('split_path_', 'path_noop_', 'make_path_')),
     'rtitoa': (138, ('utoa_', 'itoa_')),
     'rtltoa': (137, ('ultoa_', 'ltoa_')),
-    'rtstric': (144, ASCII_CASE_COMPARISONS),
+    'rtstric': (57, ('stricmp_',)),
+    'rtnicmp': (87, ('strnicmp_',)),
     'rtmemmv': (76, ('memmove_',)),
     'rtmemst': (24, ('memset_',)),
     'rtopen': (590, DOS_OPEN),
@@ -3917,14 +3921,18 @@ GROUPS = {
     'fpu': (39, CONFIGURE_FPU),
     'heaprnd': (122, HEAP_REQUEST_ROUTINES),
     'rtshell': (38, ('select_shell_switch_',)),
-    'strmore': (156, STRING_FORMAT_HELPERS),
+    'rtncpy': (37, ('strncpy_',)),
+    'rtncmp': (41, ('strncmp_',)),
+    'catseg': (51, STRCAT_INTRINSIC),
+    'rtstrcpy': (31, ('strcpy_',)),
     'serstop': (123, ('shutdown_serial_network_',)),
     'joinnet': (236, ('send_network_join_request_',)),
     'ipxsock': (214, ('set_network_socket_',)),
     'savboard': (582, ('save_level_and_load_board_', 'discard_level_and_load_board_')),
     'levrest': (220, ('restore_level_modifications_',)),
     'levsave': (206, ('save_level_modifications_',)),
-    'rtstr': (55, UPPERCASE_STRINGS),
+    'rtstr': (24, ('uppercase_output_',)),
+    'rtstrupr': (31, ('strupr_',)),
     'intabs': (7, ('abs_',)),
     'absaddr': (6, ('fpu_address_absolute_context_',)),
     'cosine': (13, ('cosine_extended',)),
@@ -5108,8 +5116,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 
-COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
-    ('strncpy_', 0), ('strncmp_', 37), ('strcat_', 78), ('copy_string_pair_', 125))
+COMPILER_GROUP_PUBLIC_LAYOUTS['catseg'] = (('runtime_strcat_segmented_', 0),)
 
 # The scan estimate uses two slices of one compiler public.
 from heap_field_placements import ORIGINAL_SIZES as HEAP_FIELD_ORIGINAL_SIZES
@@ -5647,7 +5654,6 @@ OBJECT_NAMES.update({f'x87_top_index_{raw:x}_': 'x87top' for raw in TOP_INDEX_OF
 from x87_top_placements import STATUS_DX_OFFSETS
 OBJECT_NAMES.update({f'x87_status_dx_{raw:x}_': 'x87top' for raw in STATUS_DX_OFFSETS})
 
-OBJECT_NAMES.update(dict.fromkeys(('strcat_segment_enter_', 'strcat_segment_restore_'), 'catseg'))
 OBJECT_NAMES['signed_integer_pack_flags_'] = 'flrexp'
 OBJECT_NAMES.update({f'timer_vector_number_{raw:x}_': 'tvnoop'
                      for raw in (0x8a3fe, 0x8a413, 0x8a4fa)})

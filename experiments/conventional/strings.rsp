@@ -1,0 +1,9 @@
+system dos4g
+name strings.exe
+option verbose
+option map=strings.map
+option nodefaultlibs
+file rtstrcpy.obj,rtstrlen.obj,rtmemst.obj,rtatoi.obj,rtitoa.obj,rtmemmv.obj
+file rtstric.obj,asciiup.obj,rtfill.obj,rtstrupr.obj,strfind.obj,rttok.obj
+file rtfmove.obj,rtmemcpy.obj,rtfmemcp.obj,rtncpy.obj,rtncmp.obj,rtctype.obj
+file delimmap.obj,rtltoa.obj,rtnicmp.obj,rtstrchr.obj,strstart.obj

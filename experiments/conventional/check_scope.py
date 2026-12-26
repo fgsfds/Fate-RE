@@ -18,6 +18,7 @@ from check_pcm import PCM
 import check_render
 import check_scripts
 import check_streams
+import check_strings
 import check_syncplay
 from check_slopes import SLOPES
 from check_unit import EDITOR, MOVEMENT
@@ -81,6 +82,7 @@ def trials():
     # The script harness consumes real point, sector and RNG helpers already counted above.
     yield check_scripts.RANGES + [row[:3] for row in check_scripts.ENGINE.values()]
     yield [(start, size, None) for start, size, _ in map(check_streams.layout, check_streams.CODE)]
+    yield [(start, size, None) for start, size, _ in map(check_strings.layout, check_strings.CODE)]
 
 
 def verify(image):

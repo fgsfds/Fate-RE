@@ -132,22 +132,10 @@ data_1efb:
 data_1f17:
     db 0x00
 
-character_classification:
-    times 4 db 0x00
-    times 9 db 0x01
-    times 5 db 0x03
-    times 18 db 0x01
-    db 0x0a
-    times 15 db 0x0c
-    times 10 db '8'
-    times 7 db 0x0c
-    db 'XXXXXXHHHHHHHHHHHHHHHHHHHH'
-    times 6 db 0x0c
-    times 6 db 0x98
-    times 20 db 0x88
-    times 4 db 0x0c
-    db 0x01
-    times 131 db 0x00
+before_character_classes:
+    times 3 db 0
+after_character_classes:
+    times 3 db 0
 
 alignment_after_animation_defaults:
     times 3 db 0x00

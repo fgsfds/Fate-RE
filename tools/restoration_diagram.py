@@ -34,7 +34,9 @@ LINKED = (
     ('Playback, spawn, teleport, ripples and RNG', 2910 + 58, 136 + 1),
     ('Level scripts and gameplay', 2 + 815 + 462 + 737 + 935 + 308 + 941 + 433 + 334 + 582 + 1245 + 647,
      55 + 34 + 46 + 81 + 23 + 61 + 23 + 24 + 41 + 113 + 31),
-    ('Stream and DOS file services', 7168, 54),
+    ('Stream and DOS file services', 7331, 54),
+    # The stream trial already covers memset, toupper, both fill functions and _fmemmove.
+    ('String and memory functions', 1554 - 24 - 14 - 163 - 98, 10),
 )
 ARCHIVED = ()
 
@@ -127,11 +129,13 @@ def trial_details(total):
         'projectiles, floating sprites, teleporters, board save and restore, loading',
         'and status use shared game state. Temporary callbacks for boards 3 and 4',
         'are excluded.',
-        'The stream trial links 76 entries, the DOS error table, descriptor defaults',
+        'The stream trial links 78 entries, the DOS error table, descriptor defaults',
         'and near-heap state. WLINK resolves allocation, release, the descriptor',
         'pointer and both references to the interrupt vector table. The total',
         'excludes the test harness, CLIB3R support code and linker padding.',
-        'The network trial includes',
+        'The string trial links 21 CODE modules without a runtime library. It',
+    'shares 299 bytes with the stream trial, including both assembly fills.',
+    'The network trial includes',
         'the two engine heap wrappers and all 15 packet exits. The multiplayer',
         'trial links that same library to input, frame processing, packet reception,',
         'the overlay and player synchronization. It adds 15 internal calls. The counts',

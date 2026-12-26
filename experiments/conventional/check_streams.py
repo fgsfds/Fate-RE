@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import sys
 
+import check_strings
 from check_library import CLIB105, LEGACY
 from check_storage import data_scopes
 from verify import DEMO, report, require
@@ -20,7 +21,7 @@ from historical_vendor import inventory
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
     nearmal rtmemst rtopen rtlseek rtread dosfree clthunk rtwrite
-    asciiup stdwrap rtgetch segread dosint rtfmove dosacc rtflen
+    asciiup rtfill stdwrap rtgetch segread dosint rtfmove dosacc rtflen
     asciilow errno alstream rtrecycl rtfseek strmbuf rawread rtfgetc
     pspsel rtflush cldesc rtfputc isatty doserrno iomode rtstack
     dosframe erraddr rttell conread dwrite dosunlnk dosio dossstat
@@ -37,22 +38,22 @@ STORAGE = {'errvals': ('_dos_errno_values', 20, 0x34), 'dosdesc': ('_descriptor_
 HEAP_FIELDS = {'_near_heap_head': 0, '_near_heap_rover': 4, '_largest_prior_free_block': 8}
 DATA_SIGNATURE = 'd7a75c387055dd177e1ea644ce4f83eec0c020f5c6bbc7f29abd6a915ee6b830'
 CRT = tuple('''
-    stk386 crwd386 umaskval iob heapmod grownear nmemneed __stos memalloc cstrt386
+    stk386 crwd386 umaskval iob heapmod grownear nmemneed memalloc cstrt386
     xmsg stinit minreal heapen sbrk386 amblksiz cmain386 inirt386 seg386 enterdb
     initfile ioexit errno cinit ___argc exit allocfp seterrno
 '''.split())
 IMAGES = {
-    CLIB105: (11392, 185, 184, 1, 'e4490e811a50a2a75bbf1f1be98d00f0882d88a35e6ed336ca8b9ab40d3d5338'),
-    LEGACY: (10832, 186, 185, 1, '1771eca7d5e458581ee9c4e44f045711c0ad5c2362c898f66484f277e8f726f9'),
+    CLIB105: (11392, 184, 184, 0, 'af0f351a84746fdea2c7304352728be04964ab374e9e24438be7d2e3e10de9db'),
+    LEGACY: (10832, 185, 185, 0, '9dc68d4cfb2e7a8dd5c152f02d43f564c2e4050a9902adc305faf36eb9b518bc'),
 }
 
 # Post-link controls only. Select complete members by physical ordinal.
-# Five providers come from the linked CRT. Compare the other members to source.
-PROVIDERS = {LEGACY: (3, 56, 165, 293, 305), CLIB105: (19, 142, 431, 438, 448)}
+# Four providers come from the linked CRT. Compare the other members to source.
+PROVIDERS = {LEGACY: (3, 165, 293, 305), CLIB105: (142, 431, 438, 448)}
 SOURCE_MEMBERS = {
     'rtfread': (154, 110), 'rtfwrite': (159, 136), 'rtopen': (324, 453),
     'rawread': (328, 471), 'dwrite': (329, 472), 'rtread': (330, 473), 'rtwrite': (337, 480),
-    'rtmemst': (11, 247), 'dosfree': (299, 429), 'nearmal': (304, 447),
+    'rtmemst': (11, 247), 'rtfill': (56, 19), 'dosfree': (299, 429), 'nearmal': (304, 447),
     'dosframe': (4, 421), 'dosio': (30, 39), 'rtfmove': (246, 238), 'segread': (285, 427),
     'dossstat': (35, 32), 'dosacc': (339, 489),
 }
@@ -66,7 +67,7 @@ CRT_NAMES = {
     '__doserror_': 'dos_search_status_', '_dosret0_': 'dosret0_',
     '___nheapbeg': '_near_heap_head', '___MiniHeapRover': '_near_heap_rover',
     '___LargestSizeB4MiniHeapRover': '_largest_prior_free_block', '___nheap_clean': '_near_heap_clean',
-    '__ExpandDGROUP_': 'expand_dgroup_', '__nmemneed_': 'request_more_heap_', '__STOSB': 'fill_byte_pattern_',
+    '__ExpandDGROUP_': 'expand_dgroup_', '__nmemneed_': 'request_more_heap_',
 }
 
 
@@ -147,10 +148,6 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
         if unit == 'dossstat':
             require(segment['attributes'] == 0x29, 'Unexpected DOS error source alignment')
             segment = dict(segment, attributes=0x49)
-        if unit == 'rtmemst':
-            # Both archives use paragraph alignment for the assembly provider.
-            require(segment['attributes'] == 0x29, 'Unexpected memset source alignment')
-            segment = dict(segment, attributes=0x69)
         require(public == source_publics and member['segment'] == segment
                 and source['literal_bytes'] == member['literal_bytes'], f'Different {unit} layout')
         pos, = member['placements']
@@ -169,11 +166,11 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
                 f'Different {unit} library fixups')
         size += source['segment']['size']
         sites += len(bindings)
-    expected = ({'rtmemst', 'dosframe', 'dosio', 'rtfmove', 'dosacc', 'dossstat', 'segread'}
+    expected = ({'rtmemst', 'rtfill', 'dosframe', 'dosio', 'rtfmove', 'dosacc', 'dossstat', 'segread'}
                 if library == CLIB105 else set(SOURCE_MEMBERS))
     require({members[m['member']['ordinal']] for m in probe['matches']} == expected
             and len(probe['matches']) == len(expected)
-            and (size, sites) == ((1279, 6) if library == CLIB105 else (4030, 66)),
+            and (size, sites) == ((1442, 6) if library == CLIB105 else (4193, 66)),
             'Changed runtime comparison scope')
 
 
@@ -190,7 +187,7 @@ def check_aliases(stage, rekit, image, options, library, link):
     require(modules == {'report_stack_overflow_': 'stk386', '_stack_bottom': 'crwd386',
                         '_file_creation_mask': 'umaskval', '_default_file_mode': 'iob',
                         '_near_heap_clean': 'heapmod', 'expand_dgroup_': 'grownear',
-                        'request_more_heap_': 'nmemneed', 'fill_byte_pattern_': '__stos'},
+                        'request_more_heap_': 'nmemneed'},
             'Wrong archive alias providers')
     required = {row['alias'] for row in link['aliases']}
     verified = {row['alias'] for view in (link, archive) for row in view['aliases'] if row['verified']}
@@ -204,11 +201,13 @@ def check_aliases(stage, rekit, image, options, library, link):
         'malloc_': ('near_allocate_', 1), '_nmalloc_': ('near_allocate_', 1), '_nfree_': ('free_', 1),
         '___nheapbeg': ('_near_heap_head', 2), '___MiniHeapRover': ('_near_heap_rover', 2),
         '_near_heap_clean': ('___nheap_clean', 2), 'expand_dgroup_': ('__ExpandDGROUP_', 1),
-        'request_more_heap_': ('__nmemneed_', 1), 'fill_byte_pattern_': ('__STOSB', 1),
+        'request_more_heap_': ('__nmemneed_', 1),
     }, 'Wrong runtime providers')
 
 
 def layout(unit):
+    if unit == 'rtfill':
+        return check_strings.layout(unit)
     if unit in WASM:
         row = DOS_LAYOUT[WASM[unit]]
         return row['address'], row['size'], {name: offset for _, offset, name in row['publics']}
@@ -248,7 +247,7 @@ def candidates(stage, rekit, image, demo, library):
         link = proof['wlink_map']
         require(not link['unsupported_inputs'] and not link['diagnostics'] and
                 (link['supported_placements'], link['public_names'], link['referenced_names']) ==
-                (51, 81, 73), 'Incomplete stream map')
+                (52, 83, 73), 'Incomplete stream map')
         require(group['wlink_map']['supported_placements'] == 1, 'Incorrect descriptor close thunk')
         check_aliases(stage, rekit, image, options, library, link)
     return inputs
@@ -281,9 +280,11 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
         require(start >= previous_end, f'Overlapping or out-of-order demo unit {unit}')
         previous_end = start + size
         code += size
-        # WLINK aligns these two WASM segments to a word. Padding is not source.
+        # WLINK uses word alignment for DOS services and paragraphs for fills.
         if not demo and unit in ('dosframe', 'dosio'):
             cursor += cursor % 2
+        elif not demo and unit in ('rtmemst', 'rtfill'):
+            cursor = (cursor + 15) & ~15
         pos = placement(inputs[unit], unit, size, names, demo, start if demo else cursor)
         for name, offset in names.items():
             require(name not in entries, f'Repeated public {name}')
@@ -338,8 +339,8 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
                 fields[name].append(field['addend'])
     imports = {name: count for name, count in uses.items() if name not in destinations}
     require(imports == {'__MemAllocator': 1, '__MemFree': 1, 'expand_dgroup_': 1, 'request_more_heap_': 1,
-                        'fill_byte_pattern_': 1, 'report_stack_overflow_': 1}, 'Wrong CRT imports')
-    require((uses['free_'], uses['malloc_'], uses['memset_']) == (2, 3, 1)
+                        'report_stack_overflow_': 1}, 'Wrong CRT imports')
+    require((uses['free_'], uses['malloc_'], uses['memset_'], uses['__STOSB']) == (2, 3, 1, 1)
             and fields['_near_heap_clean'] == [0, 0], 'Wrong heap calls or clean flags')
     require(fields['_static_streams'] == [0, 520] and fields['_dos_errno_values'] == [-3] and
             fields['_descriptor_defaults'] == [0, 84, 84, 84, 84], 'Changed table access')
@@ -351,7 +352,7 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
         check_runtime_io(stage, rekit, image, inputs, data, library)
     result = dict(code=code, publics=len(entries), calls=sum(uses.values()),
                   absolute=sum(map(len, fields.values())) + code_sites, code_sites=code_sites)
-    require(result == dict(code=7168, publics=76, calls=129, absolute=54, code_sites=2),
+    require(result == dict(code=7331, publics=78, calls=129, absolute=54, code_sites=2),
             'Changed stream coverage')
     return result
 
@@ -360,7 +361,7 @@ def verify(stage, rekit, reference=None, controls=None):
     data_scopes(stage, rekit, controls, STORAGE, DATA_SIGNATURE)
     if controls:
         for unit in CODE:
-            if unit in WASM:
+            if unit in WASM or unit == 'rtfill':
                 continue  # The flat build uses the same includes with mixed C ownership.
             name = unit + '.obj'
             require(parsed_leaf_object((stage / name).read_bytes()) ==

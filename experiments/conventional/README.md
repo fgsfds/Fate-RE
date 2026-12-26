@@ -17,6 +17,8 @@ driver and sample modules with their initialized storage. The
 actor and object sequence initializers with the crusher and animation code. The
 [updates target](#linked-board-updates) connects inventory, weapon and sprite
 updates to tag dispatch, crushers, interpolation and engine helpers. The
+[strings target](#linked-strings-and-memory) links string and memory
+functions without a runtime library. The
 [streams target](#linked-stream-and-dos-file-services) connects the stream
 allocator, file and console calls, error handling and descriptor tables. The
 [collision target](#linked-movement-and-collision-queries) links movement,
@@ -923,9 +925,44 @@ and script operands. A separate scan covers the larger functions across
 the whole image. The reference image and exact objects are optional
 verification inputs.
 
+## Linked strings and memory
+
+WMAKE builds 20 complete C code objects, a C character table and the
+[WASM fill functions](rtfill.asm). The [response file](strings.rsp) lists
+all objects explicitly and sets `option nodefaultlibs`. Neither kit stages
+a library. The [entry point](strstart.asm) supplies a stack and a DOS exit.
+It is outside the measured code.
+
+Use matching-decomp 2.5.230 or later. Set `$kit` to the pinned 10.0a kit.
+The archive comparisons, reference and exact-build controls are optional
+post-link checks. Leave off the two `--compare-clib` pairs to run without
+either C library.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target strings
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target strings
+python experiments/conventional/check_strings.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact --compare-clib tools/inputs/watcom/lib386/dos/clib3r.lib --compare-clib "$kit/lib386/dos/clib3r.lib"
+```
+
+Add `-Watcom100a $kit` to both builds to repeat with WLINK 10.0. WCC386
+and WASM remain at 10.5. Both linkers reproduced all 23 objects and
+their respective executables in independent stages.
+
+The [checker](check_strings.py) traces 1,554 CODE bytes, 24 entries,
+five calls and ten native LE sites. It checks both private radix tables
+and all three references to the tokenizer cursor. The cursor consumes
+four bytes of zero-initialized storage at offset 268. Its bytes fall
+beyond the last stored byte on the final DATA page. The character table
+and delimiter masks contribute 257 and eight stored bytes respectively.
+WLINK adds three alignment bytes.
+
+The stream trial also links `memset`, `toupper`, `_fmemmove` and the two
+fill functions. The [scope check](check_scope.py) removes these 299
+shared bytes, leaving 1,255 distinct bytes and all ten new sites.
+
 ## Linked stream and DOS file services
 
-`streams` links 48 restored CODE objects in [demo order](streams.rsp).
+`streams` links 49 restored CODE objects in [demo order](streams.rsp).
 The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
 call the same descriptor and buffer services as the other entries.
 The first eight objects reproduce 1,824 consecutive bytes starting at
@@ -935,15 +972,17 @@ at `0x6467b`. Several of these objects also supply small pieces of other
 routines in the exact build. Only complete source objects count here.
 
 The [link harness](iohost.c) supplies an empty main and temporary
-runtime state. Of 129 calls and tail jumps, 123 resolve inside the
-restored objects. The six external calls allocate or release a block,
-grow DGROUP, request more memory, fill a byte pattern or report stack
-overflow. Both linkers select the same 28 CLIB3R members.
+runtime state. Of 129 calls and tail jumps, 124 resolve inside the
+restored objects. The five external calls allocate or release a block,
+grow DGROUP, request more memory or report stack overflow. Both linkers
+select the same 27 CLIB3R members.
 
 The [near-heap wrappers](../../docs/EXACT-BUILD.md#near-heap-and-memory-fill)
-replace the `nmalloc`, `nfree` and `set386` members. `initfile` and
+replace the `nmalloc`, `nfree` and `set386` members. The call from `memset`
+now resolves directly to `__STOSB` in the [shared fill routines](../../src/runtime/rtfill.inc).
+These 163 bytes replace the `__stos` library member. `initfile` and
 `grownear` call the same allocation and release entries as the stream layer.
-The verifier checks all 14 aliases against the consumers in both source
+The verifier checks all 13 aliases against the consumers in both source
 objects and archive members. Thirteen independent DATA references from
 allocation and release locate the [three zeroed heap variables](../../src/runtime/near_heap_defaults.c).
 The five-byte close thunk is checked separately because its candidate
@@ -979,8 +1018,8 @@ bytes separately and keeps 36 inline in C objects. The [far move](../../docs/EXA
 comes from a complete C object in both builds. Its full OMF matches
 the 10.5 library member, including the public name and module header.
 
-The verifier compares the linked source against 18 complete 10.0a members
-(4,082 bytes, 69 fixups) and seven 10.5 members (1,279 bytes, six fixups).
+The verifier compares the linked source against 19 complete 10.0a members
+(4,245 bytes, 69 fixups) and eight 10.5 members (1,442 bytes, six fixups).
 The 10.0a archive splits the 52-byte C interrupt object into two entries
 of 25 and 27 bytes. The check compares their individual publics and all
 three calls. It also distinguishes the two archive names at offset zero
@@ -1004,13 +1043,13 @@ python experiments/conventional/check_streams.py $a $rekit --repeat $b --referen
 
 Add `-Watcom100a $kit` to both builds to compare historical links.
 Both trials keep WCC386 and WASM 10.5 fixed. Fresh stages reproduced
-all 52 objects and each executable. WLINK 10.5 emits 185 LE records at
-184 sites and WLINK 10.0 emits 186 at 185 sites. One site crosses a page
-boundary in each link. The [post-link checks](check_streams.py) verify
-7,168 CODE bytes, 76 public entries, 54 absolute references in CODE and
-one pointer in 120 bytes of initialized DATA. The two bytes WLINK adds
-to align the dispatcher and DOS I/O objects are excluded from coverage. The five-byte
-`close` transfer has multiple literal matches. Its destination identifies
+all 53 objects and each executable. WLINK 10.5 emits 184 LE records
+and WLINK 10.0 emits 185. No field crosses a page boundary in either
+link. The [post-link checks](check_streams.py) verify 7,331 CODE bytes,
+78 public entries, 54 absolute references in CODE and one pointer in
+120 bytes of initialized DATA. The linkers add 19 alignment bytes
+outside that count. The five-byte `close` transfer has multiple literal
+matches. Its destination identifies
 the jump to the restored descriptor close routine. The trial excludes
 all host and vendor code from the source totals.
 
