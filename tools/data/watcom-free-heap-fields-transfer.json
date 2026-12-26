@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "source_sha256": "6b8f0459a4e5d8cdbfce19413d955e1c3777349b54d7269ee5e8e0480e870a93",
-  "object_sha256": "008dbe0eaad0ecafaa3e8fe7a476d458e4d984accd36b0a8a56d0a7a965166ba",
+  "source_sha256": "297ab3903949d7dd4103ae24633f88bd18d3a9d8943c3cce9f724b7defb27e2c",
+  "object_sha256": "1c520436acfb50e61e62f313c8a980768341152730835d04ab1341281ec0c4b9",
   "transfers": [
     {
       "symbol": "free_scan_allocation_count_",
@@ -17,5 +17,9 @@
       ],
       "compiler_public_bytes": 13
     }
-  ]
+  ],
+  "marker_object_sha256": "3d8b78b4cc2fe71ded9aabc47861fa72661901263dc799fe9387cdd1232d6022",
+  "source_headers": {
+    "src/runtime/heapreg.h": "c70232b7f13cfde61825f539737f657cc4dd5db410f225a3e848db1eb82fc0f2"
+  }
 }

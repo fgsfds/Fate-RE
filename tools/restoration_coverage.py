@@ -6,7 +6,7 @@ from pathlib import Path
 
 from code_attribution import assembly_bytes, default_library_counts
 from compare_exe import TARGET_SHA256
-from restoration_diagram import progress_svg, trial_details
+from restoration_diagram import progress_table, trial_details
 
 ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- restoration-coverage:start -->'
@@ -533,7 +533,10 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
         raise ValueError('Invalid complete library match size')
     members = ', '.join(f'{label} ({size:,})' for label, size in libraries)
     return '\n'.join((ATTR_START,
-        '![Restored C, remaining assembly, precompiled libraries and conventional build coverage](docs/restoration-progress.svg)',
+        '',
+        progress_table(dict(AUDIT, compiler_instructions=compiler, standalone_assembly=asm_bytes,
+                            inline_assembly=INLINE_BYTES, compiler_tables_and_alignment=COMPILER_TABLE_BYTES,
+                            unattributed=UNATTRIBUTED_BYTES), libraries),
         '',
         f'**Remaining assembly {100*known/total:.3f}%** ({known:,} bytes) · '
         f'**Precompiled libraries {100*reused/total:.3f}%** ({reused:,} bytes)',
@@ -544,6 +547,13 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
         f'Of {total:,} CODE bytes, the default build uses {standalone:,} standalone assembly bytes',
         f'({100*standalone/total:.3f}%, including tables and alignment) and {INLINE_BYTES:,} inline bytes',
         f'({100*INLINE_BYTES/total:.3f}%). Together they make up the remaining assembly.',
+        '',
+        f'**ASM to keep** covers {AUDIT["preserved_assembly"]:,} bytes supported by [historical assembly](docs/RECONSTRUCTION.md#when-to-keep-assembly)',
+        'or matching inline helpers, including their tables and alignment.',
+        f'**ASM to reconstruct** covers the remaining {known - AUDIT["preserved_assembly"]:,} bytes,',
+        'including runtime code still under review for a verified library match.',
+        'WMAKE / WLINK measures the share compiled and linked in subsystem trials.',
+        'It overlaps the source rows.',
         '',
         f'C generated **{compiler:,} instruction bytes ({100*compiler/total:.3f}%)**.',
         f'Compiler tables and alignment account for {COMPILER_TABLE_BYTES:,} more bytes.',
@@ -633,13 +643,10 @@ def main():
     initialized = initialized_bytes(json.loads((inventory / 'matching-initialized.json').read_bytes()))
     readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'],
                                      matched, initialized)
-    chart = ROOT / 'docs/restoration-progress.svg'
     for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
-                 ROOT / 'docs/C-RESTORATION-PROGRESS.md', chart):
-        text = '' if path == chart and not path.exists() else path.read_text(encoding='utf-8')
-        if path == chart:
-            result = progress_svg(AUDIT, libraries)
-        elif path.name == 'RECONSTRUCTION.md':
+                 ROOT / 'docs/C-RESTORATION-PROGRESS.md'):
+        text = path.read_text(encoding='utf-8')
+        if path.name == 'RECONSTRUCTION.md':
             result = update_document(text, coverage_text(libraries=libraries))
         else:
             result = update_attribution(text, readme if path.name == 'README.md' else attribution)

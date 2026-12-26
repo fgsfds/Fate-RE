@@ -2,19 +2,7 @@
  * The caller supplies the region and a nonzero request in its data segment.
  * Free-list links are addresses in that same segment.
  */
-typedef struct FreeBlock FreeBlock;
-struct FreeBlock {
-    unsigned long size;
-    FreeBlock *previous, *next;
-};
-
-typedef struct {
-    unsigned long reserved[3];
-    FreeBlock *cursor;
-    unsigned long largest_before_cursor, largest_free;
-    unsigned long allocations, free_blocks;
-    FreeBlock sentinel;
-} HeapRegion;
+#include "heapreg.h"
 
 void *allocate_region_model(unsigned long, HeapRegion *);
 #pragma aux allocate_region_model parm [eax] [ebx] value [eax] modify exact [eax ecx edx];

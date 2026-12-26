@@ -18,30 +18,34 @@ from verify_c_suite import GROUPS
 
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
-    rtopen rtlseek rtread clthunk rtwrite asciiup stdwrap rtgetch rtflen
+    nearmal rtmemst rtopen rtlseek rtread dosfree clthunk rtwrite asciiup stdwrap rtgetch rtflen
     asciilow errno alstream rtrecycl rtfseek strmbuf rawread
     rtfgetc pspsel rtflush cldesc rtfputc isatty doserrno iomode
     rtstack erraddr rttell conread dwrite dosunlnk
 '''.split())
-# alstream is a single public outside the grouped unit table.
-WHOLE = {'alstream': ('allocate_stream_',)}
-STORAGE = {'errvals': ('_dos_errno_values', 20, 0x34), 'dosdesc': ('_descriptor_defaults', 88, 0x48)}
-DATA_SIGNATURE = 'b8bdd46b437655f587424a1fd5557cd492ffbbc8d9aebd33fa1f06576510ac86'
+# Single publics outside the grouped unit table.
+WHOLE = {'alstream': ('allocate_stream_',), 'dosfree': ('free_',)}
+STORAGE = {'errvals': ('_dos_errno_values', 20, 0x34), 'dosdesc': ('_descriptor_defaults', 88, 0x48),
+           'heapvars': ('_near_heap_head', 12, 0xa0)}
+HEAP_FIELDS = {'_near_heap_head': 0, '_near_heap_rover': 4, '_largest_prior_free_block': 8}
+DATA_SIGNATURE = 'd7a75c387055dd177e1ea644ce4f83eec0c020f5c6bbc7f29abd6a915ee6b830'
 CRT = tuple('''
-    stk386 crwd386 umaskval iob nfree nmalloc set386 cstrt386 xmsg stinit memalloc heapmod grownear
-    nmemneed __stos cmain386 inirt386 seg386 enterdb initfile ioexit minreal heapen sbrk386 amblksiz
-    cinit ___argc exit allocfp errno seterrno
+    stk386 crwd386 umaskval iob heapmod grownear nmemneed __stos memalloc cstrt386
+    xmsg stinit minreal heapen sbrk386 amblksiz cmain386 inirt386 seg386 enterdb
+    initfile ioexit errno cinit ___argc exit allocfp seterrno
 '''.split())
 IMAGES = {
-    CLIB105: (11392, 185, 184, 1, '0f24cf1e9a56978b635563901ff63bb113a72088ce20f14930c53b88f4d3f3e6'),
-    LEGACY: (10832, 183, 183, 0, '4e84222f2ec2e08cf3efc1747efb91ab30f80de49bec4c8879aea7d20a2f2fc5'),
+    CLIB105: (11392, 182, 182, 0, '41e0bb6c52943c6149991902c73b71f674da4e87e7bbafe3a3f05b6d6f93681d'),
+    LEGACY: (10832, 183, 183, 0, '8a34aba7c23c6287ec85e8eb6026fdcd4d7d00b49b107e3e6ba6f4ea685e6554'),
 }
 
-# Post-link controls only. The seven objects are always built from source.
-IO_UNITS = ('rtfread', 'rtfwrite', 'rtopen', 'rawread', 'dwrite', 'rtread', 'rtwrite')
-IO_MEMBERS = {
-    LEGACY: (154, 159, 324, 328, 329, 330, 337),
-    CLIB105: (110, 136, 453, 471, 472, 473, 480),
+# Post-link controls only. Select complete members by physical ordinal.
+# The runtime supplies five of these. The other ten come from source.
+PROVIDERS = {LEGACY: (3, 56, 165, 293, 305), CLIB105: (19, 142, 431, 438, 448)}
+SOURCE_MEMBERS = {
+    'rtfread': (154, 110), 'rtfwrite': (159, 136), 'rtopen': (324, 453),
+    'rawread': (328, 471), 'dwrite': (329, 472), 'rtread': (330, 473), 'rtwrite': (337, 480),
+    'rtmemst': (11, 247), 'dosfree': (299, 429), 'nearmal': (304, 447),
 }
 CRT_NAMES = {
     '__set_errno_': 'set_errno_', '__set_errno_dos_': 'set_dos_errno_',
@@ -50,6 +54,9 @@ CRT_NAMES = {
     '__flush_': 'flush_stream_', '__IOMode_': 'get_io_mode_', '__SetIOMode_': 'set_io_mode_',
     '___umaskval': '_file_creation_mask', '__fmode': '_default_file_mode',
     '__STKOVERFLOW_': 'report_stack_overflow_',
+    '___nheapbeg': '_near_heap_head', '___MiniHeapRover': '_near_heap_rover',
+    '___LargestSizeB4MiniHeapRover': '_largest_prior_free_block', '___nheap_clean': '_near_heap_clean',
+    '__ExpandDGROUP_': 'expand_dgroup_', '__nmemneed_': 'request_more_heap_', '__STOSB': 'fill_byte_pattern_',
 }
 
 
@@ -70,22 +77,29 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
         require(part['segment']['size'] == size and part['segment']['segment'] == field['segment']
                 and pos['offset'] + field['offset'] == base, f'Wrong provider for {name}')
 
-    ordinals = IO_MEMBERS[library]
+    column = 0 if library == LEGACY else 1
+    members = {pair[column]: unit for unit, pair in SOURCE_MEMBERS.items()}
     probe, = report(rekit, 'omf-candidates', image, clib, '--all-code',
-                    '--members', ','.join(map(str, ordinals)))['inputs']
-    require(probe['sha256'] == library and tuple(probe['selected_members']) == ordinals
-            and probe['counts']['compared'] == len(IO_UNITS) and not probe['skipped'],
+                    '--members', ','.join(map(str, sorted(members))))['inputs']
+    require(probe['sha256'] == library and set(probe['selected_members']) == members.keys()
+            and probe['counts']['compared'] == len(members) and not probe['skipped'],
             'Incomplete stream library comparison')
-    if library == CLIB105:
-        require(not probe['matches'], 'Unexpected Watcom 10.5 I/O match')
-        return
-    require(tuple(m['member']['ordinal'] for m in probe['matches']) == ordinals,
-            'Missing Watcom 10.0a I/O member')
     size = sites = 0
-    for unit, member in zip(IO_UNITS, probe['matches'], strict=True):
+    for member in probe['matches']:
+        unit = members[member['member']['ordinal']]
         source, = inputs[unit]['matches']
         public = [dict(p, name=CRT_NAMES.get(p['name'], p['name'])) for p in member['publics']]
-        require(public == source['publics'] and member['segment'] == source['segment']
+        if unit in ('nearmal', 'dosfree'):
+            names = ['_nmalloc_', 'malloc_'] if unit == 'nearmal' else ['_nfree_', 'free_']
+            require(public == [dict(segment=1, name=n, offset=0, local=False) for n in names],
+                    'Changed near-heap aliases')
+            public = [dict(public[0], name='near_allocate_' if unit == 'nearmal' else 'free_')]
+        segment = source['segment']
+        if unit == 'rtmemst':
+            # Both archives use paragraph alignment for the assembly provider.
+            require(segment['attributes'] == 0x29, 'Unexpected memset source alignment')
+            segment = dict(segment, attributes=0x69)
+        require(public == source['publics'] and member['segment'] == segment
                 and source['literal_bytes'] == member['literal_bytes'], f'Different {unit} layout')
         pos, = member['placements']
         compiled, = [p for p in source['placements'] if p['wlink']['supported']]
@@ -98,7 +112,40 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
                 f'Different {unit} library fixups')
         size += source['segment']['size']
         sites += len(bindings)
-    require((size, sites) == (2430, 41), 'Changed runtime comparison scope')
+    expected = ('rtmemst',) if library == CLIB105 else tuple(members[i] for i in sorted(members))
+    require(tuple(members[m['member']['ordinal']] for m in probe['matches']) == expected
+            and (size, sites) == ((24, 1) if library == CLIB105 else (2775, 61)),
+            'Changed runtime comparison scope')
+
+
+def check_aliases(stage, rekit, image, options, library, link):
+    # Some ALIAS consumers live in the library, not our C translation units.
+    proof = report(rekit, 'omf-candidates', image, stage / 'lib386/dos/clib3r.lib',
+                   '--all-code', '--min-literal-bytes', '1', '--require-all-members',
+                   '--members', ','.join(map(str, PROVIDERS[library])), *options)
+    archive = proof['wlink_map']
+    require(archive['supported_placements'] == len(PROVIDERS[library]) and
+            not archive['unsupported_inputs'] and not archive['diagnostics'], 'Missing heap providers')
+    modules = {row['alias']: row['target']['module'].split('(')[-1].rstrip(')')
+               for row in link['aliases'] if '.lib(' in row['target']['module'].lower()}
+    require(modules == {'report_stack_overflow_': 'stk386', '_stack_bottom': 'crwd386',
+                        '_file_creation_mask': 'umaskval', '_default_file_mode': 'iob',
+                        '_near_heap_clean': 'heapmod', 'expand_dgroup_': 'grownear',
+                        'request_more_heap_': 'nmemneed', 'fill_byte_pattern_': '__stos'},
+            'Wrong archive alias providers')
+    required = {row['alias'] for row in link['aliases']}
+    verified = {row['alias'] for view in (link, archive) for row in view['aliases'] if row['verified']}
+    require(verified == required, 'Unverified WLINK aliases')
+    aliases = {row['alias']: (row['target']['symbol'], row['target']['object'])
+               for row in link['aliases']}
+    require(aliases == {
+        'report_stack_overflow_': ('__STKOVERFLOW_', 1), '_stack_bottom': ('__STACKLOW', 2),
+        '_file_creation_mask': ('___umaskval', 2), '_default_file_mode': ('__fmode', 2),
+        'malloc_': ('near_allocate_', 1), '_nmalloc_': ('near_allocate_', 1), '_nfree_': ('free_', 1),
+        '___nheapbeg': ('_near_heap_head', 2), '___MiniHeapRover': ('_near_heap_rover', 2),
+        '_near_heap_clean': ('___nheap_clean', 2), 'expand_dgroup_': ('__ExpandDGROUP_', 1),
+        'request_more_heap_': ('__nmemneed_', 1), 'fill_byte_pattern_': ('__STOSB', 1),
+    }, 'Wrong runtime providers')
 
 
 def layout(unit):
@@ -113,44 +160,42 @@ def layout(unit):
     return start - 0x25600, size, entries
 
 
-def candidates(stage, rekit, image, demo):
-    units = list(CODE)
+def candidates(stage, rekit, image, demo, library):
+    # The tiny close thunk has many placements, some intersecting unrelated
+    # functions. Keep it out of the independent witnesses for zeroed DATA.
+    units = [u for u in CODE if u != 'clthunk']
     options = []
-    if demo:
-        # A near jump alone exceeds the whole-image candidate limit. Identify
-        # the descriptor close thunk by its destination within its code page.
-        units.remove('clthunk')
-    else:
+    if not demo:
         units.append('iohost')
         options = ['--wlink-map', stage / 'streams.map', '--wlink-aliases', stage / 'streams.rsp',
                    '--require-clean-map']
     proof = report(rekit, 'omf-candidates', image, *(stage / (u + '.obj') for u in units),
-                   '--all-code', '--min-literal-bytes', '1', *options,
+                   '--peer-data', '--min-literal-bytes', '1', *options,
                    *(arg for u in STORAGE for arg in ('--with-data', '2', stage / (u + '.obj'))))
     inputs = dict(zip([*units, *STORAGE], proof['inputs'], strict=True))
-    if demo:
-        group = report(rekit, 'omf-candidates', image, stage / 'clthunk.obj', '--min-literal-bytes', '1',
-                       '--target-range', '0x52100', '0x100')
-        inputs['clthunk'], = group['inputs']
-    else:
+    anchors = inputs['heapvars']['matches'][0]['peer_data']['evidence']
+    require({units[a['input'] - 1] for a in anchors} == {'nearmal', 'dosfree'} and
+            Counter(a['public'] for a in anchors) == {
+                '_near_heap_head': 4, '_near_heap_rover': 3, '_largest_prior_free_block': 6},
+            'Insufficient evidence for heap DATA')
+    window = ['--target-range', '0x52100', '0x100'] if demo else options
+    group = report(rekit, 'omf-candidates', image, stage / 'clthunk.obj', '--min-literal-bytes', '1', *window)
+    inputs['clthunk'], = group['inputs']
+    if not demo:
         link = proof['wlink_map']
         require(not link['unsupported_inputs'] and not link['diagnostics'] and
                 (link['supported_placements'], link['public_names'], link['referenced_names']) ==
-                (41, 65, 59), 'Incomplete stream map')
-        aliases = [(row['alias'], row['target']['symbol'], row['target']['object'],
-                    row['target']['module'].split('(')[-1].rstrip(')'), row['verified'])
-                   for row in link['aliases']]
-        require(aliases == [('report_stack_overflow_', '__STKOVERFLOW_', 1, 'stk386', True),
-                            ('_stack_bottom', '__STACKLOW', 2, 'crwd386', True),
-                            ('_file_creation_mask', '___umaskval', 2, 'umaskval', True),
-                            ('_default_file_mode', '__fmode', 2, 'iob', True)], 'Wrong runtime providers')
+                (44, 70, 68), 'Incomplete stream map')
+        require(group['wlink_map']['supported_placements'] == 1, 'Incorrect descriptor close thunk')
+        check_aliases(stage, rekit, image, options, library, link)
     return inputs
 
 
 def placement(obj, unit, size, entries, demo, address):
     match, = obj['matches']
     require(not obj['skipped'] and match['segment']['size'] == size and
-            [(p['name'], p['offset'], p['local']) for p in match['publics']] ==
+            [(p['name'], p['offset'], p['local']) for p in match['publics']
+             if p['segment'] == match['segment']['segment']] ==
             [(name, offset, False) for name, offset in entries.items()], f'Unexpected {unit} layout')
     if demo and unit == 'clthunk':
         pos, = [p for p in match['placements'] if len(p['bindings']) == 1 and
@@ -164,7 +209,7 @@ def placement(obj, unit, size, entries, demo, address):
 
 
 def check_image(stage, rekit, image, *, library=None, demo=False):
-    inputs = candidates(stage, rekit, image, demo)
+    inputs = candidates(stage, rekit, image, demo, library)
     entries, data, positions = {}, {}, []
     cursor = 0x10010
     for unit in CODE:
@@ -179,8 +224,10 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
         host = placement(inputs['iohost'], 'iohost', 3, {'main_': 0}, False, cursor)
         require(not host['bindings'], 'Unexpected calls from main')
     for unit, (name, size, base) in STORAGE.items():
-        data[name] = DATA_OFFSETS[name] if demo else base
-        pos = placement(inputs[unit], unit, size, {name: 0}, demo,
+        names = HEAP_FIELDS if unit == 'heapvars' else {name: 0}
+        for field, offset in names.items():
+            data[field] = DATA_OFFSETS[field] if demo else base + offset
+        pos = placement(inputs[unit], unit, size, names, demo,
                         (0x80000 if demo else 0x20000) + data[name])
         if unit == 'dosdesc':
             pointer, = pos['bindings']
@@ -188,8 +235,10 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
                     pointer['target']['external'] == name and pointer['addend'] == 4 and
                     pointer['offset'] == data[name] + 4, 'Wrong descriptor table pointer')
         else:
-            require(not pos['bindings'], 'Unexpected errno fixups')
+            require(not pos['bindings'], f'Unexpected {unit} fixups')
 
+    # Calls from the stream layer and the runtime share this single public.
+    destinations = dict(entries, malloc_=entries['near_allocate_'])
     uses, fields = Counter(), defaultdict(list)
     for pos in positions:
         for field in pos['bindings']:
@@ -197,7 +246,7 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
             if field['relative']:
                 address = 0x10000 + field['offset']
                 require(field['object'] == 1 and not field['addend'] and
-                        address == entries.get(name, address) and
+                        address == destinations.get(name, address) and
                         (not demo or address == FUNCTION_ADDRESSES[name]), f'Wrong call to {name}')
                 uses[name] += 1
             else:
@@ -205,9 +254,11 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
                 require(field['object'] == 2 and base == data.setdefault(name, base) and
                         (not demo or base == DATA_OFFSETS[name]), f'Wrong data base for {name}')
                 fields[name].append(field['addend'])
-    imports = {name: count for name, count in uses.items() if name not in entries}
-    require(imports == {'free_': 2, 'malloc_': 3, 'memset_': 1,
-                        'report_stack_overflow_': 1}, 'Wrong CRT imports')
+    imports = {name: count for name, count in uses.items() if name not in destinations}
+    require(imports == {'__MemAllocator': 1, '__MemFree': 1, 'expand_dgroup_': 1, 'request_more_heap_': 1,
+                        'fill_byte_pattern_': 1, 'report_stack_overflow_': 1}, 'Wrong CRT imports')
+    require((uses['free_'], uses['malloc_'], uses['memset_']) == (2, 3, 1)
+            and fields['_near_heap_clean'] == [0, 0], 'Wrong heap calls or clean flags')
     require(fields['_static_streams'] == [0, 520] and fields['_dos_errno_values'] == [-3] and
             fields['_descriptor_defaults'] == [0, 84, 84, 84, 84], 'Changed table access')
     require(uses['sopen_'] == 2 and fields['_file_creation_mask'] == [0] and
@@ -216,7 +267,7 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
         check_runtime_io(stage, rekit, image, inputs, data, library)
     result = dict(code=cursor - 0x10010, publics=len(entries), calls=sum(uses.values()),
                   absolute=sum(map(len, fields.values())))
-    require(result == dict(code=5516, publics=62, calls=118, absolute=37), 'Changed stream coverage')
+    require(result == dict(code=5861, publics=65, calls=123, absolute=52), 'Changed stream coverage')
     return result
 
 

@@ -3440,6 +3440,9 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         from switch_context import bind_slice
         return bind_slice(blob, public_name, leaf_code_bounds(symbol, len(code)), address,
                           values, functions, code_bindings, *LEAF_SWITCH_PREFIXES[public_name])
+    whole_dgroup = (public_name in WHOLE_DGROUP_PUBLICS and expected_digest is not None
+                    and public_name in LEAF_CONTEXT_RECORD_SHA256 and not flat_groups
+                    and publics == ((seg, 0, public_name),) and len(code) == len(segments[seg]['data']))
     context_fixups = LEAF_CONTEXT_FIXUPS.get(public_name)
     if context_fixups is not None:
         observed = [f for f in fixups if f.segment == seg and start <= f.offset < end]
@@ -3558,10 +3561,13 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             name = externals[fix.target[1]]
         is_code_pointer = not fix.relative and name in (absolute_code or {})
         data_name, opcode = SMALL_MODEL_DATA_REFERENCES.get(public_name, {}).get(offset, (None, b''))
+        # Complete small-model objects can pin the original unbound CODE
+        # and every symbolic FIXUPP above instead of listing operands twice.
         small_model_data = (fix.frame == (5, None) and not fix.relative
                             and not is_code_pointer and not fix.displacement
-                            and data_name == name and offset >= len(opcode)
-                            and code[offset-len(opcode):offset+4] == opcode + bytes(4))
+                            and code[offset:offset+4] == bytes(4)
+                            and (whole_dgroup or (data_name == name and offset >= len(opcode)
+                                 and code[offset-len(opcode):offset] == opcode)))
         flat_frame = fix.frame[0] == 1 and fix.frame[1] in flat_groups
         if not (flat_frame or small_model_call or small_model_data):
             raise ValueError('Unsupported leaf frame')
@@ -21756,18 +21762,15 @@ LEAF_CODE_SLICES['move_text_rows_frame_page_'] = ('move_text_rows_frame_', 0x42,
 FUNCTION_ADDRESSES['expand_dgroup_'] = 0x65535
 FUNCTION_ADDRESSES['request_more_heap_'] = 0x656f0
 LEAVES['near_allocate_'] = (0x8686d, 227)
+# The three runtime objects use target-framed near calls and DATA in
+# DGROUP. Verify whole CODE and ordered FIXUPP, including external names.
+WHOLE_DGROUP_PUBLICS = frozenset(('near_allocate_', 'free_'))
 LEAF_CONTEXT_SHA256['near_allocate_'] = '59021df45a39d61bf83b6c3f95b15b684211b7b6eba09678421c439c5bc18ff8'
-SMALL_MODEL_DATA_REFERENCES['near_allocate_'] = {
-    0x21: ('_near_heap_head', bytes.fromhex('bd')),
-    0x41: ('_largest_prior_free_block', bytes.fromhex('3b05')),
-    0x49: ('_near_heap_rover', bytes.fromhex('8b0d')),
-    0x53: ('_largest_prior_free_block', bytes.fromhex('890d')),
-    0x59: ('_near_heap_head', bytes.fromhex('8b0d')),
-    0x69: ('_near_heap_rover', bytes.fromhex('890d')),
-    0x83: ('_largest_prior_free_block', bytes.fromhex('a1')),
-    0x90: ('_largest_prior_free_block', bytes.fromhex('8915')),
-    0xd0: ('_near_heap_clean', bytes.fromhex('882d')),
-}
+LEAF_CONTEXT_RECORD_SHA256['near_allocate_'] = 'e108d8cffecc57e2a71365f161eb2be2c51890616b05a47c509215d657eb4c3a'
+LEAF_CONTEXT_SHA256['free_'] = 'f872cf9e9cc4681fe34a5b1ea5bced4a588cdb14bf3e3fedcaa35349f2d240f0'
+LEAF_CONTEXT_RECORD_SHA256['free_'] = 'f93af38f0320a303749eedd4ccc1b05173783931070a8dc1bfc9e17d023d0c0a'
+LEAF_CONTEXT_SHA256['memset_'] = '1375112f4506731219a65b00cc60b6528052ad6340b85c536d1bc4e55fb6f707'
+LEAF_CONTEXT_RECORD_SHA256['memset_'] = '2718ce9d05a2b89b9360268a30b1337f68f8c5fc6dbbe4982aec6d14005e1226'
 
 # The far-pointer move draft uses native segmented C accesses.
 LEAF_CONTEXT_SHA256['far_memmove_'] = '8145294b52c237b77f5aa58eaf56361a16b61b6435168e42f129f1b1a84b140b'

@@ -1,32 +1,24 @@
-typedef struct NearHeap NearHeap;
-struct NearHeap {
-    unsigned size;
-    NearHeap *previous;
-    NearHeap *next;
-    unsigned reserved[6];
-    unsigned long *last_free_block;
-};
-extern NearHeap *near_heap_head, *near_heap_rover;
+#include "heapreg.h"
 
-extern NearHeap *heap_in_eax(NearHeap *);
+extern HeapRegion *heap_in_eax(HeapRegion *);
 #pragma aux heap_in_eax = parm [eax] value [eax] modify exact [];
-extern NearHeap *heap_in_edx(NearHeap *);
+extern HeapRegion *heap_in_edx(HeapRegion *);
 #pragma aux heap_in_edx = parm [edx] value [edx] modify exact [];
-extern NearHeap *heap_in_ebx(NearHeap *);
+extern HeapRegion *heap_in_ebx(HeapRegion *);
 #pragma aux heap_in_ebx = parm [ebx] value [ebx] modify exact [];
 
 /* Retain both neighbors in the original registers across the first link update. */
-extern NearHeap *current_previous(void);
+extern HeapRegion *current_previous(void);
 #pragma aux current_previous = value [edx] modify exact [];
-extern NearHeap *current_next(void);
+extern HeapRegion *current_next(void);
 #pragma aux current_next = value [eax] modify exact [];
-void unlink_near_heap(NearHeap *);
+void unlink_near_heap(HeapRegion *);
 #pragma aux unlink_near_heap modify exact [eax];
-void unlink_near_heap(NearHeap *heap)
+void unlink_near_heap(HeapRegion *heap)
 {
-    NearHeap *rover = heap_in_edx(near_heap_rover);
-    NearHeap *head;
-    NearHeap *previous, *next;
+    HeapRegion *rover = heap_in_edx(near_heap_rover);
+    HeapRegion *head;
+    HeapRegion *previous, *next;
 
     if (heap == rover)
         near_heap_rover = heap_in_edx(rover->next);
@@ -59,9 +51,9 @@ extern unsigned long *current_block(void);
 
 unsigned long free_space_at_break(void)
 {
-    NearHeap *head = heap_in_edx(near_heap_head);
+    HeapRegion *head = heap_in_edx(near_heap_head);
     if (head) {
-        unsigned long *block = block_in_edx(head->last_free_block);
+        unsigned long *block = block_in_edx(&head->sentinel.previous->size);
         unsigned long end = end_in_ebx(*block);
         unsigned char extender;
         end = end_in_ebx(end + (unsigned long)block);
@@ -82,13 +74,13 @@ extern unsigned long *payload_in_edx(unsigned long *);
 extern unsigned long *sentinel_in_ebx(unsigned long *);
 #pragma aux sentinel_in_ebx = parm [ebx] value [ebx] modify exact [];
 
-unsigned long *link_and_initialize_heap(NearHeap *);
+unsigned long *link_and_initialize_heap(HeapRegion *);
 #pragma aux link_and_initialize_heap modify exact [eax];
-unsigned long *link_and_initialize_heap(NearHeap *heap)
+unsigned long *link_and_initialize_heap(HeapRegion *heap)
 {
-    NearHeap *node = heap_in_edx(heap);
-    NearHeap *next = heap_in_eax(near_heap_head);
-    NearHeap *previous = heap_in_ebx(0);
+    HeapRegion *node = heap_in_edx(heap);
+    HeapRegion *next = heap_in_eax(near_heap_head);
+    HeapRegion *previous = heap_in_ebx(0);
     unsigned long *sentinel, *payload;
     unsigned long bytes;
 
@@ -113,16 +105,16 @@ check_node:
         current_next()->previous = current_previous();
 
     /* Initialize the free-list header and mark the end of the region. */
-    sentinel = sentinel_in_ebx((unsigned long *)((char *)current_previous() + 32));
+    sentinel = sentinel_in_ebx(&current_previous()->sentinel.size);
     bytes = size_in_eax(current_previous()->size);
-    payload = payload_in_edx((unsigned long *)((char *)current_previous() + 44));
+    payload = payload_in_edx((unsigned long *)(current_previous() + 1));
     ((volatile unsigned long *)payload)[-3] = 0;
     ((volatile unsigned long *)payload)[-7] = 0;
     ((volatile unsigned long *)payload)[-5] = 0;
     ((volatile unsigned long *)payload)[-4] = 0;
     ((unsigned long *volatile *)payload)[-2] = sentinel;
     ((unsigned long *volatile *)payload)[-1] = sentinel;
-    bytes = size_in_eax(bytes - 44);
+    bytes = size_in_eax(bytes - sizeof(HeapRegion));
     ((unsigned long *volatile *)payload)[-8] = sentinel;
     payload[0] = bytes;
     *(unsigned long *)((char *)payload + bytes) = ~0UL;

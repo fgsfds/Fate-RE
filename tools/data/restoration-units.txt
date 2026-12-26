@@ -165,13 +165,13 @@ runtime/spawn_process spawnve /3r /s /bt=dos
 runtime/spawn_fpu_callbacks spnfpu
 runtime/compare_ascii_case rtstric
 runtime/move_memory rtmemmv
-runtime/fill_memory rtmemst
+runtime/fill_memory rtmemst /4r /s /or /ms /r /bt=dos
 runtime/open_file rtopen /4r /s /or /ms /r /bt=dos
 runtime/close_file rtclose
 runtime/close_stream_resources rtdocls
 runtime/make_temporary_filename rttmp
 runtime/parse_stdio_mode openflag
-runtime/dos_free dosfree
+runtime/dos_free dosfree /4r /s /or /ms /r /bt=dos /ol
 runtime/near_heap_bookkeeping heapul /4r /s /or /os /bt=dos
 runtime/near_heap_release heapfree
 runtime/near_heap_resize heaprsz
@@ -973,7 +973,8 @@ runtime/txtscrl txtscrl
 runtime/txtout txtout
 runtime/move_text_rows txtrows /4r /s /or /os /ms /r /bt=dos
 runtime/move_text_rows_frame txframe /4r /s /or /os /ms /r /bt=dos
-runtime/near_malloc nearmal /4r /s /or /ol /ms /bt=dos
+runtime/near_malloc nearmal /4r /s /or /ms /r /bt=dos
+runtime/near_heap_defaults heapvars
 runtime/graphics_cga_two_bit cgatwo /4r /s /or /os /bt=dos
 runtime/graphics_span gspan /4r /s /or /os /ms /r /bt=dos
 

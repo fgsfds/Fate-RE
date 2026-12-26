@@ -11,18 +11,31 @@ of the demo, including 23,359 LE relocation records. Source recovery continues
 on `main`. All percentages in the chart use the demo's CODE segment as the denominator.
 
 <!-- code-attribution:start -->
-![Restored C, remaining assembly, precompiled libraries and conventional build coverage](docs/restoration-progress.svg)
 
-**Remaining assembly 6.267%** (25,984 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
+| Measure | Share of CODE | Progress |
+| --- | ---: | --- |
+| C | **90.258%** | `█████████████████████▋░░` |
+| ASM to reconstruct | **2.075%** | `▌░░░░░░░░░░░░░░░░░░░░░░░` |
+| ASM to keep | **4.190%** | `█░░░░░░░░░░░░░░░░░░░░░░░` |
+| WMAKE / WLINK | **74.774%** | `██████████████████░░░░░░` |
+
+**Remaining assembly 6.265%** (25,978 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
 
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
 Of 414,639 CODE bytes, the default build uses 10,921 standalone assembly bytes
-(2.634%, including tables and alignment) and 15,063 inline bytes
-(3.633%). Together they make up the remaining assembly.
+(2.634%, including tables and alignment) and 15,057 inline bytes
+(3.631%). Together they make up the remaining assembly.
 
-C generated **374,240 instruction bytes (90.257%)**.
+**ASM to keep** covers 17,373 bytes supported by [historical assembly](docs/RECONSTRUCTION.md#when-to-keep-assembly)
+or matching inline helpers, including their tables and alignment.
+**ASM to reconstruct** covers the remaining 8,605 bytes,
+including runtime code still under review for a verified library match.
+WMAKE / WLINK measures the share compiled and linked in subsystem trials.
+It overlaps the source rows.
+
+C generated **374,246 instruction bytes (90.258%)**.
 Compiler tables and alignment account for 5,331 more bytes.
 All CODE bytes are now accounted for.
 
@@ -32,7 +45,7 @@ The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matc
 Our source supplies the other 9,858 bytes of those members.
 
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
-supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
+supply 91,006 and 4,519 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
 
 </details>
@@ -40,13 +53,13 @@ supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 309,699 distinct CODE bytes (74.691%).
-WLINK placed 309,699 of those bytes (74.691% of demo CODE)
+WMAKE built 310,044 distinct CODE bytes (74.774%).
+WLINK placed 310,044 of those bytes (74.774% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **17,847 of 22,549 unique LE relocation
-sites in demo CODE (79.148%)**. This measures the
+The linked ranges contain **17,862 of 22,549 unique LE relocation
+sites in demo CODE (79.214%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -75,7 +88,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 | Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |
 | Level scripts and gameplay | WLINK | 7,441 | 532 |
-| Stream and DOS file services | WLINK | 5,516 | 37 |
+| Stream and DOS file services | WLINK | 5,861 | 52 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -104,8 +117,9 @@ The script trial keeps 21 empty board hooks distinct. Gameplay dispatch,
 projectiles, floating sprites, teleporters, board save and restore, loading
 and status use shared game state. Temporary callbacks for boards 3 and 4
 are excluded.
-The stream trial links 59 entries, the DOS error table and the descriptor
-defaults. WLINK resolves the pointer into the descriptor table. Support
+The stream trial links 65 entries, the DOS error table, descriptor defaults
+and near-heap state. WLINK resolves allocation, release and the pointer
+into the descriptor table. Support
 code from CLIB3R and the test harness are excluded from this total.
 The network trial includes
 the two engine heap wrappers and all 15 packet exits. The multiplayer

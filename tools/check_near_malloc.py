@@ -38,16 +38,22 @@ def bind_object(blob, address):
     return bytes(code), sites
 
 
-def run(image, code, start, size, head, rover, largest, allocation, growth, request, visited):
+def heap_machine(image, code, selector=0x10):
+    """Give the original and the relocated wrapper a flat, nonzero data selector."""
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x600000)
     cpu.mem_write(0, image[0x25600:0x25600+0x80000])
     cpu.mem_write(CANDIDATE, code)
-    cpu.mem_write(GDT+16, bytes.fromhex('ffff00000093cf00'))
+    cpu.mem_write(GDT+selector, bytes.fromhex('ffff00000093cf00'))
     cpu.reg_write(r.UC_X86_REG_GDTR, (0, GDT, 0x1f, 0))
     for reg in (r.UC_X86_REG_DS, r.UC_X86_REG_ES, r.UC_X86_REG_SS,
                 r.UC_X86_REG_FS, r.UC_X86_REG_GS):
-        cpu.reg_write(reg, 0x10)
+        cpu.reg_write(reg, selector)
+    return cpu
+
+
+def run(image, code, start, size, head, rover, largest, allocation, growth, request, visited):
+    cpu = heap_machine(image, code)
 
     def put(address, value):
         cpu.mem_write(address, struct.pack('<I', value))

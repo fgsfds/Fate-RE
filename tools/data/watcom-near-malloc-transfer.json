@@ -1,0 +1,22 @@
+{
+  "symbol": "near_allocate_",
+  "bytes": 227,
+  "previous_inline": 2,
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_sha256": "27c179316c6266cd0f3434362cf00ebacf72117bb3239f5f4fca8754f8e39c9d",
+  "after_sha256": "0a25462a01262b11ae67c014eab7fc643ea46620406875dde0ed504c7181406b",
+  "marker_sha256": "3e5a224361496a74a08935cf6f26a33e2c889fcfebd07e9be75fec142bb41343",
+  "transferred_ranges": [
+    [
+      99,
+      101
+    ]
+  ],
+  "after_marker_sha256": "d3bb0241adc9a41670e703d23d0562d4ca273cd354a39491394a9df16f4f4193",
+  "before_source_sha256": "f581928a4967a82ce80278467334b3ab9ae1652c734e44da069b5429064b27c3",
+  "source_sha256": "c5b1e7217492a8719819ec25a3aa3a794583436344e793816d954d373ac983f7",
+  "source_headers": {
+    "src/runtime/heapreg.h": "c70232b7f13cfde61825f539737f657cc4dd5db410f225a3e848db1eb82fc0f2"
+  }
+}

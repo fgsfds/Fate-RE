@@ -35,6 +35,8 @@ UNITS = {
          (('_runtime_stream_initial_state', 0),)),
         ('delimiter bit masks', 'delmask', 0x9d624, 0x2024, 8,
          (('_delimiter_bit_masks', 0),)),
+        ('runtime near-heap defaults', 'heapvars', 0xaf7b8, 0x141b8, 12,
+         (('_near_heap_head', 0), ('_near_heap_rover', 4), ('_largest_prior_free_block', 8))),
         ('runtime DOS errno mapping', 'errvals', 0xb209c, 0x16a9c, 20,
          (('_dos_errno_values', 0),)),
         ('runtime x87 emulator state', 'x87state', 0xb2a10, 0x17410, 128,

@@ -49,8 +49,8 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 90,994 bytes
-  and assembled blocks supply 4,531 bytes.
+  95,525 stored bytes. C objects supply 91,006 bytes
+  and assembled blocks supply 4,519 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
@@ -150,6 +150,29 @@ adjusted branches. The [fixture](../tools/check_play_sound.py) checks all
 57 loader targets, the stack and data effects of 60 cases, the archive guard
 and deliberate changes to the object. It models file and sound driver calls.
 The complete executable still uses the exact build described above.
+
+## When to keep assembly
+
+Use the [component inventory](BINARY-DEPENDENCIES.md#component-inventory)
+with a complete marker report. The README splits active standalone and
+inline assembly, including their tables and alignment, into two groups.
+
+- **ASM to keep** has positive historical evidence. Examples include
+  Build's rasterizer object, matching inline helpers from `PRAGMAS.H`
+  and HMI assembler modules. Preserve their instructions, ABI and
+  patchable operands in symbolic source.
+- **ASM to reconstruct** is the open balance. Check runtime and SDK
+  providers first. A verified library can replace an assembly fallback.
+  Revisit C-origin functions in complete translation units. Leave
+  unresolved bytes visible even when a compiler trial fails.
+
+A hardware operation may require a small assembly boundary. That alone
+does not establish how the surrounding function was written. A missed
+compiler match is also insufficient evidence of original assembly.
+Prefer completing the module or its native link over chasing isolated
+register moves. The checkpoint recomputes both groups from active
+ownership and checks the bundled preservation count against the audit.
+Selected precompiled libraries are excluded from both groups.
 
 ## Inline assembly audit
 

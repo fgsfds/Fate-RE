@@ -1,6 +1,4 @@
 """Render README coverage from the CODE audit and verified WMAKE experiments."""
-from html import escape
-
 from code_attribution import assembly_bytes
 
 
@@ -36,7 +34,7 @@ LINKED = (
     ('Playback, spawn, teleport, ripples and RNG', 2910 + 58, 136 + 1),
     ('Level scripts and gameplay', 2 + 815 + 462 + 737 + 935 + 308 + 941 + 433 + 334 + 582 + 1245 + 647,
      55 + 34 + 46 + 81 + 23 + 61 + 23 + 24 + 41 + 113 + 31),
-    ('Stream and DOS file services', 5516, 37),
+    ('Stream and DOS file services', 5861, 52),
 )
 ARCHIVED = ()
 
@@ -50,89 +48,32 @@ def linked_sites():
     return sum(n for _, _, n in LINKED)
 
 
-def progress_svg(audit, libraries):
-    """Use CODE bytes for source and build coverage, and distinct sites for relocations."""
+def progress_table(audit, libraries):
+    """Four independent shares of demo CODE, readable as plain text and on GitHub."""
     total = audit['code_bytes']
     compiler = audit['compiler_instructions']
     tables = audit['compiler_tables_and_alignment']
-    inline = audit['inline_assembly']
     unknown = audit['unattributed']
     vendor = sum(n for _, n in libraries)
-    counts = assembly_bytes(audit['standalone_assembly'], inline, vendor)
-    standalone, assembly = counts['standalone'], counts['combined']
+    assembly = assembly_bytes(audit['standalone_assembly'], audit['inline_assembly'], vendor)['combined']
+    keep = audit['preserved_assembly']
     compiled, linked = scope_bytes()
     if (min(compiler, tables, unknown) < 0 or any(n < 0 for _, n in libraries)
+            or type(keep) is not int or not 0 <= keep <= assembly
             or compiler + tables + assembly + vendor + unknown != total or not 0 < linked <= compiled <= total):
         raise ValueError('Inconsistent restoration diagram counts')
 
-    def pct(n):
-        return f'{100 * n / total:.3f}%'
+    def bar(n):
+        # A 24-cell track has 192 steps. Small shares still get a partial cell.
+        full, part = divmod(round(192 * n / total), 8)
+        fill = '█' * full + (' ▏▎▍▌▋▊▉'[part] if part else '')
+        return fill.ljust(24, '░')
 
-    white, muted, line = '#f4f8fc', '#b1c1d3', '#304056'
-    mint, gold, lilac, blue = '#67e5c2', '#ffc37c', '#b5b1ff', '#75bdff'
-    svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552"',
-        '     role="img" aria-labelledby="title desc">',
-        '  <title id="title">Fate-RE source restoration and conventional build coverage</title>',
-        f'  <desc id="desc">Of {total:,} CODE bytes, C generated {compiler:,} instruction bytes. '
-        f'Source assembly accounts for {assembly:,} bytes ({pct(assembly)}), including {inline:,} inline '
-        f'and {standalone:,} standalone. Precompiled libraries supply {vendor:,} bytes ({pct(vendor)}). '
-        f'Compiler tables and alignment use {tables:,} bytes. {unknown:,} bytes remain unclassified. '
-        f'WMAKE trials cover {compiled:,} bytes, including {linked:,} linked by WLINK. '
-        f'The linked ranges contain {linked_sites():,} of {DEMO_CODE_SITES:,} LE sites in CODE.</desc>',
-        '  <rect width="960" height="552" rx="16" fill="#101b2b"/>',
-        '  <g font-family="Segoe UI, Arial, sans-serif">',
-    ]
-
-    def label(x, y, value, size=17, color=white, weight=400, end=False):
-        anchor = ' text-anchor="end"' if end else ''
-        svg.append(f'    <text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-                   f'font-weight="{weight}"{anchor}>{escape(value)}</text>')
-
-    def bar(x, y, w, h, color):
-        svg.append(f'    <rect x="{x:.2f}" y="{y}" width="{w:.2f}" height="{h}" fill="{color}"/>')
-
-    label(36, 45, 'Source restoration', 26, weight=700)
-    label(924, 44, f'{total:,} CODE bytes', 18, muted, end=True)
-    parts = [('C instructions', compiler, mint), ('Remaining assembly', assembly, gold),
-             ('Precompiled libraries', vendor, blue), ('C tables & alignment', tables, lilac)]
-    if unknown:
-        parts.append(('Unclassified', unknown, muted))
-    x = 36
-    for i, (name, count, color) in enumerate(parts):
-        col = 36 + i * (888 // len(parts))
-        label(col, 103, pct(count), 36 if len(parts) == 4 else 30, color, 700)
-        label(col, 131, name, 18 if len(parts) == 4 else 15, weight=600)
-        label(col, 155, f'{count:,} bytes', 16, muted)
-        w = 888 * count / total
-        bar(x, 178, w, 14, color)
-        x += w
-
-    label(36, 234, 'Assembly from source', 20, weight=700)
-    label(924, 233, f'{assembly:,} bytes in total', 16, muted, end=True)
-    for x, name, n in ((36, 'Inline assembly', inline),
-                       (480, 'Standalone assembly, tables & alignment', standalone)):
-        label(x, 266, name, 17, muted)
-        label(x, 295, f'{n:,} B', 21, gold, 600)
-        label(x + 121, 295, pct(n), 18)
-
-    bar(36, 322, 888, 1, line)
-    label(36, 365, 'Conventional build trials', 24, weight=700)
-    label(924, 364, 'Share of demo CODE', 17, muted, end=True)
-    for y, name, detail, n, base, units, color in (
-        (407, 'WMAKE', f'{len(LINKED + ARCHIVED)} groups', compiled, total, f'{compiled:,} B', blue),
-        (447, 'WLINK', f'{len(LINKED)} groups', linked, total, f'{linked:,} B', mint),
-        (487, 'LE sites', 'covered', linked_sites(), DEMO_CODE_SITES,
-         f'{linked_sites():,} / {DEMO_CODE_SITES:,}', lilac),
-    ):
-        label(36, y, name, 18, color, 700)
-        label(152, y, detail, 17, muted)
-        bar(243, y - 12, 426, 10, line)
-        bar(243, y - 12, 426 * n / base, 10, color)
-        label(804, y, units, 17, end=True)
-        label(924, y, f'{100 * n / base:.3f}%', 18, color, 700, end=True)
-    label(36, 529, 'WMAKE includes the WLINK trials. The full build still uses Python to place code and emit LE fixups.', 16, muted)
-    return '\n'.join([*svg, '  </g>', '</svg>', ''])
+    rows = ['| Measure | Share of CODE | Progress |', '| --- | ---: | --- |']
+    for name, count in (('C', compiler), ('ASM to reconstruct', assembly - keep),
+                        ('ASM to keep', keep), ('WMAKE / WLINK', linked)):
+        rows.append(f'| {name} | **{100 * count / total:.3f}%** | `{bar(count)}` |')
+    return '\n'.join(rows)
 
 
 def trial_details(total):
@@ -185,8 +126,9 @@ def trial_details(total):
         'projectiles, floating sprites, teleporters, board save and restore, loading',
         'and status use shared game state. Temporary callbacks for boards 3 and 4',
         'are excluded.',
-        'The stream trial links 59 entries, the DOS error table and the descriptor',
-        'defaults. WLINK resolves the pointer into the descriptor table. Support',
+        'The stream trial links 65 entries, the DOS error table, descriptor defaults',
+        'and near-heap state. WLINK resolves allocation, release and the pointer',
+        'into the descriptor table. Support',
         'code from CLIB3R and the test harness are excluded from this total.',
         'The network trial includes',
         'the two engine heap wrappers and all 15 packet exits. The multiplayer',

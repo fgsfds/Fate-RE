@@ -925,21 +925,29 @@ verification inputs.
 
 ## Linked stream and DOS file services
 
-`streams` links 38 restored CODE objects in [demo order](streams.rsp).
+`streams` links 41 restored CODE objects in [demo order](streams.rsp).
 The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
 call the same descriptor and buffer services as the other entries.
 The first eight objects reproduce 1,824 consecutive bytes starting at
-`0x6040b`. The complete `open` module, `lseek` and `read` cover
-930 consecutive bytes at `0x61368`. The block from `tolower` through `fputc` covers 1,664 bytes
+`0x6040b`. The six units from `malloc` through `free` cover another
+1,275 consecutive bytes at `0x6126d`. The block from `tolower` through `fputc` covers 1,664 bytes
 at `0x6467b`. Several of these objects also supply small pieces of other
 routines in the exact build. Only complete source objects count here.
 
 The [link harness](iohost.c) supplies an empty main and temporary
-runtime state. Of 118 calls and tail jumps, 111 resolve inside the
-restored objects. The other seven go to `malloc`, `free`, `memset` and the
-stack overflow handler in CLIB3R. Both linkers select the same
-31 library members. The map identifies the source contributions even
-when the library supplies another copy of a helper or table.
+runtime state. Of 123 calls and tail jumps, 117 resolve inside the
+restored objects. The six external calls allocate or release a block,
+grow DGROUP, request more memory, fill a byte pattern or report stack
+overflow. Both linkers select the same 28 CLIB3R members.
+
+The [near-heap wrappers](../../docs/EXACT-BUILD.md#near-heap-and-memory-fill)
+replace the `nmalloc`, `nfree` and `set386` members. `initfile` and
+`grownear` call the same allocation and release entries as the stream layer.
+The verifier checks all 13 aliases against the consumers in both source
+objects and archive members. Thirteen independent DATA references from
+allocation and release locate the [three zeroed heap variables](../../src/runtime/near_heap_defaults.c).
+The five-byte close thunk is checked separately because its candidate
+placements overlap other functions.
 
 The complete [writer](../../src/runtime/write_descriptor.c) and
 [stack size query](../../src/runtime/stack_available.c) replace the
@@ -975,12 +983,11 @@ python experiments/conventional/check_streams.py $a $rekit --repeat $b --referen
 ```
 
 Add `-Watcom100a $kit` to both builds to compare historical links.
-Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 41
-objects and each executable. WLINK 10.5 emits 185 LE records for 184
-distinct sites, including one site spanning a page boundary. WLINK
-10.0 emits 183 records at 183 sites. The [post-link checks](check_streams.py)
-verify 5,516 CODE bytes, 62 public entries, 37 absolute references in
-CODE and one pointer in 108 bytes of initialized DATA. The five-byte
+Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 45
+objects and each executable. WLINK 10.5 emits 182 LE records and WLINK
+10.0 emits 183, each at a distinct site. The [post-link checks](check_streams.py)
+verify 5,861 CODE bytes, 65 public entries, 52 absolute references in
+CODE and one pointer in 120 bytes of initialized DATA. The five-byte
 `close` transfer has multiple literal matches. Its destination identifies
 the jump to the restored descriptor close routine. The trial excludes
 all host and vendor code from the source totals.

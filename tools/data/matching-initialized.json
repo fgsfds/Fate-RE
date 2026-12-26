@@ -201,9 +201,9 @@
       "object": "seqtexts.obj",
       "object_sha256": "fc765dedb0dacfbc0514f71d13f578e838dedc6ab62f92b24a766b563e207ec1",
       "bytes": 384,
-      "payload_sha256": "0fa3e3dd1921c398c635507e9d6d006b71c4e59670c59f6282af063a8b6e08ff",
       "raw_offset": "0x9b708",
       "ds_offset": "0x108",
+      "payload_sha256": "0fa3e3dd1921c398c635507e9d6d006b71c4e59670c59f6282af063a8b6e08ff",
       "object_content_sha256": "22e2613b1fd61eec166662645be9cdfe74c8a20ce4625b36f56aecf5a829f0b4"
     },
     {
@@ -211,9 +211,9 @@
       "object": "termdata.obj",
       "object_sha256": "c7c6fdad2b9d428853977a0fd024522cf4a4a738dbf2d23bc845f6770f988a88",
       "bytes": 3864,
-      "payload_sha256": "b09c89db678fcc20d7dca0dcc96b215922a5faaa70ddf29a158ae79c990a8cfe",
       "raw_offset": "0x9f404",
       "ds_offset": "0x3e04",
+      "payload_sha256": "b09c89db678fcc20d7dca0dcc96b215922a5faaa70ddf29a158ae79c990a8cfe",
       "object_content_sha256": "3e627bc05f10725cf9d53e55b64d0dab76d0edc4356014bde603dbab02766a01"
     },
     {
@@ -221,9 +221,9 @@
       "object": "actstate.obj",
       "object_sha256": "143a63ab66c70b0dcb6c9860add10bdd12b404ea15a887e259317b599d15e213",
       "bytes": 2431,
-      "payload_sha256": "98075e53c3e11f2645bd9ca9596817b9b5eb3310115833e570ac8c959abf81b2",
       "raw_offset": "0x9d85d",
       "ds_offset": "0x225d",
+      "payload_sha256": "98075e53c3e11f2645bd9ca9596817b9b5eb3310115833e570ac8c959abf81b2",
       "object_content_sha256": "48b1cc4fbd55d0d9d78322a0d3e99b6f868e39467474847f62539bf6f7c69652"
     },
     {
@@ -231,9 +231,9 @@
       "object": "cfgdata.obj",
       "object_sha256": "5554ab8ad0c3888c1a9d72f5ca5da01637fe0b0938d13786d82936ecc0922a05",
       "bytes": 280,
-      "payload_sha256": "9f5feb3af4cd9fd1a876119e317a71131e038d1cd20c0bac9dbffc9411152353",
       "raw_offset": "0x9f1ec",
       "ds_offset": "0x3bec",
+      "payload_sha256": "9f5feb3af4cd9fd1a876119e317a71131e038d1cd20c0bac9dbffc9411152353",
       "object_content_sha256": "9a0c72d0f8274ba292c0e2cf619c22ed7ee65867d242bee7e04fc2e1dec066f8"
     },
     {
@@ -583,6 +583,15 @@
       "raw_offset": "0x9d624",
       "ds_offset": "0x2024",
       "object_content_sha256": "67aebc78199ba5228b5a1a935790634eb60fba7610b72b3926b68df49e189597"
+    },
+    {
+      "kind": "runtime near-heap defaults",
+      "object": "heapvars.obj",
+      "object_sha256": "c93a21d2f36f2ac7c56f02d659b29e57158aa427f01a2fefdb289326a1983d13",
+      "bytes": 12,
+      "raw_offset": "0xaf7b8",
+      "ds_offset": "0x141b8",
+      "object_content_sha256": "d16bf168ad3603f9931a763402257c5282703eb0d500d3332057e8cccf39a3b3"
     },
     {
       "kind": "runtime DOS errno mapping",
@@ -964,8 +973,8 @@
     {
       "kind": "runtime DOS descriptor defaults",
       "object": "dosdesc.obj",
-      "object_sha256": "a7ccfd87c639f8dc9fd4ba1c315907ebec5d0bb22175b5c9cc59e1248f726df4",
       "bytes": 88,
+      "object_sha256": "a7ccfd87c639f8dc9fd4ba1c315907ebec5d0bb22175b5c9cc59e1248f726df4",
       "payload_sha256": "2f405068230422afb6fb201a7b0cf2581dbfdd447fb98b336d0bf6b7fc87173d",
       "raw_offset": "0xb20b4",
       "ds_offset": "0x16ab4",
@@ -1335,16 +1344,6 @@
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
       "binary_offset": 982,
-      "bytes": 12,
-      "payload_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
-      "raw_offset": "0xaf7b8",
-      "ds_offset": "0x141b8",
-      "le_targets": 0
-    },
-    {
-      "kind": "initialized fields, strings or padding",
-      "binary": "remaining_initialized_data.bin",
-      "binary_offset": 994,
       "bytes": 4,
       "payload_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "raw_offset": "0xb20b0",
@@ -1354,7 +1353,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 998,
+      "binary_offset": 986,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0xb2206",
@@ -1364,7 +1363,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1000,
+      "binary_offset": 988,
       "bytes": 32,
       "payload_sha256": "8b428cdb1dea0c5aceb3a02f24ce2720630b43a80d4bc2066fd81e911348932d",
       "raw_offset": "0xb2264",
@@ -1374,7 +1373,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1032,
+      "binary_offset": 1020,
       "bytes": 62,
       "payload_sha256": "4587cf32fee00eb26a6e36eeb01dd4949b9dfbb9dcb26bf3af82d30f132b3684",
       "raw_offset": "0xb2297",
@@ -1384,7 +1383,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1094,
+      "binary_offset": 1082,
       "bytes": 37,
       "payload_sha256": "156861ad87b5c471f2e32cae13f0cc74bdc89a6285577ccc67f174497495db70",
       "raw_offset": "0xb22f7",
@@ -1394,7 +1393,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1131,
+      "binary_offset": 1119,
       "bytes": 48,
       "payload_sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
       "raw_offset": "0xb29d8",
@@ -1404,7 +1403,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1179,
+      "binary_offset": 1167,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0xb34c2",
@@ -1414,7 +1413,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1181,
+      "binary_offset": 1169,
       "bytes": 8,
       "payload_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "raw_offset": "0xb4fa4",

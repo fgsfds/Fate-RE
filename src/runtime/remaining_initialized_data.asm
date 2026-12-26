@@ -163,9 +163,6 @@ data_13cd9:
 data_141a8:
     times 4 db 0x00
 
-data_141b8:
-    times 12 db 0x00
-
 data_16ab0:
     times 4 db 0x00
 

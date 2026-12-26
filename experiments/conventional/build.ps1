@@ -503,11 +503,11 @@ if ($Target -in 'slopes', 'geometry') {
 }
 if ($Target -eq 'streams') {
     $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls', 'rtfwrite',
-                    'rtopen', 'rtlseek', 'rtread', 'clthunk', 'rtwrite', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
+                    'nearmal', 'rtmemst', 'rtopen', 'rtlseek', 'rtread', 'dosfree', 'clthunk', 'rtwrite', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
                     'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread',
                     'rtfgetc', 'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode',
                     'rtstack', 'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk',
-                    'iohost', 'errvals', 'dosdesc'
+                    'iohost', 'errvals', 'dosdesc', 'heapvars'
     $sources = @{
         'src/runtime/parse_stdio_mode.c' = 'openflag.c'
         'src/runtime/open_stdio_stream.c' = 'rtdoopen.c'
@@ -547,6 +547,11 @@ if ($Target -eq 'streams') {
         'src/runtime/dos_descriptor_mode.c' = 'iomode.c'
         'src/runtime/read_console_character.c' = 'conread.c'
         'src/runtime/remove_dos_file.c' = 'dosunlnk.c'
+        'src/runtime/near_malloc.c' = 'nearmal.c'
+        'src/runtime/dos_free.c' = 'dosfree.c'
+        'src/runtime/fill_memory.c' = 'rtmemst.c'
+        'src/runtime/near_heap_defaults.c' = 'heapvars.c'
+        'src/runtime/heapreg.h' = 'heapreg.h'
         'src/runtime/dos_descriptor_defaults.c' = 'dosdesc.c'
         'src/runtime/dosmode.h' = 'dosmode.h'
         'src/runtime/doskey.h' = 'doskey.h'

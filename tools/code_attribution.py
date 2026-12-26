@@ -13,6 +13,21 @@ def assembly_bytes(standalone, inline, precompiled):
                 precompiled=precompiled)
 
 
+def assembly_plan(spans):
+    """Partition assembly in the active CODE image, including tables and padding."""
+    keep = pending = 0
+    for row in spans:
+        if (row['region'] != 'CODE' or row.get('library_role') == 'default'
+                or row['implementation'] not in ('standalone assembly', 'inline assembly',
+                                                  'assembly table or alignment')):
+            continue
+        if row.get('historical_assembly'):
+            keep += row['bytes']
+        else:
+            pending += row['bytes']
+    return dict(keep=keep, reconstruct=pending)
+
+
 def selected_libraries(spans):
     """Count active providers only. Alternate links can use assembly for the same ranges."""
     totals = Counter()

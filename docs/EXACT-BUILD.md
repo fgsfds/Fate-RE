@@ -171,6 +171,33 @@ The seven corresponding 10.5 library members do not match as whole
 segments. This distinguishes the runtime libraries even though 10.5
 can compile the matching code.
 
+## Near heap and memory fill
+
+[Allocation](../src/runtime/near_malloc.c), [release](../src/runtime/dos_free.c)
+and the free-list models use a common [44-byte region header](../src/runtime/heapreg.h).
+The [three initial values](../src/runtime/near_heap_defaults.c) replace
+12 bytes of anonymous assembly DATA. The region head and rover start
+null and the maximum free block before the rover starts at zero.
+
+[Deer-RE's heap wrappers](https://github.com/fgsfds/Deer-RE/tree/f7b6b17e4a234dc1f3b65426d440ca078c6d45bd/src/runtime)
+adapted an earlier Fate implementation. The `(__segment)heap` technique
+works here too. Fate scans from the head and lets the last region catch
+any remaining address, including zero. Its release wrapper updates the
+maximum for any region other than the rover. Deer instead skips null,
+caches the last region used by free and tests address order.
+
+Use WCC386 10.5 with `/4r /s /or /ms /r /bt=dos` and add `/ol` for
+release. All 20 symbolic fixups in these two wrappers and
+[memset](../src/runtime/fill_memory.c) use the target as their frame.
+The [stream experiment](../experiments/conventional/check_streams.py)
+checks these three contributions alongside seven file I/O units.
+The ten Watcom 10.0a CLIB3R members match 2,775 CODE bytes and 61 fixups
+after mapping external names and same-address aliases. Only `set386`
+matches from 10.5. Both archives request paragraph alignment for that
+member, while the C object requests byte alignment. The library comparison
+checks this difference explicitly. This evidence identifies matching
+runtime implementations without establishing a unique game compiler.
+
 ## Choosing a compiler for a trial
 
 Use the compiler and flags already measured for the unit. Most probes

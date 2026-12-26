@@ -1,17 +1,5 @@
 /* Register-bound accessors for the near-heap free list. */
-typedef struct FreeBlock FreeBlock;
-struct FreeBlock {
-    unsigned long size;
-    FreeBlock *previous, *next;
-};
-
-typedef struct {
-    unsigned long reserved[3];
-    FreeBlock *cursor;
-    unsigned long largest_before_cursor, largest_free;
-    unsigned long allocations, free_blocks;
-    FreeBlock sentinel;
-} HeapRegion;
+#include "heapreg.h"
 
 FreeBlock *heap_cursor(HeapRegion *);
 #pragma aux heap_cursor parm [ebx] value [esi] modify exact [esi];

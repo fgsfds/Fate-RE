@@ -1,13 +1,14 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "8283cf9007e39927aeb5bb49a941be4ac9919657b390262ffaa5340ef419e6aa",
-  "report_sha256": "65ff99e008af611ceb9695e44309fb60a8284264d3a55101f8cb129ee04f5ca1",
+  "build_inventory_sha256": "8b61119b4083b324915f5d7697abe706d9bc2878e5f11a38a08dd702d7b6da62",
+  "report_sha256": "0b14a79c699bae5262a0861454513a3f27761bbbeb7e5df7286a07ea8711dae5",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 374240,
+  "compiler_instructions": 374246,
   "compiler_tables_and_alignment": 5331,
-  "inline_assembly": 15063,
+  "inline_assembly": 15057,
   "standalone_assembly": 20005,
+  "preserved_assembly": 17373,
   "unattributed": 0,
   "measured_routines": 8179,
   "unresolved_routines": 0,
@@ -788,6 +789,16 @@
       "source": "src/runtime/dos_stream_write.c",
       "evidence": "tools/data/watcom-raw-write-transfer.json",
       "sha256": "ed501a1605bb97ea281787be0b7b758a87bc7dfd1b2bfef372aac2bd4bd4baaf"
+    },
+    {
+      "source": "src/runtime/near_malloc.c",
+      "evidence": "tools/data/watcom-near-malloc-transfer.json",
+      "sha256": "47131008d632c0f8b87a975ae329bfdd37c3384a680964886012590269243e88"
+    },
+    {
+      "source": "src/runtime/dos_free.c",
+      "evidence": "tools/data/watcom-near-free-transfer.json",
+      "sha256": "2d34dd5ee489d64cbeb88e3481ddbac353fef2b6c36d2c730666fa664c4701dc"
     }
   ],
   "standalone_transfers": [
@@ -1194,7 +1205,7 @@
     {
       "source": "src/runtime/heap_region_fields.c",
       "evidence": "tools/data/watcom-free-heap-fields-transfer.json",
-      "sha256": "5429f1d5d3f6c17f0ece3871ac799405e250b9aaa31606b785a72476b7626720"
+      "sha256": "a0eaee743f8ce4f64e961d11734012ee3cc3af9d4bf529b46063794bcc0fc84a"
     },
     {
       "source": "src/runtime/strcat_segmented.c",

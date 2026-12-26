@@ -946,11 +946,10 @@ the [fade updater](../src/fate/update_palette_fade.c). The
 computes all 9,216 output bytes for five palettes, checks adjacent memory
 and verifies the caller's stack and preserved registers.
 
-The [near-heap allocator](../src/runtime/near_malloc.c) compiles as one
-227-byte function with Watcom 10.5 and 10.0a. It replaces 18 C fragments
-and 14 assembly ranges. Of its 225 compiler bytes, 118 were previously
-measured as compiler output, 96 came from standalone assembly and 11 were
-unattributed. Only the two-byte read of DS remains inline.
+The [near-heap allocator](../src/runtime/near_malloc.c) replaced 18 C fragments
+and 14 assembly ranges. The first whole object matched with Watcom 10.5
+and 10.0a. A [near-pointer selector](EXACT-BUILD.md#near-heap-and-memory-fill)
+now lets WCC386 10.5 generate all 227 bytes, including the read of DS.
 The [allocator fixture](../tools/check_near_malloc.py) covers all 84
 instructions at two addresses in 150 cases, including overflow, search
 restarts, allocation failures, growth retries and segment restoration.
@@ -1664,8 +1663,10 @@ The [additional field readers](../src/runtime/extended_fields.c) supply 127 more
 The [path builder](../src/runtime/spawn_path.c) clears its saved separator
 in C, replacing two inline bytes verified with the original compiler flags.
 
-The [heap release](../src/runtime/dos_free.c) generates the high-byte clear
-in C, replacing two inline bytes verified by the marker comparison.
+The [heap release](../src/runtime/dos_free.c) now generates 86 of its 94
+bytes. The pointer move, DS read and high-byte clear compile from C.
+Eight inline bytes save, load and restore EBP. The [release tests](../tools/check_dos_free.py)
+check all 35 instructions at two placements across 96 cases.
 
 The [format conversion](../src/runtime/format_value.c) generates the decrement
 in C. The [reviewed transfer](../tools/data/watcom-format-transfer.json) checks
@@ -1704,15 +1705,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 374,240 | 90.257% |
+| Compiler-generated instructions | 374,246 | 90.258% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 15,063 | 3.633% |
+| Inline assembly in C objects | 15,057 | 3.631% |
 | Standalone assembly, tables and alignment | 10,921 | 2.634% |
 | Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 25,984 bytes (6.267% of CODE).**
+**Remaining assembly is 25,978 bytes (6.265% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

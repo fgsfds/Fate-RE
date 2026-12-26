@@ -3,11 +3,11 @@ import argparse
 import json
 from pathlib import Path
 
-from code_attribution import assembly_bytes
+from code_attribution import assembly_bytes, assembly_plan
 from compare_exe import TARGET_SHA256
 from component_inventory import CODE, CODE_END, inventory
 from restoration_build import digest, write_json
-from restoration_coverage import initialized_bytes
+from restoration_coverage import AUDIT, initialized_bytes
 from restoration_diagram import scope_bytes, linked_sites, DEMO_CODE_SITES
 from validation_workflow import validation_inputs
 
@@ -54,6 +54,13 @@ def checkpoint(build, markers):
         data = inventory(build, markers, watcom100a=old)
         summary['profiles'][name] = breakdown(data['implementation']['CODE'],
                                               sum(data['selected_library_code'].values()))
+        plan = assembly_plan(data['spans'])
+        profile = summary['profiles'][name]
+        if (sum(plan.values()) != profile['combined']['bytes']
+                or not old and plan['keep'] != AUDIT['preserved_assembly']):
+            raise ValueError('Assembly plan differs from the measured ownership inventory')
+        for key, count in plan.items():
+            profile[key] = dict(bytes=count, percent=round(count * 100 / (CODE_END - CODE), 3))
         write_json(build / (name + '-ownership.json'), data)
     write_json(build / 'checkpoint.json', summary)
     return summary
