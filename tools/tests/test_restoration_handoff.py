@@ -105,6 +105,23 @@ class RestorationHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Cannot verify saved library'):
             self.run_summary()
 
+    def test_exact_only_requires_the_same_code_provider_policy(self):
+        from code_attribution import LIBRARIES, comparison_library_counts, default_library_counts
+        tools = Path(handoff.__file__).resolve().parent
+        data = tools / 'data'
+        selections, matches = comparison_library_counts(data)
+        self.assertGreater(sum(size for _, size in selections), 0)
+        self.assertEqual(default_library_counts(data), ([], matches))
+        names = ('matching-assembly', 'matching-routines', *(name for _, name in LIBRARIES))
+        inputs = [data / (name + '.json') for name in names]
+        rules = [tools / 'build_object_images.py', tools / 'code_attribution.py']
+        pins = {p.relative_to(tools.parent).as_posix(): digest(p.read_bytes()) for p in inputs + rules}
+        self.assertEqual(handoff.bundled_precompiled(self.build, dict(validation_inputs=pins)), 0)
+        for rule in rules:
+            stale = {**pins, 'tools/' + rule.name: 'previous version'}
+            with self.subTest(rule=rule.name), self.assertRaisesRegex(ValueError, rule.name):
+                handoff.bundled_precompiled(self.build, dict(validation_inputs=stale))
+
     def test_rejects_mismatched_executable_hashes(self):
         self.audit['target_sha256'] = 'bad'
         self._write_audit()

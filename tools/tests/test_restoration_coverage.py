@@ -104,7 +104,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('upper bound', attribution_text(386046, 28593, 18503, 1))
 
     def test_readme_includes_library_code_only_once(self):
-        with patch.object(restoration_coverage, 'INLINE_BYTES', 2000), \
+        with patch.dict(restoration_coverage.AUDIT, preserved_assembly=17000), \
+             patch.object(restoration_coverage, 'INLINE_BYTES', 2000), \
              patch.object(restoration_coverage, 'UNATTRIBUTED_BYTES', 400), \
              patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 1000):
             text = restoration_coverage.readme_attribution_text(
@@ -125,11 +126,20 @@ class CoverageRendering(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'complete library'):
             restoration_coverage.readme_attribution_text(20000, [('First', 200)], 500, 199, (0, 0))
 
+    def test_source_profiles_keep_all_matching_members_out_of_the_dependency_row(self):
+        with patch.dict(restoration_coverage.AUDIT, preserved_assembly=17000):
+            text = restoration_coverage.readme_attribution_text(20000, [], 123, 18000, (1, 2))
+        self.assertIn('| Precompiled libraries | **0.000%** |', text)
+        self.assertIn('Both profiles build every matched byte from source.', text)
+        self.assertIn('match 18,000 CODE bytes', text)
+        self.assertNotIn('0 library bytes', text)
+        self.assertNotIn('selected members come from', text)
+
     def test_optional_profile_includes_fallbacks_and_measured_inline_change(self):
         class Module:
             regions = (0, 1, 2)
 
-        with patch.dict(restoration_coverage.AUDIT, watcom100a_inline_delta=150), \
+        with patch.dict(restoration_coverage.AUDIT, preserved_assembly=17000, watcom100a_inline_delta=150), \
              patch.object(restoration_coverage, 'WATCOM100A_MODULES', (Module(), Module())), \
              patch.object(restoration_coverage, 'INLINE_BYTES', 2000):
             text = restoration_coverage.readme_attribution_text(

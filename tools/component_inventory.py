@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import build_inline_evidence as helpers
-from code_attribution import selected_libraries
+from code_attribution import DEFAULT_PRECOMPILED_CODE, selected_libraries
 from compare_exe import TARGET_SHA256
 from restoration_build import ROOT, assert_fresh, load_units
 
@@ -475,8 +475,8 @@ def library_owners(rows, starts, start, end, member):
         index += 1
 
 
-def mark_library_code(rows, image, selections, *, watcom100a=False):
-    """Keep the assembly fallback visible, independently tracking the default provider."""
+def mark_library_code(rows, image, selections, *, active=DEFAULT_PRECOMPILED_CODE):
+    """Validate the optional comparison even when source supplies the entire image."""
     starts = [number(row['raw_offset']) for row in rows]
     totals = Counter()
     for start, data, kind, member in selections:
@@ -486,9 +486,8 @@ def mark_library_code(rows, image, selections, *, watcom100a=False):
         for row in library_owners(rows, starts, start, end, member):
             require(row['implementation'] in ('standalone assembly', 'assembly table or alignment')
                     and 'library_provider' not in row, 'Stale or overlapping historical library owner')
-            # The optional link uses the verified NASM fallbacks for this code.
             row.update(library_provider=kind, library_member=member,
-                       library_role='alternative' if watcom100a else 'default')
+                       library_role='default' if active else 'alternative')
             totals[kind] += row['bytes']
     return totals
 
@@ -497,6 +496,7 @@ def match_library_members(rows, image, pointers, members):
     """Corroborate provenance without transferring ownership to the library."""
     from historical_crt import RAW_BIAS
     from verify_c_leaf import verify_leaf_relocations
+    from watcom_assembly import assembly_source
 
     starts = [number(row['raw_offset']) for row in rows]
     totals = {}
@@ -525,12 +525,16 @@ def match_library_members(rows, image, pointers, members):
         counts['code_bytes'] += len(code)
         counts['fields'] += len(member['fixups'])
         counts['le_sites'] += len(fields)
+        source = assembly_source(kind, member)
         for row in library_owners(rows, starts, start, end, name):
             require('library_match' not in row, 'Overlapping library match: ' + name)
             if 'library_provider' in row:
                 require((row['library_provider'], row['library_member']) == (kind, name),
                         'Library match disagrees with selected member: ' + name)
             row['library_match'] = dict(package=kind, member=name)
+            if (source and row.get('library_role') != 'default' and row['implementation'] in
+                    ('standalone assembly', 'inline assembly', 'assembly table or alignment')):
+                row.update(historical_assembly=True, watcom_assembly_source=source)
             counts['implementations'][row['implementation']] += row['bytes']
     return totals
 
@@ -654,10 +658,11 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     require(not markers, 'Extra marker placements')
     rows.sort(key=lambda r: r['raw_offset'])
     check_cover(rows, 0, END)
-    # Tag fallback owners before optional C modules replace any of them.
-    from historical_vendor import bundled_members, default_code
+    # Verify comparison ranges before optional C modules replace any of them.
+    from historical_vendor import bundled_members, comparison_code
     members = tuple(bundled_members())
-    default_bytes = mark_library_code(rows, image, default_code(members), watcom100a=watcom100a)
+    candidates = mark_library_code(rows, image, comparison_code(members),
+                                   active=DEFAULT_PRECOMPILED_CODE and not watcom100a)
     if watcom100a:
         from build_watcom100a import inventory_modules
         rows = replace_owners(rows, inventory_modules(build))
@@ -689,7 +694,8 @@ def inventory(build, marker_path=None, *, watcom100a=False):
         if 'historical_helper' in row:
             original_helpers[row['historical_helper']] += n
     return dict(target_sha256=TARGET_SHA256, image_bytes=END, implementation=totals,
-                roles=roles, provenance=methods, default_library_code=default_bytes,
+                roles=roles, provenance=methods, comparison_library_code=candidates,
+                default_library_code=candidates if DEFAULT_PRECOMPILED_CODE else {},
                 selected_library_code=selected_libraries(final), library_matches=matches,
                 original_assembly_evidence=hand,
                 historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),

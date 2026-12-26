@@ -4,6 +4,11 @@ from collections import Counter
 import json
 
 
+# Both exact profiles use C and assembled source for all CODE.
+# Vendor comparisons are opt-in. Keep their ownership checks independent.
+DEFAULT_PRECOMPILED_CODE = False
+
+
 def assembly_bytes(standalone, inline, precompiled):
     """Split the selected library bytes out of the standalone fallback inventory."""
     if (any(type(n) is not int or n < 0 for n in (standalone, inline, precompiled))
@@ -81,7 +86,7 @@ def library_code_bytes(rows, assembly, compiled=()):
     return sum(size for _, size in selected)
 
 
-def default_library_counts(directory):
+def comparison_library_counts(directory):
     assembly = json.loads((directory / 'matching-assembly.json').read_text(encoding='utf-8'))
     spans = assembly['spans'] + assembly.get('non_routine_code_spans', [])
     rows = [(label, json.loads((directory / (name + '.json')).read_text(encoding='utf-8')))
@@ -91,3 +96,8 @@ def default_library_counts(directory):
     library_code_bytes(complete, spans, compiled['spans'] + compiled.get('non_routine_code_spans', []))
     selected = [(label, library_code_bytes(members, spans)) for label, members in rows]
     return selected, sum(row['size'] for row in complete)
+
+
+def default_library_counts(directory):
+    possible, matched = comparison_library_counts(directory)
+    return (possible if DEFAULT_PRECOMPILED_CODE else []), matched

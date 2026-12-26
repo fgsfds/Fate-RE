@@ -1708,25 +1708,16 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | Compiler-generated instructions | 374,323 | 90.277% |
 | Compiler tables and alignment | 5,331 | 1.286% |
 | Inline assembly in C objects | 15,069 | 3.634% |
-| Standalone assembly, tables and alignment | 10,921 | 2.634% |
-| Precompiled libraries | 8,995 | 2.169% |
+| Standalone assembly, tables and alignment | 19,916 | 4.803% |
+| Precompiled libraries | 0 | 0.000% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 25,990 bytes (6.268% of CODE).**
+**Remaining assembly is 34,985 bytes (8.437% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.
 The audit is recorded in `tools/data/watcom-attribution-audit.json`.
-
-The default build uses the following precompiled CODE. Only selected
-ranges count here. Other matches still built from source retain their attribution.
-
-| Dependency | Bytes | Percent of CODE |
-| --- | ---: | ---: |
-| Watcom GRAPH.LIB | 3,035 | 0.732% |
-| Watcom CLIB3R.LIB | 1,083 | 0.261% |
-| Watcom EMU387.LIB | 4,877 | 1.176% |
 <!-- code-attribution:end -->
 
 The bundled build uses the recovered Watcom 10.5 compiler. Its hash and version banner are verified. The original game compiler version remains unconfirmed. The optional Watcom 10.0a build requires a separate local installation. See [compiler recovery](WATCOM-105-RECOVERY.md).

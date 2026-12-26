@@ -46,11 +46,11 @@ from reconstructed operands.
   and tables totaling 394,723 bytes (95.20% of CODE).
   These mixed C/inline-assembly objects include 15,069 inline bytes
   and 5,331 bytes of compiler tables and alignment.
-- [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.
-  The default build uses 10,921 bytes (2.634% of CODE)
+- [Assembly CODE inventory](../tools/data/matching-assembly.json) lists the assembled source.
+  The default build uses 19,916 bytes (4.803% of CODE)
   from standalone assembly, including its tables and alignment.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
-  8,995 bytes (2.169% of CODE) in place of those fallbacks.
+  0 bytes (0.000% of CODE) in the default build.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
   95,525 stored bytes. C objects supply 91,006 bytes
   and assembled blocks supply 4,519 bytes.
@@ -162,10 +162,12 @@ inline assembly, including their tables and alignment, into two groups.
 
 - **ASM to keep** has positive historical evidence. Examples include
   Build's rasterizer object, matching inline helpers from `PRAGMAS.H`
-  and HMI assembler modules. Preserve their instructions, ABI and
+  and HMI assembler modules. Eleven [Watcom assembly members](BINARY-DEPENDENCIES.md#watcom-assembly-evidence)
+  have corroborating source declarations and complete binary matches.
+  Preserve their instructions, ABI and
   patchable operands in symbolic source.
 - **ASM to reconstruct** is the open balance. Check runtime and SDK
-  providers first. A verified library can replace an assembly fallback.
+  providers first. Prefer rebuilding verified source for matching libraries.
   Revisit C-origin functions in complete translation units. Leave
   unresolved bytes visible even when a compiler trial fails.
 
@@ -182,10 +184,10 @@ Selected precompiled libraries are excluded from both groups.
 See [current attribution](C-RESTORATION-PROGRESS.md) for the measured split
 between C instructions, compiler tables, inline assembly, standalone
 assembly, precompiled libraries and any unattributed bytes. The saved
-marker file measures the raw objects, including all assembler fallbacks.
-Progress reports remove only the fallbacks replaced in the selected build.
-The default build uses the selected library ranges. The alternate 10.0a
-build retains their standalone assembly instead.
+marker file measures the raw objects. Both exact profiles build all
+CODE from source. The [optional library comparison](EXACT-BUILD.md#watcom-105-without-precompiled-code)
+can replace standalone assembly ranges. Count those bytes as precompiled
+only for that comparison. The compiler instruction total is unchanged.
 
 Start with a successful exact build and its fresh `c.json` and `assembly.json`.
 Run with Capstone on Python's import path and use the pinned DOSBox executable.

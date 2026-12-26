@@ -11,7 +11,8 @@ class HistoricalVendorTests(unittest.TestCase):
         import build_object_images as images
         parser = argparse.ArgumentParser()
         images.add_code_option(parser)
-        self.assertTrue(parser.parse_args([]).precompiled_code)
+        self.assertIsNone(parser.parse_args([]).precompiled_code)
+        self.assertTrue(parser.parse_args(['--precompiled-code']).precompiled_code)
         args = parser.parse_args(['--no-precompiled-code'])
         self.assertFalse(args.precompiled_code)
         code = b'x' * images.CODE_SIZE
@@ -20,10 +21,24 @@ class HistoricalVendorTests(unittest.TestCase):
              patch.object(images, 'data_images', return_value=[(images.DATA_RAW, data)]) as initialized, \
              patch.object(images.Path, 'read_bytes', side_effect=AssertionError('unexpected archive read')), \
              patch.object(vendor, 'bind_members', side_effect=AssertionError('unexpected library binding')):
+            self.assertEqual(images.build('objects', 'asm', b'fonts'), (code, data))
+            compiler.assert_called_once_with('objects', 'asm')
+            initialized.assert_called_once_with('objects', 'asm', b'fonts')
+            compiler.reset_mock()
+            initialized.reset_mock()
             result = images.build('objects', 'asm', b'fonts', precompiled_code=args.precompiled_code)
         self.assertEqual(result, (code, data))
         compiler.assert_called_once_with('objects', 'asm')
         initialized.assert_called_once_with('objects', 'asm', b'fonts')
+
+    def test_precompiled_comparison_requires_an_explicit_request(self):
+        import build_object_images as images
+        for selection in [dict(precompiled_code=True), dict(runtime_library=b'crt'),
+                          dict(vendor_libraries={'math': b'archive'})]:
+            with self.subTest(selection=selection), patch.object(
+                    images.Path, 'read_bytes', side_effect=FileNotFoundError('comparison archive')):
+                with self.assertRaisesRegex(FileNotFoundError, 'comparison archive'):
+                    images.build(None, None, None, **selection)
 
     def test_source_only_code_rejects_explicit_vendor_selections(self):
         from build_object_images import build

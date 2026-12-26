@@ -534,7 +534,7 @@ def initialized_bytes(data):
 
 
 def historical_assembly(standalone, inline):
-    """The optional build uses the assembly fallbacks and swaps complete compiler units."""
+    """The mixed build uses assembled source and swaps complete compiler units."""
     return assembly_bytes(standalone, inline + AUDIT['watcom100a_inline_delta'], 0)
 
 
@@ -581,16 +581,15 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
          if UNATTRIBUTED_BYTES else 'All CODE bytes are now accounted for.'),
         '',
         f'Precompiled libraries supply **{reused:,} CODE bytes** ({100*reused/total:.3f}%).',
-        f'The selected members come from {members}.' if reused else 'All CODE comes from source.',
+        *([f'The selected members come from {members}.'] if reused else []),
         f'The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match {matched:,} CODE bytes.',
-        f'Our source supplies the other {matched-reused:,} bytes of those members.',
-        '',
-        '[Watcom 10.5 can also build with 0% precompiled CODE](docs/EXACT-BUILD.md#watcom-105-without-precompiled-code).',
-        f'The assembly fallbacks bring source assembly to {100*(known+reused)/total:.3f}% without changing the C share.',
+        (f'Our source supplies the other {matched-reused:,} bytes of those members.' if reused else
+         'Both profiles build every matched byte from source.'),
+        'The [optional comparison](docs/EXACT-BUILD.md#watcom-105-without-precompiled-code) selects library CODE only in place of standalone assembly.',
         '',
         f'**Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)',
         f'supply {c_data:,} and {asm_data:,} bytes respectively. GRAPH.LIB supplies',
-        f'{font_bytes:,} bytes of font data outside CODE.',
+        f'{font_bytes:,} bytes of font data outside CODE. The DOS/4G stub is also a separate binary input.',
         '',
         '**[Mixed (10.5 + 10.0a)](docs/EXACT-BUILD.md#optional-watcom-100a-modules)**',
         f'recompiles {functions} functions in {len(WATCOM100A_MODULES)} complete units with Watcom 10.0a.',
@@ -599,9 +598,9 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
         f'It uses **{historical["combined"]:,} assembly bytes ({100*historical["combined"]/total:.3f}%)**,',
         f'including {historical["standalone"]:,} standalone ({100*historical["standalone"]/total:.3f}%)',
         f'and {historical["inline"]:,} inline ({100*historical["inline"]/total:.3f}%).',
-        'Precompiled libraries supply 0 CODE bytes (0%). Assembly fallbacks replace the',
-        f'{reused:,} library bytes in the default build. The 10.0a units use',
-        f'{abs(delta):,} {direction} inline assembly bytes.',
+        'Precompiled libraries supply 0 CODE bytes (0%).',
+        *([f'Assembly replaces {reused:,} library bytes from the default build.'] if reused else []),
+        f'The 10.0a units use {abs(delta):,} {direction} inline assembly bytes.',
         '',
         '</details>',
         '',
@@ -643,11 +642,11 @@ def coverage_text(directory=ROOT / 'tools/data', *, libraries=None):
         f'  and tables totaling {c["unique_code_bytes"]:,} bytes ({100*c["unique_code_bytes"]/total:.2f}% of CODE).',
         f'  These mixed C/inline-assembly objects include {INLINE_BYTES:,} inline bytes',
         f'  and {COMPILER_TABLE_BYTES:,} bytes of compiler tables and alignment.',
-        '- [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.',
+        '- [Assembly CODE inventory](../tools/data/matching-assembly.json) lists the assembled source.',
         f'  The default build uses {counts["standalone"]:,} bytes ({100*counts["standalone"]/total:.3f}% of CODE)',
         '  from standalone assembly, including its tables and alignment.',
         f'- [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply',
-        f'  {counts["precompiled"]:,} bytes ({100*counts["precompiled"]/total:.3f}% of CODE) in place of those fallbacks.',
+        f'  {counts["precompiled"]:,} bytes ({100*counts["precompiled"]/total:.3f}% of CODE) in the default build.',
         '- [Source DATA inventory](../tools/data/matching-initialized.json) covers',
         f'  {data["initialized_data_bytes"]:,} stored bytes. C objects supply {c_data:,} bytes',
         f'  and assembled blocks supply {asm_data:,} bytes.',

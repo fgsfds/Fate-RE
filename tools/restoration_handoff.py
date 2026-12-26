@@ -47,9 +47,13 @@ def bundled_precompiled(build, validation):
     # Exact-only checks pin the inputs without producing a component inventory.
     data = Path(__file__).resolve().parent / 'data'
     pins = validation.get('validation_inputs', {})
-    for name in ('matching-assembly', 'matching-routines', *(name for _, name in LIBRARIES)):
-        path = data / (name + '.json')
-        if pins.get('tools/data/' + path.name) != _digest(path.read_bytes()):
+    # The default CODE provider changed without changing the library inventory.
+    # Never apply today's policy to an earlier exact-only build.
+    names = ('matching-assembly', 'matching-routines', *(name for _, name in LIBRARIES))
+    paths = [data / (name + '.json') for name in names]
+    paths.extend(data.parent / name for name in ('code_attribution.py', 'build_object_images.py'))
+    for path in paths:
+        if pins.get(path.relative_to(data.parent.parent).as_posix()) != _digest(path.read_bytes()):
             raise ValueError('Cannot verify saved library selection for ' + path.name)
     libraries, _ = default_library_counts(data)
     return sum(count for _, count in libraries)

@@ -98,10 +98,12 @@ keep full logs in scratch.
 ## Plan a batch
 
 The checkpoint uses two profile names. `bundled` is **Default (10.5)**,
-built with the included compiler and selected vendor library members.
+built with the included compiler.
 `historical` is **Mixed (10.5 + 10.0a)**. It switches the
 [registered units](../tools/build_watcom100a.py) to 10.0a, reuses 10.5
-objects elsewhere and links assembly fallbacks for those library members.
+objects elsewhere and retains the source assembly. Neither profile selects
+precompiled CODE. Keep [library comparisons](EXACT-BUILD.md#watcom-105-without-precompiled-code)
+outside the validated output directories.
 Both must reproduce the same demo. Report their percentages separately.
 The [separate CRT experiment](BINARY-DEPENDENCIES.md#optional-historical-crt-build)
 can select other library members and has its own report.

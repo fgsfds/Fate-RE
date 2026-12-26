@@ -5,7 +5,7 @@ import component_inventory as audit
 
 
 class ComponentTests(unittest.TestCase):
-    def test_default_libraries_preserve_the_assembly_fallback(self):
+    def test_optional_libraries_preserve_source_ownership(self):
         start = audit.CODE
         image = bytes(start) + b'abcdef'
         first = dict(raw_offset=start, region='CODE', bytes=2, component='graphics',
@@ -14,7 +14,7 @@ class ComponentTests(unittest.TestCase):
         selection = (start, b'abcd', 'vendor', 'blit')
         for historical, step in ((False, 'retain verified dependency'), (True, 'qualify historical library')):
             rows = [first.copy(), second.copy(), dict(first, raw_offset=start+4)]
-            counts = audit.mark_library_code(rows, image, [selection], watcom100a=historical)
+            counts = audit.mark_library_code(rows, image, [selection], active=not historical)
             self.assertEqual(counts, {'vendor': 4})
             self.assertEqual(audit.selected_libraries(rows), {} if historical else {'vendor': 4})
             self.assertEqual([audit.next_step(r) for r in rows], [step, step, 'identify provider'])
@@ -31,7 +31,7 @@ class ComponentTests(unittest.TestCase):
                 audit.mark_library_code([dict(first, implementation=kind), second.copy()], image, [selection])
 
     def test_complete_member_checks_source_ranges_without_taking_ownership(self):
-        from historical_vendor import default_code
+        from historical_vendor import comparison_code
         raw, address = audit.CODE, 0x10000
         code = b'\x20\0\0\0\x44\0\0\0\xc3'
         image = bytes(raw) + code
@@ -46,7 +46,7 @@ class ComponentTests(unittest.TestCase):
                             source='src.c'),
                 dict(first, raw_offset=hex(raw+8), bytes=1, implementation='inline assembly',
                      source='src.c')]
-        self.assertEqual(audit.mark_library_code(rows, image, default_code(members)), {'lib': 4})
+        self.assertEqual(audit.mark_library_code(rows, image, comparison_code(members), active=True), {'lib': 4})
         before = [r.copy() for r in rows]
         counts = audit.match_library_members(rows, image, pointers, members)['lib']
         self.assertEqual((counts['members'], counts['code_bytes'], counts['fields'], counts['le_sites']),
@@ -66,6 +66,31 @@ class ComponentTests(unittest.TestCase):
                     [dict(before[0], library_member='other'), *before[1:]]):
             with self.assertRaises(ValueError):
                 audit.match_library_members([r.copy() for r in bad], image, pointers, members)
+
+    def test_watcom_source_evidence_only_keeps_measured_source_assembly(self):
+        from historical_vendor import inventory
+        from watcom_assembly import assembly_source, declarations
+        io = next(m for m in inventory('clib105') if m['name'] == 'io386')
+        self.assertIsNone(assembly_source('clib105', dict(name='memalloc')))
+        self.assertIsNone(assembly_source('unverified', io))
+        with self.assertRaisesRegex(ValueError, 'Stale Watcom assembly'):
+            assembly_source('clib105', dict(io, sha256='changed'))
+        self.assertEqual(declarations('xdefp "C",_dos_read\npublic A,B ; public C\n; public D'),
+                         {'_dos_read_', 'A', 'B'})
+
+        code = b'abcdefg'
+        kinds = ['compiler instructions', 'compiler table or alignment', 'C object unmeasured',
+                 'inline assembly', 'standalone assembly', 'assembly table or alignment',
+                 'standalone assembly']
+        rows = [dict(raw_offset=audit.CODE + i, region='CODE', bytes=1, implementation=kind)
+                for i, kind in enumerate(kinds)]
+        rows[-1].update(library_role='default', library_provider='clib105', library_member='io386')
+        member = dict(io, address=0x10000, size=len(code), fixups=[])
+        audit.match_library_members(rows, bytes(audit.CODE) + code, {}, [('clib105', member, code)])
+        self.assertEqual([row.get('historical_assembly', False) for row in rows],
+                         [False, False, False, True, True, True, False])
+        self.assertEqual(rows[3]['watcom_assembly_source'], 'bld/clib/_dos/a/io386.asm')
+        self.assertEqual([r['implementation'] for r in rows], kinds)
 
     def test_partition_refuses_same_size_different_coverage(self):
         audit.check_cover([dict(raw_offset=0, bytes=2), dict(raw_offset='0x2', bytes=1)], 0, 3)

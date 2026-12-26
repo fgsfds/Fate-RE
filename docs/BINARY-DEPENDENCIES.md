@@ -103,10 +103,9 @@ link recipe.
   WLINK produces the exact prepared prefix without any game image. The
   bundled DOS4GW.EXE matches the tested distribution by SHA-256 and is a
   separate executable. It contributes zero bytes to FATE.EXE.
-- Production CODE comes from the source inventories and the
-  [selected library ranges](#complete-library-matches). Only bytes supplied
-  by precompiled members count as library CODE. Source-built portions of
-  matching members retain their measured attribution.
+- Both exact builds take all CODE from C and assembly source. The
+  [comparison libraries](#complete-library-matches) verify provenance.
+  Selecting them explicitly produces a separate comparison image.
 
 ## Component inventory
 
@@ -128,16 +127,14 @@ Compiler flags are the current build flags. They establish no historical
 version. The generated file includes an independent list of virtual claims.
 The [coverage report](C-RESTORATION-PROGRESS.md) tracks changing measurements.
 
-The auditor rebinds the default libraries and verifies each selected member
-against the built image and the underlying assembly owners. The
-`default_library_code` totals describe the available default selections.
-`selected_library_code` counts the bytes actually used in this profile. The
-`library_provider`, `library_member` and `library_role` fields distinguish
-the default link from the optional 10.0a link, which uses assembly fallbacks.
-The raw implementation inventory keeps the assembler fallbacks visible.
-The checkpoint subtracts the selected ranges from standalone assembly
-before adding inline assembly. It reports precompiled CODE separately
-using the same denominator. A library selection earns no C credit.
+The auditor rebinds the comparison libraries and verifies the selected
+ranges against the built image and assembly owners. `comparison_library_code`
+lists those candidates. `default_library_code` and `selected_library_code`
+describe the default and current profile respectively. Both are empty for
+the two source builds. The `library_provider` and `library_member` fields
+identify alternatives. Only a `library_role` of `default` moves bytes out
+of the standalone assembly total. Library matches earn no C credit by
+themselves.
 
 ### Complete library matches
 
@@ -146,19 +143,50 @@ both rebuilt images. It verifies the archive and member hashes, public
 symbols, OMF fields and rebound bytes, then checks LE sites, object classes
 and targets. Relative calls must match the image and have no LE pointer.
 The `library_match` field records this evidence without changing the source
-owner. The `library_matches` totals overlap the production selections.
+owner. Both exact profiles build all 18,844 matched bytes from source.
+The [optional library comparison](EXACT-BUILD.md#watcom-105-without-precompiled-code)
+substitutes library bytes only where standalone assembly supplies CODE.
 
-| Archive | Members | Matched CODE | Precompiled in default | Supplied by source | OMF fields | LE sites |
+| Archive | Members | Matched CODE | Library in comparison | Source in comparison | OMF fields | LE sites |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | GRAPH.LIB | 7 | 4,456 | 3,035 | 1,421 | 140 | 122 |
 | CLIB3R.LIB | 4 | 1,550 | 1,083 | 467 | 3 | 2 |
 | EMU387.LIB | 1 | 12,838 | 4,877 | 7,961 | 692 | 400 |
 | Total | 12 | 18,844 | 8,995 | 9,849 | 835 | 524 |
 
-Of the 9,849 bytes built from source, 6,768 are compiler instructions,
-1,732 are compiler tables or alignment and 1,349 are inline assembly.
-Keep the existing C when investigating how to link the original libraries.
-Matching CODE alone does not establish which historical release was used.
+In the default build, these matches comprise 6,768 compiler instruction
+bytes, 1,732 compiler table or alignment bytes, 1,349 inline assembly
+bytes and 8,995 standalone assembly bytes. Only the first group counts
+as restored C. Switching to the comparison moves the standalone bytes
+to precompiled CODE and leaves the other three groups intact.
+Matching CODE alone cannot identify the historical compiler release.
+
+### Watcom assembly evidence
+
+The [evidence list](../tools/data/watcom-assembly-evidence.json) pairs
+11 exact member hashes with 114 public names in a later Open Watcom tree.
+The names identify assembly implementations of the DOS I/O, interrupt
+and floating-point helpers, seven graphics modules and the x87 emulator.
+The [graphics build rules](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/graphlib/fix/master.mif#L82-L98)
+prefix the four math names with `_GR`. The [emulator](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/fpuemu/386/asm/emu387.asm#L103)
+includes the assembly file declaring all three interrupt entries.
+
+The inventory counts assembly in these matches toward **ASM to keep**
+only after checking each complete member, fixups and LE targets. This
+covers 8,944 standalone and 1,259 inline assembly bytes. Existing C and
+tables keep their owners. The later sources corroborate implementation
+language without establishing a specific original release. The
+[allocator](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/clib/heap/c/mem.c)
+has a later C implementation. Its 51 standalone and 90 inline bytes stay
+under review.
+
+To repeat the public-name check offline, use an Open Watcom v2 checkout at
+`9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8`. This optional check verifies
+the source hashes after normalizing line endings and trailing whitespace.
+
+```powershell
+python tools/watcom_assembly.py C:/sources/open-watcom-v2
+```
 
 ### Stored regions
 
@@ -998,7 +1026,7 @@ The pinned Watcom 10.0a `GRAPH.LIB` and `MATH387R.LIB` provide another
 2,250 and 593 assembly-owned CODE bytes respectively. Existing C and DATA
 owners remain in place. These bytes receive zero reconstructed C credit.
 In the earlier optional CRT and vendor experiment, 15,347 bytes had
-historical library owners, including the default graphics and emulator
+historical library owners, including the then-default graphics and emulator
 bindings. The [current breakdown](C-RESTORATION-PROGRESS.md#code-attribution)
 uses only the library selections in the default build.
 
@@ -1020,11 +1048,11 @@ bound CODE must match the reference. Archive matching does not establish the
 original compiler or library version.
 ### Watcom 10.5 graphics math
 
-The pinned 10.5 `GRAPH.LIB` supplies 3,035 assembly-owned bytes from seven
+For comparison, the pinned 10.5 `GRAPH.LIB` supplies 3,035 bytes from seven
 graphics and software floating-point modules. The build checks member hashes,
 MetaWare OMF fixups, and selected assembly ownership. Other spans retain
-their existing owners. Selected CODE counts as precompiled. The standalone
-assembly source is retained as a fallback. Bindings are recorded in
+their existing owners. Selected CODE counts as precompiled. Both exact profiles
+use assembled source for those ranges. Bindings are recorded in
 `tools/data/historical-graphics105-bindings.json`.
 
 Three complete C objects now own the two-bit packed colors, the planar
@@ -1036,7 +1064,7 @@ layout and the absence of OMF and LE references inside the table.
 
 ### Watcom 10.5 C runtime
 
-The default build also binds 1,083 bytes from the pinned
+The optional comparison also binds 1,083 bytes from the pinned
 `CLIB3R.LIB`. This archive was reused from the local Deer-RE tool inputs and
 matches the separately available Watcom 10.5 archive by SHA-256. The
 `historical-clib105-bindings.json` inventory records the selected ranges.
@@ -1045,7 +1073,7 @@ replaces these bindings.
 
 ### Watcom x87 emulator
 
-The default build binds 4,877 assembly-owned bytes from the pinned
+The optional comparison binds 4,877 assembly-owned bytes from the pinned
 `EMU387.LIB`, also available in the local Deer-RE tool inputs. The complete
 12,838-byte CODE segment matches after resolving 692 fixups. The inventory in
 `historical-emu387-bindings.json` preserves existing C ownership and records
@@ -1058,7 +1086,7 @@ four [pointer tables](../src/runtime/fpu_dispatch_tables.c) replace a further
 The D8 and DD register groups, full-precision transfers and remaining
 secondary register tables replace another 424 bytes. Of these, 179 are
 compiler instructions, 160 are near pointers and 85 are inline assembly.
-The decoder's indexed jumps remain in the original member. The four
+Standalone assembly supplies the decoder's indexed jumps. The four
 previously compiled comparisons retain their full 72 compiler bytes.
 Reset, FPATAN and FPREM1 replace another 88 library bytes. Their complete
 handlers add 52 compiler-generated bytes and 36 inline bytes beyond the

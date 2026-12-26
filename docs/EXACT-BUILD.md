@@ -247,32 +247,33 @@ separate comparisons and do not run during ordinary development.
 
 ## Watcom 10.5 without precompiled CODE
 
-After the default build, use the same C and NASM outputs to make an
-independent comparison with **0% precompiled CODE**. No 10.0a kit is
-required. Use the pinned Capstone path from the completed build and
-write the result separately to preserve its default receipt.
+The default 10.5 build uses C and assembly source for all 414,639 CODE
+bytes. The DOS/4G stub and GRAPH.LIB fonts are separate binary inputs
+outside CODE. Full verification still checks the matching library members.
+
+To compare with the former library selections, reuse the same C and NASM
+outputs and save a separate executable. No 10.0a kit is required.
 
 ```powershell
 $b = "work/ci-build"
 $saved = $env:PYTHONPATH
 try {
     $env:PYTHONPATH = (Get-Content "$b/validation.json" -Raw | ConvertFrom-Json).dependencies
-    python tools/build_fate_exe.py $b "$b/asm" tools/inputs/demo/dos-stub.bin work/FATE-SOURCE.EXE --no-precompiled-code
-    if ($LASTEXITCODE) { throw "Source build failed" }
-    python tools/compare_exe.py "$b/FATE.EXE" work/FATE-SOURCE.EXE
-    if ($LASTEXITCODE) { throw "Source comparison failed" }
+    python tools/build_fate_exe.py $b "$b/asm" tools/inputs/demo/dos-stub.bin work/FATE-LIB.EXE --precompiled-code
+    if ($LASTEXITCODE) { throw "Library comparison build failed" }
+    python tools/compare_exe.py "$b/FATE.EXE" work/FATE-LIB.EXE
+    if ($LASTEXITCODE) { throw "Library comparison failed" }
 } finally {
     $env:PYTHONPATH = $saved
 }
 ```
 
-This option also works with `tools/build_object_images.py`. It keeps
-every verified assembly owner in CODE and skips all library CODE
-selections. The same image size and SHA-256 checks apply. The C share
-stays the same. The bytes in the README's fifth row move to standalone
-assembly. The DOS/4G stub and GRAPH.LIB fonts are outside CODE and
-remain required. Omit the optional runtime, graphics and math library
-overrides for this comparison.
+Both image builders accept `--precompiled-code`. It selects only
+[verified assembly ranges](BINARY-DEPENDENCIES.md#complete-library-matches).
+The C share stays the same. An explicit runtime, graphics or math CODE
+archive also requests a comparison. Use `--no-precompiled-code` to reject
+these overrides. The default and comparison must pass identical size and
+SHA-256 checks.
 
 ## Optional Watcom 10.0a modules
 
@@ -288,8 +289,8 @@ python tools/restore.py doctor --build work/restoration-build
 
 **Default (10.5)** remains at `work/restoration-build/FATE.EXE`.
 **Mixed (10.5 + 10.0a)** writes `work/restoration-build/wat100a/FATE.EXE`.
-It reuses the other 10.5 objects and the assembly fallbacks for the
-default build's precompiled CODE. Both builds use the same font data.
+It reuses the other 10.5 objects. Both profiles build CODE from source
+and use the same font data.
 The profiles describe two verified recipes. The exact compiler used
 for the original game remains unknown.
 

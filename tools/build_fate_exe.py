@@ -119,8 +119,8 @@ if __name__ == '__main__':
                         help='Write separate historical runtime attribution after a successful build')
     add_code_option(parser)
     args = parser.parse_args()
-    if not args.precompiled_code and (args.runtime_library or args.historical_graphics_library
-                                      or args.historical_math_library):
+    if args.precompiled_code is False and (
+            args.runtime_library or args.historical_graphics_library or args.historical_math_library):
         parser.error('Cannot select historical library CODE with --no-precompiled-code')
     vendors = {kind: path.read_bytes() for kind, path in
                [('graphics', args.historical_graphics_library), ('math', args.historical_math_library)] if path}

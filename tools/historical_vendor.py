@@ -31,8 +31,8 @@ def bundled_members():
             yield kind, row, code
 
 
-def default_code(members=None):
-    """Only the selected slices are dependencies of the default build."""
+def comparison_code(members=None):
+    """Yield only the selected slices used by the optional library comparison."""
     if members is None:
         members = bundled_members()
     for kind, row, code in members:

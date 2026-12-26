@@ -974,8 +974,8 @@ read and write entries share a relative call to `dos_search_status_`.
 
 The flat NASM and relocatable WASM builds share the [interrupt routines](../../src/runtime/dosframe.inc)
 and [segment I/O](../../src/runtime/dosio.inc). These objects supply 1,039
-bytes of assembly here. The default exact build takes 1,003 of those
-bytes from CLIB3R and keeps 36 in C objects. The [far move](../../docs/EXACT-BUILD.md#far-memory-move)
+bytes of assembly here. The default exact build assembles 1,003 of those
+bytes separately and keeps 36 inline in C objects. The [far move](../../docs/EXACT-BUILD.md#far-memory-move)
 comes from a complete C object in both builds. Its full OMF matches
 the 10.5 library member, including the public name and module header.
 

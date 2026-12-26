@@ -5,6 +5,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from code_attribution import DEFAULT_PRECOMPILED_CODE
 from compare_exe import TARGET_SHA256
 from graphics_font_dependency import GRAPH_LIBRARY, load_fonts
 from match_objects import read_object
@@ -227,13 +228,21 @@ def data_images(objects, binaries, library):
 
 
 def add_code_option(parser):
-    parser.add_argument('--no-precompiled-code', dest='precompiled_code', action='store_false',
-                        help='Use source assembly for library CODE. GRAPH.LIB still supplies font DATA.')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--precompiled-code', action='store_true',
+                         help='Compare against the former build using selected Watcom library CODE.')
+    options.add_argument('--no-precompiled-code', dest='precompiled_code', action='store_false',
+                         help='Require source CODE (default). GRAPH.LIB still supplies font DATA.')
+    parser.set_defaults(precompiled_code=None)
 
 
-def build(objects, binaries, library, runtime_library=None, vendor_libraries=None, *, precompiled_code=True):
+def build(objects, binaries, library, runtime_library=None, vendor_libraries=None, *, precompiled_code=None):
+    # Passing an explicit historical archive still requests its comparison.
+    archives = runtime_library is not None or bool(vendor_libraries)
+    if precompiled_code is None:
+        precompiled_code = archives or DEFAULT_PRECOMPILED_CODE
     if not precompiled_code:
-        if runtime_library is not None or vendor_libraries:
+        if archives:
             raise ValueError('Cannot select library CODE with --no-precompiled-code')
         code = code_images(objects, binaries)
     else:
