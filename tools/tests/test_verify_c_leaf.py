@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 from test_match_objects import record
 from verify_c_leaf import (
-    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_LEAF_JUMPS, LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
+    CODE_OFFSETS, FUNCTION_ADDRESSES, LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
     bind_leaf, bind_leaf_details, verify_leaf_relocations,
 )
 
@@ -261,7 +261,7 @@ class CompiledLeaf(unittest.TestCase):
             blob += record(0xa1, b'\x01' + bytes(4) + body)
             blob += record(0x91, b'\x00\x01\x06parent' + bytes(5)
                            + b'\x06caller\x02' + bytes(4))
-            with self.subTest(relative=relative), patch.dict(INTERNAL_LEAF_JUMPS, {
+            with self.subTest(relative=relative), patch('verify_c_leaf._engine_returns', return_value={
                     'caller': {0: ('parent', 1)}}):
                 options = dict(address=0x1200, functions={'parent': 0x1000})
                 if error is not None:
@@ -279,7 +279,7 @@ class CompiledLeaf(unittest.TestCase):
         blob += record(0xa1, b'\x01' + bytes(4) + body)
         blob += record(0x91, b'\x00\x01\x06parent' + bytes(5)
                        + b'\x06caller\x02' + bytes(4))
-        with patch.dict(INTERNAL_LEAF_JUMPS, {'caller': {0: ('parent', 1, 0x85)}}):
+        with patch('verify_c_leaf._engine_returns', return_value={'caller': {0: ('parent', 1, 0x85)}}):
             code, refs = bind_leaf_details(blob, 'caller', {}, address=0x1200,
                                           functions={'parent': 0x1000})
         self.assertEqual(code, b'\x0f\x85' + (-0x205).to_bytes(4, 'little', signed=True))
@@ -294,21 +294,20 @@ class CompiledLeaf(unittest.TestCase):
             blob += record(0xa1, b'\x01' + bytes(4) + body)
             blob += record(0x91, b'\x00\x01\x06parent' + bytes(5)
                            + b'\x06caller\x02' + bytes(4))
-            with self.subTest(opcode=opcode, relative=relative), patch.dict(
-                    INTERNAL_LEAF_JUMPS, {'caller': {0: ('parent', 1, 0x85)}}):
+            with self.subTest(opcode=opcode, relative=relative), patch(
+                    'verify_c_leaf._engine_returns', return_value={'caller': {0: ('parent', 1, 0x85)}}):
                 with self.assertRaisesRegex(ValueError, error):
                     bind_leaf_details(blob, 'caller', {}, address=0x1200,
                                       functions={'parent': 0x1000})
 
     def test_internal_jump_rejects_unsupported_condition_encoding(self):
-        with patch.dict(INTERNAL_LEAF_JUMPS, {'leaf': {0: ('parent', 1, 0x75)}}):
+        with patch('verify_c_leaf._engine_returns', return_value={'leaf': {0: ('parent', 1, 0x75)}}):
             with self.assertRaisesRegex(ValueError, 'Unsupported internal leaf jump form'):
                 bind_leaf_details(fixture(b'', b'\x0f\x85'+bytes(4)), 'leaf', {},
                                   address=0x1200, functions={'parent': 0x1000})
 
     def test_sprite_deletions_use_symbolic_jumps_to_the_rasterizer(self):
         for symbol in ('deletespritesect_', 'deletespritestat_'):
-            self.assertNotIn(symbol, INTERNAL_LEAF_JUMPS)
             blob = fixture(bytes.fromhex('a4 01 16 01 01'), b'\xe9' + bytes(4),
                            name=symbol.encode(), external=b'shared_graphics_epilogue_')
             for entry, tail in ((0x1200, 0x1500), (0x2300, 0x1000)):

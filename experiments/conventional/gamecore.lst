@@ -1,6 +1,4 @@
--+spawn.obj
--+reclook.obj
--+event.obj
+-+sprmake.obj
 -+blast.obj
 -+melee.obj
 -+peffspn.obj

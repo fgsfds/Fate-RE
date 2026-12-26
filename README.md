@@ -30,7 +30,10 @@ Precompiled CODE comes from Watcom GRAPH.LIB (3,035), Watcom CLIB3R.LIB (1,172),
 These bytes count separately from both assembly and restored C.
 The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match 18,942 CODE bytes.
 Our source supplies the other 9,858 bytes of those members.
-GRAPH.LIB also supplies 9,406 bytes of font data outside CODE.
+
+**Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
+supply 72,983 and 22,542 bytes respectively. GRAPH.LIB supplies
+9,406 bytes of font data outside CODE.
 
 </details>
 

@@ -7,6 +7,7 @@ from code_attribution import assembly_bytes
 from compare_exe import TARGET_SHA256
 from component_inventory import CODE, CODE_END, inventory
 from restoration_build import digest, write_json
+from restoration_coverage import initialized_bytes
 from restoration_diagram import scope_bytes, linked_sites, DEMO_CODE_SITES
 from validation_workflow import validation_inputs
 
@@ -37,7 +38,14 @@ def checkpoint(build, markers):
     if json.loads(markers.read_bytes())['totals']['unknown_bytes']:
         raise ValueError('Resolve unknown marker bytes first')
     compiled, linked = scope_bytes()
+    stored = json.loads((build / 'initialized.json').read_bytes())
+    fonts = json.loads((build / 'fonts.json').read_bytes())
+    if stored['target_sha256'] != TARGET_SHA256 or fonts['target_sha256'] != TARGET_SHA256:
+        raise ValueError('Initialized DATA target differs')
+    c_data, asm_data = initialized_bytes(stored)
     summary = dict(sha256=TARGET_SHA256, fixtures=len(receipt['fixtures']),
+                   initialized_data=dict(c_objects=c_data, assembled=asm_data,
+                                         precompiled_fonts=fonts['dependency_data_bytes']),
                    smoke=receipt['game_smoke'], wmake_bytes=compiled, wlink_bytes=linked,
                    linked_sites=linked_sites(), code_sites=DEMO_CODE_SITES, profiles={})
     for name, old in [('bundled', False), ('historical', True)]:

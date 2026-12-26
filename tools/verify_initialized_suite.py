@@ -42,12 +42,13 @@ def verify(exe, directory, binaries):
     from verify_animation_defaults import SCALAR_OBJECTS
     for name, kind in [('animdefs', 'animation defaults'), ('mousedef', 'mouse sensitivity defaults'),
                        ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables'),
-                       ('svtext', 'save game file and status strings')]:
+                       ('svtext', 'save game file and status strings'),
+                       ('sprdefs', 'interaction defaults and sprite templates')]:
         obj = name + '.obj'
         verified = SCALAR_OBJECTS[name](exe, (directory / obj).read_bytes())
         row = dict(kind=kind, object=obj, object_sha256=verified['object_sha256'], bytes=verified['bytes'],
                    raw_offset=verified['raw_offset'], ds_offset=verified['ds_offset'])
-        if name in ('navdata', 'framedat', 'svtext'):
+        if name in ('navdata', 'framedat', 'svtext', 'sprdefs'):
             row['payload_sha256'] = verified['payload_sha256']
         rows.append(row)
     from verify_sequence_messages import verify as verify_messages
@@ -173,7 +174,6 @@ def verify(exe, directory, binaries):
         ('actor restoration diagnostic', 'restore_actor_message.bin', 0x9b9e0, 0x3e0, 43),
         ('navigation and puzzle state defaults', 'navigation_puzzle_defaults.bin', 0xadde4, 0x127e4, 16),
         ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
-        ('interaction defaults and sprite templates', 'interaction_sprite_templates.bin', 0x9e1dc, 0x2bdc, 4112),
         ('key names and action captions', 'key_binding_captions.bin', 0x9c384, 0xd84, 719),
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),

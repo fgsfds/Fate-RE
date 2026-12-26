@@ -42,9 +42,8 @@ short headspritestat[1025], nextspritestat[4096], sprite_actor_index[4096];
 float force_normalizer, force_numerator, force_cap, force_vertical;
 
 struct { short index; unsigned short encoded; } sprite_events[101];
-short sprite_event_count, listed_sprite_count, listed_sprites[4096];
+short listed_sprites[1024];
 char sprite_event_overflow_text[80], record_icon_error[80], record_type_error[80];
-unsigned char record_lookup_entries[129][31], sprite_templates[129][31];
 unsigned char sprite[4096][44], sprite_visibility[4096];
 struct { long x, y, z; } sprite_old_positions[4096];
 

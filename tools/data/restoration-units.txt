@@ -39,7 +39,6 @@ engine/clipadd clipadd
 engine/ceilscan ceilscan
 engine/ceilspr ceilspr
 fate/advance_sequences advance
-fate/append_sprite_event event
 fate/start_sequence startseq
 fate/start_sequence seqmove /3r /s /ot /bt=dos /dSEQUENCE_MOVE_LAYOUT=1
 fate/melee_trigger melee
@@ -300,6 +299,7 @@ fate/level_animation_data framedat
 fate/sequence_messages seqtexts
 fate/terminal_and_inventory_defaults termdata
 fate/actor_initial_state actstate
+fate/interaction_sprite_templates sprdefs
 fate/interaction_configuration cfgdata
 fate/mouse_defaults mousedef
 engine/sprite_position sprpos
@@ -406,11 +406,9 @@ network/output_queue_depth outqueue
 network/comhandler comhandl
 network/defaults netdefs
 network/netinitconnection netinitc /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
-fate/lookup_type_index type
 engine/transcol transcol
 engine/pallook pallook
-fate/record_lookups reclook
-fate/spawn_template_sprite spawn
+fate/sprite_creation sprmake /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/teleport_sprite telepspr
 fate/restore_board_actor_sprites boardact /4r /s /bt=dos
 fate/sprite_blast blast /4r /s /or /bt=dos /fpi87
@@ -422,7 +420,6 @@ fate/finalize_board_state boardfin
 fate/initialize_board_entry boardent
 fate/find_spawn_position spawnpos
 fate/resolve_teleport_destination telepdst
-fate/lookup_record_value lookup
 engine/code_entry_helpers codehelp
 runtime/audio_driver_commands audcmds
 runtime/graphics_planar_scan planar2

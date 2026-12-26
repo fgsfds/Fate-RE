@@ -49,14 +49,15 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 68,871 bytes
-  and assembled blocks supply 26,654 bytes.
+  95,525 stored bytes. C objects supply 72,983 bytes
+  and assembled blocks supply 22,542 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
 
 The largest groups of initialized C data are
-56,008 bytes of board navigation layouts, 3,864 bytes of [terminal and inventory
+56,008 bytes of board navigation layouts, 4,112 bytes of [interaction state
+and sprite templates](../src/fate/interaction_sprite_templates.c), 3,864 bytes of [terminal and inventory
 defaults](../src/fate/terminal_and_inventory_defaults.c), 2,431 bytes of
 [actor state and waypoints](../src/fate/actor_initial_state.c), 1,076 bytes of
 [board scripts and animation tables](../src/fate/level_animation_data.c),
@@ -65,6 +66,12 @@ and 280 bytes of [interaction defaults](../src/fate/interaction_configuration.c)
 The [actor state check](../tools/verify_actor_initial_state.py) verifies 13 C
 symbols, 190 incoming LE references and both GAMEDATA transfer layouts.
 The board loader and initializer share one packed 29-byte template type.
+
+The [sprite creator and two lookups](../src/fate/sprite_creation.c) share a
+separate [31-byte type](../src/fate/sprtmpl.h). All 129 entries participate in
+the searches, including 40 initially empty slots. The [test](../tools/verify_sprite_defaults.py)
+checks the first matching key, missing keys and slot 128. It verifies 299
+incoming LE references and 110 symbolic OMF fields from six objects.
 The [configuration check](../tools/verify_interaction_configuration.py)
 covers 28 public offsets, 140 incoming LE references and 34 symbolic operands
 across five compiler objects. The replay keys refer to elements 14 and 15

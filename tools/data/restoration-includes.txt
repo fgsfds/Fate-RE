@@ -1,4 +1,9 @@
 # Source stem and short DOS name for C files included by other units.
+fate/append_sprite_event event
+fate/record_lookups reclook
+fate/lookup_type_index type
+fate/lookup_record_value lookup
+fate/spawn_template_sprite spawn
 fate/rotate_network_lead_player netlead
 fate/install_keyboard_interrupt kbdinst
 fate/restore_keyboard_interrupt kbdrest

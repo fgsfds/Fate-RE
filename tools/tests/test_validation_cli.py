@@ -80,7 +80,7 @@ class ValidationCLI(unittest.TestCase):
 class TargetedFixtureModes(unittest.TestCase):
     def test_scalar_objects_use_the_full_verifier_and_never_count_as_code(self):
         from verify_animation_defaults import SCALAR_OBJECTS
-        self.assertEqual(set(SCALAR_OBJECTS), {'navdata', 'animdefs', 'mousedef', 'framedat', 'svtext'})
+        self.assertEqual(set(SCALAR_OBJECTS), {'navdata', 'animdefs', 'mousedef', 'framedat', 'svtext', 'sprdefs'})
         with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
             build = Path(directory)
             args = SimpleNamespace(build=build, reference=Path('original.exe'), command='batch',

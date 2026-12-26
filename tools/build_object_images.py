@@ -198,7 +198,8 @@ def data_images(objects, binaries, library):
                 offset = network[row['symbol']]
                 payload = verify_object(blob)[offset:offset + row['bytes']]
             else:
-                scalar_size = row['bytes'] if name in ('framedat.obj', 'termdata.obj', 'cfgdata.obj', 'actstate.obj') else None
+                fills = ('framedat.obj', 'termdata.obj', 'cfgdata.obj', 'actstate.obj', 'sprdefs.obj')
+                scalar_size = row['bytes'] if name in fills else None
                 segments, _ = read_object(blob, scalar_size=scalar_size)
                 payload, = (bytes(s['data']) for s in segments[1:]
                              if s['cls'] == 'DATA' and s['data'])

@@ -506,8 +506,8 @@ sprite processing, proximity and distance tests, the status panel, the
 counted effect, melee, blast, events, record lookups and template creation.
 It ends before the mouse-held sprite update, which still uses several
 compiler contexts. The result is an independently buildable WLIB archive.
-The `startup` target links that same archive with Build's `ksqrt`, a
-link-only host and Watcom's startup and libraries.
+The `startup` target links that archive with Build's `ksqrt`, the initialized
+sprite templates, a link-only host and Watcom's startup and libraries.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target gamecore
@@ -518,7 +518,7 @@ python experiments/conventional/check_gamecore.py $a $rekit --reference work/ref
 
 Add `-Watcom100a work/historical-kit` to both build commands to repeat
 with WCC386 10.0a. WMAKE and WLIB remain at 10.5. The optional
-`--controls work/exact` argument compares all fourteen loose objects
+`--controls work/exact` argument compares all twelve loose objects
 with a completed exact build. Substitute the appropriate build directory.
 Neither the controls nor the demo are used to build the archive.
 
@@ -527,8 +527,8 @@ so [the response file](gamecore.lst) lists them in reverse. The stage checks
 the two lists and each source's include dependencies before starting DOSBox.
 The default C rule uses `/4r /s /or /bt=dos`. Proximity and sprite sequences
 use `/3r`, and the counted effect also uses `/oa`. The blast uses `/fpi87`.
-The startup group selects DOS include names. Use `#pragma pack(1)` followed
-by `#pragma pack()` in the standalone sprite creator. The earlier push and
+The startup and sprite groups select DOS include names. Use `#pragma pack(1)`
+followed by `#pragma pack()` in the shared sprite headers. The earlier push and
 pop forms failed under 10.0a. Compile-time checks enforce the 31-, 44- and
 12-byte structures.
 
@@ -561,7 +561,7 @@ of ordered layouts, CODE hashes and typed fields. Its repeat check requires
 identical loose objects and permits only explained WLIB timestamp changes.
 Use matching-decomp 2.5.206 or newer for the batched `omf-layouts` comparison. For each
 compiler, two clean stages produced identical loose objects. Each pair
-of 20,992-byte libraries differed only in fourteen WLIB timestamps.
+of 20,480-byte libraries differed only in twelve WLIB timestamps.
 
 ### Native startup link
 
@@ -578,12 +578,21 @@ python experiments/conventional/check_scope.py work/reference.exe
 
 In [startup.rsp](startup.rsp), `file gamecore.lib` places every member in
 archive order. Both linkers emit the CODE trap first, followed by the
-fourteen objects at their demo addresses and then `ksqrt.obj`. WLINK
+twelve objects at their demo addresses and then `ksqrt.obj`. WLINK
 resolves 102 relative fields and emits 274 native absolute LE sites
 in the 4,497-byte region. The separate Build control already counts
 `ksqrt` in the baseline. The verified range ends before that object.
 
-The 168 external names resolve to 144 distinct targets. The response's
+The [sprite object](../../src/fate/sprite_creation.c) contains five consecutive
+functions in 595 bytes. It replaces three archive members. The record
+lookups share the [31-byte template](../../src/fate/sprtmpl.h) with creation.
+Both linkers resolve all 27 references to the trigger count, moving-sprite
+count and template fields in [sprdefs.obj](../../src/fate/interaction_sprite_templates.c).
+The [storage verifier](check_storage.py) checks all 22 publics and the
+4,112-byte payload. Its offset in DATA is `0x100` with 10.5 and `0xb0` with
+10.0a. The demo places it at `0x2bdc`.
+
+The 167 external names resolve to 143 distinct targets. The response's
 24 aliases reproduce all 18 groups of shared destinations in the demo.
 For example, melee distance and the direct square root call share
 `ksqrt_`, and both formatting helpers call Watcom's `sprintf_`. The
@@ -594,8 +603,8 @@ counts for each profile.
 
 | WCC386 / WLINK | Runtime members | EXE bytes | All LE records | SHA-256 |
 | --- | ---: | ---: | ---: | --- |
-| 10.5 / 10.5 | 98 | 42,900 | 596 | `48565d08b7b4d58efa7f71345680ca24c8f7d84b8738160d33c3e9470e77b705` |
-| 10.0a / 10.0 | 87 | 37,418 | 524 | `7ea148bb568eb2ce8a8407b96a96388a122f16b7ef42db8d7ab69ed88eaf239d` |
+| 10.5 / 10.5 | 98 | 47,012 | 596 | `179e276a47c22c0dbbaf5bceb248c9c4c267dc87b0a185af0c997295d4b2cd2c` |
+| 10.0a / 10.0 | 87 | 41,018 | 524 | `393df5c78499cb0cd3ef1eef00e912f6232a0b9b39dbabb3d3fdd4e979b4e7db` |
 
 Both profiles reproduced their own executable in two fresh stages.
 The blast object's `/fpi87` requests `lib386/noemu387.lib`. Both kits
@@ -730,7 +739,7 @@ differed only in the eight member timestamps.
 ## Linked board updates
 
 The [WLIB list](updates.lst) puts five complete objects in their demo order.
-The [response file](updates.rsp) adds twenty loose CODE objects and four
+The [response file](updates.rsp) adds twenty loose CODE objects and five
 initialized DATA objects. The [host](uphost.c), [slot storage](svhost.c)
 and [shared return](mirret.asm) stand in for missing providers.
 Use this executable for link checks only.
@@ -742,7 +751,7 @@ python experiments/conventional/check_updates.py $a $rekit --reference work/refe
 ```
 
 Add `-Watcom100a $watcom100a` to both builds for the older compiler,
-linker, extender and runtime. The optional controls are the 29 loose
+linker, extender and runtime. The optional controls are the 30 loose
 objects from a verified exact build. They enter only the post-link check.
 
 | Object | CODE bytes | Absolute | Relative | WLINK address | Demo address |
@@ -767,9 +776,11 @@ Both slot procedures use the real crusher transfers and the packed
 input records. Loading calls board entry, which uses the engine's
 sprite insertion routine. The palette callback is a stand-in.
 The [checker](check_updates.py) compares all 77,473 bytes of game and
-engine CODE, 6,009 absolute and 628 relative fields, and 3,583 bytes of
-initialized game DATA. It verifies 447 external names and 388 distinct providers against
-the demo. The sprite switch accounts for 53 destinations and two table
+engine CODE, 6,009 absolute and 628 relative fields, and 7,695 bytes of
+initialized game DATA. The five DATA objects supply 57 public symbols.
+The checker follows 210 references to those objects, including 94 to the
+interaction state shared with the startup trial. It verifies 447 external
+names and 388 distinct providers against the demo. The sprite switch accounts for 53 destinations and two table
 references. Seventeen calls from the archive reach linked game or engine
 functions. The progress table counts the five archive members and
 `gamekeys.obj` once, for 9,176 bytes and 633 absolute fields. The two slot
@@ -781,8 +792,8 @@ archives differed only in the five member timestamps.
 
 | Runtime | LE records | Unique sites | SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 6,200 | 6,197 | `62d8385d823ff0a8f4395049f830031004c44f57ac850bacd7a2f2c6568a1a89` |
-| 10.0a | 6,204 | 6,201 | `ec2f8dd27e8095b6db598b16b993f6f6be191ff2cfc68987f837a1ad0fdf1d70` |
+| 10.5 | 6,200 | 6,197 | `001c547dbcec713250695cf2742a14f2076a1d64c5d95963b842d0d0ca03e6b0` |
+| 10.0a | 6,204 | 6,201 | `3e9aa0108c3c5200510d411ed36af330dfba03c293d3288e7a147f7a21ed6cd4` |
 
 ## Linked board paths
 

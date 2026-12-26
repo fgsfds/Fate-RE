@@ -72,7 +72,7 @@ DATA_OFFSETS = {'_actor_recovery_counter': 0x7f295, '_alternate_fire_requested':
                 '_cache_report_total': 0x182e, '_stereofps': 0x14014,
                 '_rx1': 0x1cd160, '_ry1': 0x1d1160, '_rx2': 0x1cb160, '_ry2': 0x1cf160,
                 '_listed_sprite_count': 0x2be8, '_listed_sprites': 0x6fcbc, '_page': 0x286b50, '_stereopixelwidth': 0x286b44,
-                '_crctable': 0x18f778, '_lookup_records': 0x2c07, '_lookup_error_text': 0x12c,
+                '_crctable': 0x18f778,
                 '_outbufend': 0x18fdd0, '_outbuf': 0x18fe34,
                 '_dwall': 0x1a63e0, '_globalhoriz': 0x286ae4, '_globalpal': 0x286adc,
                 '_globalpicnum': 0x289144, '_globalshade': 0x286a88, '_globalxpanning': 0x286abc,
@@ -83,8 +83,8 @@ DATA_OFFSETS = {'_actor_recovery_counter': 0x7f295, '_alternate_fire_requested':
                 '_compaddr': 0x186d88, '_connecthead': 0x19028a, '_connectnum': 0x186d48,
                 '_connectpoint2': 0x18fd78, '_myconnectindex': 0x13ce2,
                 '_myconnectnum': 0x18fe30, '_numplayers': 0x13ce0, '_socket': 0x13e64,
-                '_type_records': 0x2c07, '_type_lookup_error_text': 0x15c, '_numpalookups': 0x289156,
-                '_record_lookup_entries': 0x2c07, '_record_icon_error': 0x12c, '_record_type_error': 0x15c,
+                '_numpalookups': 0x289156,
+                '_record_icon_error': 0x12c, '_record_type_error': 0x15c,
                 '_sprite_templates': 0x2bfe, '_game_sprites': 0x2040a0,
                 '_sprite_old_positions': 0x20a2c, '_sprite_visibility': 0x1ecfa0,
                 '_sector_wall_counts': 0x27c3a2, '_sector_wall_starts': 0x27c3a0,
@@ -3237,18 +3237,6 @@ def flat_frame_groups(blob):
     return {index for index, flat in enumerate(groups, 1) if flat}
 
 
-# Watcom resolves these direct jumps in the object without an OMF fixup.
-# The public entries retain their original, nonadjacent executable spans.
-INTERNAL_LEAF_JUMPS = {
-    'read_configuration_line_': {141: ('find_configuration_key_', 0xaa)},
-    'append_configuration_value_': {
-        55: ('find_configuration_key_', 0xaa),
-        111: ('find_configuration_key_', 0xaa),
-        240: ('find_configuration_key_', 0xaa),
-    },
-}
-
-
 # The whole status panel is one compiler public.
 LEAVES['draw_status_panel_'] = (0x35c7a, 692)
 FUNCTION_ADDRESSES.update({'draw_status_panel_': 0x1067a,
@@ -3728,6 +3716,21 @@ def parsed_record_digest(externals, flat_groups, fixups):
     return context_record_digest(context_records(externals, flat_groups, fixups))
 
 
+def _engine_returns(name, code, publics, externals, flat_groups, fixups):
+    """Only the three split engine groups need decoded cross-public returns."""
+    if name in _video.PUBLICS and len(publics) > 3:
+        check, layout = _video.checked_returns, _video.layout(LEAVES)
+    elif name in _video.COLUMN_PUBLICS and len(publics) > 2:
+        check = _video.column_returns
+        layout = _video.layout(LEAVES, _video.COLUMN_PUBLICS, _video.COLUMN_SIZE)
+    elif name in _video.MOVE_PUBLICS and len(publics) > 2:
+        check = _video.movement_returns
+        layout = _video.layout(LEAVES, _video.MOVE_PUBLICS, _video.MOVE_SIZE)
+    else:
+        return None
+    return check(code, publics, parsed_record_digest(externals, flat_groups, fixups), layout)
+
+
 def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                       absolute_code=None, code_bindings=None):
     """Return unchanged (code, all_absolute_bindings), plus optional CODE metadata.
@@ -3804,19 +3807,8 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         raise ValueError('Compiler private context bytes differ')
     # Pinned groups replace isolated engine contexts in the image.
     # The original controls retain their own CODE and OMF checks.
-    engine_returns = None
-    if public_name in _video.PUBLICS and len(publics) > 3:
-        engine_returns = _video.checked_returns(
-            segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
-            _video.layout(LEAVES))
-    elif public_name in _video.COLUMN_PUBLICS and len(publics) > 2:
-        engine_returns = _video.column_returns(
-            segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
-            _video.layout(LEAVES, _video.COLUMN_PUBLICS, _video.COLUMN_SIZE))
-    elif public_name in _video.MOVE_PUBLICS and len(publics) > 2:
-        engine_returns = _video.movement_returns(
-            segments[seg]['data'], publics, parsed_record_digest(externals, flat_groups, fixups),
-            _video.layout(LEAVES, _video.MOVE_PUBLICS, _video.MOVE_SIZE))
+    engine_returns = _engine_returns(public_name, segments[seg]['data'], publics,
+                                     externals, flat_groups, fixups)
     expected_digest = LEAF_CONTEXT_SHA256.get(public_name) if engine_returns is None else None
     if expected_digest is not None and hashlib.sha256(code).hexdigest() != expected_digest:
         raise ValueError('Compiler private context digest differs')
@@ -3985,8 +3977,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             bindings[offset] = value
             if is_code_pointer:
                 generated_code_bindings[offset] = value
-    local_jumps = INTERNAL_LEAF_JUMPS if engine_returns is None else engine_returns
-    for site, spec in local_jumps.get(public_name, {}).items():
+    for site, spec in (engine_returns or {}).get(public_name, {}).items():
         # A third element records the immutable near-Jcc condition byte.
         # Only the displacement is rebound when compiler publics move apart.
         if len(spec) not in (2, 3) or (len(spec) == 3 and not 0x80 <= spec[2] <= 0x8f):

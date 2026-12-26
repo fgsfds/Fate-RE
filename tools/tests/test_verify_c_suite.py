@@ -1,6 +1,6 @@
 import unittest
 from test_match_objects import record
-from verify_c_leaf import INTERNAL_LEAF_JUMPS, LEAF_CODE_SLICES, LEAVES
+from verify_c_leaf import LEAF_CODE_SLICES, LEAVES
 from verify_c_suite import (COMPILER_GROUP_PUBLIC_LAYOUTS, GROUPS, NETWORK_PACKET_GROUP,
                             OBJECT_NAMES, verify_group_layout)
 
@@ -14,6 +14,24 @@ def fixture(second=4, size=8):
 
 
 class CompilerGroups(unittest.TestCase):
+    def test_whole_configuration_and_sprite_lists_require_contiguous_placement(self):
+        from unittest.mock import patch
+        from verify_c_suite import verify_compiler_groups
+        for unit, count in (('cfgunit', 20), ('sprlists', 9), ('sprmake', 5)):
+            size, symbols = GROUPS[unit]
+            self.assertEqual(len(symbols), count)
+            position = origin = LEAVES[symbols[0]][0]
+            for symbol in symbols:
+                self.assertEqual(OBJECT_NAMES[symbol], unit)
+                self.assertNotIn(symbol, LEAF_CODE_SLICES)
+                self.assertEqual(LEAVES[symbol][0], position)
+                position += LEAVES[symbol][1]
+            self.assertEqual(position, origin + size)
+            last, length = LEAVES[symbols[-1]]
+            with patch.dict(LEAVES, {symbols[-1]: (last + 1, length)}):
+                with self.assertRaisesRegex(ValueError, unit + ' must stay contiguous'):
+                    verify_compiler_groups(b'', None, {unit})
+
     def test_combined_video_keeps_all_split_controls(self):
         import video_unit as unit
         from verify_c_leaf import CONTROL_LEAVES
@@ -119,7 +137,6 @@ class CompilerGroups(unittest.TestCase):
                     self.assertEqual(OBJECT_NAMES[symbol], unit)
                 self.assertEqual(LEAVES[symbol][0], cursor)
                 self.assertNotIn(symbol, LEAF_CODE_SLICES)
-                self.assertNotIn(symbol, INTERNAL_LEAF_JUMPS)
                 cursor += LEAVES[symbol][1]
             self.assertEqual(cursor, origin + size)
 
@@ -134,7 +151,6 @@ class CompilerGroups(unittest.TestCase):
                 self.assertEqual(position, offset)
                 self.assertEqual(LEAVES[symbol][0], start + offset)
                 self.assertNotIn(symbol, LEAF_CODE_SLICES)
-                self.assertNotIn(symbol, INTERNAL_LEAF_JUMPS)
             position += LEAVES[symbol][1]
         self.assertEqual(position, 4727)
 

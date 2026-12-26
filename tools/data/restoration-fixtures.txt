@@ -36,7 +36,7 @@ check_projectile_hit {exe} {build}/prjhit.obj | prjhit
 check_update_projectiles {exe} {build}/projup.obj | projup
 check_apply_sprite_blast {exe} {build}/blast.obj | blast
 check_counted_player_effect {exe} {build}/peffspn.obj | peffspn
-verify_sprite_insertion {exe} {build}/sprlists.obj {build}/spawn.obj --output {build}/sprite-insertion.json | sprlists spawn
+verify_sprite_insertion {exe} {build}/sprlists.obj {build}/sprmake.obj --output {build}/sprite-insertion.json | sprlists sprmake
 check_spritelists {exe} {build}/sprlists.obj {build}/transcol.obj --output {build}/sprite-lists.json | sprlists transcol
 check_spritechange {exe} {build}/sprlists.obj --output {build}/sprite-changes.json | sprlists
 check_actor_movement {exe} {build}/actmove.obj | actmove
@@ -146,6 +146,7 @@ check_load_build_map {exe} {build}/loadmap.obj | loadmap
 check_teleport_terminals {exe} {build}/telterm.obj | telterm
 verify_terminal_defaults {exe} {build} | termdata telterm savboard
 verify_actor_initial_state {exe} {build} | actstate agoal0 boardact svread svwrite loadslot saveslot
+verify_sprite_defaults {exe} {build} | sprdefs sprmake loadslot saveslot svread svwrite svbytes
 verify_interaction_configuration {exe} {build} | cfgdata playrec procfram sprview faketick interp
 check_resolve_teleport_destination {exe} {build}/telepdst.obj | telepdst
 check_find_spawn_position {exe} {build}/spawnpos.obj | spawnpos
@@ -229,7 +230,7 @@ check_save_slot_open --exe {exe} --build {build} --output {build}/save-slot-open
 check_save_players_finish --exe {exe} --build {build} --output {build}/save-players-finish.json | svoread svfinish crushers
 check_encounter_actor --exe {exe} --build {build} --output {build}/encounter-actor.json | enclatch actreset
 check_weapon_animation --exe {exe} --build {build} --output {build}/weapon-animation.json | wanim framedat
-verify_sequence_messages {exe} {build} | seqtexts event reclook panreg startseq playproj actshot add floatnew telterm
+verify_sequence_messages {exe} {build} | seqtexts sprmake panreg startseq playproj actshot add floatnew telterm
 check_initialize_board_actors {exe} {build} | actinit
 check_board_actor_groups --exe {exe} --build {build} --output {build}/board-actor-groups.json | actinit actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026 actlit actreg aidx0 aidx1 aidx2 aidx3 aidx4 actdir
 check_board_actor_indexed --exe {exe} --build {build} --output {build}/board-actor-indexed.json | actinit actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026 actlit actreg aidx0 aidx1 aidx2 aidx3 aidx4 actdir

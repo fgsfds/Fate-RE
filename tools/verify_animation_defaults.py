@@ -55,10 +55,15 @@ def verify_slot_strings(exe, blob):
 
 # Only single-segment DATA objects with no external bindings qualify here.
 # Use the same bounds, public layouts and LE checks for both validation modes.
+def verify_sprite_defaults(exe, blob):
+    from verify_sprite_defaults import verify as check_defaults
+    return check_defaults(exe, blob)
+
+
 SCALAR_OBJECTS = {
     'animdefs': verify, 'mousedef': verify_mouse,
     'navdata': verify_navigation, 'framedat': verify_frames,
-    'svtext': verify_slot_strings,
+    'svtext': verify_slot_strings, 'sprdefs': verify_sprite_defaults,
 }
 
 

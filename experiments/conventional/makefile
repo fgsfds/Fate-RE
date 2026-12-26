@@ -49,13 +49,13 @@ melee.obj : melee.c
 blast.obj : blast.c
     $(CC) blast.c $(CFLAGS) /fpi87 /fo=$@
 
-event.obj : event.c
-reclook.obj : reclook.c
-spawn.obj : spawn.c copybuf.h
+sprmake.obj : sprmake.c event.c reclook.c lookup.c type.c spawn.c copybuf.h sprtmpl.h bsprite.h
+    $(CC) sprmake.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+sprdefs.obj : sprdefs.c sprtmpl.h
 
 gamecore.lib : startgrp.obj levrest.obj levsave.obj proxupd.obj sprseq.obj &
                plyrdist.obj statpan.obj statadj.obj peffspn.obj melee.obj &
-               blast.obj event.obj reclook.obj spawn.obj gamecore.lst
+               blast.obj sprmake.obj gamecore.lst
     $(AR) gamecore.lib /n /b @gamecore.lst
 
 # Pass the whole archive to WLINK. The entry point is the game's main.
@@ -66,7 +66,7 @@ ksqrt.obj : ksqrt.c
 gchost.obj : gchost.c
     $(CC) gchost.c /4r /s /od /bt=dos /fo=$@
 
-startup.exe : gamecore.lib ksqrt.obj gchost.obj startup.rsp
+startup.exe : gamecore.lib ksqrt.obj sprdefs.obj gchost.obj startup.rsp
     $(LD) @startup.rsp
 
 paths : paths.exe routes.exe .SYMBOLIC
@@ -136,7 +136,7 @@ sprlists.obj : sprlists.c initspr.c insert.c sprchang.c bsprite.h
 krecip.obj : krecip.c
 actstate.obj : actstate.c actstate.h acttempl.h
 svtext.obj : svtext.c svtext.h
-SVHEADERS = svfields.h syncin.h boardini.h actstate.h acttempl.h bsprite.h
+SVHEADERS = svfields.h syncin.h boardini.h actstate.h acttempl.h bsprite.h sprtmpl.h
 loadslot.obj : svgame.c svtext.h bgeom.h $(SVHEADERS)
     $(CC) svgame.c $(CFLAGS) /dLOAD_GAME /fo=$@
 saveslot.obj : svgame.c svtext.h bgeom.h $(SVHEADERS)
@@ -154,7 +154,7 @@ updates.lib : pickup.obj wanim.obj sprview.obj tagcode.obj hitdisp.obj updates.l
 updates.exe : updates.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
               boardent.obj animstep.obj anim.obj gamekeys.obj loadslot.obj saveslot.obj prestep.obj &
               interp.obj statadj.obj clbox.obj krand.obj getangle.obj ksqrt.obj krecip.obj sprlists.obj &
-              animdefs.obj framedat.obj actstate.obj svtext.obj svhost.obj uphost.obj sprret.obj updates.rsp
+              animdefs.obj framedat.obj actstate.obj svtext.obj sprdefs.obj svhost.obj uphost.obj sprret.obj updates.rsp
     $(LD) @updates.rsp
 
 pcm : pcm.exe .SYMBOLIC

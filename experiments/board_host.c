@@ -76,7 +76,7 @@ void activate_initial_crushers(int bank) {}
 #ifdef BOARD_ENTRY_CONTROL
 unsigned char board_player_palette[256];
 #else
-void main_initialize_player(short player) {}
+void initialize_board_entry(short player) {}
 #endif
 short spawn_sprite_at_position(short type, const void *position, short sector) { return -1; }
 void set_sprite_motion(int id, long x, long y, int z, int a, int b, int c) {}

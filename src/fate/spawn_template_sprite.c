@@ -1,31 +1,12 @@
-/* Provisional reconstruction of the template-based sprite creation helper.
- * The original makes no insertion-failure check; do not add one for matching.
- */
+/* As in the original, insertion is assumed to succeed. */
+#include "sprtmpl.h"
+#include "bsprite.h"
 #pragma pack(1)
-typedef struct {
-    short cstat;
-    signed char shade;
-    unsigned char pal, clipdist, xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short picnum, ang, xvel, yvel, zvel, owner, statnum, lotag, hitag, extra, type;
-} SpriteTemplate;
-typedef struct {
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum, ang, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} GameSprite;
 typedef struct { long x, y, z; } SpritePosition;
 #pragma pack()
 
-typedef char CheckSpriteTemplateSize[sizeof(SpriteTemplate) == 31 ? 1 : -1];
-typedef char CheckGameSpriteSize[sizeof(GameSprite) == 44 ? 1 : -1];
 typedef char CheckSpritePositionSize[sizeof(SpritePosition) == 12 ? 1 : -1];
 
-extern SpriteTemplate sprite_templates[];
-extern GameSprite sprite[];
 extern SpritePosition sprite_old_positions[];
 extern unsigned char sprite_visibility[];
 extern int insertsprite(short sector, short status);
@@ -34,7 +15,7 @@ extern int insertsprite(short sector, short status);
 short spawn_sprite_at_position(short type, const SpritePosition *position, short sector)
 {
     short slot;
-    GameSprite *s;
+    spritetype *s;
     slot = insertsprite(sector, sprite_templates[type].statnum);
     s = &sprite[slot];
     s->x = position->x;

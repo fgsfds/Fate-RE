@@ -34,7 +34,9 @@ short player_sector[16], first_player_sprite[16], sprite_actor_index[4096];
 #else
 short player_sector, first_player_sprite, sprite_actor_index[4096];
 #endif
+#ifndef FATE_BOARD_UPDATES
 short held_sprite_type, holding_sprite;
+#endif
 unsigned char actor_kind[ACTOR_SLOTS], crush_view_kick;
 long crush_view_before, crush_view_after;
 #ifdef FATE_BOARD_UPDATES

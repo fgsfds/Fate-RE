@@ -602,11 +602,13 @@
     },
     {
       "kind": "interaction defaults and sprite templates",
-      "binary": "interaction_sprite_templates.bin",
+      "object": "sprdefs.obj",
+      "object_sha256": "d752ea1dbdd1131b575a01473683a231f93beda84c7336d2a47c6831520d374b",
       "bytes": 4112,
-      "payload_sha256": "58bb272ef2f9fca10b258e3098adde00f4e506f649805e6cfaf1ae0b74684f4b",
       "raw_offset": "0x9e1dc",
-      "ds_offset": "0x2bdc"
+      "ds_offset": "0x2bdc",
+      "payload_sha256": "58bb272ef2f9fca10b258e3098adde00f4e506f649805e6cfaf1ae0b74684f4b",
+      "object_content_sha256": "d738682ff9f7e1fae0450708d3f4c128701dbe09714729ce6966e3c569da2fb7"
     },
     {
       "kind": "key names and action captions",

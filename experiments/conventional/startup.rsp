@@ -4,6 +4,7 @@ option verbose
 option map=startup.map
 file gamecore.lib
 file ksqrt.obj
+file sprdefs.obj
 file gchost.obj
 alias report_sprite_event_error_=report_game_error_
 alias format_sprite_event_error_=sprintf_

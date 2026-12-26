@@ -438,7 +438,25 @@ def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUT
     return '\n'.join((*result, ATTR_END))
 
 
-def readme_attribution_text(asm_bytes, libraries, font_bytes, matched):
+def initialized_bytes(data):
+    """Separate the two source providers for stored DATA from CODE attribution."""
+    c_data = asm_data = 0
+    for span in data['spans']:
+        if ('object' in span) == ('binary' in span):
+            raise ValueError('Expected one source for each initialized DATA span')
+        if type(span['bytes']) is not int or span['bytes'] <= 0:
+            raise ValueError('Invalid initialized DATA span size')
+        if 'object' in span:
+            c_data += span['bytes']
+        else:
+            asm_data += span['bytes']
+    if c_data + asm_data != data['initialized_data_bytes']:
+        raise ValueError('Initialized DATA coverage total differs')
+    return c_data, asm_data
+
+
+def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initialized):
+    c_data, asm_data = initialized
     total = AUDIT['code_bytes']
     compiler = total - asm_bytes - INLINE_BYTES - UNATTRIBUTED_BYTES - COMPILER_TABLE_BYTES
     reused = sum(n for _, n in libraries)
@@ -469,7 +487,10 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched):
         'These bytes count separately from both assembly and restored C.',
         f'The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match {matched:,} CODE bytes.',
         f'Our source supplies the other {matched-reused:,} bytes of those members.',
-        f'GRAPH.LIB also supplies {font_bytes:,} bytes of font data outside CODE.',
+        '',
+        f'**Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)',
+        f'supply {c_data:,} and {asm_data:,} bytes respectively. GRAPH.LIB supplies',
+        f'{font_bytes:,} bytes of font data outside CODE.',
         '',
         '</details>',
         '',
@@ -498,16 +519,7 @@ def coverage_text(directory=ROOT / 'tools/data', *, libraries=None):
     if total != 414639:
         raise ValueError('CODE coverage total differs')
     data, fonts = read('matching-initialized'), read('matching-graphics-font-dependency')
-    c_data = asm_data = 0
-    for span in data['spans']:
-        if ('object' in span) == ('binary' in span):
-            raise ValueError('Expected one source for each initialized DATA span')
-        if 'object' in span:
-            c_data += span['bytes']
-        else:
-            asm_data += span['bytes']
-    if c_data + asm_data != data['initialized_data_bytes']:
-        raise ValueError('Initialized DATA coverage total differs')
+    c_data, asm_data = initialized_bytes(data)
     if libraries is None:
         libraries, _ = default_library_counts(directory)
     counts = assembly_bytes(asm['unique_code_bytes'], 0, sum(n for _, n in libraries))
@@ -551,7 +563,9 @@ def main():
     libraries, matched = default_library_counts(inventory)
     attribution = attribution_text(c['unique_code_bytes'], asm['unique_code_bytes'], libraries=libraries)
     fonts = json.loads((inventory / 'matching-graphics-font-dependency.json').read_bytes())
-    readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'], matched)
+    initialized = initialized_bytes(json.loads((inventory / 'matching-initialized.json').read_bytes()))
+    readme = readme_attribution_text(asm['unique_code_bytes'], libraries, fonts['dependency_data_bytes'],
+                                     matched, initialized)
     chart = ROOT / 'docs/restoration-progress.svg'
     for path in (ROOT / 'docs/RECONSTRUCTION.md', ROOT / 'README.md',
                  ROOT / 'docs/C-RESTORATION-PROGRESS.md', chart):

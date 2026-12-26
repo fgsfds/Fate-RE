@@ -29,12 +29,10 @@ unsigned long picanm[4096], processed_frame_count;
 signed char frame_status_mask[4096];
 
 short left_icon, middle_icon, right_icon;
-short interaction_state_729dc[16], inventory_grid[6][6];
+short interaction_state_729dc[16];
 long selected_inventory_slot;
 volatile unsigned long game_clock;
 unsigned long last_frame_tick;
-volatile short weapon_action, weapon_animation_state;
-volatile short selected_weapon, displayed_weapon, weapon_tile;
 volatile short frame_direction, animation_limit, requested_weapon;
 volatile short projectile_frame, projectile_type;
 short weapon_x_offset, weapon_y_offset;

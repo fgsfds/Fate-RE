@@ -5,6 +5,7 @@
 #include "boardini.h"
 #include "bsprite.h"
 #include "syncin.h"
+#include "sprtmpl.h"
 
 /* Fixed GAMEDATA records. The extents are the serialized array lengths,
  * even when the active player, sprite or level count is smaller. */
@@ -24,9 +25,8 @@ extern long keyboard_forward, keyboard_strafe, keyboard_turn;
 extern long selection, second_player_selection;
 extern Input local_input, previous_local_input, second_player_input, previous_input[16];
 extern short listener_index, saved_mouse_buttons, brightness;
-extern short map_x, map_scale_or_y, map_offset_y, mouse_buttons, mouse_dx, mouse_dy;
-extern short button_latch_disabled, held_sprite, map_mode, mouse_motion_disabled;
-extern short smoothed_mouse_dx, inventory_grid[6][6];
+extern short mouse_buttons, mouse_dx, mouse_dy;
+extern short smoothed_mouse_dx;
 
 /* Build lists and view parameters. */
 extern short numsectors, numwalls;
@@ -72,7 +72,7 @@ extern unsigned char activation_counter[16], modified_levels[26];
 extern unsigned short toggled_word;
 extern long destination_x, destination_y;
 extern short destination_entry, difficulty_divisor, board_state_7494c[16];
-extern short interaction_state_729dc[16], special_sector, trigger_count;
+extern short interaction_state_729dc[16], special_sector;
 extern SavedTrigger trigger_sprite[101];
 
 /* Actor records shared with the startup arrays in boardini.h. */
@@ -84,12 +84,11 @@ extern long actor_x[ACTOR_SLOTS], actor_y[ACTOR_SLOTS];
 extern short actor_sector[ACTOR_SLOTS], actor_target;
 
 /* Weapon state, hits and active lists. */
-extern short weapon_action, weapon_animation_state, selected_weapon, displayed_weapon;
-extern short weapon_tile, weapon_x_offset, weapon_y_offset, close_hit_tile, alternate_fire_requested;
+extern short weapon_x_offset, weapon_y_offset, alternate_fire_requested;
 extern short force_attack_frame[16], defer_mode_change[16], player_hit_timer[16];
 extern long player_hit_x[16], player_hit_y[16];
-extern short moving_sprite_count, listed_sprites[1024], pan_sector_count, pan_sectors[64];
-extern short float_sprite_count, float_sprite_list[512], projectile_count, projectile_list[512];
+extern short listed_sprites[1024], pan_sectors[64];
+extern short float_sprite_list[512], projectile_list[512];
 extern short active_sequence_count, active_sequence_sprites[512];
 
 /* These names and widths also occur in the player motion contexts. */
@@ -112,6 +111,6 @@ extern signed char input_forward, input_strafe, input_turn;
 extern unsigned char rotate_saved_local_a, rotate_saved_local_b, rotate_saved_local_c;
 extern char parallaxtype;
 extern signed char loaded_level, current_board;
-extern unsigned char destination_level, cursor_mode;
+extern unsigned char destination_level;
 
 #endif

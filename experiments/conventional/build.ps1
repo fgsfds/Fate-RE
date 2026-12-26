@@ -436,6 +436,8 @@ if ($Target -in 'defaults', 'updates') {
             'src/fate/save_game_strings.c' = 'svtext.c'
             'src/fate/svtext.h' = 'svtext.h'
             'src/fate/svfields.h' = 'svfields.h'
+            'src/fate/sprtmpl.h' = 'sprtmpl.h'
+            'src/fate/interaction_sprite_templates.c' = 'sprdefs.c'
             'src/fate/actor_initial_state.c' = 'actstate.c'
             'src/fate/actstate.h' = 'actstate.h'
             'src/fate/acttempl.h' = 'acttempl.h'
@@ -490,6 +492,11 @@ if ($Target -in 'gamecore', 'startup') {
         'src/fate/melee_trigger.c' = 'melee.c'
         'src/fate/sprite_blast.c' = 'blast.c'
         'src/fate/append_sprite_event.c' = 'event.c'
+        'src/fate/sprite_creation.c' = 'sprmake.c'
+        'src/fate/lookup_record_value.c' = 'lookup.c'
+        'src/fate/lookup_type_index.c' = 'type.c'
+        'src/fate/sprtmpl.h' = 'sprtmpl.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
         'src/fate/record_lookups.c' = 'reclook.c'
         'src/fate/spawn_template_sprite.c' = 'spawn.c'
         'src/fate/levmods.h' = 'levmods.h'
@@ -498,6 +505,7 @@ if ($Target -in 'gamecore', 'startup') {
     }
     if ($Target -eq 'startup') {
         $sources['src/engine/ksqrt.c'] = 'ksqrt.c'
+        $sources['src/fate/interaction_sprite_templates.c'] = 'sprdefs.c'
         $sources['experiments/conventional/gchost.c'] = 'gchost.c'
         $sources['experiments/conventional/startup.rsp'] = 'startup.rsp'
     }
@@ -749,7 +757,7 @@ if ($isolated) {
             $rules = $rules.Replace('$(SVHEADERS)', $Matches[1].Trim())
             $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'boardent', 'animstep', 'anim',
                         'gamekeys', 'loadslot', 'saveslot', 'prestep', 'interp', 'statadj', 'clbox', 'krand',
-                        'getangle', 'ksqrt', 'krecip', 'sprlists', 'animdefs', 'framedat', 'actstate', 'svtext',
+                        'getangle', 'ksqrt', 'krecip', 'sprlists', 'animdefs', 'framedat', 'actstate', 'svtext', 'sprdefs',
                         'svhost', 'uphost', 'sprret'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
@@ -765,7 +773,7 @@ if ($isolated) {
             $members += 'menuhost'
             $objects += 'menuhost.obj'
         }
-        if ($Target -eq 'startup') { $members += 'ksqrt', 'gchost' }
+        if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
         if ($Target -eq 'frontend') {
             $members += 'ksqrt', 'getangle', 'mouse', 'vgapal', 'fronthst'
             $objects = @($members | ForEach-Object { "$_.obj" })
@@ -886,7 +894,7 @@ $required = switch ($Target) {
     'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
-    'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'gchost.obj'; $objects }
+    'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'sprdefs.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
     'render' { 'render.exe', 'render.map', 'render.lib', 'cacheunt.obj', 'raster.obj', 'rot100.obj', 'clipfour.obj', 'map100.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
                'exitcb.obj', 'exitreg.obj', 'dpmirm.obj', 'dpmifar.obj',

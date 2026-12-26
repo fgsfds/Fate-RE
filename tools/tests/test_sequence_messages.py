@@ -24,7 +24,9 @@ class SequenceMessages(TestCase):
 
     def test_public_boundaries_and_unique_consumers(self):
         names = [n for group in CONSUMERS.values() for n in group]
-        self.assertEqual((len(CONSUMERS), len(names), len(set(names))), (9, 10, 10))
+        self.assertEqual((len(CONSUMERS), len(names), len(set(names))), (8, 10, 10))
+        self.assertEqual(CONSUMERS['sprmake'], ('_sprite_event_overflow_text',
+                                                '_record_icon_error', '_record_type_error'))
         self.assertEqual([offset for _, offset in PUBLICS],
                          [0, 36, 84, 132, 168, 204, 240, 276, 316, 352])
 

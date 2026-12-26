@@ -119,7 +119,7 @@ returns remain test support. The renderer also uses more assembly overall
 than the default implementation.
 
 The [startup link](../experiments/conventional/README.md#native-startup-link)
-uses `file gamecore.lib` to link fourteen consecutive objects with the
+uses `file gamecore.lib` to link twelve consecutive objects with the
 restored main, Build's square root and Watcom startup. Both toolchains
 place all 4,497 CODE bytes at their demo addresses and resolve the 102
 relative fields. WLINK generates 274 LE sites, including nine internal
@@ -541,8 +541,8 @@ checks cover the 40-byte sector and 44-byte sprite views.
 WLINK resolves tag dispatch to the restored hit handler, the two crusher
 callbacks to the crusher module and the neighbor test to the restored
 portal search. Six CODE and 58 DATA aliases bind alternate spellings
-at link time. The linker connects 116 operands to initialized animation
-storage, actor defaults and slot strings. The original DOS stub
+at link time. The linker connects 210 operands to initialized animation
+storage, actor defaults, slot strings and interaction state. The original DOS stub
 matches the first 10,832 bytes of the 10.0a image. The trial still needs
 real providers for the harness callbacks, final storage and CRT order.
 
@@ -553,8 +553,17 @@ bytes, including 131 absolute references and 11 calls. Both WLINK builds
 emit the IRQ1 handler pointer, resolve two DOS vector services and bind
 the weapon and leader checks to the same packed input record. The extra
 runtime members increase the CONST segment by 36 bytes. Both kits place
-the four initialized game objects at DATA offsets `0x58`, `0x68`, `0x49c`
-and `0xe1c`. These offsets are post-link observations.
+the five initialized game objects at DATA offsets `0x58`, `0x68`, `0x49c`,
+`0xe1c` and `0xe5c`. These offsets are post-link observations.
+
+The [sprite templates and interaction state](../src/fate/interaction_sprite_templates.c)
+link unchanged in the startup and board trials. The two configuration
+aliases in the board trial now point to the C definitions of the button
+latch and map mode. The startup trial resolves the icon and type lookups to
+the same array as sprite creation, using OMF addends of 9 and 29. The
+compiler emits all four shared returns within the 2,836-byte
+[configuration object](../src/fate/configuration.c). The exact build
+requires those 20 functions to stay contiguous and leaves the jumps intact.
 
 Both [slot procedures](../src/fate/save_game.c) follow the input object
 without padding. Their 507 absolute operands and 486 relative calls include

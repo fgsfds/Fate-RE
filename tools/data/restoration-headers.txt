@@ -33,6 +33,7 @@ fate/saverow.h
 fate/seqctx.h
 fate/routes.h
 fate/sndslot.h
+fate/sprtmpl.h
 fate/svfields.h
 fate/svtext.h
 fate/terminal.h

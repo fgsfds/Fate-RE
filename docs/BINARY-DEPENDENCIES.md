@@ -444,7 +444,14 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups --re
 ```
 
 Both commands produce a 228,353-byte DOS/4G image with 7,084 LE records and
-SHA-256 `435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9`.
+SHA-256 `b65cff7206e68aa87552f0674809e9374b8af3e4a455a54df9454e06025bf0b6`.
+
+This control and its eight extensions still compile `reclook.obj` separately.
+All three lookups now use the same template base with field offsets 9, 29
+and 29. Rebuilding with the earlier shifted view moved only three absolute
+operands and their LE targets by nine bytes in each image. The conventional
+build links these functions as part of `sprmake.obj`.
+
 The [host](../experiments/pickup_host.c) provides link-only state and empty
 callbacks. Never ship or execute the control. The independent link checks
 the providers and addresses of 474 public definitions and 529 referenced
@@ -497,7 +504,7 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --boards --ref
 ```
 
 Both commands produce a 241,665-byte DOS/4G image with SHA-256
-`97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514`.
+`92190f192dbfb683b7e8184b5abd5a4db598698204ce971af59cbc6bdf4fd522`.
 The 7,610 LE records cover 7,608 distinct sites, including two fields
 that cross pages. WLINK resolves 8,255 OMF references across four original
 Build and 13 complete game objects. The map confirms 480 public definitions,
@@ -540,7 +547,7 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry 
 ```
 
 WLINK produces a 242,177-byte image with SHA-256
-`8458706b983eaa0a68a859484ca04f2e42c79977366e083ea7e959366606f8e2`.
+`079ca7f0b3127ed937127c5d62167b6e24f05ab2dc5e5251edfea4a23a844ff7`.
 Its 7,683 LE records cover 7,677 sites. Four unmodified engine objects and
 15 game objects contribute 8,332 OMF bindings. The map confirms all 486
 public definitions and 640 referenced names. The 15 game objects account
@@ -585,7 +592,7 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --motion --ref
 ```
 
 Both runs produced a 263,939-byte DOS/4G image with SHA-256
-`899e012ced7eb1f1155a8febd446213337d379ad91a7fdb40763c8bb0973c950`.
+`a9971f924067bc257021375a4605f42d1cafd5076cbe9257f571e7ea64b7e4f5`.
 Its 8,262 LE records cover 8,260 sites. The WLINK map confirmed 484
 public definitions, 656 referenced names and 8,492 OMF bindings across
 17 game and four Build objects. The map corroborates 63 of 66 candidate
@@ -636,12 +643,17 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --frames --ref
 ```
 
 Both links produced 270,647 bytes with SHA-256
-`fa80abba4112ebc5c021774eeae0a37a27125390aff6abcc229f5a73d5d22bfb`.
+`89d4460f5f0edd5a7a862bb15dc2b18729eb9447c0454e97131f2f1739231445`.
 WLINK emitted 8,384 LE records at 8,379 sites. Its map corroborates 485
-public definitions, 671 referenced names and 8,612 OMF bindings across
+public definitions, 670 referenced names and 8,612 OMF bindings across
 18 game CODE objects and four Build objects. The separate DATA scan
 confirms all ten public definitions from the 1,076-byte table object.
 It excludes the unstored tail of the LE object.
+
+The frame control and its four extensions read the button word through
+`frame_current_input[0]` at offset 3. The host no longer allocates another
+two bytes for this field. The map and OMF checks confirm the shared input
+provider. The linked sizes and LE record counts stayed the same.
 
 The [animation function](../src/fate/weapon_animation.c) compiles to
 1,307 bytes with 119 DATA references and one call resolved by
@@ -676,9 +688,9 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sequences --
 ```
 
 Both invocations produced 301,751 bytes with SHA-256
-`8fdddb3437d04ceb9b59b5290a8424b3f6b859569242f48153455e9ac14a7604`.
+`4313ac6784de439b6669c6683e3f81908847ca891080926ebefb69bab43cb087`.
 WLINK emitted 10,422 LE records at 10,410 sites. The CODE scan verifies
-10,660 OMF bindings, 489 public definitions and 677 referenced names
+10,660 OMF bindings, 489 public definitions and 676 referenced names
 across 22 game objects and four unmodified Build objects. The 22 game
 objects supply 37,309 bytes in the test image. Sixteen of them also
 match complete CODE segments in the game, totaling 25,292 bytes.
@@ -723,11 +735,11 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --teleports --
 ```
 
 Both commands produced 310,735 bytes with SHA-256
-`0c9342ed2fe0a51be54a49175096c073a974fc5bbc749ba3850367ce568ce7b8`.
+`e4e2fd82b2efd2262485084384c8815853612006cb4312fe0d1d63f1c4203541`.
 WLINK wrote 10,502 LE records at 10,495 sites. The map corroborates
 26 game CODE objects, four Build objects and three game DATA objects.
 The CODE scan checks 10,766 OMF bindings, 493 public definitions and
-699 referenced names. The three DATA objects add 31 public definitions.
+698 referenced names. The three DATA objects add 31 public definitions.
 
 | New object | WLINK trial | Game | Match |
 | --- | ---: | ---: | --- |
@@ -761,9 +773,9 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sprite-view 
 ```
 
 Both commands produce 315,623 bytes with SHA-256
-`2088b61b81fce1b57be7800ab93761efa31ddb7b17aed73ac4bf46cc1df874c9`.
+`06ce870ceb0dd22722d3947e80963aae653e8fe057eb1a010ea8b710d9a300f3`.
 The LE image contains 10,635 records at 10,628 sites. The map corroborates
-36 placements, 554 public definitions and 708 referenced names. The CODE
+36 placements, 554 public definitions and 707 referenced names. The CODE
 scan checks 10,906 OMF bindings.
 
 | New object | WLINK trial | Game | Match |
@@ -798,9 +810,9 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --blast --refe
 ```
 
 Both produce 316,151 bytes with SHA-256
-`2b54c923b35e962f934fd374e57a25bd27acf7138921514f7c2e7356a3764181`.
+`b0f40ed0bd7ae637c9a097af82f3b7b73640d39a50b00057b90c9e86500a62e8`.
 The image has 10,659 LE records at 10,652 sites. WLINK confirms 38
-placements, 559 public definitions and 713 referenced names. The CODE
+placements, 559 public definitions and 712 referenced names. The CODE
 scan checks 10,944 OMF bindings.
 
 | Provider | WLINK trial | Game | Evidence |

@@ -93,7 +93,6 @@ MOTION_MODULES = {'event': 'append_sprite_event', 'playproj': 'player_projectile
 # The control deliberately shares these C declarations across source files.
 # This contains no placement data. Check their addresses only after the link.
 BOARD_ENTRY_NAMES = {
-    'initialize_board_entry': 'main_initialize_player',
     'board_player_sprites': 'sprite', 'board_sprite_visibility': 'show2dsprite',
     'board_player_positions': 'frame_sprite_positions',
     'board_player_x': 'player_x', 'board_player_y': 'player_y', 'board_player_z': 'player_z',
@@ -108,7 +107,6 @@ MOTION_NAMES = {
     'ticks_per_step': 'loop_updates',
 }
 EVENT_NAMES = {
-    'sprite_event_count': 'trigger_count',
     'sprite_event_error_buffer': 'error_buffer',
     'format_sprite_event_error': 'sprintf',
     'report_sprite_event_error': 'report_game_error',
@@ -245,6 +243,7 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if sequences:
         extra = '#define SEQUENCE_CONTROL\n' + extra + SEQUENCE_HOST
         shutil.copyfile(ROOT / 'src/fate/seqctx.h', d / 'seqctx.h')
+        shutil.copyfile(ROOT / 'src/fate/objseq.h', d / 'objseq.h')
     if teleports:
         extra = '#define TELEPORT_CONTROL\n' + extra + TELEPORT_HOST
         shutil.copyfile(ROOT / 'src/fate/terminal.h', d / 'terminal.h')
@@ -268,10 +267,13 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         sources.update(ACTOR_MODULES)
     if patrols:
         sources.update(PATROL_MODULES, actstate='actor_initial_state')
+    if pickups or boards or motion:
+        shutil.copyfile(ROOT / 'src/fate/sprtmpl.h', d / 'sprtmpl.h')
     if pickups or boards:
         sources.update(PICKUP_MODULES)
         includes = [('shutdown.c', 'shutdown.c'), ('selmap.c', 'select_map.c'),
-                    ('gameloop.c', 'game_loop.c'), ('dosio.h', 'dosio.h')]
+                    ('gameloop.c', 'game_loop.c'), ('dosio.h', 'dosio.h'),
+                    ('lookup.c', 'lookup_record_value.c'), ('type.c', 'lookup_type_index.c')]
         for short_name, source_name in includes:
             shutil.copyfile(ROOT / 'src/fate' / source_name, d / short_name)
     if boards:
@@ -336,8 +338,10 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
         if key in PATROL_UNITS:
             profile, mode = PATROL_UNITS[key]
             opt += f' /dPROFILE={profile} /dMODE={mode}'
-        if key == 'frameprf':
+        if key in ('frameprf', 'reclook'):
             opt += ' /dFATE_DOS_SHORT_NAMES'
+        if key == 'reclook':
+            opt += ' /dmoving_sprite_count=listed_sprite_count'
         commands.extend([f'wcc386 {key}.c /4r /s {opt} /bt=dos /fo={key}.obj > {key}.log',
                          'if errorlevel 1 goto end'])
     run_dos(d, commands + ['wlink @engine.lnk > link.log', 'if errorlevel 1 goto end'])
@@ -377,6 +381,11 @@ def sequence_tables(d, rekit, path, link_map, code, *, paired=None):
     sys.path.insert(0, str(ROOT / 'tools'))
     from verify_sequence_messages import CONSUMERS, SIZE, check_consumer, verify
 
+    # This control still compiles the original two objects independently.
+    consumers = CONSUMERS.copy()
+    creation = consumers.pop('sprmake')
+    # The first diagnostic belongs to the event writer, the rest to lookups.
+    consumers.update(event=creation[:1], reclook=creation[1:])
     row = scalar_table(d, rekit, path, link_map, 'seqtexts.obj', SIZE, paired=paired)
     publics = row['publics']
     require(set(publics) == {sym for names in CONSUMERS.values() for sym in names},
@@ -396,9 +405,9 @@ def sequence_tables(d, rekit, path, link_map, code, *, paired=None):
                         and (fix['object'], fix['inferred_base']) == (2, publics[symbol]),
                         f'Wrong diagnostic provider {symbol}')
                 actual.append(symbol)
-        require(tuple(actual) == CONSUMERS.get(unit, ()), f'Unexpected {key} diagnostics')
+        require(tuple(actual) == consumers.get(unit, ()), f'Unexpected {key} diagnostics')
         if actual:
-            check_consumer(unit, (d / key).read_bytes())
+            check_consumer(unit, (d / key).read_bytes(), consumers=consumers)
             used[key] = actual
     expected = (8 if link_map else 5) + int('telterm.obj' in code)
     require(sum(map(len, used.values())) == expected, 'Diagnostic reference count')
@@ -415,6 +424,9 @@ def frame_tables(d, rekit, path, link_map, code, *, paired=None):
     calls = [f['target'].get('external') for f in fields if f['relative']]
     require(calls == ['fire_player_projectile_'] and len(fields) == 120,
             'Frame call or DATA count')
+    buttons = [(fix['site'], fix['object'], fix['addend']) for fix in fields
+               if not fix['relative'] and fix['target'].get('external') == '_frame_current_input']
+    require(buttons == [(59, 2, 3)], 'Weapon buttons must use the shared packed input record')
     table_refs = []
     for fix in fields:
         name = fix['target'].get('external')
@@ -491,7 +503,7 @@ def check_board_entry(scan, positions, definitions, references):
     key = 'boardent.obj'
     start = positions[key]['offset']
     binds = positions[key]['bindings']
-    name = 'main_initialize_player_'
+    name = 'initialize_board_entry_'
     require(len(binds) == 33 and definitions[name] == (1, start + 28), 'Board initializer layout')
     local, calls, data = [], [], Counter()
     for f in binds:
@@ -508,8 +520,7 @@ def check_board_entry(scan, positions, definitions, references):
     require(sorted(local) == [(0, 321), (4, 347), (8, 373), (12, 399), (16, 422),
                               (20, 445), (24, 468), (317, 0)], 'Palette switch targets')
     require(calls == [('insertsprite_', 0), ('makepalookup_', 0)], 'Initializer engine calls')
-    expected = Counter({('_' + symbol, 0): 1 for symbol in BOARD_ENTRY_NAMES.values()
-                        if symbol != 'main_initialize_player'})
+    expected = Counter({('_' + symbol, 0): 1 for symbol in BOARD_ENTRY_NAMES.values()})
     expected['_player_sprite', 0] = 5
     expected['_show2dsprite', 0] = 2
     expected['_board_player_palette', 0] = 2
@@ -905,14 +916,14 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
         totals = (484, 656) if link_map is not None else (479, 542)
         game_bytes, records = (16572, 8492) if link_map is not None else (5580, 7709)
         if frames:
-            totals = (485, 671) if link_map is not None else (480, 558)
+            totals = (485, 670) if link_map is not None else (480, 558)
             game_bytes += 1307
             records += 120
             if link_map is not None:
                 require(definitions['fire_player_projectile_'] == references['fire_player_projectile_'],
                         'Wrong animation callback provider')
         if sequences:
-            totals = (489, 677) if link_map is not None else (483, 562)
+            totals = (489, 676) if link_map is not None else (483, 562)
             game_bytes, records = (37309, 10660) if link_map is not None else (25292, 9812)
             rows['add.obj']['messages'] = sequence_tables(d, rekit, path, link_map, positions, paired=paired)
             if link_map is not None:
@@ -924,7 +935,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
                         and starter['code_address'] + 1025 == rows['advance.obj']['code_address'],
                         'Unexpected sequence starter layout')
         if teleports:
-            totals = (493, 699) if link_map is not None else (487, 597)
+            totals = (493, 698) if link_map is not None else (487, 597)
             game_bytes += 1691
             records += 106
             rows['telterm.obj']['tables'] = terminal_tables(d, rekit, path, link_map, scan, positions, rows)
@@ -932,7 +943,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
                            'updatesector_', 'getangle_', 'report_game_error_'):
                 require(definitions[symbol] == references[symbol], f'Wrong teleport provider {symbol}')
         if sprite_view:
-            totals = (495, 708) if link_map is not None else (489, 620)
+            totals = (495, 707) if link_map is not None else (489, 619)
             game_bytes += 1627
             records += 140
             rows['procfram.obj']['tables'] = interaction_tables(d, rekit, path, link_map, scan, positions, rows)
@@ -940,7 +951,7 @@ def measured(d, rekit, path, link_map=None, *, doors=False, actors=False, pickup
                            '_tsprite', '_sector', '_spritesortcnt', '_picanm', 'getangle_'):
                 require(definitions[symbol] == references[symbol], f'Wrong gameplay provider {symbol}')
         if blast:
-            totals = (496, 713) if link_map is not None else (490, 631)
+            totals = (496, 712) if link_map is not None else (490, 630)
             game_bytes += 532
             records += 38
             require(rows['blast.obj']['code_bytes'] == 532, 'Unexpected blast size')
@@ -1007,7 +1018,7 @@ def check_other_symbols(d, rekit, path, code_base, outside, *, doors=False, acto
                 if name in outside:
                     pos = 1, base + pub['offset']
                     require(established.setdefault(name, pos) == pos, f'Inconsistent runtime name {name}')
-    external_count = (132 if inputs else 224 if blast else 215 if sprite_view else 194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
+    external_count = (132 if inputs else 223 if blast else 214 if sprite_view else 194 if teleports else 162 if sequences else 158 if frames else 142 if motion else
                       143 if board_entry else 139 if boards else 129 if pickups else 81 if patrols else 73 if actors else 57 if doors else 47)
     require(len(outside) == external_count, 'Unexpected external names')
     for name, address in outside.items():
@@ -1281,29 +1292,29 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
         records, digest = (8082, '20507898d08995a7f68963ceb5870f60e8f67d2c66a52bfde670cdb1b0fbd8ba')
         require(summary['unique_sites'] == 8077 and image.stat().st_size == 255365, 'Patrol layout')
     if pickups:
-        records, digest = (7084, '435f6987740ccd80676a3b4c9cfbc9210fc23e0b4bc41c2c363ee30dc75f60c9')
+        records, digest = (7084, 'b65cff7206e68aa87552f0674809e9374b8af3e4a455a54df9454e06025bf0b6')
     if boards:
-        records, digest = (7610, '97e55dc972f3a684d3caf718f41467b2fd5ff7d96e9eb026ee948f03a9398514')
+        records, digest = (7610, '92190f192dbfb683b7e8184b5abd5a4db598698204ce971af59cbc6bdf4fd522')
     if board_entry:
-        records, digest = (7683, '8458706b983eaa0a68a859484ca04f2e42c79977366e083ea7e959366606f8e2')
+        records, digest = (7683, '079ca7f0b3127ed937127c5d62167b6e24f05ab2dc5e5251edfea4a23a844ff7')
         require(summary['unique_sites'] == 7677 and image.stat().st_size == 242177, 'Board entry layout')
     if blast:
-        records, digest = (10659, '2b54c923b35e962f934fd374e57a25bd27acf7138921514f7c2e7356a3764181')
+        records, digest = (10659, 'b0f40ed0bd7ae637c9a097af82f3b7b73640d39a50b00057b90c9e86500a62e8')
         require(summary['unique_sites'] == 10652 and image.stat().st_size == 316151, 'Blast layout')
     elif sprite_view:
-        records, digest = (10635, '2088b61b81fce1b57be7800ab93761efa31ddb7b17aed73ac4bf46cc1df874c9')
+        records, digest = (10635, '06ce870ceb0dd22722d3947e80963aae653e8fe057eb1a010ea8b710d9a300f3')
         require(summary['unique_sites'] == 10628 and image.stat().st_size == 315623, 'Sprite view layout')
     elif teleports:
-        records, digest = (10502, '0c9342ed2fe0a51be54a49175096c073a974fc5bbc749ba3850367ce568ce7b8')
+        records, digest = (10502, 'e4e2fd82b2efd2262485084384c8815853612006cb4312fe0d1d63f1c4203541')
         require(summary['unique_sites'] == 10495 and image.stat().st_size == 310735, 'Teleport layout')
     elif sequences:
-        records, digest = (10422, '8fdddb3437d04ceb9b59b5290a8424b3f6b859569242f48153455e9ac14a7604')
+        records, digest = (10422, '4313ac6784de439b6669c6683e3f81908847ca891080926ebefb69bab43cb087')
         require(summary['unique_sites'] == 10410 and image.stat().st_size == 301751, 'Sequence layout')
     elif frames:
-        records, digest = (8384, 'fa80abba4112ebc5c021774eeae0a37a27125390aff6abcc229f5a73d5d22bfb')
+        records, digest = (8384, '89d4460f5f0edd5a7a862bb15dc2b18729eb9447c0454e97131f2f1739231445')
         require(summary['unique_sites'] == 8379 and image.stat().st_size == 270647, 'Frame layout')
     elif motion:
-        records, digest = (8262, '899e012ced7eb1f1155a8febd446213337d379ad91a7fdb40763c8bb0973c950')
+        records, digest = (8262, 'a9971f924067bc257021375a4605f42d1cafd5076cbe9257f571e7ea64b7e4f5')
         require(summary['unique_sites'] == 8260 and image.stat().st_size == 263939, 'Motion layout')
     require(not summary['issues'] and summary['records'] == records, 'Unexpected control fixups')
     require(summary['sha256'] == digest, 'Unexpected control output')
@@ -1330,12 +1341,10 @@ def verify(d, rekit, reference=None, doors=False, actors=False, pickups=False, b
             audit["board_comparison"] = check_boards(d, rekit, reference, linked)
         if board_entry:
             from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+            require(FUNCTION_ADDRESSES['initialize_board_entry_']
+                    == original['boardent.obj']['code_address'] + 28, 'Board entry placement')
             for key, shared in BOARD_ENTRY_NAMES.items():
-                if key == 'initialize_board_entry':
-                    require(FUNCTION_ADDRESSES[key + '_'] == FUNCTION_ADDRESSES[shared + '_']
-                            == original['boardent.obj']['code_address'] + 28, 'Board entry placement')
-                else:
-                    require(DATA_OFFSETS['_' + key] == DATA_OFFSETS['_' + shared], f'Wrong alias {key}')
+                require(DATA_OFFSETS['_' + key] == DATA_OFFSETS['_' + shared], f'Wrong alias {key}')
             info = original['boardfin.obj']['visibility']
             require(linked['boardfin.obj']['visibility'] == info and
                     original['boardfin.obj']['code_address'] == FUNCTION_ADDRESSES['finalize_board_state_'],

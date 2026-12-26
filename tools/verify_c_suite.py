@@ -23,7 +23,7 @@ from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_GAME_HOOKS, DISABLED_ME
                            PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
 from leaf_batch import production_binder
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'loadtables_': 'loadtabl', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'loadtables_': 'loadtabl', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'spawn_sprite_at_position_': 'sprmake', 'getpalookup_': 'pallook', 'lookup_type_index_': 'sprmake', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'sprmake', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'sprmake', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -54,7 +54,7 @@ OBJECT_NAMES.update({'ceilspritescan_': 'ceilspr',
  'ceilspritehline_': 'ceilspr',
  'advance_sequences_': 'advance',
  'addclipline_': 'clipadd',
- 'append_sprite_event_': 'event',
+ 'append_sprite_event_': 'sprmake',
  'comhandler_': 'comhandl',
  'getanimationgoal_': 'anim',
  'setanimation_': 'anim',
@@ -4281,7 +4281,8 @@ GROUPS = {
     'frameprf': (700, ('main_run_', 'main_load_selection_', 'game_loop_')),
     'startgrp': (272, ('main_prepare_callback_', 'main_')),
     'ceilspr': (1157, ('ceilspritescan_', 'ceilspritehline_')),
-    'reclook': (212, ('remove_listed_sprite_', 'lookup_record_value_', 'lookup_type_index_')),
+    'sprmake': (595, ('append_sprite_event_', 'remove_listed_sprite_', 'lookup_record_value_',
+                      'lookup_type_index_', 'spawn_sprite_at_position_')),
     'slopes': (425, ('alignceilslope_', 'alignflorslope_')),
     'vgapal': (50, ('wait_vertical_retrace_', 'write_vga_palette_')),
     'editor16': (6593, ()),
@@ -4357,6 +4358,9 @@ def verify_compiler_groups(exe, directory, names=None):
         for symbol in symbols:
             if name == 'presgrp' and LEAVES[symbol][0] != presentation_raw() + offset:
                 raise ValueError('Presentation group must stay contiguous')
+            # These complete objects retain Watcom's local jumps without rebinding.
+            if name in ('cfgunit', 'sprlists', 'sprmake') and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
+                raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
             offset += LEAVES[symbol][1]
         if name in COMPILER_GROUP_PUBLIC_LAYOUTS:

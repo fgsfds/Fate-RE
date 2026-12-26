@@ -9,7 +9,7 @@ from le_fixups import read_le_fixups
 from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
 
 ADDRESS, SIZE = 0x10f9f, 84
-DATA = {'_listed_sprite_count': 0x2be8, '_listed_sprites': 0x6fcbc}
+DATA = {'_moving_sprite_count': 0x2be8, '_listed_sprites': 0x6fcbc}
 FUNCTIONS = {'deletesprite_': 0x50a09}
 
 

@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 import check_defaults
+from check_storage import check_data, data_scopes, signature
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
 from verify import DEMO, report, require
 
@@ -38,10 +39,10 @@ DIRECT = {
 }
 # DOS stub length, LE pages, fixups, cross-page pairs, host size, return block, image.
 IMAGES = {
-    CLIB105: (11392, 24, 6200, 3, 198, 0x22f78,
-              '62d8385d823ff0a8f4395049f830031004c44f57ac850bacd7a2f2c6568a1a89'),
-    LEGACY: (10832, 25, 6204, 3, 204, 0x22f80,
-             'ec2f8dd27e8095b6db598b16b993f6f6be191ff2cfc68987f837a1ad0fdf1d70'),
+    CLIB105: (11392, 25, 6200, 3, 198, 0x22f78,
+              '001c547dbcec713250695cf2742a14f2076a1d64c5d95963b842d0d0ca03e6b0'),
+    LEGACY: (10832, 26, 6204, 3, 204, 0x22f80,
+             '3e9aa0108c3c5200510d411ed36af330dfba03c293d3288e7a147f7a21ed6cd4'),
 }
 PROVIDERS = {
     CLIB105: """
@@ -64,52 +65,14 @@ PROVIDERS = {
     """,
 }
 CODE_SIGNATURE = '61be1c7f386386034e856ab8fbca127b67d89a3306cce0fbe1d0484bc473d33b'
-DATA_SIGNATURE = '138157190cb3b9d8b066d1f3ff349c4f24a928231e0c31688909946c352e7389'
-ALIAS_SIGNATURE = '69481d9678008eb90f7f7f0fbffde4366174350b91eab9c9f3418f2b9fd0c2e1'
+DATA_SIGNATURE = '4c517460495e99b32d0ce2d4627f2f36b9bc353f553e238fb218dcb2498f0cdb'
+ALIAS_SIGNATURE = 'd35929f7a64eeaa946be77b5872203057f5fd4f1d5b4a5c836e973df9154de45'
 # Segment size, WLINK object 2 offset, demo object 2 offset.
 DATA = {
     'animdefs': (13, 0x58, 0x12d84), 'framedat': (1076, 0x68, 0x127f4),
     'actstate': (2431, 0x49c, 0x225d), 'svtext': (63, 0xe1c, 0x5dc),
+    'sprdefs': (4112, 0xe5c, 0x2bdc),
 }
-
-
-def signature(scopes):
-    return sha256(json.dumps(scopes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-
-
-def data_scopes(stage, rekit, controls):
-    objects = [stage / (name + '.obj') for name in DATA]
-    if controls:
-        objects.extend(controls / (name + '.obj') for name in DATA)
-    inputs = report(rekit, 'omf-layouts', *objects, '--segment', '_DATA')['inputs']
-    scopes = []
-    for obj in inputs:
-        module, = obj['modules']
-        scopes.append(module['scope'])
-    count = len(DATA)
-    require(len(scopes) == len(objects) and signature(scopes[:count]) == DATA_SIGNATURE and
-            (not controls or scopes[:count] == scopes[count:]), 'Changed initialized DATA, symbols or fixups')
-    return scopes[:count]
-
-
-def check_data(stage, rekit, image, scopes, demo):
-    objects = [stage / (name + '.obj') for name in DATA]
-    options = [] if demo else ['--wlink-map', stage / 'updates.map', '--require-all-members',
-                               '--require-clean-map']
-    proof = report(rekit, 'omf-candidates', image, *objects, '--data', '--object', '2', *options)
-    if not demo:
-        require(proof['wlink_map']['supported_placements'] == len(DATA), 'Missing initialized DATA')
-    addresses = {}
-    for name, scope, obj in zip(DATA, scopes, proof['inputs'], strict=True):
-        match, = obj['matches']
-        position, = match['placements']
-        size, native, original = DATA[name]
-        base = original if demo else native
-        require(match['segment']['size'] == size and position['offset'] == base and
-                not position['bindings'] and (demo or position['wlink']['supported']),
-                f'{name} has unexpected storage')
-        addresses.update({p['name']: base + p['offset'] for p in scope['symbols']})
-    return addresses
 
 
 def check_slot_calls(fields):
@@ -163,10 +126,10 @@ def check_edges(code, fields, scopes, data, aliases, epilogue):
                         f'{unit} call missed {target}')
                 if unit in UNITS:
                     calls[name] += 1
-            elif name in data:
-                require(field['object'] == 2 and not field['relative'] and base == data[name],
+            elif target in data:
+                require(field['object'] == 2 and not field['relative'] and base == data[target],
                         f'{unit} missed {name}')
-                reads[name] += 1
+                reads[target] += 1
             elif unit in UNITS and not field['relative'] and field['object'] == 1:
                 require(unit == 'sprview' and field['target'].get('segment') == 1 and
                         base == code[unit] - 0x10000, 'Unexpected sprite switch base')
@@ -191,6 +154,11 @@ def check_edges(code, fields, scopes, data, aliases, epilogue):
         '_patrol_points': 2, '_actor_templates': 2,
         '_load_slot_format': 1, '_load_basename': 1, '_load_mode': 1, '_save_loaded_message': 1,
         '_save_slot_format': 1, '_save_basename': 1, '_save_mode': 1, '_save_saved_message': 1,
+        '_inventory_grid': 4, '_weapon_animation_state': 12, '_selected_weapon': 5, '_weapon_tile': 28,
+        '_displayed_weapon': 10, '_weapon_action': 4, '_button_latch_disabled': 4, '_map_mode': 3,
+        '_close_hit_tile': 2, '_moving_sprite_count': 2, '_pan_sector_count': 2, '_float_sprite_count': 2,
+        '_projectile_count': 2, '_map_x': 2, '_map_scale_or_y': 2, '_map_offset_y': 2,
+        '_held_sprite': 2, '_mouse_motion_disabled': 2, '_cursor_mode': 2, '_trigger_count': 2,
     }, 'Changed references to initialized DATA')
 
 
@@ -212,7 +180,7 @@ def verify(stage, rekit, reference=None, controls=None):
                     support, (27, 74, 449), direct=DIRECT, aliases=aliases)
     scopes = batch_scopes(rekit, stage / 'updates.lib', UNITS, controls, direct=DIRECT)
     require(signature(list(scopes.values())) == CODE_SIGNATURE, 'Changed board update objects')
-    storage = data_scopes(stage, rekit, controls)
+    storage = data_scopes(stage, rekit, controls, DATA, DATA_SIGNATURE)
 
     def compare(info):
         require(info['equal'] and info['control_sha256'] == expected and
@@ -240,7 +208,7 @@ def verify(stage, rekit, reference=None, controls=None):
                 'The input and slot transfers must be consecutive')
         # The sprite list exits enter four bytes into the verified ten-byte restore.
         epilogue = (0x4abbf if demo else restore + 4) - 0x10000
-        check_edges(code, fields, scopes, check_data(stage, rekit, executable, storage, demo), aliases, epilogue)
+        check_edges(code, fields, scopes, check_data(stage, rekit, executable, storage, demo, DATA), aliases, epilogue)
         return code
 
     result = dict(sha256=expected, records=records, code=inspect(image, False))

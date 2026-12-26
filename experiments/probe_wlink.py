@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ROOT / "tools/inputs"
@@ -103,9 +104,14 @@ def run_dos(d, commands):
                       "[cpu]\ncore=dynamic\ncycles=max\n[mixer]\nnosound=true\n[midi]\nmpu401=none\n"
                       f'[autoexec]\nmount c "{d}"\nc:\ncall run.bat\nexit\n', encoding="ascii")
     if os.name == "nt":
-        for process in ("DOSBox.exe", "dosbox-staging.exe"):
-            active = subprocess.check_output(["tasklist", "/FI", "IMAGENAME eq " + process, "/FO", "CSV"])
-            require(b'"' + process.lower().encode() + b'"' not in active.lower(), "DOSBox is active")
+        deadline = time.monotonic() + 120
+        while True:
+            active = subprocess.check_output(["tasklist", "/FI", "IMAGENAME eq DOSBox*", "/FO", "CSV", "/NH"],
+                                             creationflags=subprocess.CREATE_NO_WINDOW, timeout=10)
+            if not any(line.lower().startswith(b'"dosbox') for line in active.splitlines()):
+                break
+            require(time.monotonic() < deadline, "DOSBox is active")
+            time.sleep(0.5)
     subprocess.run([INPUTS / "dosbox/DOSBox.exe", "-conf", config, "-noconsole"], cwd=d,
                    env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"),
                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), check=True, timeout=90)

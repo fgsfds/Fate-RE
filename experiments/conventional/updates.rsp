@@ -7,7 +7,7 @@ file actinit.obj,initseq.obj,crushers.obj,flatsp.obj,crushvw.obj
 file boardent.obj,animstep.obj,anim.obj,gamekeys.obj,loadslot.obj,saveslot.obj
 file prestep.obj,interp.obj,statadj.obj
 file clbox.obj,krand.obj,getangle.obj,ksqrt.obj,krecip.obj,sprlists.obj
-file animdefs.obj,framedat.obj,actstate.obj,svtext.obj,svhost.obj
+file animdefs.obj,framedat.obj,actstate.obj,svtext.obj,sprdefs.obj,svhost.obj
 file uphost.obj,sprret.obj
 alias activatehitag_=dispatch_hit_event_
 alias classify_sector_hit_=is_crush_sector_
@@ -34,7 +34,7 @@ alias _board_player_y=_player_y
 alias _board_player_z=_player_z
 alias _board_state_1cf6c=_turnspritelist
 alias _board_state_7deca=_turnspritecnt
-alias _button_latch_disabled=_held_sprite_type
+alias _held_sprite_type=_button_latch_disabled
 alias _drag_count=_dragsectorcnt
 alias _drag_dx=_dragxdir
 alias _drag_dy=_dragydir
@@ -50,7 +50,7 @@ alias _floor_pan_sectors=_floorpanninglist
 alias _frame_previous_sector=_ocursectnum
 alias _headspritestat=_hit_sprite_list_head
 alias _local_player=_myconnectindex
-alias _map_mode=_holding_sprite
+alias _holding_sprite=_map_mode
 alias _next_player=_connectpoint2
 alias _nextspritestat=_next_sprite_stat
 alias _pan_wall_count=_ypanningwallcnt

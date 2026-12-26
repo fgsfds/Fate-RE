@@ -64,7 +64,7 @@ class CoverageRendering(unittest.TestCase):
              patch.object(restoration_coverage, 'UNATTRIBUTED_BYTES', 400), \
              patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 1000):
             text = restoration_coverage.readme_attribution_text(
-                20000, [('First', 200), ('Second', 800)], 500, 2200)
+                20000, [('First', 200), ('Second', 800)], 500, 2200, (14000, 1300))
         self.assertIn('391,239 instruction bytes', text)
         self.assertIn('19,000 standalone', text)
         self.assertIn('(21,000 bytes)', text)
@@ -72,10 +72,17 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2,000 inline', text)
         self.assertIn('First (200), Second (800)', text)
         self.assertIn('500 bytes of font data outside CODE', text)
+        self.assertIn('14,000 and 1,300 bytes', text)
         self.assertIn('match 2,200 CODE bytes', text)
         self.assertIn('source supplies the other 1,200 bytes', text)
         with self.assertRaisesRegex(ValueError, 'complete library'):
-            restoration_coverage.readme_attribution_text(20000, [('First', 200)], 500, 199)
+            restoration_coverage.readme_attribution_text(20000, [('First', 200)], 500, 199, (0, 0))
+
+    def test_initialized_counts_reject_nonpositive_or_fractional_spans(self):
+        for size in (0, -1, 0.5, True):
+            with self.subTest(size=size), self.assertRaisesRegex(ValueError, 'span size'):
+                restoration_coverage.initialized_bytes(dict(
+                    initialized_data_bytes=size, spans=[dict(object='a.obj', bytes=size)]))
 
     def test_chart_uses_distinct_code_and_site_denominators(self):
         audit = dict(code_bytes=500000, compiler_instructions=375000,

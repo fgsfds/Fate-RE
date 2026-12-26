@@ -14,8 +14,7 @@ SIZE = 384
 # Keep consumer identity independent of PUBDEF order. The existing CODE
 # verifiers establish the target of each named external in the original.
 CONSUMERS = {
-    'event': ('_sprite_event_overflow_text',),
-    'reclook': ('_record_icon_error', '_record_type_error'),
+    'sprmake': ('_sprite_event_overflow_text', '_record_icon_error', '_record_type_error'),
     'panreg': ('_pan_overflow',),
     'startseq': ('_start_sequence_overflow_text',),
     'playproj': ('_player_projectile_overflow',),
@@ -37,7 +36,7 @@ def verify(exe, blob):
     return result
 
 
-def check_consumer(unit, blob):
+def check_consumer(unit, blob, *, consumers=CONSUMERS):
     segments, _, externals, groups, fixups = parsed_leaf_object(blob)
     names = dict(PUBLICS)
     seen = []
@@ -55,7 +54,7 @@ def check_consumer(unit, blob):
                 or segment['data'][fix.offset:fix.offset + 4] != bytes(4)):
             raise ValueError(f'Invalid {unit} diagnostic binding for {name}')
         seen.append(name)
-    if tuple(seen) != CONSUMERS[unit]:
+    if tuple(seen) != consumers[unit]:
         raise ValueError(f'Unexpected diagnostic providers for {unit}')
 
 
