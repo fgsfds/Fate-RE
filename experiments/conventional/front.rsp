@@ -26,3 +26,4 @@ alias clear_screen_=_clearscreen_
 alias set_cursor_enabled_=_displaycursor_
 library graph
 library rtstart.lib
+library rtheap.lib

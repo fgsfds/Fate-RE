@@ -110,6 +110,7 @@ check_heap_resize {exe} {build}/grownear.obj | grownear
 check_heap_allocate {exe} {build}/grownear.obj | grownear
 check_heap_growth {exe} {build}/grownear.obj | grownear
 check_heap_dispatch {exe} {build} | grownear
+check_adjust_break {exe} {build}/sbrk386.obj | sbrk386
 check_set_binary {exe} {build}/rtopen.obj | rtopen
 check_dos_open {exe} {build}/rtopen.obj | rtopen
 check_far_move {exe} {build}/rtfmove.obj | rtfmove

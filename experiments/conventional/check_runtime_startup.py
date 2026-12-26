@@ -19,7 +19,7 @@ TRIALS = {
 }
 # Remove only "library rtstart.lib" from the staged response for this comparison.
 CONTROL105 = {
-    'front': ('09d8774ff170d855dc0c44ef2327cc2d8004a08c1d88a03e01dc6b2f68d11fa1',
+    'front': ('9473771c114bfc633c21e0ca14e9ed6f93c597573b46c50ea7b1f95212675147',
               [6, 7, 8, 9, 10, 11, 12, 13, 14, 16], 789, 376),
     'menus': ('45d12a77c1cd271f67ed67eaaf82f926e5b37c39b1085fd8b8909801e4a8b5a3',
               [5, 6, 7, 8, 9, 11], 268, 266),

@@ -1,104 +1,150 @@
-"""Compare DOS break adjustment with modeled DOS and DPMI services."""
+"""Replay both program-break entries with the original small-model call frame."""
 import argparse
-from hashlib import sha256
 from pathlib import Path
-import struct
+from struct import pack, unpack
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_INTR
 from unicorn import x86_const as r
 
-from compare_exe import TARGET_SHA256
-from verify_c_leaf import parsed_leaf_object
+from check_start_hook import DS
+from heap_fixture import break_images
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
+
+SBRK, BRK = FUNCTION_ADDRESSES['sbrk_'], FUNCTION_ADDRESSES['__brk_']
+ERRNO_PTR = FUNCTION_ADDRESSES['__get_errno_ptr_']
+CURRENT = DS + DATA_OFFSETS['__curbrk']
+TOP = DS + DATA_OFFSETS['__STACKTOP']
+EXTENDER = DS + DATA_OFFSETS['__Extender']
+SUBTYPE = DS + DATA_OFFSETS['__ExtenderSubtype']
+STACK, STOP, GDT = 0x2f0000, 0x130000, 0x2e0000
+ERROR, BLOCK, LIMIT = 0x180000, 0x190000, 0x220000
+SAVED = (r.UC_X86_REG_EBX, r.UC_X86_REG_ECX, r.UC_X86_REG_EDX,
+         r.UC_X86_REG_ESI, r.UC_X86_REG_EDI, r.UC_X86_REG_EBP)
+
+
+def exercise(cpu, entry, extender, subtype, amount, fail, secondary=False):
+    def put(pos, value):
+        cpu.mem_write(pos, pack('<I', value))
+
+    def get(pos):
+        return unpack('<I', cpu.mem_read(pos, 4))[0]
+
+    cpu.mem_write(EXTENDER, bytes([extender]))
+    cpu.mem_write(SUBTYPE, bytes([subtype]))
+    put(TOP, 0x100000)
+    put(CURRENT, 0x200000)
+    put(ERROR, 0)
+    put(BLOCK, 0)
+    put(STACK, STOP)
+    put(STACK + 4, 0x11223344)
+    cpu.reg_write(r.UC_X86_REG_EAX, amount & 0xffffffff)
+    for i, reg in enumerate(SAVED):
+        cpu.reg_write(reg, 0x12345600 + i)
+    cpu.reg_write(r.UC_X86_REG_ESP, STACK)
+    cpu.reg_write(r.UC_X86_REG_EFLAGS, 0x202)
+    events = []
+
+    def service(uc, irq, _):
+        eax = uc.reg_read(r.UC_X86_REG_EAX)
+        ebx = uc.reg_read(r.UC_X86_REG_EBX)
+        carry = bool(fail)
+        if irq == 0x31 and eax & 0xffff == 0x501:
+            events.append(('dpmi', ebx & 0xffff, uc.reg_read(r.UC_X86_REG_ECX) & 0xffff))
+            if not carry:
+                uc.reg_write(r.UC_X86_REG_EBX, BLOCK >> 16)
+                uc.reg_write(r.UC_X86_REG_ECX, BLOCK & 0xffff)
+                uc.reg_write(r.UC_X86_REG_ESI, 0x3344)
+                uc.reg_write(r.UC_X86_REG_EDI, 0x1122)
+        elif irq == 0x21 and eax == 0x80004800:
+            events.append(('allocate', ebx))
+            uc.reg_write(r.UC_X86_REG_EAX, 8 if carry else BLOCK)
+        elif irq == 0x21 and (eax >> 8) & 0xff == 0xed:
+            events.append(('query', ebx))
+            uc.reg_write(r.UC_X86_REG_EAX, int(secondary))
+            uc.reg_write(r.UC_X86_REG_EDI, 24)
+            carry = False
+        elif irq == 0x21 and (eax >> 8) & 0xff == 0x4a:
+            es = uc.reg_read(r.UC_X86_REG_ES)
+            events.append(('resize', es, ebx))
+            carry = fail == es
+            uc.reg_write(r.UC_X86_REG_EAX, 8 if carry else 0)
+        else:
+            raise ValueError(f'Unexpected interrupt {irq:#x} with EAX={eax:#x}')
+        uc.reg_write(r.UC_X86_REG_EFLAGS, (uc.reg_read(r.UC_X86_REG_EFLAGS) & ~1) | int(carry))
+
+    hook = cpu.hook_add(UC_HOOK_INTR, service)
+    try:
+        cpu.emu_start(entry, STOP, count=500)
+    finally:
+        cpu.hook_del(hook)
+    if (cpu.reg_read(r.UC_X86_REG_EIP) != STOP or cpu.reg_read(r.UC_X86_REG_ESP) != STACK + 4
+            or get(STACK + 4) != 0x11223344 or cpu.reg_read(r.UC_X86_REG_ES) != 0
+            or any(cpu.reg_read(reg) != 0x12345600 + i for i, reg in enumerate(SAVED))):
+        raise ValueError('Break handler changed its caller frame')
+    return cpu.reg_read(r.UC_X86_REG_EAX), events, get(CURRENT), get(ERROR), get(BLOCK)
+
+
+def machine(image):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x300000)
+    cpu.mem_write(SBRK, image[SBRK:SBRK + 385])
+    # DS has an inclusive 0x21ffff limit for the actual LSL instruction.
+    # SS and the optional second DOS selector use flat writable descriptors.
+    flat = bytes.fromhex('ff ff 00 00 00 93 cf 00')
+    cpu.mem_write(GDT, bytes(8) + bytes.fromhex('1f 02 00 00 00 93 c0 00') + flat * 2)
+    cpu.reg_write(r.UC_X86_REG_GDTR, (0, GDT, 31, 0))
+    cpu.reg_write(r.UC_X86_REG_SS, 16)
+    cpu.reg_write(r.UC_X86_REG_DS, 8)
+    cpu.mem_write(ERRNO_PTR, b'\xc3')
+
+    def errno_address(uc, pc, size, _):
+        uc.reg_write(r.UC_X86_REG_EAX, ERROR)
+
+    cpu.hook_add(UC_HOOK_CODE, errno_address, begin=ERRNO_PTR, end=ERRNO_PTR)
+    return cpu
 
 
 def check(image, obj):
-    if sha256(image).hexdigest() != TARGET_SHA256:
-        raise ValueError('Unexpected reference executable')
-    segments, _, externals, _, fixups = parsed_leaf_object(obj)
-    original = bytearray(image[0x90569:0x90569 + 191])
-    compiled = bytearray(segments[1]['data'])
-    symbols = {'_dos_extender_type': 0x1449a, '_extender_subtype': 0x1449b,
-               '_memory_limit': 0x1446c, 'get_errno_address_': 0x120000,
-               'resize_data_segment_': 0x120010}
-    for fix in fixups:
-        if fix.segment != 1 or fix.width != 4 or fix.target[0] != 2:
-            raise ValueError('Unexpected object fixup')
-        value = symbols[externals[fix.target[1]]]
-        if fix.relative:
-            value -= 0x110000 + fix.offset + 4
-        struct.pack_into('<I', compiled, fix.offset, value & 0xffffffff)
-    for operand, target in ((0x78, 0x120000), (0x85, 0x120000), (0xb5, 0x120010)):
-        struct.pack_into('<I', original, operand, (target - 0x100000 - operand - 4) & 0xffffffff)
-
-    registers = (r.UC_X86_REG_EAX, r.UC_X86_REG_EBX, r.UC_X86_REG_ECX,
-                 r.UC_X86_REG_EDX, r.UC_X86_REG_ESI, r.UC_X86_REG_EDI, r.UC_X86_REG_EBP)
-
-    def run(code, address, extender, subtype, increment, fail):
-        cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-        cpu.mem_map(0, 0x300000)
-        cpu.mem_write(address, bytes(code))
-        cpu.mem_write(0x120000, b'\xc3')
-        cpu.mem_write(0x120010, b'\xc3')
-        cpu.mem_write(0x1449a, bytes((extender, subtype)))
-        cpu.mem_write(0x1446c, struct.pack('<I', 0x220000))
-        cpu.mem_write(0x2f0000, struct.pack('<I', 0x130000))
-        for reg, value in zip(registers, (increment & 0xffffffff, 0x11223344, 0x55667788,
-                                         0x99aabbcc, 0x12345678, 0x87654321, 0xabcdef01)):
-            cpu.reg_write(reg, value)
-        cpu.reg_write(r.UC_X86_REG_ESP, 0x2f0000)
-        cpu.reg_write(r.UC_X86_REG_EFLAGS, 0x202)
-        events = []
-
-        def instruction(machine, pc, size, _):
-            if pc == 0x120000:
-                events.append(('errno',))
-                machine.reg_write(r.UC_X86_REG_EAX, 0x180000)
-            elif pc == 0x120010:
-                requested = machine.reg_read(r.UC_X86_REG_EAX)
-                events.append(('resize', requested))
-                old = bytes(machine.mem_read(0x1446c, 4))
-                machine.mem_write(0x1446c, struct.pack('<I', requested))
-                machine.reg_write(r.UC_X86_REG_EAX, struct.unpack('<I', old)[0])
-            elif size == 3 and bytes(machine.mem_read(pc, 3)) == b'\x0f\x03\xc0':
-                machine.reg_write(r.UC_X86_REG_EAX, 0x223ffff)
-                machine.reg_write(r.UC_X86_REG_EIP, pc + 3)
-
-        def interrupt(machine, number, _):
-            flags = machine.reg_read(r.UC_X86_REG_EFLAGS)
-            if number == 0x31:
-                events.append(('dpmi', machine.reg_read(r.UC_X86_REG_EBX) & 0xffff,
-                               machine.reg_read(r.UC_X86_REG_ECX) & 0xffff))
-                if not fail:
-                    for reg, value in ((r.UC_X86_REG_EBX, 0x19), (r.UC_X86_REG_ECX, 0),
-                                       (r.UC_X86_REG_ESI, 0x3344), (r.UC_X86_REG_EDI, 0x1122)):
-                        machine.reg_write(reg, value)
-            elif number == 0x21:
-                events.append(('dos', machine.reg_read(r.UC_X86_REG_EBX)))
-                machine.reg_write(r.UC_X86_REG_EAX, 8 if fail else 0x190000)
-            else:
-                raise ValueError(f'Unexpected interrupt {number:#x}')
-            machine.reg_write(r.UC_X86_REG_EFLAGS, (flags & ~1) | int(fail))
-
-        cpu.hook_add(UC_HOOK_CODE, instruction)
-        cpu.hook_add(UC_HOOK_INTR, interrupt)
-        cpu.emu_start(address, 0x130000, count=1000)
-        if cpu.reg_read(r.UC_X86_REG_EIP) != 0x130000:
-            raise ValueError('Break adjustment did not return')
-        return (tuple(cpu.reg_read(reg) for reg in registers), events,
-                bytes(cpu.mem_read(0x1446c, 4)), bytes(cpu.mem_read(0x180000, 4)),
-                bytes(cpu.mem_read(0x190000, 4)))
-
+    original, restored = map(machine, break_images(image, obj))
     cases = 0
+
+    def compare(*case):
+        nonlocal cases
+        expect = exercise(original, *case)
+        actual = exercise(restored, *case)
+        if actual != expect:
+            raise ValueError(f'Break mismatch for {case}: {actual} != {expect}')
+        cases += 1
+        return actual
+
     for extender in range(11):
         for subtype in (0, 1):
             for increment in (-2147483648, -4097, -1, 0, 1, 4095, 4096, 65535,
                               65536, 0x7ffff000, 0x7fffffff):
-                for fail in (False, True):
-                    a = run(original, 0x100000, extender, subtype, increment, fail)
-                    b = run(compiled, 0x110000, extender, subtype, increment, fail)
-                    if a != b:
-                        raise ValueError(f'Mismatch {extender=}, {subtype=}, {increment=}, {fail=}: {a} != {b}')
-                    cases += 1
+                for fail in (0, 8):
+                    result, events, current, error, handle = compare(SBRK, extender, subtype, increment, fail)
+                    if (extender == 1 and not subtype) or extender == 9:
+                        status = 9 if increment <= 0 else (5 if fail else 0)
+                        assert (result, current, error) == (0xffffffff if status else BLOCK, 0x200000, status)
+                        assert handle == (0x33441122 if extender == 1 and not status else 0)
+                    elif increment == 0 and not fail:
+                        base = LIMIT if 2 <= extender <= 8 else 0x200000
+                        assert (result, current, error) == (base, base, 0)
+
+    for fail in (0, 8, 24):
+        result, events, current, error, _ = compare(BRK, 0, 0, 0x200001, fail, True)
+        expected = [('query', 8), ('resize', 24, 0x20001)]
+        if fail != 24:
+            expected.append(('resize', 8, 0x20001))
+        assert events == expected
+        assert (result, current, error) == ((0xffffffff, 0x200000, 5) if fail else (0x200000, 0x200001, 0))
+    for ext, subtype, next_break, units in ((0, 0, 0xffffffff, 0xfffffff),
+                                             (1, 1, 0x200001, 0x20100),
+                                             (2, 0, 0xffffffff, 0xfffff)):
+        result, events, current, error, _ = compare(BRK, ext, subtype, next_break, 0)
+        assert events[-1] == ('resize', 8, units)
+        assert (result, current, error) == (0x200000, next_break, 0)
+    assert compare(BRK, 0, 0, 0xfffff, 0) == (0xffffffff, [], 0x200000, 5, 0)
     return cases
 
 

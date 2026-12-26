@@ -1,5 +1,7 @@
 /* Near heaps use a 44-byte header, a block chain, and a trailing sentinel.
    The high-memory allocator places its DPMI handle before the heap. */
+#include "rtbreak.h"
+
 typedef unsigned char Byte;
 typedef struct Block Block;
 typedef struct Heap Heap;
@@ -19,15 +21,11 @@ typedef struct {
 } Backing;
 
 extern Heap *__MiniHeapRover, *__nheapbeg;
-extern unsigned __heap_enabled, _curbrk, _amblksiz, __minreal;
-extern Byte _Extender, _ExtenderSubtype, _X32VM;
+extern unsigned __heap_enabled, _amblksiz, __minreal;
+extern Byte _X32VM;
 extern void nfree(void *);
 #pragma aux nfree "_nfree_" modify exact [eax];
-extern unsigned __brk(unsigned);
-#pragma aux __brk modify exact [eax];
 
-#define PHARLAP (_Extender >= 2 && _Extender <= 8)
-#define SEPARATE ((_Extender == 1 && _ExtenderSubtype == 0) || _Extender == 9)
 #define PAGE_MASK 4095U
 #define PAGE_DOWN(n) (page_part((n) & ~0xf00U) & ~0xffU)
 #define TAG sizeof(unsigned)
@@ -45,26 +43,14 @@ extern int dos_free(unsigned);
 extern int dos_alloc(unsigned);
 #pragma aux dos_alloc = "mov ah,48h" "int 21h" "rcl eax,1" "ror eax,1" \
     parm caller [ebx] value [eax];
-extern Backing *dpmi_alloc(unsigned short, unsigned short);
-#pragma aux dpmi_alloc = "mov ah,5" "mov al,1" "int 31h" "sbb eax,eax" "inc eax" \
-    "jz short failed" "mov ax,bx" "shl eax,16" "mov ax,cx" \
-    "mov [eax],di" "mov [eax+2],si" "failed:" \
-    parm caller [bx] [cx] value [eax] modify exact [eax ebx ecx edi esi];
 extern Backing *dpmi_resize(Backing *, unsigned short, unsigned short);
 #pragma aux dpmi_resize = "mov di,[eax]" "mov si,[eax+2]" "mov ah,5" "mov al,3" \
     "int 31h" "sbb eax,eax" "inc eax" "jz short failed" "mov ax,bx" "shl eax,16" \
     "mov ax,cx" "mov [eax],di" "mov [eax+2],si" "failed:" \
     parm caller [eax] [bx] [cx] value [eax] modify exact [eax ebx ecx edi esi];
-/* 8c d8 reads DS without the extra operand-size prefix emitted for AX. */
-extern unsigned ds_limit(void);
-#pragma aux ds_limit = "xor eax,eax" "db 8ch,0d8h" "lsl eax,ax" \
-    value [eax] modify exact [eax];
 extern Backing *segment_address(unsigned short);
 #pragma aux segment_address = "mov ah,0" "mov al,6" "int 31h" "mov eax,ecx" \
     "shl eax,16" "mov ax,dx" parm caller [bx] value [eax] modify exact [eax ebx ecx edx];
-extern Heap *builder_alloc(unsigned);
-#pragma aux builder_alloc = "mov eax,80004800h" "int 21h" "sbb ebx,ebx" \
-    "not ebx" "and eax,ebx" parm [ebx] value [eax] modify exact [eax ebx];
 
 /* Empty Watcom auxiliaries express register choices without emitting
    instructions. The DPMI size halves, split position and last tag are
@@ -291,7 +277,7 @@ static int __CreateNewNHeap(unsigned amount)
         if (heap)
             amount = heap->size;
     } else {
-        heap = builder_alloc(amount);
+        heap = (Heap *)builder_alloc(size_in_ebx(amount), 0x80004800U);
         amount -= TAG;
     }
     if (!heap)

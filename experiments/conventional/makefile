@@ -393,6 +393,15 @@ pcm.exe : pcmhost.obj pcm.lib pcm.rsp
 # Consecutive interpolation, presentation, audio, configuration and video.
 frontend : front.exe .SYMBOLIC
 
+grownear.obj : grownear.c rtbreak.h
+    $(CC105) grownear.c $(RTFLAGS) /nm=grownear /ol /fo=$@
+
+sbrk386.obj : sbrk386.c rtbreak.h
+    $(CC105) sbrk386.c $(RTFLAGS) /nm=sbrk386 /ol /fo=$@
+
+rtheap.lib : grownear.obj sbrk386.obj
+    $(AR) $@ /n /b -+sbrk386.obj -+grownear.obj
+
 interp.obj : interp.c
 intdraw.obj : intdraw.c
 sttext.obj : sttext.c
@@ -432,7 +441,7 @@ front.lib : interp.obj intdraw.obj sttext.obj viewbdf.obj presgrp.obj &
     $(AR) front.lib /n /b @front.lst
 
 front.exe : setupdat.obj front.lib animdefs.obj ksqrt.obj getangle.obj mouse.obj &
-           vgapal.obj rtfmove.obj fronthst.obj rtstart.lib front.rsp
+           vgapal.obj rtfmove.obj fronthst.obj rtstart.lib rtheap.lib front.rsp
     $(LD) @front.rsp
 
 # Preserve the cross-function epilogues and switch table alignment.

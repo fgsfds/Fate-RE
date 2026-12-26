@@ -886,6 +886,27 @@ members and changed the following offsets. Regenerating that control
 isolated the effect of the shorter parser. HMI kept the same environment
 code under both linkers. All six images repeated byte for byte.
 
+## Source-built heap
+
+The [front-end heap trial](../experiments/conventional/README.md#source-built-heap)
+replaces two members of the default CLIB3R search with a WLIB archive.
+The complete C objects match Watcom 10.0a CODE and all 65 OMF fields.
+Both calls to `__brk_` resolve to offset 191 in `sbrk386`. WLINK emits
+45 LE sites in the two members. The trial uses no placement lists,
+reference executable or post-link changes during construction.
+
+| Front-end kit | Vendor sizes for grownear and sbrk386 | Effect of linking the source archive |
+| --- | ---: | --- |
+| Watcom 10.0a and WLINK 10.0 | 1,439 and 385 | Identical executable and all 2,189 records |
+| Watcom 10.5 | 1,448 and 403 | 355 sites removed, 355 added and 275 targets changed on pages 9–14 and 16 |
+
+The heap control keeps the same source-built argument parser. A second
+control keeps the source-built heap and removes only the startup archive.
+The parser comparison above still holds. Two clean stages per kit produced
+equal objects and executables. Only the WLIB member times and checksums
+changed in the heap archives. These results identify the matching heap
+members without establishing the compiler used for the game.
+
 ## x87 library and fixup order
 
 The [menu trial](../experiments/conventional/README.md#source-built-x87-emulator)

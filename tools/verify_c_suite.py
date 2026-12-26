@@ -5257,12 +5257,8 @@ GROUPS['blitwrap'] = (38, ('blit_two_bit_', 'blit_two_bit_with_action_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['blitwrap'][1], 'blitwrap'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['blitwrap'] = (('blit_two_bit_', 0), ('blit_two_bit_with_action_', 14))
 
-for _object, _names in (
-    ('heapul', ('heap_segment_limit_reuse_',)),
-    ('stdrows', ('resize_entry_frame_', 'other_font_video_segment_')),
-):
-    GROUPS[_object] = (GROUPS[_object][0], GROUPS[_object][1] + _names)
-    OBJECT_NAMES.update(dict.fromkeys(_names, _object))
+GROUPS['stdrows'] = (GROUPS['stdrows'][0], GROUPS['stdrows'][1] + ('other_font_video_segment_',))
+OBJECT_NAMES['other_font_video_segment_'] = 'stdrows'
 
 GROUPS['bitand'] = (18, ('and_byte_run_loop_c_0', 'and_byte_run_loop_c_1'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['bitand'][1], 'bitand'))
@@ -5309,8 +5305,9 @@ OBJECT_NAMES.update({f'fill_dwords_part_{i}_': 'filldw' for i in range(18)})
 OBJECT_NAMES['fill_bytes_'] = 'fillby'
 OBJECT_NAMES.update({f'fill_bytes_part_{i}_': 'fillby' for i in range(8)})
 
-OBJECT_NAMES['sbrk_'] = 'adjbrk'
-OBJECT_NAMES.update({f'adjust_break_part_{i}_': 'adjbrk' for i in range(9)})
+GROUPS['sbrk386'] = (385, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['sbrk386'] = (('sbrk_', 0), ('__brk_', 191))
+OBJECT_NAMES.update(dict.fromkeys(('sbrk_', 'sbrk_prefix_', 'sbrk_suffix_', '__brk_'), 'sbrk386'))
 
 # The standalone compiler group has the complete 10.0a member layout.
 # The exact profile also checks earlier register transfers independently.
@@ -5322,20 +5319,6 @@ OBJECT_NAMES.update(dict.fromkeys((*GROWNEAR_NATIVE, *dict(_grow.LAYOUT)), 'grow
 OBJECT_NAMES.update({name: OBJECT_NAMES[owner] for name, _, _, owner in _grow.RETAIN})
 
 
-GROUPS['pageprep'] = (52, ('prepare_resize_pages_',))
-OBJECT_NAMES['prepare_resize_pages_'] = 'pageprep'
-COMPILER_GROUP_PUBLIC_LAYOUTS['pageprep'] = (('prepare_resize_pages_', 0),)
-
-GROUPS['reslimit'] = (14, ('publish_resize_limit_',))
-OBJECT_NAMES['publish_resize_limit_'] = 'reslimit'
-COMPILER_GROUP_PUBLIC_LAYOUTS['reslimit'] = (('publish_resize_limit_', 0),)
-
-GROUPS['resfail'] = (17, ('resize_failure_',))
-OBJECT_NAMES['resize_failure_'] = 'resfail'
-COMPILER_GROUP_PUBLIC_LAYOUTS['resfail'] = (('resize_failure_', 0),)
-
-OBJECT_NAMES['sbrk_entry_frame_'] = 'rtflen'
-OBJECT_NAMES.update(dict.fromkeys(('dos_resize_result_0_', 'dos_resize_result_1_'), 'cldesc'))
 GROUPS['stkbound'] = (39, ('stack_check_bounds_', 'stack_check_selector_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['stkbound'][1], 'stkbound'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['stkbound'] = (('check_stack_space_', 0),)

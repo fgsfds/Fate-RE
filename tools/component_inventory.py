@@ -71,8 +71,6 @@ def instructions(row, markers):
             'transmaskvline_': ((157, 163),),
             'transmaskvline2_': ((0x121, 0x127), (0x166, 0x16c)),
             'float_to_double_': ((8, 12), (28, 32), (42, 45), (65, 73)),
-            'publish_resize_limit_': ((0, 3),),
-            'prepare_resize_pages_': ((0, 3), (0x2b, 0x2f)),
             'prepare_planar_capture_': ((0, 8), (15, 16)),
             'planar_finish_part_1_': ((2, 10), (12, 19)),
             'planar_whole_part_0_': ((0, 4),),
@@ -118,11 +116,6 @@ def instructions(row, markers):
             'other_font_entry_frame_': (),
             'graphics_vbe_status_setup_': ((4, 10),),
             'graphics_legacy_mode_compare_': (),
-            'sbrk_entry_frame_': (),
-            'heap_segment_limit_reuse_': ((0, 7),),
-            'dos_resize_result_0_': ((0, 6),),
-            'dos_resize_result_1_': ((0, 6),),
-            'resize_entry_frame_': (),
             'other_font_video_segment_': (),
             'vga_register_span_0_': (),
             'vga_register_span_1_': ((0, 1),),
@@ -198,7 +191,7 @@ def instructions(row, markers):
             'scroll_width_size_': ((14, 17),),
             'scroll_scale_count_': (),
             'configure_other_text_font_bios_setup_': ((13, 19), (30, 40), (46, 52)),
-            'sbrk_dpmi_allocation_slice_': ((2, 13),),
+            'sbrk_dpmi_allocation_slice_': ((6, 13),),
             'allocate_video_dos_copy_far_call_': (),
             'input_selection_forward_upper_clamp_': (),
             'input_selection_strafe_left_guard_': (),
@@ -282,11 +275,14 @@ def instructions(row, markers):
             'graphics_move_rows_span_20_': ((4, 6),),
         }
         spans = inline_by_symbol.get(row['symbol'])
-        if row.get('object') == 'grownear.obj':
-            base = offset - grownear.RAW
-            require(0 <= base < base + size <= grownear.SIZE, 'Misplaced near-heap code')
-            spans = [(a - base, b - base) for a, b in grownear.SERVICES
-                     if a < base + size and b > base]
+        if row.get('object') in ('grownear.obj', 'sbrk386.obj'):
+            if row['object'] == 'grownear.obj':
+                base, extent, ranges = offset - grownear.RAW, grownear.SIZE, grownear.SERVICES
+            else:
+                base = offset - grownear.BREAK_RAW
+                extent, ranges = grownear.BREAK_SIZE, grownear.BREAK_SERVICES
+            require(0 <= base < base + size <= extent, 'Misplaced near-heap code')
+            spans = [(a - base, b - base) for a, b in ranges if a < base + size and b > base]
         if spans is None:
             yield 0, size, 'C object unmeasured'
             return
@@ -439,11 +435,9 @@ def split_regions(parts, claims):
                     offset = lo - boundaries[index - 1]
                     if (offset, row['bytes']) in ((66, 4), (72, 8)):
                         row.update(historical_assembly=True, historical_helper='copy_forward')
-                if (row['region'] == 'CODE' and row['implementation'] == 'inline assembly'
-                        and row.get('object') == 'grownear.obj' and row['alternatives'] == ['crt/3']
-                        and owners[0][2] == 'grownear' and boundaries[index - 1] == grownear.RAW
-                        and found[0] == grownear.RAW + grownear.SIZE):
-                    service = grownear.SERVICES.get((lo - grownear.RAW, hi - grownear.RAW))
+                if row['region'] == 'CODE' and row['implementation'] == 'inline assembly' and len(owners) == 1:
+                    service = grownear.service_owner(row.get('object'), owners[0][0], owners[0][2],
+                                                     boundaries[index - 1], found[0], lo, hi)
                     if service:
                         row.update(historical_assembly=True, historical_helper=service)
             yield row

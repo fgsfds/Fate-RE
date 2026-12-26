@@ -1,6 +1,6 @@
-"""Exact-profile ownership of the source-built small-model grownear member.
+"""Ownership of the source-built small-model heap and break members.
 
-WLINK consumes the entire object. The exact profile keeps the earlier
+WLINK consumes both entire objects. The exact profile keeps the earlier
 compiler-generated register transfers inside four DOS service wrappers.
 No entry below supplies a relocation or an instruction to the compiler.
 """
@@ -36,9 +36,38 @@ SERVICES = {
     (0x2fc, 0x308): 'dos_free',
     (0x30c, 0x30e): 'segment_address',
     (0x310, 0x312): 'segment_address',
-    (0x37f, 0x38c): 'builder_alloc',
+    (0x384, 0x38c): 'builder_alloc',
     (0x453, 0x45a): 'ds_limit',
 }
+
+# The second member shares DPMI allocation, CodeBuilder allocation and
+# the segment-limit read. Its service offsets use the sbrk386 entry.
+BREAK_RAW = 0x90569
+BREAK_SIZE = 385
+BREAK_SERVICES = {
+    (0x04b, 0x052): 'dpmi_alloc',
+    (0x06b, 0x073): 'builder_alloc',
+    (0x0a0, 0x0a7): 'ds_limit',
+    (0x0ec, 0x0ee): 'data_selector',
+    (0x0f1, 0x100): 'query_selector',
+    (0x108, 0x110): 'change_limit',
+    (0x114, 0x116): 'data_selector',
+    (0x11a, 0x122): 'change_limit',
+    (0x163, 0x165): 'data_selector',
+}
+
+
+def service_owner(obj, ordinal, name, start, end, lo, hi):
+    if (ordinal, name, start, end) == ('crt/3', 'grownear', RAW, RAW + SIZE):
+        if obj == 'grownear.obj':
+            return SERVICES.get((lo - start, hi - start))
+    elif (ordinal, name, start, end) == ('crt/308', 'sbrk386', BREAK_RAW, BREAK_RAW + BREAK_SIZE):
+        span = (lo - start, hi - start)
+        owner = 'heapall.obj' if span == (0x04b, 0x052) else 'sbrk386.obj'
+        if obj == owner:
+            return BREAK_SERVICES.get(span)
+    return None
+
 
 # Offsets in the member, lengths and earlier compiler contexts. These
 # are generated instructions on either side of the actual interrupts.

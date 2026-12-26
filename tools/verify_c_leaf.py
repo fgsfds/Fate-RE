@@ -3344,6 +3344,8 @@ HOOK_CALLBACKS = ('__hook387', '__unhook387')
 import heap_growth_unit as _grow
 
 RUNTIME_MEMBERS = (
+    (('sbrk_', '__brk_'),
+     '7447fd99f755c21cab14a7dcf34de51c3b33b1806aa11b62ca373cc137a8a96d'),
     (tuple(name for name, _ in _grow.LAYOUT), _grow.DIGEST),
     (('__Init_Argv_', '_SplitParms_'),
      '2b05297408872508b2d285aa6ede9ff7a34ab10fd03e0ca767f156dbdf5903b9'),
@@ -20047,7 +20049,6 @@ LEAF_CODE_SLICES.update({'listener_rank_player_count_exit': ('render_listener_fi
 LEAF_CONTEXT_SHA256['select_heap_free_cursor_'] = '40097ef3cab7a3d33f982c2790690c1629a7e42c44e9a4ce470f08c279ba1156'
 LEAF_CONTEXT_RECORD_SHA256.update({
     'select_heap_free_cursor_': '437a2980b34fdc26dc8b8676c1cae1482fbe1cfb76384b5fc9864ae59f57817e',
-    'sbrk_': 'bdddeec03d1ce14ed3a972828a504ab2db0b582a0e173f55764ce26d4d8b521c',
     'close_descriptor_': '6e4a24ccd18b1f675f53a9c2a0084cc083f2fc0517848bbcc1cdadcfdbccbc44',
     'prepare_pattern_tail_': '0b86a058e619e19d29e810428817e3f74ad89e207ae5fa94392b236198c4a0d9',
     'draw_pattern_whole_': 'cb4289c3a1f5dfe305af7e963c8b3eaa4c869d2b67d14f64d4ada4c5b001fb69',
@@ -21363,7 +21364,6 @@ LEAF_CODE_SLICES['text_pair_fits_'] = ('text_pair_fits_', 0, 17, 26)
 LEAF_CONTEXT_FIXUPS['text_pair_fits_'] = {
     3: ('_text_window_right', False), 10: ('_text_cursor_column', False)}
 
-FUNCTION_ADDRESSES['resize_data_segment_'] = 0x6b028
 
 LEAVES['strcat_prologue_'] = (0x85823, 7)
 LEAF_CODE_SLICES['strcat_prologue_'] = ('runtime_strcat_segmented_', 0, 7, 51)
@@ -22149,16 +22149,8 @@ LEAF_CONTEXT_SHA256.update({
     'close_descriptor_': 'b20c59184cbb80416164b953ad2e5757c275e96329759beae79f84a79441c826',
     'free_space_at_break_': '6ce2d8ec63cd61a61adb23cd24f64c348559bb691ca3e7b09865013ce153045d',
 })
-for _name, _raw, _public, _start, _end, _size in (
-    ('sbrk_entry_frame_', 0x90569, 'filelength_', 0, 7, 61),
-    ('heap_segment_limit_reuse_', 0x90609, 'free_space_at_break_', 47, 55, 78),
-    ('dos_resize_result_0_', 0x90673, 'close_descriptor_', 8, 16, 50),
-    ('dos_resize_result_1_', 0x90685, 'close_descriptor_', 8, 16, 50),
-    ('resize_entry_frame_', 0x90628, 'configure_other_text_font_', 0, 6, 234),
-    ('other_font_video_segment_', 0x968f1, 'configure_other_text_font_', 67, 74, 234),
-):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
+LEAVES['other_font_video_segment_'] = (0x968f1, 7)
+LEAF_CODE_SLICES['other_font_video_segment_'] = ('configure_other_text_font_', 67, 74, 234)
 
 # VGA register probe. Port operations are inline, with C control flow.
 LEAF_CONTEXT_SHA256['probe_vga_registers_'] = '80a4d0cd001ef0c81ab567ab4154474c8e4e4f6814046d05178fbf118508bd6c'
@@ -22361,50 +22353,21 @@ FUNCTION_ADDRESSES.update({
     '__init_8087_': 0x64600,
 })
 
-# DOS break adjustment. The interrupt primitive is counted as inline assembly.
-LEAF_CONTEXT_SHA256['sbrk_'] = '0034306e22e48dabd72b408fadeb2796c87b8fea21fed29f3b942c1ac96df7cd'
-LEAF_CONTEXT_FIXUPS['sbrk_'] = {
-    0x9: ('_dos_extender_type', False), 0x12: ('_extender_subtype', False),
-    0x1b: ('_dos_extender_type', False), 0x2d: ('get_errno_address_', True),
-    0x4e: ('_dos_extender_type', False), 0x91: ('get_errno_address_', True),
-    0x9f: ('_dos_extender_type', False), 0xb6: ('_memory_limit', False),
-    0xbb: ('_memory_limit', False), 0xc2: ('resize_data_segment_', True),
-}
+# The original DPMI transfer already comes from C in the exact build.
+# The complete sbrk386 object owns both entries in the conventional link.
 FUNCTION_ADDRESSES['sbrk_'] = 0x6af69
-LEAF_SECTION_BRANCHES['sbrk_'] = (204, 191, {
-    0xe: (b'\x75', 0x19, 0x19), 0x17: (b'\x74', 0x28, 0x28),
-    0x22: (b'\x0f\x85', 0x9d, 0x96), 0x55: (b'\x75', 0x7b, 0x64),
-    0x79: (b'\xeb', 0x8c, 0x73), 0x8e: (b'\x75', 0xc6, 0xb9),
-    0x9b: (b'\xeb', 0x37, 0x8f), 0xa6: (b'\x72', 0xba, 0xad),
-    0xab: (b'\x77', 0xba, 0xad),
+FUNCTION_ADDRESSES['__brk_'] = 0x6b028
+FUNCTION_ADDRESSES['__get_errno_ptr_'] = FUNCTION_ADDRESSES['get_errno_address_']
+DATA_OFFSETS['__STACKTOP'] = 0x14480
+LEAVES.update({
+    'sbrk_prefix_': (0x90569, 69),
+    'sbrk_suffix_': (0x905cb, 93),
+    '__brk_': (0x90628, 194),
 })
-for _i, (_at, _start, _end) in enumerate((
-        (0x7, 0x7, 0x2a), (0x2c, 0x41, 0x47), (0x3e, 0x55, 0x5c),
-        (0x62, 0x79, 0x7b), (0x66, 0x7f, 0x8e), (0x75, 0x8e, 0x9d),
-        (0x84, 0x2c, 0x3c), (0x96, 0xa3, 0xad), (0xa8, 0xb5, 0xcc))):
-    _symbol = f'adjust_break_part_{_i}_'
-    LEAVES[_symbol] = (0x90569 + _at, _end - _start)
-    LEAF_CODE_SLICES[_symbol] = ('sbrk_', _start, _end, 204)
-
-# Page rounding and extender selection share the original resize frame.
-LEAVES['prepare_resize_pages_'] = (0x906a1, 0x2f)
-LEAF_CODE_SLICES['prepare_resize_pages_'] = ('prepare_resize_pages_', 0, 0x2f, 52)
-LEAF_CONTEXT_SHA256['prepare_resize_pages_'] = '79577dc92b6de8425b09fbd763db091f9091f9d8ff6c088bdf71a978608cd305'
-LEAF_CONTEXT_FIXUPS['prepare_resize_pages_'] = {
-    0x17: ('_dos_extender_type', False), 0x22: ('_extender_subtype', False),
-    0x30: ('resume_resize_', True),
-}
-FUNCTION_ADDRESSES['resume_resize_'] = 0x6b083
-
-LEAVES['publish_resize_limit_'] = (0x906d2, 14)
-LEAF_CONTEXT_FIXUPS['publish_resize_limit_'] = {
-    4: ('_memory_limit', False), 10: ('_memory_limit', False),
-}
-
-LEAVES['resize_failure_'] = (0x9068f, 16)
-LEAF_CODE_SLICES['resize_failure_'] = ('resize_failure_', 0, 16, 17)
-LEAF_CONTEXT_SHA256['resize_failure_'] = 'da4f2cff1385268cd0beca05c6e417e07c17db29c9768a42db2b95911af56283'
-LEAF_CONTEXT_FIXUPS['resize_failure_'] = {1: ('get_errno_address_', True)}
+LEAF_CODE_SLICES.update({
+    'sbrk_prefix_': ('sbrk_', 0, 69, 191),
+    'sbrk_suffix_': ('sbrk_', 98, 191, 191),
+})
 
 # Stack bounds and selector comparisons in the shared stack-check frame.
 DATA_OFFSETS['_initial_stack_selector'] = 0x16c50
@@ -23395,7 +23358,6 @@ for _name, _split in _video.CONTROLS.items():
 # service wrappers still provide a few compiler-generated transfers.
 GROWNEAR_NATIVE = _grow.install(LEAVES, CONTROL_LEAVES, LEAF_CODE_SLICES)
 FUNCTION_ADDRESSES.update({name: _grow.ENTRY + offset for name, offset in _grow.LAYOUT})
-FUNCTION_ADDRESSES['__brk_'] = FUNCTION_ADDRESSES['resize_data_segment_']
 DATA_OFFSETS.update({
     '___MiniHeapRover': DATA_OFFSETS['_near_heap_rover'],
     '___nheapbeg': DATA_OFFSETS['_near_heap_head'],

@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PureWindowsPath
 import re
 
+import check_runtime_heap
 import check_runtime_startup
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
 from check_storage import data_scopes, local_fields
@@ -38,9 +39,9 @@ DIRECT = {
 }
 CRT = tuple("""vsprintf argcv386 outp nmalloc set386 open lseek read nfree close sprintf labs strcpy
 write atoi itoa strlen memmove stricmp toupper __stos flushall getch exit strupr strstr strtok
-segread intx386 int386 cstrt386 prtf memalloc grownear nmemneed heapmod isatt seterrno
+segread intx386 int386 cstrt386 prtf memalloc nmemneed heapmod isatt seterrno
 dosret umaskval iomode iob _clse stack386 stk386 istable stinit flush crwd386 bits intxa386
-cmain386 inirt386 seg386 noefgfmt ltoa ___argc minreal heapen sbrk386 amblksiz errno xmsg
+cmain386 inirt386 seg386 noefgfmt ltoa ___argc minreal heapen amblksiz errno xmsg
 initfile ioexit qwrit cinit enterdb allocfp fclose gtpid ftell remove tell unlnk""".split())
 GRAPH = tuple("""outtextr textposr setvideor bkcolorr textcolr textwindr clearscrr dispcursr globalr scrollwr
 putcharr getconfr cursorr devutilsr grcgar grhgcr gregar grvgar grsvgar setrowsr sysmtyper
@@ -51,7 +52,7 @@ fdfs386 grmath fsi386 ifs386 fsfd386 dummyr""".split())
 IMAGES = {
     LEGACY: (10832, 2189, '6aa8eb0386f0e422847f5be7cb36fdc1636d5da8c8fa194fa8a33a298361aa83',
              '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e', 0x720),
-    CLIB105: (11392, 2212, 'd58c40ba34ea3135f0c1b8bf36f22ed6530f585ade8e8e087a23019e3c7e1995',
+    CLIB105: (11392, 2212, '12d0c06606cbfc18d2909899122ba57e637f4071078a3cd24ed46ea2dd4cec46',
               '95a4c2dd3b078e65f3793e0451b654abadf63ce0d73a5a5c53b9a9f78f087c04', 0x730),
 }
 SIGNATURE = '88ccf806718d3a60622258b6c5cd4a8a6c5a630e280e025ae95131619d773b40'
@@ -132,7 +133,7 @@ def internal_fields(info, demo, data_base):
                                         data=(2, data, 161), pool=(2, pool, 1440)))
 
 
-def verify(stage, rekit, reference, controls=None, *, crt=None, startup_control=None):
+def verify(stage, rekit, reference, controls=None, *, crt=None, startup_control=None, heap_control=None):
     require(sha256(reference.read_bytes()).hexdigest() == DEMO, 'Unknown demo')
     image = stage / 'front.exe'
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
@@ -179,10 +180,13 @@ def verify(stage, rekit, reference, controls=None, *, crt=None, startup_control=
             sum(v[0] == 'code' for v in fields.values()) == 159, 'Changed internal calls or data targets')
     startup = check_runtime_startup.verify(stage, rekit, reference, controls, 'front', key, digest,
                                            crt=crt, control=startup_control)
+    heap = check_runtime_heap.verify(stage, rekit, reference, controls, key, digest,
+                                     crt=crt, control=heap_control)
     return dict(sha256=digest, records=records, unique_sites=records - 2, signature=signature,
                 code=sum(x[0] for x in UNITS.values()), publics=sum(x[1] for x in UNITS.values()),
                 absolute=sum(x[2] for x in UNITS.values()), relative=sum(x[3] for x in UNITS.values()),
-                runtime_members=len(CRT), startup=startup, graphics_members=len(GRAPH), internal=len(fields),
+                runtime_members=len(CRT), startup=startup, heap=heap,
+                graphics_members=len(GRAPH), internal=len(fields),
                 linked=linked, demo=original)
 
 
@@ -191,19 +195,22 @@ if __name__ == '__main__':
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, required=True)
-    parser.add_argument('--controls', type=Path, help='Exact build directory with the 21 loose objects')
+    parser.add_argument('--controls', type=Path, help='Exact build directory with the game and runtime objects')
     parser.add_argument('--repeat', type=Path, help='A second clean stage made with the same compiler')
-    parser.add_argument('--compare-crt', type=Path, help='Historical 10.0a CLIB3R control for rtstart.lib')
+    parser.add_argument('--compare-crt', type=Path, help='Historical 10.0a CLIB3R control for rtstart.lib and rtheap.lib')
     parser.add_argument('--compare-startup', type=Path, help='Control EXE linked without rtstart.lib')
+    parser.add_argument('--compare-heap', type=Path, help='Control EXE linked without rtheap.lib')
     args = parser.parse_args()
     results = verify(args.stage, args.rekit, args.reference, args.controls,
-                     crt=args.compare_crt, startup_control=args.compare_startup)
+                     crt=args.compare_crt, startup_control=args.compare_startup, heap_control=args.compare_heap)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
-        for unit in (*UNITS, *DIRECT, *DATA, 'fronthst'):
+        runtime = check_runtime_startup.MEMBERS + check_runtime_heap.MEMBERS
+        for unit in (*UNITS, *DIRECT, *DATA, 'fronthst', *(name for name, _ in runtime)):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed front-end build')
         results['repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'front.lib')
         results['startup_repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'rtstart.lib')
+        results['heap_repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'rtheap.lib')
     print(json.dumps(results, indent=2))

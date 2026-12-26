@@ -1048,10 +1048,7 @@ runtime/fill_bytes fillby /4r /s /or /bt=dos
 runtime/initialize_arguments initargv /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /ola /nm=initargv
 runtime/x87_status_top_merge x87top /4r /s /or /bt=dos
 runtime/dpmi_region_words dpmiword /4r /s /or /bt=dos
-runtime/adjust_break adjbrk /4r /s /or /bt=dos
-runtime/resize_page_preparation pageprep
-runtime/resize_limit_publication reslimit
-runtime/resize_failure resfail
+runtime/adjust_break sbrk386 /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=sbrk386 /ol
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
 runtime/fpu_constant_tables fpuctbl

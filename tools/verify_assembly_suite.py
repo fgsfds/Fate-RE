@@ -282,11 +282,6 @@ ROUTINES = [
     ('get_driver_alias', 'runtime/dpmi_driver_memory.asm', 'dpmi_driver_memory.bin', 0x664ed, 93, {}),
     ('lock_memory_region', 'runtime/dpmi_region.asm', 'dpmi_region.bin', 0x66391, 61, {}),
     ('unlock_memory_region', 'runtime/dpmi_region.asm', 'dpmi_region.bin', 0x663ce, 61, {}),
-    ('resize_data_segment', 'runtime/dos_break.asm', 'dos_break.bin', 0x6b028, 194, {0xa: 0x94480, 0x12: 0x9449a, 0x90: 0x9449a, 0x9b: 0x9449b, 0xae: 0x9446c, 0xb4: 0x9446c}),
-    ('sbrk_prefix', 'runtime/dos_break.asm', 'dos_break.bin', 0x6af69, 69,
-     {0x9: 0x9449a, 0x12: 0x9449b, 0x1b: 0x9449a, 0x33: 0x9449a}),
-    ('sbrk_suffix', 'runtime/dos_break.asm', 'dos_break.bin', 0x6afcb, 93,
-     {0x47: 0x9446c, 0x4c: 0x9446c}),
     ('reduced_arctangent', 'runtime/fpu_reduced_atan.asm', 'fpu_reduced_atan.bin', 0x6a0a6, 355, {0x10a: 0x69f96}),
     ('evaluate_polynomial', 'runtime/fpu_polynomial.asm', 'fpu_polynomial.bin', 0x6abd0, 82, {}),
     ('evaluate_odd_polynomial', 'runtime/fpu_polynomial.asm', 'fpu_polynomial.bin', 0x6ac22, 72, {}),
@@ -1003,9 +998,6 @@ GROUP_SLICES = {
     'get_driver_alias': (226, 319),
     'lock_memory_region': (0, 122),
     'unlock_memory_region': (61, 122),
-    'resize_data_segment': (191, 385),
-    'sbrk_prefix': (0, 385),
-    'sbrk_suffix': (98, 385),
     'evaluate_polynomial': (0, 154),
     'evaluate_odd_polynomial': (82, 154),
     'pack_integer_with_sign_flag': (0, 85),
@@ -1263,9 +1255,6 @@ DATA_POINTER_SITES = {
     'stop_real_mode_audio_service': (13, 58),
     'copy_driver_record': (16, 25, 59),
     'allocate_driver_memory': (25, 125, 143),
-    'resize_data_segment': (10, 18, 144, 155, 174, 180),
-    'sbrk_prefix': (9, 18, 27, 51),
-    'sbrk_suffix': (71, 76),
     'signal_x87_exception': (0x29,),
     'emulate_x87_instruction': (0x68, 0xf3),
     'runtime_init': (0x1f,),
@@ -2068,11 +2057,6 @@ for _source, _lo in (
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _lo + 6 - _row[3]),), 'controller_port')
 
 for _source, _lo, _hi, _label in (
-    ('runtime/dos_break.asm', 0x6af69, 0x6af70, 'sbrk_frame'),
-    ('runtime/dos_break.asm', 0x6b009, 0x6b011, 'heap_limit'),
-    ('runtime/dos_break.asm', 0x6b028, 0x6b02e, 'resize_frame'),
-    ('runtime/dos_break.asm', 0x6b073, 0x6b07b, 'resize_result_0'),
-    ('runtime/dos_break.asm', 0x6b085, 0x6b08d, 'resize_result_1'),
     ('runtime/graphics_text_rows.asm', 0x712f1, 0x712f8, 'font_segment'),
 ):
     _row = next(row for row in ROUTINES if row[1] == _source
@@ -2112,37 +2096,6 @@ _split_assembly_c_slices('fill_dword_pattern',
 
 _split_assembly_c_slices('fill_byte_pattern',
     ((6, 8), (10, 12), (12, 13), (20, 23), (23, 28), (34, 36), (45, 48), (48, 49)), 'bytes')
-
-for _at, _end, _targets in (
-        (0x7, 0x2a, {0x9: 0x9449a, 0x12: 0x9449b, 0x1b: 0x9449a}),
-        (0x2c, 0x32, {}), (0x3e, 0x45, {}), (0x62, 0x64, {}),
-        (0x66, 0x75, {}), (0x75, 0x84, {}), (0x84, 0x94, {}),
-        (0x96, 0xa0, {}), (0xa8, 0xbf, {0xa9: 0x9446c, 0xae: 0x9446c})):
-    _lo, _hi = 0x6af69 + _at, 0x6af69 + _end
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
-                and row[3] <= _lo and _hi <= row[3] + row[4])
-    _relocs = {_lo - _row[3] + site - _at: target for site, target in _targets.items()}
-    _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),),
-                             'adjust_break', _relocs)
-
-
-# The shared-frame page preparation is supplied by C through the selector load.
-_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
-            and row[3] <= 0x6b0a1 and 0x6b0d0 <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], ((0x6b0a1 - _row[3], 0x6b0d0 - _row[3]),),
-                         'resize_pages', {0x6b0b8 - _row[3]: 0x9449a,
-                                          0x6b0c3 - _row[3]: 0x9449b})
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
-            and row[3] <= 0x6b0d2 and 0x6b0e0 <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], ((0x6b0d2 - _row[3], 0x6b0e0 - _row[3]),),
-                         'resize_publish', {0x6b0d6 - _row[3]: 0x9446c,
-                                             0x6b0dc - _row[3]: 0x9446c})
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
-            and row[3] <= 0x6b08f and 0x6b09f <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], ((0x6b08f - _row[3], 0x6b09f - _row[3]),),
-                         'resize_error')
 
 _row = next(row for row in ROUTINES if row[0] == 'check_stack_space')
 _split_assembly_c_slices(_row[0], ((6, 14), (0x14, 0x1b)), 'stack_bounds',

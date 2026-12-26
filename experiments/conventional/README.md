@@ -1287,6 +1287,30 @@ The [comparison results](../../docs/HISTORICAL-LINKING.md#source-built-dos-start
 distinguish the two runtime versions. These 766 bytes count once across
 the three trials. The trial executables are for linking and inspection only.
 
+## Source-built heap
+
+The `frontend` target compiles the [heap growth](../../src/runtime/near_heap_growth.c)
+and [program break](../../src/runtime/adjust_break.c) members with WCC386
+10.5, the same small-model flags as the startup members and `/ol`.
+They share [rtbreak.h](../../src/runtime/rtbreak.h). WLIB builds
+`rtheap.lib` from both whole objects. WLINK selects them ahead of CLIB3R.
+
+| WLIB order | 10.0a CLIB3R member | Demo CODE address | Bytes | LE sites | Relative calls |
+| --- | ---: | --- | ---: | ---: | ---: |
+| `grownear` | 3 | `0x65151` | 1,439 | 33 | 16 |
+| `sbrk386` | 308 | `0x6af69` | 385 | 12 | 4 |
+| **Total** | | | **1,824** | **45** | **20** |
+
+Use the [front-end commands](#linked-presentation-sound-and-settings) below.
+The [heap verifier](check_runtime_heap.py) checks every field, six public
+names, 15 providers, nine private calls and the shared break entry.
+Only the high word of `___minreal` has a nonzero addend.
+Use `--compare-crt PATH/CLIB3R.LIB` for the 10.0a member comparison.
+For `--compare-heap PATH/CONTROL.EXE`, remove only `library rtheap.lib`
+in a separate stage and keep the source-built startup library.
+The [link comparison](../../docs/HISTORICAL-LINKING.md#source-built-heap)
+records the results for each kit.
+
 ## Linked presentation, sound and settings
 
 The `frontend` target builds 15 complete CODE objects for [front.lib](front.lst).
@@ -1303,8 +1327,8 @@ Use matching-decomp 2.5.223 or newer. Repeat both stages for the older
 compiler, linker and CRT with `-Watcom100a work/historical-kit`. Include
 the kit's `LIB386/DOS/GRAPH.LIB` alongside `CLIB3R.LIB`. The
 [staging script](build.ps1) checks the graphics library hash for each kit.
-Only the verifier reads the demo, the 22 front-end objects and the three
-[startup objects](#source-built-dos-startup) from the exact build.
+Only the verifier reads the demo and the exact build's 22 front-end,
+three [startup](#source-built-dos-startup) and two [heap](#source-built-heap) objects.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
@@ -1320,8 +1344,8 @@ images. These comprise 116 calls, 44 CODE pointers, 120 table references
 and 80 string references. The timer, audio and game error names resolve to
 one function. Four animation names share storage with their respective
 providers. The 315 external names have 309 distinct providers in both
-layouts. Each map selects 75 CLIB3R members, 59 GRAPH members and
-`initargv` from the startup archive.
+layouts. Each map selects 73 CLIB3R members, 59 GRAPH members,
+`initargv` from the startup archive and both heap members.
 
 WLINK places the 1,440 bytes of setup and CD strings together at DATA
 offset 4 (demo `0x61c`). The 148 bytes of video defaults and tables precede
@@ -1331,7 +1355,7 @@ between those two ranges. WLINK generates all 13 table pointers.
 
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 2,212 | 2,210 | `d58c40ba34ea3135f0c1b8bf36f22ed6530f585ade8e8e087a23019e3c7e1995` |
+| 10.5 | 2,212 | 2,210 | `12d0c06606cbfc18d2909899122ba57e637f4071078a3cd24ed46ea2dd4cec46` |
 | 10.0a and 10.0 | 2,189 | 2,187 | `6aa8eb0386f0e422847f5be7cb36fdc1636d5da8c8fa194fa8a33a298361aa83` |
 
 Two fields cross page boundaries in each 17-page image. Each pair of

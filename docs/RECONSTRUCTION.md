@@ -40,14 +40,14 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- **Restored C** accounts for 375,236 instruction bytes (90.497% of CODE).
+- **Restored C** accounts for 375,344 instruction bytes (90.523% of CODE).
   It excludes precompiled libraries, assembly, tables and alignment.
-- The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,144 routines
-  and tables totaling 395,115 bytes (95.29% of CODE).
-  These mixed C/inline-assembly objects include 14,548 inline bytes
+- The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,130 routines
+  and tables totaling 395,228 bytes (95.32% of CODE).
+  These mixed C/inline-assembly objects include 14,553 inline bytes
   and 5,331 bytes of compiler tables and alignment.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) lists the assembled source.
-  The default build uses 19,524 bytes (4.709% of CODE)
+  The default build uses 19,411 bytes (4.681% of CODE)
   from standalone assembly, including its tables and alignment.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   0 bytes (0.000% of CODE) in the default build.
@@ -168,9 +168,9 @@ The [exact placement](../tools/heap_growth_unit.py) retains 61 bytes
 of earlier compiler-generated register transfers in seven ranges inside
 four service wrappers. The new object supplies the other 1,378 bytes.
 The audit checks complete functions, relocation targets and instruction
-boundaries on both sides of each cut. This leaves 1,352 compiler bytes
-and 87 inline service bytes, with no overlap. A conventional link can
-use the entire object without any of those cuts.
+boundaries on both sides of each cut. This leaves 1,357 compiler bytes
+and 82 inline service bytes, with no overlap. The [WMAKE front end](../experiments/conventional/README.md#source-built-heap)
+links the entire object.
 
 The historical member establishes the bytes. Later Open Watcom
 [grownear.c](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/clib/heap/c/grownear.c)
@@ -178,6 +178,25 @@ and [tinyio.h](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d8
 corroborate the segment-limit and DOS, DPMI and CodeBuilder service sequences.
 The recovered control flow follows the demo. In particular, the resize
 path marks the largest free block as unknown before freeing a split tail.
+
+The [break handler](../src/runtime/adjust_break.c) and [shared services](../src/runtime/rtbreak.h)
+adapt [Deer-RE's program break](https://github.com/fgsfds/Deer-RE/tree/e82f4c099c3fed977e5de50074e8a3bf67bd05fd/src/runtime).
+That code originated in Fate's earlier `adjust_break.c`. Fate needs byte
+comparisons on the extender type and subtype, the unprefixed DS read
+and the shared return sequence. Keep the full query status in EDI until
+the sign test. Only DI passes to ES for the optional parent resize.
+
+WCC386 produces `sbrk_` and `__brk_` together in 385 bytes, matching
+DOS CLIB3R member 308 with 12 data references and four calls. The
+[491-case replay](../tools/check_adjust_break.py) exercises both complete
+entries. It checks the stack floor, page and paragraph rounding, DPMI
+handle, parent and DS failures, errno, preserved registers and stack.
+The exact build reuses the earlier 29-byte DPMI sequence, including
+22 compiler bytes. It places the other 356 bytes from `sbrk386.obj`.
+The resulting 326 compiler bytes and 59 inline bytes include each
+instruction once. Open Watcom's [sbrk386.c](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/clib/heap/c/sbrk386.c)
+corroborates the DS read, selector query and resize helpers. Both
+members now pass the CodeBuilder service number in C.
 
 ## When to keep assembly
 

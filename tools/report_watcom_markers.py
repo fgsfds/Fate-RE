@@ -111,7 +111,7 @@ PARTIAL_INLINE_CONTEXTS = frozenset({'nextpage_', 'hitscan_', 'map_view_', 'doro
 # These runtime objects reuse only part of an inline helper. Require exact
 # code and relocation records for the enclosing public and recheck each
 # placement before intersecting instruction-aligned invocation ranges.
-RUNTIME_PARTIALS = frozenset({'select_heap_free_cursor_', 'sbrk_', 'close_descriptor_',
+RUNTIME_PARTIALS = frozenset({'select_heap_free_cursor_', 'close_descriptor_',
                               'draw_pattern_whole_', 'prepare_pattern_tail_'})
 # The complete small-model object is guarded by a digest covering
 # the OMF records and is independently bound at the nine original entries.

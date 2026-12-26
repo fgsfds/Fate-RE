@@ -64,6 +64,7 @@ runtime/mixstate.h
 runtime/rtstream.h
 runtime/dosmode.h
 runtime/heapreg.h
+runtime/rtbreak.h
 runtime/doskey.h
 runtime/timdata.h
 network/netregs.h
