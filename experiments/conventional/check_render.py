@@ -60,10 +60,9 @@ PARTS = {
     'wat100a/spr100': (0x4d6ca, 11175, 582, ('drawsprite_',)),
     'ceilspr': (0x50271, 1157, 52, ('ceilspritescan_', 'ceilspritehline_')),
     'sprpos': (0x506f6, 98, 5, ('setsprite_',)),
-    'initspr': (0x507e3, 213, 14, ('initspritelists_',)),
-    'insert': (0x508b8, 337, 22, ('insertsprite_', 'insertspritesect_', 'insertspritestat_')),
-    'sprlists': (0x50a09, 442, 34, ('deletesprite_', 'deletespritesect_', 'deletespritestat_')),
-    'sprchang': (0x50bc3, 160, 2, ('changespritesect_', 'changespritestat_')),
+    'sprlists': (0x507e3, 1152, 72, ('initspritelists_', 'insertsprite_', 'insertspritesect_',
+                                     'insertspritestat_', 'deletesprite_', 'deletespritesect_',
+                                     'deletespritestat_', 'changespritesect_', 'changespritestat_')),
     'pushmove': (0x53edd, 999, 20, ('pushmove_',)),
     'rotpoint': (0x5437c, 146, 2, ('rotatepoint_',)),
     'wat100a/ega100': (0x55e2c, 690, 3, ('draw_ega_text_',)),
@@ -213,32 +212,9 @@ def page_control(code, scope, base):
     return bytes(page), dict(scope, fields=fields), 24
 
 
-def deletion_control(code, scope):
-    # Only the deletions come from sprlists. Each exits twice through
-    # the last six bytes of the private insertion helper in that control.
-    split, restore = 332, 171
-    publics = scope['layout']['publics']
-    require(len(code) == 774 and [p['offset'] for p in publics] == [0, 21, 177, 332, 352, 563]
-            and [p['name'] for p in publics[:3]] == list(PARTS['insert'][3])
-            and code[restore:restore+6] == bytes.fromhex('5f5e5a595bc3'), 'Sprite list split')
-    jumps = {}
-    for pos in (383, 558, 594, 769):
-        require(code[pos] == 0xe9 and pos + 5 + unpack_from('<i', code, pos+1)[0] == restore,
-                'Deletion control misses the insertion restore')
-        jumps[pos+1-split] = ('transmaskvline_', 407, code[restore:restore+6])
-    tail = [dict(p, offset=p['offset']-split) for p in publics[3:]]
-    fields = [dict(f, site=f['site']-split) for f in scope['fields'] if f['site'] >= split]
-    require(len(fields) == 36 and all(f['site'] + f['width'] <= split
-                                     for f in scope['fields'] if f['site'] < split), 'Deletion fixups')
-    layout = dict(scope['layout'], publics=tail, size=len(code)-split)
-    return code[split:], dict(scope, layout=layout, fields=fields, local_returns=jumps), 0
-
-
 def renderer_control(unit, controls, base):
     """Place the independent controls in compiler order for post-link checks only."""
     code, scope = controls[unit]
-    if unit == 'sprlists':
-        return deletion_control(code, scope)
     if unit == 'vidshut':
         grouped, extra = controls['pgreturn']
         require(len(code) == 236 and grouped[1542:1774] == code[:-4]

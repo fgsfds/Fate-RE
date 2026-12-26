@@ -56,7 +56,7 @@ $external = @{
 $legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
-        !($Target -in 'slopes', 'geometry', 'collide', 'render' -and $path -eq 'binw/wasm.exe')) { continue }
+        !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -431,6 +431,23 @@ if ($Target -in 'defaults', 'updates') {
             'src/engine/bgeom.h' = 'bgeom.h'
             'src/fate/animation_defaults.c' = 'animdefs.c'
             'src/fate/level_animation_data.c' = 'framedat.c'
+            'src/fate/initialize_board_entry.c' = 'boardent.c'
+            'src/fate/save_game.c' = 'svgame.c'
+            'src/fate/save_game_strings.c' = 'svtext.c'
+            'src/fate/svtext.h' = 'svtext.h'
+            'src/fate/svfields.h' = 'svfields.h'
+            'src/fate/actor_initial_state.c' = 'actstate.c'
+            'src/fate/actstate.h' = 'actstate.h'
+            'src/fate/acttempl.h' = 'acttempl.h'
+            'src/engine/bsprite.h' = 'bsprite.h'
+            'src/engine/initspritelists.c' = 'initspr.c'
+            'src/engine/spritelists.c' = 'sprlists.c'
+            'src/engine/spriteinsert.c' = 'insert.c'
+            'src/engine/spritechange.c' = 'sprchang.c'
+            'src/engine/ksqrt.c' = 'ksqrt.c'
+            'src/engine/krecip.c' = 'krecip.c'
+            'experiments/conventional/mirret.asm' = 'mirret.asm'
+            'experiments/conventional/svhost.c' = 'svhost.c'
             'src/engine/clipinsidebox.c' = 'clbox.c'
             'src/engine/getangle.c' = 'getangle.c'
             'src/engine/krand.c' = 'krand.c'
@@ -597,6 +614,7 @@ if ($Target -eq 'render') {
         'src/engine/sprite_position.c' = 'sprpos.c'
         'src/engine/initspritelists.c' = 'initspr.c'
         'src/engine/spritelists.c' = 'sprlists.c'
+        'src/engine/spriteinsert.c' = 'insert.c'
         'src/engine/spritechange.c' = 'sprchang.c'
         'src/engine/rebuild_view_angle_table.c' = 'viewang.c'
         'experiments/conventional/render.c' = 'render.c'
@@ -727,8 +745,12 @@ if ($isolated) {
         }
         if ($Target -eq 'collide') { $members += 'moveunit', 'mvhost' }
         if ($Target -eq 'updates') {
-            $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'animstep', 'anim', 'gamekeys', 'prestep',
-                        'interp', 'statadj', 'clbox', 'krand', 'getangle', 'animdefs', 'framedat', 'uphost'
+            if ($rules -notmatch '(?mi)^SVHEADERS\s*=\s*(.+)$') { throw 'Missing slot header list' }
+            $rules = $rules.Replace('$(SVHEADERS)', $Matches[1].Trim())
+            $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'boardent', 'animstep', 'anim',
+                        'gamekeys', 'loadslot', 'saveslot', 'prestep', 'interp', 'statadj', 'clbox', 'krand',
+                        'getangle', 'ksqrt', 'krecip', 'sprlists', 'animdefs', 'framedat', 'actstate', 'svtext',
+                        'svhost', 'uphost', 'sprret'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'defaults') {
@@ -749,7 +771,13 @@ if ($isolated) {
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         foreach ($object in $members) {
-            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+            $source = switch ($object) {
+                'loadslot' { 'svgame.c' }
+                'saveslot' { 'svgame.c' }
+                'sprret'   { 'mirret.asm' }
+                default    { "$object.c" }
+            }
+            Assert-UnitInputs $object (Get-UnitInputs $source)
         }
     } elseif ($Target -eq 'editor') {
         foreach ($object in 'editunit', 'edhost') {
@@ -798,8 +826,11 @@ $start.UseShellExecute = $false
 $start.CreateNoWindow = $true
 $start.EnvironmentVariables['SDL_VIDEODRIVER'] = 'dummy'
 $start.EnvironmentVariables['SDL_AUDIODRIVER'] = 'dummy'
-if (Get-Process -Name 'DOSBox*' -ErrorAction SilentlyContinue) {
-    throw 'Wait for the active DOSBox process to exit before launching another.'
+# Another build can start during staging. Only terminate our own timed-out process.
+$waiting = [Diagnostics.Stopwatch]::StartNew()
+while (Get-Process -Name 'DOSBox*' -ErrorAction SilentlyContinue) {
+    if ($waiting.Elapsed.TotalSeconds -ge 120) { throw 'Timed out waiting for DOSBox to exit.' }
+    Start-Sleep -Milliseconds 500
 }
 $process = [Diagnostics.Process]::Start($start)
 try {

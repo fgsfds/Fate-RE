@@ -20,6 +20,12 @@ DATA = {'_sprite': 0x2040a0, '_headspritesect': 0x28891e,
         '_nextspritestat': 0x1fbca0}
 INSERTION_LAYOUT = ((0, 'insertsprite_'), (21, 'insertspritesect_'), (179, 'insertspritestat_'))
 INSERTION_SIZE = 337
+GROUP_SIZE = 1152
+GROUP_PUBLICS = [
+    (1, 0, 'initspritelists_'), (1, 213, 'insertsprite_'), (1, 234, 'insertspritesect_'),
+    (1, 392, 'insertspritestat_'), (1, 550, 'deletesprite_'), (1, 570, 'deletespritesect_'),
+    (1, 781, 'deletespritestat_'), (1, 992, 'changespritesect_'), (1, 1072, 'changespritestat_'),
+]
 SHARED_EPILOGUE = FUNCTION_ADDRESSES['shared_graphics_epilogue_']
 ORIGINAL_FUNCTIONS = {name: BASE + offset for offset, name in INSERTION_LAYOUT}
 ORIGINAL_FUNCTIONS['shared_graphics_epilogue_'] = SHARED_EPILOGUE
@@ -27,9 +33,9 @@ ORIGINAL_FUNCTIONS['shared_graphics_epilogue_'] = SHARED_EPILOGUE
 
 def verify_group(exe, obj):
     segments, publics = read_object(obj)
-    if publics != [(1, offset, name) for offset, name in INSERTION_LAYOUT]:
+    if publics != GROUP_PUBLICS:
         raise ValueError('Unexpected generated insertion-group layout')
-    if len(segments[1]['data']) != INSERTION_SIZE:
+    if len(segments[1]['data']) != GROUP_SIZE:
         raise ValueError('Unexpected insertion-group size')
     sites = read_le_fixups(exe)['pointers']
     counts = []
@@ -189,8 +195,8 @@ if __name__ == '__main__':
                   spawn_object_sha256=spawn_report['object_sha256'], wrapper_entry=hex(BASE),
                   exact_wrapper_bytes=21, wrapper_le_targets=refs[0], wrapper_calls=2,
                   list_helpers_exact=True, list_helper_le_targets=sum(refs[1:]),
-                  generated_group_bytes=INSERTION_SIZE,
-                  generated_public_offsets={name: offset for offset, name in INSERTION_LAYOUT},
+                  generated_group_bytes=GROUP_SIZE, insertion_bytes=INSERTION_SIZE,
+                  generated_public_offsets={name: offset for _, offset, name in GROUP_PUBLICS},
                   original_list_helper_offsets={'insertspritesect_': 21, 'insertspritestat_': 179},
                   no_resolved_branch_patching=True, no_external_stubs=True,
                   integration_cases=integration(obj, spawn, original, use_compiled=True),

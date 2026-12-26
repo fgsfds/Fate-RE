@@ -36,7 +36,9 @@ check_projectile_hit {exe} {build}/prjhit.obj | prjhit
 check_update_projectiles {exe} {build}/projup.obj | projup
 check_apply_sprite_blast {exe} {build}/blast.obj | blast
 check_counted_player_effect {exe} {build}/peffspn.obj | peffspn
-verify_sprite_insertion {exe} {build}/insert.obj {build}/spawn.obj --output {build}/sprite-insertion.json | insert spawn
+verify_sprite_insertion {exe} {build}/sprlists.obj {build}/spawn.obj --output {build}/sprite-insertion.json | sprlists spawn
+check_spritelists {exe} {build}/sprlists.obj {build}/transcol.obj --output {build}/sprite-lists.json | sprlists transcol
+check_spritechange {exe} {build}/sprlists.obj --output {build}/sprite-changes.json | sprlists
 check_actor_movement {exe} {build}/actmove.obj | actmove
 check_restore_board_actor_sprites {exe} {build}/boardact.obj | boardact
 check_update_sprite_view {exe} {build}/sprview.obj | sprview

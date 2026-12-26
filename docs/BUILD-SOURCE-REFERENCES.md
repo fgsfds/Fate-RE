@@ -270,6 +270,14 @@ fields masked also located `insertsprite`, `deletesprite`, `initmouse`,
 sources. The comparison supplies names and behavior evidence. Neither
 the build nor the tests consume Deer objects.
 
+The follow-up check of Deer-RE at `5a121a0681872e638d27b9efc7e57e47351e1c56`
+found 17 of its 34 Watcom runtime objects with matching complete CODE ranges.
+Several derive from Fate-RE. All 17 ranges already had source here. The
+[character writer](../src/runtime/stdio_write_character.c) uses the simpler
+flush-mask assignments from Deer's `src/runtime/fputc.c`. Removing the ECX
+constraint preserved each compiler's bytes, publics and fixups. Watcom 10.5
+produces Fate's 164-byte routine. The 179-byte 10.0a output remains a control.
+
 Compared with `8f9995bb`, 139 arithmetic expansions and the 120 Mode X
 instructions add 952 bytes of evidence. The bundled build accounts for
 784 of these as inline assembly and 144 as standalone assembly. The

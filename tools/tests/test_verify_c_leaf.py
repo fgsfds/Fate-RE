@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import patch
 from test_match_objects import record
 from verify_c_leaf import (
-    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_EPILOGUE_ALIASES, INTERNAL_LEAF_JUMPS, LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
+    CODE_OFFSETS, FUNCTION_ADDRESSES, INTERNAL_LEAF_JUMPS, LEAVES, LEAF_CODE_SLICES, LEAF_CONTEXT_FIXUPS, leaf_public_name,
     bind_leaf, bind_leaf_details, verify_leaf_relocations,
 )
 
@@ -306,27 +306,16 @@ class CompiledLeaf(unittest.TestCase):
                 bind_leaf_details(fixture(b'', b'\x0f\x85'+bytes(4)), 'leaf', {},
                                   address=0x1200, functions={'parent': 0x1000})
 
-    def test_shared_epilogue_alias_checks_local_instructions(self):
-        epilogue = bytes.fromhex('5f5e5a595bc3')
-        for tail in (epilogue, b'\x90' + epilogue[1:]):
-            jump = b'\xe9' + (-len(tail) - 5).to_bytes(4, 'little', signed=True)
-            body = tail + jump
-            blob = record(0x96, b'\x05_TEXT\x04CODE')
-            blob += record(0x99, b'\x69' + len(body).to_bytes(4, 'little') + b'\x01\x02\x00')
-            blob += record(0xa1, b'\x01' + bytes(4) + body)
-            blob += record(0x91, b'\x00\x01\x05local' + bytes(5)
-                           + b'\x06caller' + len(tail).to_bytes(4, 'little') + b'\x00')
-            with self.subTest(tail=tail), patch.dict(INTERNAL_LEAF_JUMPS, {
-                    'caller': {0: ('local', 0)}}), patch.dict(INTERNAL_EPILOGUE_ALIASES, {
-                    ('local', 0): ('shared', epilogue)}):
-                options = dict(address=0x1200, functions={'shared': 0x1500})
-                if tail != epilogue:
-                    with self.assertRaisesRegex(ValueError, 'Compiler-local epilogue'):
-                        bind_leaf_details(blob, 'caller', {}, **options)
-                else:
-                    code, bindings = bind_leaf_details(blob, 'caller', {}, **options)
-                    self.assertEqual(code, b'\xe9' + (0x2fb).to_bytes(4, 'little', signed=True))
-                    self.assertEqual(bindings, {})
+    def test_sprite_deletions_use_symbolic_jumps_to_the_rasterizer(self):
+        for symbol in ('deletespritesect_', 'deletespritestat_'):
+            self.assertNotIn(symbol, INTERNAL_LEAF_JUMPS)
+            blob = fixture(bytes.fromhex('a4 01 16 01 01'), b'\xe9' + bytes(4),
+                           name=symbol.encode(), external=b'shared_graphics_epilogue_')
+            for entry, tail in ((0x1200, 0x1500), (0x2300, 0x1000)):
+                code, bindings = bind_leaf_details(
+                    blob, symbol, {}, address=entry, functions={'shared_graphics_epilogue_': tail})
+                self.assertEqual(code, b'\xe9' + (tail - entry - 5).to_bytes(4, 'little', signed=True))
+                self.assertEqual(bindings, {})
 
     def test_absolute_code_binding_and_le_target(self):
         metadata = {}

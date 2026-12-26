@@ -11,9 +11,9 @@ from compare_exe import TARGET_SHA256
 from check_start_hook import image
 from match_objects import read_object
 from research_startup import layout
-from verify_c_leaf import bind_leaf_details,verify_leaf_relocations,DATA_OFFSETS,FUNCTION_ADDRESSES
+from verify_c_leaf import bind_leaf_details, parsed_leaf_object, verify_leaf_relocations, DATA_OFFSETS, FUNCTION_ADDRESSES
 from le_fixups import read_le_fixups
-from verify_sprite_insertion import DATA
+from verify_sprite_insertion import DATA, GROUP_PUBLICS, GROUP_SIZE
 import check_spritechange as change
 
 UNITS=[('insertsprite_',0x508b8,21),('insertspritesect_',0x508cd,158),
@@ -21,18 +21,24 @@ UNITS=[('insertsprite_',0x508b8,21),('insertspritesect_',0x508cd,158),
        ('deletespritesect_',0x50a1d,211),('deletespritestat_',0x50af0,211)]
 FUNCTIONS={n:a for n,a,z in UNITS}
 EPILOGUE = FUNCTION_ADDRESSES['shared_graphics_epilogue_']
-DELETE_FUNCTIONS = {**FUNCTIONS, 'shared_graphics_epilogue_': EPILOGUE}
-PUBLICS=[(1,o,n) for o,n in zip((0,21,177,332,352,563),(n for n,a,z in UNITS))]
+LIST_FUNCTIONS = {**FUNCTIONS, 'shared_graphics_epilogue_': EPILOGUE}
 
 
 def verify(exe,blob,owner):
     assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
     segments,publics=read_object(blob);initialized,_=layout(blob)
-    assert publics==PUBLICS and initialized=={1:set(range(774))}
-    assert len(segments[1]['data'])==774 and all(not s['data'] for s in segments[2:])
+    assert publics == GROUP_PUBLICS and initialized == {1: set(range(GROUP_SIZE))}
+    assert len(segments[1]['data']) == GROUP_SIZE and all(not s['data'] for s in segments[2:])
+    _, _, names, _, fixups = parsed_leaf_object(blob)
+    assert len(fixups) == 89 and all(f.target[0] == 2 for f in fixups)
+    restore = 'shared_graphics_epilogue_'
+    relative = [names[f.target[1]] for f in fixups if f.relative]
+    assert relative == ([restore, 'insertspritestat_', 'insertspritesect_'] + [restore] * 4 +
+                        ['deletespritestat_', 'deletespritesect_'] + [restore] * 4 +
+                        ['deletespritesect_', 'insertspritesect_', 'deletespritestat_', 'insertspritestat_'])
     rows=[];pointers=read_le_fixups(exe)['pointers']
-    for name,address,size in UNITS[3:]:
-        code,refs=bind_leaf_details(blob,name,DATA,address=address,functions=DELETE_FUNCTIONS)
+    for name,address,size in UNITS:
+        code,refs=bind_leaf_details(blob,name,DATA,address=address,functions=LIST_FUNCTIONS)
         original=exe[address+0x25600:address+0x25600+size]
         assert code == original
         verify_leaf_relocations(code,refs,pointers,address)
@@ -93,20 +99,25 @@ def exercise_initialization(exe, blob, linked_image):
                 le_targets=len(refs))
 
 
-def exercise(blob,changes,seed,linked_image,*,use_compiled):
+def exercise(blob,seed,linked_image,*,use_compiled):
     m=Uc(UC_ARCH_X86,UC_MODE_32);m.mem_map(0,0x400000)
     values={n:a+0x80000 for n,a in DATA.items()}
     functions=FUNCTIONS.copy()
     for name,address,size in UNITS:
-        if use_compiled and name.startswith('delete'):
-            code,_=bind_leaf_details(blob,name,values,address=address,functions=DELETE_FUNCTIONS)
+        if use_compiled:
+            code,_=bind_leaf_details(blob,name,values,address=address,functions=LIST_FUNCTIONS)
         else:
             code=linked_image[address:address+size]
         m.mem_write(address,code)
     m.mem_write(EPILOGUE,linked_image[EPILOGUE:EPILOGUE+6])
     for i,(name,address,size) in enumerate(change.UNITS):
-        functions[name]=0x20000+i*80
-        code,_=bind_leaf_details(changes,name,values,address=functions[name],functions=functions)
+        if use_compiled:
+            # Move the compiled wrappers to exercise their symbolic calls.
+            functions[name]=0x20000+i*80
+            code,_=bind_leaf_details(blob,name,values,address=functions[name],functions=functions)
+        else:
+            functions[name]=address
+            code=linked_image[address:address+size]
         m.mem_write(functions[name],code)
     state={suffix:{0:[],5:[8,9,10],9:[11,12],1023:[13,14,15],1024:list(range(8))}
            for suffix in ('sect','stat')}
@@ -183,20 +194,18 @@ def exercise(blob,changes,seed,linked_image,*,use_compiled):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('executable',type=Path)
-    p.add_argument('lists',type=Path);p.add_argument('changes',type=Path);p.add_argument('tail_owner',type=Path)
-    p.add_argument('--init-object',type=Path)
+    p.add_argument('lists',type=Path);p.add_argument('tail_owner',type=Path)
     p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    exe=a.executable.read_bytes();blob=a.lists.read_bytes();changes=a.changes.read_bytes()
-    rows=verify(exe,blob,a.tail_owner.read_bytes());change.verify(exe,changes)
+    exe=a.executable.read_bytes();blob=a.lists.read_bytes()
+    rows=verify(exe,blob,a.tail_owner.read_bytes());change.verify(exe,blob)
     linked_image=image(exe)
     seeds=(0,1,19961018,1024)
-    compiled=sum(exercise(blob,changes,seed,linked_image,use_compiled=True) for seed in seeds)
-    linked=sum(exercise(blob,changes,seed,linked_image,use_compiled=False) for seed in seeds)
+    compiled=sum(exercise(blob,seed,linked_image,use_compiled=True) for seed in seeds)
+    linked=sum(exercise(blob,seed,linked_image,use_compiled=False) for seed in seeds)
     result=dict(target_sha256=TARGET_SHA256,object_sha256=hashlib.sha256(blob).hexdigest(),
-        rows=rows,compiled_deletion_operations=compiled,linked_operations=linked,
+        rows=rows,compiled_operations=compiled,linked_operations=linked,
         external_stubs=False,tail_owner_verified=True)
-    if a.init_object:
-        result['initialization'] = exercise_initialization(exe, a.init_object.read_bytes(), linked_image)
-        print(f"PASS: initializer wrote both free lists for {result['initialization']['sprite_slots']} sprite slots")
+    result['initialization'] = exercise_initialization(exe, blob, linked_image)
+    print(f"PASS: initializer wrote both free lists for {result['initialization']['sprite_slots']} sprite slots")
     a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
-    print(f'PASS: {compiled} operations with compiled deletion and {linked} with linked list routines')
+    print(f'PASS: {compiled} operations with compiled lists and {linked} with linked list routines')

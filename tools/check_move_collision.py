@@ -38,7 +38,7 @@ def install(exe, historical, objects, binaries, inventory):
     assert raw == exe[0x38ac2:0x38b1a]
     fixups = read_le_fixups(exe)['pointers']
     verify_leaf_relocations(raw, refs, fixups, move.APPEND_ADDRESS)
-    change_blob = (objects/'sprchang.obj').read_bytes()
+    change_blob = (objects/'sprlists.obj').read_bytes()
     change.verify(exe, change_blob)
     change_code, _ = bind_leaf_details(
         change_blob, 'changespritesect_', {k:v+0x80000 for k,v in change.DATA.items()},

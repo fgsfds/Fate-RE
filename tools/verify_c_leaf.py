@@ -3240,21 +3240,12 @@ def flat_frame_groups(blob):
 # Watcom resolves these direct jumps in the object without an OMF fixup.
 # The public entries retain their original, nonadjacent executable spans.
 INTERNAL_LEAF_JUMPS = {
-    'deletespritesect_': {0x1f: ('insertspritesect_', 0x96), 0xce: ('insertspritesect_', 0x96)},
-    'deletespritestat_': {0x1f: ('insertspritesect_', 0x96), 0xce: ('insertspritesect_', 0x96)},
     'read_configuration_line_': {141: ('find_configuration_key_', 0xaa)},
     'append_configuration_value_': {
         55: ('find_configuration_key_', 0xaa),
         111: ('find_configuration_key_', 0xaa),
         240: ('find_configuration_key_', 0xaa),
     },
-}
-
-
-# This local tail is compiled into the unlinked insertion candidate.
-# The exact image supplies the same pop/pop/pop/pop/pop/ret sequence in transmaskvline.
-INTERNAL_EPILOGUE_ALIASES = {
-    ('insertspritesect_', 0x96): ('shared_graphics_epilogue_', bytes.fromhex('5f5e5a595bc3')),
 }
 
 
@@ -4005,9 +3996,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         operand = site + len(opcode)
         instruction_end = operand + 4
         target = [off for s, off, name in publics if s == seg and name == target_symbol]
-        alias = INTERNAL_EPILOGUE_ALIASES.get((target_symbol, target_offset))
-        placed_symbol, placed_offset = (alias[0], 0) if alias else (target_symbol, target_offset)
-        if address is None or placed_symbol not in (functions or {}):
+        if address is None or target_symbol not in (functions or {}):
             raise ValueError('Internal leaf jump requires loaded source and target addresses')
         if (len(target) != 1 or site < 0 or instruction_end > len(code)
                 or code[site:operand] != opcode
@@ -4016,11 +4005,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
         displacement = int.from_bytes(code[operand:instruction_end], 'little', signed=True)
         if start + instruction_end + displacement != target[0] + target_offset:
             raise ValueError('Unexpected internal leaf jump target')
-        if alias:
-            epilogue = target[0] + target_offset
-            if segments[seg]['data'][epilogue:epilogue + len(alias[1])] != alias[1]:
-                raise ValueError('Compiler-local epilogue does not match the shared epilogue')
-        displacement = functions[placed_symbol] + placed_offset - (address + instruction_end)
+        displacement = functions[target_symbol] + target_offset - (address + instruction_end)
         code[operand:instruction_end] = displacement.to_bytes(4, 'little', signed=True)
     if symbol in LEAF_CODE_SLICES:
         bind_section_branches(code, public_name, address, functions, fields, kept_start, kept_end)

@@ -19,7 +19,7 @@ char message_text[255], rotate_local_lead_message[18], rotate_remote_lead_format
 KeyboardHandler previous_keyboard_vector;
 volatile unsigned char key_state[256], key_fifo[64], key_fifo_read, key_fifo_write;
 volatile unsigned char scan_code, previous_scan_code, extended_scan_offset, keyboard_port_scratch;
-short hit_sprite_list_head, next_sprite_stat[4096], sintable[2048], radarang[1280];
+short hit_sprite_list_head[1025], next_sprite_stat[4096], sintable[2048], radarang[1280];
 signed char current_board;
 char door_close_sound[64];
 CrusherSprite tsprite[4096];
@@ -28,9 +28,8 @@ long smoothratio, spritesortcnt;
 unsigned long picanm[4096], processed_frame_count;
 signed char frame_status_mask[4096];
 
-unsigned char left_icon, middle_icon, right_icon;
-short effect_count, status_flag, interaction_state_729dc[16], inventory_grid[6][6];
-short item_enabled[8], item_stock[8], item_alternate_stock[8];
+short left_icon, middle_icon, right_icon;
+short interaction_state_729dc[16], inventory_grid[6][6];
 long selected_inventory_slot;
 volatile unsigned long game_clock;
 unsigned long last_frame_tick;
@@ -67,3 +66,4 @@ void setsprite(int slot, long x, long y, long z) { last_call = 7; }
 void wsayfollow(char *name, int f, int v, long *x, long *y, int flags) { last_call = 8; }
 void rotatepoint(long x, long y, long px, long py, int angle, long *rx, long *ry) { last_call = 9; }
 void activate_sector(int index) { last_call = 11; }
+void makepalookup(int table, unsigned char *ramp, int r, int g, int b, int mode) { last_call = 12; }

@@ -8,8 +8,6 @@ extern int flush_stream(RuntimeStream *);
 #pragma aux flush_stream modify exact [eax];
 
 /* These register constraints emit no code. */
-extern unsigned mask_in_ecx(unsigned);
-#pragma aux mask_in_ecx = parm [ecx] value [ecx] modify exact [];
 extern unsigned char flags_in_al(unsigned char);
 #pragma aux flags_in_al = parm [al] value [al] modify exact [];
 extern unsigned value_in_edi(unsigned);
@@ -54,11 +52,11 @@ write_error:
     if (stream->buffer == 0)
         allocate_stream_buffer(stream);
 
-    flush_mask = mask_in_ecx(0x400);
+    flush_mask = 0x400;
     /* Text streams expand LF to CRLF. The inserted CR may fill the buffer. */
     if (pending_character() == 10) {
         unsigned char flags = flags_in_al(stream->flags.bytes[0]);
-        flush_mask = mask_in_ecx(0x600);
+        flush_mask = 0x600;
         if (!(flags & 0x40)) {
             unsigned char *next;
             unsigned capacity;

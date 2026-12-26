@@ -44043,8 +44043,8 @@
     },
     {
       "symbol": "initspritelists_",
-      "object": "initspr.obj",
-      "object_sha256": "4d05b6e137b329adc52320eec5e9233edcedc613ae0646e2b7acc780b94f92b8",
+      "object": "sprlists.obj",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "0a8e4527e5ddffe6015916be66c37eb69259570e7560e5e6073fdc16933f5d46",
       "raw_offset": "0x75de3",
       "loaded_address": "0x507e3",
@@ -44053,8 +44053,8 @@
     },
     {
       "symbol": "insertsprite_",
-      "object": "insert.obj",
-      "object_sha256": "caec1fdee6ccc35fdbd0edd17955b543f7bb81a3db13ec66cd8ed0ffcae5f140",
+      "object": "sprlists.obj",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "d0e1d58af1bf975c0d2af231963b06843e4e7c0485e97f91ec135649dc91652b",
       "raw_offset": "0x75eb8",
       "loaded_address": "0x508b8",
@@ -44063,8 +44063,8 @@
     },
     {
       "symbol": "insertspritesect_",
-      "object": "insert.obj",
-      "object_sha256": "caec1fdee6ccc35fdbd0edd17955b543f7bb81a3db13ec66cd8ed0ffcae5f140",
+      "object": "sprlists.obj",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "8dea3bb7db603948c56984afdcd5fcc099bacecddf58ae7a1216c2dbea43c697",
       "raw_offset": "0x75ecd",
       "loaded_address": "0x508cd",
@@ -44073,8 +44073,8 @@
     },
     {
       "symbol": "insertspritestat_",
-      "object": "insert.obj",
-      "object_sha256": "caec1fdee6ccc35fdbd0edd17955b543f7bb81a3db13ec66cd8ed0ffcae5f140",
+      "object": "sprlists.obj",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "a0a9ff25d6a04f8030db07546ef3a5cd48d227f3ac6ab527fcb4059edee01d97",
       "raw_offset": "0x75f6b",
       "loaded_address": "0x5096b",
@@ -44084,7 +44084,7 @@
     {
       "symbol": "deletesprite_",
       "object": "sprlists.obj",
-      "object_sha256": "1a66bf469c374f589a9fa70f043387d554a5849922e3458f7dca3df8084c902a",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "3ccdc102e227abeb2cf9312b5680c21735621a123b837cdcb04910f63ccb5202",
       "raw_offset": "0x76009",
       "loaded_address": "0x50a09",
@@ -44094,7 +44094,7 @@
     {
       "symbol": "deletespritesect_",
       "object": "sprlists.obj",
-      "object_sha256": "1a66bf469c374f589a9fa70f043387d554a5849922e3458f7dca3df8084c902a",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "fe8b31c2ebf4514c112ee891c05340996ba9eb8e3260da8031c6ae7bef763650",
       "raw_offset": "0x7601d",
       "loaded_address": "0x50a1d",
@@ -44104,7 +44104,7 @@
     {
       "symbol": "deletespritestat_",
       "object": "sprlists.obj",
-      "object_sha256": "1a66bf469c374f589a9fa70f043387d554a5849922e3458f7dca3df8084c902a",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "1e1ce5187f1561ec1b3cafc6810de2fb666518d2d0d1a69eb25d5616ddc82d84",
       "raw_offset": "0x760f0",
       "loaded_address": "0x50af0",
@@ -44113,8 +44113,8 @@
     },
     {
       "symbol": "changespritesect_",
-      "object": "sprchang.obj",
-      "object_sha256": "4c4c716b21a050b4e6000bcd5b93ad168b71910ed1e10a7cc50acf657c70bbf5",
+      "object": "sprlists.obj",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "26853a52931be0b8a6aa102568bda3593dd905b01d2fad5aaa611d04e145728c",
       "raw_offset": "0x761c3",
       "loaded_address": "0x50bc3",
@@ -44123,8 +44123,8 @@
     },
     {
       "symbol": "changespritestat_",
-      "object": "sprchang.obj",
-      "object_sha256": "4c4c716b21a050b4e6000bcd5b93ad168b71910ed1e10a7cc50acf657c70bbf5",
+      "object": "sprlists.obj",
+      "object_sha256": "f59db4dbf8a9c8af836c5b4ea96487e0db0101c7b1bf5d86f69cf9085d96ba0e",
       "sha256": "af24ff5709ac6c3bf3976ffef461e73dcfab713a08a2b15cfc4360adb981a54e",
       "raw_offset": "0x76213",
       "loaded_address": "0x50c13",

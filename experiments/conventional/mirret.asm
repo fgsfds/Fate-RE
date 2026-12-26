@@ -6,6 +6,10 @@ public completemirror_restore_
 completemirror_restore_:
     add esp, 10h
     pop ebp
+ifdef SPRITE_RETURN
+public shared_graphics_epilogue_
+shared_graphics_epilogue_:
+endif
     pop edi
     pop esi
     pop edx

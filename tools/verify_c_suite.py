@@ -23,7 +23,7 @@ from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_GAME_HOOKS, DISABLED_ME
                            PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
 from leaf_batch import production_binder
 
-OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'deletesprite_': 'sprlists', 'loadtables_': 'loadtabl', 'changespritesect_': 'sprchang', 'changespritestat_': 'sprchang', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'insertsprite_': 'insert', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
+OBJECT_NAMES = {'__InitRtns': 'crtinit', '__FiniRtns': 'crtfinal', 'free_': 'dosfree', 'netsend_': 'netsend', 'update_gameplay_': 'gamup', 'draw_status_panel_': 'statpan', 'checksum_gameplay_state_': 'gamesum', 'process_gameplay_frame_': 'procfram', 'dispatch_actor_update_': 'actdisp', 'update_actor_common_': 'actcomm', 'loadtables_': 'loadtabl', 'animation_prestep_': 'prestep', 'move_listed_sprite_': 'movelist', 'actor_angle_normalize_mode_two_three_': 'actcomm', 'actor_angle_normalize_mode_one_three_': 'actcomm', 'actor_angle_normalize_mode_one_six_': 'actcomm', 'add_listed_sprite_': 'add', 'spawn_sprite_at_position_': 'spawn', 'getpalookup_': 'pallook', 'lookup_type_index_': 'reclook', 'transmaskvline_': 'transcol', 'lookup_record_value_': 'reclook', 'stereoinit_': 'stereo', 'stereoblit_': 'stereo', 'remove_listed_sprite_': 'reclook', 'clippoly4_': 'clippoly', 'clipinsideboxline_': 'clipline', 'clipinsidebox_': 'clbox',
                 'animateoffs_': 'animate', 'getmousevalues_': 'mouse', 'initialize_mouse_': 'mouse',
                 'spritewallfront_': 'sprfront', 'updatesector_': 'updsect',
                 'alignceilslope_': 'slopes', 'alignflorslope_': 'slopes',
@@ -140,11 +140,11 @@ OBJECT_NAMES.update({symbol: 'helppage' for symbol in HELP_PAGES})
 OBJECT_NAMES.update({symbol: 'lvlstub' for symbol in EMPTY_GAME_HOOKS})
 OBJECT_NAMES.update({symbol: 'menuhook' for symbol in DISABLED_MENU_HOOKS})
 OBJECT_NAMES.update({symbol: 'raspatch' for symbol in RASTER_SETUP})
-OBJECT_NAMES.update({'deletespritesect_': 'sprlists', 'deletespritestat_': 'sprlists'})
-OBJECT_NAMES['initspritelists_'] = 'initspr'
 OBJECT_NAMES['krecip_'] = 'krecip'
-SPRITE_INSERTION = ('insertsprite_', 'insertspritesect_', 'insertspritestat_')
-OBJECT_NAMES.update({symbol: 'insert' for symbol in SPRITE_INSERTION})
+SPRITE_LISTS = ('initspritelists_', 'insertsprite_', 'insertspritesect_', 'insertspritestat_',
+                'deletesprite_', 'deletespritesect_', 'deletespritestat_',
+                'changespritesect_', 'changespritestat_')
+OBJECT_NAMES.update({symbol: 'sprlists' for symbol in SPRITE_LISTS})
 SPRITE_COLUMN_SETUP = ('setupspritevline_', 'msetupspritevline_', 'tsetupspritevline_')
 OBJECT_NAMES.update({symbol: 'sprsetup' for symbol in SPRITE_COLUMN_SETUP})
 OBJECT_NAMES['setup_sprite_horizontal_reverse_'] = 'revspan'
@@ -4112,9 +4112,8 @@ GROUPS = {
     'frmtime': (145, FRAME_TIMING),
     'helppage': (344, HELP_PAGES),
     'raspatch': (504, RASTER_SETUP),
-    'initspr': (213, ('initspritelists_',)),
+    'sprlists': (1152, SPRITE_LISTS),
     'krecip': (60, ('krecip_',)),
-    'insert': (337, SPRITE_INSERTION),
     'sprsetup': (138, SPRITE_COLUMN_SETUP),
     'revspan': (87, ('setup_sprite_horizontal_reverse_',)),
     'rtfputc': (164, ('fputc_',)),
@@ -4273,7 +4272,6 @@ GROUPS = {
     'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
-    'sprchang': (160, ('changespritesect_', 'changespritestat_')),
     'presinp': (191, ('presentation_reset_', 'presentation_input_')),
     'presgrp': (3657, PRESENTATION),
     'intdraw': (129, ('dointerpolations_', 'restoreinterpolations_')),
@@ -4664,11 +4662,6 @@ def verify_compiler_groups(exe, directory, names=None):
                             [('receiver_parity_tick_', 0)])
     if selected('recvpkt'):
         verify_group_layout((directory/'recvpkt.obj').read_bytes(), 910, [('receive_packets_', 0)])
-    if selected('sprlists'):
-        verify_group_layout((directory/'sprlists.obj').read_bytes(), 774, [
-            ('insertsprite_', 0), ('insertspritesect_', 21), ('insertspritestat_', 177),
-            ('deletesprite_', 332), ('deletespritesect_', 352), ('deletespritestat_', 563),
-        ])
     # Watcom merges identical empty functions. The linker places each at its
     # original dispatch address, which has its own entry in the inventory.
     if selected('lvlstub'):

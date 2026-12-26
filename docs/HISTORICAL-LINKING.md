@@ -540,10 +540,9 @@ checks cover the 40-byte sector and 44-byte sprite views.
 
 WLINK resolves tag dispatch to the restored hit handler, the two crusher
 callbacks to the crusher module and the neighbor test to the restored
-portal search. Six CODE and nine DATA aliases bind alternate spellings
-at link time. The linker also connects
-35 operands to initialized animation storage, even though the two DATA
-objects appear in the opposite order in the demo. The original DOS stub
+portal search. Six CODE and 58 DATA aliases bind alternate spellings
+at link time. The linker connects 116 operands to initialized animation
+storage, actor defaults and slot strings. The original DOS stub
 matches the first 10,832 bytes of the 10.0a image. The trial still needs
 real providers for the harness callbacks, final storage and CRT order.
 
@@ -553,9 +552,25 @@ bytes. Linking the three intact objects in sequence preserves all 1,469
 bytes, including 131 absolute references and 11 calls. Both WLINK builds
 emit the IRQ1 handler pointer, resolve two DOS vector services and bind
 the weapon and leader checks to the same packed input record. The extra
-runtime members increase the CONST segment by 36 bytes. In both trials
-the two initialized game objects now start at DATA offsets `0x58` and
-`0x68`. These offsets are post-link observations.
+runtime members increase the CONST segment by 36 bytes. Both kits place
+the four initialized game objects at DATA offsets `0x58`, `0x68`, `0x49c`
+and `0xe1c`. These offsets are post-link observations.
+
+Both [slot procedures](../src/fate/save_game.c) follow the input object
+without padding. Their 507 absolute operands and 486 relative calls include
+the real crusher transfers, both board entry calls and the eight string
+labels. The paired compiler and linker trials resolve the same 447 external
+names to the same 388 groups of providers as the demo. WLINK emits the
+relocations directly. The extra [storage](../experiments/conventional/svhost.c)
+keeps unresolved fields separate until their owning modules can supply them.
+
+One [sprite-list object](../src/engine/spritelists.c) now owns initialization,
+insertion, deletion and changes. Both compilers produce all nine functions
+in the original 1,152 bytes with 72 absolute and 17 relative OMF fields.
+The standalone object declares nine jumps to the shared register restore.
+That removes four manual jump redirects and the duplicate insertion code
+from the previous deletion object. The board trial links a small stand-in
+for the restore. The complete renderer generates the shared tail itself.
 
 ## Movement and collision queries
 

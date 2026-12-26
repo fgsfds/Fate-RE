@@ -3,7 +3,6 @@
 # Research candidates are compiled, not automatically accepted into coverage.
 # Board initializer variants are expanded by restoration_build.load_units().
 engine/krand krand
-engine/spriteinsert insert
 engine/clipinsidebox clbox
 engine/clipinsideboxline clipline
 engine/inside inside
@@ -303,10 +302,8 @@ fate/terminal_and_inventory_defaults termdata
 fate/actor_initial_state actstate
 fate/interaction_configuration cfgdata
 fate/mouse_defaults mousedef
-engine/spritechange sprchang
 engine/sprite_position sprpos
 engine/spritelists sprlists
-engine/initspritelists initspr
 engine/loadtables loadtabl
 engine/ksqrt ksqrt
 engine/krecip krecip

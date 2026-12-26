@@ -55,11 +55,7 @@
 #include "ceilspr.c"
 
 #include "sprpos.c"
-#include "initspr.c"
 #include "sprlists.c"
-#undef MAXSECTORS
-#undef MAXSTATUS
-#include "sprchang.c"
 #include "pushmove.c"
 #include "rotpoint.c"
 #include "text16.c"

@@ -1,45 +1,46 @@
 // "Build Engine & Tools" Copyright (c) 1993-1997 Ken Silverman
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
-// Adapted from pinned historical ENGINE.C; unaccessed fields remain reserved.
-// The helpers return through the register-restore tail shared with the rasterizer.
-// Keep distinct success and error exits for each helper so Watcom emits both jumps.
-extern void return_sector_sprite(int);
-#pragma aux return_sector_sprite "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
-extern void return_sector_sprite_error(int);
-#pragma aux return_sector_sprite_error "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
-extern void return_status_sprite(int);
-#pragma aux return_status_sprite "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
-extern void return_status_sprite_error(int);
-#pragma aux return_status_sprite_error "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+// Adapted from the pinned historical ENGINE.C.
+// The renderer shares its own register restore. In the standalone object
+// distinct return paths name the same external tail through OMF fixups.
+#include "bsprite.h"
 
-#pragma pack(push, 1)
-typedef struct {
-    char reserved_position[24];
-    short sectnum, statnum;
-    char reserved_tail[16];
-} insert_spritetype;
-#pragma pack(pop)
-#define MAXSECTORS 1024
-#define MAXSTATUS 1024
-extern insert_spritetype sprite[];
-extern short headspritesect[], prevspritesect[], nextspritesect[];
-extern short headspritestat[], prevspritestat[], nextspritestat[];
+#ifdef FATE_RENDER_UNIT
+#define free_slot(value) (value)
+#define inserted_in_sector(value) (value)
+#define sector_insert_failed(value) (value)
+#define inserted_in_status(value) (value)
+#define status_insert_failed(value) (value)
+#else
+extern int inserted_in_sector(int);
+#pragma aux inserted_in_sector "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+extern int sector_insert_failed(int);
+#pragma aux sector_insert_failed "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+extern int inserted_in_status(int);
+#pragma aux inserted_in_status "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+extern int status_insert_failed(int);
+#pragma aux status_insert_failed "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+
+extern short free_slot(short);
+#pragma aux free_slot = parm [bx] value [bx] modify exact [];
+#endif
+
 int insertspritesect(short sectnum);
 int insertspritestat(short statnum);
 
-insertsprite(short sectnum, short statnum)
+int insertsprite(short sectnum, short statnum)
 {
     insertspritestat(statnum);
-    return(insertspritesect(sectnum));
+    return insertspritesect(sectnum);
 }
 
-insertspritesect(short sectnum)
+int insertspritesect(short sectnum)
 {
     short blanktouse;
     if (((long)sectnum >= MAXSECTORS) || (headspritesect[MAXSECTORS] == -1))
-        return_sector_sprite_error(-1);
-    blanktouse = headspritesect[MAXSECTORS];
+        return sector_insert_failed(-1);
+    blanktouse = free_slot(headspritesect[MAXSECTORS]);
     headspritesect[MAXSECTORS] = nextspritesect[blanktouse];
     if (headspritesect[MAXSECTORS] >= 0)
         prevspritesect[headspritesect[MAXSECTORS]] = -1;
@@ -49,15 +50,15 @@ insertspritesect(short sectnum)
         prevspritesect[headspritesect[sectnum]] = blanktouse;
     headspritesect[sectnum] = blanktouse;
     sprite[blanktouse].sectnum = sectnum;
-    return_sector_sprite(blanktouse);
+    return inserted_in_sector(blanktouse);
 }
 
-insertspritestat(short statnum)
+int insertspritestat(short statnum)
 {
     short blanktouse;
     if (((long)statnum >= MAXSTATUS) || (headspritestat[MAXSTATUS] == -1))
-        return_status_sprite_error(-1);
-    blanktouse = headspritestat[MAXSTATUS];
+        return status_insert_failed(-1);
+    blanktouse = free_slot(headspritestat[MAXSTATUS]);
     headspritestat[MAXSTATUS] = nextspritestat[blanktouse];
     if (headspritestat[MAXSTATUS] >= 0)
         prevspritestat[headspritestat[MAXSTATUS]] = -1;
@@ -67,5 +68,5 @@ insertspritestat(short statnum)
         prevspritestat[headspritestat[statnum]] = blanktouse;
     headspritestat[statnum] = blanktouse;
     sprite[blanktouse].statnum = statnum;
-    return_status_sprite(blanktouse);
+    return inserted_in_status(blanktouse);
 }

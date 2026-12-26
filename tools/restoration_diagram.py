@@ -31,6 +31,7 @@ LINKED = (
     ('Presentation, sound and settings', 7569, 261),
     ('Menus and save slots', 6399, 373),
     ('Board updates, hit dispatch and input', 8098 + 1078, 536 + 97),
+    ('Slot transfers, board entry and reciprocal', 5432 + 5409 + 541 + 60, 254 + 253 + 31 + 5),
 )
 ARCHIVED = ()
 

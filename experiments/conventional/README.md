@@ -730,9 +730,10 @@ differed only in the eight member timestamps.
 ## Linked board updates
 
 The [WLIB list](updates.lst) puts five complete objects in their demo order.
-The [response file](updates.rsp) links them with fourteen loose
-CODE objects, two initialized DATA objects and a [link-only host](uphost.c).
-Do not run this executable. The host supplies missing callbacks and storage.
+The [response file](updates.rsp) adds twenty loose CODE objects and four
+initialized DATA objects. The [host](uphost.c), [slot storage](svhost.c)
+and [shared return](mirret.asm) stand in for missing providers.
+Use this executable for link checks only.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target updates
@@ -741,39 +742,47 @@ python experiments/conventional/check_updates.py $a $rekit --reference work/refe
 ```
 
 Add `-Watcom100a $watcom100a` to both builds for the older compiler,
-linker, extender and runtime. The optional controls are the 21 loose
+linker, extender and runtime. The optional controls are the 29 loose
 objects from a verified exact build. They enter only the post-link check.
 
-| Member | CODE bytes | Absolute | Relative | WLINK address | Demo address |
+| Object | CODE bytes | Absolute | Relative | WLINK address | Demo address |
 | --- | ---: | ---: | ---: | --- | --- |
 | `pickup` | 2,185 | 89 | 25 | `0x10010` | `0x2944b` |
 | `wanim` | 1,307 | 119 | 1 | `0x10899` | `0x29cd4` |
 | `sprview` | 895 | 69 | 1 | `0x10db4` | `0x2a1ef` |
 | `tagcode` | 3,579 | 253 | 21 | `0x11133` | `0x2a56e` |
 | `hitdisp` | 132 | 6 | 4 | `0x11f2e` | `0x2b369` |
+| `boardent` | 541 | 31 | 2 | `0x1f359` | `0x2e133` |
+| `gamekeys` | 1,078 | 97 | 8 | `0x1f6fd` | `0x2f035` |
+| `loadslot` | 5,432 | 254 | 244 | `0x1fb33` | `0x2f46b` |
+| `saveslot` | 5,409 | 253 | 242 | `0x2106b` | `0x309a3` |
+| `krecip` | 60 | 5 | 0 | `0x229f5` | `0x4ca6e` |
 
-Immediately after `animstep` and `anim`, WLINK places `gamekeys.obj` at
-`0x1f4e0` (demo `0x2f035`). The three objects cover 1,469 consecutive
-bytes in both images. The input object contributes 1,078 bytes, 97 LE
-sites and eight calls. WLINK resolves the board's neighbor test to the
+The two animation objects, `gamekeys`, `loadslot` and `saveslot` cover
+12,310 consecutive bytes in both images. WLINK resolves the board's neighbor test to the
 restored portal search and binds the handler's CODE address in the
 installer. The CRT supplies the vector services and `__GETDS`.
 
-The [checker](check_updates.py) compares all 64,825 bytes of game and
-engine CODE and all 1,089 bytes of initialized game DATA. It verifies
-263 external names and their grouping into 253 distinct providers against
+Both slot procedures use the real crusher transfers and the packed
+input records. Loading calls board entry, which uses the engine's
+sprite insertion routine. The palette callback is a stand-in.
+The [checker](check_updates.py) compares all 77,473 bytes of game and
+engine CODE, 6,009 absolute and 628 relative fields, and 3,583 bytes of
+initialized game DATA. It verifies 447 external names and 388 distinct providers against
 the demo. The sprite switch accounts for 53 destinations and two table
 references. Seventeen calls from the archive reach linked game or engine
 functions. The progress table counts the five archive members and
-`gamekeys.obj` once, for 9,176 bytes and 633 absolute fields.
+`gamekeys.obj` once, for 9,176 bytes and 633 absolute fields. The two slot
+routines, board entry and reciprocal add 11,442 bytes and 543 sites.
+The square root and sprite list routines already have coverage in other trials.
 
 Both clean stages for each runtime produced identical executables. WLIB
 archives differed only in the five member timestamps.
 
 | Runtime | LE records | Unique sites | SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 5,574 | 5,571 | `96b208ad0c94f90879471a80467893794626d664c8f6979a4365a5fc8f4d6ea5` |
-| 10.0a | 5,578 | 5,575 | `12a385ad3ecb643b61dfba4ba40387cb321cf50a3b9b929496410381b62cecdd` |
+| 10.5 | 6,200 | 6,197 | `62d8385d823ff0a8f4395049f830031004c44f57ac850bacd7a2f2c6568a1a89` |
+| 10.0a | 6,204 | 6,201 | `ec2f8dd27e8095b6db598b16b993f6f6be191ff2cfc68987f837a1ad0fdf1d70` |
 
 ## Linked board paths
 
@@ -883,16 +892,16 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 50 groups in demo order.
+[The translation unit](render.c) combines 47 groups in demo order.
 WCC386 generates 70 public functions and 69 jumps between them. Of these,
 57 cross group boundaries. The mode initializer and the polygon clipper
 jump to the six-byte return in `ceilspritescan`. The page selector and presenter
 share the column restore, entering one byte apart. Both text routines,
 the two map functions and the palette builder use `wallscan`+3076.
 The map reader calls the real sprite-list initializer and insertion
-function. Each deletion helper has two exits. The split compiler
-control shares those exits with an insertion helper, while the full
-renderer uses the identical six bytes at `transmaskvline`+407.
+function. The nine sprite list functions form a single 1,152-byte group.
+Their standalone object has nine symbolic exits. The full renderer shares
+the six bytes at `transmaskvline`+407 for those exits.
 The extra sector and status list heads at index 1,024 hold free slots.
 
 The [verifier](check_render.py) compares 62,605 CODE bytes and all

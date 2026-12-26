@@ -11,6 +11,7 @@ from match_objects import read_object
 from research_startup import layout
 from verify_c_leaf import bind_leaf_details,verify_leaf_relocations
 from le_fixups import read_le_fixups
+from verify_sprite_insertion import GROUP_PUBLICS, GROUP_SIZE
 
 DATA={'_sprite':0x2040a0}
 FUNCTIONS=dict(deletespritesect_=0x50a1d,insertspritesect_=0x508cd,
@@ -21,8 +22,8 @@ UNITS=[('changespritesect_',0x50bc3,80),('changespritestat_',0x50c13,80)]
 def verify(exe,blob):
     assert hashlib.sha256(exe).hexdigest()==TARGET_SHA256
     segments,publics=read_object(blob);initialized,_=layout(blob)
-    assert publics==[(1,0,'changespritesect_'),(1,80,'changespritestat_')]
-    assert initialized=={1:set(range(160))} and len(segments[1]['data'])==160
+    assert publics == GROUP_PUBLICS
+    assert initialized == {1: set(range(GROUP_SIZE))} and len(segments[1]['data']) == GROUP_SIZE
     assert all(not s['data'] for s in segments[2:])
     for name,address,size in UNITS:
         code,refs=bind_leaf_details(blob,name,DATA,address=address,functions=FUNCTIONS)

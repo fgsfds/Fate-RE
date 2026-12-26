@@ -2,114 +2,77 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // Adapted from the pinned historical ENGINE.C.
-// Watcom shares the deletion epilogue with the local insertion helpers.
-// The split build uses the deletions here and a separate insertion control.
-// The conventional renderer uses all six procedures and shares its column return.
-#include "bsprite.h"
+// Keep the original order from free-list setup through sector and status changes.
+#include "initspr.c"
+#include "insert.c"
 
-#define MAXSECTORS 1024
-#define MAXSTATUS 1024
-extern short headspritesect[], prevspritesect[], nextspritesect[];
-extern short headspritestat[], prevspritestat[], nextspritestat[];
-int insertspritesect(short), insertspritestat(short);
+#ifdef FATE_RENDER_UNIT
+#define sector_delete_failed(value) (value)
+#define status_delete_failed(value) (value)
+#define deleted_sector() 0
+#define deleted_status() 0
+#else
+extern int sector_delete_failed(int);
+#pragma aux sector_delete_failed "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+extern int status_delete_failed(int);
+#pragma aux status_delete_failed "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+extern void finish_sector_delete(int);
+#pragma aux finish_sector_delete "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+extern void finish_status_delete(int);
+#pragma aux finish_status_delete "shared_graphics_epilogue_" parm [eax] aborts modify exact [];
+/* Both exits restore the caller's registers and return zero in EAX. */
+#define deleted_sector() (finish_sector_delete(0), 0)
+#define deleted_status() (finish_status_delete(0), 0)
+#endif
+
 int deletespritesect(short), deletespritestat(short);
 
-insertsprite(short sectnum, short statnum)
+int deletesprite(short spritenum)
 {
-	insertspritestat(statnum);
-	return(insertspritesect(sectnum));
+    deletespritestat(spritenum);
+    return deletespritesect(spritenum);
 }
 
-insertspritesect(short sectnum)
+int deletespritesect(short deleteme)
 {
-	short blanktouse;
+    if ((long)sprite[deleteme].sectnum == MAXSECTORS)
+        return sector_delete_failed(-1);
 
-	if (((long)sectnum >= MAXSECTORS) || (headspritesect[MAXSECTORS] == -1))
-		return(-1);  //list full
+    if (headspritesect[sprite[deleteme].sectnum] == deleteme)
+        headspritesect[sprite[deleteme].sectnum] = nextspritesect[deleteme];
 
-	blanktouse = headspritesect[MAXSECTORS];
+    if (prevspritesect[deleteme] >= 0) nextspritesect[prevspritesect[deleteme]] = nextspritesect[deleteme];
+    if (nextspritesect[deleteme] >= 0) prevspritesect[nextspritesect[deleteme]] = prevspritesect[deleteme];
 
-	headspritesect[MAXSECTORS] = nextspritesect[blanktouse];
-	if (headspritesect[MAXSECTORS] >= 0)
-		prevspritesect[headspritesect[MAXSECTORS]] = -1;
+    if (headspritesect[MAXSECTORS] >= 0) prevspritesect[headspritesect[MAXSECTORS]] = deleteme;
+    prevspritesect[deleteme] = -1;
+    nextspritesect[deleteme] = headspritesect[MAXSECTORS];
+    headspritesect[MAXSECTORS] = deleteme;
 
-	prevspritesect[blanktouse] = -1;
-	nextspritesect[blanktouse] = headspritesect[sectnum];
-	if (headspritesect[sectnum] >= 0)
-		prevspritesect[headspritesect[sectnum]] = blanktouse;
-	headspritesect[sectnum] = blanktouse;
-
-	sprite[blanktouse].sectnum = sectnum;
-
-	return(blanktouse);
+    sprite[deleteme].sectnum = MAXSECTORS;
+    return deleted_sector();
 }
 
-insertspritestat(short statnum)
+int deletespritestat(short deleteme)
 {
-	short blanktouse;
+    if ((long)sprite[deleteme].statnum == MAXSTATUS)
+        return status_delete_failed(-1);
 
-	if (((long)statnum >= MAXSTATUS) || (headspritestat[MAXSTATUS] == -1))
-		return(-1);  //list full
+    if (headspritestat[sprite[deleteme].statnum] == deleteme)
+        headspritestat[sprite[deleteme].statnum] = nextspritestat[deleteme];
 
-	blanktouse = headspritestat[MAXSTATUS];
+    if (prevspritestat[deleteme] >= 0) nextspritestat[prevspritestat[deleteme]] = nextspritestat[deleteme];
+    if (nextspritestat[deleteme] >= 0) prevspritestat[nextspritestat[deleteme]] = prevspritestat[deleteme];
 
-	headspritestat[MAXSTATUS] = nextspritestat[blanktouse];
-	if (headspritestat[MAXSTATUS] >= 0)
-		prevspritestat[headspritestat[MAXSTATUS]] = -1;
+    if (headspritestat[MAXSTATUS] >= 0) prevspritestat[headspritestat[MAXSTATUS]] = deleteme;
+    prevspritestat[deleteme] = -1;
+    nextspritestat[deleteme] = headspritestat[MAXSTATUS];
+    headspritestat[MAXSTATUS] = deleteme;
 
-	prevspritestat[blanktouse] = -1;
-	nextspritestat[blanktouse] = headspritestat[statnum];
-	if (headspritestat[statnum] >= 0)
-		prevspritestat[headspritestat[statnum]] = blanktouse;
-	headspritestat[statnum] = blanktouse;
-
-	sprite[blanktouse].statnum = statnum;
-
-	return(blanktouse);
+    sprite[deleteme].statnum = MAXSTATUS;
+    return deleted_status();
 }
 
-deletesprite(short spritenum)
-{
-	deletespritestat(spritenum);
-	return(deletespritesect(spritenum));
-}
-
-deletespritesect(short deleteme)
-{
-	if ((long)sprite[deleteme].sectnum == MAXSECTORS)
-		return(-1);
-
-	if (headspritesect[sprite[deleteme].sectnum] == deleteme)
-		headspritesect[sprite[deleteme].sectnum] = nextspritesect[deleteme];
-
-	if (prevspritesect[deleteme] >= 0) nextspritesect[prevspritesect[deleteme]] = nextspritesect[deleteme];
-	if (nextspritesect[deleteme] >= 0) prevspritesect[nextspritesect[deleteme]] = prevspritesect[deleteme];
-
-	if (headspritesect[MAXSECTORS] >= 0) prevspritesect[headspritesect[MAXSECTORS]] = deleteme;
-	prevspritesect[deleteme] = -1;
-	nextspritesect[deleteme] = headspritesect[MAXSECTORS];
-	headspritesect[MAXSECTORS] = deleteme;
-
-	sprite[deleteme].sectnum = MAXSECTORS;
-	return(0);
-}
-
-deletespritestat (short deleteme)
-{
-	if ((long)sprite[deleteme].statnum == MAXSTATUS)
-		return(-1);
-
-	if (headspritestat[sprite[deleteme].statnum] == deleteme)
-		headspritestat[sprite[deleteme].statnum] = nextspritestat[deleteme];
-
-	if (prevspritestat[deleteme] >= 0) nextspritestat[prevspritestat[deleteme]] = nextspritestat[deleteme];
-	if (nextspritestat[deleteme] >= 0) prevspritestat[nextspritestat[deleteme]] = prevspritestat[deleteme];
-
-	if (headspritestat[MAXSTATUS] >= 0) prevspritestat[headspritestat[MAXSTATUS]] = deleteme;
-	prevspritestat[deleteme] = -1;
-	nextspritestat[deleteme] = headspritestat[MAXSTATUS];
-	headspritestat[MAXSTATUS] = deleteme;
-
-	sprite[deleteme].statnum = MAXSTATUS;
-	return(0);
-}
+#undef MAXSECTORS
+#undef MAXSTATUS
+#include "sprchang.c"

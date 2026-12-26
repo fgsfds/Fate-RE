@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "d2ebecfcc15020c5ca1d62a4045fe1d13931f1dbb7bc8e21474cf990d7e06f10",
-  "report_sha256": "fd9574b9cf620485fa23fcc5bb6ac25de089dc6f08cfd9b7668c9c0852a50022",
+  "build_inventory_sha256": "b8b2327a8aee1317de21f5e767021a72c377f75c43a9e78a57d979b434c0ff3d",
+  "report_sha256": "2fc64e7a9eb8420f3691131db97bf893bd9553d51719708b5fe1cc01f063f195",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
   "compiler_instructions": 373714,

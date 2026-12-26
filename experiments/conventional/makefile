@@ -117,8 +117,8 @@ defaults.lib : actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
 defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
     $(LD) @defaults.rsp
 
-# Five consecutive game objects with the existing startup, animation
-# and crusher modules. The frame tables come from initialized C storage.
+# Board updates, input and slot transfers. Both directions use the same
+# record declarations and the same storage for the initialized fields.
 updates : updates.exe .SYMBOLIC
 
 pickup.obj : pickup.c
@@ -131,6 +131,20 @@ gamekeys.obj : gamekeys.c netlead.c syncin.h kbdinst.c kbdrest.c kbdvect.h &
 krand.obj : krand.c
 animdefs.obj : animdefs.c
 framedat.obj : framedat.c animrow.h
+boardent.obj : boardent.c
+sprlists.obj : sprlists.c initspr.c insert.c sprchang.c bsprite.h
+krecip.obj : krecip.c
+actstate.obj : actstate.c actstate.h acttempl.h
+svtext.obj : svtext.c svtext.h
+SVHEADERS = svfields.h syncin.h boardini.h actstate.h acttempl.h bsprite.h
+loadslot.obj : svgame.c svtext.h bgeom.h $(SVHEADERS)
+    $(CC) svgame.c $(CFLAGS) /dLOAD_GAME /fo=$@
+saveslot.obj : svgame.c svtext.h bgeom.h $(SVHEADERS)
+    $(CC) svgame.c $(CFLAGS) /fo=$@
+svhost.obj : svhost.c $(SVHEADERS)
+    $(CC) svhost.c $(HOSTFLAGS) /fo=$@
+sprret.obj : mirret.asm
+    $(AS) -3r -dSPRITE_RETURN -fo=$@ mirret.asm
 uphost.obj : uphost.c inithost.c boardini.h objseq.h crush.h syncin.h kbdvect.h
     $(CC) uphost.c $(HOSTFLAGS) /fo=$@
 
@@ -138,8 +152,9 @@ updates.lib : pickup.obj wanim.obj sprview.obj tagcode.obj hitdisp.obj updates.l
     $(AR) updates.lib /n /b @updates.lst
 
 updates.exe : updates.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
-              animstep.obj anim.obj gamekeys.obj prestep.obj interp.obj statadj.obj clbox.obj &
-              krand.obj getangle.obj animdefs.obj framedat.obj uphost.obj updates.rsp
+              boardent.obj animstep.obj anim.obj gamekeys.obj loadslot.obj saveslot.obj prestep.obj &
+              interp.obj statadj.obj clbox.obj krand.obj getangle.obj ksqrt.obj krecip.obj sprlists.obj &
+              animdefs.obj framedat.obj actstate.obj svtext.obj svhost.obj uphost.obj sprret.obj updates.rsp
     $(LD) @updates.rsp
 
 pcm : pcm.exe .SYMBOLIC
@@ -345,7 +360,7 @@ render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
              wallbnch.c prepwall.c planes.c wcols.c transwal.c loadpal.c hline.c &
              loadmap.c savemap.c loadtabl.c transcol.c vidshut.c page100.c loadart.c &
              clipline.c scrncap.c sqrtinit.c tilecopy.c drawproj.c &
-             sprpos.c initspr.c sprlists.c sprchang.c viewang.c &
+             sprpos.c initspr.c insert.c sprlists.c sprchang.c viewang.c &
              maskdraw.c spr100.c ceilspr.c pushmove.c rotpoint.c text16.c text256.c &
              palookmk.c palinit.c stereo.c vgavtime.c &
              setbrigh.c clpoly.c fillpoly.c cmpmir.c ceilscan.c ceilhl.c bgeom.h &

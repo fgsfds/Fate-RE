@@ -5,6 +5,9 @@ fate/restore_keyboard_interrupt kbdrest
 fate/keyboard_interrupt kbdirq
 fate/sectors_share_portal sectport
 engine/ceilhl ceilhl
+engine/initspritelists initspr
+engine/spriteinsert insert
+engine/spritechange sprchang
 cache/globals cacheglo
 cache/messages_const msgconst
 engine/drawline256 line256

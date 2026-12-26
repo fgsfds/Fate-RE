@@ -62,8 +62,10 @@ def trials():
     # objects repeat whole ranges. All four loose dependencies were counted earlier.
     yield units({k: v for k, v in check_front.UNITS.items() if k not in ('interp', 'intdraw')})
     yield units(check_menus.PROVEN)
-    # Only the game input object is new among the loose CODE objects.
+    # Recount the shared sprite lists, square root and random generator only once.
     yield units(check_updates.UNITS) + units(check_updates.INPUT)
+    yield (units(check_updates.ENTRY) + units(check_updates.SLOTS) + units(check_updates.RECIPROCAL)
+           + units({k: check_updates.DIRECT[k] for k in ('ksqrt', 'krand', 'sprlists')}))
 
 
 def verify(image):

@@ -23,7 +23,11 @@ CrusherBank crush_banks[25];
 CrusherSector sector[1024], *crush_current_sector;
 CrusherWall wall[8192];
 CrusherSprite sprite[4096];
+#ifdef FATE_BOARD_UPDATES
+short numsectors, headspritesect[1025], nextspritesect[4096], tilesizy[4096];
+#else
 short numsectors, headspritesect[1024], nextspritesect[4096], tilesizy[4096];
+#endif
 long dispatch_crush_silent, player_x[16], player_y[16], player_horizon[16];
 #ifdef FATE_BOARD_UPDATES
 short player_sector[16], first_player_sprite[16], sprite_actor_index[4096];
@@ -33,9 +37,12 @@ short player_sector, first_player_sprite, sprite_actor_index[4096];
 short held_sprite_type, holding_sprite;
 unsigned char actor_kind[ACTOR_SLOTS], crush_view_kick;
 long crush_view_before, crush_view_after;
+#ifdef FATE_BOARD_UPDATES
+short difficulty_divisor;
+long status_right_tenths[16];
+#else
 short difficulty_divisor, status_left_tenths;
 long status_right_tenths;
-#ifndef FATE_BOARD_UPDATES
 long prestep_value, prestep_speed, prestep_direction;
 unsigned char prestep_hold;
 #endif
