@@ -1394,11 +1394,6 @@ LEAVES.update({
     'free_space_at_break_': (0x8a965, 78),
     'link_and_initialize_heap_': (0x8a8f1, 116),
     'round_heap_request_': (0x8ac79, 119),
-    'expand_separate_heap_': (0x8aa86, 15),
-    'expand_return_zero_': (0x8aa95, 4),
-    'expand_check_limit_': (0x8aa99, 52),
-    'expand_allocate_dos_': (0x8aacd, 27),
-    'expand_check_block_': (0x8aae8, 77),
     'select_shell_switch_': (0x8960f, 38),
     'request_more_heap_': (0x8acf0, 3),
     'vsprintf_': (0x884ca, 21),
@@ -2645,11 +2640,6 @@ FUNCTION_ADDRESSES.update({
     'allocate_dos_heap_': 0x65416,
     'allocate_heap_failure_': 0x6547b,
     'discard_heap_request_': 0x6547d,
-    'expand_separate_heap_': 0x65486,
-    'expand_return_zero_': 0x65495,
-    'expand_check_limit_': 0x65499,
-    'expand_allocate_dos_': 0x654cd,
-    'expand_check_block_': 0x654e8,
     'heap_release_restore_': 0x65480,
     'free_space_at_break_': 0x65365,
     'notify_debugger_': 0x6e8d2,
@@ -3351,7 +3341,10 @@ HOOK_CALLBACKS = ('__hook387', '__unhook387')
 
 # Whole small-model members whose target frames were independently
 # verified against the 10.0a OMF records. Include static code and DATA.
+import heap_growth_unit as _grow
+
 RUNTIME_MEMBERS = (
+    (tuple(name for name, _ in _grow.LAYOUT), _grow.DIGEST),
     (('__Init_Argv_', '_SplitParms_'),
      '2b05297408872508b2d285aa6ede9ff7a34ab10fd03e0ca767f156dbdf5903b9'),
     (('__setenvp_',),
@@ -21370,21 +21363,7 @@ LEAF_CODE_SLICES['text_pair_fits_'] = ('text_pair_fits_', 0, 17, 26)
 LEAF_CONTEXT_FIXUPS['text_pair_fits_'] = {
     3: ('_text_window_right', False), 10: ('_text_cursor_column', False)}
 
-LEAVES['expand_heap_limit_calc_'] = (0x8abb4, 19)
-LEAF_CODE_SLICES['expand_heap_limit_calc_'] = ('expand_heap_limit_calc_', 0, 19, 19)
-LEAF_CONTEXT_FIXUPS['expand_heap_limit_calc_'] = {2: ('_memory_limit', False)}
-
-LEAVES['release_initial_heap_block_'] = (0x8ac52, 30)
-LEAF_CODE_SLICES['release_initial_heap_block_'] = ('release_initial_heap_block_', 0, 30, 30)
-LEAF_CONTEXT_FIXUPS['release_initial_heap_block_'] = {21: ('free_', True)}
-
-LEAVES['extend_contiguous_heap_'] = (0x8ac18, 27)
-LEAF_CODE_SLICES['extend_contiguous_heap_'] = ('extend_contiguous_heap_', 0, 27, 27)
-
 FUNCTION_ADDRESSES['resize_data_segment_'] = 0x6b028
-LEAVES['resize_heap_growth_segment_'] = (0x8abc7, 33)
-LEAF_CODE_SLICES['resize_heap_growth_segment_'] = ('resize_heap_growth_segment_', 2, 35, 35)
-LEAF_CONTEXT_FIXUPS['resize_heap_growth_segment_'] = {3: ('resize_data_segment_', True)}
 
 LEAVES['strcat_prologue_'] = (0x85823, 7)
 LEAF_CODE_SLICES['strcat_prologue_'] = ('runtime_strcat_segmented_', 0, 7, 51)
@@ -21456,14 +21435,6 @@ LEAF_CODE_SLICES['scan_physical_free_blocks_'] = ('scan_physical_free_blocks_', 
 LEAVES['find_free_insert_position_'] = (0x8a688, 38)
 LEAF_CODE_SLICES['find_free_insert_position_'] = ('find_free_insert_position_', 0, 38, 38)
 FUNCTION_ADDRESSES['__MemAllocator'] = 0x64f9e
-LEAVES['new_heap_request_load_'] = (0x8ac3d, 3)
-LEAF_CODE_SLICES['new_heap_request_load_'] = ('initialize_new_heap_region_', 0, 3, 23)
-LEAVES['new_heap_link_'] = (0x8ac44, 14)
-LEAF_CODE_SLICES['new_heap_link_'] = ('initialize_new_heap_region_', 9, 23, 23)
-LEAVES['heap_region_test_'] = (0x8ac09, 2)
-LEAF_CODE_SLICES['heap_region_test_'] = ('is_contiguous_heap_region_', 2, 4, 25)
-LEAVES['heap_region_compare_'] = (0x8ac0d, 9)
-LEAF_CODE_SLICES['heap_region_compare_'] = ('is_contiguous_heap_region_', 7, 16, 25)
 DATA_OFFSETS['_file_creation_mask'] = 0x16ab0
 # The text row selector is bound as a complete compiler context. Each small
 # model DATA operand is pinned to its instruction prefix and target.
@@ -21839,33 +21810,6 @@ LEAF_CONTEXT_RECORD_SHA256['__setbits_'] = 'a3744eb9e4aaeb38e3e6458ef030a72cad84
 LEAVES['_fmemmove_'] = (0x886ce, 98)
 LEAF_CONTEXT_SHA256['_fmemmove_'] = 'f5af0e33c047bb9951605965125ccebb581c07e0efb3dab71aa368fc16ce98f3'
 LEAF_CONTEXT_RECORD_SHA256['_fmemmove_'] = 'd2388097d5c4c45ad16bdc36ac42722cf6f596e4f7ed1ef035782d90667c3f2f'
-
-# The entry now includes the heap-head load and saved growth span.
-LEAVES['find_growth_region_'] = (0x8abe8, 33)
-LEAF_CONTEXT_SHA256['find_growth_region_'] = 'b44328292f1d26b99be15f4f6d10c87b2ddc857908b74048ed6700904983f7d9'
-LEAF_CONTEXT_FIXUPS['find_growth_region_'] = {2: ('_near_heap_head', False)}
-
-# Separate-heap dispatch shares the enclosing growth frame.
-FUNCTION_ADDRESSES['expand_dgroup_return_'] = 0x65670
-LEAVES['dispatch_heap_growth_'] = (0x8ab3b, 40)
-LEAF_CONTEXT_SHA256['dispatch_heap_growth_'] = '7eab4ccbbed9edcb407e083c51905e0bcc71b4603366bba028cbe6126411a74a'
-LEAF_CONTEXT_FIXUPS['dispatch_heap_growth_'] = {
-    2: ('_dos_extender_type', False), 0xb: ('_extender_subtype', False),
-    0x14: ('_dos_extender_type', False), 0x1f: ('expand_separate_heap_', True),
-    0x24: ('expand_dgroup_return_', True),
-}
-LEAVES['check_growth_limit_'] = (0x8ab63, 25)
-LEAF_CONTEXT_SHA256['check_growth_limit_'] = 'b5e1006b75a7beaa9483682172a416e4870afd31a5e4e7e98782d10e7d58dbdb'
-LEAF_CONTEXT_FIXUPS['check_growth_limit_'] = {
-    2: ('_runtime_hook', False), 0xc: ('expand_dgroup_return_', True),
-    0x12: ('_memory_limit', False),
-}
-LEAVES['update_segment_limit_'] = (0x8ab8b, 38)
-LEAF_CONTEXT_SHA256['update_segment_limit_'] = '6565682546227529f0b60056b38f53b4e8537630f17c3dc508080ff09224c619'
-LEAF_CONTEXT_FIXUPS['update_segment_limit_'] = {
-    2: ('_dos_extender_type', False), 0x12: ('_extender_flags', False),
-    0x22: ('_memory_limit', False),
-}
 
 # CGA two-bit addressing, including the inline byte rotation.
 LEAF_CONTEXT_SHA256['address_cga_two_bit_pixel_'] = '3c26a45e98ad783ef14a693ce3cc12e8d3d441894b72098499e5ee85ce68c8dc'
@@ -22441,30 +22385,6 @@ for _i, (_at, _start, _end) in enumerate((
     _symbol = f'adjust_break_part_{_i}_'
     LEAVES[_symbol] = (0x90569 + _at, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('sbrk_', _start, _end, 204)
-
-# The shared-frame compiler context includes rounding, selector refresh and resize guards.
-LEAVES['growth_checks_'] = (0x8ab63, 133)
-LEAF_CONTEXT_SHA256['growth_checks_'] = 'c30f81730e0c12bd9bbc1cef119baa16d64387501accf7cc2f8882aab1d885c7'
-LEAF_CONTEXT_FIXUPS['growth_checks_'] = {
-    0x02: ('_runtime_hook', False), 0x0c: ('expand_dgroup_return_', True),
-    0x12: ('_memory_limit', False), 0x1c: ('round_heap_request_', True),
-    0x24: ('expand_dgroup_return_', True), 0x2a: ('_dos_extender_type', False),
-    0x3a: ('_extender_flags', False), 0x4a: ('_memory_limit', False),
-    0x53: ('_memory_limit', False), 0x65: ('resize_data_segment_', True),
-}
-
-# The shared-frame region scan and contiguous extension are compiled together.
-LEAVES['heap_growth_region_checks_'] = (0x8abe8, 0x4b)
-LEAF_CODE_SLICES['heap_growth_region_checks_'] = ('region_checks_', 0, 0x4b, 137)
-LEAF_CONTEXT_SHA256['region_checks_'] = '187d4673fb54f68675a870eaca52e735816ba44898e4ec6a66052d9aa071fb3e'
-LEAF_CONTEXT_FIXUPS['region_checks_'] = {
-    2: ('_near_heap_head', False), 0x53: ('fail_heap_growth_', True),
-    0x60: ('link_and_initialize_heap_', True), 0x80: ('free_', True),
-}
-FUNCTION_ADDRESSES['region_checks_'] = 0x655e8
-FUNCTION_ADDRESSES['fail_heap_growth_'] = 0x6556c
-# The compiler's jump skips a one-byte-longer unplaced create path.
-LEAF_SECTION_BRANCHES['region_checks_'] = (137, 136, {0x49: (b'\xeb', 0x6b, 0x6a)})
 
 # Page rounding and extender selection share the original resize frame.
 LEAVES['prepare_resize_pages_'] = (0x906a1, 0x2f)
@@ -23469,3 +23389,20 @@ for _name, _split in _video.CONTROLS.items():
             _length = 0x42b
     CONTROL_LEAVES[_split] = (_raw, _length)
     LEAF_CODE_SLICES.setdefault(_split, (_name, 0, _length, _length))
+
+
+# The full grownear object includes five private entries. The earlier
+# service wrappers still provide a few compiler-generated transfers.
+GROWNEAR_NATIVE = _grow.install(LEAVES, CONTROL_LEAVES, LEAF_CODE_SLICES)
+FUNCTION_ADDRESSES.update({name: _grow.ENTRY + offset for name, offset in _grow.LAYOUT})
+FUNCTION_ADDRESSES['__brk_'] = FUNCTION_ADDRESSES['resize_data_segment_']
+DATA_OFFSETS.update({
+    '___MiniHeapRover': DATA_OFFSETS['_near_heap_rover'],
+    '___nheapbeg': DATA_OFFSETS['_near_heap_head'],
+    '__X32VM': DATA_OFFSETS['_extender_flags'],
+    '__curbrk': DATA_OFFSETS['_memory_limit'],
+    '___minreal': DATA_OFFSETS['_dos_reserve_bytes'],
+    '___heap_enabled': DATA_OFFSETS['_runtime_hook'],
+    '__ExtenderSubtype': DATA_OFFSETS['_extender_subtype'],
+    '__amblksiz': DATA_OFFSETS['_minimum_heap_growth'],
+})

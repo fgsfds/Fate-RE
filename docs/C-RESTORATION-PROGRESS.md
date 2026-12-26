@@ -1683,10 +1683,9 @@ The [segment-limit update](../src/runtime/update_segment_limit.c) matches
 The [descriptor replay](../tools/check_segment_limit.py) checks 132 cases.
 Seven bytes use the selector-limit operation inline.
 
-The [heap dispatch](../src/runtime/dispatch_heap_growth.c) and
-[limit check](../src/runtime/check_heap_growth_limit.c) match 65 bytes, with
-three inline bytes for the stack request load. The [shared-frame replay](../tools/check_heap_dispatch.py)
-checks 32 extender, hook and limit combinations.
+The [near-heap module](../src/runtime/near_heap_growth.c) now includes the
+65-byte dispatch and limit check. The [shared-frame replay](../tools/check_heap_dispatch.py)
+checks 32 extender, hook and limit combinations using the complete object.
 
 The [heap-list scan](../src/runtime/find_growth_region.c) matches all 33
 bytes, including the head load, saved span and loop branches. Six bytes are
@@ -1819,15 +1818,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 374,903 | 90.417% |
+| Compiler-generated instructions | 375,236 | 90.497% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 14,852 | 3.582% |
-| Standalone assembly, tables and alignment | 19,553 | 4.716% |
+| Inline assembly in C objects | 14,548 | 3.509% |
+| Standalone assembly, tables and alignment | 19,524 | 4.709% |
 | Precompiled libraries | 0 | 0.000% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 34,405 bytes (8.298% of CODE).**
+**Remaining assembly is 34,072 bytes (8.217% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

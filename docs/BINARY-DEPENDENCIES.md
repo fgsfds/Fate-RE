@@ -989,7 +989,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,299 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,270 bytes in the
 optional library comparison. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -1010,9 +1010,12 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `memalloc` | 51 |
 | `fdfs386` | 29 |
 | `stk386` | 39 |
-| `grownear` | 29 |
 | `strcat` | 8 |
-| Total | 2,299 |
+| Total | 2,270 |
+
+[Near-heap growth](RECONSTRUCTION.md#near-heap-growth) now comes entirely
+from source. Its last 29 assembly bytes also leave the optional CRT
+selection. The historical member remains a comparison input.
 
 The [startup library](../experiments/conventional/README.md#source-built-dos-startup)
 supplies all 766 bytes of `initargv`, `chk8087` and `setenvp` from source.

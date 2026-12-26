@@ -1,312 +1,408 @@
-/* Grow the Watcom near heap with a separate DPMI or DOS allocation. */
-typedef struct NearHeap NearHeap;
-struct NearHeap {
+/* Near heaps use a 44-byte header, a block chain, and a trailing sentinel.
+   The high-memory allocator places its DPMI handle before the heap. */
+typedef unsigned char Byte;
+typedef struct Block Block;
+typedef struct Heap Heap;
+struct Block {
     unsigned size;
-    NearHeap *previous;
-    NearHeap *next;
-    unsigned reserved[6];
-    unsigned long *last_free_block;
+    Block *prev, *next;
 };
-enum { LargestFree = 2, Allocations = 3 };
-extern long runtime_hook;
-extern long memory_limit;
-extern unsigned char dos_extender_type;
+struct Heap {
+    unsigned size;
+    Heap *prev, *next;
+    Block *rover;
+    unsigned before_rover, largest, allocated, available;
+    Block free;
+};
+typedef struct {
+    unsigned handle, selector;
+} Backing;
 
-/* These stages share the caller's frame. The request is passed on the stack;
- * success returns 1 (or 0) via the shared discard/restore epilogue in
- * near_heap_allocate.c. */
-void expand_separate_heap(void);
-#pragma aux expand_separate_heap aborts;
-void expand_return_zero(void);
-#pragma aux expand_return_zero aborts;
-void expand_check_limit(void);
-#pragma aux expand_check_limit aborts;
-void expand_allocate_dos(void);
-#pragma aux expand_allocate_dos aborts;
-void expand_check_block(void);
-#pragma aux expand_check_block aborts;
+extern Heap *__MiniHeapRover, *__nheapbeg;
+extern unsigned __heap_enabled, _curbrk, _amblksiz, __minreal;
+extern Byte _Extender, _ExtenderSubtype, _X32VM;
+extern void nfree(void *);
+#pragma aux nfree "_nfree_" modify exact [eax];
+extern unsigned __brk(unsigned);
+#pragma aux __brk modify exact [eax];
 
-extern void discard_heap_request(void);
-#pragma aux discard_heap_request aborts modify exact [];
-extern unsigned long round_heap_request(unsigned long *);
-#pragma aux round_heap_request parm [eax] value [eax] modify exact [eax];
-extern unsigned long *allocate_dpmi_heap(unsigned long);
-#pragma aux allocate_dpmi_heap parm [eax] value [eax] modify exact [eax];
-extern unsigned long *link_and_initialize_heap(NearHeap *);
-#pragma aux link_and_initialize_heap parm [eax] value [eax] modify exact [eax];
-extern void free(void *);
-#pragma aux free parm [eax] modify exact [eax];
-#define HEAP(addr) ((NearHeap *)(addr))
-#define TAG(addr) (*(unsigned long *)(addr))
+#define PHARLAP (_Extender >= 2 && _Extender <= 8)
+#define SEPARATE ((_Extender == 1 && _ExtenderSubtype == 0) || _Extender == 9)
+#define PAGE_MASK 4095U
+#define PAGE_DOWN(n) (page_part((n) & ~0xf00U) & ~0xffU)
+#define TAG sizeof(unsigned)
+#define USER(p) ((Byte *)(p) + TAG)
 
-extern void save_expand_registers(void);
-#pragma aux save_expand_registers = "push ebx" "push ecx" "push edx" "push esi" "push edi" "push eax" modify exact [];
+/* DOS and DPMI service interfaces. The page allocator returns a linear
+   address in BX:CX and the handle in SI:DI. The carry flag signals
+   failure. Save the handle before returning the backing header. */
+extern void dpmi_free(unsigned short, unsigned short);
+#pragma aux dpmi_free = "mov ah,5" "mov al,2" "int 31h" \
+    parm caller [si] [di] modify exact [eax esi edi];
+extern int dos_free(unsigned);
+#pragma aux dos_free = "push es" "mov es,ax" "mov ah,49h" "int 21h" \
+    "rcl eax,1" "ror eax,1" "pop es" parm caller [eax] value [eax];
+extern int dos_alloc(unsigned);
+#pragma aux dos_alloc = "mov ah,48h" "int 21h" "rcl eax,1" "ror eax,1" \
+    parm caller [ebx] value [eax];
+extern Backing *dpmi_alloc(unsigned short, unsigned short);
+#pragma aux dpmi_alloc = "mov ah,5" "mov al,1" "int 31h" "sbb eax,eax" "inc eax" \
+    "jz short failed" "mov ax,bx" "shl eax,16" "mov ax,cx" \
+    "mov [eax],di" "mov [eax+2],si" "failed:" \
+    parm caller [bx] [cx] value [eax] modify exact [eax ebx ecx edi esi];
+extern Backing *dpmi_resize(Backing *, unsigned short, unsigned short);
+#pragma aux dpmi_resize = "mov di,[eax]" "mov si,[eax+2]" "mov ah,5" "mov al,3" \
+    "int 31h" "sbb eax,eax" "inc eax" "jz short failed" "mov ax,bx" "shl eax,16" \
+    "mov ax,cx" "mov [eax],di" "mov [eax+2],si" "failed:" \
+    parm caller [eax] [bx] [cx] value [eax] modify exact [eax ebx ecx edi esi];
+/* 8c d8 reads DS without the extra operand-size prefix emitted for AX. */
+extern unsigned ds_limit(void);
+#pragma aux ds_limit = "xor eax,eax" "db 8ch,0d8h" "lsl eax,ax" \
+    value [eax] modify exact [eax];
+extern Backing *segment_address(unsigned short);
+#pragma aux segment_address = "mov ah,0" "mov al,6" "int 31h" "mov eax,ecx" \
+    "shl eax,16" "mov ax,dx" parm caller [bx] value [eax] modify exact [eax ebx ecx edx];
+extern Heap *builder_alloc(unsigned);
+#pragma aux builder_alloc = "mov eax,80004800h" "int 21h" "sbb ebx,ebx" \
+    "not ebx" "and eax,ebx" parm [ebx] value [eax] modify exact [eax ebx];
 
-extern void check_runtime_hook(void);
-#pragma aux check_runtime_hook = "cmp dword ptr [runtime_hook],0" "db 75h, 04h" modify exact [];
+/* Empty Watcom auxiliaries express register choices without emitting
+   instructions. The DPMI size halves, split position and last tag are
+   still calculated in C. Keep EDI live across the heap search so the
+   compiler uses the same saved registers and shared epilogues. */
+extern unsigned high_word(unsigned);
+#pragma aux high_word = "" parm [eax] value [eax] modify exact [];
 
-extern void finish_expand_short(void);
-#pragma aux finish_expand_short = "db 0ebh, 0e4h" modify exact [];
+extern Heap *hold_allocation(Heap *);
+#pragma aux hold_allocation = "" parm [ebx] value [ebx] modify exact [];
 
-extern void check_memory_limit(void);
-#pragma aux check_memory_limit = "cmp dword ptr [memory_limit],0fffffffeh" "db 74h, 0f3h" modify exact [];
+extern unsigned page_part(unsigned);
+#pragma aux page_part = "" parm [edx] value [edx] modify exact [];
 
-extern unsigned long current_stack_pointer(void);
-#pragma aux current_stack_pointer = value [esp] modify exact [];
+extern Block *split_position(Block *);
+#pragma aux split_position = "" parm [ecx] value [ecx] modify exact [];
 
-extern void require_round_result(void);
-#pragma aux require_round_result = "test eax,eax" "db 74h, 0d0h" modify exact [];
+extern void heap_scan_registers(void);
+#pragma aux heap_scan_registers = "" parm nomemory modify exact nomemory [ecx];
 
-extern void check_extender_type(void);
-#pragma aux check_extender_type = "cmp byte ptr [dos_extender_type],1" "db 75h, 17h" modify exact [];
+extern unsigned split_size(unsigned, Block *);
+#pragma aux split_size = "" parm [edx] [ecx] value [edx] modify exact nomemory [];
 
-extern void request_in_ax(void);
-#pragma aux request_in_ax = "mov eax,[esp]" modify exact [eax];
+extern unsigned *tag_addr(unsigned *);
+#pragma aux tag_addr = "" parm [ecx] value [ecx] modify exact [];
 
-extern void require_allocation(void);
-#pragma aux require_allocation = "test eax,eax" "db 74h, 22h" modify exact [];
+extern Block *main_block(Block *);
+#pragma aux main_block = "" parm [ebx] value [ebx] modify exact [];
 
-extern void request_out_ax(void);
-#pragma aux request_out_ax = "mov [esp],eax" modify exact [];
+extern void tag_registers(void);
+#pragma aux tag_registers = "" parm nomemory modify exact nomemory [ebx ecx esi];
 
-extern void go_check_block(void);
-#pragma aux go_check_block = "db 0ebh, 1bh" modify exact [];
+extern unsigned growth_size(unsigned);
+#pragma aux growth_size = parm [esi] value [esi] modify exact [];
 
-extern void dos_allocate_block(void);
-#pragma aux dos_allocate_block = "mov ebx,[esp]" "mov eax,80004800h" "int 21h" "sbb ebx,ebx" "not ebx" "and eax,ebx" \
-    "mov ecx,[esp]" "sub ecx,4" "mov edx,eax" "mov [esp],ecx" modify exact [eax ebx ecx edx];
+extern unsigned caller_di(void);
+#pragma aux caller_di = value [edi] modify exact [];
+extern void preserve_di(unsigned);
+#pragma aux preserve_di = parm [edi] modify exact [];
 
-extern void check_block_result(void);
-#pragma aux check_block_result = "test edx,edx" "db 74h, 0a9h" /* marker-rel8 -10,-9 */ modify exact [];
+static int __AdjustAmount(unsigned *request);
+static Block *__LinkUpNewMHeap(Heap *heap);
 
-extern void request_in_si(void);
-#pragma aux request_in_si = "mov esi,[esp]" modify exact [esi];
-
-extern void require_block_bounds(void);
-#pragma aux require_block_bounds = "sub eax,4" "cmp eax,esi" "db 77h, 9ch" /* marker-rel8 -13,-12 widen-jcc */ modify exact [];
-
-extern void require_min_size(void);
-#pragma aux require_min_size = "cmp eax,38h" "db 72h, 94h" /* marker-rel8 -15,-14 widen-jcc */ modify exact [];
-
-extern void store_marked_size(void);
-#pragma aux store_marked_size = "mov [ebx],eax" modify exact [];
-
-
-/* End the accumulator lifetime after the store so Watcom keeps EAX as its
- * source until the store and reloads the next argument afterward. */
-extern volatile unsigned long *block_size_address(void);
-#pragma aux block_size_address = value [edx] modify exact [];
-extern unsigned long retain_block_size(unsigned long);
-#pragma aux retain_block_size = parm [eax] value [eax] modify exact [];
-extern void release_accumulator(void);
-#pragma aux release_accumulator = "" modify exact [eax];
-
-extern void finish_expand_block(void);
-#pragma aux finish_expand_block = "mov eax,1" "jmp discard_heap_request" modify exact [];
-
-extern unsigned long from_ax(void);
-#pragma aux from_ax = value [eax] modify exact [];
-extern void in_ax(unsigned long);
-#pragma aux in_ax = parm [eax] modify exact [];
-extern unsigned long from_bx(void);
-#pragma aux from_bx = value [ebx] modify exact [];
-extern void in_bx(unsigned long);
-#pragma aux in_bx = parm [ebx] modify exact [];
-extern unsigned long from_dx(void);
-#pragma aux from_dx = value [edx] modify exact [];
-extern void in_dx(unsigned long);
-#pragma aux in_dx = parm [edx] modify exact [];
-extern unsigned long from_di(void);
-#pragma aux from_di = value [edi] modify exact [];
-extern void in_di(unsigned long);
-#pragma aux in_di = parm [edi] modify exact [];
-extern unsigned char from_al(void);
-#pragma aux from_al = value [al] modify exact [];
-extern void in_al(unsigned char);
-#pragma aux in_al = parm [al] modify exact [];
-
-void expand_separate_heap(void)
+static void __unlink(Heap *heap)
 {
-    save_expand_registers();
-    check_runtime_hook();
+    Heap *prev, *next;
+    if (__MiniHeapRover == heap)
+        __MiniHeapRover = heap->next;
+    if (__nheapbeg == heap)
+        __nheapbeg = heap->next;
+    prev = heap->prev;
+    next = heap->next;
+    if (prev)
+        prev->next = next;
+    if (next)
+        next->prev = prev;
 }
 
-void expand_return_zero(void)
+void __FreeDPMIBlocks(void)
 {
-    in_ax(0);
-    finish_expand_short();
+    Heap *heap = __nheapbeg;
+    while (heap) {
+        if (heap->free.prev->size + sizeof(Heap) == heap->size) {
+            Backing *src = (Backing *)heap - 1;
+            Heap *next = heap->next;
+            __unlink(heap);
+            heap = next;
+            if (src->selector == 0)
+                dpmi_free(high_word(src->handle >> 16), (unsigned short)src->handle);
+            else
+                dos_free(src->selector);
+        } else {
+            heap = heap->next;
+        }
+    }
 }
 
-void expand_check_limit(void)
+void *__ReAllocDPMIBlock(Block *block, unsigned request)
 {
-    check_memory_limit();
-    in_ax(current_stack_pointer());
-    round_heap_request((unsigned long *)from_ax());
-    require_round_result();
-    check_extender_type();
-    request_in_ax();
-    allocate_dpmi_heap(from_ax());
-    in_bx(from_ax());
-    in_dx(from_ax());
-    require_allocation();
-    in_ax(TAG(from_ax()));
-    request_out_ax();
-    go_check_block();
+    Heap *heap;
+    Backing *mem;
+    Block *first, *rest;
+    unsigned bytes, rounded;
+
+    __FreeDPMIBlocks();
+    for (heap = __nheapbeg; heap; heap = heap->next) {
+        heap_scan_registers();
+        if ((unsigned)heap > (unsigned)block)
+            break;
+        if ((Block *)(heap + 1) != block || heap->allocated != 1)
+            continue;
+        __unlink(heap);
+        mem = (Backing *)heap - 1;
+        if (mem->selector)
+            return 0;
+        /* Only the sole block of a DPMI heap can be resized this way.
+           Include the backing header and the end tag in the request. */
+        bytes = heap->size + sizeof(Backing) + TAG;
+        bytes += request - (block->size - TAG);
+        rounded = PAGE_DOWN(bytes + PAGE_MASK);
+        mem = dpmi_resize(mem, rounded >> 16, rounded);
+        if (!mem)
+            return 0;
+        heap = (Heap *)(mem + 1);
+        mem->selector = 0;
+        heap->size = rounded - sizeof(Backing) - TAG;
+        first = __LinkUpNewMHeap(heap);
+        heap->allocated = 1;
+        request = (request + 1) & ~1U;
+        bytes = split_size(first->size - request, first);
+        first = split_position(first);
+        /* Pass a usable tail through the ordinary free-list path. */
+        if (bytes >= sizeof(Block)) {
+            first->size = request | 1;
+            rest = (Block *)((Byte *)first + request);
+            rest->size = bytes | 1;
+            ++heap->allocated;
+            heap->largest = ~0U;
+            nfree(USER(rest));
+        } else {
+            first->size |= 1;
+        }
+        return first;
+    }
+    return 0;
 }
 
-void expand_allocate_dos(void)
+static Block *__LinkUpNewMHeap(Heap *heap)
 {
-    dos_allocate_block();
+    Heap *prev = 0, *next;
+    unsigned bytes;
+    for (next = __nheapbeg; next; next = next->next) {
+        if ((unsigned)heap < (unsigned)next)
+            break;
+        prev = next;
+    }
+    heap->prev = prev;
+    heap->next = next;
+    if (prev)
+        prev->next = heap;
+    else
+        __nheapbeg = heap;
+    if (next)
+        next->prev = heap;
+
+    bytes = heap->size - sizeof(Heap);
+    /* The free-list anchor initially points to itself. */
+    heap->free.size = 0;
+    heap->free.prev = &heap->free;
+    heap->free.next = &heap->free;
+    heap->rover = &heap->free;
+    heap->before_rover = 0;
+    heap->allocated = 0;
+    heap->available = 0;
+    ++heap;
+    ((Block *)heap)->size = bytes;
+    *(unsigned *)((Byte *)heap + bytes) = ~0U;
+    return (Block *)heap;
 }
 
-void expand_check_block(void)
+unsigned __LastFree(void)
 {
-    check_block_result();
-    request_in_ax();
-    request_in_si();
-    require_block_bounds();
-    request_out_ax();
-    require_min_size();
-    *block_size_address() = retain_block_size(from_ax());
-    release_accumulator();
-    in_ax(from_dx());
-    link_and_initialize_heap(HEAP(from_ax()));
-    in_bx(from_ax());
-    in_ax(TAG(from_ax()));
-    request_out_ax();
-    in_al(from_al() | 1);
-    store_marked_size();
-    in_di(HEAP(from_dx())->reserved[Allocations]);
-    *(volatile unsigned *)&HEAP(from_dx())->reserved[LargestFree] = ~0U;
-    in_di(from_di() + 1UL);
-    in_ax(from_bx() + 4UL);
-    HEAP(from_dx())->reserved[Allocations] = from_di();
-    free((void *)from_ax());
-    finish_expand_block();
+    Block *last;
+    unsigned end;
+    if (!__nheapbeg)
+        return 0;
+    last = __nheapbeg->free.prev;
+    end = (unsigned)last + last->size + TAG;
+    if (PHARLAP && !_X32VM)
+        _curbrk = ds_limit() + 1;
+    if (end == _curbrk)
+        return last->size;
+    return 0;
 }
 
-extern unsigned long heap_limit_in_cx(unsigned long);
-#pragma aux heap_limit_in_cx = parm [ecx] value [ecx] modify exact [];
-extern unsigned long heap_limit_from_cx(void);
-#pragma aux heap_limit_from_cx = value [ecx] modify exact [];
-
-void expand_heap_limit_calc(unsigned long request);
-#pragma aux expand_heap_limit_calc parm [edx] modify exact [eax ecx edx] aborts;
-void expand_heap_limit_calc(unsigned long request)
+/* If the extender cannot allocate high memory, try one DOS segment
+   after protecting the requested low-memory reserve. */
+static Heap *RationalAlloc(unsigned bytes)
 {
-    unsigned long limit = heap_limit_in_cx(memory_limit);
-    in_dx(from_dx() + limit);
-    if (from_dx() < heap_limit_from_cx())
-        in_dx(~1UL);
-    in_ax(from_dx());
+    Backing *mem;
+    Heap *heap;
+    int reserve, segment;
+    __FreeDPMIBlocks();
+    mem = dpmi_alloc(high_word(bytes >> 16), bytes);
+    if (mem) {
+        heap = (Heap *)(mem + 1);
+        heap->size = bytes - sizeof(Backing);
+        mem->selector = 0;
+        return heap;
+    }
+    if (__minreal & 0xfff00000UL)
+        __minreal = 0xfffff;
+    if (bytes <= 0x10000) {
+        reserve = dos_alloc((__minreal >> 4) | 1);
+        if (reserve >= 0) {
+            segment = dos_alloc(bytes >> 4);
+            dos_free(reserve);
+            if (segment >= 0) {
+                mem = segment_address(segment);
+                mem->selector = segment;
+                heap = (Heap *)(mem + 1);
+                heap->size = bytes - sizeof(Backing);
+                return heap;
+            }
+        }
+    }
+    return 0;
 }
 
-/* Release the initial allocated block into the newly extended heap. */
-void release_initial_heap_block(void);
-#pragma aux release_initial_heap_block modify exact [eax] aborts;
-void release_initial_heap_block(void)
+static int __CreateNewNHeap(unsigned amount)
 {
-    request_in_ax();
-    in_al(from_al() | 1);
-    TAG(from_bx()) = from_ax();
-    ++*(volatile unsigned *)&HEAP(from_dx())->reserved[Allocations];
-    in_ax(from_bx() + 4UL);
-    *(volatile unsigned *)&HEAP(from_dx())->reserved[LargestFree] = ~0U;
-    free((void *)from_ax());
-    in_ax(1);
-}
+    Heap *heap;
+    Block *first;
 
-extern unsigned long from_bp(void);
-#pragma aux from_bp = value [ebp] modify exact [];
-extern unsigned long from_cx(void);
-#pragma aux from_cx = value [ecx] modify exact [];
-extern void in_cx(unsigned long);
-#pragma aux in_cx = parm [ecx] modify exact [];
-extern unsigned long from_si(void);
-#pragma aux from_si = value [esi] modify exact [];
-extern void in_si(unsigned long);
-#pragma aux in_si = parm [esi] modify exact [];
-/* EBP belongs to the original shared frame and is restored by its epilogue. */
-extern void load_span_in_bp(void);
-#pragma aux load_span_in_bp = "mov ebp,[esp]" modify exact [];
-extern void request_out_si(void);
-#pragma aux request_out_si = "mov [esp],esi" modify exact [];
-extern void continue_heap_release(void);
-#pragma aux continue_heap_release = "db 0ebh, 1fh" /* marker-rel8 +2,+2 */ modify exact [];
-
-void extend_contiguous_heap(void);
-#pragma aux extend_contiguous_heap modify exact [esi ecx ebx] aborts;
-void extend_contiguous_heap(void)
-{
-    request_in_si();
-    in_si(from_si() + 4UL);
-    request_out_si();
-    *(volatile unsigned *)&HEAP(from_dx())->size += from_si();
-    load_span_in_bp();
-    in_cx(from_ax() + from_bp());
-    in_bx(from_ax());
-    *(volatile unsigned long *)from_cx() = ~0UL;
-    continue_heap_release();
-}
-
-extern unsigned long resize_data_segment(unsigned long);
-#pragma aux resize_data_segment parm [eax] value [eax] modify exact [eax];
-extern void require_resize_address(void);
-#pragma aux require_resize_address = "cmp eax,-1" "db 74h,9bh" /* marker-rel8 -7,-6 */ modify exact [];
-extern void require_resize_range(void);
-#pragma aux require_resize_range = "cmp eax,-8" "db 77h,94h" /* marker-rel8 -12,-11 widen-jcc */ modify exact [];
-extern void require_resize_growth(void);
-#pragma aux require_resize_growth = "cmp edx,eax" "db 76h,90h" /* marker-rel8 -16,-15 widen-jcc */ modify exact [];
-extern void save_growth_span(void);
-#pragma aux save_growth_span = "mov [esp],edx" modify exact [];
-extern void require_growth_span(void);
-#pragma aux require_growth_span = "cmp eax,edx" "db 77h,84h" /* marker-rel8 -28,-27 widen-jcc */ modify exact [];
-extern unsigned long from_bx(void);
-#pragma aux from_bx = value [ebx] modify exact [];
-extern void in_bx(unsigned long);
-#pragma aux in_bx = parm [ebx] modify exact [];
-
-/* Reject failed or undersized segment growth before scanning the heap list. */
-void resize_heap_growth_segment(void);
-#pragma aux resize_heap_growth_segment modify exact [eax ebx edx] aborts;
-void resize_heap_growth_segment(void)
-{
-    in_ax(from_dx());
-    resize_data_segment(from_ax());
-    require_resize_address();
-    in_bx(from_ax());
-    require_resize_range();
-    require_resize_growth();
-    in_dx(from_dx() - from_ax());
-    in_ax(from_dx() - 4UL);
-    save_growth_span();
-    require_growth_span();
-}
-
-/* Initialize a new region when the extension is not contiguous. */
-void initialize_new_heap_region(void);
-#pragma aux initialize_new_heap_region modify exact [eax ebx edx] aborts;
-void initialize_new_heap_region(void)
-{
-    request_in_ax();
-    *(volatile unsigned long *)from_bx() = from_ax();
-    in_ax(from_bx());
-    in_dx(from_bx());
-    link_and_initialize_heap(HEAP(from_ax()));
-    in_bx(from_ax());
-    in_ax(TAG(from_ax()));
-    request_out_ax();
-}
-
-/* Check whether the resized segment immediately follows this heap. */
-int is_contiguous_heap_region(NearHeap *heap, unsigned long end);
-#pragma aux is_contiguous_heap_region parm [edx] [ebx] value [eax] modify exact [eax ecx];
-int is_contiguous_heap_region(NearHeap *heap, unsigned long end)
-{
+    if (!__heap_enabled)
+        return 0;
+    if (_curbrk == ~1U)
+        return 0;
+    if (!__AdjustAmount(&amount))
+        return 0;
+    if (_Extender == 1) {
+        heap = RationalAlloc(amount);
+        hold_allocation(heap);
+        if (heap)
+            amount = heap->size;
+    } else {
+        heap = builder_alloc(amount);
+        amount -= TAG;
+    }
     if (!heap)
         return 0;
-    in_ax(heap->size);
-    in_cx(end - 4UL);
-    in_ax(from_ax() + from_dx());
-    return from_cx() == from_ax();
+    if (amount - TAG > amount)
+        return 0;
+    amount -= TAG;
+    if (amount < sizeof(Heap) + sizeof(Block))
+        return 0;
+    heap->size = amount;
+    first = __LinkUpNewMHeap(heap);
+    amount = first->size;
+    first->size = amount | 1;
+    ++heap->allocated;
+    heap->largest = ~0U;
+    nfree(USER(first));
+    return 1;
+}
+
+int __ExpandDGROUP(unsigned amount)
+{
+    Heap *heap;
+    Block *first;
+    unsigned next, base, saved, old;
+
+    saved = caller_di();
+    if (SEPARATE)
+        return __CreateNewNHeap(amount);
+    if (!__heap_enabled)
+        return 0;
+    if (_curbrk == ~1U)
+        return 0;
+    if (!__AdjustAmount(&amount))
+        return 0;
+    if (PHARLAP && !_X32VM)
+        _curbrk = ds_limit() + 1;
+    next = amount + _curbrk;
+    if (next < _curbrk)
+        next = ~1U;
+    old = __brk(next);
+    if (old == ~0U)
+        return 0;
+    base = old;
+    if (base > ~7U)
+        return 0;
+    if (next <= base)
+        return 0;
+    {
+        unsigned span = next - base;
+        unsigned usable = span - TAG;
+        /* Preserve the gross size until the sentinel fits. */
+        amount = span;
+        if (usable > span)
+            return 0;
+        amount = usable;
+    }
+    for (heap = __nheapbeg; heap; heap = heap->next) {
+        if (!heap->next)
+            break;
+        if ((unsigned)heap <= base && base < (unsigned)heap->next)
+            break;
+    }
+    /* A contiguous extension reuses the end tag of the preceding heap. */
+    if (heap && base - TAG == (unsigned)heap + heap->size) {
+        unsigned *end;
+        base = (unsigned)heap + heap->size;
+        amount = growth_size(amount + TAG);
+        heap->size += amount;
+        {
+            unsigned current = amount;
+            tag_registers();
+            end = tag_addr((unsigned *)(base + current));
+        }
+        first = main_block((Block *)base);
+        *end = ~0U;
+    } else {
+        if (amount < sizeof(Heap) + sizeof(Block))
+            return 0;
+        heap = (Heap *)base;
+        heap->size = amount;
+        first = __LinkUpNewMHeap(heap);
+        amount = first->size;
+    }
+    preserve_di(saved);
+    first->size = amount | 1;
+    ++((volatile Heap *)heap)->allocated;
+    heap->largest = ~0U;
+    nfree(USER(first));
+    return 1;
+}
+
+static int __AdjustAmount(unsigned *request)
+{
+    unsigned amount = (*request + 3) & ~3U;
+    if (!amount)
+        return 0;
+    if (SEPARATE)
+        amount += sizeof(Backing);
+    else
+        amount -= __LastFree();
+    *request = amount;
+    amount += TAG + sizeof(Block) + sizeof(Heap);
+    if (amount < *request)
+        return 0;
+    if (amount < _amblksiz)
+        amount = _amblksiz & ~1U;
+    *request = amount;
+    amount += PAGE_MASK;
+    if (amount < *request)
+        return 0;
+    amount = PAGE_DOWN(amount);
+    *request = amount;
+    return amount != 0;
 }

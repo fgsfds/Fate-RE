@@ -50,12 +50,12 @@ def main():
     image = args.reference.read_bytes()
     if sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unexpected reference image')
-    candidate = bytearray()
-    for obj, symbol, address in (('DISPGROW.OBJ', 'dispatch_heap_growth_', ENTRY),
-                                 ('LIMDISP.OBJ', 'check_growth_limit_', ENTRY + 40)):
-        code, _ = bind_leaf_details((args.build / obj).read_bytes(), symbol, DATA_OFFSETS,
-                                    address=address, functions=FUNCTION_ADDRESSES)
-        candidate.extend(code)
+    address = FUNCTION_ADDRESSES['__ExpandDGROUP_']
+    code, _ = bind_leaf_details((args.build / 'grownear.obj').read_bytes(),
+                                '__ExpandDGROUP_', DATA_OFFSETS, address=address,
+                                functions=FUNCTION_ADDRESSES)
+    start = ENTRY - address
+    candidate = code[start:start + 65]
     original = image[0x8ab3b:0x8ab3b + 65]
     if candidate != original:
         raise ValueError('Placed dispatch bytes differ')

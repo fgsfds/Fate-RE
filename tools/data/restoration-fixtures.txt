@@ -105,10 +105,11 @@ check_cansee_handoff {exe} {build} | vizporta tilecopy
 check_copytilepiece_candidate {exe} {build}/tilecopy.obj | tilecopy
 check_crt_arguments {exe} | initargv
 check_initialize_arguments {exe} {build}/initargv.obj | initargv
-check_heap_release {exe} {build}/heapfree.obj | heapfree heapul
-check_heap_resize {exe} {build}/heaprsz.obj | heaprsz heapfree heapul
-check_heap_allocate {exe} {build}/heapall.obj | heapall heapfree heapul
-check_heap_growth {exe} {build}/heapgrow.obj | heapgrow heapall heapul
+check_heap_release {exe} {build}/grownear.obj | grownear
+check_heap_resize {exe} {build}/grownear.obj | grownear
+check_heap_allocate {exe} {build}/grownear.obj | grownear
+check_heap_growth {exe} {build}/grownear.obj | grownear
+check_heap_dispatch {exe} {build} | grownear
 check_set_binary {exe} {build}/rtopen.obj | rtopen
 check_dos_open {exe} {build}/rtopen.obj | rtopen
 check_far_move {exe} {build}/rtfmove.obj | rtfmove

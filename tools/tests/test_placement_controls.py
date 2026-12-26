@@ -31,7 +31,7 @@ class PlacementControls(unittest.TestCase):
     def test_comparison_inputs_are_verified_but_never_placed(self):
         from video_unit import CONTROLS
         self.assertEqual(len(CONTROLS), 31)
-        self.assertEqual(len(CONTROL_LEAVES), 686)
+        self.assertEqual(len(CONTROL_LEAVES), 710)
         self.assertEqual(CONTROL_LEAVES['sprite_route_setup_control_'], (0x429ee, 1032))
         self.assertEqual(OBJECT_NAMES['sprite_route_setup_control_'], 'routedsp')
         self.assertLessEqual(set(CONTROLS.values()), CONTROL_LEAVES.keys())

@@ -9,14 +9,12 @@ from unicorn.x86_const import (
     UC_X86_REG_EDX, UC_X86_REG_EFLAGS, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from heap_fixture import heap_images
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
-SYMBOLS = (
-    'expand_separate_heap_', 'expand_return_zero_', 'expand_check_limit_',
-    'expand_allocate_dos_', 'expand_check_block_',
-)
+ENTRY = FUNCTION_ADDRESSES['__CreateNewNHeap_']
+SIZE = 175
 HEAD = DS + DATA_OFFSETS['_near_heap_head']
 ROVER = DS + DATA_OFFSETS['_near_heap_rover']
 RUNTIME_HOOK = DS + DATA_OFFSETS['_runtime_hook']
@@ -64,17 +62,17 @@ def exercise(memory, entry, body, case):
     def free_hook(uc, *_):
         calls.append('free')
 
-    cpu.hook_add(UC_HOOK_CODE, round_hook, begin=FUNCTION_ADDRESSES['round_heap_request_'],
-                 end=FUNCTION_ADDRESSES['round_heap_request_'])
-    cpu.hook_add(UC_HOOK_CODE, allocate_hook, begin=FUNCTION_ADDRESSES['allocate_dpmi_heap_'],
-                 end=FUNCTION_ADDRESSES['allocate_dpmi_heap_'])
-    cpu.hook_add(UC_HOOK_CODE, link_hook, begin=FUNCTION_ADDRESSES['link_and_initialize_heap_'],
-                 end=FUNCTION_ADDRESSES['link_and_initialize_heap_'])
-    cpu.hook_add(UC_HOOK_CODE, free_hook, begin=FUNCTION_ADDRESSES['free_'], end=FUNCTION_ADDRESSES['free_'])
-    cpu.mem_write(FUNCTION_ADDRESSES['round_heap_request_'], b'\xc3')
-    cpu.mem_write(FUNCTION_ADDRESSES['allocate_dpmi_heap_'], b'\xc3')
-    cpu.mem_write(FUNCTION_ADDRESSES['link_and_initialize_heap_'], b'\xc3')
-    cpu.mem_write(FUNCTION_ADDRESSES['free_'], b'\xc3')
+    cpu.hook_add(UC_HOOK_CODE, round_hook, begin=FUNCTION_ADDRESSES['__AdjustAmount_'],
+                 end=FUNCTION_ADDRESSES['__AdjustAmount_'])
+    cpu.hook_add(UC_HOOK_CODE, allocate_hook, begin=FUNCTION_ADDRESSES['RationalAlloc_'],
+                 end=FUNCTION_ADDRESSES['RationalAlloc_'])
+    cpu.hook_add(UC_HOOK_CODE, link_hook, begin=FUNCTION_ADDRESSES['__LinkUpNewMHeap_'],
+                 end=FUNCTION_ADDRESSES['__LinkUpNewMHeap_'])
+    cpu.hook_add(UC_HOOK_CODE, free_hook, begin=FUNCTION_ADDRESSES['_nfree_'], end=FUNCTION_ADDRESSES['_nfree_'])
+    cpu.mem_write(FUNCTION_ADDRESSES['__AdjustAmount_'], b'\xc3')
+    cpu.mem_write(FUNCTION_ADDRESSES['RationalAlloc_'], b'\xc3')
+    cpu.mem_write(FUNCTION_ADDRESSES['__LinkUpNewMHeap_'], b'\xc3')
+    cpu.mem_write(FUNCTION_ADDRESSES['_nfree_'], b'\xc3')
 
     dos_allocated = []
 
@@ -118,27 +116,11 @@ def main():
     parser.add_argument('object', type=Path)
     args = parser.parse_args()
     exe, obj = args.executable.read_bytes(), args.object.read_bytes()
-    memory = image(exe)
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
-    body = bytearray()
-    sites = 0
-    entry = LEAVES[SYMBOLS[0]][0] - 0x25600
-    for symbol in SYMBOLS:
-        raw, size = LEAVES[symbol]
-        address = raw - 0x25600
-        assert address == entry + len(body)
-        code, refs = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES)
-        assert len(code) == size and code == exe[raw:raw + size], symbol
-        verify_leaf_relocations(code, refs, pointers, address)
-        patched, _ = bind_leaf_details(obj, symbol, loaded, address=address, functions=FUNCTION_ADDRESSES)
-        body.extend(patched)
-        sites += len(refs)
-    assert len(body) == 175 and sites == 3
-    for code in (memory[entry:entry + len(body)], bytes(body)):
+    for memory in heap_images(exe, obj):
+        code = memory[ENTRY:ENTRY + SIZE]
         for case in CASES:
-            exercise(memory, entry, code, case)
-    print(f'PASS: {len(body)} exact bytes, {sites} LE relocations, {len(CASES)} original and {len(CASES)} restored growth cases')
+            exercise(memory, ENTRY, code, case)
+    print(f'PASS: {SIZE} exact bytes, {len(CASES)} original and {len(CASES)} restored growth cases')
 
 
 if __name__ == '__main__':

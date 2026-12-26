@@ -586,11 +586,6 @@ NEAR_HEAP_ALLOCATE = (
     'heap_release_restore_', 'round_allocation_size_', 'prepare_heap_split_', 'mark_allocated_heap_block_', 'scan_heap_free_block_', 'split_heap_block_', 'unlink_allocated_heap_block_', 'select_heap_free_cursor_', 'update_free_heap_counters_', 'insert_free_heap_block_', 'merge_previous_free_block_', 'estimate_heap_scan_load_', 'estimate_heap_scan_divide_', 'select_free_list_cursor_', 'scan_free_list_cursor_', 'merge_next_free_block_', 'inspect_released_block_', 'scan_physical_free_blocks_', 'find_free_insert_position_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_ALLOCATE, 'heapall'))
-NEAR_HEAP_GROWTH = (
-    'expand_separate_heap_', 'expand_return_zero_', 'expand_check_limit_',
-    'expand_allocate_dos_', 'expand_check_block_', 'expand_heap_limit_calc_', 'release_initial_heap_block_', 'extend_contiguous_heap_', 'resize_heap_growth_segment_',
-)
-OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_GROWTH, 'heapgrow'))
 DOS_ACCESS = ('access_', 'access_translate_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_ACCESS, 'dosacc'))
 TIMER_IRQ_MASK = ('mask_timer_irq_', 'unmask_timer_irq_', 'program_pit_')
@@ -3902,7 +3897,6 @@ GROUPS = {
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
     'heapall': (594, NEAR_HEAP_ALLOCATE),
-    'heapgrow': (334, NEAR_HEAP_GROWTH),
     'dosacc': (59, DOS_ACCESS),
     'timerirq': (158, TIMER_IRQ_MASK),
     'audiocmd': (446, AUDIO_COMMAND_WRAPPERS),
@@ -4236,7 +4230,7 @@ def verify_compiler_groups(exe, directory, names=None):
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
-            offset += LEAVES[symbol][1]
+            offset += (CONTROL_LEAVES.get(symbol) or LEAVES[symbol])[1]
         if name in COMPILER_GROUP_PUBLIC_LAYOUTS:
             verify_group_layout((directory/(name+'.obj')).read_bytes(), size, list(COMPILER_GROUP_PUBLIC_LAYOUTS[name]))
             continue
@@ -5101,13 +5095,6 @@ OBJECT_NAMES.update(dict.fromkeys(('prepare_bitmap_glyph_coordinates_', 'center_
 GROUPS['txtout'] = (470, ())
 COMPILER_GROUP_PUBLIC_LAYOUTS['txtout'] = (('newline_column_', 0), ('text_newline_', 12), ('text_wrap_cursor_', 53), ('text_draw_single_', 142), ('text_carriage_return_', 171), ('text_update_bios_cursor_', 182), ('text_pair_fits_', 226), ('finish_text_cursor_update_', 252), ('select_text_cell_buffer_', 265), ('select_text_row_buffer_', 301), ('select_bitmap_glyph_', 337), ('measure_bitmap_text_height_', 394), ('prepare_bitmap_glyph_position_', 417))
 
-# The resize stage reuses the first two bytes of the preceding C span.
-# Validate the full compiler public layout independently of credited slices.
-COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
-    (symbol, sum(LEAVES[s][1] for s in NEAR_HEAP_GROWTH[:i]))
-    for i, symbol in enumerate(NEAR_HEAP_GROWTH)) + (('initialize_new_heap_region_', 286), ('is_contiguous_heap_region_', 309),)
-
-OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['catseg'] = (('runtime_strcat_segmented_', 0),)
@@ -5115,7 +5102,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['catseg'] = (('runtime_strcat_segmented_', 0),)
 # The scan estimate uses two slices of one compiler public.
 from heap_field_placements import ORIGINAL_SIZES as HEAP_FIELD_ORIGINAL_SIZES
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapall'] = tuple(
-    (symbol, sum(HEAP_FIELD_ORIGINAL_SIZES.get(s, 21 if s == 'round_allocation_size_' else LEAVES[s][1])
+    (symbol, sum(HEAP_FIELD_ORIGINAL_SIZES.get(s, 21 if s == 'round_allocation_size_' else (CONTROL_LEAVES.get(s) or LEAVES[s])[1])
                  for s in NEAR_HEAP_ALLOCATE[:i]))
     for i, symbol in enumerate(NEAR_HEAP_ALLOCATE[:-8])
 ) + (('estimate_heap_scan_', 427), ('select_free_list_cursor_', 443), ('scan_free_list_cursor_', 453), ('merge_next_free_block_', 476), ('inspect_released_block_', 507), ('scan_physical_free_blocks_', 532), ('find_free_insert_position_', 556),)
@@ -5166,18 +5153,6 @@ GROUPS['txframe'] = (233, ('move_text_rows_frame_save_', 'move_text_rows_frame_p
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['txframe'][1], 'txframe'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txframe'] = (('move_text_rows_frame_', 0),)
 OBJECT_NAMES['_fmemmove_'] = 'rtfmove'
-GROUPS['findgrow'] = (33, ('find_growth_region_',))
-OBJECT_NAMES['find_growth_region_'] = 'findgrow'
-COMPILER_GROUP_PUBLIC_LAYOUTS['findgrow'] = (('find_growth_region_', 0),)
-GROUPS['dispgrow'] = (40, ('dispatch_heap_growth_',))
-OBJECT_NAMES['dispatch_heap_growth_'] = 'dispgrow'
-COMPILER_GROUP_PUBLIC_LAYOUTS['dispgrow'] = (('dispatch_heap_growth_', 0),)
-GROUPS['limdisp'] = (25, ('check_growth_limit_',))
-OBJECT_NAMES['check_growth_limit_'] = 'limdisp'
-COMPILER_GROUP_PUBLIC_LAYOUTS['limdisp'] = (('check_growth_limit_', 0),)
-GROUPS['seglim'] = (38, ('update_segment_limit_',))
-OBJECT_NAMES['update_segment_limit_'] = 'seglim'
-COMPILER_GROUP_PUBLIC_LAYOUTS['seglim'] = (('update_segment_limit_', 0),)
 GROUPS['nearmal'] = (227, ('near_allocate_',))
 OBJECT_NAMES['near_allocate_'] = 'nearmal'
 COMPILER_GROUP_PUBLIC_LAYOUTS['nearmal'] = (('near_allocate_', 0),)
@@ -5259,7 +5234,7 @@ OBJECT_NAMES['graphics_legacy_mode_compare_'] = 'modechk'
 
 # Reused slices do not occupy additional space in the compiler object.
 COMPILER_GROUP_PUBLIC_LAYOUTS['heapul'] = tuple(
-    (symbol, sum(LEAVES[s][1] for s in GROUPS['heapul'][1][:i]))
+    (symbol, sum(CONTROL_LEAVES[s][1] for s in GROUPS['heapul'][1][:i]))
     for i, symbol in enumerate(GROUPS['heapul'][1])
 )
 
@@ -5337,26 +5312,15 @@ OBJECT_NAMES.update({f'fill_bytes_part_{i}_': 'fillby' for i in range(8)})
 OBJECT_NAMES['sbrk_'] = 'adjbrk'
 OBJECT_NAMES.update({f'adjust_break_part_{i}_': 'adjbrk' for i in range(9)})
 
-# The former heap fragments remain in the compiler context for heapgrow.
-# Their physical bytes are now owned by the shared-frame checks.
-GROUPS['heapgrow'] = (GROUPS['heapgrow'][0], tuple(
-    s for s in GROUPS['heapgrow'][1] if s not in
-    ('expand_heap_limit_calc_', 'resize_heap_growth_segment_')))
-for _old_symbol in ('check_growth_limit_', 'update_segment_limit_',
-                    'expand_heap_limit_calc_', 'resize_heap_growth_segment_',
-                    'find_growth_region_', 'heap_region_test_', 'heap_region_compare_',
-                    'extend_contiguous_heap_'):
-    del LEAVES[_old_symbol]
-GROUPS['heapgrow'] = (GROUPS['heapgrow'][0], tuple(
-    s for s in GROUPS['heapgrow'][1] if s != 'extend_contiguous_heap_'))
-for _old_group in ('limdisp', 'seglim', 'findgrow'):
-    del GROUPS[_old_group]
-GROUPS['regcheck'] = (137, ('heap_growth_region_checks_',))
-OBJECT_NAMES['heap_growth_region_checks_'] = 'regcheck'
-COMPILER_GROUP_PUBLIC_LAYOUTS['regcheck'] = (('region_checks_', 0),)
-GROUPS['growchk'] = (133, ('growth_checks_',))
-OBJECT_NAMES['growth_checks_'] = 'growchk'
-COMPILER_GROUP_PUBLIC_LAYOUTS['growchk'] = (('growth_checks_', 0),)
+# The standalone compiler group has the complete 10.0a member layout.
+# The exact profile also checks earlier register transfers independently.
+import heap_growth_unit as _grow
+from verify_c_leaf import GROWNEAR_NATIVE
+GROUPS['grownear'] = (_grow.SIZE, ())
+COMPILER_GROUP_PUBLIC_LAYOUTS['grownear'] = _grow.LAYOUT
+OBJECT_NAMES.update(dict.fromkeys((*GROWNEAR_NATIVE, *dict(_grow.LAYOUT)), 'grownear'))
+OBJECT_NAMES.update({name: OBJECT_NAMES[owner] for name, _, _, owner in _grow.RETAIN})
+
 
 GROUPS['pageprep'] = (52, ('prepare_resize_pages_',))
 OBJECT_NAMES['prepare_resize_pages_'] = 'pageprep'

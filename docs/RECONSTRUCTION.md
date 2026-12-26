@@ -40,14 +40,14 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- **Restored C** accounts for 374,903 instruction bytes (90.417% of CODE).
+- **Restored C** accounts for 375,236 instruction bytes (90.497% of CODE).
   It excludes precompiled libraries, assembly, tables and alignment.
-- The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,153 routines
-  and tables totaling 395,086 bytes (95.28% of CODE).
-  These mixed C/inline-assembly objects include 14,852 inline bytes
+- The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,144 routines
+  and tables totaling 395,115 bytes (95.29% of CODE).
+  These mixed C/inline-assembly objects include 14,548 inline bytes
   and 5,331 bytes of compiler tables and alignment.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) lists the assembled source.
-  The default build uses 19,553 bytes (4.716% of CODE)
+  The default build uses 19,524 bytes (4.709% of CODE)
   from standalone assembly, including its tables and alignment.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   0 bytes (0.000% of CODE) in the default build.
@@ -153,6 +153,31 @@ adjusted branches. The [fixture](../tools/check_play_sound.py) checks all
 57 loader targets, the stack and data effects of 60 cases, the archive guard
 and deliberate changes to the object. It models file and sound driver calls.
 The complete executable still uses the exact build described above.
+
+## Near-heap growth
+
+WCC386 10.5 compiles [nine heap routines](../src/runtime/near_heap_growth.c)
+together with `/4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=grownear /ol`.
+The 1,439-byte CODE segment matches DOS Watcom 10.0a `CLIB3R.LIB` member 3,
+including the four public and five local entries, 33 data references and
+16 relative calls. The [replays](../tools/heap_fixture.py) bind and check
+the entire object, covering release, resizing, allocation, growth and
+extender dispatch. The library provides no bytes to the exact build.
+
+The [exact placement](../tools/heap_growth_unit.py) retains 61 bytes
+of earlier compiler-generated register transfers in seven ranges inside
+four service wrappers. The new object supplies the other 1,378 bytes.
+The audit checks complete functions, relocation targets and instruction
+boundaries on both sides of each cut. This leaves 1,352 compiler bytes
+and 87 inline service bytes, with no overlap. A conventional link can
+use the entire object without any of those cuts.
+
+The historical member establishes the bytes. Later Open Watcom
+[grownear.c](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/clib/heap/c/grownear.c)
+and [tinyio.h](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/watcom/h/tinyio.h)
+corroborate the segment-limit and DOS, DPMI and CodeBuilder service sequences.
+The recovered control flow follows the demo. In particular, the resize
+path marks the largest free block as unknown before freeing a split tail.
 
 ## When to keep assembly
 

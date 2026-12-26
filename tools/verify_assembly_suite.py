@@ -282,7 +282,6 @@ ROUTINES = [
     ('get_driver_alias', 'runtime/dpmi_driver_memory.asm', 'dpmi_driver_memory.bin', 0x664ed, 93, {}),
     ('lock_memory_region', 'runtime/dpmi_region.asm', 'dpmi_region.bin', 0x66391, 61, {}),
     ('unlock_memory_region', 'runtime/dpmi_region.asm', 'dpmi_region.bin', 0x663ce, 61, {}),
-    ('expand_dgroup', 'runtime/near_heap_growth.asm', 'near_heap_growth.bin', 0x65535, 324, {0x8: 0x9449a, 0x11: 0x9449b, 0x1a: 0x9449a, 0x30: 0x97494, 0x40: 0x9446c, 0x58: 0x9449a, 0x68: 0x9449c, 0x78: 0x9446c, 0x81: 0x9446c, 0xb5: 0x941b8}),
     ('resize_data_segment', 'runtime/dos_break.asm', 'dos_break.bin', 0x6b028, 194, {0xa: 0x94480, 0x12: 0x9449a, 0x90: 0x9449a, 0x9b: 0x9449b, 0xae: 0x9446c, 0xb4: 0x9446c}),
     ('sbrk_prefix', 'runtime/dos_break.asm', 'dos_break.bin', 0x6af69, 69,
      {0x9: 0x9449a, 0x12: 0x9449b, 0x1b: 0x9449a, 0x33: 0x9449a}),
@@ -1004,7 +1003,6 @@ GROUP_SLICES = {
     'get_driver_alias': (226, 319),
     'lock_memory_region': (0, 122),
     'unlock_memory_region': (61, 122),
-    'expand_dgroup': (175, 621),
     'resize_data_segment': (191, 385),
     'sbrk_prefix': (0, 385),
     'sbrk_suffix': (98, 385),
@@ -1265,7 +1263,6 @@ DATA_POINTER_SITES = {
     'stop_real_mode_audio_service': (13, 58),
     'copy_driver_record': (16, 25, 59),
     'allocate_driver_memory': (25, 125, 143),
-    'expand_dgroup': (8, 17, 26, 48, 64, 88, 104, 120, 129, 181),
     'resize_data_segment': (10, 18, 144, 155, 174, 180),
     'sbrk_prefix': (9, 18, 27, 51),
     'sbrk_suffix': (71, 76),
@@ -1803,28 +1800,6 @@ _split_assembly_c_slices('strcpy_', ((0, 28),), 'copy')
 _split_assembly_c_slices('__MemFree', ((0xa, 0x23), (0x23, 0x42), (0x42, 0x68), (0x6a, 0x71), (0x71, 0x78), (0x85, 0x9d), (0x9d, 0xa7), (0xa7, 0xbe), (0xbe, 0xdd), (0xdd, 0xee), (0xee, 0x106)), 'update')
 _split_assembly_c_slices('__MemAllocator', ((10, 31), (0x1f, 0x33), (0x33, 0x4f), (0x53, 0x63), (0x63, 0x81), (0x81, 0x96), (0x96, 0x9e)), 'c')
 
-# Reuse the verified selector-limit block from the near-heap query.
-_original = next(row for row in ROUTINES if row[0] == 'expand_dgroup')
-ROUTINES.remove(_original)
-_name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
-_data = DATA_POINTER_SITES.pop(_name, ())
-if (_base != 0x65535 or _size != 324
-        or {site for site in _fields if 0x64 <= site < 0x7c} != {104, 120}
-        or any(site < bound < site + 4 for site in _fields for bound in (0x64, 0x7c))):
-    raise ValueError('Unexpected heap growth slice')
-if {site for site in _fields if 0x7f <= site < 0x92} != {0x81}:
-    raise ValueError('Unexpected heap limit calculation pointers')
-for _a, _b in ((0, 0x2e), (0xfe, 0x11d), (0x13b, _size)):
-    _symbol = 'expand_dgroup_retained_' + format(_a, 'x')
-    _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
-    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
-    GROUP_SLICES[_symbol] = (_offset + _a, _group)
-    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
-
-
-_split_assembly_c_slices('expand_dgroup_retained_fe', ((0xa, 0xd), (0x11, 0x1f)), 'new_region')
-
 _split_assembly_c_slices('configure_text_rows_in_text_mode', ((2, 8), (0x32, 0x4e), (0x138, 0x144)), 'text_rows', {53: 0x30920e, 315: 0x96c66})
 
 _split_assembly_c_slices('configure_text_rows_in_graphics_mode', ((5, 18), (0x90, 0x99), (0x9b, 0xc4), (0xc8, 0xcf), (0xd5, 0xee)), 'graphics_rows', {0xa: 0x30920a, 0x93: 0x96c66, 0xbf: 0x30920c, 0xe2: 0x96c76})
@@ -2150,13 +2125,6 @@ for _at, _end, _targets in (
     _split_assembly_c_slices(_row[0], ((_lo - _row[3], _hi - _row[3]),),
                              'adjust_break', _relocs)
 
-
-_row = next(row for row in ROUTINES if row[1] == 'runtime/near_heap_growth.asm'
-            and row[3] <= 0x6553b and 0x65563 <= row[3] + row[4])
-_relocs = {0x6553b + site - _row[3]: target for site, target in
-           ((2, 0x9449a), (0xb, 0x9449b), (0x14, 0x9449a))}
-_split_assembly_c_slices(_row[0], ((0x6553b - _row[3], 0x65563 - _row[3]),),
-                         'growth_dispatch', _relocs)
 
 # The shared-frame page preparation is supplied by C through the selector load.
 _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'

@@ -9,14 +9,12 @@ from unicorn.x86_const import (
     UC_X86_REG_EDX, UC_X86_REG_EFLAGS, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from heap_fixture import heap_images
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
-SYMBOLS = (
-    'resize_dpmi_heap_', 'resize_heap_target_', 'resize_heap_result_', 'resize_use_whole_block_',
-    'resize_return_block_', 'resize_next_heap_', 'resize_check_heap_', 'resize_return_zero_', 'resize_restore_',
-)
+ENTRY = FUNCTION_ADDRESSES['__ReAllocDPMIBlock_']
+SIZE = 259
 HEAD = DS + DATA_OFFSETS['_near_heap_head']
 ROVER = DS + DATA_OFFSETS['_near_heap_rover']
 STACK, STOP = 0x3ff000, 0x3fff00
@@ -32,7 +30,7 @@ def exercise(memory, entry, body, case):
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
     cpu.mem_write(entry, body)
-    free = FUNCTION_ADDRESSES['free_']
+    free = FUNCTION_ADDRESSES['_nfree_']
     cpu.mem_write(free, b'\xc3')
 
     def put(addr, *words):
@@ -112,27 +110,11 @@ def main():
     parser.add_argument('object', type=Path)
     args = parser.parse_args()
     exe, obj = args.executable.read_bytes(), args.object.read_bytes()
-    memory = image(exe)
-    pointers = read_le_fixups(exe)['pointers']
-    loaded = {name: DS + offset for name, offset in DATA_OFFSETS.items()}
-    body = bytearray()
-    sites = 0
-    entry = LEAVES[SYMBOLS[0]][0] - 0x25600
-    for symbol in SYMBOLS:
-        raw, size = LEAVES[symbol]
-        address = raw - 0x25600
-        assert address == entry + len(body)
-        data, refs = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=address, functions=FUNCTION_ADDRESSES)
-        assert len(data) == size and data == exe[raw:raw + size], symbol
-        verify_leaf_relocations(data, refs, pointers, address)
-        patched, _ = bind_leaf_details(obj, symbol, loaded, address=address, functions=FUNCTION_ADDRESSES)
-        body.extend(patched)
-        sites += len(refs)
-    assert len(body) == 259 and sites == 1
-    for code in (memory[entry:entry + len(body)], bytes(body)):
+    for memory in heap_images(exe, obj):
+        code = memory[ENTRY:ENTRY + SIZE]
         for case in CASES:
-            exercise(memory, entry, code, case)
-    print(f'PASS: {len(body)} exact bytes, {sites} LE relocation, {len(CASES)} original and {len(CASES)} restored resize cases')
+            exercise(memory, ENTRY, code, case)
+    print(f'PASS: {SIZE} exact bytes, {len(CASES)} original and {len(CASES)} restored resize cases')
 
 
 if __name__ == '__main__':

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 import build_inline_evidence as helpers
+import heap_growth_unit as grownear
 from code_attribution import DEFAULT_PRECOMPILED_CODE, selected_libraries
 from compare_exe import TARGET_SHA256
 from restoration_build import ROOT, assert_fresh, load_units
@@ -72,10 +73,6 @@ def instructions(row, markers):
             'float_to_double_': ((8, 12), (28, 32), (42, 45), (65, 73)),
             'publish_resize_limit_': ((0, 3),),
             'prepare_resize_pages_': ((0, 3), (0x2b, 0x2f)),
-            'growth_checks_': ((0x19, 0x1b), (0x41, 0x48), (0x4e, 0x51), (0x7e, 0x81)),
-            'check_growth_limit_': (),
-            'dispatch_heap_growth_': ((0x1b, 0x1e),),
-            'heap_growth_region_checks_': ((6, 9), (0xb, 0xe), (0x30, 0x33), (0x36, 0x39), (0x3b, 0x3e)),
             'prepare_planar_capture_': ((0, 8), (15, 16)),
             'planar_finish_part_1_': ((2, 10), (12, 19)),
             'planar_whole_part_0_': ((0, 4),),
@@ -285,6 +282,11 @@ def instructions(row, markers):
             'graphics_move_rows_span_20_': ((4, 6),),
         }
         spans = inline_by_symbol.get(row['symbol'])
+        if row.get('object') == 'grownear.obj':
+            base = offset - grownear.RAW
+            require(0 <= base < base + size <= grownear.SIZE, 'Misplaced near-heap code')
+            spans = [(a - base, b - base) for a, b in grownear.SERVICES
+                     if a < base + size and b > base]
         if spans is None:
             yield 0, size, 'C object unmeasured'
             return
@@ -437,6 +439,13 @@ def split_regions(parts, claims):
                     offset = lo - boundaries[index - 1]
                     if (offset, row['bytes']) in ((66, 4), (72, 8)):
                         row.update(historical_assembly=True, historical_helper='copy_forward')
+                if (row['region'] == 'CODE' and row['implementation'] == 'inline assembly'
+                        and row.get('object') == 'grownear.obj' and row['alternatives'] == ['crt/3']
+                        and owners[0][2] == 'grownear' and boundaries[index - 1] == grownear.RAW
+                        and found[0] == grownear.RAW + grownear.SIZE):
+                    service = grownear.SERVICES.get((lo - grownear.RAW, hi - grownear.RAW))
+                    if service:
+                        row.update(historical_assembly=True, historical_helper=service)
             yield row
             lo = hi
             index += 1

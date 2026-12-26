@@ -10,11 +10,12 @@ from unicorn.x86_const import (
     UC_X86_REG_ESI, UC_X86_REG_ESP, UC_X86_REG_GDTR, UC_X86_REG_SS,
 )
 
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from check_start_hook import DS
+from heap_fixture import heap_images
+from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES
 
-SYMBOL, ENTRY, RAW, SIZE = 'release_empty_heaps_', 0x65190, 0x8a790, 94
+ENTRY = FUNCTION_ADDRESSES['__FreeDPMIBlocks_']
+SIZE = 94
 HEAD = DS + DATA_OFFSETS['_near_heap_head']
 ROVER = DS + DATA_OFFSETS['_near_heap_rover']
 STACK, STOP, GDT = 0x3ff000, 0x3fff00, 0x350000
@@ -92,16 +93,11 @@ def main():
     args = parser.parse_args()
     exe = args.executable.read_bytes()
     obj = args.object.read_bytes()
-    memory = image(exe)
-    code, refs = bind_leaf_details(obj, SYMBOL, DATA_OFFSETS, address=ENTRY, functions=FUNCTION_ADDRESSES)
-    assert len(code) == SIZE and code == exe[RAW:RAW + SIZE]
-    verify_leaf_relocations(code, refs, read_le_fixups(exe)['pointers'], ENTRY)
-    loaded = {symbol: value + DS for symbol, value in DATA_OFFSETS.items()}
-    restored, _ = bind_leaf_details(obj, SYMBOL, loaded, address=ENTRY, functions=FUNCTION_ADDRESSES)
-    for body in (memory[ENTRY:ENTRY + SIZE], restored):
+    for memory in heap_images(exe, obj):
+        body = memory[ENTRY:ENTRY + SIZE]
         for mixed in (False, True):
             exercise(memory, body, mixed)
-    print(f'PASS: {SIZE} bytes, {len(refs)} LE relocation, two original and two restored heap cases')
+    print(f'PASS: {SIZE} bytes, two original and two restored heap release cases')
 
 
 if __name__ == '__main__':

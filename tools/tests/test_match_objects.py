@@ -21,7 +21,9 @@ class ObjectMatching(unittest.TestCase):
         body, code = self.fixture()
         for module, name in ((b'fprtf', b'file_putc_'), (b'noefgfmt', b'_no_support_loaded_'),
                              (b'initargv', b'_SplitParms_'), (b'chk8087', b'__save_8087_'),
-                             (b'chk8087', b'__rest_8087_')):
+                             (b'chk8087', b'__rest_8087_'), (b'grownear', b'__unlink_'),
+                             (b'grownear', b'__LinkUpNewMHeap_'), (b'grownear', b'RationalAlloc_'),
+                             (b'grownear', b'__CreateNewNHeap_'), (b'grownear', b'__AdjustAmount_')):
             header = record(0x80, bytes([len(module)]) + module)
             entry = b'\0\1' + bytes([len(name)]) + name
             for tag, width in ((0xb6, 2), (0xb7, 4)):

@@ -113,7 +113,10 @@ PARTIAL_INLINE_CONTEXTS = frozenset({'nextpage_', 'hitscan_', 'map_view_', 'doro
 # placement before intersecting instruction-aligned invocation ranges.
 RUNTIME_PARTIALS = frozenset({'select_heap_free_cursor_', 'sbrk_', 'close_descriptor_',
                               'draw_pattern_whole_', 'prepare_pattern_tail_'})
-PARTIAL_INLINE_CONTEXTS |= RUNTIME_PARTIALS
+# The complete small-model object is guarded by a digest covering
+# the OMF records and is independently bound at the nine original entries.
+GROWNEAR_PARTIALS = frozenset({'__FreeDPMIBlocks_', '__ReAllocDPMIBlock_', 'RationalAlloc_'})
+PARTIAL_INLINE_CONTEXTS |= RUNTIME_PARTIALS | GROWNEAR_PARTIALS
 
 
 def runtime_boundaries(original, public, filename, inventory, image, pointers):
@@ -136,7 +139,10 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers, *, publi
                               LEAF_CONTEXT_RECORDS, DATA_OFFSETS, FUNCTION_ADDRESSES,
                               bind_leaf_details, verify_leaf_relocations)
     layout = None
-    if public == 'draw2dscreen_':
+    if public in GROWNEAR_PARTIALS:
+        from verify_c_leaf import RUNTIME_OBJECTS, CONTROL_LEAVES
+        guards = (RUNTIME_OBJECTS, CONTROL_LEAVES)
+    elif public == 'draw2dscreen_':
         from verify_c_leaf import LEAF_CONTEXT_RECORD_SHA256
         # The complete public binds at the exact image address. Check every
         # byte and LE field, including all C replacements inside helpers.
@@ -193,6 +199,8 @@ def checked_slice_boundaries(blob, symbol, image, raw_offset, pointers, *, publi
         verify_leaf_relocations(part, fields, pointers, placed_at, code_bindings=local)
     else:
         base = raw_offset - start
+        if public in GROWNEAR_PARTIALS and (base, len(code)) != CONTROL_LEAVES[public]:
+            raise ValueError('Misplaced near-heap compiler context')
         if base < 0 or image[base:base+len(code)] != code:
             raise ValueError('Entire compiler context differs from image')
         verify_leaf_relocations(code, refs, pointers, address, code_bindings=codes)
@@ -256,7 +264,7 @@ def placed_measurement(symbol, length, measurement, invocation_ranges=None, *, i
 # different object or C slice in the linked image. Show that its unchanged
 # bytes reach an instruction in a verified placement before counting it.
 LINKED_BRANCH_PUBLICS = frozenset({
-    'dispatch_heap_growth_', 'estimate_heap_scan_', 'find_free_insert_position_',
+    'estimate_heap_scan_', 'find_free_insert_position_',
     'inspect_released_block_', 'merge_next_free_block_', 'merge_previous_free_block_',
     'prepare_heap_split_', 'round_allocation_size_', 'scan_heap_free_block_',
     'scan_physical_free_blocks_', 'select_heap_free_cursor_', 'split_heap_block_',
