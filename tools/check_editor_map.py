@@ -28,6 +28,14 @@ def check(image, editor, pixels):
     require(len(data) == 51,
             'Unexpected map DATA count')
     _, publics, externals, _, fixups = parsed_leaf_object(editor)
+    # INT 5 and RET also occur elsewhere. The historical object identifies
+    # the editor copy by its position immediately before the line routine.
+    entry = FUNCTION_ADDRESSES['printscreeninterrupt_']
+    trap, refs = bind_leaf_details(editor, 'printscreeninterrupt_', DATA_OFFSETS,
+                                   address=entry, functions=FUNCTION_ADDRESSES)
+    require(trap == bytes.fromhex('cd05c3') and not refs and
+            entry + len(trap) == FUNCTION_ADDRESSES['drawline256_'],
+            'Wrong Print Screen instruction, placement or relocation')
     start = layout.GROUP[-1][1]
     require(tuple((name, off) for seg, off, name in publics if seg == 1) == layout.GROUP,
             'Editor group public offsets differ')

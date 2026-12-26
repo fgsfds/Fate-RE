@@ -352,7 +352,7 @@ python experiments/conventional/check_unit.py $a $rekit --editor --repeat $b
 
 The optional verifier uses matching-decomp 2.5.177 or newer and Capstone.
 Add `--controls work/exact` with the path to your own exact build directory
-to compare all seven functions with `editor16.obj`. Add
+to compare all eight functions with `editor16.obj`. Add
 `--historical <path-to-ENGINE.OBJ>` to check the complete historical
 sequence or `--reference work/reference.exe` to locate the archive member
 and check all of its fixups in the demo. None of those files enters WMAKE.
@@ -360,29 +360,32 @@ and check all of its fixups in the demo. None of those files enters WMAKE.
 The [driver](edhost.c) requests `draw2dscreen_` from `editor.lib`.
 It supplies test storage and an empty timer callback. Do not run it.
 [WLINK](editor.rsp) selects the [editor unit](../../src/engine/editor_group.c) at CODE
-offset 54. Its seven functions occupy 6,593 consecutive bytes.
+offset 54. Its eight functions occupy 6,596 consecutive bytes. The
+three-byte BIOS interrupt and return recur elsewhere in the demo.
+Checking the whole group identifies this copy by its neighbours.
 
 | Function | Member offset | Bytes |
 | --- | ---: | ---: |
-| `drawline256_` | 0 | 1,123 |
-| `drawline16_` | 1,123 | 1,225 |
-| `qsetmode640350_` | 2,348 | 143 |
-| `qsetmode640480_` | 2,491 | 252 |
-| `clear2dscreen_` | 2,743 | 98 |
-| `draw2dgrid_` | 2,841 | 675 |
-| `draw2dscreen_` | 3,516 | 3,077 |
+| `printscreeninterrupt_` | 0 | 3 |
+| `drawline256_` | 3 | 1,123 |
+| `drawline16_` | 1,126 | 1,225 |
+| `qsetmode640350_` | 2,351 | 143 |
+| `qsetmode640480_` | 2,494 | 252 |
+| `clear2dscreen_` | 2,746 | 98 |
+| `draw2dgrid_` | 2,844 | 675 |
+| `draw2dscreen_` | 3,519 | 3,077 |
 
 The line, grid and map routines all jump to `drawline256_`+1117.
 WCC386 generated the three jumps with their exact original distances.
-The seven bodies, 124 absolute fields and 19 relative calls agree with
-the historical object and match the demo at `0x5446b` after binding.
-The bundled 10.5 compiler matches all seven functions with explicit
+The eight bodies, 124 absolute fields and 19 relative calls agree with
+the historical object and match the demo at `0x54468` after binding.
+The bundled 10.5 compiler matches all eight functions with explicit
 long promotions on selected word tests in the map renderer.
 
 Clean runs reproduced both loose objects and `editor.exe`. The
 21,597-byte image has three pages, two objects, 175 native LE records
 at 175 sites and SHA-256
-`7b36a54fb0f5055b71ce6cb0c2fa68d796369babfa44d726da0401968831fe9e`.
+`346dcd142608145a6067a9ab6b77ff99ab8bf00dc3d2bc6f5bee4e0dbdd8fa2a`.
 The only archive differences observed were the WLIB member time and
 its checksum. The verifier compares CODE and ordered fixups in addition
 to checking the selected providers and the linked file.
@@ -586,6 +589,13 @@ twelve objects at their demo addresses and then `ksqrt.obj`. WLINK
 resolves 102 relative fields and emits 274 native absolute LE sites
 in the 4,497-byte region. The separate Build control already counts
 `ksqrt` in the baseline. The verified range ends before that object.
+
+The startup check reports a separate 16-byte vendor prefix. In both
+libraries the `BEGTEXT` segment of `cstrt386` supplies the trap and its
+padding at `0x10000`, with `___begtext` at offset 3 and no fixups.
+The segment matches once in the demo and once in each linked image.
+The WLINK map confirms its placement. The source total excludes this
+prefix. The exact build still uses the NASM trap.
 
 The [sprite object](../../src/fate/sprite_creation.c) contains five consecutive
 functions in 595 bytes. It replaces three archive members. The record

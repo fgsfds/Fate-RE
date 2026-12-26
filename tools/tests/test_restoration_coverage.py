@@ -221,7 +221,7 @@ class CoverageRendering(unittest.TestCase):
 
     def test_trial_coverage_counts_shared_modules_once(self):
         compiled, linked = scope_bytes()
-        other_links = 1226 + 6593 + 1936 + 4303 + 10408 + 32303 + 18114 - 823
+        other_links = 1226 + 6596 + 1936 + 4303 + 10408 + 32303 + 18114 - 823
         other_links += 3270 + 387 + 109 + 243 + 148 + 181
         collision = 10309 + 520 + 167 + 189 + 823 + 6413 + 65 + 225 + 235 + 184 + 236
         geometry = 1192 + 170 + 425 + 3752
@@ -247,6 +247,7 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
         self.assertIn('71.566%).\nWLINK placed', details)
         self.assertIn('71.566% of demo CODE', details)
+        self.assertIn('| Map editor | WLINK | 6,596 | 124 |', details)
         self.assertIn('| Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 18,543 | 324 |', details)
         self.assertIn('| Menus, configuration and game loop | WLINK | 12,069 | 734 |', details)

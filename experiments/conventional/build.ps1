@@ -466,6 +466,7 @@ if ($Target -eq 'editor') {
         'src/engine/clear2dscreen.c' = 'clear2d.c'
         'src/engine/draw2dgrid.c' = 'grid2d.c'
         'src/engine/draw_2d_screen.c' = 'screen2d.c'
+        'src/engine/printscreeninterrupt.c' = 'codehelp.c'
         'src/engine/editor_group.c' = 'editunit.c'
         'src/engine/editor16.c' = 'edvideo.c'
         'src/engine/lines.c' = 'lines.c'

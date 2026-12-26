@@ -40,8 +40,8 @@ supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 296,739 distinct CODE bytes (71.566%).
-WLINK placed 296,739 of those bytes (71.566% of demo CODE)
+WMAKE built 296,742 distinct CODE bytes (71.566%).
+WLINK placed 296,742 of those bytes (71.566% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
@@ -54,7 +54,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Source group | Verified through | Distinct bytes added | LE sites added |
 | --- | --- | ---: | ---: |
 | Interpolation and engine primitives | WLINK | 1,226 | 67 |
-| Map editor | WLINK | 6,593 | 124 |
+| Map editor | WLINK | 6,596 | 124 |
 | Palette and input | WLINK | 1,936 | 107 |
 | Slope renderer | WLINK | 3,480 | 254 |
 | PCM mixer | WLINK | 10,408 | 640 |

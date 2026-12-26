@@ -26,6 +26,7 @@ engine/spriteinsert insert
 engine/spritechange sprchang
 cache/globals cacheglo
 cache/messages_const msgconst
+engine/printscreeninterrupt codehelp
 engine/drawline256 line256
 engine/drawline16 line16
 engine/lines lines

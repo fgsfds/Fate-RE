@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552"
      role="img" aria-labelledby="title desc">
   <title id="title">Fate-RE source restoration and conventional build coverage</title>
-  <desc id="desc">Of 414,639 CODE bytes, C generated 373,744 instruction bytes. Source assembly accounts for 26,480 bytes (6.386%), including 15,130 inline and 11,350 standalone. Precompiled libraries supply 9,084 bytes (2.191%). Compiler tables and alignment use 5,331 bytes. 0 bytes remain unclassified. WMAKE trials cover 296,739 bytes, including 296,739 linked by WLINK. The linked ranges contain 17,278 of 22,549 LE sites in CODE.</desc>
+  <desc id="desc">Of 414,639 CODE bytes, C generated 373,744 instruction bytes. Source assembly accounts for 26,480 bytes (6.386%), including 15,130 inline and 11,350 standalone. Precompiled libraries supply 9,084 bytes (2.191%). Compiler tables and alignment use 5,331 bytes. 0 bytes remain unclassified. WMAKE trials cover 296,742 bytes, including 296,742 linked by WLINK. The linked ranges contain 17,278 of 22,549 LE sites in CODE.</desc>
   <rect width="960" height="552" rx="16" fill="#101b2b"/>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="36" y="45" fill="#f4f8fc" font-size="26" font-weight="700">Source restoration</text>
@@ -37,13 +37,13 @@
     <text x="152" y="407" fill="#b1c1d3" font-size="17" font-weight="400">21 groups</text>
     <rect x="243.00" y="395" width="426.00" height="10" fill="#304056"/>
     <rect x="243.00" y="395" width="304.87" height="10" fill="#75bdff"/>
-    <text x="804" y="407" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">296,739 B</text>
+    <text x="804" y="407" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">296,742 B</text>
     <text x="924" y="407" fill="#75bdff" font-size="18" font-weight="700" text-anchor="end">71.566%</text>
     <text x="36" y="447" fill="#67e5c2" font-size="18" font-weight="700">WLINK</text>
     <text x="152" y="447" fill="#b1c1d3" font-size="17" font-weight="400">21 groups</text>
     <rect x="243.00" y="435" width="426.00" height="10" fill="#304056"/>
     <rect x="243.00" y="435" width="304.87" height="10" fill="#67e5c2"/>
-    <text x="804" y="447" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">296,739 B</text>
+    <text x="804" y="447" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">296,742 B</text>
     <text x="924" y="447" fill="#67e5c2" font-size="18" font-weight="700" text-anchor="end">71.566%</text>
     <text x="36" y="487" fill="#b5b1ff" font-size="18" font-weight="700">LE sites</text>
     <text x="152" y="487" fill="#b1c1d3" font-size="17" font-weight="400">covered</text>

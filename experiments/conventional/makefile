@@ -472,7 +472,7 @@ geometry.exe : geohost.obj returns.obj mirret.obj cmpmir.obj &
 
 editor : editor.exe .SYMBOLIC
 
-editunit.obj : editunit.c edvideo.c lines.c line256.c line16.c modes16.c &
+editunit.obj : editunit.c codehelp.c edvideo.c lines.c line256.c line16.c modes16.c &
                clear2d.c grid2d.c screen2d.c bgeom.h bsprite.h vgaport.h
     $(CC) editunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
 

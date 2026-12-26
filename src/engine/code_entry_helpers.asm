@@ -1,4 +1,4 @@
-; CODE-base trap and BIOS print-screen helper.
+; CODE-base trap and alignment before the first routine.
 BITS 32
 
 code_base_trap:
@@ -6,7 +6,3 @@ code_base_trap:
     .halt:
     jmp short code_base_trap
     times 13 nop
-
-bios_print_screen:
-    int 0x5
-    ret

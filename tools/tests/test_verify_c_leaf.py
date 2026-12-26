@@ -714,8 +714,11 @@ class HorizontalLineSetupLeaf(unittest.TestCase):
         self.assertEqual(LEAF_CODE_SLICES['editor_map_000_'], ('draw2dscreen_', 0, 0x1e0, 3077))
         self.assertEqual(LEAF_CONTEXT_SHA256['draw2dscreen_'],
                          'b2199c82956507f7d9dee1a8041ba862217049af112c3fa912add96646e7c991')
+        from editor_map import GROUP
+        self.assertEqual(GROUP[:2], (('printscreeninterrupt_', 0), ('drawline256_', 3)))
+        self.assertEqual(GROUP[-1], ('draw2dscreen_', 3519))
         self.assertEqual(LEAF_CONTEXT_RECORD_SHA256['draw2dscreen_'],
-                         'afdea8da58d468a4d052f931934469b8b0f4b47ffaeb87b7e06f1744e2b468c2')
+                         '7e09b84d9c5495f13e080ac152367a2a80d586d8c8371011fbc5cf33b15bb620')
 
 
 class FreeRestorationCoverage(unittest.TestCase):

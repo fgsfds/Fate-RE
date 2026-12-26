@@ -799,9 +799,6 @@ NON_ROUTINE_KINDS.update({
 })
 
 GROUP_SLICES = {
-
-
-    'code_base_trap': (0, 19),
     'code_padding_5d088': (0, 257),
     'code_padding_5ff05': (2, 257),
     'code_padding_60321': (5, 257),

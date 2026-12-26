@@ -78,10 +78,31 @@ def check_templates(code, addresses):
             'Changed interaction or sprite references')
 
 
+def check_trap(rekit, clib, image, demo, link_map):
+    """Prove the vendor prefix separately from the twelve source objects."""
+    for exe, options in ((demo, ()), (image, ('--wlink-map', link_map, '--require-clean-map'))):
+        scan = report(rekit, 'omf-candidates', exe, clib, '--segment', 'BEGTEXT', *options)
+        match, = scan['inputs'][0]['matches']
+        placement, = match['placements']
+        segment = match['segment']
+        publics = [(p['name'], p['offset']) for p in match['publics']
+                   if p['segment'] == segment['segment'] and not p['local']]
+        require(match['member']['name'] == 'cstrt386' and segment['class'] == 'CODE'
+                and segment['size'] == match['literal_bytes'] == 16
+                and publics == [('___begtext', 3)] and not placement['bindings']
+                and placement['offset'] == 0 and placement['address'] == START - 16,
+                'Wrong CRT trap, entry point or CODE prefix')
+        if options:
+            require(placement['wlink']['supported'] and scan['wlink_map']['supported_placements'] == 1,
+                    'The startup map does not confirm the CRT trap')
+    return dict(member='cstrt386', segment='BEGTEXT', bytes=16, address=START - 16)
+
+
 def check_startup(stage, rekit, layouts, demo_layout, comparison, reference, demo, controls):
     image = stage / 'startup.exe'
     link_map = stage / 'startup.map'
-    library = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
+    clib = stage / 'lib386/dos/clib3r.lib'
+    library = sha256(clib.read_bytes()).hexdigest()
     require(library in IMAGES, 'Unknown startup runtime')
     digest, records, count, template_offset = IMAGES[library]
     le = report(rekit, 'le-summary', image)
@@ -122,6 +143,7 @@ def check_startup(stage, rekit, layouts, demo_layout, comparison, reference, dem
         require(pos['wlink']['supported'] and (pos['address'], match['segment']['size']) == (start, size),
                 'Unexpected Build or link-only support placement')
     return dict(sha256=digest, records=records, runtime_members=count, aliases=len(aliases),
+                vendor_prefix=check_trap(rekit, clib, image, demo, link_map),
                 initialized_bytes=4112, initialized_fields=27,
                 external_names=comparison['external_names'], providers=comparison['providers'])
 

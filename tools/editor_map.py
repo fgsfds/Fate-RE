@@ -1,10 +1,10 @@
-"""The seven-function editor and the C portions of its planar primitives."""
+"""The eight-function editor group and the C portions of its planar primitives."""
 ENTRY = 0x55227
 SIZE = 3077
 PUBLIC = 'draw2dscreen_'
-GROUP = (('drawline256_', 0), ('drawline16_', 1123), ('qsetmode640350_', 2348),
-         ('qsetmode640480_', 2491), ('clear2dscreen_', 2743), ('draw2dgrid_', 2841),
-         (PUBLIC, 3516))
+GROUP = (('printscreeninterrupt_', 0), ('drawline256_', 3), ('drawline16_', 1126),
+         ('qsetmode640350_', 2351), ('qsetmode640480_', 2494), ('clear2dscreen_', 2746),
+         ('draw2dgrid_', 2844), (PUBLIC, 3519))
 PRIMITIVES = (('map_wall_magnitude_', 0), ('map_set_color_', 7),
               ('map_start_pixel_', 10), ('map_latch_pixel_', 22))
 DIGESTS = {
@@ -14,7 +14,7 @@ DIGESTS = {
     'map_start_pixel_': '4fe35074efabaa02b74c7f9e530f509283fdf4a51ea27aba507c07e063bc7ea5',
     'map_latch_pixel_': '496a86f226aabbee08a1310ddd51d8da02782aba5f9ee3ee0fc627fe8b6ee9b9',
 }
-RECORD_DIGEST = 'afdea8da58d468a4d052f931934469b8b0f4b47ffaeb87b7e06f1744e2b468c2'
+RECORD_DIGEST = '7e09b84d9c5495f13e080ac152367a2a80d586d8c8371011fbc5cf33b15bb620'
 
 # Sixteen pixels per marker. Each call expands in place. Three-byte and
 # six-byte LEAs between calls depend on the displacement from the centre.

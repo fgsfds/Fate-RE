@@ -14,7 +14,7 @@ from code_attribution import assembly_bytes
 DEMO_CODE_SITES = 22549
 LINKED = (
     ('Interpolation and engine primitives', 1226, 67),
-    ('Map editor', 6593, 124),
+    ('Map editor', 6596, 124),
     ('Palette and input', 1936, 107),
     ('Slope renderer', 4303 - 823, 254),
     ('PCM mixer', 10408, 640),

@@ -399,7 +399,6 @@ fate/finalize_board_state boardfin
 fate/initialize_board_entry boardent
 fate/find_spawn_position spawnpos
 fate/resolve_teleport_destination telepdst
-engine/code_entry_helpers codehelp
 runtime/audio_driver_commands audcmds
 runtime/graphics_planar_scan planar2
 runtime/graphics_planar_setup planset

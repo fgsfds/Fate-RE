@@ -4142,7 +4142,7 @@ LEAVES.update({
 })
 
 LEAVES['wait_vertical_retrace_'] = (0x66182, 23)
-LEAVES['bios_print_screen_'] = (0x79a68, 3)
+LEAVES['printscreeninterrupt_'] = (0x79a68, 3)
 LEAVES['save_fpu_state_'] = (0x89bf7, 5)
 LEAVES['restore_fpu_state_'] = (0x89bfc, 4)
 LEAVES['or_masked_byte_'] = (0x991a5, 6)
@@ -16344,6 +16344,7 @@ DATA_OFFSETS.update({
     '_world_walls': 0x2310a0,
 })
 FUNCTION_ADDRESSES.update({
+    'printscreeninterrupt_': 0x54468,
     'drawline256_': 0x5446b,
 })
 LEAVES.update({

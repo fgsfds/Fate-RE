@@ -103,12 +103,13 @@ all five local jumps to the original restore sequences.
 These trials leave the exact build in place.
 
 The [editor link](../experiments/conventional/README.md#linked-map-editor)
-preserves a contiguous 6,593-byte source group. WCC386 10.0a generates
-three shared jumps to the same six-byte return, including the map
-renderer’s jump to the end of the first routine. WLINK 10.5 selects the
-single WLIB member with no external return stand-ins. The driver still
-supplies the timer callback and storage. Two clean links produced the
-same 175 native LE records and identical executable bytes.
+covers eight functions and 6,596 consecutive bytes. The October 1995
+`ENGINE.OBJ` places `printscreeninterrupt_` between `getmousevalues_`
+and `drawline256_`. Both WCC386 versions reproduce the interrupt and
+the seven following functions together. The three shared returns
+still jump to the last six bytes of `drawline256_`. WLINK 10.5 selects
+one WLIB member. The driver supplies a timer callback and storage.
+Three clean links reproduced all 175 LE records and the same executable.
 
 The [slope link](../experiments/conventional/README.md#linked-slope-renderer)
 combines a whole renderer with three existing source objects. The two
@@ -387,7 +388,9 @@ including startup and two graphics members for the client. The tested
 CLIB3R.LIB startup member cstrt386 has a 727-byte _TEXT and 34 bindings
 at the original entry 0x5ff08. The tested GA and 10.5 members fail this
 complete segment comparison. Select _TEXT explicitly since the startup
-object also contains BEGTEXT. This supports the 10.0a library hypothesis.
+object also contains BEGTEXT. The startup trial verifies the 16-byte
+BEGTEXT segment separately. Both kits reproduce it at the start of CODE.
+The matching 10.0a startup body is stronger evidence for the library version.
 It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client
 object flags include 0x40, absent from Fate, and the data base differs.

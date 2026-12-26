@@ -62,13 +62,13 @@ MOVEMENT = Trial('moveunit', 'movement.lib', {
     '16f08db72c6e38f5a1ad833ebae4d9ff98f9b04da8191594aa3f564febf8629f',
     '9787252e12a8f42e0e3bc0ae251a65f79874890438e165396d2d13c7069687d8')
 EDITOR = Trial('editunit', 'editor.lib', {
-    'editor16': ('drawline256_', 'drawline16_', 'qsetmode640350_', 'qsetmode640480_',
+    'editor16': ('printscreeninterrupt_', 'drawline256_', 'drawline16_', 'qsetmode640350_', 'qsetmode640480_',
                  'clear2dscreen_', 'draw2dgrid_'),
     'screen2d': ('draw2dscreen_',),
-}, 6593, 124, 19, 3, 1,
-    '1613bd9606166009bd4020797d73519457ab8babbabee7c7e59491f059f13b52',
-    '9073571edb80ce4e18ecbe7c3bdb5fc7a962fce293fffb2616ebe9b452fbe827')
-EDITOR_IMAGE = '7b36a54fb0f5055b71ce6cb0c2fa68d796369babfa44d726da0401968831fe9e'
+}, 6596, 124, 19, 3, 1,
+    '2cc3c6093f873da2a5db64a51110486f4919c3a98252993be0b3dec9a2c22e57',
+    'b232af84093ad39d824846214bd201308df49d093af208270cb22664f742312b')
+EDITOR_IMAGE = '346dcd142608145a6067a9ab6b77ff99ab8bf00dc3d2bc6f5bee4e0dbdd8fa2a'
 WALLS = Trial('wallunit', 'walls.lib',
               {'wcols100': ('wallscan_', 'maskwallscan_'), 'ega100': ('draw_ega_text_',)},
               6909, 371, 45, 7, 1,
@@ -255,12 +255,12 @@ def check_editor(stage, rekit, controls, historical, reference):
             proof = result['wlink_map']
             require(position['wlink']['supported'] and not proof['diagnostics'] and not proof['unsupported_inputs']
                     and (proof['supported_placements'], proof['public_names'], proof['referenced_names'])
-                    == (2, 9, 35), 'Editor map coverage')
+                    == (2, 10, 35), 'Editor map coverage')
 
     placement(exe, 0x10036, '--wlink-map', link_map, '--require-clean-map')
     if reference:
         require(sha256(reference.read_bytes()).hexdigest() == DEMO, 'Unknown reference')
-        placement(reference, 0x5446b)
+        placement(reference, 0x54468)
     prefix, last = EDITOR.groups.values()
     if historical:
         require(sha256(historical.read_bytes()).hexdigest() == ENGINE_SHA, 'Unknown historical object')
@@ -375,10 +375,10 @@ def check(stage, rekit, controls=None, historical=None, *, trial=NATIVE, referen
         result['shared_returns'] = len(jumps)
         result['owners'] = Counter(j['target_public']['names'][0] for j in jumps)
     if trial == EDITOR:
-        require([p['offset'] for p in layout['layout']['publics']] == [0, 1123, 2348, 2491, 2743, 2841, 3516]
+        require([p['offset'] for p in layout['layout']['publics']] == [0, 3, 1126, 2351, 2494, 2746, 2844, 3519]
                 and [(j['next_site'], j['target_public']['delta']) for j in jumps]
-                == [(2348, 1117), (3516, 1117), (6593, 1117)]
-                and exits == {6589: ('draw2dscreen_', 'drawline256_', 1117)}, 'Editor returns')
+                == [(2351, 1117), (3519, 1117), (6596, 1117)]
+                and exits == {6592: ('draw2dscreen_', 'drawline256_', 1117)}, 'Editor returns')
         result.update(check_editor(stage, rekit, controls, historical, reference))
         result['shared_returns'] = len(jumps)
         result['owners'] = Counter(j['target_public']['names'][0] for j in jumps)

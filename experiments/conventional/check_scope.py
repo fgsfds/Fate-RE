@@ -42,7 +42,7 @@ def trials():
     baseline = ('setinterpolation_', 'stopinterpolation_', 'updateinterpolations_',
                 'dointerpolations_', 'restoreinterpolations_', 'ksqrt_', 'krand_')
     yield leaves(baseline) + units({'slphgt': SLOPES.units['slphgt']})
-    yield [(FUNCTION_ADDRESSES['drawline256_'], EDITOR.size, EDITOR.absolute)]
+    yield [(FUNCTION_ADDRESSES['printscreeninterrupt_'], EDITOR.size, EDITOR.absolute)]
     yield units(PALETTE.units)
     yield units(SLOPES.units)
     yield units(PCM.units)

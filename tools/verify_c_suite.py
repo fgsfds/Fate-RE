@@ -426,7 +426,7 @@ OBJECT_NAMES['u32_to_float_'] = 'u32float'
 OBJECT_NAMES['i32_to_float_'] = 'i32float'
 OBJECT_NAMES['truncate_float_'] = 'flttrunc'
 OBJECT_NAMES['truncate_float_zero_'] = 'flttrunc'
-OBJECT_NAMES['bios_print_screen_'] = 'codehelp'
+OBJECT_NAMES['printscreeninterrupt_'] = 'editor16'
 OBJECT_NAMES['save_fpu_state_'] = 'spawnfpu'
 OBJECT_NAMES['restore_fpu_state_'] = 'spawnfpu'
 OBJECT_NAMES['or_masked_byte_'] = 'gfxbits'
@@ -4141,7 +4141,7 @@ GROUPS = {
                       'lookup_type_index_', 'spawn_sprite_at_position_')),
     'slopes': (425, ('alignceilslope_', 'alignflorslope_')),
     'vgapal': (50, ('wait_vertical_retrace_', 'write_vga_palette_')),
-    'editor16': (6593, ()),
+    'editor16': (6596, ()),
     'edpixels': (40, ()),
 }
 
