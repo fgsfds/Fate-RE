@@ -7,6 +7,7 @@ import sys
 
 from check_collide import COLLIDE
 import check_defaults
+import check_emulator
 import check_front
 import check_hmi
 import check_menus
@@ -83,6 +84,7 @@ def trials():
     yield check_scripts.RANGES + [row[:3] for row in check_scripts.ENGINE.values()]
     yield [(start, size, None) for start, size, _ in map(check_streams.layout, check_streams.CODE)]
     yield [(start, size, None) for start, size, _ in map(check_strings.layout, check_strings.CODE)]
+    yield check_emulator.RANGES
 
 
 def verify(image):

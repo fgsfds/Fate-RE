@@ -18,7 +18,7 @@ The source figures use the **Default (10.5)** build.
 | Restored C | **90.311%** | `█████████████████████▋░░` |
 | ASM to reconstruct | **1.749%** | `▍░░░░░░░░░░░░░░░░░░░░░░░` |
 | ASM to keep | **6.653%** | `█▋░░░░░░░░░░░░░░░░░░░░░░` |
-| WMAKE / WLINK | **75.432%** | `██████████████████▏░░░░░` |
+| WMAKE / WLINK | **78.530%** | `██████████████████▉░░░░░` |
 | Precompiled libraries | **0.000%** | `░░░░░░░░░░░░░░░░░░░░░░░░` |
 
 <details>
@@ -66,13 +66,13 @@ The 10.0a units use 1,364 more inline assembly bytes.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 312,769 distinct CODE bytes (75.432%).
-WLINK placed 312,769 of those bytes (75.432% of demo CODE)
+WMAKE built 325,617 distinct CODE bytes (78.530%).
+WLINK placed 325,617 of those bytes (78.530% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **17,874 of 22,549 unique LE relocation
-sites in demo CODE (79.267%)**. This measures the
+The linked ranges contain **18,274 of 22,549 unique LE relocation
+sites in demo CODE (81.041%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -103,6 +103,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Level scripts and gameplay | WLINK | 7,441 | 532 |
 | Stream and DOS file services | WLINK | 7,331 | 54 |
 | String and memory functions | WLINK | 1,255 | 10 |
+| x87 emulator and startup | WLINK | 12,848 | 400 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -137,12 +138,15 @@ pointer and both references to the interrupt vector table. The total
 excludes the test harness, CLIB3R support code and linker padding.
 The string trial links 21 CODE modules without a runtime library. It
 shares 299 bytes with the stream trial, including both assembly fills.
+The menu trial also links the x87 emulator and its two startup callbacks
+from a source-built library. The exact build keeps its existing C for
+these ranges. This link adds no restored C credit.
 The network trial includes
 the two engine heap wrappers and all 15 packet exits. The multiplayer
 trial links that same library to input, frame processing, packet reception,
 the overlay and player synchronization. It adds 15 internal calls. The counts
-exclude test callers, temporary return stubs and runtime
-libraries. See the [build experiments](experiments/conventional/README.md)
+exclude test callers, temporary return stubs and precompiled library
+code. See the [build experiments](experiments/conventional/README.md)
 for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).
 
 </details>

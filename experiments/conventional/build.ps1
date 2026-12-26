@@ -106,11 +106,13 @@ if ($legacyLink) {
     }
     foreach ($path in $legacy.Keys) {
         if ($Target -eq 'strings' -and $path -like '*.lib') { continue }
+        if ($Target -eq 'menus' -and $path -eq 'lib386/dos/emu387.lib') { continue }
         $dest = $path -replace '^bin/', 'binw/'
         Copy-PinnedInput (Join-Path $Watcom100a $path) $dest $legacy[$path]
     }
 } elseif (!$archiveOnly -and $Target -ne 'strings') {
     foreach ($path in 'lib386/dos/clib3r.lib', 'lib386/dos/emu387.lib') {
+        if ($Target -eq 'menus' -and $path -eq 'lib386/dos/emu387.lib') { continue }
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
 }
@@ -334,6 +336,8 @@ if ($Target -eq 'menus') {
         'src/fate/dosio.h' = 'dosio.h'
         'src/fate/saverow.h' = 'saverow.h'
         'experiments/conventional/menuhost.c' = 'menuhost.c'
+        'experiments/conventional/386inite.asm' = '386inite.asm'
+        'experiments/conventional/emu387.asm' = 'emu387.asm'
         'experiments/conventional/menus.lst' = 'menus.lst'
         'experiments/conventional/menus.rsp' = 'menus.rsp'
     }
@@ -987,7 +991,7 @@ if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'g
     }
 }
 $includes = @{}
-if ($Target -in 'hmi', 'streams', 'strings') {
+if ($Target -in 'hmi', 'streams', 'strings', 'menus') {
     $assemblyFiles = Get-ChildItem -LiteralPath $stage -File | Where-Object { $_.Extension -in '.asm', '.inc' }
     foreach ($file in $assemblyFiles) {
         $file.LastWriteTime = $sourceTime
@@ -1116,7 +1120,7 @@ if ($isolated) {
         }
         if ($Target -eq 'menus') {
             $members += 'itemsel', 'gamecfg', 'animdefs', 'arcdefs', 'menudefs', 'capmain', 'cfgmenu',
-                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost'
+                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost', '386inite', 'emu387'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
@@ -1129,6 +1133,8 @@ if ($isolated) {
                 'loadslot' { 'svgame.c' }
                 'saveslot' { 'svgame.c' }
                 'sprret'   { 'mirret.asm' }
+                'emu387'   { 'emu387.asm' }
+                '386inite' { '386inite.asm' }
                 'mixserv'  { 'mixserv.asm' }
                 default    { "$object.c" }
             }
@@ -1140,6 +1146,28 @@ if ($isolated) {
         }
     } else {
         Assert-UnitInputs $unit $files.Name
+    }
+}
+if ($Target -eq 'menus') {
+    # The pinned NASM is a Windows binary. Both WMAKE processes read the
+    # same rules. All compilation, library creation and linking stay in DOS.
+    New-Item -ItemType Directory -Path (Join-Path $stage 'binnt') | Out-Null
+    Copy-PinnedInput (Join-Path $Watcom 'binnt/wmake.exe') 'binnt/wmake.exe' '0bcf15db07ebb0c716a0dd77b0458c7b582624167742e604d22024c8caf2fc7f'
+    Copy-PinnedInput (Join-Path $inputs 'nasm/nasm.exe') 'binnt/nasm.exe' '04ec2385879f7e1c45dbe76c4020970555de48eeb97c23f59620ede061328f51'
+    Push-Location -LiteralPath $stage
+    try {
+        & .\binnt\wmake.exe fpasm *> nasm.log
+        if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath 'emu387.obj') -or
+            !(Test-Path -LiteralPath '386inite.obj')) {
+            throw "NASM build failed. Inspect $stage\nasm.log"
+        }
+        # WLIB puts each input's DOS file time into the archive. Use the same
+        # reproducible stage time as the source files before building it.
+        foreach ($obj in '386inite.obj', 'emu387.obj') {
+            (Get-Item -LiteralPath $obj).LastWriteTime = $sourceTime
+        }
+    } finally {
+        Pop-Location
     }
 }
 $dosPath = if ($legacyLink) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
@@ -1244,7 +1272,7 @@ $required = switch ($Target) {
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'syncplay' { 'syncplay.exe', 'syncplay.map', 'netlink.lib'; $objects }
     'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib'; $objects }
-    'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
+    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'lib386/dos/emu387.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'sprdefs.obj', 'gchost.obj'; $objects }

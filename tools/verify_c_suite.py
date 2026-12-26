@@ -641,8 +641,10 @@ OBJECT_NAMES.update(dict.fromkeys(FLOAT_FALLBACK, 'fltfback'))
 DOS_EXIT_WRAPPERS = ('exit_', '_exit_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_EXIT_WRAPPERS, 'exitwrap'))
 
+EMULATOR_CALLBACKS = ('__init_387_emulator', '__fini_387_emulator')
+OBJECT_NAMES.update(dict.fromkeys(EMULATOR_CALLBACKS, 'ini387'))
 DOS_RUNTIME_TRANSFERS = (
-    'runtime_init_thunk_', 'runtime_fini_thunk_', 'console_exit_thunk_', 'shutdown_all_streams_',
+    'console_exit_thunk_', 'shutdown_all_streams_',
     'fnop_', 'skip_register_operation_', 'skip_memory_operation_',
 )
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
@@ -3820,9 +3822,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
     ),
     'rndsst': (('round_single_store', 0), ('round_double_overflow_mask', 10)),
     'rtthunk': (
-        ('runtime_init_thunk_', 0), ('runtime_fini_thunk_', 5),
-        ('console_exit_thunk_', 10), ('shutdown_all_streams_', 15),
-        ('fnop_', 27), ('skip_register_operation_', 27), ('skip_memory_operation_', 27),
+        ('console_exit_thunk_', 0), ('shutdown_all_streams_', 5),
+        ('fnop_', 17), ('skip_register_operation_', 17), ('skip_memory_operation_', 17),
     ),
 }
 COMPILER_GROUP_PUBLIC_LAYOUTS['editor16'] = _editor.GROUP
@@ -3881,7 +3882,8 @@ GROUPS = {
     'fcomdbl': (64, ('fcom_m64real_', 'fcomp_m64real_')),
     'fpudam': (132, ('fadd_m64real_', 'fmul_m64real_', 'fld_m64real_')),
     'fpudsv': (140, ('fsub_m64real_', 'fsubr_m64real_', 'fdiv_m64real_', 'fdivr_m64real_')),
-    'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
+    'ini387': (10, EMULATOR_CALLBACKS),
+    'rtthunk': (22, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (57, FORMATTED_OUTPUT),
     'fltfback': (29, FLOAT_FALLBACK),

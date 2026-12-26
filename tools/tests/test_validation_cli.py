@@ -131,9 +131,10 @@ class TargetedFixtureModes(unittest.TestCase):
                                    fixtures=False, jobs=1)
             (build / 'vidmsgs.obj').write_bytes(b'strings')
             (build / 'dosdesc.obj').write_bytes(b'with-pointer')
+            (build / 'crtinitr.obj').write_bytes(b'callbacks')
             stack.enter_context(patch.object(restore, 'verified_reference', return_value=b'original'))
             stack.enter_context(patch.object(restore, 'compile_units', return_value={}))
-            keys = {name: {'key': 'fresh'} for name in ('vidmsgs', 'dosdesc')}
+            keys = {name: {'key': 'fresh'} for name in ('vidmsgs', 'dosdesc', 'crtinitr')}
             stack.enter_context(patch.object(restore, 'assert_fresh', return_value=keys))
             stack.enter_context(patch('validation_workflow.validation_inputs', return_value={}))
             code = stack.enter_context(patch.object(restore, 'verify_objects'))
@@ -141,7 +142,12 @@ class TargetedFixtureModes(unittest.TestCase):
             table = dict(bytes=88, le_targets=1)
             descriptors = stack.enter_context(patch('verify_initialized_suite.verify_descriptors',
                                                     return_value=table))
-            report = restore.targeted(args, ['vidmsgs', 'dosdesc'])
+            records = dict(bytes=47, loaded_bytes=48, le_targets=8)
+            startup = stack.enter_context(patch('verify_initialized_suite.verify_crt_records',
+                                                return_value=records))
+            report = restore.targeted(args, ['vidmsgs', 'dosdesc', 'crtinitr'])
+            startup.assert_called_once_with(b'original', b'callbacks')
+            self.assertEqual(report['initialized_data']['crtinitr'], dict(bytes=47, spans=[records]))
             descriptors.assert_called_once_with(b'original', b'with-pointer')
             self.assertEqual(report['initialized_data']['dosdesc'], dict(bytes=88, spans=[table]))
             data.assert_called_once_with('vidmsgs', b'original', b'strings')

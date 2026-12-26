@@ -23,8 +23,7 @@ def section_verifiers():
     return owners
 
 
-def verify_descriptors(exe, descriptor_object, loaded=None, pointers=None):
-    """Check the complete descriptor table and its self-reference in either validation path."""
+def verification_views(exe, loaded, pointers):
     if loaded is None:
         from check_start_hook import image
         if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
@@ -32,6 +31,47 @@ def verify_descriptors(exe, descriptor_object, loaded=None, pointers=None):
         loaded = image(exe)
     if pointers is None:
         pointers = read_le_fixups(exe)['pointers']
+    return loaded, pointers
+
+
+def verify_crt_records(exe, crt_blob, loaded=None, pointers=None):
+    """Check all eight callbacks including the loader-supplied final byte."""
+    loaded, pointers = verification_views(exe, loaded, pointers)
+    raw, ds = 0xb4fb4, 0x199b4
+    from bind_crt_records import TARGETS as targets, bind_crt_records
+    tables = bind_crt_records(crt_blob)
+    size = 6 * len(targets)
+    header = struct.unpack_from('<I', exe, 0x3c)[0]
+    pages, = struct.unpack_from('<I', exe, header + 0x14)
+    page_size, final_page_size = struct.unpack_from('<II', exe, header + 0x28)
+    page_data, = struct.unpack_from('<I', exe, header + 0x80)
+    stored_end = page_data + (pages - 1) * page_size + final_page_size
+    stored_size = size - 1
+    address = 0x80000 + ds
+    expected = {address + 6 * i + 2: target for i, target in enumerate(targets)}
+    if (len(tables) != size or stored_end != len(exe) or stored_end != raw + stored_size
+            or tables[:stored_size] != exe[raw:stored_end] or tables[stored_size:] != b'\0'
+            or {site: target for site, target in pointers.items()
+                if address <= site < address + size} != expected):
+        raise ValueError('CRT table DATA differs')
+    relocated = bytearray(tables)
+    for site, target in expected.items():
+        offset = site - address
+        if struct.unpack_from('<I', tables, offset)[0] + 0x10000 != target:
+            raise ValueError('CRT table CODE operand differs')
+        struct.pack_into('<I', relocated, offset, target)
+    if relocated != loaded[address:address + size]:
+        raise ValueError('Loaded CRT table DATA differs')
+    return dict(kind='CRT initializer and finalizer records',
+                object='crtinitr.obj', object_sha256=hashlib.sha256(crt_blob).hexdigest(),
+                bytes=stored_size, loaded_bytes=size,
+                payload_sha256=hashlib.sha256(tables).hexdigest(),
+                raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(expected))
+
+
+def verify_descriptors(exe, descriptor_object, loaded=None, pointers=None):
+    """Check the complete descriptor table and its self-reference in either validation path."""
+    loaded, pointers = verification_views(exe, loaded, pointers)
     raw, ds = 0xb20b4, 0x16ab4
     from bind_dos_descriptor_defaults import bind_descriptor_defaults
     descriptor_defaults, _ = bind_descriptor_defaults(descriptor_object)
@@ -249,37 +289,7 @@ def verify(exe, directory, binaries):
                      binary='spawn_defaults.bin', bytes=8,
                      payload_sha256=hashlib.sha256(hooks).hexdigest(),
                      raw_offset=hex(raw), ds_offset=hex(ds), le_targets=2))
-    raw, ds = 0xb4fb4, 0x199b4
-    from bind_crt_records import TARGETS as targets, bind_crt_records
-    crt_blob = (directory/'crtinitr.obj').read_bytes()
-    tables = bind_crt_records(crt_blob)
-    size = 6 * len(targets)
-    header = struct.unpack_from('<I', exe, 0x3c)[0]
-    pages, = struct.unpack_from('<I', exe, header + 0x14)
-    page_size, final_page_size = struct.unpack_from('<II', exe, header + 0x28)
-    page_data, = struct.unpack_from('<I', exe, header + 0x80)
-    stored_end = page_data + (pages - 1) * page_size + final_page_size
-    stored_size = size - 1
-    address = 0x80000 + ds
-    expected = {address + 6 * i + 2: target for i, target in enumerate(targets)}
-    if (len(tables) != size or stored_end != len(exe) or stored_end != raw + stored_size
-            or tables[:stored_size] != exe[raw:stored_end] or tables[stored_size:] != b'\0'
-            or {site: target for site, target in pointers.items()
-                if address <= site < address + size} != expected):
-        raise ValueError('CRT table DATA differs')
-    relocated = bytearray(tables)
-    for site, target in expected.items():
-        offset = site - address
-        if struct.unpack_from('<I', tables, offset)[0] + 0x10000 != target:
-            raise ValueError('CRT table CODE operand differs')
-        struct.pack_into('<I', relocated, offset, target)
-    if relocated != loaded[address:address + size]:
-        raise ValueError('Loaded CRT table DATA differs')
-    rows.append(dict(kind='CRT initializer and finalizer records',
-                     object='crtinitr.obj', object_sha256=hashlib.sha256(crt_blob).hexdigest(),
-                     bytes=stored_size, loaded_bytes=size,
-                     payload_sha256=hashlib.sha256(tables).hexdigest(),
-                     raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(expected)))
+    rows.append(verify_crt_records(exe, (directory/'crtinitr.obj').read_bytes(), loaded, pointers))
     residual = (binaries/'remaining_initialized_data.bin').read_bytes()
     offset = 0
     for ds, size, sites in (

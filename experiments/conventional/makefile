@@ -446,12 +446,24 @@ dlgstate.obj : dlgstate.c menurows.h menurec.h gameset.h
 menuhost.obj : menuhost.c saverow.h menurec.h bgeom.h bsprite.h
     $(CC) menuhost.c /4r /s /od /bt=dos /fo=$@
 
+# Run the NASM rules with host WMAKE before starting DOS WMAKE.
+fpasm : 386inite.obj emu387.obj .SYMBOLIC
+
+emu387.obj : emu387.asm
+    binnt\nasm.exe -f obj -Ox -Werror -o $@ emu387.asm
+
+386inite.obj : 386inite.asm
+    binnt\nasm.exe -f obj -Ox -Werror -o $@ 386inite.asm
+
+lib386\dos\emu387.lib : 386inite.obj emu387.obj
+    $(AR) $@ /n /b -+emu387.obj -+386inite.obj
+
 menus.lib : menuunit.obj keyunit.obj demomenu.obj helpmenu.obj mouseui.obj diffmenu.obj audmenu.obj ctlmenu.obj menus.lst
     $(AR) menus.lib /n /b @menus.lst
 
 menus.exe : itemsel.obj gamecfg.obj animdefs.obj arcdefs.obj menudefs.obj &
             capmain.obj menus.lib cfgmenu.obj dlgstate.obj gameinit.obj shutstat.obj &
-            frameprf.obj lvldefs.obj audset.obj menuhost.obj menus.rsp
+            frameprf.obj lvldefs.obj audset.obj menuhost.obj lib386\dos\emu387.lib menus.rsp
     $(LD) @menus.rsp
 
 # The 11 complete HMI C modules retain the unoptimized 386 calling convention.

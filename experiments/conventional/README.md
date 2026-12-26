@@ -1306,14 +1306,15 @@ text selection and configuration. It then links the [tile preload and
 startup](../../src/fate/initialize_game_subsystems.c), [shutdown, level
 selection and main loop](../../src/fate/frame_prefix.c) and the audio
 settings shared with the front end. Each map selects 74 CLIB3R members,
-the two MATH387R members
-`fchop` and `dosinite`, and EMU387. The [harness](menuhost.c) supplies
-storage and external callbacks. **Never run this image.**
+the MATH387R members `fchop` and `dosinite`, and both members of the
+[source-built emulator](#source-built-x87-emulator). The [harness](menuhost.c)
+supplies storage and external callbacks. **Never run this image.**
 
-Use matching-decomp 2.5.223 or newer and a Python environment with
-Capstone for verification. Add `-Watcom100a work/historical-kit` to
-both builds for the older compiler, linker and CRT. Only the verifier
-uses the demo and the loose exact-build objects.
+Use matching-decomp 2.5.231 or newer and a Python environment with
+Capstone for verification. Include `binnt/wmake.exe` in the 10.5 kit.
+Add `-Watcom100a work/historical-kit` to both builds for the older compiler,
+linker and CRT. Only the verifier uses the demo and the loose exact-build
+objects.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target menus
@@ -1369,12 +1370,49 @@ the linked ranges, including 44 relative targets.
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
 | 10.5 | 1,819 | 1,817 | `810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50` |
-| 10.0a and 10.0 | 1,817 | 1,816 | `01780996b5e95687051719a0b370624eb25dea9b44a73fb7df8ff63812dfe13b` |
+| 10.0a and 10.0 | 1,817 | 1,816 | `19b5612d4e1f220b83c000c50d4c7d29b1a0fe7317da7eb36a35d1d8861a538d` |
 
 Two fields cross pages in the 10.5 link and one crosses in the older
 link. Each pair of clean stages gave identical objects and executable
 bytes. Only the eight WLIB member timestamps can differ. The older link
 matches the first 10,832 demo bytes.
+
+### Source-built x87 emulator
+
+[386inite.asm](386inite.asm) and [emu387.asm](emu387.asm) come unchanged
+from [Deer-RE at 5cf2ec5e](https://github.com/fgsfds/Deer-RE/tree/5cf2ec5e33ea984baddbb74340ff38d91d472eac/src/runtime).
+Deer-RE reconstructed the shared Watcom library in NASM using Fate-RE's
+earlier labels and dispatch boundaries. The shared library member contains
+no game routines.
+
+Windows WMAKE 10.5 runs `fpasm` with the pinned NASM. DOS WMAKE uses the
+same [makefile](makefile) and WLIB 10.5 to build `lib386/dos/emu387.lib`.
+WLIB records input timestamps, so the stage sets both object timestamps to
+local noon on January 1, 2000. All four fresh stages produced archive SHA-256
+`25aad6cff2fabba62a98a8c4c2da64683f33fbd6bc9511836d4691e1c4b0ebf3`.
+The menu build does not stage a vendor EMU387 library. The existing linker
+response selects both rebuilt members.
+
+[Verification](check_emulator.py) compares the five initialized sections
+with the loose objects and resolves the following fields in both the
+linked image and the demo.
+
+| Section | Demo address or DATA offset | Bytes | References |
+| --- | ---: | ---: | --- |
+| Startup transfers | `0x60322` | 10 | 2 relative jumps |
+| XI and YI registrations | `0x199ba` and `0x199d8` | 12 | 2 relocated CODE pointers |
+| Software emulator | `0x67a44` | 12,838 | 292 relative and 400 absolute |
+| Emulator state | `0x17410` | 122 | None |
+
+The trial adds 12,848 distinct CODE bytes and 400 LE sites. These overlap
+the exact build's existing C and assembly. The precompiled CLIB3R and
+MATH387R support members in this trial receive no source or linker credit.
+
+For optional post-link controls, append `--compare-emu tools/inputs/watcom/lib386/dos/emu387.lib`
+and `--compare-menu PATH/menus.exe` to the verifier command above. Use a
+menu executable from revision `b901f132` built with the same kit. The
+[linker comparison](../../docs/HISTORICAL-LINKING.md#x87-library-and-fixup-order)
+explains the older linker's different file hash.
 
 ## Linked HMI drivers and timers
 

@@ -3,6 +3,16 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Emulator startup
+
+The [initialization and shutdown transfers](../src/runtime/emulator_init.c)
+now form a separate C module. They share their Watcom names with the
+[startup records](../src/runtime/crt_init_records.c) through
+[rtinit.h](../src/runtime/rtinit.h). The focused check verifies all eight
+registrations, including the final zero byte supplied by the loader.
+The [WLINK trial](HISTORICAL-LINKING.md#x87-library-and-fixup-order) tests
+the original assembly alignment independently.
+
 ### String scanning, radix conversion and video modes
 
 [Substring search](../src/runtime/strstr.c) now uses compiler intrinsics for

@@ -37,6 +37,7 @@ LINKED = (
     ('Stream and DOS file services', 7331, 54),
     # The stream trial already covers memset, toupper, both fill functions and _fmemmove.
     ('String and memory functions', 1554 - 24 - 14 - 163 - 98, 10),
+    ('x87 emulator and startup', 12838 + 10, 400),
 )
 ARCHIVED = ()
 
@@ -134,13 +135,16 @@ def trial_details(total):
         'pointer and both references to the interrupt vector table. The total',
         'excludes the test harness, CLIB3R support code and linker padding.',
         'The string trial links 21 CODE modules without a runtime library. It',
-    'shares 299 bytes with the stream trial, including both assembly fills.',
-    'The network trial includes',
+        'shares 299 bytes with the stream trial, including both assembly fills.',
+        'The menu trial also links the x87 emulator and its two startup callbacks',
+        'from a source-built library. The exact build keeps its existing C for',
+        'these ranges. This link adds no restored C credit.',
+        'The network trial includes',
         'the two engine heap wrappers and all 15 packet exits. The multiplayer',
         'trial links that same library to input, frame processing, packet reception,',
         'the overlay and player synchronization. It adds 15 internal calls. The counts',
-        'exclude test callers, temporary return stubs and runtime',
-        'libraries. See the [build experiments](experiments/conventional/README.md)',
+        'exclude test callers, temporary return stubs and precompiled library',
+        'code. See the [build experiments](experiments/conventional/README.md)',
         'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',
         '',
         '</details>',

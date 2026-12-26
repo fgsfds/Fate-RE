@@ -1038,14 +1038,14 @@
     {
       "kind": "CRT initializer and finalizer records",
       "object": "crtinitr.obj",
-      "object_sha256": "a26340513cc3e4f79f21adb210e3df4051a171fceda64895a7b8cdfdc605c484",
+      "object_sha256": "fdafb9ac798a00290481e499e154a8b1d1cd8ebe6eb35e5f04744be6f02c768e",
       "bytes": 47,
       "loaded_bytes": 48,
       "payload_sha256": "085419dd5d94c3429e5d32b3141dfffb7c113774748613f1be2ce37416764a94",
       "raw_offset": "0xb4fb4",
       "ds_offset": "0x199b4",
       "le_targets": 8,
-      "object_content_sha256": "c967c0106b344f0f28a3a04f70841694c907b0da439866ed631726dd75b3cb2c"
+      "object_content_sha256": "09616e565b88608b02b3fdaf56302820fd337384070a69b5b2b116213e8590d6"
     },
     {
       "kind": "initialized fields, strings or padding",

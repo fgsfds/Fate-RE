@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path, PureWindowsPath
 
+import check_emulator
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
 from check_storage import data_scopes, local_fields
 from verify import DEMO, report, require
@@ -51,7 +52,7 @@ initfile ioexit qwrit hook387 8087cw save8087 ini87386 fputc ioalloc cinit ___ar
 allocfp fclose d_setvec chktty amblksiz memalloc grownear nmemneed heapmod nfree gtpid ftell remove
 minreal heapen sbrk386 tell unlnk""".split())
 IMAGES = {
-    LEGACY: (10832, 1817, 1, '01780996b5e95687051719a0b370624eb25dea9b44a73fb7df8ff63812dfe13b'),
+    LEGACY: (10832, 1817, 1, '19b5612d4e1f220b83c000c50d4c7d29b1a0fe7317da7eb36a35d1d8861a538d'),
     CLIB105: (11392, 1819, 2, '810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50'),
 }
 SIGNATURES = {
@@ -327,7 +328,7 @@ def dialogs(stage, rekit, image, reference, digest, targets):
                 data_sites=376, providers=len(groups), internal=len(fields))
 
 
-def verify(stage, rekit, reference, controls=None):
+def verify(stage, rekit, reference, controls=None, *, vendor=None, control=None):
     demo = reference.read_bytes()
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
@@ -341,6 +342,7 @@ def verify(stage, rekit, reference, controls=None):
             'Unexpected menu image or LE layout')
     if key == LEGACY:
         require(demo[:header] == image.read_bytes()[:header], 'DOS stub or alignment changed')
+    emulator = check_emulator.verify(stage, rekit, reference, key, vendor=vendor, control=control)
     lib = stage / 'menus.lib'
     scopes = batch_scopes(rekit, lib, UNITS, controls if key == CLIB105 else None, direct=DIRECT)
     signature = scope_digest({'menuunit': scopes['menuunit']})
@@ -393,7 +395,7 @@ def verify(stage, rekit, reference, controls=None):
                 absolute=sum(s[2] for s in units.values()), relative=sum(s[3] for s in units.values()),
                 demo_code=demo_code, internal=matched, data=storage,
                 shared_exits=shared_returns(rekit, lib), runtime_members=len(CRT),
-                linked=linked, demo=original)
+                linked=linked, demo=original, emulator=emulator)
 
 
 if __name__ == '__main__':
@@ -403,11 +405,15 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--controls', type=Path, help='Exact build directory with the loose menu object')
     parser.add_argument('--repeat', type=Path, help='A second clean stage made with the same compiler')
+    parser.add_argument('--compare-emu', type=Path, help='Original EMU387 library, for comparison only')
+    parser.add_argument('--compare-menu', type=Path, help='Earlier menus.exe linked with that library')
     args = parser.parse_args()
-    results = verify(args.stage, args.rekit, args.reference, args.controls)
+    results = verify(args.stage, args.rekit, args.reference, args.controls,
+                     vendor=args.compare_emu, control=args.compare_menu)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
-        for unit in (*UNITS, *DIRECT, *DEFAULTS, 'lvldefs', 'shutstat', 'capmain', 'cfgmenu', 'dlgstate', 'menuhost'):
+        for unit in (*UNITS, *DIRECT, *DEFAULTS, 'lvldefs', 'shutstat', 'capmain', 'cfgmenu', 'dlgstate', 'menuhost',
+                     '386inite', 'emu387'):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed menu build')

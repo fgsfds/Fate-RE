@@ -848,6 +848,41 @@ order for this trial. The 10.0a kit needs its own `LIB386/DOS/GRAPH.LIB`.
 The remaining host storage has no claim to the final DATA or BSS layout.
 Replace individual host definitions as their producers become linkable.
 
+## x87 library and fixup order
+
+The [menu trial](../experiments/conventional/README.md#source-built-x87-emulator)
+replaces both EMU387 members with relocatable NASM source. WLINK finds
+the two entry jumps through the startup registrations. Five positions in
+the demo and four in the linked trial have the right pair of jump opcodes.
+Only one in each image agrees with both relocated priority-one XI and YI
+records. Checking the two incoming pointers prevents a false match.
+
+The two [C transfers](../src/runtime/emulator_init.c) produce the correct
+ten instruction bytes. In a separate C probe, `#pragma data_seg` selects
+the correct registration sections. Byte alignment puts the first jump
+one byte early after the 29-byte `__CHP`. The demo has a padding byte at
+`0x60321`. `/ot` can add padding *between* the jumps. None of the 53
+compiler and layout variants tested supplied just the required leading
+alignment. The conventional trial therefore uses the word-aligned assembly
+member. The exact build keeps both transfers in C.
+
+Across the two rebuilt members, all 696 references resolve as in the
+vendor controls, including 397 CODE pointers into the emulator, two
+pointers to state and one to `___FPE_handler`. The older vendor transfer
+object uses target frames for its jumps. NASM names the source segment.
+Both end up in the same CODE object.
+
+WLINK 10.5 reproduces the complete prior menu image. WLINK 10.0 with the
+10.0a compiler preserves every byte outside the LE fixup records. Comparing
+against the prior SHA-256
+`01780996b5e95687051719a0b370624eb25dea9b44a73fb7df8ff63812dfe13b`
+with `le-summary menus.exe --compare old/menus.exe` finds the same encoded
+records on each page, including duplicates, with unchanged sites, classes
+and targets. On zero-based pages 5 through 8, respectively 188, 143, 56
+and 10 records change position. That changes 1,492 file bytes and fails
+byte equality. The next control is to vary OMF data record boundaries
+while holding the resolved fields fixed. The cause remains unproven.
+
 ## Next controls and acceptance
 
 1. Test adjacent game units and additional library members. Change one ordering,

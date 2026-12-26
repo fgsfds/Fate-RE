@@ -1,4 +1,4 @@
-from struct import pack
+from struct import pack, pack_into
 import unittest
 from unittest.mock import patch
 
@@ -23,6 +23,40 @@ class InitializedDataBinding(unittest.TestCase):
         fix = Fixup(1, 0, 4, 9, False, (1, 2), (2, 1), 0)
         with self.assertRaisesRegex(ValueError, 'Unknown DATA pointer'):
             self.bind([fix], {})
+
+    def test_crt_callbacks_and_last_loaded_byte(self):
+        from bind_crt_records import TARGETS
+        from verify_initialized_suite import verify_crt_records
+        raw, base, header = 0xb4fb4, 0x999b4, 0x80
+        priorities = (32, 1, 2, 32, 32, 32, 1, 32)
+
+        def records(bias):
+            return b''.join(pack('<BBI', 0, p, t - bias)
+                            for p, t in zip(priorities, TARGETS, strict=True))
+
+        table = records(0x10000)
+        exe = bytearray(raw) + table[:-1]
+        pack_into('<I', exe, 0x3c, header)
+        pack_into('<I', exe, header + 0x14, 1)
+        pack_into('<II', exe, header + 0x28, 4096, 47)
+        pack_into('<I', exe, header + 0x80, raw)
+        loaded = bytearray(base) + records(0)
+        pointers = {base + 6*i + 2: t for i, t in enumerate(TARGETS)}
+        with patch('bind_crt_records.bind_crt_records', return_value=table) as bind:
+            report = verify_crt_records(exe, b'', loaded, pointers)
+            self.assertEqual((report['bytes'], report['loaded_bytes'], report['le_targets']), (47, 48, 8))
+            for i in (1, 6):
+                swapped = {**pointers, base + 6*i + 2: TARGETS[7-i]}
+                with self.subTest(index=i), self.assertRaisesRegex(ValueError, 'CRT table DATA'):
+                    verify_crt_records(exe, b'', loaded, swapped)
+            with self.assertRaisesRegex(ValueError, 'CRT table DATA'):
+                verify_crt_records(exe + b'\0', b'', loaded, pointers)
+            loaded[-1] = 1
+            with self.assertRaisesRegex(ValueError, 'Loaded CRT'):
+                verify_crt_records(exe, b'', loaded, pointers)
+            bind.return_value = table[:-1] + b'\1'
+            with self.assertRaisesRegex(ValueError, '^CRT table DATA'):
+                verify_crt_records(exe, b'', loaded, pointers)
 
     def test_menu_records_share_names_without_pointer_addends(self):
         from verify_menu_records import bind_captions
