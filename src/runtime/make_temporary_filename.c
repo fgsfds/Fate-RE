@@ -1,7 +1,15 @@
-extern unsigned getpid(void);
-#pragma aux getpid modify exact [eax];
+extern unsigned long get_psp_selector(void);
+#pragma aux get_psp_selector modify exact [eax];
 extern int hex_digit(int);
 #pragma aux hex_digit modify exact [eax];
+
+int hex_digit(int digit)
+{
+    digit += '0';
+    if (digit > '9')
+        digit += 'a' - '9' - 1;
+    return digit;
+}
 
 /* Keep the destination and suffix in the original Watcom registers. */
 extern void save_temp_name(char *);
@@ -36,7 +44,7 @@ void __MkTmpFile(char *name, unsigned suffix)
 
     save_temp_name(name);
     save_temp_suffix(suffix);
-    pid = getpid();
+    pid = get_psp_selector();
     cursor_offset = offset_in_edx(4);
     pid = pid_in_ebx(pid);
     base = base_in_esi(temp_name());

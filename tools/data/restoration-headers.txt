@@ -57,6 +57,8 @@ runtime/hmisamp.h
 runtime/hmitimer.h
 runtime/mixstate.h
 runtime/rtstream.h
+runtime/dosmode.h
+runtime/doskey.h
 runtime/timdata.h
 network/netregs.h
 network/netpkt.h

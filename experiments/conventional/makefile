@@ -117,6 +117,61 @@ defaults.lib : actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
 defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
     $(LD) @defaults.rsp
 
+# Stream services stay in demo order, including adjacent helper entries.
+streams : streams.exe .SYMBOLIC
+
+openflag.obj : openflag.c
+rtdoopen.obj : rtdoopen.c rtstream.h
+rtclose.obj : rtclose.c rtstream.h
+rtfread.obj : rtfread.c rtstream.h
+    $(CC) rtfread.c /4r /s /or /ms /r /bt=dos /fo=$@
+rtfclose.obj : rtfclose.c rtstream.h
+rttmp.obj : rttmp.c
+rtdocls.obj : rtdocls.c rtstream.h
+rtlseek.obj : rtlseek.c
+    $(CC) rtlseek.c /4r /s /bt=dos /fo=$@
+clthunk.obj : clthunk.c
+asciiup.obj : asciiup.c
+stdwrap.obj : stdwrap.c rtstream.h
+asciilow.obj : asciilow.c
+errno.obj : errno.c
+alstream.obj : alstream.c rtstream.h
+rtrecycl.obj : rtrecycl.c rtstream.h
+rtfseek.obj : rtfseek.c bufseek.c rtstream.h
+    $(CC) rtfseek.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+strmbuf.obj : strmbuf.c rtstream.h
+rtfgetc.obj : rtfgetc.c rtfillb.c rtstream.h
+    $(CC) rtfgetc.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+pspsel.obj : pspsel.c
+rtflush.obj : rtflush.c rtstream.h
+rtfputc.obj : rtfputc.c rtstream.h
+doserrno.obj : doserrno.c
+erraddr.obj : erraddr.c
+rttell.obj : rttell.c
+dwrite.obj : dwrite.c
+iohost.obj : iohost.c rtstream.h
+    $(CC) iohost.c $(HOSTFLAGS) /fo=$@
+errvals.obj : errvals.c
+
+rtgetch.obj : rtgetch.c doskey.h
+rtflen.obj : rtflen.c
+rawread.obj : rawread.c
+cldesc.obj : cldesc.c dosmode.h
+isatty.obj : isatty.c
+iomode.obj : iomode.c dosmode.h
+conread.obj : conread.c doskey.h
+dosunlnk.obj : dosunlnk.c
+dosdesc.obj : dosdesc.c dosmode.h
+    $(CC) dosdesc.c /4r /s /or /os /bt=dos /fo=$@
+
+streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj &
+              rtlseek.obj clthunk.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
+              asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj &
+              rtfgetc.obj pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj &
+              erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj &
+              iohost.obj errvals.obj dosdesc.obj streams.rsp
+    $(LD) @streams.rsp
+
 # Level hooks have distinct entry points even when they share a body.
 scripts : scripts.exe .SYMBOLIC
 

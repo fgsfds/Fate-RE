@@ -1,6 +1,6 @@
 #include "rtstream.h"
 
-extern int set_errno(int);
+extern void set_errno(int);
 #pragma aux set_errno modify exact [eax];
 extern long write_stream_descriptor(int, const void *, unsigned);
 #pragma aux write_stream_descriptor modify exact [eax ebx edx];
@@ -103,4 +103,31 @@ reset:
     stream->buffered = 0;
     stream->next = buffer;
     return result;
+}
+
+extern RuntimeStream *match_stream_in_edx(RuntimeStream *);
+#pragma aux match_stream_in_edx = parm [edx] value [edx] modify exact [];
+
+extern long tell(int);
+#pragma aux tell modify exact [eax];
+extern long position_in_ebx(long);
+#pragma aux position_in_ebx = parm [ebx] value [ebx] modify exact [];
+extern long count_in_ecx(long);
+#pragma aux count_in_ecx = parm [ecx] value [ecx] modify exact [];
+long ftell(RuntimeStream *);
+#pragma aux ftell modify exact [eax];
+long ftell(RuntimeStream *stream)
+{
+    RuntimeStream *saved = match_stream_in_edx(stream);
+    long position = tell(stream->descriptor);
+    long original = position_in_ebx(position);
+    long buffered;
+    if (position == -1)
+        return position;
+    buffered = count_in_ecx(saved->buffered);
+    if (!buffered)
+        return position;
+    if ((saved->flags.bytes[1] & 0x10) != 0)
+        return buffered + original;
+    return original - buffered;
 }

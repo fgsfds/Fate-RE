@@ -1,9 +1,9 @@
 #include "rtstream.h"
 
 extern StreamLink *open_streams, *recycled_streams;
-extern int close_stream(RuntimeStream *, int);
-#pragma aux close_stream modify exact [eax edx];
-extern int set_errno(int);
+extern int __doclose(RuntimeStream *, int);
+#pragma aux __doclose modify exact [eax edx];
+extern void set_errno(int);
 #pragma aux set_errno modify exact [eax];
 /* Preserve the original stream pointer while walking either list. */
 extern void save_stream(RuntimeStream *);
@@ -43,7 +43,7 @@ scan_open:
     if (saved_stream() != candidate)
         goto next_open;
     if (candidate->flags.bytes[0] & 3)
-        close_stream(close_target_in_eax(matched_stream()), 1);
+        __doclose(close_target_in_eax(matched_stream()), 1);
 reusable:
     return saved_stream();
 next_open:
@@ -70,4 +70,22 @@ next_recycled:
 bad_stream:
     set_errno(4);
     return 0;
+}
+
+extern RuntimeStream *__doopen(const char *, const char *, int, RuntimeStream *);
+#pragma aux __doopen modify exact [eax edx ebx ecx];
+
+/* Keep the allocated stream in ECX before testing the original EAX result. */
+extern RuntimeStream *keep_open_stream(RuntimeStream *);
+#pragma aux keep_open_stream = parm [ecx] value [ecx] modify exact [];
+
+RuntimeStream *freopen(const char *name, const char *mode, RuntimeStream *stream)
+{
+    RuntimeStream *opened = close_file(stream);
+    stream = keep_open_stream(opened);
+    if (opened) {
+        *(volatile unsigned long *)&opened->flags.word &= 0x4000;
+        return __doopen(name, mode, 0, stream);
+    }
+    return opened;
 }

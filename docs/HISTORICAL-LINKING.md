@@ -420,6 +420,14 @@ start offset. A change in object size alone would obscure that match.
 This result selects 10.5 for this source and flag set. It does not
 identify the compiler used to build every original module.
 
+The plugin can repeat this analysis on the existing build directories.
+With matching-decomp 2.5.227 or newer run
+`python $rekit omf-screen $control $candidate --each-public`.
+The two compiler controls agreed on 90 of 91 named CODE ranges. Only
+`update_projectiles_` moved while keeping its bytes and ordered fixups.
+The 100-byte switch table before the dispatcher remains covered by the
+whole-object comparison. The 21 inputs include two DATA-only objects.
+
 ### Runtime members in the board link
 
 The [scripts trial](../experiments/conventional/README.md#linked-level-scripts)

@@ -17,6 +17,7 @@ from check_palette import PALETTE
 from check_pcm import PCM
 import check_render
 import check_scripts
+import check_streams
 import check_syncplay
 from check_slopes import SLOPES
 from check_unit import EDITOR, MOVEMENT
@@ -79,6 +80,7 @@ def trials():
                                                 for name in ('inpsnap', 'frmtime', 'inside', 'updsect', 'randcrt')})
     # The script harness consumes real point, sector and RNG helpers already counted above.
     yield check_scripts.RANGES + [row[:3] for row in check_scripts.ENGINE.values()]
+    yield [(start, size, None) for start, size, _ in map(check_streams.layout, check_streams.CODE)]
 
 
 def verify(image):

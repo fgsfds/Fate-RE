@@ -6,8 +6,8 @@ extern long ftell(RuntimeStream *);
 #pragma aux ftell modify exact [eax];
 extern long lseek(int, long, int);
 #pragma aux lseek modify exact [eax edx ebx];
-extern int close_stream_descriptor(int);
-#pragma aux close_stream_descriptor modify exact [eax];
+extern int close_descriptor(int);
+#pragma aux close_descriptor modify exact [eax];
 extern void free(void *);
 #pragma aux free modify exact [eax];
 extern void __MkTmpFile(char *, unsigned);
@@ -65,7 +65,7 @@ int __doclose(RuntimeStream *stream, int mode)
     if (position != -1)
         lseek(saved_stream()->descriptor, saved_position, 0);
     if (close_mode())
-        status = close_status(status | close_stream_descriptor(saved_stream()->descriptor));
+        status = close_status(status | close_descriptor(saved_stream()->descriptor));
     if (saved_stream()->flags.bytes[0] & 8) {
         free(saved_stream()->buffer);
         saved_stream()->buffer = 0;

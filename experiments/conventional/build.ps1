@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'updates', 'scripts', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'updates', 'scripts', 'streams', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a,
     [ValidateNotNullOrEmpty()][string]$Tasm,
@@ -24,7 +24,7 @@ if ($SosLibrary -and $Target -ne 'pcm') {
 if ($Target -in 'walls', 'collide', 'render', 'syncplay' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'updates', 'scripts', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'updates', 'scripts', 'streams', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -53,7 +53,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'scripts', 'paths' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'scripts', 'streams', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates', 'hmi' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -72,7 +72,7 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
 # The routes, six HMI modules and projectile hit test match with WCC386
 # 10.5. Keep compilation fixed to isolate the linker and runtime. The
 # 10.0a control widens the hit tag and moves the second public by 11 bytes.
-$fixedCompiler = $Target -in 'paths', 'hmi', 'scripts'
+$fixedCompiler = $Target -in 'paths', 'hmi', 'scripts', 'streams'
 if ($Watcom100a -and !$fixedCompiler) {
     $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
         ConvertFrom-Json
@@ -501,8 +501,60 @@ if ($Target -in 'slopes', 'geometry') {
         $sources['experiments/conventional/slopes.rsp'] = 'slopes.rsp'
     }
 }
+if ($Target -eq 'streams') {
+    $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls',
+                    'rtlseek', 'clthunk', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
+                    'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread',
+                    'rtfgetc', 'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode',
+                    'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk',
+                    'iohost', 'errvals', 'dosdesc'
+    $sources = @{
+        'src/runtime/parse_stdio_mode.c' = 'openflag.c'
+        'src/runtime/open_stdio_stream.c' = 'rtdoopen.c'
+        'src/runtime/close_file.c' = 'rtclose.c'
+        'src/runtime/stdio_read_items.c' = 'rtfread.c'
+        'src/runtime/stdio_close.c' = 'rtfclose.c'
+        'src/runtime/make_temporary_filename.c' = 'rttmp.c'
+        'src/runtime/close_stream_resources.c' = 'rtdocls.c'
+        'src/runtime/seek_dos_descriptor.c' = 'rtlseek.c'
+        'src/runtime/close_handle.c' = 'clthunk.c'
+        'src/runtime/ascii_uppercase.c' = 'asciiup.c'
+        'src/runtime/stdio_helpers.c' = 'stdwrap.c'
+        'src/runtime/ascii_lowercase.c' = 'asciilow.c'
+        'src/runtime/errno.c' = 'errno.c'
+        'src/runtime/allocate_stream.c' = 'alstream.c'
+        'src/runtime/recycle_stream.c' = 'rtrecycl.c'
+        'src/runtime/seek_stream.c' = 'rtfseek.c'
+        'src/runtime/allocate_stream_buffer.c' = 'strmbuf.c'
+        'src/runtime/stdio_read_character.c' = 'rtfgetc.c'
+        'src/runtime/get_psp_selector.c' = 'pspsel.c'
+        'src/runtime/flush_stream.c' = 'rtflush.c'
+        'src/runtime/stdio_write_character.c' = 'rtfputc.c'
+        'src/runtime/dos_errno.c' = 'doserrno.c'
+        'src/runtime/error_addresses.c' = 'erraddr.c'
+        'src/runtime/tell_descriptor.c' = 'rttell.c'
+        'src/runtime/dos_stream_write.c' = 'dwrite.c'
+        'src/runtime/getch.c' = 'rtgetch.c'
+        'src/runtime/file_length.c' = 'rtflen.c'
+        'src/runtime/read_descriptor_raw.c' = 'rawread.c'
+        'src/runtime/close_descriptor.c' = 'cldesc.c'
+        'src/runtime/detect_dos_device.c' = 'isatty.c'
+        'src/runtime/dos_descriptor_mode.c' = 'iomode.c'
+        'src/runtime/read_console_character.c' = 'conread.c'
+        'src/runtime/remove_dos_file.c' = 'dosunlnk.c'
+        'src/runtime/dos_descriptor_defaults.c' = 'dosdesc.c'
+        'src/runtime/dosmode.h' = 'dosmode.h'
+        'src/runtime/doskey.h' = 'doskey.h'
+        'src/runtime/dos_errno_values.c' = 'errvals.c'
+        'src/runtime/refill_stream_buffer.c' = 'rtfillb.c'
+        'src/runtime/seek_within_buffer.c' = 'bufseek.c'
+        'src/runtime/rtstream.h' = 'rtstream.h'
+        'experiments/conventional/iohost.c' = 'iohost.c'
+        'experiments/conventional/streams.rsp' = 'streams.rsp'
+    }
+}
 if ($Target -eq 'scripts') {
-    $scriptUnits = 'lvlstub', 'boards', 'brdsp', 'boardact', 'numboard', 'adjpstat',
+    $orderedUnits = 'lvlstub', 'boards', 'brdsp', 'boardact', 'numboard', 'adjpstat',
                    'prjhit', 'floupd', 'telterm', 'savboard', 'gamup', 'actdisp',
                    'inside', 'updsect', 'krand', 'ksqrt', 'statadj', 'randcrt',
                    'actstate', 'termdata', 'scrhost'
@@ -849,7 +901,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'pcm', 'defaults', 'updates', 'scripts', 'paths', 'geometry', 'collide', 'render', 'startup'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'pcm', 'defaults', 'updates', 'scripts', 'streams', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -875,7 +927,7 @@ if ($Target -eq 'hmi') {
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'gamecore', 'startup', 'editor', 'render', 'scripts') {
+if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'gamecore', 'startup', 'editor', 'render', 'scripts', 'streams') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -918,8 +970,8 @@ if ($isolated) {
         foreach ($object in 'palfade', 'vgapal', 'presinp', 'mouse', 'palhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -eq 'scripts') {
-        foreach ($object in $scriptUnits) {
+    } elseif ($Target -in 'scripts', 'streams') {
+        foreach ($object in $orderedUnits) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'paths') {
@@ -1115,9 +1167,9 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
-    'scripts' {
-        'scripts.exe', 'scripts.map'
-        foreach ($unit in $scriptUnits) { "$unit.obj" }
+    { $_ -in 'scripts', 'streams' } {
+        "$Target.exe", "$Target.map"
+        foreach ($unit in $orderedUnits) { "$unit.obj" }
     }
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj',
                 'routes.exe', 'routes.map', 'routesec.obj', 'rtehost.obj' }

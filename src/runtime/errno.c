@@ -20,13 +20,19 @@ void set_bad_address(void)
     set_errno(14);
 }
 
+int bad_file_descriptor(void)
+{
+    set_errno(9);
+    return -1;
+}
+
 void set_runtime_error(int value)
 {
     *get_dos_error_address() = value;
 }
 
-int bad_file_descriptor(void)
+extern int (*stream_hook)(void);
+int call_stream_hook(void)
 {
-    set_errno(9);
-    return -1;
+    return stream_hook();
 }

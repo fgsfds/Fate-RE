@@ -428,6 +428,11 @@ def targeted(args, names):
                 assert_fresh(args.build, {name})
                 parts = verifier.verify(name, exe, (args.build / (name + '.obj')).read_bytes())
                 data[name] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
+        if 'dosdesc' in names:
+            from verify_initialized_suite import verify_descriptors
+            assert_fresh(args.build, {'dosdesc'})
+            table = verify_descriptors(exe, (args.build / 'dosdesc.obj').read_bytes())
+            data['dosdesc'] = dict(bytes=table['bytes'], spans=[table])
         # These objects also contain the code that consumes the strings.
         mixed = verify_hmi_state.LOADERS.keys() | verify_menu_records.WITH_CODE.keys()
         code = set(names) - (data.keys() - mixed)

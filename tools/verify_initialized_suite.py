@@ -22,6 +22,36 @@ def section_verifiers():
     return owners
 
 
+def verify_descriptors(exe, descriptor_object, loaded=None, pointers=None):
+    """Check the complete descriptor table and its self-reference in either validation path."""
+    if loaded is None:
+        from check_start_hook import image
+        if hashlib.sha256(exe).hexdigest() != TARGET_SHA256:
+            raise ValueError('Unknown FATE.EXE')
+        loaded = image(exe)
+    if pointers is None:
+        pointers = read_le_fixups(exe)['pointers']
+    raw, ds = 0xb20b4, 0x16ab4
+    from bind_dos_descriptor_defaults import bind_descriptor_defaults
+    descriptor_defaults, _ = bind_descriptor_defaults(descriptor_object)
+    address = 0x80000 + ds
+    size, pointer_offset, table_offset = 88, 84, 4
+    targets = {address + pointer_offset: address + table_offset}
+    if (len(descriptor_defaults) != size or descriptor_defaults != exe[raw:raw + size]
+            or {site: target for site, target in pointers.items()
+                if address <= site < address + size} != targets
+            or struct.unpack_from('<I', descriptor_defaults, pointer_offset)[0] != ds + table_offset):
+        raise ValueError('DOS descriptor defaults DATA differs')
+    relocated = bytearray(descriptor_defaults)
+    struct.pack_into('<I', relocated, pointer_offset, address + table_offset)
+    if relocated != loaded[address:address + size]:
+        raise ValueError('Loaded DOS descriptor defaults DATA differs')
+    return dict(kind='runtime DOS descriptor defaults', object='dosdesc.obj', bytes=size,
+                object_sha256=hashlib.sha256(descriptor_object).hexdigest(),
+                payload_sha256=hashlib.sha256(descriptor_defaults).hexdigest(),
+                raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(targets))
+
+
 def verify(exe, directory, binaries):
     from verify_cache_unit import verify as cache_verify
     from verify_network_defaults import verify as defaults_verify
@@ -175,26 +205,7 @@ def verify(exe, directory, binaries):
                          binary=binary, bytes=size,
                          payload_sha256=hashlib.sha256(payload).hexdigest(),
                          raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(offsets)))
-    raw, ds = 0xb20b4, 0x16ab4
-    from bind_dos_descriptor_defaults import bind_descriptor_defaults
-    descriptor_object = (directory/'dosdesc.obj').read_bytes()
-    descriptor_defaults, _ = bind_descriptor_defaults(descriptor_object)
-    address = 0x80000 + ds
-    size, pointer_offset, table_offset = 88, 84, 4
-    targets = {address + pointer_offset: address + table_offset}
-    if (len(descriptor_defaults) != size or descriptor_defaults != exe[raw:raw + size]
-            or {site: target for site, target in pointers.items()
-                if address <= site < address + size} != targets
-            or struct.unpack_from('<I', descriptor_defaults, pointer_offset)[0] != ds + table_offset):
-        raise ValueError('DOS descriptor defaults DATA differs')
-    relocated = bytearray(descriptor_defaults)
-    struct.pack_into('<I', relocated, pointer_offset, address + table_offset)
-    if relocated != loaded[address:address + size]:
-        raise ValueError('Loaded DOS descriptor defaults DATA differs')
-    rows.append(dict(kind='runtime DOS descriptor defaults',
-                     object='dosdesc.obj', object_sha256=hashlib.sha256(descriptor_object).hexdigest(), bytes=size,
-                     payload_sha256=hashlib.sha256(descriptor_defaults).hexdigest(),
-                     raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(targets)))
+    rows.append(verify_descriptors(exe, (directory / 'dosdesc.obj').read_bytes(), loaded, pointers))
     raw, ds = 0xaf7ac, 0x141ac
     hooks = (binaries/'exit_hooks.bin').read_bytes()
     address = 0x80000 + ds

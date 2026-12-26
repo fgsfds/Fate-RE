@@ -3,7 +3,7 @@
 enum { STREAM_RECORD_BYTES = 26, STREAM_OPEN = 3, STREAM_HEAP_OWNED = 0x4000 };
 
 extern StreamLink *recycled_streams, *open_streams;
-extern unsigned char static_streams[], static_streams_end[];
+extern unsigned char static_streams[20 * STREAM_RECORD_BYTES];
 extern void *malloc(unsigned);
 #pragma aux malloc modify exact [eax];
 extern void *memset(void *, int, unsigned);
@@ -61,7 +61,7 @@ RuntimeStream *allocate_stream(void)
         goto initialize;
     }
 
-    for (slot_in_ecx(static_streams); (unsigned long)slot_from_ecx() < (unsigned long)static_streams_end;
+    for (slot_in_ecx(static_streams); slot_from_ecx() < static_streams + sizeof(static_streams);
          slot_in_ecx(slot_from_ecx() + STREAM_RECORD_BYTES)) {
         if (!(((volatile RuntimeStream *)slot_from_ecx())->flags.bytes[0] & STREAM_OPEN)) {
             link = link_in_esi(malloc(sizeof(StreamLink)));

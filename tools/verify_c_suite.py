@@ -107,10 +107,10 @@ TEXT_ARCHIVE = ('open_text_archive_', 'close_text_archive_', 'select_item_')
 CONFIG_REMOVERS = ('remove_configuration_key_', 'remove_configuration_section_')
 VESA_BIOS = ('free_video_dos_memory_', 'get_vesa_mode_info_', 'query_vesa_mode_', 'map_video_memory_')
 VESA_PAGE = ('set_vesa_dac_width_', 'select_vesa_draw_page_')
-RUNTIME_HELPERS = ('graphics_stack_limit_', 'labs_', 'min_', 'tell_')
+RUNTIME_HELPERS = ('graphics_stack_limit_', 'labs_', 'min_')
 RANDOM_NUMBER = ('initrandnext_', 'rand_', 'srand_')
 ERROR_SETTERS = ('set_permission_denied_', 'set_errno_', 'set_bad_address_',
-                 'set_runtime_error_', 'bad_file_descriptor_')
+                 'bad_file_descriptor_', 'set_runtime_error_', 'call_stream_hook_')
 GRAPHICS_DEVICE = ('initialize_graphics_device_', 'shutdown_graphics_device_',
                    'begin_graphics_device_', 'end_graphics_device_')
 GRAPHICS_STATE = (
@@ -301,6 +301,7 @@ OBJECT_NAMES['update_float_sprites_'] = 'floupd'
 OBJECT_NAMES.update({symbol: 'vesabios' for symbol in VESA_BIOS})
 OBJECT_NAMES.update({symbol: 'vesapage' for symbol in VESA_PAGE})
 OBJECT_NAMES.update({symbol: 'rtleaf' for symbol in RUNTIME_HELPERS})
+OBJECT_NAMES['tell_'] = 'rttell'
 OBJECT_NAMES.update({symbol: 'randcrt' for symbol in RANDOM_NUMBER})
 OBJECT_NAMES.update({symbol: 'errno' for symbol in ERROR_SETTERS})
 OBJECT_NAMES.update({symbol: 'gfxstate' for symbol in GRAPHICS_STATE})
@@ -530,8 +531,8 @@ OBJECT_NAMES['install_keyboard_interrupt_'] = 'gamekeys'
 OBJECT_NAMES['restore_keyboard_interrupt_'] = 'gamekeys'
 OBJECT_NAMES['keyboard_interrupt_'] = 'gamekeys'
 
-DOS_RUNTIME_STATE = ('exchange_runtime_hook_', 'get_psp_selector_')
-OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_STATE, 'dosstate'))
+OBJECT_NAMES['exchange_runtime_hook_'] = 'dosstate'
+OBJECT_NAMES['get_psp_selector_'] = 'pspsel'
 
 OBJECT_NAMES.update({'abs_': 'intabs',
                      '__null_int23_exit_': 'rtirq', '_disable_': 'rtirq', '_enable_': 'rtirq'})
@@ -695,18 +696,27 @@ OBJECT_NAMES.update({
 SPRITE_PATH_OBJECTS = {name: f'path{index + 1:02}' for index, name in enumerate(SPRITE_PATH_BOARDS)}
 OBJECT_NAMES.update(SPRITE_PATH_OBJECTS)
 
-DOS_DESCRIPTOR_MODES = (
-    'get_io_mode_', 'set_io_mode_', 'close_descriptor_', 'remove_', 'remove_file_dos_',
-    'isatty_', 'read_descriptor_raw_', 'read_console_character_', 'getch_', 'filelength_', 'copy_read_text_byte_',
-)
-OBJECT_NAMES.update(dict.fromkeys(DOS_DESCRIPTOR_MODES, 'iomode'))
+DESCRIPTOR_UNITS = {
+    'iomode': (106, ('get_io_mode_', 'set_io_mode_')),
+    'cldesc': (55, ('close_descriptor_', 'remove_')),
+    'dosunlnk': (31, ('remove_file_dos_',)),
+    'isatty': (30, ('isatty_',)),
+    'rawread': (31, ('read_descriptor_raw_',)),
+    'conread': (29, ('read_console_character_',)),
+    'rtgetch': (29, ('getch_',)),
+    'rtflen': (61, ('filelength_',)),
+}
+for _unit, (_, _names) in DESCRIPTOR_UNITS.items():
+    OBJECT_NAMES.update(dict.fromkeys(_names, _unit))
 
-STDIO_HELPERS = (
-    'toupper_', 'hex_digit_', 'fopen_', 'close_', 'flushall_', 'flush_matching_streams_', '_fsopen_', 'freopen_',
-    '__shutdown_stream_', 'fclose_', 'free_recycled_streams_', 'recycle_stream_', 'call_stream_hook_',
-    'ftell_', 'detect_terminal_',
-)
-OBJECT_NAMES.update(dict.fromkeys(STDIO_HELPERS, 'stdwrap'))
+OBJECT_NAMES.update({
+    'flushall_': 'stdwrap', 'flush_matching_streams_': 'stdwrap',
+    'toupper_': 'asciiup', 'close_': 'clthunk', 'hex_digit_': 'rttmp',
+    '_fsopen_': 'rtdoopen', 'fopen_': 'rtdoopen', 'freopen_': 'rtclose',
+    'fclose_': 'rtfclose', '__shutdown_stream_': 'rtfclose',
+    'recycle_stream_': 'rtrecycl', 'free_recycled_streams_': 'rtrecycl',
+    'detect_terminal_': 'strmbuf', 'ftell_': 'rtflush',
+})
 OBJECT_NAMES['seek_within_buffer_'] = 'rtfseek'
 OBJECT_NAMES.update({'atoi_': 'rtatoi', 'strlen_': 'rtstrlen', 'memcpy_': 'rtmemcpy',
                      '_fmemcpy_': 'rtfmemcp'})
@@ -3837,7 +3847,11 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'] = (('setupslopevlin_', 0), ('setupslopev
 
 GROUPS = {
     'transcol': (1542, ('transmaskvline_', 'transmaskvline2_')),
-    'stdwrap': (415, STDIO_HELPERS),
+    'stdwrap': (52, ('flushall_', 'flush_matching_streams_')),
+    'asciiup': (14, ('toupper_',)),
+    'clthunk': (5, ('close_',)),
+    'rtfclose': (68, ('fclose_', '__shutdown_stream_')),
+    'rtrecycl': (87, ('recycle_stream_', 'free_recycled_streams_')),
     'rtatoi': (87, ('atoi_',)),
     'rtstrlen': (25, ('strlen_',)),
     'rtmemcpy': (37, ('memcpy_',)),
@@ -3860,7 +3874,8 @@ GROUPS = {
     'gfxdos': (340, GRAPHICS_DOS_BUFFER),
     'upal': (344, BIOS_PALETTE_UPLOAD),
     'portio': (33, PORT_IO),
-    'iomode': (678, DOS_DESCRIPTOR_MODES),
+    **DESCRIPTOR_UNITS,
+    'rwparts': (306, ()),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
     **{unit: (75 * len(names), names) for unit, (_, names) in X87_POP_GROUPS.items()},
     **{unit: (sum(size for _, size in ops), tuple(f'x87_target_{op}_' for op, _ in ops))
@@ -3897,9 +3912,9 @@ GROUPS = {
     'rtmemmv': (76, ('memmove_',)),
     'rtmemst': (24, ('memset_',)),
     'rtopen': (36, ('open_',)),
-    'rtclose': (104, ('close_file_',)),
+    'rtclose': (140, ('close_file_', 'freopen_')),
     'rtdocls': (137, ('__doclose_',)),
-    'rttmp': (105, ('__MkTmpFile_',)),
+    'rttmp': (117, ('hex_digit_', '__MkTmpFile_')),
     'rtgetvec': (95, DOS_INTERRUPT_VECTORS),
     'openflag': (180, ('__open_flags_',)),
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
@@ -3933,7 +3948,8 @@ GROUPS = {
     'expstr': (80, ('extend_single_store_',)),
     'rndsst': (24, ('round_single_store_', 'round_double_overflow_mask_')),
     'rtirq': (5, ('__null_int23_exit_', '_disable_', '_enable_')),
-    'dosstate': (22, DOS_RUNTIME_STATE),
+    'dosstate': (16, ('exchange_runtime_hook_',)),
+    'pspsel': (6, ('get_psp_selector_',)),
     'gamekeys': (1078, ('rotate_network_lead_player_', 'install_keyboard_interrupt_',
                         'restore_keyboard_interrupt_', 'keyboard_interrupt_', 'sectors_share_portal_')),
     'loadslot': (5432, ('read_game_data_',)),
@@ -3948,14 +3964,14 @@ GROUPS = {
     'sttext': (197, ('draw_status_message_',)),
     'rootfatl': (29, ('fatal_runtime_error_',)),
     'rtdbg': (38, ('notify_debugger_',)),
-    'strmbuf': (119, ('allocate_stream_buffer_',)),
+    'strmbuf': (168, ('detect_terminal_', 'allocate_stream_buffer_')),
     'rtfread': (458, ('fread_',)),
     'rtfgetc': (355, ('fgetc_', 'refill_and_get_character_', 'fill_buffer_')),
     'rtinitst': (120, ('initialize_standard_streams_',)),
-    'rtflush': (191, ('flush_stream_',)),
+    'rtflush': (239, ('flush_stream_', 'ftell_')),
     'rtclidx': (87, CLOSE_STREAMS),
     'rtfseek': (318, ('seek_within_buffer_', 'fseek_')),
-    'rtdoopen': (200, ('__doopen_',)),
+    'rtdoopen': (237, ('__doopen_', '_fsopen_', 'fopen_')),
     'pathpart': (68, ('copy_path_part_',)),
     'farstrln': (71, ('bounded_far_strlen_', 'bounded_far_wcslen_')),
     'numfmt': (316, ('format_padded_hex_', 'format_fixed_point_')),
@@ -4083,9 +4099,10 @@ GROUPS = {
     'vesabios': (751, VESA_BIOS),
     'mvspr': (311, ('move_sprite_',)),
     'floupd': (433, ('update_float_sprites_', 'spawn_float_sprite_')),
-    'rtleaf': (37, RUNTIME_HELPERS),
+    'rtleaf': (20, RUNTIME_HELPERS),
+    'rttell': (17, ('tell_',)),
     'randcrt': (58, RANDOM_NUMBER),
-    'errno': (52, ERROR_SETTERS),
+    'errno': (59, ERROR_SETTERS),
     'gfxstate': (166, GRAPHICS_STATE),
     'gfxdev': (39, GRAPHICS_DEVICE),
     'flatsp': (387, ('flatten_sprite_', 'crush_sprite_')),
@@ -4218,9 +4235,10 @@ def verify_compiler_groups(exe, directory, names=None):
             if name == 'presgrp' and LEAVES[symbol][0] != presentation_raw() + offset:
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
-            contiguous = name in HMI_GROUPS or name in (
+            contiguous = name in HMI_GROUPS or name in DESCRIPTOR_UNITS or name in (
                 'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
-                'demomenu', 'mouseui', 'ctlmenu', 'rtfgetc', 'rtfseek')
+                'demomenu', 'mouseui', 'ctlmenu', 'rtfgetc', 'rtfseek', 'stdwrap', 'rtfclose',
+                'rtrecycl', 'errno', 'rtdoopen', 'rtclose', 'rttmp', 'strmbuf', 'rtflush')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
@@ -5093,9 +5111,28 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 
 OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
-OBJECT_NAMES['read_mode_error_'] = 'iomode'
-OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_', 'read_eof_cursor_', 'read_eof_distance_', 'read_eof_origin_', 'read_eof_seek_', 'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_', 'open_file_path_', 'open_file_sentinel_', 'open_file_service_', 'open_file_test_', 'open_file_clear_', 'open_access_test_', 'open_handle_test_', 'open_terminal_check_', 'reject_existing_dos_file_', 'truncate_handle_', 'truncate_count_', 'truncate_service_', 'truncate_interrupt_', 'create_path_', 'create_attribute_', 'create_service_', 'create_interrupt_', 'translate_read_dos_error_', 'prepare_dos_creation_attributes_', 'created_close_service_', 'reopen_path_', 'reopen_service_', 'truncate_close_service_', 'created_handle_clear_', 'derive_dos_handle_flags_', 'access_mode_readwrite_', 'access_mode_read_', 'access_mode_write_', 'access_mode_copy_', 'access_mode_text_', 'translation_test_', 'translation_copy_', 'read_binary_service_', 'read_text_service_', 'translate_text_error_word_'), 'iomode'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['iomode'] = tuple((s, sum(LEAVES[p][1] for p in DOS_DESCRIPTOR_MODES[:i])) for i, s in enumerate(DOS_DESCRIPTOR_MODES)) + (('classify_read_text_byte_', 383), ('rewind_read_text_eof_', 410), ('skip_dos_path_spaces_', 428), ('combine_dos_open_mode_', 436), ('open_existing_dos_file_', 443), ('select_open_dos_handle_', 458), ('check_existing_dos_handle_', 467), ('reject_existing_dos_file_', 498), ('truncate_open_dos_file_', 523), ('create_open_dos_file_', 535), ('translate_read_dos_error_', 551), ('prepare_dos_creation_attributes_', 561), ('derive_dos_handle_flags_', 587), ('apply_dos_access_mode_', 605), ('select_dos_translation_', 632), ('read_dos_buffer_', 658), ('translate_text_dos_error_', 668))
+OBJECT_NAMES['read_mode_error_'] = 'cldesc'
+OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_', 'read_eof_cursor_', 'read_eof_distance_', 'read_eof_origin_', 'read_eof_seek_', 'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_', 'open_file_path_', 'open_file_sentinel_', 'open_file_service_', 'open_file_test_', 'open_file_clear_', 'open_access_test_', 'open_handle_test_', 'open_terminal_check_', 'reject_existing_dos_file_', 'truncate_handle_', 'truncate_count_', 'truncate_service_', 'truncate_interrupt_', 'create_path_', 'create_attribute_', 'create_service_', 'create_interrupt_', 'translate_read_dos_error_', 'prepare_dos_creation_attributes_', 'created_close_service_', 'reopen_path_', 'reopen_service_', 'truncate_close_service_', 'created_handle_clear_', 'derive_dos_handle_flags_', 'access_mode_readwrite_', 'access_mode_read_', 'access_mode_write_', 'access_mode_copy_', 'access_mode_text_', 'translation_test_', 'translation_copy_', 'read_binary_service_', 'read_text_service_', 'translate_text_error_word_'), 'rwparts'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['rwparts'] = (
+    ('copy_read_text_byte_', 0),
+    ('classify_read_text_byte_', 11),
+    ('rewind_read_text_eof_', 38),
+    ('skip_dos_path_spaces_', 56),
+    ('combine_dos_open_mode_', 64),
+    ('open_existing_dos_file_', 71),
+    ('select_open_dos_handle_', 86),
+    ('check_existing_dos_handle_', 95),
+    ('reject_existing_dos_file_', 126),
+    ('truncate_open_dos_file_', 151),
+    ('create_open_dos_file_', 163),
+    ('translate_read_dos_error_', 179),
+    ('prepare_dos_creation_attributes_', 189),
+    ('derive_dos_handle_flags_', 215),
+    ('apply_dos_access_mode_', 233),
+    ('select_dos_translation_', 260),
+    ('read_dos_buffer_', 286),
+    ('translate_text_dos_error_', 296),
+)
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
 OBJECT_NAMES.update(dict.fromkeys(('write_binary_partial_error_', 'write_cr_partial_error_',
@@ -5280,7 +5317,6 @@ OBJECT_NAMES.update(dict.fromkeys(GROUPS['blitwrap'][1], 'blitwrap'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['blitwrap'] = (('blit_two_bit_', 0), ('blit_two_bit_with_action_', 14))
 
 for _object, _names in (
-    ('iomode', ('sbrk_entry_frame_', 'dos_resize_result_0_', 'dos_resize_result_1_')),
     ('heapul', ('heap_segment_limit_reuse_',)),
     ('stdrows', ('resize_entry_frame_', 'other_font_video_segment_')),
 ):
@@ -5371,8 +5407,8 @@ OBJECT_NAMES['resize_failure_'] = 'resfail'
 COMPILER_GROUP_PUBLIC_LAYOUTS['resfail'] = (('resize_failure_', 0),)
 
 # The shared translation loop replaces the independently compiled fragments.
-GROUPS['iomode'] = (GROUPS['iomode'][0], tuple(
-    s for s in GROUPS['iomode'][1] if s != 'copy_read_text_byte_'))
+OBJECT_NAMES['sbrk_entry_frame_'] = 'rtflen'
+OBJECT_NAMES.update(dict.fromkeys(('dos_resize_result_0_', 'dos_resize_result_1_'), 'cldesc'))
 for _symbol in ('read_text_eof_check_', 'read_text_cr_check_', 'copy_read_text_byte_'):
     del LEAVES[_symbol]
 GROUPS['readloop'] = (62, ('read_loop_seek_handle_', 'read_loop_eof_', 'read_loop_copy_', 'read_loop_limit_', 'read_loop_repeat_'))
@@ -5683,7 +5719,7 @@ OBJECT_NAMES['load_interrupt_register_block_'] = 'regsav'
 from open_result_placements import OPEN_RESULT_OFFSETS
 OBJECT_NAMES.update({f'open_result_test_{raw:x}_': 'opnframe' for raw in OPEN_RESULT_OFFSETS})
 
-OBJECT_NAMES['open_translation_frame_'] = 'iomode'
+OBJECT_NAMES['open_translation_frame_'] = 'rwparts'
 
 OBJECT_NAMES['prepare_open_translation_'] = 'opnframe'
 

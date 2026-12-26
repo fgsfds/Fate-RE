@@ -6,8 +6,8 @@ extern unsigned char lowercase_mode(int);
 #pragma aux lowercase_mode "tolower_" value [al] modify exact [eax];
 extern int sopen(const char *, int, int, ...);
 #pragma aux sopen parm caller [] modify exact [eax];
-extern void free_stream(RuntimeStream *);
-#pragma aux free_stream modify exact [eax];
+extern void recycle_stream(RuntimeStream *);
+#pragma aux recycle_stream modify exact [eax];
 extern int fseek(RuntimeStream *, long, int);
 #pragma aux fseek modify exact [eax ebx edx];
 extern void detect_terminal(RuntimeStream *);
@@ -71,7 +71,7 @@ RuntimeStream *__doopen(const char *path, const char *mode, int sharing, Runtime
     }
     /* The original code checks the descriptor after storing it. */
     if (*(volatile int *)&stream->descriptor == -1) {
-        free_stream(stream);
+        recycle_stream(stream);
         return 0;
     }
     stream->buffered = 0;
@@ -81,4 +81,27 @@ RuntimeStream *__doopen(const char *path, const char *mode, int sharing, Runtime
         fseek(stream, 0, 2);
     detect_terminal(stream);
     return stream;
+}
+
+extern RuntimeStream *allocate_stream(int);
+#pragma aux allocate_stream modify exact [eax];
+
+/* Keep the allocated stream in ECX before testing the original EAX result. */
+extern RuntimeStream *keep_open_stream(RuntimeStream *);
+#pragma aux keep_open_stream = parm [ecx] value [ecx] modify exact [];
+
+RuntimeStream *_fsopen(const char *name, const char *mode, int share)
+{
+    RuntimeStream *opened = allocate_stream(0);
+    RuntimeStream *stream = keep_open_stream(opened);
+    if (opened)
+        return __doopen(name, mode, share, stream);
+    return opened;
+}
+
+extern RuntimeStream *open_shared_file(const char *, const char *, int);
+#pragma aux open_shared_file "_fsopen_" modify exact [eax edx ebx];
+RuntimeStream *fopen(const char *filename, const char *mode)
+{
+    return open_shared_file(filename, mode, 0);
 }

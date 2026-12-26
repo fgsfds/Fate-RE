@@ -124,19 +124,26 @@ class TargetedFixtureModes(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Wrong consumer'):
                     SCALAR_OBJECTS[name](b'target', b'object')
 
-    def test_pointer_free_tables_share_the_suite_verifier_and_skip_code(self):
+    def test_data_tables_share_the_suite_verifiers_and_skip_code(self):
         with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
             build = Path(directory)
             args = SimpleNamespace(build=build, reference=Path('original.exe'), command='batch',
                                    fixtures=False, jobs=1)
             (build / 'vidmsgs.obj').write_bytes(b'strings')
+            (build / 'dosdesc.obj').write_bytes(b'with-pointer')
             stack.enter_context(patch.object(restore, 'verified_reference', return_value=b'original'))
             stack.enter_context(patch.object(restore, 'compile_units', return_value={}))
-            stack.enter_context(patch.object(restore, 'assert_fresh', return_value={'vidmsgs': {'key': 'fresh'}}))
+            keys = {name: {'key': 'fresh'} for name in ('vidmsgs', 'dosdesc')}
+            stack.enter_context(patch.object(restore, 'assert_fresh', return_value=keys))
             stack.enter_context(patch('validation_workflow.validation_inputs', return_value={}))
             code = stack.enter_context(patch.object(restore, 'verify_objects'))
             data = stack.enter_context(patch('verify_plain_data.verify', return_value=[{'bytes': 696}]))
-            report = restore.targeted(args, ['vidmsgs'])
+            table = dict(bytes=88, le_targets=1)
+            descriptors = stack.enter_context(patch('verify_initialized_suite.verify_descriptors',
+                                                    return_value=table))
+            report = restore.targeted(args, ['vidmsgs', 'dosdesc'])
+            descriptors.assert_called_once_with(b'original', b'with-pointer')
+            self.assertEqual(report['initialized_data']['dosdesc'], dict(bytes=88, spans=[table]))
             data.assert_called_once_with('vidmsgs', b'original', b'strings')
             self.assertEqual(report['initialized_data']['vidmsgs']['bytes'], 696)
             self.assertEqual(report['routines'], [])

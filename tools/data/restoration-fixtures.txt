@@ -226,7 +226,7 @@ check_save_restore_steps --exe {exe} --build {build} --output {build}/save-resto
 
 check_save_status_completion --exe {exe} --build {build} --output {build}/save-status-completion.json | svstat
 
-check_save_status_message --exe {exe} --build {build} --output {build}/save-status-message.json | svmsg svfinish crushers stdwrap rtstrlen
+check_save_status_message --exe {exe} --build {build} --output {build}/save-status-message.json | svmsg svfinish crushers rtfclose rtstrlen
 
 check_save_slot_open --exe {exe} --build {build} --output {build}/save-slot-open.json | svoread svowrite
 

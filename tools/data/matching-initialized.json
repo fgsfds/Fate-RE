@@ -964,13 +964,13 @@
     {
       "kind": "runtime DOS descriptor defaults",
       "object": "dosdesc.obj",
-      "object_sha256": "45950455965afaa77cccf4a80927ab6e3b06d94e8b3b03fc48697268b1cb180c",
+      "object_sha256": "a7ccfd87c639f8dc9fd4ba1c315907ebec5d0bb22175b5c9cc59e1248f726df4",
       "bytes": 88,
       "payload_sha256": "2f405068230422afb6fb201a7b0cf2581dbfdd447fb98b336d0bf6b7fc87173d",
       "raw_offset": "0xb20b4",
       "ds_offset": "0x16ab4",
       "le_targets": 1,
-      "object_content_sha256": "7965a8a94baa115676c31037756ff7538e4adcf52e07d15f3bd09d378ffa5bad"
+      "object_content_sha256": "13db09b9d47b151ff9e62f1bddf6c69789501a8e2827dd10559467092cc3e002"
     },
     {
       "kind": "runtime exit hooks",

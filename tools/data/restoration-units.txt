@@ -64,6 +64,7 @@ fate/reset_vesa_state vesares
 fate/sprite_collision_move mvspr
 fate/float_sprite_update floupd /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 runtime/library_helpers rtleaf
+runtime/tell_descriptor rttell
 runtime/random randcrt
 runtime/crt_argument_noop crtnop
 runtime/timer_vector_noop tvnoop
@@ -71,6 +72,7 @@ runtime/discard_stack_check_argument discstk
 runtime/graphics_planar_steps gfxstep
 runtime/graphics_byte_steps gfxbyte
 runtime/dos_runtime_state dosstate
+runtime/get_psp_selector pspsel
 runtime/integer_abs intabs
 runtime/fpu_address_absolute absaddr /4r /s /or /bt=dos
 runtime/cosine_extended cosine /4r /s /or /os /bt=dos
@@ -87,7 +89,19 @@ runtime/sprintf_putc printput
 runtime/dos_interrupt_helpers rtirq
 runtime/dos_exit exitwrap
 runtime/dos_descriptor_mode iomode
+runtime/close_descriptor cldesc
+runtime/remove_dos_file dosunlnk
+runtime/detect_dos_device isatty
+runtime/read_descriptor_raw rawread
+runtime/read_console_character conread
+runtime/getch rtgetch
+runtime/file_length rtflen
+runtime/dos_open_read_contexts rwparts
 runtime/stdio_helpers stdwrap
+runtime/ascii_uppercase asciiup
+runtime/close_handle clthunk
+runtime/stdio_close rtfclose
+runtime/recycle_stream rtrecycl
 runtime/allocate_stream alstream
 runtime/atoi rtatoi /4r /s /os /bt=dos
 runtime/string_length rtstrlen /4r /s /or /os /ms /r /bt=dos

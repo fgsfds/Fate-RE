@@ -23,7 +23,7 @@ extern unsigned char dos_major_version;
 #pragma pack(push, 1)
 typedef struct { long value; } ErrorTableEntry;
 #pragma pack(pop)
-extern const unsigned char dos_error_table_window[];
+extern signed char dos_errno_values[];
 extern void set_runtime_error(unsigned);
 #pragma aux set_runtime_error modify exact [eax];
 extern void set_errno(int);
@@ -72,8 +72,10 @@ clamp:
         index = index_in_bl(0x13);
     entry.value = zero_in_edx(0);
     entry.bytes[0] = index;
-    /* The original table load reads the selected signed byte as the high byte. */
-    error = ((const ErrorTableEntry *)(dos_error_table_window + zero_in_edx(entry.value)))->value >> 24;
+    /* This packed load ends at the selected byte. The preceding three
+     * bytes are discarded, even for index zero at the start of the table. */
+    error = ((const ErrorTableEntry *)(dos_errno_values + zero_in_edx(entry.value)
+                                      + 1 - sizeof(ErrorTableEntry)))->value >> 24;
     goto publish;
 explicit_errno:
     error = (retained_status() >> 8) & 0xff;

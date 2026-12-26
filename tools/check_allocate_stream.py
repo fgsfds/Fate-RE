@@ -28,7 +28,8 @@ def exercise(memory, recycled, free_slot, allocation_failed):
     free_list = DS + DATA_OFFSETS['_recycled_streams']
     open_list = DS + DATA_OFFSETS['_open_streams']
     first = DS + DATA_OFFSETS['_static_streams']
-    end = DS + DATA_OFFSETS['_static_streams_end']
+    end = first + 20 * RECORD_SIZE
+    assert end == DS + 0x1445c
     cpu.mem_write(free_list, pack('<I', FREELIST if recycled else 0))
     cpu.mem_write(open_list, pack('<I', OPENLIST))
     cpu.mem_write(FREELIST, pack('<II', NEXT_LINK, RECYCLED_STREAM))

@@ -17,6 +17,8 @@ driver and sample modules with their initialized storage. The
 actor and object sequence initializers with the crusher and animation code. The
 [updates target](#linked-board-updates) connects inventory, weapon and sprite
 updates to tag dispatch, crushers, interpolation and engine helpers. The
+[streams target](#linked-stream-and-dos-file-services) connects the stream
+allocator, file and console calls, error handling and descriptor tables. The
 [collision target](#linked-movement-and-collision-queries) links movement,
 height queries and collision detection from two archives. The
 [paths target](#linked-board-paths) links all 25 board paths and their
@@ -920,6 +922,49 @@ also checks all 25 switch destinations, the table reference, actor call
 and script operands. A separate scan covers the larger functions across
 the whole image. The reference image and exact objects are optional
 verification inputs.
+
+## Linked stream and DOS file services
+
+`streams` links 33 restored CODE objects in [demo order](streams.rsp).
+The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
+call the same descriptor and buffer services as the other entries.
+The first seven objects reproduce 1,337 consecutive bytes starting at
+`0x6040b`. The block from `tolower` through `fputc` covers 1,664 bytes
+at `0x6467b`. Several of these objects also supply small pieces of other
+routines in the exact build. Only complete source objects count here.
+
+The [link harness](iohost.c) supplies an empty main and temporary
+runtime state. Of the 89 calls and tail jumps, 82 resolve inside the
+restored objects. The other seven go to `sopen`, `malloc`, `free` and
+`memset` in CLIB3R. Both linkers select the same 34 library members.
+They can contain extra copies of some helpers and tables. The checker
+uses map-confirmed locations to distinguish the source contributions.
+
+The [descriptor defaults](../../src/runtime/dos_descriptor_defaults.c)
+begin with a count and 20 mode words. WLINK resolves the final pointer
+to the first mode word. The mode routines reference the count at byte
+zero and the pointer at byte 84. The stream allocator now checks the end
+of its 20 records using the array size. This gives WLINK an addend of
+520 at the pool limit even if other variables move. For the DOS error
+lookup the compiler emits an addend of −3 against the [20-byte
+table](../../src/runtime/dos_errno_values.c). The unaligned read places
+the requested signed error in the high byte.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target streams
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target streams
+python experiments/conventional/check_streams.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
+```
+
+Add `-Watcom100a $kit` to both builds to compare historical links.
+Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 36
+objects and each executable. WLINK 10.5 emitted 187 unique LE sites
+and WLINK 10.0 emitted 186. The [post-link checks](check_streams.py)
+verify 3,690 CODE bytes, 55 public entries, 34 absolute references in
+CODE and one pointer in 108 bytes of initialized DATA. The five-byte
+`close` transfer has multiple literal matches. Its destination identifies
+the jump to the restored descriptor close routine. The trial excludes
+all host and vendor code from the source totals.
 
 ## Linked board paths
 
