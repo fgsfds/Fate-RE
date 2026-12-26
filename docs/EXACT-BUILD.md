@@ -394,6 +394,21 @@ python tools/verify_initialized_suite.py $original $build "$build/asm" --output 
 python tools/graphics_font_dependency.py $original tools/inputs/watcom/lib386/dos/GRAPH.LIB --output "$build/fonts.json"
 ```
 
+### Comparing initialized Watcom objects
+
+The [OMF identity check](../tools/omf_identity.py) keeps the original object
+hash for provenance. Its reproducible digest excludes source times and
+accounts for one WCC386 batching difference. Compiling `setupdat` alone
+emits one EXTDEF after two PUBDEF32 records. In a clean build the compiler
+can emit the first external name before those records, then the other 12
+afterwards. The extra record adds four bytes. Both objects have the same
+85 publics, 1,528 initialized bytes and 13 fixups.
+
+The comparison validates the split records and reads each complete name
+and type index. It groups adjacent external definitions across PUBDEF32
+records only, preserving both sequences and all other records. Data and
+fixups end the group. The linker always receives the original file.
+
 ## GitHub Actions
 
 To run the Python unit tests by themselves after installing the pinned wheels:
