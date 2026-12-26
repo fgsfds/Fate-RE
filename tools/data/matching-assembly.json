@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 951,
-  "unique_code_bytes": 19514,
+  "routines": 952,
+  "unique_code_bytes": 19553,
   "le_pointers": 417,
   "non_routine_code_spans": [
     {
@@ -2216,6 +2216,18 @@
       "loaded_address": "0x5fe0e",
       "public_entry": "0x5fe0e",
       "binary_offset": 280,
+      "le_pointers": 0
+    },
+    {
+      "symbol": "__init_80x87",
+      "source": "src/runtime/ini87386.asm",
+      "binary": "ini87386.bin",
+      "sha256": "c17666e3fcd3e66c7a8bd6098d4cc2a9f19b4b7893a403543791f8fcfa5426d2",
+      "bytes": 39,
+      "raw_offset": "0x9038e",
+      "loaded_address": "0x6ad8e",
+      "public_entry": "0x6ad8e",
+      "binary_offset": 0,
       "le_pointers": 0
     },
     {

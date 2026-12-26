@@ -3,6 +3,19 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Watcom assembly retained in source
+
+[The x87 helper](../src/runtime/ini87386.asm) replaces 39 inline bytes
+in a C wrapper that emitted no compiler instructions. Both builds use
+the same NASM body. The [fixture](../tools/check_configure_fpu.py)
+executes the complete helper, checks the stack and tests two rounding
+modes. It models the 287 equality flag and executes the 387 path directly.
+
+[Five CRT members](BINARY-DEPENDENCIES.md#watcom-assembly-evidence)
+now have matching historical assembly declarations. This assigns
+1,121 bytes to assembly to keep. The 102 compiler instruction bytes
+in the stack and fill routines keep their existing C owners.
+
 ### DOS startup and x87 detection
 
 The [argument parser](../src/runtime/initialize_arguments.c),
@@ -1808,8 +1821,8 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | --- | ---: | ---: |
 | Compiler-generated instructions | 374,903 | 90.417% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 14,891 | 3.591% |
-| Standalone assembly, tables and alignment | 19,514 | 4.706% |
+| Inline assembly in C objects | 14,852 | 3.582% |
+| Standalone assembly, tables and alignment | 19,553 | 4.716% |
 | Precompiled libraries | 0 | 0.000% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |

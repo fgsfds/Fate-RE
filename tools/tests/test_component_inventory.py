@@ -81,6 +81,33 @@ class ComponentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Historical math CODE differs'):
             list(math_evidence(bytes(audit.END)))
 
+    def test_crt_assembly_covers_both_startup_segments_and_unselected_x87_helper(self):
+        from historical_crt import inventory
+        from watcom_assembly import assembly_source, crt_evidence
+        items = list(crt_evidence())
+        self.assertEqual(len(items), 6)
+        names = [row['name'] for _, row, _ in items]
+        self.assertEqual(set(names), {'__stos', 'cstrt386', 'ini87386', 'spawn386', 'stk386'})
+        self.assertEqual(names.count('cstrt386'), 2)
+        self.assertEqual(sum(m['size'] for _, m, _ in items), 1223)
+        self.assertEqual(sum(len(m['fixups']) for _, m, _ in items), 59)
+        self.assertNotIn('ini87386', {r['name'] for r in inventory()})
+        for kind, row, code in items:
+            self.assertIsNone(code)
+            self.assertTrue(assembly_source(kind, row).endswith('/' + row['name'] + '.asm'))
+            with self.assertRaisesRegex(ValueError, 'Stale Watcom assembly'):
+                assembly_source(kind, dict(row, sha256='changed'))
+        with self.assertRaisesRegex(ValueError, 'Historical crt CODE differs'):
+            list(crt_evidence(bytes(audit.END)))
+
+    def test_distinct_segments_count_one_archive_member(self):
+        rows = [dict(raw_offset=audit.CODE + i, bytes=1, region='CODE',
+                     implementation='standalone assembly') for i in range(2)]
+        members = [('lib', dict(name='startup', member_offset=512, address=0x10000 + i,
+                                size=1, fixups=[]), bytes([i])) for i in range(2)]
+        counts = audit.match_library_members(rows, bytes(audit.CODE) + bytes([0, 1]), {}, members)
+        self.assertEqual((counts['lib']['members'], counts['lib']['code_bytes']), (1, 2))
+
     def test_watcom_source_evidence_only_keeps_measured_source_assembly(self):
         from historical_vendor import inventory
         from watcom_assembly import assembly_source, declarations

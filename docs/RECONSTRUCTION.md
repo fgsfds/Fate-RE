@@ -42,12 +42,12 @@ from reconstructed operands.
 <!-- restoration-coverage:start -->
 - **Restored C** accounts for 374,903 instruction bytes (90.417% of CODE).
   It excludes precompiled libraries, assembly, tables and alignment.
-- The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,154 routines
-  and tables totaling 395,125 bytes (95.29% of CODE).
-  These mixed C/inline-assembly objects include 14,891 inline bytes
+- The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,153 routines
+  and tables totaling 395,086 bytes (95.28% of CODE).
+  These mixed C/inline-assembly objects include 14,852 inline bytes
   and 5,331 bytes of compiler tables and alignment.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) lists the assembled source.
-  The default build uses 19,514 bytes (4.706% of CODE)
+  The default build uses 19,553 bytes (4.716% of CODE)
   from standalone assembly, including its tables and alignment.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   0 bytes (0.000% of CODE) in the default build.
@@ -162,7 +162,7 @@ inline assembly, including their tables and alignment, into two groups.
 
 - **ASM to keep** has positive historical evidence. Examples include
   Build's rasterizer object, matching inline helpers from `PRAGMAS.H`
-  and HMI assembler modules. Thirteen [Watcom assembly members](BINARY-DEPENDENCIES.md#watcom-assembly-evidence)
+  and HMI assembler modules. Eighteen [Watcom assembly members](BINARY-DEPENDENCIES.md#watcom-assembly-evidence)
   have corroborating source declarations and complete binary matches.
   Preserve their instructions, ABI and
   patchable operands in symbolic source.

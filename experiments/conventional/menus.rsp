@@ -14,6 +14,7 @@ file audset.obj
 file menuhost.obj
 library hooks.lib
 library rtstart.lib
+library rtasm.lib
 alias draw_menu_entries_=menu_shared_return_
 alias _status_character_width=_small_text_character_widths
 alias _settings_entries=_controller_entries

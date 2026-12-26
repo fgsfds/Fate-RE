@@ -164,7 +164,7 @@ Matching CODE alone cannot identify the historical compiler release.
 ### Watcom assembly evidence
 
 The [evidence list](../tools/data/watcom-assembly-evidence.json) pairs
-13 exact member hashes with 117 public names in a later Open Watcom tree.
+18 exact member hashes with 130 public names across two Open Watcom revisions.
 The names identify assembly implementations of the DOS I/O, interrupt
 and floating-point helpers, seven graphics modules and the x87 emulator.
 The [graphics build rules](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/graphlib/fix/master.mif#L82-L98)
@@ -173,7 +173,8 @@ includes the assembly file declaring all three interrupt entries.
 
 The inventory counts assembly in these matches toward **ASM to keep**
 only after checking each complete member, fixups and LE targets. This
-covers 9,537 standalone and 1,259 inline assembly bytes. The two
+covers 10,658 standalone bytes including 79 bytes of tables and alignment,
+plus 1,259 inline assembly bytes. The two
 MATH387R members contribute 593 of the standalone bytes. The audit
 checks hashes of their complete bound CODE and all 36 absolute LE sites
 separately from the bundled archives. Their [startup](../src/runtime/fpu_startup.asm)
@@ -185,16 +186,39 @@ language without establishing a specific original release. The
 has a later C implementation. Its 51 standalone and 90 inline bytes stay
 under review.
 
-To repeat the public-name check offline, use an Open Watcom v2 checkout at
-`9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8`. This optional check verifies
-the source hashes after normalizing line endings and trailing whitespace.
+The [first Open Watcom check-in](https://github.com/open-watcom/open-watcom-v2/tree/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/clib)
+retains the original public spellings for [x87 setup](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/clib/fpu/a/ini87386.asm#L38)
+and [DOS spawn](https://github.com/open-watcom/open-watcom-v2/blob/6b9cb4438959d845a2b4dd4bf19f7908ecd608e9/bld/clib/process/a/spawn386.asm).
+The 10.0a CRT check covers every public in the following CODE segments.
+It checks both segment hashes for the startup member and counts it once.
+
+| Member | CODE bytes | Public CODE names | OMF fields in CODE | LE sites in CODE |
+| --- | ---: | ---: | ---: | ---: |
+| `cstrt386` including `BEGTEXT` | 743 | 5 | 34 | 31 |
+| `spawn386` | 206 | 1 | 20 | 19 |
+| `__stos` | 163 | 2 | 0 | 0 |
+| `stk386` | 72 | 4 | 5 | 4 |
+| `ini87386` | 39 | 1 | 0 | 0 |
+| Total | 1,223 | 13 | 59 | 54 |
+
+The two exact profiles keep all 102 bytes already compiled from C in the
+fill and stack members. Of the other 1,121 bytes, 1,113 are standalone
+instructions and eight are alignment. The [menu trial](../experiments/conventional/README.md#source-built-runtime-assembly)
+also verifies the stack selector's initializer in DATA.
+
+To repeat all checks offline, use Open Watcom v2 revisions
+`9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8` for the first 13 members
+and `6b9cb4438959d845a2b4dd4bf19f7908ecd608e9` for these five.
+The checker normalizes line endings and trailing whitespace before
+hashing the sources.
 
 ```powershell
-python tools/watcom_assembly.py C:/sources/open-watcom-v2
+python tools/watcom_assembly.py C:/sources/open-watcom-v2 --early-clib C:/sources/open-watcom-initial
 ```
 
-Add `--math PATH/TO/MATH387R.LIB` to repeat the segment comparison
-with a local Watcom 10.0a archive. The source build needs no such archive.
+Add `--math PATH/TO/MATH387R.LIB --crt PATH/TO/DOS/CLIB3R.LIB` to
+rebind the complete segments from authorized 10.0a media. The source
+build requires neither extra archive.
 
 ### Stored regions
 

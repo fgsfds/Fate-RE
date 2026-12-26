@@ -477,7 +477,19 @@ menuhost.obj : menuhost.c saverow.h menurec.h bgeom.h bsprite.h
 
 # Run the NASM rules with host WMAKE before starting DOS WMAKE.
 NASM = binnt\nasm.exe -f obj -Ox -Werror
-fpasm : 386inite.obj emu387.obj dosinite.obj fchop.obj .SYMBOLIC
+menuasm : 386inite.obj emu387.obj dosinite.obj fchop.obj stk386.obj __stos.obj ini87386.obj .SYMBOLIC
+
+stk386.obj : stk386.asm
+    $(NASM) -o $@ stk386.asm
+
+__stos.obj : __stos.asm rtfill.inc
+    $(NASM) -o $@ __stos.asm
+
+ini87386.obj : ini87386.asm
+    $(NASM) -o $@ ini87386.asm
+
+rtasm.lib : stk386.obj __stos.obj ini87386.obj
+    $(AR) $@ /n /b -+ini87386.obj -+__stos.obj -+stk386.obj
 
 emu387.obj : emu387.asm
     $(NASM) -o $@ emu387.asm
@@ -509,7 +521,7 @@ menus.lib : menuunit.obj keyunit.obj demomenu.obj helpmenu.obj mouseui.obj diffm
 menus.exe : itemsel.obj gamecfg.obj animdefs.obj arcdefs.obj menudefs.obj &
             capmain.obj menus.lib cfgmenu.obj dlgstate.obj gameinit.obj shutstat.obj &
             frameprf.obj lvldefs.obj audset.obj menuhost.obj &
-            lib386\dos\emu387.lib lib386\math387r.lib hooks.lib rtstart.lib menus.rsp
+            lib386\dos\emu387.lib lib386\math387r.lib hooks.lib rtstart.lib rtasm.lib menus.rsp
     $(LD) @menus.rsp
 
 # The 11 complete HMI C modules retain the unoptimized 386 calling convention.

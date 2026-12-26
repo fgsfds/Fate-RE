@@ -40,7 +40,7 @@ def exercise(memory, symbol, present, configure, *, known=0, disabled=0, hardwar
         cpu.reg_write(reg, value)
     cpu.reg_write(UC_X86_REG_ESP, STACK)
     cpu.mem_write(STACK, pack('<I', RETURN))
-    target = FUNCTION_ADDRESSES['configure_fpu_']
+    target = FUNCTION_ADDRESSES['__init_80x87']
     if kind is not None:
         cpu.mem_write(target, b'\xc3')
     calls = []

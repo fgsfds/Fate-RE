@@ -1294,7 +1294,6 @@ LEAVES.update({
     'query_dpmi_memory_': (0x8bf75, 43),
     'query_windows_version_': (0x8bfa0, 29),
     'release_dos_selector_': (0x8bffe, 46),
-    'configure_fpu_': (0x9038e, 39),
     'driver_command_3_': (0x8bd24, 48),
     'driver_secondary_command_1_': (0x8bd54, 35),
     'driver_configure_secondary_': (0x8bd77, 53),
@@ -2553,7 +2552,7 @@ FUNCTION_ADDRESSES.update({
     'finish_visibility_': 0x4cc84,
     'finish_wall_push_': 0x4cc84,
     'preparemirror_finish_': 0x5d916,
-    'configure_fpu_': 0x6ad8e,
+    '__init_80x87': 0x6ad8e,
     'completemirror_restore_': 0x4abbb,
     'check_planar_bounds_': 0x5da3a,
     'check_linear_bounds_': 0x5dcc3,
@@ -22415,7 +22414,7 @@ DATA_OFFSETS.update({
 })
 FUNCTION_ADDRESSES.update({
     '_SplitParms_': 0x634d2, '_nmalloc_': FUNCTION_ADDRESSES['malloc_'], '_nfree_': FUNCTION_ADDRESSES['free_'],
-    '__init_80x87': FUNCTION_ADDRESSES['configure_fpu_'], '__init_8087_': 0x64600,
+    '__init_8087_': 0x64600,
 })
 
 # DOS break adjustment. The interrupt primitive is counted as inline assembly.

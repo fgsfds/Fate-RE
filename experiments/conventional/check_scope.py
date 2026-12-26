@@ -8,6 +8,7 @@ import sys
 from check_collide import COLLIDE
 import check_defaults
 import check_emulator
+import check_runtime_assembly
 import check_runtime_io
 import check_runtime_startup
 import check_front
@@ -89,6 +90,8 @@ def trials():
     yield check_emulator.RANGES
     yield check_runtime_io.RANGES
     yield check_runtime_startup.RANGES
+    # The stream trial already covers both fill entries in __stos.
+    yield check_runtime_assembly.RANGES
 
 
 def verify(image):

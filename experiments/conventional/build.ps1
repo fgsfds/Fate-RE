@@ -340,6 +340,10 @@ if ($Target -eq 'menus') {
         'experiments/conventional/386inite.asm' = '386inite.asm'
         'experiments/conventional/emu387.asm' = 'emu387.asm'
         'src/runtime/chp.asm' = 'fchop.asm'
+        'src/runtime/ini87386.asm' = 'ini87386.asm'
+        'experiments/conventional/__stos.asm' = '__stos.asm'
+        'src/runtime/rtfill.inc' = 'rtfill.inc'
+        'experiments/conventional/stk386.asm' = 'stk386.asm'
         'src/runtime/hook387.c' = 'hook387.c'
         'src/runtime/fpu_startup.asm' = 'dosinite.asm'
         'experiments/conventional/menus.lst' = 'menus.lst'
@@ -1014,9 +1018,10 @@ if ($Target -in 'hmi', 'streams', 'strings', 'menus') {
     foreach ($file in $assemblyFiles) {
         $file.LastWriteTime = $sourceTime
         $includes[$file.Name] = @(foreach ($line in Get-Content -LiteralPath $file.FullName) {
-            if ($line -notmatch '^\s*include\s+(\S+)') { continue }
-            if ($Matches[1] -notin $assemblyFiles.Name) { throw "$($file.Name) includes missing file $($Matches[1])" }
-            $Matches[1]
+            if ($line -notmatch '^\s*(?:include\s+(\S+)|%include\s+"([^"]+)")') { continue }
+            $include = if ($Matches[1]) { $Matches[1] } else { $Matches[2] }
+            if ($include -notin $assemblyFiles.Name) { throw "$($file.Name) includes missing file $include" }
+            $include
         })
     }
 }
@@ -1139,7 +1144,8 @@ if ($isolated) {
         }
         if ($Target -eq 'menus') {
             $members += 'itemsel', 'gamecfg', 'animdefs', 'arcdefs', 'menudefs', 'capmain', 'cfgmenu',
-                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost', '386inite', 'emu387', 'fchop', 'dosinite', 'hook387'
+                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost',
+                        '386inite', 'emu387', 'fchop', 'dosinite', 'hook387', 'stk386', '__stos', 'ini87386'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
@@ -1157,6 +1163,9 @@ if ($isolated) {
                 'saveslot' { 'svgame.c' }
                 'sprret'   { 'mirret.asm' }
                 'emu387'   { 'emu387.asm' }
+                '__stos'   { '__stos.asm' }
+                'stk386'   { 'stk386.asm' }
+                'ini87386' { 'ini87386.asm' }
                 '386inite' { '386inite.asm' }
                 'fchop'    { 'fchop.asm' }
                 'dosinite' { 'dosinite.asm' }
@@ -1181,13 +1190,13 @@ if ($Target -eq 'menus') {
     Copy-PinnedInput (Join-Path $inputs 'nasm/nasm.exe') 'binnt/nasm.exe' '04ec2385879f7e1c45dbe76c4020970555de48eeb97c23f59620ede061328f51'
     Push-Location -LiteralPath $stage
     try {
-        & .\binnt\wmake.exe fpasm *> nasm.log
+        & .\binnt\wmake.exe menuasm *> nasm.log
         if ($LASTEXITCODE -ne 0) {
             throw "NASM build failed. Inspect $stage\nasm.log"
         }
         # WLIB puts each input's DOS file time into the archive. Use the same
         # reproducible stage time as the source files before building it.
-        foreach ($obj in '386inite.obj', 'emu387.obj', 'dosinite.obj', 'fchop.obj') {
+        foreach ($obj in '386inite.obj', 'emu387.obj', 'dosinite.obj', 'fchop.obj', 'stk386.obj', '__stos.obj', 'ini87386.obj') {
             (Get-Item -LiteralPath $obj).LastWriteTime = $sourceTime
         }
     } finally {
@@ -1305,7 +1314,7 @@ $required = switch ($Target) {
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'syncplay' { 'syncplay.exe', 'syncplay.map', 'netlink.lib'; $objects }
     'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib', 'rtstart.lib'; $objects }
-    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'hooks.lib', 'lib386/dos/emu387.lib', 'lib386/math387r.lib', 'rtstart.lib'; $objects }
+    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'hooks.lib', 'lib386/dos/emu387.lib', 'lib386/math387r.lib', 'rtstart.lib', 'rtasm.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib', 'rtstart.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'sprdefs.obj', 'gchost.obj'; $objects }

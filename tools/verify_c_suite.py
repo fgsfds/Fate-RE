@@ -600,8 +600,6 @@ GET_DRIVER_TABLES = ('get_driver_tables_',)
 QUERY_DRIVER_INFO = ('query_dpmi_memory_', 'query_windows_version_')
 SET_DRIVER_CALLBACK = ('set_driver_callback_',)
 RELEASE_DOS_SELECTOR = ('release_dos_selector_',)
-CONFIGURE_FPU = ('configure_fpu_',)
-OBJECT_NAMES.update(dict.fromkeys(CONFIGURE_FPU, 'fpu'))
 OBJECT_NAMES['fistp_m32int_'] = 'fpuimm'
 OBJECT_NAMES['fist_m32int_'] = 'fpuimm'
 OBJECT_NAMES['fild_m32int_'] = 'fpuimm'
@@ -3913,7 +3911,6 @@ GROUPS = {
     'qwin': (72, QUERY_DRIVER_INFO),
     'sdc': (54, SET_DRIVER_CALLBACK),
     'rds': (46, RELEASE_DOS_SELECTOR),
-    'fpu': (39, CONFIGURE_FPU),
     'heaprnd': (122, HEAP_REQUEST_ROUTINES),
     'rtshell': (38, ('select_shell_switch_',)),
     'rtncpy': (37, ('strncpy_',)),

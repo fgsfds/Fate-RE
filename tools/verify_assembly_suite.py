@@ -613,6 +613,7 @@ ROUTINES = [
        {site + 0x5f1f8 - address: target for site, target in GROUSCAN_POINTERS.items()
         if address <= site + 0x5f1f8 < address + size})
       for name, address, size in GROUSCAN_PARTS),
+    ('__init_80x87', 'runtime/ini87386.asm', 'ini87386.bin', 0x6ad8e, 39, {}),
     ('__CHP', 'runtime/chp.asm', 'chp.bin', 0x60304, 29, {}),
     ('setupslopevlin2_', 'engine/slope2set.asm', 'slope2set.bin', 0x74e70, 71, {2: 478940, 8: 478969, 14: 478948, 20: 478981, 26: 478925, 32: 478960, 38: 478992, 60: 478919, 66: 478954}),
     ('slopevlin2_', 'engine/slope2.asm', 'slope2.bin', 0x74ec0, 90, {16: 3173028, 22: 3173032, 51: 3173036, 63: 3173040}),

@@ -500,6 +500,7 @@ def match_library_members(rows, image, pointers, members):
 
     starts = [number(row['raw_offset']) for row in rows]
     totals = {}
+    counted = set()
     for kind, member, code in members:
         name, address = member['name'], member['address']
         start = address + RAW_BIAS
@@ -521,7 +522,11 @@ def match_library_members(rows, image, pointers, members):
 
         counts = totals.setdefault(kind, dict(members=0, code_bytes=0, fields=0, le_sites=0,
                                              implementations=Counter()))
-        counts['members'] += 1
+        # One startup member supplies both BEGTEXT and _TEXT.
+        identity = kind, name, member.get('member_offset')
+        if identity not in counted:
+            counts['members'] += 1
+            counted.add(identity)
         counts['code_bytes'] += len(code)
         counts['fields'] += len(member['fixups'])
         counts['le_sites'] += len(fields)
@@ -676,10 +681,11 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     helpers.game_evidence(final, image, helper_ledger)
     check_cover(final, 0, END)
     from le_fixups import read_le_fixups
-    from watcom_assembly import math_evidence
+    from watcom_assembly import crt_evidence, math_evidence
     pointers = read_le_fixups(image)['pointers']
     matches = match_library_members(final, image, pointers, members)
     math = match_library_members(final, image, pointers, math_evidence(image))
+    crt = match_library_members(final, image, pointers, crt_evidence(image))
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)
     methods = defaultdict(Counter)
@@ -700,7 +706,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
                 roles=roles, provenance=methods, comparison_library_code=candidates,
                 default_library_code=candidates if DEFAULT_PRECOMPILED_CODE else {},
                 selected_library_code=selected_libraries(final), library_matches=matches,
-                original_assembly_evidence=hand, math_assembly_evidence=math,
+                original_assembly_evidence=hand, math_assembly_evidence=math, crt_assembly_evidence=crt,
                 historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),
                 marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,
                 historical_ledger_sha256=digest(HISTORY.read_bytes()), assembly_work=work,

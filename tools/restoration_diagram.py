@@ -40,6 +40,7 @@ LINKED = (
     ('x87 emulator, startup and hooks', 12838 + 10 + 29 + 603 + 291, 400 + 36 + 7),
     ('DOS vectors and stream formatting', 52 + 43 + 150 + 18 + 34, 4),
     ('Arguments, environment and x87 detection', 422 + 212 + 132, 32),
+    ('Stack checks and x87 setup', 72 + 39, 4),
 )
 ARCHIVED = ()
 

@@ -73,6 +73,57 @@
       "source": "bld/mathlib/a/fchop87.asm",
       "member_sha256": "ba529dc6f7de18968ea9aa68551822d3c1136dc6e983c540676a1b99cd6a1427",
       "linked_sha256": "e8e5057d4262fa80aa524f7f130d273e0dd9b35f25cbc72950dd0c7c37277a21"
+    },
+    "crt/__stos": {
+      "source": "bld/clib/cgsupp/a/__stos.asm",
+      "member_sha256": "f7b5ec05fc52045837fa915da088a122f67d580d057c3d7f9b02cce834c0580f",
+      "linked_sha256": "0d817cb2566a6e1c69d28ad408e2c64dbe30f5718e5c9e2a0126d2bc4d8ebc03"
+    },
+    "crt/cstrt386": {
+      "source": "bld/clib/startup/a/cstrt386.asm",
+      "member_sha256": "f00811639bd62bf6b99c4cb9e39fc4583338ce53b619524728b807c11873efb9",
+      "linked_sha256": "c038ac090e4713a7725d4fdcd94485f160de8602f637714cd97efec02b175ec4",
+      "begtext": {
+        "segment": 3,
+        "size": 16,
+        "linked_sha256": "55610836eede1770be575892a20dd3d630b07a220e025e742761ae93c607e26d"
+      }
+    },
+    "crt/ini87386": {
+      "source": "bld/clib/fpu/a/ini87386.asm",
+      "member_sha256": "ce3b9730a8586230ba08cbf1cb4a99f867de1addf5f616b4537ed8b4bd6d77d2",
+      "unselected": {
+        "member_offset": 150192,
+        "member_size": 158,
+        "publics": [
+          [
+            1,
+            0,
+            "__init_80x87"
+          ]
+        ]
+      },
+      "linked_sha256": "c17666e3fcd3e66c7a8bd6098d4cc2a9f19b4b7893a403543791f8fcfa5426d2"
+    },
+    "crt/spawn386": {
+      "source": "bld/clib/process/a/spawn386.asm",
+      "member_sha256": "2a005e237f5d82607f02df5aca6661266f1243fba694ef6a9cded8c9ad5b6cad",
+      "linked_sha256": "0165d651f0d4ec8fb0b3099bf6791104f2c044806b81fa5a2e7c7911b907bb73"
+    },
+    "crt/stk386": {
+      "source": "bld/clib/startup/a/stk386.asm",
+      "member_sha256": "0591b0d90c52bd739849b2704bc56426d6881926d7f6ce8789ac48cef099cef1",
+      "linked_sha256": "49dd8404c617f18040b5ef38bcb666464dbd9cd78ee80598140cc5d4c6645d93"
+    }
+  },
+  "early_clib": {
+    "revision": "6b9cb4438959d845a2b4dd4bf19f7908ecd608e9",
+    "sources": {
+      "bld/clib/cgsupp/a/__stos.asm": "a0e86377ca0c2489dab7b50ce5fe83216607ef1945ff1ee7b08d2f883b1e2751",
+      "bld/clib/startup/a/cstrt386.asm": "5a55fb2e417538c4cf44fe93890043cab524c71dec491eec06759de23cb02677",
+      "bld/clib/fpu/a/ini87386.asm": "aa57bea360c8537685c07b7cd67c1def4517641f2a1db939288a7acae48f9e8f",
+      "bld/clib/process/a/spawn386.asm": "eb1c5d5b0b47c0bef7275a616141d3fbd9fcf8082ad74b9a7d4ec3fe3840d61a",
+      "bld/clib/startup/a/stk386.asm": "14b68750ee16ace9998a7c5f9d5022da05f57ebdaaf634b73f8e3567b6a43b5a"
     }
   }
 }

@@ -1350,12 +1350,13 @@ objects with `/4r /s /or /bt=dos`. WLIB takes the eight members in
 text selection and configuration. It then links the [tile preload and
 startup](../../src/fate/initialize_game_subsystems.c), [shutdown, level
 selection and main loop](../../src/fate/frame_prefix.c) and the audio
-settings shared with the front end. Each map selects 72 CLIB3R members,
-five [source-built x87 members](#source-built-x87-emulator)
-and [the x87 probe](#source-built-dos-startup). The [harness](menuhost.c)
+settings shared with the front end. Each map selects 69 CLIB3R members,
+five [source-built x87 members](#source-built-x87-emulator),
+[the x87 probe](#source-built-dos-startup) and three
+[runtime assembly members](#source-built-runtime-assembly). The [harness](menuhost.c)
 supplies storage and external callbacks. **Never run this image.**
 
-Use matching-decomp 2.5.231 or newer and a Python environment with
+Use matching-decomp 2.5.234 or newer and a Python environment with
 Capstone for verification. Include `binnt/wmake.exe` in the 10.5 kit.
 Add `-Watcom100a work/historical-kit` to both builds for the older compiler,
 linker and CRT. Only the verifier uses the demo and the loose exact-build
@@ -1422,6 +1423,31 @@ stages gave identical objects and executable bytes. Only WLIB timestamps
 and their checksums can differ in the menu, hook and startup libraries. The older link
 matches the first 10,832 demo bytes.
 
+### Source-built runtime assembly
+
+WMAKE builds `rtasm.lib` with NASM and WLIB. The [stack guard](stk386.asm)
+and [x87 helper](../../src/runtime/ini87386.asm) use the reconstructed Watcom
+members from [Deer-RE at d3b24b83](https://github.com/fgsfds/Deer-RE/tree/d3b24b838e0e95dba66b226ebfe33eec83cb61c1/src/runtime).
+Deer's stack guard builds on Fate's earlier source. [The fill wrapper](__stos.asm)
+includes the existing [shared instructions](../../src/runtime/rtfill.inc).
+Use the menu commands above with `--compare-crt PATH/CLIB3R.LIB` to compare
+members 15, 56 and 338 with the historical DOS archive.
+
+The [check](check_runtime_assembly.py) verifies 274 CODE bytes across
+three objects. The stream trial already covers 163 bytes of fill code.
+The stack and x87 helpers add **111 distinct bytes** and four CODE sites.
+The stack object also supplies the 20-byte selector and diagnostic area,
+and a six-byte near `XI` record. Its priority is 32. A symbolic fixup
+points to the unnamed routine at the start of the same CODE segment.
+WLINK places this record at DATA offset `0x1c6c` in both stages.
+The corresponding demo offset is `0x199cc`. The initializer remains private.
+
+The archive has SHA-256
+`bdc13b08e032f366411bd1b59ef96d813501d8789d89b901dc65a220328d8187`
+in all four clean stages. Both linkers reproduce their prior executable
+including all LE records in the same order. The exact build retains its
+C implementations of the stack and fill routines where already matched.
+
 ### Source-built x87 emulator
 
 [386inite.asm](386inite.asm) and [emu387.asm](emu387.asm) come unchanged
@@ -1430,9 +1456,9 @@ Deer-RE reconstructed the shared Watcom library in NASM using Fate-RE's
 earlier labels and dispatch boundaries. The shared library member contains
 no game routines.
 
-Windows WMAKE 10.5 runs `fpasm` with the pinned NASM. DOS WMAKE uses the
+Windows WMAKE 10.5 runs `menuasm` with the pinned NASM. DOS WMAKE uses the
 same [makefile](makefile) and WLIB 10.5 to build `lib386/dos/emu387.lib`.
-WLIB records input timestamps, so the stage sets all four NASM object timestamps to
+WLIB records input timestamps, so the stage sets all seven NASM object timestamps to
 local noon on January 1, 2000. All four fresh stages produced archive SHA-256
 `25aad6cff2fabba62a98a8c4c2da64683f33fbd6bc9511836d4691e1c4b0ebf3`.
 The same rules assemble [dosinite](../../src/runtime/fpu_startup.asm)
