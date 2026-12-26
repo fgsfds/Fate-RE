@@ -153,6 +153,24 @@ def check_consolidated_public(changes, row):
         raise ValueError('Consolidated inline sites differ from prior measurement')
 
 
+def revised_inputs(source, transfer, revision):
+    """Advance source pins only for an unchanged set of measured ordinary and marker objects."""
+    inputs = {source: transfer['source_sha256'], **transfer.get('source_headers', {})}
+    updated = revision.get('inputs', {})
+    objects = transfer.get('objects', {})
+    if (revision.get('target_sha256') != TARGET_SHA256
+            or revision.get('before_inputs') != inputs or inputs.keys() != updated.keys()
+            or updated == inputs or not objects or revision.get('objects') != sorted(objects)
+            or revision.get('measured_publics', 0) <= 0 or revision.get('measured_bytes', 0) <= 0):
+        raise ValueError('Invalid standalone input revision')
+    for kind in ('ordinary', 'marker'):
+        baseline = revision.get('baseline_' + kind + '_content_sha256')
+        if (not baseline or len(baseline) != 64 or baseline != revision.get(kind + '_content_sha256')):
+            raise ValueError('Changed object content in standalone input revision')
+    return dict(transfer, source_sha256=updated[source],
+                source_headers={k: updated[k] for k in inputs if k != source})
+
+
 def read_attribution_audit():
     audit = json.loads((ROOT / 'tools/data/watcom-attribution-audit.json').read_text(encoding='utf-8'))
     inventory = json.loads((ROOT / 'tools/data/matching-routines.json').read_bytes())
@@ -165,6 +183,11 @@ def read_attribution_audit():
         if not text_sha_matches(evidence, entry['sha256']):
             raise ValueError('Standalone transfer evidence digest differs')
         transfer = json.loads(evidence)
+        for change in entry.get('input_revisions', []):
+            revision = (ROOT / change['evidence']).read_bytes()
+            if not text_sha_matches(revision, change['sha256']):
+                raise ValueError('Standalone input revision digest differs')
+            transfer = revised_inputs(entry['source'], transfer, json.loads(revision))
         if (transfer['target_sha256'] != TARGET_SHA256
                 or any(not text_sha_matches((ROOT / path).read_bytes(), pin)
                        for path, pin in transfer.get('source_headers', {}).items())):

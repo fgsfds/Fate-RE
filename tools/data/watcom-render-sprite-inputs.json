@@ -1,0 +1,37 @@
+{
+  "method": "For each object in name order, hash checked OMF records with dependency timestamps normalized. The group SHA-256 covers ASCII lines containing the object name, a space, its SHA-256 and LF. Every measured routine row also matches.",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "c5276622302a489ec05b1dca82e4f7713d45e867bf6c04b34d9c9a20646a2dbe",
+  "inventory_sha256": "c8f3e6211cdbcdc66f6a657a65cea210ac695c10912c6afe8f4c349abb074640",
+  "baseline_report_sha256": "80b51ac31be1031d1f3621ab8245e1a1fdb5121e30a79f3898c614b918ffe4d4",
+  "updated_report_sha256": "9ff6950c2670928fcbe4577278e4362d2fcb343f71d0e59ef81ccfe5a86ac6ca",
+  "before_inputs": {
+    "src/engine/world_sprite.c": "b5e0b2161352f8a617e5a5a484e740aea974d80a5272aeff34f9002bc6f4d6be",
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bsprite.h": "9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813"
+  },
+  "inputs": {
+    "src/engine/world_sprite.c": "ce57a8ddbb73b526c73e96e4e73945bbaa2e8f93b3b481716f5bd33cc0a8da34",
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bsprite.h": "9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813"
+  },
+  "objects": [
+    "sprbody.obj",
+    "sprclip.obj",
+    "sprdepth.obj",
+    "sprface.obj",
+    "sprfloor.obj",
+    "sprmap.obj",
+    "sprproj.obj",
+    "sprside.obj",
+    "sprsize.obj",
+    "sprspan.obj",
+    "sprwall.obj"
+  ],
+  "measured_publics": 390,
+  "measured_bytes": 1719,
+  "baseline_ordinary_content_sha256": "98a13f84a61e91c370943d5072d1fe51384f172fba9f0a30330f9fe07d0fe096",
+  "ordinary_content_sha256": "98a13f84a61e91c370943d5072d1fe51384f172fba9f0a30330f9fe07d0fe096",
+  "baseline_marker_content_sha256": "d44a55207c75043d4097004e6f23553e1bc4e80bf38eec3191f437607b4f9e19",
+  "marker_content_sha256": "d44a55207c75043d4097004e6f23553e1bc4e80bf38eec3191f437607b4f9e19"
+}

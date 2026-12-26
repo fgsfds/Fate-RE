@@ -2,14 +2,14 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
-/* Historical context for display reset, planar geometry, framebuffer
- * allocation and the shared return. Only checked phases link; retained
- * assembly supplies the original switch dispatch. */
+/* WCC386 10.0a emits the table and all eight display paths as one unit.
+ * The bundled compiler supplies checked phases to the same setup. */
 #define MAXTILES 4096
 #define MAXPALOOKUPS 256
 
-extern char vidoption, parallaxtype, showinvisibility;
+extern char parallaxtype, showinvisibility;
 extern long xdim, ydim, parallaxyoffs, parallaxyscale, waloff[];
+extern unsigned char video_backend;
 extern short pskyoff[];
 extern char *palookup[];
 extern char show2dsector[], show2dsprite[], show2dwall[];
@@ -17,43 +17,68 @@ extern void clearbuf(long, long, long);
 #pragma aux clearbuf = "rep stosd" parm [edi][ecx][eax] modify exact [edi ecx]
 
 extern long *horizlookup, *horizlookup2, horizycent, xyaspect;
-extern short searchx, searchit, pskybits_fate, validmodecnt_fate;
+extern short searchstat, searchit, pskybits_fate;
 extern short highlightcnt, pointhighlight, linehighlight;
-extern char paletteloaded, automapping, chainstat;
-extern long numpages_fate, chainplace, image_size, frameplace;
-extern char *screen;
-extern long visibility_fate, parallaxvisibility_fate;
-extern long stereomode_fate, stereopixelwidth, stereowidth, page_flip_enabled;
-extern char stereo_video_mode;
+extern unsigned char palette_loaded;
+extern char automapping, chainstat;
+extern long chainnumpages, chainplace, chainsiz, frameplace;
+extern unsigned long screen;
+extern long visibility, parallaxvisibility;
+extern long ooption0, stereopixelwidth, stereowidth, stereofps;
 
-extern void initialize_video_backend(void);
-extern void finish_video_mode_setup(void);
-extern void loadpalette(void);
-extern void *engine_malloc(unsigned long);
-extern int __cdecl print_diagnostic(const char *, ...);
-extern void runtime_exit(int);
+extern void loadtables(void);
+extern void load_palette_tables(void);
+extern void reset_frame_timing(void);
+extern void *kmalloc(unsigned);
+extern int print_diagnostic(const char *, ...);
+#pragma aux print_diagnostic "printf_" parm caller [] modify exact [eax]
+extern void exit(int);
 extern char out_of_memory_message[];
 extern char screen_allocation_message_0[], screen_allocation_message_1[];
 extern char screen_allocation_message_2[], screen_allocation_message_6[];
 extern char screen_allocation_message_7[];
 
-void setgamemode_display_context(char davidoption, long daxdim, long daydim)
+/* Keep EBX live only while clearing a slot. These register constraints
+ * emit no instructions. The original loop uses ECX for the null pointer. */
+extern long palette_bx(void);
+#pragma aux palette_bx = "" value [ebx] modify exact [];
+extern void preserve_palette_bx(long);
+#pragma aux preserve_palette_bx = "" parm [ebx] modify exact [];
+
+void setgamemode(char option, long daxdim, long daydim)
 {
     long i;
-    vidoption = davidoption; xdim = daxdim; ydim = daydim;
-    initialize_video_backend();
-    if ((horizlookup = (long *)engine_malloc(ydim*3*sizeof(long))) == 0)
-        { print_diagnostic(out_of_memory_message); runtime_exit(0); }
-    if ((horizlookup2 = (long *)engine_malloc(ydim*3*sizeof(long))) == 0)
-        { print_diagnostic(out_of_memory_message); runtime_exit(0); }
-    horizycent = ((ydim*3)>>1);
+    video_backend = option;
+    xdim = daxdim;
+    ydim = daydim;
+    loadtables();
+    horizlookup = (long *)kmalloc(ydim * 3 * sizeof(long));
+    if (!horizlookup) {
+        print_diagnostic(out_of_memory_message);
+        exit(0);
+    }
+    horizlookup2 = (long *)kmalloc(ydim * 3 * sizeof(long));
+    if (!horizlookup2) {
+        print_diagnostic(out_of_memory_message);
+        exit(0);
+    }
+    horizycent = (ydim * 3) >> 1;
     xyaspect = -1;
-    pskyoff[0] = 0; pskybits_fate = 0;
-    parallaxtype = 2; parallaxyoffs = 0; parallaxyscale = 65536;
+    pskyoff[0] = 0;
+    pskybits_fate = 0;
+    parallaxtype = 2;
+    parallaxyoffs = 0;
+    parallaxyscale = 65536;
     showinvisibility = 0;
-    paletteloaded = 0;
-    searchit = 0; searchx = -1;
-    for (i=0; i<MAXPALOOKUPS; i++) palookup[i] = 0;
+    palette_loaded = 0;
+    searchit = 0;
+    searchstat = -1;
+    for (i = 0; i < MAXPALOOKUPS; ++i) {
+        long saved = palette_bx();
+        palookup[i] = 0;
+        preserve_palette_bx(saved);
+    }
+
     clearbuf((long)&waloff[0], (long)MAXTILES, 0L);
     clearbuf((long)&show2dsector[0], 32L, 0L);
     clearbuf((long)&show2dsprite[0], 128L, 0L);
@@ -62,52 +87,71 @@ void setgamemode_display_context(char davidoption, long daxdim, long daydim)
     pointhighlight = -1;
     linehighlight = -1;
     highlightcnt = 0;
-    loadpalette();
-    visibility_fate = 512;
-    parallaxvisibility_fate = 512;
-    numpages_fate = 0;
+    reset_frame_timing();
+    visibility = 512;
+    parallaxvisibility = 512;
+    chainnumpages = 0;
     chainstat = 0;
-    switch (vidoption) {
+    switch (video_backend) {
     case 0:
-        image_size = (((xdim*ydim)>>2)+255)&0xffffff00;
-        numpages_fate = 65536/image_size;
+        chainsiz = (((xdim * ydim) >> 2) + 255) & ~255L;
+        chainnumpages = 65536 / chainsiz;
         chainplace = 0xa0000;
-        if (numpages_fate >= 2) chainstat = 1;
-        if (numpages_fate == 1) {
-            if ((screen = engine_malloc(xdim*ydim)) == 0)
-                { print_diagnostic(screen_allocation_message_0); runtime_exit(0); }
+        if (chainnumpages >= 2) chainstat = 1;
+        if (chainnumpages == 1) {
+            screen = (unsigned long)kmalloc(xdim * ydim);
+            if (!screen) {
+                print_diagnostic(screen_allocation_message_0);
+                exit(0);
+            }
             frameplace = (long)screen;
         }
         break;
     case 1:
-        if ((screen = engine_malloc((xdim+8)*ydim)) == 0)
-            { print_diagnostic(screen_allocation_message_1); runtime_exit(0); }
+        screen = (unsigned long)kmalloc((xdim + 8) * ydim);
+        if (!screen) {
+            print_diagnostic(screen_allocation_message_1);
+            exit(0);
+        }
         frameplace = (long)screen;
         break;
     case 2:
-        if ((screen = engine_malloc(xdim*ydim)) == 0)
-            { print_diagnostic(screen_allocation_message_2); runtime_exit(0); }
+        screen = (unsigned long)kmalloc(xdim * ydim);
+        if (!screen) {
+            print_diagnostic(screen_allocation_message_2);
+            exit(0);
+        }
         frameplace = (long)screen;
         break;
     case 3: case 4: case 5:
         frameplace = 0xa0000;
         break;
     case 6:
-        if ((screen = engine_malloc(65536)) == 0)
-            { print_diagnostic(screen_allocation_message_6); runtime_exit(0); }
+        screen = (unsigned long)kmalloc(65536);
+        if (!screen) {
+            print_diagnostic(screen_allocation_message_6);
+            exit(0);
+        }
         frameplace = (long)screen;
-        stereomode_fate = vidoption; vidoption = 2;
-        stereowidth = 32768; stereopixelwidth = 32;
-        page_flip_enabled = 1;
+        ooption0 = video_backend;
+        video_backend = 2;
+        stereofps = 1;
+        stereowidth = 32768;
+        stereopixelwidth = 32;
         break;
     case 7:
-        if ((screen = engine_malloc(131072)) == 0)
-            { print_diagnostic(screen_allocation_message_7); runtime_exit(0); }
+        screen = (unsigned long)kmalloc(131072);
+        if (!screen) {
+            print_diagnostic(screen_allocation_message_7);
+            exit(0);
+        }
         frameplace = (long)screen;
-        stereowidth = 32768; stereopixelwidth = 32;
-        stereomode_fate = vidoption; vidoption = 2;
-        page_flip_enabled = 1;
+        ooption0 = video_backend;
+        video_backend = 2;
+        stereofps = 1;
+        stereowidth = 32768;
+        stereopixelwidth = 32;
         break;
     }
-    finish_video_mode_setup();
+    load_palette_tables();
 }

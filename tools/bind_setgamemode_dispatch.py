@@ -4,7 +4,7 @@ from hashlib import sha256
 from json import dumps
 
 from bind_melee_group import bind_switch_group
-from bind_setgamemode_display import CALLS, DATA as DISPLAY_DATA
+from bind_setgamemode_display import CALLS as DISPLAY_CALLS, DATA as DISPLAY_DATA
 from verify_c_leaf import parsed_leaf_object
 
 BASE, SIZE = 0x4b02e, 32
@@ -12,8 +12,16 @@ PUBLIC = 'setgamemode_dispatch_context_'
 PUBLIC_SIZE = 458
 RAW_SHA256 = '91c9605e9bf4f4f5ac4e93a7461ede2eb2ede1637cbdcb32b433c7a3ce8418b9'
 FIXUP_SHA256 = '006d87da6853c1a797d0853a270a42f0f3ebfb28c6a1649918878bc1359d896a'
-DATA = {name: target for name, target in DISPLAY_DATA.items() if name != '_vidoption'}
-DATA['_video_backend'] = DISPLAY_DATA['_vidoption']
+# The smaller 10.5 dispatch control retains its original external names.
+DATA = dict(DISPLAY_DATA, _image_size=DISPLAY_DATA['_chainsiz'],
+            _numpages_fate=DISPLAY_DATA['_chainnumpages'], _stereomode_fate=DISPLAY_DATA['_ooption0'],
+            _page_flip_enabled=DISPLAY_DATA['_stereofps'])
+CALLS = {
+    'engine_malloc_': DISPLAY_CALLS['kmalloc_'],
+    '_print_diagnostic': DISPLAY_CALLS['printf_'],
+    'runtime_exit_': DISPLAY_CALLS['exit_'],
+    'finish_video_mode_setup_': DISPLAY_CALLS['load_palette_tables_'],
+}
 
 PRIVATE_TARGETS = (0x49, 0xcc, 0xec, 0x101, 0x101, 0x101, 0x110, 0x178)
 PLACED_TARGETS = (0x4b1f3, 0x4b275, 0x4b295, 0x4b2aa, 0x4b2aa, 0x4b2aa, 0x4b2b9, 0x4b320)

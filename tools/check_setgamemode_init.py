@@ -17,7 +17,7 @@ from match_objects import index
 from bind_setgamemode_display import bind_display_reset, ADDRESS
 
 ENTRY, STOP, STACK = 0x4b04e, 0x4b149, 0x3ff000
-BACKEND, MALLOC, DIAGNOSTIC, EXIT = 0x4a294, 0x4478c, 0x40bb4, 0x60353
+LOAD_TABLES, MALLOC, DIAGNOSTIC, EXIT = 0x4a294, 0x4478c, 0x40bb4, 0x60353
 ALLOCATIONS = (0x301000, 0x302000)
 SAVES = (UC_X86_REG_EBP, UC_X86_REG_EDI, UC_X86_REG_ESI, UC_X86_REG_ECX)
 SAVED_VALUES = (0x10203040, 0x50403020, 0x55667788, 0x87654321)
@@ -62,9 +62,9 @@ def check(memory, mode, width, height, fail_at):
             emu.emu_stop()
             return
         result = 0
-        if address == BACKEND:
+        if address == LOAD_TABLES:
             if any(read(off, fmt) != value for off, fmt, value in dimensions):
-                raise AssertionError('Video dimensions are not visible to the backend')
+                raise AssertionError('Video dimensions are not visible to loadtables')
         elif address == MALLOC:
             allocation_count += 1
             if emu.reg_read(UC_X86_REG_EAX) != height * 12 or allocation_count > 2:
@@ -79,20 +79,20 @@ def check(memory, mode, width, height, fail_at):
         emu.reg_write(UC_X86_REG_ESP, sp + 4)
         emu.reg_write(UC_X86_REG_EIP, ret)
 
-    for address in (BACKEND, MALLOC, DIAGNOSTIC, EXIT):
+    for address in (LOAD_TABLES, MALLOC, DIAGNOSTIC, EXIT):
         cpu.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)
     cpu.emu_start(ENTRY, STOP, count=150)
     if struct.unpack('<4I', cpu.mem_read(STACK - 16, 16)) != SAVED_VALUES:
         raise AssertionError('Video initialization altered the saved register layout')
     if fail_at:
-        if calls != [BACKEND] + [MALLOC] * fail_at + [DIAGNOSTIC, EXIT]:
+        if calls != [LOAD_TABLES] + [MALLOC] * fail_at + [DIAGNOSTIC, EXIT]:
             raise AssertionError(f'Incorrect allocator failure path: {calls!r}')
         offset = (0x286ac4, 0x286aec)[fail_at - 1]
         if read(offset, 'I') != 0 or cpu.reg_read(UC_X86_REG_EIP) != EXIT:
             raise AssertionError('Failure path did not record the failed allocation and exit')
         return
 
-    if calls != [BACKEND, MALLOC, MALLOC]:
+    if calls != [LOAD_TABLES, MALLOC, MALLOC]:
         raise AssertionError(f'Unexpected initialization calls: {calls!r}')
     if (cpu.reg_read(UC_X86_REG_EIP), cpu.reg_read(UC_X86_REG_EAX),
             cpu.reg_read(UC_X86_REG_ESP)) != (STOP, 0, STACK - 16):
@@ -316,6 +316,87 @@ def check_context_guards(blob):
                 raise AssertionError('Context mutation did not reach the digest guard') from exc
         else:
             raise AssertionError('Display context accepted a changed compiler byte')
+
+
+def run_mode(base, body, mode, fail_at=0):
+    """Exercise one complete setup, including the table and shared return."""
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x400000)
+    cpu.mem_write(base, body)
+    stop = 0x90000
+    cpu.mem_write(STACK, struct.pack('<I', stop))
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    for reg, value in zip(SAVES, SAVED_VALUES):
+        cpu.reg_write(reg, value)
+    width, height = 320, 480
+    for reg, value in ((UC_X86_REG_EAX, mode), (UC_X86_REG_EDX, width), (UC_X86_REG_EBX, height)):
+        cpu.reg_write(reg, value)
+    cpu.mem_write(DS + 0x203ca0, b'\xa5' * 1024)
+    clear_buffers = ((0x1ffca0, 4096), (0x1ec6a0, 32), (0x1ecfa0, 128), (0x1ec920, 256))
+    for offset, words in clear_buffers:
+        cpu.mem_write(DS + offset, b'\xa5' * (words * 4))
+
+    reset, palette = 0x4c0b0, 0x4a367
+    calls, requests, messages = [], [], []
+    frame = 0x303000
+
+    def intercept(emu, address, size, data):
+        calls.append(address)
+        sp = emu.reg_read(UC_X86_REG_ESP)
+        if address == EXIT:
+            assert emu.reg_read(UC_X86_REG_EAX) == 0
+            emu.emu_stop()
+            return
+        if address == MALLOC:
+            requests.append(emu.reg_read(UC_X86_REG_EAX))
+            result = 0 if len(requests) == fail_at else (*ALLOCATIONS, frame)[len(requests) - 1]
+            emu.reg_write(UC_X86_REG_EAX, result)
+        elif address == DIAGNOSTIC:
+            messages.append(struct.unpack('<I', emu.mem_read(sp + 4, 4))[0] - DS)
+        elif address == reset:
+            assert emu.mem_read(DS + 0x203ca0, 1024) == bytes(1024)
+            for offset, words in clear_buffers:
+                assert emu.mem_read(DS + offset, words * 4) == bytes(words * 4)
+        ret, = struct.unpack('<I', emu.mem_read(sp, 4))
+        emu.reg_write(UC_X86_REG_ESP, sp + 4)
+        emu.reg_write(UC_X86_REG_EIP, ret)
+
+    for address in (LOAD_TABLES, MALLOC, DIAGNOSTIC, EXIT, reset, palette):
+        cpu.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)
+    cpu.emu_start(base + 32, stop, count=10000)
+    buffers = {0: width * height, 1: (width + 8) * height, 2: width * height, 6: 65536, 7: 131072}
+    expected = [LOAD_TABLES, MALLOC, MALLOC, reset]
+    sizes = [height * 12] * 2
+    if mode in buffers:
+        expected.append(MALLOC)
+        sizes.append(buffers[mode])
+    if fail_at:
+        expected = expected[:fail_at + 1] if fail_at <= 2 else expected
+        assert calls == expected + [DIAGNOSTIC, EXIT] and requests == sizes[:fail_at]
+        assert messages == ([0x1af9] if fail_at <= 2 else [0x1b08 + 41 * list(buffers).index(mode)])
+        assert cpu.reg_read(UC_X86_REG_EIP) == EXIT
+        return
+    assert calls == expected + [palette] and requests == sizes and not messages
+    assert cpu.reg_read(UC_X86_REG_EIP) == stop and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
+    assert tuple(cpu.reg_read(reg) for reg in SAVES) == SAVED_VALUES
+    result = frame if mode in buffers else 0xa0000 if 3 <= mode <= 5 else 0
+    assert cpu.mem_read(DS + 0x286b74, 4) == struct.pack('<I', result)
+    assert cpu.mem_read(DS + 0x2891db, 1) == bytes([2 if mode in (6, 7) else mode])
+
+
+def check_generated(module, blob):
+    """Check the full 10.0a object at the original and a second load address."""
+    for base in (module.raw - 0x25600, 0x330000):
+        body, data, pointers, calls = module.bind(blob, base=base, loaded=True)
+        assert (len(body), len(data), len(pointers), len(calls)) == (866, 74, 9, 20)
+        targets = (0x1c5, 0x247, 0x267, 0x27c, 0x27c, 0x27c, 0x28b, 0x2f2)
+        assert pointers == {0x1c1: base, **{4 * i: base + v for i, v in enumerate(targets)}}
+        for mode in (*range(9), 255):
+            run_mode(base, body, mode)
+        for mode in (0, 1, 2, 6, 7):
+            run_mode(base, body, mode, 3)
+        for failure in (1, 2):
+            run_mode(base, body, 2, failure)
 
 
 def main():

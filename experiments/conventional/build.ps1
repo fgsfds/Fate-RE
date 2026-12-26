@@ -749,6 +749,24 @@ if ($Target -eq 'render') {
         'src/engine/spriteinsert.c' = 'insert.c'
         'src/engine/spritechange.c' = 'sprchang.c'
         'src/engine/rebuild_view_angle_table.c' = 'viewang.c'
+        'src/engine/ksqrt.c' = 'ksqrt.c'
+        'src/engine/krecip.c' = 'krecip.c'
+        'src/engine/neighbor_height.c' = 'neighz.c'
+        'src/engine/dragpoint.c' = 'dragpt.c'
+        'src/engine/lastwall.c' = 'lastwall.c'
+        'src/engine/initialize_video_scanline.c' = 'vidscan.c'
+        'src/engine/setgamemode_display.c' = 'mode100.c'
+        'src/engine/frame_timing.c' = 'frmtime.c'
+        'src/engine/setview.c' = 'setview.c'
+        'src/engine/setxmode.c' = 'setxmode.c'
+        'src/engine/pixels.c' = 'pixels.c'
+        'src/engine/clear_viewport.c' = 'viewfill.c'
+        'src/engine/clear_display_pages.c' = 'pagefill.c'
+        'src/engine/setviewtotile.c' = 'viewtile.c'
+        'src/engine/setviewback.c' = 'viewback.c'
+        'src/engine/squarerotatetile.c' = 'tilerot.c'
+        'src/engine/video_messages.c' = 'vidmsgs.c'
+        'src/engine/viewfill.h' = 'viewfill.h'
         'experiments/conventional/render.c' = 'render.c'
         'experiments/conventional/rndhost.c' = 'rndhost.c'
         'experiments/conventional/returns.asm' = 'returns.asm'
@@ -849,7 +867,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'render') {
-        foreach ($object in 'rndhost', 'cacheunt', 'rot100', 'clipfour', 'map100', 'exitcb', 'exitreg', 'dpmirm', 'dpmifar', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'animate', 'pallook', 'clbox', 'inside', 'updsect', 'getangle') {
+        foreach ($object in 'rndhost', 'cacheunt', 'rot100', 'clipfour', 'map100', 'exitcb', 'exitreg', 'vidmsgs', 'render', 'sectwall', 'align', 'wallproj', 'slphgt', 'grouscan', 'pallook') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -in 'slopes', 'geometry') {
@@ -1045,9 +1063,8 @@ $required = switch ($Target) {
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'sprdefs.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }
     'render' { 'render.exe', 'render.map', 'render.lib', 'cacheunt.obj', 'raster.obj', 'rot100.obj', 'clipfour.obj', 'map100.obj', 'rndhost.obj', 'returns.obj', 'render.obj',
-               'exitcb.obj', 'exitreg.obj', 'dpmirm.obj', 'dpmifar.obj',
-               'sectwall.obj', 'align.obj', 'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'animate.obj', 'pallook.obj',
-               'clbox.obj', 'inside.obj', 'updsect.obj', 'getangle.obj' }
+               'exitcb.obj', 'exitreg.obj', 'vidmsgs.obj', 'sectwall.obj', 'align.obj',
+               'wallproj.obj', 'slphgt.obj', 'grouscan.obj', 'pallook.obj' }
     'collide' { 'collide.exe', 'collide.map', 'collide.lib', 'movement.lib', 'mvhost.obj', 'moveunit.obj',
                 'returns.obj', 'keepret.obj', 'slphgt.obj', 'raytrace.obj', 'keepaway.obj', 'clipadd.obj',
                 'hit100.obj', 'inside.obj', 'clipline.obj', 'clbox.obj', 'updsect.obj', 'getangle.obj' }

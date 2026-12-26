@@ -1,0 +1,27 @@
+{
+  "kind": "source_revision",
+  "method": "Compare ordinary and marker OMF records from both staged sources after verifying checksums. Exclude only Watcom dependency times and their checksums from the content hashes. The complete measured routine rows are unchanged.",
+  "object": "vidscan.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "c5276622302a489ec05b1dca82e4f7713d45e867bf6c04b34d9c9a20646a2dbe",
+  "inventory_sha256": "c8f3e6211cdbcdc66f6a657a65cea210ac695c10912c6afe8f4c349abb074640",
+  "baseline_report_sha256": "80b51ac31be1031d1f3621ab8245e1a1fdb5121e30a79f3898c614b918ffe4d4",
+  "updated_report_sha256": "9ff6950c2670928fcbe4577278e4362d2fcb343f71d0e59ef81ccfe5a86ac6ca",
+  "before_source_sha256": "fdda12971bb7436a4250af0bd0ec63230179d6e39ed8f090ad552fe8de9d7152",
+  "source_sha256": "0388616dbe03ded0736bf0dcb107366c34a0e306d2367f07b6444f9221444b3a",
+  "measured_publics": 1,
+  "measured_bytes": 883,
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  },
+  "prior_ordinary_sha256": "87f6b2889640e8b277a6c7b4f43c2fcfe1c8ad871c65d8cb7ca97c8d6a24025f",
+  "baseline_ordinary_sha256": "2b20ab49ff1e9dcc3accb6142532bd790dd59cb8ef48bdbfb043a9bbdbc400fb",
+  "ordinary_object_sha256": "fe78c8fc3d4513e44dbf75ef04b66eb4a34cce04b31a96fa78702277fcc3eeb5",
+  "baseline_ordinary_content_sha256": "0b6d0c9cac467787d6df91e177688d0bbc85ffd58d6743efbe19740b39f73bbd",
+  "ordinary_content_sha256": "0b6d0c9cac467787d6df91e177688d0bbc85ffd58d6743efbe19740b39f73bbd",
+  "prior_marker_sha256": "240cf717750c4e4152376471763cd95c7e4548540d7467c2777cae919bcb7bf3",
+  "baseline_marker_sha256": "20d4f3ae8a08c9172885e1e17566cf3194e0b46d0c1392c99d3831412637f8fb",
+  "marker_object_sha256": "1f13544f52edd7abed7481fb6a734f11191691517d6c400f05fd3cd33cac860c",
+  "baseline_marker_content_sha256": "c1bbf9a6012cc267fec575d1222a1bade37dde9b512a5929c201d1ec29fa5d7b",
+  "marker_content_sha256": "c1bbf9a6012cc267fec575d1222a1bade37dde9b512a5929c201d1ec29fa5d7b"
+}

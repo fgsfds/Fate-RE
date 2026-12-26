@@ -422,7 +422,8 @@ def targeted(args, names):
             data[name] = SCALAR_OBJECTS[name](exe, (args.build / (name + '.obj')).read_bytes())
         import verify_hmi_state
         import verify_menu_records
-        for verifier in (verify_hmi_state, verify_menu_records):
+        import verify_plain_data
+        for verifier in (verify_hmi_state, verify_menu_records, verify_plain_data):
             for name in sorted(set(verifier.UNITS).intersection(names)):
                 assert_fresh(args.build, {name})
                 parts = verifier.verify(name, exe, (args.build / (name + '.obj')).read_bytes())

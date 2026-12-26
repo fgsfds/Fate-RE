@@ -19,7 +19,7 @@ extern void setverts(long,long,long,long,long,long);
 
 #endif
 
-stereoinit()
+void stereoinit(void)
 {
 	long i;
 

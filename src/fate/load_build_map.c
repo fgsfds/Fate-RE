@@ -26,7 +26,9 @@ extern int insertsprite(int, int);
 #pragma aux insertsprite parm [eax] [edx] modify exact [eax];
 #endif
 extern void updatesector(long, long, short *);
+#ifndef FATE_RENDER_UNIT
 #pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax];
+#endif
 
 /* Build clearbuf preserves EAX, so all three maps share one zero. */
 extern void clear_map(void *, unsigned, unsigned);

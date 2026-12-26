@@ -3,7 +3,9 @@
 #include "bsprite.h"
 
 extern void updatesector(long x, long y, short *sector);
+#ifndef FATE_RENDER_UNIT
 #pragma aux updatesector modify exact [eax];
+#endif
 extern int changespritesect(short slot, short sector);
 #ifndef FATE_RENDER_UNIT
 #pragma aux changespritesect modify exact [eax edx];

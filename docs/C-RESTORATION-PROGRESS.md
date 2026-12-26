@@ -3,6 +3,23 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Display setup and engine geometry
+
+[Display setup](../src/engine/setgamemode_display.c) now covers the
+initial allocations, palette setup, stereo state and video mode switch
+in a single 866-byte Watcom 10.0a object. The 10.5 build uses one
+387-byte opening block in place of five pieces. Both builds retain the
+previous C logic. The [execution checks](../tools/check_setgamemode_init.py)
+include unsupported modes and failures at each allocation step.
+The [pixel reader](../src/engine/pixels.c) now uses Watcom's `outpw`
+intrinsic for the two bytes formerly emitted by an assembly helper.
+
+[Video messages](../src/engine/video_messages.c) supply 696 initialized
+bytes from C. They include the engine signature, VESA identifiers, error
+messages and frame rate format. The [renderer](../experiments/conventional/render.c)
+also compiles the point drag and previous-wall lookup together, and
+uses the common geometry declarations across the room, map and sprite code.
+
 ### Startup, shutdown and the main loop
 
 [Startup](../src/fate/initialize_game_subsystems.c) compiles with the tile
@@ -1698,15 +1715,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,742 | 90.137% |
+| Compiler-generated instructions | 373,744 | 90.137% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 15,132 | 3.649% |
+| Inline assembly in C objects | 15,130 | 3.649% |
 | Standalone assembly, tables and alignment | 11,350 | 2.737% |
 | Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 26,482 bytes (6.387% of CODE).**
+**Remaining assembly is 26,480 bytes (6.386% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

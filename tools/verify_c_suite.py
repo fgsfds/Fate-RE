@@ -87,7 +87,7 @@ PALETTE_FADE = (
     'run_palette_fade_', 'reset_palette_fade_', 'adjust_palette_red_', 'adjust_palette_green_',
     'adjust_palette_blue_', 'update_palette_fade_', 'reset_palette_color_scales_',
 )
-FRAME_TIMING = ('reset_frame_timing_', 'print_frame_rate_')
+FRAME_TIMING = ('print_frame_rate_', 'reset_frame_timing_')
 RASTER_SETUP = (
     'setuptvlineasm_',
     'setupvlineasm_',
@@ -220,7 +220,7 @@ OBJECT_NAMES['rotatepoint_'] = 'rotpoint'
 OBJECT_NAMES['nextsectorneighborz_'] = 'neighz'
 OBJECT_NAMES['keepaway_'] = 'keepaway'
 OBJECT_NAMES['bunchfront_'] = 'bfront'
-OBJECT_NAMES['dragpoint_'] = 'dragpt'
+OBJECT_NAMES.update(dict.fromkeys(('dragpoint_', 'lastwall_'), 'dragpt'))
 from verify_hmi_state import HMI_GROUPS
 for _object, (_, _publics) in HMI_GROUPS.items():
     OBJECT_NAMES.update(dict.fromkeys(_publics, _object))
@@ -802,8 +802,7 @@ OBJECT_NAMES.update({'puzzle_tile_solution_': 'sectpuz',
                      'puzzle_activate_walls_': 'puzact',
                      'puzzle_key_effect_exit_': 'sectpuz'})
 
-OBJECT_NAMES.update(dict.fromkeys(('setgamemode_init_save_', 'setgamemode_init_body_'), 'setinit'))
-OBJECT_NAMES.update(dict.fromkeys(('setgamemode_save_tail_', 'setgamemode_backend_guard_',
+OBJECT_NAMES.update(dict.fromkeys(('setgamemode_backend_guard_',
                                   'setgamemode_stereo_join_'), 'setdisp'))
 OBJECT_NAMES['setgamemode_padded_width_'] = 'setdisp'
 OBJECT_NAMES['setgamemode_finish_return_'] = 'setdisp'
@@ -818,7 +817,6 @@ from bind_setgamemode_stereo import PHASES as STEREO_PHASES
 OBJECT_NAMES.update(dict.fromkeys(STEREO_PHASES, 'ststate'))
 OBJECT_NAMES.update(dict.fromkeys(('setgamemode_backend_dispatch_setup_',
                                   'setgamemode_backend_dispatch_jump_'), 'vmoddsp'))
-OBJECT_NAMES['palette_lookup_'] = 'plook'
 OBJECT_NAMES['setgamemode_display_reset_'] = 'setdisp'
 OBJECT_NAMES['drawmaskwall_'] = 'maskdraw'
 OBJECT_NAMES.update(dict.fromkeys((
@@ -4053,7 +4051,7 @@ GROUPS = {
     'neighz': (208, ('nextsectorneighborz_',)),
     'keepaway': (167, ('keepaway_',)),
     'bfront': (154, ('bunchfront_',)),
-    'dragpt': (173, ('dragpoint_',)),
+    'dragpt': (253, ('dragpoint_', 'lastwall_')),
     **HMI_GROUPS,
     'dosint': (52, ('int386x_', 'int386_')),
     'pcmaudio': (2408, (

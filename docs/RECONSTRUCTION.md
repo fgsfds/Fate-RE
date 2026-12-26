@@ -40,7 +40,7 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 8,457 routines
+- [C CODE inventory](../tools/data/matching-routines.json) covers 8,453 routines
   and compiler-generated tables, totaling 394,205 bytes (95.07% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.
@@ -49,8 +49,8 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 90,298 bytes
-  and assembled blocks supply 5,227 bytes.
+  95,525 stored bytes. C objects supply 90,994 bytes
+  and assembled blocks supply 4,531 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->

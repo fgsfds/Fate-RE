@@ -2,17 +2,9 @@
 // Ken Silverman's official web site: "http://www.advsys.net/ken"
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release
-/* Minimal packed wall layout for isolated matching; see BUILDLIC.TXT. */
-#pragma pack(1)
-typedef struct {
-    long x, y;
-    short point2;
-    char reserved[22];
-} walltype;
-#pragma pack()
-extern walltype wall[];
+#include "bgeom.h"
 
-clipinsidebox(long x, long y, short wallnum, long walldist)
+int clipinsidebox(long x, long y, short wallnum, long walldist)
 {
 	walltype *wal;
 	long x1, y1, x2, y2, r;

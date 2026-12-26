@@ -317,6 +317,15 @@ local labels. Watcom resolves both branches within the object. The
 fixture checks the four OMF fields, pinned bytes and LE relocations
 before replaying the cases at both addresses.
 
+The twenty-fifth module uses [the display source](../src/engine/setgamemode_display.c)
+for the eight-entry mode table and the entire 834-byte `setgamemode`
+function. The 10.0a object replaces 29 bundled instruction ranges
+and one switch table from three objects. Its [fixture](../tools/check_setgamemode_init.py) checks 74
+DATA references, nine CODE references, 20 calls and 17 cases at each
+of two load addresses. The bundled compiler builds the same source
+for the common setup and palette loop. Both builds take the video
+diagnostics from [a standalone C unit](../src/engine/video_messages.c).
+
 The [polygon clipper](../src/engine/clip_automap_polygon.c) keeps the
 earlier C sections. The normal C return generates the 88-byte frame release.
 The second compile with `CLIP_SHARED_RETURN` contributes just the external

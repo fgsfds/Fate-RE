@@ -113,11 +113,6 @@ data_191d:
     db 0x0a
     times 3 db 0x00
 
-data_1bd5:
-    db 'Tile:%ld'
-    db 0x0a
-    db 0x00
-
     ; Alignment around the HMI error strings in CONST.
     dw 0
     dw 0

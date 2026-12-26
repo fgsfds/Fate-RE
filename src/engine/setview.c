@@ -11,8 +11,9 @@ extern long window_left, window_top, window_right, window_bottom;
 extern long half_view_width, view_height, view_width_reciprocal, bytesperline, viewoffset;
 extern short startumost[], startdmost[];
 
-extern void rebuild_view_angle_table(long);
-#pragma aux rebuild_view_angle_table modify exact [eax];
+extern void refresh_column_angles(long);
+/* Keep the call boundary when the angle table and viewport share a unit. */
+#pragma aux refresh_column_angles "rebuild_view_angle_table_" modify exact [eax];
 extern void setaspect(long);
 
 #pragma aux divscale16 =\
@@ -43,7 +44,7 @@ void setview(long x1, long y1, long x2, long y2)
 	view_width_reciprocal = divscale32(1L,xdimen);
 	view_height = (y2-y1)+1;
 
-	if (old_width != xdimen) rebuild_view_angle_table(xdimen);
+	if (old_width != xdimen) refresh_column_angles(xdimen);
 	setaspect((long)divscale16(ydim*320L,xdim*200L));
 
 	for(i=0;i<window_left;i++) { startumost[i] = 1, startdmost[i] = 0; }
@@ -82,8 +83,10 @@ extern long viewingrange, viewingrange_reciprocal;
 extern long viewingrange_scaled, viewingrange_reciprocal_scaled;
 extern long horizycent;
 extern long *horizon_reciprocals, *horizon_aspect;
+#ifndef FATE_RENDER_UNIT
 extern void shared_graphics_epilogue(void);
 #pragma aux shared_graphics_epilogue aborts modify exact [];
+#endif
 
 void setaspect(long daaspect)
 {
@@ -106,5 +109,9 @@ void setaspect(long daaspect)
 				horizon_aspect[i] = divscale16(klabs(horizon_reciprocals[i]),denominator);
 			}
 	}
+#ifdef FATE_RENDER_UNIT
+	return;
+#else
 	shared_graphics_epilogue();
+#endif
 }

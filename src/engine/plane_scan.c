@@ -13,7 +13,8 @@
 extern long camera_x, camera_y, camera_z, view_ray_y, view_ray_x;
 extern long globalx1, globalx2, globaly1, globaly2, globalxpanning, globalypanning;
 extern long globalorientation, globalzd, globalshade, globvis, base_plane_visibility, globalbufplc;
-extern long half_view_width, lastx[], waloff[], picanm[], fpuasm;
+extern long half_view_width, lastx[], waloff[], picanm[];
+extern volatile unsigned long fpuasm;
 extern char *palookup[], *current_palookup;
 extern char tile_x_shift, tile_y_shift, gotpic[], pow2char[];
 extern unsigned char walock[], picsiz[];

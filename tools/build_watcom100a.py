@@ -170,6 +170,12 @@ def input_collection():
                   headers=('syncin.h',))
 
 
+def display_setup():
+    from bind_setgamemode_display import DATA, CALLS
+    return Module(Unit('engine/setgamemode_display', 'mode100'), 'setgamemode_', 834, 32,
+                  tuple(DATA), 'check_setgamemode_init', tuple(CALLS), marker_name='modemark')
+
+
 def page_presentation():
     data = ('_qsetmode', '_pageoffset', '_stereofps', '_ooption0', '_screen', '_stereopage',
             '_stereopixelwidth', '_permtail', '_permfifo', '_numpages', '_permhead', '_video_backend',
@@ -415,6 +421,7 @@ MODULES = (
     *(patrol(1, mode) for mode in (3, 4, 5, 6)),
     *(patrol(2, mode) for mode in (3, 4, 5)),
     input_collection(),
+    display_setup(),
     page_presentation(),
     hitscan(),
     drawmapview(),

@@ -5,11 +5,14 @@
 /* Clear all display pages. See docs/BUILD-SOURCE-REFERENCES.md. */
 #include "viewfill.h"
 
-extern long qsetmode, stereofps, frameplace, screen;
+extern long qsetmode, stereofps, frameplace;
+extern unsigned long screen;
 extern long ooption0, display_page_bytes, numpages, xdim, ydim;
 extern char video_backend;
+#ifndef FATE_RENDER_UNIT
 extern void shared_graphics_epilogue(void);
 #pragma aux shared_graphics_epilogue aborts modify exact [];
+#endif
 extern void faketimerhandler(void);
 #pragma aux faketimerhandler modify exact [];
 extern void setactivepage(long);
@@ -82,5 +85,9 @@ void clearallviews(unsigned long dacol)
     }
     faketimerhandler();
 done:
+#ifdef FATE_RENDER_UNIT
+    return;
+#else
     shared_graphics_epilogue();
+#endif
 }

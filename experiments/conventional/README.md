@@ -899,7 +899,7 @@ and the fully built controls, including `wat100a`. WMAKE, WASM and WLIB
 come from the 10.5 kit. WCC386, WLINK, the stub and CLIB3R come from
 the older kit. Set `$tasm` to a local Turbo Assembler 3.1 executable
 with SHA-256 `80534cd6a1e2c2b4376ae3f21954c6dbfa77a6998d5e0bf8b8bee6153f3174ea`.
-It is an external build tool. Both checks used matching-decomp 2.5.213.
+It is an external build tool. The renderer checks require matching-decomp 2.5.225 or newer.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Target render -Tasm $tasm
@@ -907,9 +907,9 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $old -Targ
 python experiments/conventional/check_render.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-[The translation unit](render.c) combines 47 groups in demo order.
-WCC386 generates 70 public functions and 69 jumps between them. Of these,
-57 cross group boundaries. The mode initializer and the polygon clipper
+[The translation unit](render.c) combines 69 groups in demo order.
+WCC386 generates 96 public functions and 83 jumps between them. Of these,
+71 cross group boundaries. The VESA initializer and the polygon clipper
 jump to the six-byte return in `ceilspritescan`. The page selector and presenter
 share the column restore, entering one byte apart. Both text routines,
 the two map functions and the palette builder use `wallscan`+3076.
@@ -919,14 +919,23 @@ Their standalone object has nine symbolic exits. The full renderer shares
 the six bytes at `transmaskvline`+407 for those exits.
 The extra sector and status list heads at index 1,024 hold free slots.
 
-The [verifier](check_render.py) compares 62,605 CODE bytes and all
-3,602 absolute and 364 relative OMF records in order. It reads the split
-controls in one `omf-layouts` batch, checks each public position, compares
-every literal run and follows the jumps in both layouts. Eight absolute
-operands address CODE. They include the cleanup callback, the six page
-switch entries and the indexed dispatch operand. The other 3,594 point
-into DATA. The verifier checks the table at its local object offset,
-its linked address and the original `0x4b47e`.
+The [verifier](check_render.py) compares 70,984 CODE bytes and all
+3,999 absolute and 418 relative OMF records in order. It reads the controls
+in one `omf-layouts` batch, checks each public position, compares every
+literal run and follows the jumps in both layouts. The first 54,569 bytes
+and 3,342 sites are consecutive from the DPMI wrappers at `0x4380a`
+through the sector height query ending at `0x50d33` (exclusive).
+
+Of the 26 absolute CODE fields, one is the VESA cleanup callback. The
+other 25 are 22 cases and three indexed jumps for `setgamemode`,
+`nextpage` and `clearallviews`. The verifier checks the tables in the
+individual objects, the combined object, the linked trial and the demo.
+The switch-aware scan decodes all 96 publics and finds 68 direct
+branches to shared returns. The remaining 3,973 absolute fields point
+into DATA. A separate [C object](../../src/engine/video_messages.c)
+provides 696 bytes at `DS:0x188` in the trial and `DS:0x1944` in the demo.
+The map and all 24 references agree on its 22 symbols. Select the nonempty
+`CONST` by name. The default empty segment has no symbols or fixups.
 
 The map, table, palette, page, shutdown and tile routines make 49 calls into
 the same 2,273-byte cache module used by `netlink`. Its initialized
@@ -945,8 +954,9 @@ after the renderer. The end of `completemirror` runs straight into
 `sectorofwall`. All four mirror exits reach the real column restore
 sequence. The [test host](rndhost.c) provides storage and a timer callback.
 The two [slope exits](returns.asm) remain temporary. Do not run this image.
-The two DPMI services and both exit handlers are complete C objects. WLINK
-resolves 54 pairs of data names and 12 function aliases. The verifier
+The two DPMI services now lead the renderer. WLIB puts the two exit
+handlers and cache in the same archive. WLINK resolves 67 pairs of
+data names and 12 function aliases. The verifier
 checks these aliases against the map and demo.
 
 The rotation queue and drawing loop share a translation unit. The
@@ -958,9 +968,9 @@ symbolic data and function references. The [four-corner clipping
 fixture](../../tools/check_clippoly4.py) checks intermediate and final
 vertices at two load addresses, independently of the rotation callbacks.
 
-[The rasterizer](../../src/engine/raster.asm) supplies all 38 raster
-functions called by these units. The map and linked operands confirm 127
-calls into the module, including the four-column and slope loops. The
+[The rasterizer](../../src/engine/raster.asm) supplies all 39 raster
+functions called by these units. The map and linked operands confirm 130
+calls into the module, including three to `setvlinebpl`. The
 [raster checks](check_raster.py) verify all 41 public offsets, 277
 self-references and 90 data references in the trial and the original.
 The CODE segment is paragraph aligned. Its 5,055 bytes come from source.
@@ -971,15 +981,14 @@ The verifier resolves its 32 local branch displacements, compares the other
 367 fields by site, target and addend, and checks every remaining byte.
 WMAKE and WLINK never read that object.
 
-Both links produced 167,449 bytes with SHA-256
-`3ee6286dc937ec90df230192d6b883a294b041dee258f77cf3e440460686e2bf`.
-All 23 loose objects matched. Only the five WLIB member timestamps and
+Both links produced 179,409 bytes with SHA-256
+`dc33d3f739f6beb0571487ec2c523f9ae1ecf617b1142a6c92b4dd55de676238`.
+All 17 loose objects matched. Only the three WLIB member timestamps and
 their checksums differed. The first 10,832 bytes match the demo prefix.
-The 27 LE pages have 5,388 records at 5,385 distinct sites. Two fields
-in the renderer cross pages at the references to `_permtail` and
-`_tilesizy`. A third crosses a page at `_globalx1` in the slope renderer.
-WLINK selects the same 70 runtime modules, with `write` appearing before
-`strcpy` because the map writer now precedes screen capture.
+The 29 LE pages have 5,766 records at 5,763 distinct sites. Two renderer
+fields cross pages at `_tilesizx` and `_picking_x`. The third crosses
+a page at `_numpalookups` in the palette lookup routine. WLINK selects
+71 runtime modules, including `outpw` between `strcpy` and `isatt`.
 
 ## Linked presentation, sound and settings
 

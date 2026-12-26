@@ -13,7 +13,7 @@ short headspritesect[1025], headspritestat[1025];
 short prevspritesect[4096], nextspritesect[4096];
 short prevspritestat[4096], nextspritestat[4096];
 long map_version;
-char tablesloaded, tables_filename[11];
+char tablesloaded;
 short clipsectnum, clipsectorlist[1024], scan_sector_stack[1024], scan_sector_depth;
 short bunchfirst[2048], bunchlast[2048], thewall[2048], scan_sector[2048], p2[2048];
 short numhits, numscans, numbunches, maskwall[2048], maskwallcnt, smostcnt;
@@ -54,7 +54,7 @@ unsigned char brightness_table[16][64];
 long picanm[4096], waloff[4096], art_tile_offsets[4096], loaded_art_number;
 short tilesizx[4096], tilesizy[4096];
 unsigned char art_tile_file[4096], walock[4096], picsiz[4096], debug_tile_loads;
-char gotpic[512], art_filename[16], tile_load_message[80];
+char gotpic[512], art_filename[16];
 long shutdown_art_handle, art_file_position, art_file_count, art_header_version;
 long art_header_total_tiles, art_size, art_cache_bytes, art_tile_cache;
 long totalclock, totalclocklock, beforedrawrooms, stereofps, stereopage, stereowidth;
@@ -71,17 +71,19 @@ short vesa_mode_list[512];
 void __far *framebuffer;
 char *mapped_video_base;
 unsigned video_dos_buffer_size, video_dos_allocation, video_dos_segment;
-char vesa_request_signature[5], vesa_reply_signature[5];
-char vesa_not_supported_message[80], vesa_mode_not_found_message[80];
-char video_dos_allocation_error[80], map_video_allocate_error[80];
-char map_video_linear_error[80], map_video_base_error[80], map_video_limit_error[80];
 typedef void (*ExitCallback)(void);
 ExitCallback exit_callbacks[32], atexit_hook;
 int exit_callback_count;
-char chainstat, kensmessage[128], engine_signature_failure[80];
+char chainstat, kensmessage[128];
 char textfont[2048], smalltextfont[2048], tempbuf[16384];
 unsigned char pcx_header[128], capture_palette16[48];
 short capture_sequence;
+short highlightcnt, pointhighlight, linehighlight;
+long view_left_scaled, view_right_scaled, view_top_scaled, view_bottom_scaled;
+long view_stack_depth, saved_window_top[4], saved_window_right[4];
+long saved_window_left[4], saved_window_bottom[4], saved_tile_width[4], saved_tile_height[4];
+long saved_stereo_mode[4], saved_video_backend[4], saved_frameplace[4], saved_chainstat[4];
+short saved_startumost[1600], saved_startdmost[1600];
 
 /* Permanent sprite ring shared by the rotation and presentation code. */
 typedef struct {
@@ -99,7 +101,7 @@ unsigned char video_backend;
 long stereopixelwidth, chainsiz, lastageclock, numframes;
 unsigned char palette[768], coldist[8], colhere[125], colhead[1000];
 long colnext[256], colscan[27], rdist[129], gdist[129], bdist[129];
-char permanentlock, paletteloaded, palette_filename[16];
+char permanentlock, paletteloaded;
 unsigned char *translucency_table;
 
 void faketimerhandler(void) {}

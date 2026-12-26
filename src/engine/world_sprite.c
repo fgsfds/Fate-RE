@@ -71,7 +71,8 @@ extern volatile long halfxdimen;
 extern long halfxdimen;
 #endif
 extern long windowx1, windowy1, xdimen, ydimen, xdimscale, xdimenscale;
-extern long xyaspect, yxaspect, fpuasm, reciptable[];
+extern long xyaspect, yxaspect, reciptable[];
+extern volatile unsigned long fpuasm;
 extern short globalang, globalpicnum;
 extern long globalposx, globalposy, globalposz, globalhoriz;
 extern long globalpal, cosglobalang, singlobalang, globalshade;

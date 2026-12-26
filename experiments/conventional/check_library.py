@@ -60,7 +60,7 @@ def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT'
 
 
 def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_bindings=None,
-                scopes=None, compare_providers=None, peer_code=None, data_inputs=None):
+                scopes=None, compare_providers=None, peer_code=None, data_inputs=None, data_segment=None):
     lib = stage / (trial.library or (trial.name + '.lib'))
     if scopes is None:
         members = report(rekit, 'relocs', lib, '--members')
@@ -91,7 +91,10 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
     if data_inputs:
         names, check_data = data_inputs
         require(names and len(set(names)) == len(names), 'Expected distinct DATA objects')
-        options.append('--peer-companions')
+        if data_segment:
+            options.extend(['--data-segment', data_segment, '--unique-nonempty'])
+        else:
+            options.append('--peer-companions')
         for name in names:
             options.extend(['--with-data', '2', stage / (name + '.obj')])
     info = report(rekit, 'omf-candidates', image, lib, *options, '--segment', '_TEXT')

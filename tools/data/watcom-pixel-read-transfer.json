@@ -1,0 +1,31 @@
+{
+  "symbol": "getpixel_",
+  "bytes": 79,
+  "previous_inline": 2,
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_sha256": "b0c1efbbb0889d4b9212ac105e4889c6e146e490a8114f60cbf846ebc765453e",
+  "after_sha256": "96a040334f93b14c947f053638c973e2f939bad3dd31f08b10f14b0145a8f719",
+  "marker_sha256": "d0c407f9a6a8ef2fa6795c9fab02959cdd383abcef9868af58271134c250edf3",
+  "transferred_ranges": [
+    [
+      39,
+      41
+    ]
+  ],
+  "after_marker_sha256": "2341e6af290cf44b5e219e349fb0778cdb0dceacfd8cc635e9077907976081f8",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "c5276622302a489ec05b1dca82e4f7713d45e867bf6c04b34d9c9a20646a2dbe",
+  "inventory_sha256": "c8f3e6211cdbcdc66f6a657a65cea210ac695c10912c6afe8f4c349abb074640",
+  "baseline_report_sha256": "80b51ac31be1031d1f3621ab8245e1a1fdb5121e30a79f3898c614b918ffe4d4",
+  "updated_report_sha256": "9ff6950c2670928fcbe4577278e4362d2fcb343f71d0e59ef81ccfe5a86ac6ca",
+  "method": "Watcom outpw intrinsic on the read path. Verified the unchanged plotpixel runtime call and original OMF CODE, external targets, public offsets and fixups.",
+  "object": "pixels.obj",
+  "before_source_sha256": "8a2c4b670ddf10419b9e3e6534e8fa6651bbd89b8ab533ad4ac4625b3452592b",
+  "source_sha256": "0379498e36f1954fdd7f388952eddaaf6df0ae40d2a5ad028ad096284adc7ccb",
+  "source_headers": {
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd"
+  },
+  "ordinary_object_sha256": "96a040334f93b14c947f053638c973e2f939bad3dd31f08b10f14b0145a8f719",
+  "marker_object_sha256": "2341e6af290cf44b5e219e349fb0778cdb0dceacfd8cc635e9077907976081f8"
+}

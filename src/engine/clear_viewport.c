@@ -6,10 +6,13 @@
 #include "viewfill.h"
 
 extern long qsetmode, stereofps, windowx2, windowx1, windowy1, windowy2;
-extern long ylookup[], chainplace, frameplace, screen;
+extern long ylookup[], chainplace, frameplace;
+extern unsigned long screen;
 extern char chainstat, pow2char[];
+#ifndef FATE_RENDER_UNIT
 extern void clearview_restore(void);
 #pragma aux clearview_restore aborts modify exact [];
+#endif
 extern void faketimerhandler(void);
 #pragma aux faketimerhandler modify exact [];
 
@@ -81,5 +84,9 @@ void clearview(unsigned long dacol)
 timer:
     faketimerhandler();
 done:
+#ifdef FATE_RENDER_UNIT
+    return;
+#else
     clearview_restore();
+#endif
 }

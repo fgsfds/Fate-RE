@@ -109,6 +109,24 @@ class TargetedFixtureModes(unittest.TestCase):
                 restore.targeted(args, ['navdata'])
             self.assertEqual(json.loads((build / 'targeted-validation.json').read_bytes())['status'], 'pending')
 
+    def test_pointer_free_tables_share_the_suite_verifier_and_skip_code(self):
+        with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
+            build = Path(directory)
+            args = SimpleNamespace(build=build, reference=Path('original.exe'), command='batch',
+                                   fixtures=False, jobs=1)
+            (build / 'vidmsgs.obj').write_bytes(b'strings')
+            stack.enter_context(patch.object(restore, 'verified_reference', return_value=b'original'))
+            stack.enter_context(patch.object(restore, 'compile_units', return_value={}))
+            stack.enter_context(patch.object(restore, 'assert_fresh', return_value={'vidmsgs': {'key': 'fresh'}}))
+            stack.enter_context(patch('validation_workflow.validation_inputs', return_value={}))
+            code = stack.enter_context(patch.object(restore, 'verify_objects'))
+            data = stack.enter_context(patch('verify_plain_data.verify', return_value=[{'bytes': 696}]))
+            report = restore.targeted(args, ['vidmsgs'])
+            data.assert_called_once_with('vidmsgs', b'original', b'strings')
+            self.assertEqual(report['initialized_data']['vidmsgs']['bytes'], 696)
+            self.assertEqual(report['routines'], [])
+            code.assert_not_called()
+
     def test_keyboard_checks_code_and_both_data_segments_without_fixtures(self):
         with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
             build = Path(directory)

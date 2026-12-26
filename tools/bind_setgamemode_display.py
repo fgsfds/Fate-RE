@@ -5,16 +5,16 @@ from bind_melee_group import bind_switch_group
 from verify_c_leaf import parsed_leaf_object
 
 BASE = 0x4b02e
-PUBLIC = 'setgamemode_display_context_'
+PUBLIC = 'setgamemode_'
 ALIAS = 'setgamemode_display_reset_'
-ADDRESS = 0x4b150
+ADDRESS = BASE + 32
 PREFIX = 32
 PUBLIC_SIZE = 851
-CONTEXT_SHA256 = '5a19fae4fbd6dadde25cda2fad891a4f06b9beda98b516509e0ff570d60b86be'
-SIZE = 129
+CONTEXT_SHA256 = '0ab64de3cf7575494cda5eb5a52eac00ab95b621e20d947572db15f4379f25e4'
+SIZE = 387
 TABLE_TARGETS = (0x1b8, 0x246, 0x26c, 0x28d, 0x28d, 0x28d, 0x29c, 0x304)
 DATA = {
-    '_vidoption': 0x2891db,
+    '_video_backend': 0x2891db,
     '_xdim': 0x287e90,
     '_ydim': 0x287e8c,
     '_horizlookup': 0x286ac4,
@@ -22,14 +22,14 @@ DATA = {
     '_horizycent': 0x286ae0,
     '_parallaxyoffs': 0x286b88,
     '_parallaxyscale': 0x286b8c,
-    '_searchx': 0x289122,
+    '_searchstat': 0x289122,
     '_searchit': 0x28912a,
     '_xyaspect': 0x286bac,
     '_pskyoff': 0x1ed1a0,
     '_pskybits_fate': 0x289150,
     '_parallaxtype': 0x2891da,
     '_showinvisibility': 0x2891d9,
-    '_paletteloaded': 0x140c2,
+    '_palette_loaded': 0x140c2,
     '_palookup': 0x203ca0,
     '_waloff': 0x1ffca0,
     '_show2dsector': 0x1ec6a0,
@@ -39,18 +39,18 @@ DATA = {
     '_pointhighlight': 0x289142,
     '_linehighlight': 0x28913c,
     '_highlightcnt': 0x28913a,
-    '_visibility_fate': 0x286ba8,
-    '_parallaxvisibility_fate': 0x286ba0,
-    '_numpages_fate': 0x14004,
+    '_visibility': 0x286ba8,
+    '_parallaxvisibility': 0x286ba0,
+    '_chainnumpages': 0x14004,
     '_chainstat': 0x14003,
-    '_image_size': 0x286b48,
+    '_chainsiz': 0x286b48,
     '_chainplace': 0x286b4c,
     '_screen': 0x13ff0,
     '_frameplace': 0x286b74,
-    '_stereomode_fate': 0x286b24,
+    '_ooption0': 0x286b24,
     '_stereopixelwidth': 0x286b44,
     '_stereowidth': 0x286b40,
-    '_page_flip_enabled': 0x14014,
+    '_stereofps': 0x14014,
     '_out_of_memory_message': 0x1af9,
     '_screen_allocation_message_0': 0x1b08,
     '_screen_allocation_message_1': 0x1b31,
@@ -59,14 +59,20 @@ DATA = {
     '_screen_allocation_message_7': 0x1bac,
 }
 CALLS = {
-    'initialize_video_backend_': 0x4a294,
-    'finish_video_mode_setup_': 0x4a367,
-    'engine_malloc_': 0x4478c,
-    '_print_diagnostic': 0x40bb4,
-    'runtime_exit_': 0x60353,
-    'loadpalette_': 0x4c0b0,
+    'loadtables_': 0x4a294,
+    'load_palette_tables_': 0x4a367,
+    'kmalloc_': 0x4478c,
+    'printf_': 0x40bb4,
+    'exit_': 0x60353,
+    'reset_frame_timing_': 0x4c0b0,
 }
-DATA_SITES = (0x6, 0x19, 0x27, 0x35, 0x44, 0x4b, 0x52, 0x59, 0x65, 0x6b, 0x71, 0x77, 0x7d)
+DATA_SITES = (0x5, 0xb, 0x11, 0x1c, 0x30, 0x39, 0x4e, 0x62, 0x6b, 0x8a, 0x94, 0x9a,
+              0xa1, 0xaf, 0xbb, 0xc1, 0xcc, 0xd3, 0xdb, 0xe1, 0xeb, 0xf7, 0x108, 0x11b,
+              0x129, 0x137, 0x146, 0x14d, 0x154, 0x15b, 0x167, 0x16d, 0x173, 0x179, 0x17f)
+SETUP_CALLS = {
+    0x16: CALLS['loadtables_'], 0x2b: CALLS['kmalloc_'], 0x3e: CALLS['printf_'], 0x48: CALLS['exit_'],
+    0x5d: CALLS['kmalloc_'], 0x70: CALLS['printf_'], 0x7a: CALLS['exit_'], 0x160: CALLS['reset_frame_timing_'],
+}
 
 
 def bind_display_reset(blob, address):
@@ -90,8 +96,8 @@ def bind_display_reset(blob, address):
         raise ValueError('Display context fixup crosses the selected slice')
     selected_data = {site - start: value for site, value in data.items() if start <= site < end}
     selected_calls = {site - start: value for site, value in calls.items() if start <= site < end}
-    if (tuple(sorted(selected_data)) != DATA_SITES or selected_calls != {0x5e: CALLS['loadpalette_']}
-            or code[start + 0x5d] != 0xe8):
+    if (tuple(sorted(selected_data)) != DATA_SITES or selected_calls != SETUP_CALLS
+            or any(code[start + pos - 1] != 0xe8 for pos in selected_calls)):
         raise ValueError('Display reset fixup inventory differs')
     return code[start:end], selected_data
 
@@ -116,7 +122,6 @@ def bind_backend_geometry(blob, address):
 
 
 ALLOCATION_PHASES = {
-    'setgamemode_save_tail_': (0x22, 0x24, 0x4b050),
     'setgamemode_backend_guard_': (0x1a3, 0x1ab, 0x4b1d1),
     'setgamemode_stereo_join_': (0x302, 0x304, 0x4b31e),
     'setgamemode_padded_width_': (0x246, 0x24b, 0x4b275),

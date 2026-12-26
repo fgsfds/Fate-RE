@@ -672,10 +672,10 @@ the respective providers in each image. Neither stand-in earns coverage.
 
 The [renderer trial](../experiments/conventional/README.md#linked-room-and-sprite-renderer)
 compiles the room, wall and sprite passes together with their shared
-return sequences. The two DPMI routines, VESA services, presentation,
-state reset, heap wrappers, room code, map I/O and table and palette
-loading occupy 27,766 consecutive bytes in both layouts. The demo range
-`0x4380a..0x4a480` (exclusive end) contains 1,815 LE pointer sites. A second run from `completemirror`
+return sequences. WCC386 emits the two DPMI routines through
+`nextsectorneighborz` as a single run of 54,569 bytes with 3,342 LE
+pointer sites. The demo spans `0x4380a..0x50d33` (exclusive end).
+A second run from `completemirror`
 through the palette lookup spans 9,703 bytes at `0x5d91e..0x5ff05`.
 The 10.0a compiler now emits the mirror branches without the separate
 geometry trial's temporary exit.
@@ -688,7 +688,7 @@ C returns. The separate controls preserve their explicit external exits.
 Compiling `clippoly` ahead of `fillpolygon` adds one more jump into
 `ceilspritescan` at offset 214. This recovers the five-byte tail without
 the explicit shared-return declaration used by the placement build.
-The verifier follows all 57 jumps between groups in both layouts.
+The verifier follows all 71 jumps between groups in both layouts.
 The two text routines occupy 1,209 consecutive bytes from `0x55e2c`.
 Both return through `wallscan`+3076 along with `makepalookup` and the map
 reader and writer. With the list functions in this unit, the reader
@@ -697,7 +697,12 @@ control's clobber list added a save of GS. The view angle loop, square
 root table and five sprite-list operations share `transmaskvline`+407.
 Page display jumps to `transmaskvline` at offset 406. The six-entry
 switch table precedes `nextpage`. Its six absolute entries and the
-dispatch field address the render unit's CODE segment.
+dispatch field address the render unit's CODE segment. The two eight-entry
+tables before `setgamemode` and `clearallviews` use the same mechanism.
+Watcom emits a two-byte alignment instruction after `clearview`. Treating
+the table bytes as instructions interrupted the scan of three preceding
+functions. Checking local offsets against each indexed jump and its case
+boundaries lets the verifier decode all three functions.
 
 The palette and stereo functions form a continuous run from `0x593b4`
 to `0x59d2c`, including `setbrightness`. For the 10.0a compiler, use
@@ -708,9 +713,10 @@ register allocation if that prototype reaches the tint loop. In the
 same unit, declaring the clock volatile from its first use in `drawrooms`
 preserves both clock comparisons in `nextpage`.
 
-This C group adds 59,843 bytes and 3,518 demo LE sites. The other trials
-already cover `engine_malloc`, `engine_free`, `clipinsideboxline`,
-`completemirror`, `copytilepiece`, `pushmove` and the five archive members.
+This C group adds 66,654 bytes and 3,894 demo LE sites. Earlier trials
+already cover 4,330 of the 70,984 bytes. The renderer now supplies the
+first link of `krecip` in the table order. Its 60 bytes and five sites
+are excluded from the later save and load trial's incremental count.
 The [scope check](../experiments/conventional/check_scope.py) counts
 each byte and relocation site once.
 Separate objects add the rotation queue, drawing loop, four-corner
@@ -718,7 +724,7 @@ sprite clipper and overhead map. These contribute 14,135 bytes and 612 sites.
 The map calls the same linked polygon clipper and filler for floors and
 sprites. WLINK resolves `setactivepage_` to the VESA page selector.
 The [TASM rasterizer](../src/engine/raster.asm) adds another 5,055
-bytes and 367 sites. The verifier checks the five library members, the
+bytes and 367 sites. The verifier checks the three library members, the
 other engine modules and all aliases even where coverage overlaps. The
 renderer uses the cache module from the network trial for allocation,
 aging and archive I/O. Both trials count its bytes once. The host still

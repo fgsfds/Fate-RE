@@ -12,7 +12,7 @@ extern short radarang[];
 	"skipnegate:",\
 	parm nomemory [eax]\
 
-getangle(long xvect, long yvect)
+int getangle(long xvect, long yvect)
 {
 	if ((xvect|yvect) == 0) return(0);
 	if (xvect == 0) return(512+((yvect<0)<<10));

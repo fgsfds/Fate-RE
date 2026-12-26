@@ -8,10 +8,9 @@ from code_attribution import assembly_bytes
 # Recount with experiments/conventional/check_scope.py. The baseline link
 # orders count once. Slopes and collision reuse the baseline slphgt
 # object. Collision also links clipline from the shared returns trial.
-# The renderer reuses the network trial's exits, cache, DPMI and engine heap,
-# clipline, the geometry and slope group, inside and animate.
-# Among its library members only getangle, updsect
-# and clbox are new. Exclude archive-only bytes from relocation counts.
+# Of 70,984 renderer bytes, 4,330 (105 sites) also occur in earlier trials.
+# The reciprocal now appears here first. The scope check reconstructs the
+# union from the actual module ranges and independent demo LE records.
 DEMO_CODE_SITES = 22549
 LINKED = (
     ('Interpolation and engine primitives', 1226, 67),
@@ -24,14 +23,14 @@ LINKED = (
     ('Board paths and actor routing', 13259 + 1886, 839 + 176),
     ('Wall and slope geometry', 1192 + 170 + 425 + 3752, 56 + 186),
     ('Cache, networking and DPMI', 11881 + 10, 709),
-    ('VESA, room and sprite renderer', 62605 - 10 - 225 - 1192 - 336 - 999, 3602 - 56 - 8 - 20),
+    ('VESA, room and sprite renderer', 70984 - 4330, 3999 - 105),
     ('Rotated sprites and overhead map', 8116 + 639 + 5380, 293 + 30 + 289),
     ('TASM rasterizer', 5055, 367),
     ('Startup and gameplay', 4497, 274),
     ('Presentation, sound and settings', 12888, 576),
     ('Menus, configuration and game loop', 12069, 734),
     ('Board updates, hit dispatch and input', 8098 + 1078, 536 + 97),
-    ('Slot transfers, board entry and reciprocal', 5432 + 5409 + 541 + 60, 254 + 253 + 31 + 5),
+    ('Slot transfers and board entry', 5432 + 5409 + 541, 254 + 253 + 31),
     ('HMI drivers, timers and sampled audio', 13020 + 1168, 433 + 43),
     ('Multiplayer gameplay and input', 493 + 3958 + 9760, 836),
 )
@@ -161,10 +160,11 @@ def trial_details(total):
         'the DOS cleanup callback and state reset. The overhead map calls the',
         'polygon clipper and filler. Rotated sprites use a separate four-corner',
         'clipper. The palette loader calls the rasterizer to set the translucency',
-        'table. Together the linked objects call 38 of the 41 TASM entries.',
-        'The renderer reuses the cache, exit and DPMI routines, engine heap,',
-        'geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members',
-        'are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses',
+        'table. Together the linked objects call 39 of the 41 TASM entries.',
+        'WCC386 compiles 70,984 bytes in one renderer object. Its first 54,569',
+        'bytes follow the demo continuously from DPMI through the neighboring',
+        'sector height query. WLINK resolves three switch tables and 24 references',
+        'to the separate 696-byte video constants. The front-end trial reuses',
         'interpolation, input, palette and the weapon update. WLINK places all',
         '15,194 bytes together, including the video console and CD control. It',
         'resolves 13 configuration pointers in DATA. The menu trial links',

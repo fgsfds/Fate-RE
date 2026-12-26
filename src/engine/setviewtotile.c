@@ -26,8 +26,10 @@ extern void setvlinebpl(long);
 	"skip2: rep movsd",\
 	parm [esi][edi][ecx]\
 
+#ifndef FATE_RENDER_UNIT
 extern void finish_tile_view(void);
 #pragma aux finish_tile_view aborts modify exact [];
+#endif
 
 void setviewtotile(short tilenume, long xsiz, long ysiz)
 {
@@ -63,5 +65,9 @@ void setviewtotile(short tilenume, long xsiz, long ysiz)
 	}
 	setvlinebpl(ysiz);
 	view_stack_depth++;
+#ifdef FATE_RENDER_UNIT
+	return;
+#else
 	finish_tile_view();
+#endif
 }

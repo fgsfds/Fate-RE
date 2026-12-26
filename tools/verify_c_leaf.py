@@ -4303,15 +4303,14 @@ DATA_OFFSETS.update({'_capture_buffer': 0x1dda60, '_capture_palette16': 0x14155}
 DATA_OFFSETS['_capture_sequence'] = 0x140d3
 FUNCTION_ADDRESSES['_open'] = 0x61368
 
-LEAVES.update({'setgamemode_init_save_': (0x7064e, 2),
-               'setgamemode_init_body_': (0x70652, 235)})
-LEAF_CODE_SLICES.update({
-    'setgamemode_init_save_': ('setgamemode_init_context_', 0, 2, 240),
-    'setgamemode_init_body_': ('setgamemode_init_context_', 2, 237, 240),
-})
 DATA_OFFSETS.update({
     '_setmode_vidoption': 0x2891db,
     '_out_of_memory_message': 0x1af9,
+    '_screen_allocation_message_0': 0x1b08,
+    '_screen_allocation_message_1': 0x1b31,
+    '_screen_allocation_message_2': 0x1b5a,
+    '_screen_allocation_message_6': 0x1b83,
+    '_screen_allocation_message_7': 0x1bac,
     '_horizlookup2': 0x286aec,
     '_parallaxyoffs': 0x286b88,
     '_parallaxyscale': 0x286b8c,
@@ -4325,7 +4324,10 @@ DATA_OFFSETS.update({
     '_paletteloaded': 0x140c2,
 })
 FUNCTION_ADDRESSES.update({
-    'initialize_video_backend_': 0x4a294,
+    'setgamemode_': 0x4b04e,
+    'loadtables_': 0x4a294,
+    'reset_frame_timing_': 0x4c0b0,
+    'load_palette_tables_': 0x4a367,
     '_print_diagnostic': 0x40bb4,
 })
 
@@ -4334,39 +4336,34 @@ LEAF_CODE_SLICES['setgamemode_backend_dispatch_setup_'] = ('setgamemode_dispatch
 LEAVES['setgamemode_backend_dispatch_jump_'] = (0x707eb, 8)
 LEAF_CODE_SLICES['setgamemode_backend_dispatch_jump_'] = ('setgamemode_dispatch_context_', 0x21, 0x29, 458)
 
-LEAVES['setgamemode_save_tail_'] = (0x70650, 2)
-LEAF_CODE_SLICES['setgamemode_save_tail_'] = ('setgamemode_display_context_', 2, 4, 851)
 LEAVES['setgamemode_backend_guard_'] = (0x707d1, 8)
-LEAF_CODE_SLICES['setgamemode_backend_guard_'] = ('setgamemode_display_context_', 0x183, 0x18b, 851)
+LEAF_CODE_SLICES['setgamemode_backend_guard_'] = ('setgamemode_', 0x183, 0x18b, 851)
 LEAVES['setgamemode_stereo_join_'] = (0x7091e, 2)
-LEAF_CODE_SLICES['setgamemode_stereo_join_'] = ('setgamemode_display_context_', 0x2e2, 0x2e4, 851)
+LEAF_CODE_SLICES['setgamemode_stereo_join_'] = ('setgamemode_', 0x2e2, 0x2e4, 851)
 
 LEAVES['setgamemode_padded_width_'] = (0x70875, 5)
-LEAF_CODE_SLICES['setgamemode_padded_width_'] = ('setgamemode_display_context_', 0x226, 0x22b, 851)
+LEAF_CODE_SLICES['setgamemode_padded_width_'] = ('setgamemode_', 0x226, 0x22b, 851)
 LEAVES['setgamemode_finish_return_'] = (0x70986, 10)
-LEAF_CODE_SLICES['setgamemode_finish_return_'] = ('setgamemode_display_context_', 0x349, 0x353, 851)
+LEAF_CODE_SLICES['setgamemode_finish_return_'] = ('setgamemode_', 0x349, 0x353, 851)
 
 LEAVES['setgamemode_allocate_planar_'] = (0x70832, 67)
-LEAF_CODE_SLICES['setgamemode_allocate_planar_'] = ('setgamemode_display_context_', 0x1e3, 0x226, 851)
+LEAF_CODE_SLICES['setgamemode_allocate_planar_'] = ('setgamemode_', 0x1e3, 0x226, 851)
 LEAVES['setgamemode_allocate_padded_'] = (0x7087a, 27)
-LEAF_CODE_SLICES['setgamemode_allocate_padded_'] = ('setgamemode_display_context_', 0x231, 0x24c, 851)
+LEAF_CODE_SLICES['setgamemode_allocate_padded_'] = ('setgamemode_', 0x231, 0x24c, 851)
 LEAVES['setgamemode_allocate_linear_'] = (0x70895, 21)
-LEAF_CODE_SLICES['setgamemode_allocate_linear_'] = ('setgamemode_display_context_', 0x258, 0x26d, 851)
+LEAF_CODE_SLICES['setgamemode_allocate_linear_'] = ('setgamemode_', 0x258, 0x26d, 851)
 LEAVES['setgamemode_direct_frame_'] = (0x708aa, 15)
-LEAF_CODE_SLICES['setgamemode_direct_frame_'] = ('setgamemode_display_context_', 0x26d, 0x27c, 851)
+LEAF_CODE_SLICES['setgamemode_direct_frame_'] = ('setgamemode_', 0x26d, 0x27c, 851)
 LEAVES['setgamemode_allocate_stereo_'] = (0x708b9, 39)
-LEAF_CODE_SLICES['setgamemode_allocate_stereo_'] = ('setgamemode_display_context_', 0x27c, 0x2a3, 851)
+LEAF_CODE_SLICES['setgamemode_allocate_stereo_'] = ('setgamemode_', 0x27c, 0x2a3, 851)
 LEAVES['setgamemode_allocate_stereo_double_'] = (0x70920, 39)
-LEAF_CODE_SLICES['setgamemode_allocate_stereo_double_'] = ('setgamemode_display_context_', 0x2e4, 0x30b, 851)
+LEAF_CODE_SLICES['setgamemode_allocate_stereo_double_'] = ('setgamemode_', 0x2e4, 0x30b, 851)
 
 LEAVES['setgamemode_backend_geometry_'] = (0x707f3, 63)
-LEAF_CODE_SLICES['setgamemode_backend_geometry_'] = ('setgamemode_display_context_', 0x1a4, 0x1e3, 851)
+LEAF_CODE_SLICES['setgamemode_backend_geometry_'] = ('setgamemode_', 0x1a4, 0x1e3, 851)
 
-LEAVES['palette_lookup_'] = (0x7073d, 19)
-LEAF_CODE_SLICES['palette_lookup_'] = ('palette_lookup_', 0, 19, 20)
-
-LEAVES['setgamemode_display_reset_'] = (0x70750, 129)
-LEAF_CODE_SLICES['setgamemode_display_reset_'] = ('setgamemode_display_context_', 0x102, 0x183, 851)
+LEAVES['setgamemode_display_reset_'] = (0x7064e, 387)
+LEAF_CODE_SLICES['setgamemode_display_reset_'] = ('setgamemode_', 0, 0x183, 851)
 
 from bind_setgamemode_stereo import PHASES as STEREO_PHASES, CONTEXTS as STEREO_CONTEXTS, DATA as STEREO_DATA
 for _symbol, (_public, _start, _size, _address) in STEREO_PHASES.items():

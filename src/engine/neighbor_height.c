@@ -3,38 +3,13 @@
 // See the included license file "BUILDLIC.TXT" for license info.
 // This file has been modified from Ken Silverman's original release.
 /* Adjacent sector height. See docs/BUILD-SOURCE-REFERENCES.md for sources and ABI. */
-#pragma pack(1)
-typedef struct
-{
-    short wallptr, wallnum;
-    long ceilingz, floorz;
-    short ceilingstat, floorstat;
-    short ceilingpicnum, ceilingheinum;
-    signed char ceilingshade;
-    char ceilingpal, ceilingxpanning, ceilingypanning;
-    short floorpicnum, floorheinum;
-    signed char floorshade;
-    char floorpal, floorxpanning, floorypanning;
-    char visibility, filler;
-    short lotag, hitag, extra;
-} sectortype;
-
-typedef struct
-{
-    long x, y;
-    short point2, nextwall, nextsector, cstat;
-    short picnum, overpicnum;
-    signed char shade;
-    char pal, xrepeat, yrepeat, xpanning, ypanning;
-    short lotag, hitag, extra;
-} walltype;
-
-extern sectortype sector[];
-extern walltype wall[];
+#include "bgeom.h"
 
 /* Shared epilogue releases the search frame and returns the sector in EAX. */
+#ifndef FATE_RENDER_UNIT
 extern int finish_neighbor_height(int);
 #pragma aux finish_neighbor_height aborts parm [eax] modify exact [eax];
+#endif
 
 int nextsectorneighborz(short sectnum, long thez, short topbottom, short direction)
 {
@@ -97,5 +72,9 @@ int nextsectorneighborz(short sectnum, long thez, short topbottom, short directi
 		i--;
 	} while (i != 0);
 
+#ifdef FATE_RENDER_UNIT
+	return sectortouse;
+#else
 	return finish_neighbor_height(sectortouse);
+#endif
 }

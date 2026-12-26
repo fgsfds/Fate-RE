@@ -170,6 +170,12 @@ extracted game OBJ input. Unidentified declarations and raw fields still
 need review. A source file path is a role hint unless other evidence
 establishes provenance. A source role alone cannot identify a vendor.
 
+The [video constants](../src/engine/video_messages.c) are 696 bytes
+of initialized source DATA at `DS:0x1944`. The two exact builds and
+the renderer trial compile them from C. The [table check](../tools/verify_plain_data.py)
+compares the bytes and 22 symbols and rejects any unexpected pointer.
+The period rasterizer object remains an optional comparison input.
+
 ## Direct use of Build objects
 
 A supplied engine OBJ can be used directly when the distribution and

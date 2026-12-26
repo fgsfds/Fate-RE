@@ -13,16 +13,16 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <!-- code-attribution:start -->
 ![Restored C, remaining assembly, precompiled libraries and conventional build coverage](docs/restoration-progress.svg)
 
-**Remaining assembly 6.387%** (26,482 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
+**Remaining assembly 6.386%** (26,480 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
 
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
 Of 414,639 CODE bytes, the default build uses 11,350 standalone assembly bytes
-(2.737%, including tables and alignment) and 15,132 inline bytes
+(2.737%, including tables and alignment) and 15,130 inline bytes
 (3.649%). Together they make up the remaining assembly.
 
-C generated **373,742 instruction bytes (90.137%)**.
+C generated **373,744 instruction bytes (90.137%)**.
 Compiler tables and alignment account for 5,331 more bytes.
 All CODE bytes are now accounted for.
 
@@ -32,7 +32,7 @@ The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matc
 Our source supplies the other 9,858 bytes of those members.
 
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
-supply 90,298 and 5,227 bytes respectively. GRAPH.LIB supplies
+supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
 
 </details>
@@ -40,13 +40,13 @@ supply 90,298 and 5,227 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 287,020 distinct CODE bytes (69.222%).
-WLINK placed 287,020 of those bytes (69.222% of demo CODE)
+WMAKE built 293,771 distinct CODE bytes (70.850%).
+WLINK placed 293,771 of those bytes (70.850% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **16,770 of 22,549 unique LE relocation
-sites in demo CODE (74.371%)**. This measures the
+The linked ranges contain **17,141 of 22,549 unique LE relocation
+sites in demo CODE (76.017%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -63,14 +63,14 @@ count once per site. The 801 sites outside CODE are excluded.
 | Board paths and actor routing | WLINK | 15,145 | 1,015 |
 | Wall and slope geometry | WLINK | 5,539 | 242 |
 | Cache, networking and DPMI | WLINK | 11,891 | 709 |
-| VESA, room and sprite renderer | WLINK | 59,843 | 3,518 |
+| VESA, room and sprite renderer | WLINK | 66,654 | 3,894 |
 | Rotated sprites and overhead map | WLINK | 14,135 | 612 |
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
 | Presentation, sound and settings | WLINK | 12,888 | 576 |
 | Menus, configuration and game loop | WLINK | 12,069 | 734 |
 | Board updates, hit dispatch and input | WLINK | 9,176 | 633 |
-| Slot transfers, board entry and reciprocal | WLINK | 11,442 | 543 |
+| Slot transfers and board entry | WLINK | 11,382 | 538 |
 | HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 
@@ -80,10 +80,11 @@ height query module. The renderer links the VESA services, including
 the DOS cleanup callback and state reset. The overhead map calls the
 polygon clipper and filler. Rotated sprites use a separate four-corner
 clipper. The palette loader calls the rasterizer to set the translucency
-table. Together the linked objects call 38 of the 41 TASM entries.
-The renderer reuses the cache, exit and DPMI routines, engine heap,
-geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members
-are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses
+table. Together the linked objects call 39 of the 41 TASM entries.
+WCC386 compiles 70,984 bytes in one renderer object. Its first 54,569
+bytes follow the demo continuously from DPMI through the neighboring
+sector height query. WLINK resolves three switch tables and 24 references
+to the separate 696-byte video constants. The front-end trial reuses
 interpolation, input, palette and the weapon update. WLINK places all
 15,194 bytes together, including the video console and CD control. It
 resolves 13 configuration pointers in DATA. The menu trial links

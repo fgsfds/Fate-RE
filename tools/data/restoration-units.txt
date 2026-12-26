@@ -8,7 +8,6 @@ engine/clipinsideboxline clipline
 engine/inside inside
 engine/animateoffs animate
 engine/getmousevalues mouse
-engine/lastwall lastwall
 engine/spritewallfront sprfront
 engine/updatesector updsect
 engine/alignslopes slopes
@@ -453,9 +452,8 @@ engine/capture_vga_palette_next capvgan
 engine/capture_flush_complete capdone
 engine/capture_close capclose
 engine/capture_palette_byte pcxstep
-engine/setgamemode_init setinit
 engine/setgamemode_display setdisp
-engine/palette_lookup plook
+engine/video_messages vidmsgs
 
 engine/setgamemode_stereo ststate
 

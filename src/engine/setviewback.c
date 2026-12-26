@@ -25,8 +25,10 @@ extern void setvlinebpl(long);
 	parm [esi][edi][ecx]\
 
 #define max(a,b) ((a)>(b)?(a):(b))
+#ifndef FATE_RENDER_UNIT
 extern void finish_restored_view(void);
 #pragma aux finish_restored_view aborts modify exact [];
+#endif
 
 void setviewback(void)
 {
@@ -57,5 +59,9 @@ void setviewback(void)
 	setvlinebpl(bytesperline);
 
 done:
+#ifdef FATE_RENDER_UNIT
+	return;
+#else
 	finish_restored_view();
+#endif
 }

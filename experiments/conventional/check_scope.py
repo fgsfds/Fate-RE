@@ -55,7 +55,7 @@ def trials():
     yield units(BLOCK) + units(GEOMETRY.units)
     yield units(check_netlink.UNITS) + units(check_netlink.DIRECT)
     renderer = [(start, size, absolute) for start, size, absolute, _ in check_render.PARTS.values()]
-    yield units(check_render.SERVICES) + renderer + units(check_render.GEOMETRY) + units(check_render.LIBRARY)
+    yield renderer + units(check_render.GEOMETRY) + units(check_render.LIBRARY)
     yield units(check_render.DRAWING)
     yield units(check_render.RASTER)
     # ksqrt was already counted among the baseline engine primitives.

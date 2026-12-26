@@ -1,0 +1,39 @@
+{
+  "method": "For each object in name order, hash checked OMF records with dependency timestamps normalized. The group SHA-256 covers ASCII lines containing the object name, a space, its SHA-256 and LF. Every measured routine row also matches.",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "c5276622302a489ec05b1dca82e4f7713d45e867bf6c04b34d9c9a20646a2dbe",
+  "inventory_sha256": "c8f3e6211cdbcdc66f6a657a65cea210ac695c10912c6afe8f4c349abb074640",
+  "baseline_report_sha256": "80b51ac31be1031d1f3621ab8245e1a1fdb5121e30a79f3898c614b918ffe4d4",
+  "updated_report_sha256": "9ff6950c2670928fcbe4577278e4362d2fcb343f71d0e59ef81ccfe5a86ac6ca",
+  "before_inputs": {
+    "src/engine/column_text.c": "d1bd617cf37226049cf603ad132d7715ba92e966d4821f1138d740a245f23272",
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bsprite.h": "9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813",
+    "src/engine/draw_screen_text.c": "0cb7316b30da1d2493cc717dd4169038651c01997b2c98cef0fe728839e4ffd0",
+    "src/engine/makepalookup.c": "687255fd616a6ea5ed848ca2bb3cfb55d24fcc2ca969b3dc256713199ea6bb72",
+    "src/engine/print_text_16.c": "e902faf24e9ea37c36ec878703cabd3d5e1b6f6dfa98e38578c455da20a80980",
+    "src/engine/wall_columns.c": "8004b5440021ece03af0b6ee3a922b3c713e8638d833c90cba631226473cdcf6",
+    "src/fate/load_build_map.c": "3304616a0583e85c18bbd1ed03f74e82543a3fcb0f937a7e8dd0fd58cdffee24",
+    "src/fate/save_build_map.c": "6cd3cae80f381e020ce21061da85062f2b403f83e1964d0d948e57c3cb8de3f3"
+  },
+  "inputs": {
+    "src/engine/column_text.c": "d1bd617cf37226049cf603ad132d7715ba92e966d4821f1138d740a245f23272",
+    "src/engine/bgeom.h": "10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44",
+    "src/engine/bsprite.h": "9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813",
+    "src/engine/draw_screen_text.c": "0cb7316b30da1d2493cc717dd4169038651c01997b2c98cef0fe728839e4ffd0",
+    "src/engine/makepalookup.c": "687255fd616a6ea5ed848ca2bb3cfb55d24fcc2ca969b3dc256713199ea6bb72",
+    "src/engine/print_text_16.c": "e902faf24e9ea37c36ec878703cabd3d5e1b6f6dfa98e38578c455da20a80980",
+    "src/engine/wall_columns.c": "8004b5440021ece03af0b6ee3a922b3c713e8638d833c90cba631226473cdcf6",
+    "src/fate/load_build_map.c": "0cb4738ec6ba5da28c71405916059350378e546514c24ae30966d0e91b0a8e4a",
+    "src/fate/save_build_map.c": "6cd3cae80f381e020ce21061da85062f2b403f83e1964d0d948e57c3cb8de3f3"
+  },
+  "objects": [
+    "walltext.obj"
+  ],
+  "measured_publics": 5,
+  "measured_bytes": 2450,
+  "baseline_ordinary_content_sha256": "edc0ad85fab28166f56eb6022572268cab5e8c2399d2375e4e2cf332ea9dca55",
+  "ordinary_content_sha256": "edc0ad85fab28166f56eb6022572268cab5e8c2399d2375e4e2cf332ea9dca55",
+  "baseline_marker_content_sha256": "752f12e21b7fb9079c2fa19bf40b7f64af0126b50611bb76ad6c623b276a347a",
+  "marker_content_sha256": "752f12e21b7fb9079c2fa19bf40b7f64af0126b50611bb76ad6c623b276a347a"
+}

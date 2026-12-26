@@ -22,7 +22,7 @@ long reciprocal_current_index(void);
  "idiv ebx",\
  parm nomemory [eax][edx][ebx]\
  modify exact [eax edx]
-loadtables()
+void loadtables(void)
 {
  long i,fil,n,d;
  if(tablesloaded==0) {

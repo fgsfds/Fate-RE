@@ -5,9 +5,10 @@
 /* Tile animation offset; fakevar is retained for the original ABI. */
 extern long totalclocklock, picanm[];
 
-animateoffs(short tilenum, short fakevar)
+long animateoffs(long tile, long fakevar)
 {
 	long i, k, offs;
+	short tilenum = (short)tile;
 
 	offs = 0;
 	i = (totalclocklock>>((picanm[tilenum]>>24)&15));

@@ -1,17 +1,8 @@
 /* Build Engine & Tools copyright (c) 1993-1997 Ken Silverman.
  * See BUILDLIC.TXT for license terms. */
-#pragma pack(push, 1)
-typedef struct {
-    long x, y;
-    short point2, nextwall;
-    char reserved[20];
-} DragWall;
-#pragma pack(pop)
-
-extern DragWall wall[];
+#include "bgeom.h"
 
 extern int lastwall(short);
-#pragma aux lastwall modify exact [eax];
 
 /* Keep the forward link separate from its temporary address register. */
 extern void release_forward_index(void);
@@ -47,3 +38,5 @@ void dragpoint(short original, long x, long y)
         --left;
     } while (point != original && left > 0);
 }
+
+#include "lastwall.c"

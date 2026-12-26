@@ -1164,7 +1164,7 @@ index pass keeps the original stack slots in all three passes. The
 uses `outp` for [two more CRTC indices](../tools/data/watcom-crtc-indices-transfer.json).
 The first write to index 9 and the write to index 16 preserve the
 surrounding register allocation. The final index 9 still uses `koutp`.
-All ten instructions retain the same bytes in the complete 62,605-byte
+All ten instructions retain the same bytes in the complete 70,984-byte
 renderer and in the separate game objects.
 
 [Watcom 10.0a now compiles the complete function](../src/engine/nextpage.c)

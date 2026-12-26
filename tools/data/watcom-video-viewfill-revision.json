@@ -1,0 +1,29 @@
+{
+  "kind": "source_revision",
+  "method": "Compare ordinary and marker OMF records from both staged sources after verifying checksums. Exclude only Watcom dependency times and their checksums from the content hashes. The complete measured routine rows are unchanged.",
+  "object": "viewfill.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "c5276622302a489ec05b1dca82e4f7713d45e867bf6c04b34d9c9a20646a2dbe",
+  "inventory_sha256": "c8f3e6211cdbcdc66f6a657a65cea210ac695c10912c6afe8f4c349abb074640",
+  "baseline_report_sha256": "80b51ac31be1031d1f3621ab8245e1a1fdb5121e30a79f3898c614b918ffe4d4",
+  "updated_report_sha256": "9ff6950c2670928fcbe4577278e4362d2fcb343f71d0e59ef81ccfe5a86ac6ca",
+  "before_source_sha256": "ffd195d6a7eeb6399da23aa87a5a0dbdfd49dd6728e22de465dc4f34411843c1",
+  "source_sha256": "cff81f3dbff9897f9056b878bb2311ad20df9f3dece37f4fd41e06789166cf06",
+  "measured_publics": 1,
+  "measured_bytes": 751,
+  "source_headers": {
+    "src/engine/bufbyte.h": "c78a118daee606803d8d041e6680d80d8774908a47d7ff64d1dfc8f735aea0ea",
+    "src/engine/vgaport.h": "b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd",
+    "src/engine/viewfill.h": "1548cc840290c81b809611e3d4ee63775ad9a6e51af6d0019fe4e018d83d3c21"
+  },
+  "prior_ordinary_sha256": "446259d94230d58047f0754fa4a228050f94be9381f9f327cc8948aeb3f544f8",
+  "baseline_ordinary_sha256": "4ff9128d0c5e0feeca7b84444aef43aa97470d628abb742de04a94b068b67690",
+  "ordinary_object_sha256": "792fccd3a1e976095da0e664d735f4385b4c39b9ce7d0f8145a61a5627f412c3",
+  "baseline_ordinary_content_sha256": "6143829049fa5d36b246970d9cff4f68f68c2eeb9371067d51fc3213c570fea5",
+  "ordinary_content_sha256": "6143829049fa5d36b246970d9cff4f68f68c2eeb9371067d51fc3213c570fea5",
+  "prior_marker_sha256": "a6cac37c87d91f774ee73e0d49d206308f6eceb3b0f6e27efbe0db1b0e9cd308",
+  "baseline_marker_sha256": "42402d05257604386ca31284e49d63fd208c9c2834d4f732856a48bb7c8ab53a",
+  "marker_object_sha256": "1afee92461f34d140b782c151b90f9a6ab6ec2c5baa64a3f02e145c455ab2044",
+  "baseline_marker_content_sha256": "968db5bba7550ecde9e7f5bd5af25f865966e04a14601dd234a7a5667db7ad2f",
+  "marker_content_sha256": "968db5bba7550ecde9e7f5bd5af25f865966e04a14601dd234a7a5667db7ad2f"
+}

@@ -5,8 +5,8 @@
 extern long xdim, ydim;
 
 /* Unlike inp(), the original byte read leaves the high bytes alone. */
-extern long kinp(long port);
-#pragma aux kinp = "in al,dx" parm nomemory [edx] value [eax] modify exact [eax]
+extern long read_crtc(long port);
+#pragma aux read_crtc = "in al,dx" parm nomemory [edx] value [eax] modify exact [eax]
 
 #define CRTC 0x3d4
 #define SEQ 0x3c4
@@ -14,7 +14,7 @@ extern long kinp(long port);
 #define MISC_WRITE 0x3c2
 #define SET_CLOCK(mask, bits) do { \
     outpw(SEQ, 0x100); \
-    outp(MISC_WRITE, (kinp(MISC_READ) & (mask)) | (bits)); \
+    outp(MISC_WRITE, (read_crtc(MISC_READ) & (mask)) | (bits)); \
     outpw(SEQ, 0x300); \
 } while (0)
 #define VERTICAL(sync, total, overflow, scan, start, end, display, blank, resume) do { \
@@ -37,7 +37,7 @@ long setxmode(long width, long height)
 
     /* Unlock CRTC writes and disable chained addressing. */
     outp(CRTC, vga_index(0x11));
-    outp(CRTC + 1, kinp(CRTC + 1) & 0x7f);
+    outp(CRTC + 1, read_crtc(CRTC + 1) & 0x7f);
     outpw(CRTC, 0x14);
     outpw(CRTC, 0xe317);
     outpw(SEQ, 0x604);
@@ -112,6 +112,6 @@ long setxmode(long width, long height)
         break;
     }
     outp(CRTC, vga_index(9));
-    outp(CRTC + 1, (kinp(CRTC + 1) & 0xe0) | (repeat & 31));
+    outp(CRTC + 1, (read_crtc(CRTC + 1) & 0xe0) | (repeat & 31));
     return 0;
 }

@@ -1,10 +1,12 @@
-/* October engine paths in original relative order. Grouping lets WCC386
- * share the VESA, presentation, wall, column and ceiling return sequences.
- * All includes are staged from the restored sources. */
+/* The DPMI wrappers through nextsectorneighborz form a continuous run.
+ * Keep the original order so WCC386 can generate the switch alignment and
+ * share the register restores across video, view, wall and sprite paths. */
 #define FATE_ENGINE_UNIT
 #define FATE_WALL_UNIT
 #define FATE_RENDER_UNIT
 
+#include "dpmirm.c"
+#include "dpmifar.c"
 #include "vesabios.c"
 #include "vesainit.c"
 #include "vesapage.c"
@@ -33,16 +35,25 @@
 #include "savemap.c"
 #include "loadtabl.c"
 #include "loadpal.c"
+
+#include "vidscan.c"
 #include "hline.c"
 #include "transcol.c"
 #undef min
 #undef max
 
+#include "mode100.c"
 #include "vidshut.c"
 #include "page100.c"
 #include "loadart.c"
+#include "frmtime.c"
+#include "clbox.c"
 #include "clipline.c"
 #include "scrncap.c"
+#include "inside.c"
+#include "getangle.c"
+#include "ksqrt.c"
+#include "krecip.c"
 #include "sqrtinit.c"
 #include "tilecopy.c"
 #include "drawproj.c"
@@ -55,13 +66,19 @@
 #include "ceilspr.c"
 
 #include "sprpos.c"
+#include "animate.c"
 #include "sprlists.c"
+#include "neighz.c"
+#include "dragpt.c"
 #include "pushmove.c"
+#include "updsect.c"
 #include "rotpoint.c"
 #include "text16.c"
 #include "text256.c"
 #undef FP_OFF
 #include "viewang.c"
+
+#include "setview.c"
 #include "palookmk.c"
 #include "palinit.c"
 #undef min
@@ -71,4 +88,11 @@
 #include "fillpoly.c"
 #undef min
 #undef max
+#include "setxmode.c"
+#include "viewfill.c"
+#include "pagefill.c"
+#include "pixels.c"
+#include "viewtile.c"
+#include "viewback.c"
+#include "tilerot.c"
 #include "cmpmir.c"

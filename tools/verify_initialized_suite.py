@@ -98,56 +98,10 @@ def verify(exe, directory, binaries):
     for name, verifier in section_verifiers().items():
         blob = (directory / (name + '.obj')).read_bytes()
         rows.extend(verifier.verify(name, exe, blob, loaded, pointers))
-    # These C tables have no pointer fields. Check each public and the loaded bytes.
-    from match_objects import read_object
-    from omf_fixups import read_fixups
-    for kind, name, raw, ds, size, publics in (
-        ('graphics vendor mode numbers', 'gfxvmod', 0xb2748, 0x17148, 132,
-         (('_graphics_vendor_modes', 0),)),
-        ('planar graphics operation and color maps', 'gfxmaps', 0xb24c0, 0x16ec0, 8,
-         (('_graphics_planar_maps', 0),)),
-        ('Hercules CRT timing registers', 'gfxcrt', 0xb2464, 0x16e64, 12,
-         (('_graphics_crt_timing', 0),)),
-        ('graphics adapter ROM signatures', 'gfxrom', 0x9d4fc, 0x1efc, 27,
-         (('_graphics_rom_signatures', 0),)),
-        ('keyboard scan code to ASCII tables', 'keyascii', 0x9f304, 0x3d04, 256,
-         (('_keyboard_ascii_tables', 0),)),
-        ('runtime static stream defaults', 'strmdefs', 0xaf84e, 0x1424e, 527,
-         (('_runtime_stream_initial_state', 0),)),
-        ('delimiter bit masks', 'delmask', 0x9d624, 0x2024, 8,
-         (('_delimiter_bit_masks', 0),)),
-        ('runtime DOS errno mapping', 'errvals', 0xb209c, 0x16a9c, 20,
-         (('_dos_errno_values', 0),)),
-        ('runtime x87 emulator state', 'x87state', 0xb2a10, 0x17410, 128,
-         (('_x87_emulator_state', 0),)),
-        ('runtime shell and spawn strings', 'shlstr', 0x9d1fc, 0x1bfc, 78,
-         (('_runtime_shell_strings', 0),)),
-        ('graphics adapter mode masks', 'gfxmask', 0xb4f5c, 0x1995c, 72,
-         (('_adapter_mode_masks', 0),)),
-        ('graphics adapter classes and memory sizes', 'gfxclass', 0xb231c, 0x16d1c, 88,
-         (('_adapter_class_table', 0), ('_monitor_class_table', 36), ('_video_memory_table', 72))),
-        ('graphics EGA palette tables', 'gfxpal', 0xb298c, 0x1738c, 68,
-         (('_ega_component_bits', 0), ('_legacy_rgb_palette', 4))),
-        ('graphics fill pattern defaults', 'gfxflt', 0xb2284, 0x16c84, 19,
-         (('_graphics_fill_defaults', 0),)),
-        ('graphics coordinate defaults', 'gfxcoord', 0xb22d5, 0x16cd5, 34,
-         (('_graphics_coordinate_defaults', 0),)),
-    ):
-        blob = (directory/(name+'.obj')).read_bytes()
-        segments, actual_publics = read_object(blob)
-        data = [(i, bytes(seg['data'])) for i, seg in enumerate(segments)
-                if seg and seg['cls'] == 'DATA' and seg['data']]
-        if len(data) != 1 or len(data[0][1]) != size or read_fixups(blob, allow_unfixed_lidata=True):
-            raise ValueError(f'{kind} object layout differs')
-        segment, payload = data[0]
-        if tuple((public, offset) for seg, offset, public in actual_publics if seg == segment) != publics:
-            raise ValueError(f'{kind} public layout differs')
-        address = 0x80000 + ds
-        if (payload != exe[raw:raw+size] or payload != loaded[address:address+size]
-                or any(address <= site < address+size for site in pointers)):
-            raise ValueError(f'{kind} DATA differs')
-        rows.append(dict(kind=kind, object=name+'.obj', object_sha256=hashlib.sha256(blob).hexdigest(),
-                         bytes=size, raw_offset=hex(raw), ds_offset=hex(ds)))
+    import verify_plain_data
+    for name in verify_plain_data.UNITS:
+        blob = (directory / (name + '.obj')).read_bytes()
+        rows.extend(verify_plain_data.verify(name, exe, blob, loaded, pointers))
     from verify_runtime_data_defaults import verify as verify_runtime_defaults
     rows.extend(verify_runtime_defaults(exe, (directory/'rtdefs.obj').read_bytes()))
     for kind, binary, raw, ds, size in (
@@ -155,14 +109,9 @@ def verify(exe, directory, binaries):
         ('crusher runtime diagnostics', 'crusher_runtime_strings.bin', 0x9ca5c, 0x145c, 564),
         ('crusher sprite diagnostics', 'crushed_sprite_strings.bin', 0x9cd10, 0x1710, 55),
         ('network startup diagnostics', 'network_startup_messages.bin', 0x9cecc, 0x18cc, 81),
-        ('VESA signatures and diagnostics', 'vesa_mode_messages.bin', 0x9cfe2, 0x19e2, 79),
-        ('engine signature and video mode strings', 'video_mode_strings.bin', 0x9d031, 0x1a31, 200),
-        ('engine frame rate format', 'frame_rate_format.bin', 0x9d1df, 0x1bdf, 29),
         ('real-mode IPX callback stored in DATA', 'ipx_receive_callback.bin', 0xaf466, 0x13e66, 384),
         ('Build video and capture defaults', 'video_state_defaults.bin', 0xaf5e6, 0x13fe6, 446),
         ('input and audio pan defaults', 'audio_pan_defaults.bin', 0xae228, 0x12c28, 200),
-        ('engine video allocation diagnostics', 'video_allocation_messages.bin', 0x9d0f9, 0x1af9, 220),
-        ('DPMI video memory diagnostics', 'dpmi_video_messages.bin', 0x9cf44, 0x1944, 158),
         ('gameplay board modification extension', 'gameplay_mod_extension.bin', 0x9b8d0, 0x2d0, 5),
         ('fatal error newline', 'fate_error_newline.bin', 0x9ba0c, 0x40c, 2),
         ('numbered board extension and diagnostics', 'numbered_board_messages.bin', 0x9ba84, 0x484, 69),
@@ -364,7 +313,6 @@ def verify(exe, directory, binaries):
         (0x1747, 1, ()),
         (0x18cb, 1, ()),
         (0x191d, 39, ()),
-        (0x1bd5, 10, ()),
         (0x1c4a, 2, ()),
         (0x1e7e, 2, ()),
         (0x1e8b, 1, ()),

@@ -4,21 +4,8 @@
 // This file has been modified from Ken Silverman's original release
 /* Older crossing expression from the May 1995 source, with FATE's do/while
  * traversal recovered from the verified assembly. Matches the isolated 189-byte FATE routine with Watcom 11.0c.
- * Only fields used by this leaf are modeled; other record bytes are reserved.
  */
-#pragma pack(1)
-typedef struct {
-    short wallptr, wallnum;
-    char reserved[36];
-} sectortype;
-typedef struct {
-    long x, y;
-    short point2;
-    char reserved[22];
-} walltype;
-#pragma pack()
-extern sectortype sector[];
-extern walltype wall[];
+#include "bgeom.h"
 extern short numsectors;
 
 int inside(long x, long y, short sectnum)

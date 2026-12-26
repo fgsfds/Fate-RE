@@ -475,7 +475,10 @@ editor.exe : edhost.obj editor.lib editor.rsp
 # The 10.0a compiler chooses the shared exits across the ordered renderer.
 render : render.exe .SYMBOLIC
 
-render.obj : render.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
+render.obj : render.c dpmirm.c dpmifar.c vesabios.c vesainit.c vesapage.c vesa.h dpmiregs.h &
+             vidscan.c mode100.c frmtime.c clbox.c inside.c getangle.c ksqrt.c krecip.c &
+             animate.c neighz.c dragpt.c lastwall.c updsect.c setview.c setxmode.c &
+             viewfill.c pagefill.c pixels.c viewtile.c viewback.c tilerot.c viewfill.h &
              presregs.c vesares.c engheap.c rooms.c scanfull.c walfrnt.c sprfront.c bfront.c &
              wallbnch.c prepwall.c planes.c wcols.c transwal.c loadpal.c hline.c &
              loadmap.c savemap.c loadtabl.c transcol.c vidshut.c page100.c loadart.c &
@@ -500,10 +503,13 @@ getangle.obj : getangle.c
 raster.obj : raster.asm
     tasm /ml raster.asm
 
-render.lib : animate.obj clbox.obj inside.obj updsect.obj getangle.obj
-    $(AR) render.lib /n /b +animate.obj +clbox.obj +inside.obj +updsect.obj +getangle.obj
+vidmsgs.obj : vidmsgs.c
 
-render.exe : rndhost.obj returns.obj exitcb.obj exitreg.obj cacheunt.obj dpmirm.obj dpmifar.obj &
+# WLIB prepends each addition. Match the callback and cache order in netlink.lib.
+render.lib : exitcb.obj exitreg.obj cacheunt.obj
+    $(AR) render.lib /n /b +cacheunt.obj +exitreg.obj +exitcb.obj
+
+render.exe : rndhost.obj returns.obj vidmsgs.obj &
              render.obj sectwall.obj slphgt.obj align.obj &
              wallproj.obj grouscan.obj pallook.obj rot100.obj clipfour.obj &
              map100.obj raster.obj render.lib render.rsp

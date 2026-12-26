@@ -26,8 +26,10 @@ extern long waloff[];
 	parm [eax][ebx][esi]\
 	modify exact [ecx edx esi]\
 
+#ifndef FATE_RENDER_UNIT
 extern void restore_square_tile_rotation(void);
 #pragma aux restore_square_tile_rotation aborts modify exact [];
+#endif
 
 void squarerotatetile(short tile)
 {
@@ -55,5 +57,9 @@ void squarerotatetile(short tile)
             }
         }
     }
+#ifdef FATE_RENDER_UNIT
+    return;
+#else
     restore_square_tile_rotation();
+#endif
 }

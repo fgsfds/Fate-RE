@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "67b9e9c71430401b670b63ace8f09b8cb39c5c725538e29631994ec465c61ffe",
-  "report_sha256": "ffc8344a58e04101cc64f836857bbf4fc1b88b5fc9662a3555ffff8faf14109a",
+  "build_inventory_sha256": "c8f3e6211cdbcdc66f6a657a65cea210ac695c10912c6afe8f4c349abb074640",
+  "report_sha256": "9ff6950c2670928fcbe4577278e4362d2fcb343f71d0e59ef81ccfe5a86ac6ca",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373742,
+  "compiler_instructions": 373744,
   "compiler_tables_and_alignment": 5331,
-  "inline_assembly": 15132,
+  "inline_assembly": 15130,
   "standalone_assembly": 20434,
   "unattributed": 0,
-  "measured_routines": 8474,
+  "measured_routines": 8453,
   "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -748,6 +748,36 @@
       "source": "src/runtime/audio_driver_image.c",
       "evidence": "tools/data/watcom-driver-image-transfer.json",
       "sha256": "286f8cce260ebdb512a98900f60359fe3341666488ed5bcae512a55c26d7413a"
+    },
+    {
+      "source": "src/engine/initialize_video_scanline.c",
+      "evidence": "tools/data/watcom-video-vidscan-revision.json",
+      "sha256": "861edb7ffd2356975796b9a0a33ed9919ac91cb77335f7fc30a9cc336f9ebc57"
+    },
+    {
+      "source": "src/engine/stereo.c",
+      "evidence": "tools/data/watcom-video-stereo-revision.json",
+      "sha256": "75bf4df8c840343430330f4c7ade3d89346b0f3375e7f3788a6dade193e849ee"
+    },
+    {
+      "source": "src/engine/clear_viewport.c",
+      "evidence": "tools/data/watcom-video-viewfill-revision.json",
+      "sha256": "713fbdc228c452ae7cba26693e074713a5db474d46c4b2215927392af63dda5f"
+    },
+    {
+      "source": "src/engine/clear_display_pages.c",
+      "evidence": "tools/data/watcom-video-pagefill-revision.json",
+      "sha256": "1fc4ff0c8f27703e3c316c1202b9557fbdb6d8f28bf23462f1bb87a43f005b61"
+    },
+    {
+      "source": "src/engine/setxmode.c",
+      "evidence": "tools/data/watcom-video-setxmode-revision.json",
+      "sha256": "7b267fb752c38936fb6a3c8734bdabb630e7eae71e72736f6f8c330e9d0fc077"
+    },
+    {
+      "source": "src/engine/pixels.c",
+      "evidence": "tools/data/watcom-pixel-read-transfer.json",
+      "sha256": "071c251de31a0fa2c15791e35f971814414d3dc4d0ccf4ef4a58be07bfe90d3b"
     }
   ],
   "standalone_transfers": [
@@ -1294,7 +1324,13 @@
     {
       "source": "src/engine/world_sprite.c",
       "evidence": "tools/data/watcom-world-sprite-transfer.json",
-      "sha256": "ec000edb3245083183a2c38ed39216c8c34e0f1b4e97f93c40661beacb5c5616"
+      "sha256": "ec000edb3245083183a2c38ed39216c8c34e0f1b4e97f93c40661beacb5c5616",
+      "input_revisions": [
+        {
+          "evidence": "tools/data/watcom-render-sprite-inputs.json",
+          "sha256": "948a7c48035e4bdd7f3fbaba467f2dc65091f66fadb9ebd7bd05f205698c1986"
+        }
+      ]
     },
     {
       "source": "src/fate/initialize_board_actors.c",
@@ -1369,7 +1405,13 @@
     {
       "source": "src/engine/column_text.c",
       "evidence": "tools/data/watcom-column-text-transfer.json",
-      "sha256": "bd556c54b0744ea9a7492432aeef5756a083d8ecafe54930110c5a498f2a0cec"
+      "sha256": "bd556c54b0744ea9a7492432aeef5756a083d8ecafe54930110c5a498f2a0cec",
+      "input_revisions": [
+        {
+          "evidence": "tools/data/watcom-render-columns-inputs.json",
+          "sha256": "0a4fd00a129dfe90663e423738a260f5f42b78e608acd30c1eb59ddd59e52d9c"
+        }
+      ]
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",
