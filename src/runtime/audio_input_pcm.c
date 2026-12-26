@@ -37,8 +37,7 @@ extern unsigned char right_high(unsigned char);
  * The byte loads replace AH or BH and preserve the incoming low byte.
  * Keep the source cursor in ESI and the accumulator cursor in EDI.
  */
-extern const unsigned char * volatile pcm_sample_end;
-extern unsigned long * volatile pcm_mix_end;
+#include "mixstate.h"
 /* Pinned Watcom/x86 supports unaligned little-endian 16-bit loads. */
 #define pcm_word_at(p, offset) (*(const volatile short *)((p) + (offset)))
 #define read_left_word(p) constrain_left_word(pcm_word_at(p, 0))
@@ -75,7 +74,6 @@ extern short duplicate_left(short);
 /* WCC386 /3r zero-extends each input into EAX. IMUL uses the low
    signed word. Keep the original DX:AX product and double its high
    word before the signed conversion, including 16-bit wraparound. */
-extern volatile short pcm_left_gain, pcm_right_gain;
 extern long scaled_result(long);
 #pragma aux scaled_result = parm [edx] value [edx] modify exact [];
 extern short multiply_left_word(unsigned long);
@@ -88,7 +86,6 @@ extern short multiply_right_word(unsigned long);
 /* ECX holds the fractional source position. Each addition must compile
    to ADD ECX,[step] immediately before ADC. This mixer relies on the
    carry flag left by Watcom /3r when it compiles the addition. */
-extern unsigned long pcm_fractional_step, pcm_source_step[2];
 extern unsigned long fractional_position(void);
 #pragma aux fractional_position = "" value [ecx] modify exact [ecx];
 extern const unsigned char *step_byte_with_carry(const unsigned char *, unsigned long);

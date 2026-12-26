@@ -20,6 +20,14 @@ shutdown and six in [image loading](../src/runtime/audio_driver_image.c)
 to compiler output. [VGA palette output](../src/fate/write_vga_palette.c)
 uses a C assignment to the low count word for another four bytes.
 
+The [driver bridge](../src/runtime/audio_dpmi_state.c) and
+[mixer globals](../src/runtime/audio_mixer_state.c) supply another 322
+initialized bytes. The bridge ends two bytes before the mixer begins.
+WASM assembles the [shared mixer service](../src/runtime/mixbody.inc)
+with symbolic references to the state and both PCM dispatch tables.
+The service remains hand-written assembly. Both compiler versions
+preserve all 128 PCM input loops, including the low-word gain accesses.
+
 ### Navigation and CD playback
 
 The board initializers and dispatcher use one [packed record](../src/fate/navtypes.h).

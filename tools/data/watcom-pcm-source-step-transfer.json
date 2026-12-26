@@ -1303,9 +1303,9 @@
     ]
   ],
   "before_source_sha256": "c96a5ab3da098c2d02d4ce0fdf02c73a16579ac3cd05dcc30012345eb70b40c7",
-  "source_sha256": "65945bd874130dee26b7cf9686b71bd0609c016e686d29455ba6dd7518fe54bf",
-  "ordinary_object_sha256": "00cf4df18c0b88ff9112121e9db34baa56c90b0300cdc9f37f4d27092b84ad11",
-  "marker_object_sha256": "8a61da80f16fc040daebc8ca7d6c3ccb8f7500c02c1f7a3c875293460f6c1e20",
+  "source_sha256": "10d3e30ef055063b3c257b432c19644eae5421886689adab199fb3ef7ee3386f",
+  "ordinary_object_sha256": "18f0a448559a773651917d6aa423d72e9d86492b9b1b238da5ec1cee29b5a3af",
+  "marker_object_sha256": "e2bcc36e4b0851caf2fe2b5fa396c4b7cfc1c8d998cc07a8e14424c7bc53ba81",
   "baseline_marker_sha256": "9665dcb9caf6d258538f2a1a00389941fd1e261155fa1b3321674f9777f27d10",
   "method": "Changed routines in file order, concatenated without gaps. Object equivalence verified separately.",
   "object": "pcminput.obj",
@@ -2802,5 +2802,18 @@
         ]
       ]
     }
-  ]
+  ],
+  "source_headers": {
+    "src/runtime/mixstate.h": "5343b18257b5cbc3e3edb5b1a6777659065272bbbe46c6955dab0e6b574e88e9"
+  },
+  "prior_revision": {
+    "source_sha256": "65945bd874130dee26b7cf9686b71bd0609c016e686d29455ba6dd7518fe54bf",
+    "method": "Adding the shared mixer header changed only the dependency comments. All 128 public instruction ranges, ordered OMF fixups and marker boundaries remain identical.",
+    "ordinary_object_sha256": "00cf4df18c0b88ff9112121e9db34baa56c90b0300cdc9f37f4d27092b84ad11",
+    "ordinary_rebuild_sha256": "81c9510ed1d56e2de6ed3a4b63d88cda001007dddfccf5e18d79179c9159edb0",
+    "ordinary_without_header_comment_sha256": "07bc251baca00fc312bdcec64305e9497089233871afed3b4984a512788c0d78",
+    "marker_object_sha256": "8a61da80f16fc040daebc8ca7d6c3ccb8f7500c02c1f7a3c875293460f6c1e20",
+    "marker_rebuild_sha256": "06d35e0117d52336fe982e41e5cae32da97099a24adff67a68e70c7481d7f76f",
+    "marker_without_header_comment_sha256": "d207717339df2be7f1eb409a011169bbd917cfbc24597a5f24fb39fdc173cab2"
+  }
 }

@@ -93,6 +93,33 @@ class InitializedDataBinding(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'callback order'):
             resolve(order=(1, 3, 2, 4, 5))
 
+    def test_bridge_blocks_exclude_alignment_and_require_exact_publics(self):
+        import verify_hmi_state as hmi
+        lengths = {'dmstate': (250, 14), 'mixstate': (72, 15)}
+        for name, (size, count) in lengths.items():
+            _, _, expected = hmi.STORAGE[name]
+            public = [(4, offset, symbol) for symbol, offset in expected]
+            self.assertEqual((len(public), public[-1][1]), (count, size - 4))
+            data = dict(name='_DATA', cls='DATA', data=bytes(size))
+            obj = [None, None, None, None, data], public
+            with patch.object(hmi, 'read_object', return_value=obj), \
+                 patch.object(hmi, 'read_externals', return_value=[None]), \
+                 patch.object(hmi, 'read_fixups', return_value=[]) as fixups:
+                _, base, raw, targets, code = hmi.sections(name, b'obj')['_DATA']
+                self.assertEqual(base, hmi.DATA_OFFSETS[expected[0][0]])
+                self.assertEqual((len(raw), targets, code), (size, {}, set()))
+                data['data'] = bytes(size + 2)
+                with self.assertRaisesRegex(ValueError, 'layout'):
+                    hmi.sections(name, b'obj')
+                data['data'] = bytes(size)
+                fixups.return_value = [Fixup(4, 0, 4, 9, False, (1, 2), (0, 4), 0)]
+                with self.assertRaisesRegex(ValueError, 'pointer'):
+                    hmi.sections(name, b'obj')
+                fixups.return_value = []
+                public[-1] = (4, size - 2, public[-1][2])
+                with self.assertRaisesRegex(ValueError, 'layout'):
+                    hmi.sections(name, b'obj')
+
     def test_table_with_code_and_data_pointers(self):
         payload = pack('<II', 64, 32)
         targets = {0: 64, 4: 32}

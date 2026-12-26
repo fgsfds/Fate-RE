@@ -1,8 +1,5 @@
-/* Link-only stand-ins for the interrupt, DPMI, mixer and driver bridges.
+/* Link-only stand-ins for the interrupt, DPMI and driver bridges.
    The trial links the complete audio C modules. It never calls these stubs. */
-unsigned long detector_parameter_ax, detector_parameter_ch;
-unsigned long detector_parameter_cl, detector_parameter_dx;
-char dpmi_state_start[4], dpmi_state_end[4], mixer_state_start[4], mixer_state_end[4];
 
 void allocate_dos_buffer(void) {}
 void allocate_driver_memory(void) {}
@@ -34,7 +31,6 @@ void release_dos_buffer(void) {}
 void release_driver_memory(void) {}
 void release_exchange_block(void) {}
 void restore_timer_vector(void) {}
-void service_driver(void) {}
 void set_driver_callback(void) {}
 void unlock_memory_region(void) {}
 void windows_driver_interrupt(void) {}

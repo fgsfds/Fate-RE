@@ -373,6 +373,8 @@ runtime/audio_detector hmindet /3r /s /od /bt=dos
 runtime/audio_backend hmilock /3r /s /od /bt=dos
 runtime/timer_state timstate
 runtime/audio_driver_state hmidata
+runtime/audio_dpmi_state dmstate
+runtime/audio_mixer_state mixstate
 runtime/timer_callbacks timercb /3r /s /od /bt=dos
 runtime/audio_driver_init drvinit /3r /s /od /bt=dos
 runtime/audio_error_messages hmierr /3r /s /od /bt=dos

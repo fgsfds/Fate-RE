@@ -50,6 +50,7 @@ runtime/emureg.h
 runtime/hmidrv.h
 runtime/hmisamp.h
 runtime/hmitimer.h
+runtime/mixstate.h
 runtime/rtstream.h
 runtime/timdata.h
 network/netregs.h

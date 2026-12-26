@@ -4,4 +4,7 @@ option verbose
 option map=hmi.map
 file hmi.lib
 file timerirq.obj,hmimark.obj,tvnoop.obj
-file timstate.obj,hmidata.obj,hmihost.obj
+file mixserv.obj
+file pcm.lib
+file timstate.obj,hmidata.obj,dmstate.obj,mixstate.obj
+file hmihost.obj

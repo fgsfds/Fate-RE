@@ -636,6 +636,14 @@ class DependencyReuse(unittest.TestCase):
 
 
 class AssemblyDependencies(unittest.TestCase):
+    def test_shared_mixer_instructions_are_frozen_with_the_build(self):
+        root = workflow.ROOT
+        source = root / 'src/runtime/audio_service.asm'
+        inputs = source_dependencies(source, root)
+        self.assertIn('src/runtime/mixbody.inc', inputs)
+        snapshot = workflow.validation_inputs()
+        self.assertEqual({name: snapshot[name] for name in inputs}, inputs)
+
     def test_nested_include_is_part_of_cache_key(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)

@@ -32,7 +32,7 @@ The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matc
 Our source supplies the other 9,858 bytes of those members.
 
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
-supply 85,729 and 9,796 bytes respectively. GRAPH.LIB supplies
+supply 86,051 and 9,474 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
 
 </details>
@@ -40,13 +40,13 @@ supply 85,729 and 9,796 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 261,541 distinct CODE bytes (63.077%).
-WLINK placed 261,541 of those bytes (63.077% of demo CODE)
+WMAKE built 262,709 distinct CODE bytes (63.358%).
+WLINK placed 262,709 of those bytes (63.358% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **15,271 of 22,549 unique LE relocation
-sites in demo CODE (67.724%)**. This measures the
+The linked ranges contain **15,314 of 22,549 unique LE relocation
+sites in demo CODE (67.914%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -71,7 +71,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Menus, keyboard and save slots | WLINK | 7,288 | 429 |
 | Board updates, hit dispatch and input | WLINK | 9,176 | 633 |
 | Slot transfers, board entry and reciprocal | WLINK | 11,442 | 543 |
-| HMI drivers, timers and sampled audio | WLINK | 13,020 | 433 |
+| HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -87,8 +87,9 @@ interpolation, input, palette and four loose objects. The menu trial
 includes all six keyboard functions and retains six shared exits.
 WLINK also generates the 306 keyboard table fixups outside CODE.
 The menu cache uses a temporary target for the marker return.
-The HMI trial links 11 complete modules and emits 30 DATA pointers
-for the timer stack, driver services and error messages.
+The HMI trial links 11 driver, timer and sample modules to the mixer
+service and both PCM dispatch tables. It emits 30 DATA pointers for
+the timer stack, driver services and error messages.
 The network trial includes
 the two engine heap wrappers and all 15 packet exits. The counts
 exclude test callers, temporary return stubs and runtime

@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "270592da8fbc2375502b55f941131dbd653ae5ef10141db8a3b84b66abc48281",
-  "report_sha256": "086083c9f2162156745eb41810229b2359c0625559f3bfbece2d4df0aee9be1a",
+  "build_inventory_sha256": "d592e15971acfbbb0944813b070b24e675fcccb78f095750de7725eb03ecdcd6",
+  "report_sha256": "abbfceae8f49b92e1fa5a33e4abe2eeebbaa43e4037e539ef49367ecd210aded",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
   "compiler_instructions": 373742,
@@ -312,7 +312,7 @@
     {
       "source": "src/runtime/audio_input_pcm.c",
       "evidence": "tools/data/watcom-pcm-source-step-transfer.json",
-      "sha256": "c7382540f2b3eb66a83e710061ea416d9389a7a64e8765001130672d2328fe62"
+      "sha256": "3dce54032cbb5b0bd03aee5140304f81d19609abe287f77ae7bf49b123a6c004"
     },
     {
       "source": "src/engine/grouscan_entry.c",

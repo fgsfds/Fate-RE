@@ -62,7 +62,6 @@ def build(nasm, destination, incremental=False):
     units['network_startup_messages.bin'] = 'fate/network_startup_messages.asm'
     units['vesa_mode_messages.bin'] = 'fate/vesa_mode_messages.asm'
     units['frame_rate_format.bin'] = 'engine/frame_rate_format.asm'
-    units['audio_mixer_state.bin'] = 'runtime/audio_mixer_state.asm'
     units['ipx_receive_callback.bin'] = 'network/ipx_receive_callback.asm'
     units['video_state_defaults.bin'] = 'engine/video_state_defaults.asm'
     units['audio_pan_defaults.bin'] = 'fate/audio_pan_defaults.asm'

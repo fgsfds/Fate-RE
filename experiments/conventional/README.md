@@ -1086,9 +1086,9 @@ the archive as a file and places all 78 functions in physical member
 order from `0x10010` to `0x132ec` exclusive. The [host](hmihost.c) supplies
 temporary callbacks and storage. **Do not run this image.**
 
-Use matching-decomp 2.5.221 or newer for verification. Add
+Use matching-decomp 2.5.222 or newer for verification. Add
 `-Watcom100a work/historical-kit` to both builds to switch to the older
-linker, stub and runtime. The compiler stays at 10.5. The demo and loose
+linker, stub and runtime. The compiler and assembler stay at 10.5. The demo and loose
 controls are verification inputs only.
 
 ```powershell
@@ -1097,25 +1097,38 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target hmi
 python experiments/conventional/check_hmi.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
 ```
 
-The [verifier](check_hmi.py) checks 13,020 CODE bytes, 433 absolute
-fields and 191 relative fields. All 121 external names resolve to distinct
-providers. Of 627 named references in CODE and DATA, 407 point to 53
-publics inside the restored audio modules. The two filename literals
-belong to the loader and detector. The driver and timer objects supply
-9,636 bytes of initialized data and a 562-byte string pool. WLINK emits
-30 data pointers for the IRQ stack, 24 messages and five service routines.
-The verifier checks their destinations independently in both images.
+The [mixer service](../../src/runtime/mixbody.inc) has one instruction
+body. NASM reads it through the existing [flat wrapper](../../src/runtime/audio_service.asm).
+WASM reads it through [mixserv.asm](mixserv.asm) and emits 43 symbolic
+fields for WLINK. Five driver callbacks call that service. It selects
+the input and output loops from [pcm.lib](#linked-pcm-mixer).
+
+The [verifier](check_hmi.py) checks 24,596 CODE bytes, 1,116 absolute
+fields and 191 relative fields. These totals include the 10,408 PCM bytes
+counted in the earlier trial. The HMI group adds 14,188 distinct bytes
+and 476 CODE sites. All 296 external names resolve to distinct providers
+in each image. Of 1,310 named references in CODE and DATA, 1,113 point to
+237 publics inside the restored modules.
+
+The driver, timer and mixer objects supply 9,958 bytes of initialized
+data. The linker inserts two bytes of alignment after the driver exchange
+block. Two filenames and the pooled messages add 584 bytes of constants.
+WLINK emits 30 pointers for the IRQ stack, 24 messages and five services.
+Twelve lock and detector references identify the 250-byte zero-filled
+block at six distinct public offsets. The verifier checks every byte,
+the absence of overlapping LE sites and the independent map entry.
 
 | WLINK and runtime | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 630 | 629 | `de367939b9446e67cff792ae85016064b62a7ff95631a98d813de9f875c09fd3` |
-| 10.0 and 10.0a | 629 | 628 | `ed88be2c194df417e1af504544153d350d7b6d71bd56663572c243e1ae2443ba` |
+| 10.5 | 1,314 | 1,312 | `d070a194cbad5af3439b3911b2918a565c974f37a6c678fdbf9c48b5fa3faf01` |
+| 10.0 and 10.0a | 1,313 | 1,311 | `597d9d6a71322f06ba2e75449fc7a29000235f7c6947295713807401c30756e8` |
 
-Each link selects 55 CRT members and has one relocation across a page
-boundary. Both repeat builds reproduced the loose objects and executable.
-Only the 11 WLIB timestamps changed. The older stub matches the first
-10,832 demo bytes. The chart excludes the IRQ helper, range markers, host
-and runtime. The IRQ helper combines nonconsecutive demo routines.
+Each link selects 55 CRT members and has two relocations across page
+boundaries. Both repeat builds reproduced all 22 objects and the executable.
+Only the 11 HMI and two PCM archive timestamps changed. The older stub
+matches the first 10,832 demo bytes. The chart excludes the IRQ helper,
+range markers, host and runtime. The IRQ helper combines nonconsecutive
+demo routines.
 
 ## Linked cache, networking and DPMI
 

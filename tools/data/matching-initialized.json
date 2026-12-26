@@ -276,6 +276,30 @@
       "object_content_sha256": "05890e3093aa34c7df28e06df7e22294be83698fa366445c77b3e9c41c3ca438"
     },
     {
+      "kind": "audio driver exchange",
+      "object": "dmstate.obj",
+      "bytes": 250,
+      "object_sha256": "ecdc21bf1eb6f65eff6a6e413757c9119e327774d4f84777161df4caead12f80",
+      "payload_sha256": "1a5ce2eb33e4dcd8bf09a57d740649e2aec359dc2c0fd952ac0d19d4a63d0c42",
+      "raw_offset": "0xb210c",
+      "ds_offset": "0x16b0c",
+      "le_targets": 0,
+      "object_segment": "_DATA",
+      "object_content_sha256": "26aa4b1241bdff5b62001d3d0fd7ce2e963976216757337d630538160921c5ef"
+    },
+    {
+      "kind": "software mixer state",
+      "object": "mixstate.obj",
+      "bytes": 72,
+      "object_sha256": "f6e3a498cfe74d7eb4375b6a772af8237084208175901e3263f349e039a7e899",
+      "payload_sha256": "cff1eb6ef23e6cb4728ce05c55369f7ea1a29a619e0e9364c0f4b5918f5d4b9a",
+      "raw_offset": "0xb2208",
+      "ds_offset": "0x16c08",
+      "le_targets": 0,
+      "object_segment": "_DATA",
+      "object_content_sha256": "aa6c14c4bdbad92566f4b83ae3d62f26db57d5d7ab6e17d5e94d10abb3ee7ee1"
+    },
+    {
       "kind": "HMI detector filename",
       "object": "hmindet.obj",
       "bytes": 11,
@@ -664,14 +688,6 @@
       "payload_sha256": "a40454555386a93c082eb22908869998514a5a566d6e1f48f18f0d44cb17a579",
       "raw_offset": "0x9d1df",
       "ds_offset": "0x1bdf"
-    },
-    {
-      "kind": "audio driver exchange and mixer state",
-      "binary": "audio_mixer_state.bin",
-      "bytes": 324,
-      "payload_sha256": "b9a4f5827a6e94b0f133cbb42a4bf55895a3aa67a436216c5fa2f6be241d6daa",
-      "raw_offset": "0xb210c",
-      "ds_offset": "0x16b0c"
     },
     {
       "kind": "real-mode IPX callback stored in DATA",
@@ -1378,6 +1394,16 @@
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
       "binary_offset": 1423,
+      "bytes": 2,
+      "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "raw_offset": "0xb2206",
+      "ds_offset": "0x16c06",
+      "le_targets": 0
+    },
+    {
+      "kind": "initialized fields, strings or padding",
+      "binary": "remaining_initialized_data.bin",
+      "binary_offset": 1425,
       "bytes": 32,
       "payload_sha256": "8b428cdb1dea0c5aceb3a02f24ce2720630b43a80d4bc2066fd81e911348932d",
       "raw_offset": "0xb2264",
@@ -1387,7 +1413,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1455,
+      "binary_offset": 1457,
       "bytes": 62,
       "payload_sha256": "4587cf32fee00eb26a6e36eeb01dd4949b9dfbb9dcb26bf3af82d30f132b3684",
       "raw_offset": "0xb2297",
@@ -1397,7 +1423,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1517,
+      "binary_offset": 1519,
       "bytes": 37,
       "payload_sha256": "156861ad87b5c471f2e32cae13f0cc74bdc89a6285577ccc67f174497495db70",
       "raw_offset": "0xb22f7",
@@ -1407,7 +1433,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1554,
+      "binary_offset": 1556,
       "bytes": 48,
       "payload_sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
       "raw_offset": "0xb29d8",
@@ -1417,7 +1443,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1602,
+      "binary_offset": 1604,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0xb34c2",
@@ -1427,7 +1453,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1604,
+      "binary_offset": 1606,
       "bytes": 8,
       "payload_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "raw_offset": "0xb4fa4",

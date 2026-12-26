@@ -172,7 +172,8 @@ def data_images(objects, binaries, library):
                 payload, targets = bind_descriptor_defaults(blob)
                 if len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']:
                     raise ValueError('Verified descriptor defaults changed')
-            elif name in ('timstate.obj', 'hmidata.obj', 'hmiimage.obj', 'hmindet.obj'):
+            elif name in ('timstate.obj', 'hmidata.obj', 'hmiimage.obj', 'hmindet.obj',
+                          'dmstate.obj', 'mixstate.obj'):
                 from verify_hmi_state import sections
                 kind, offset, payload, targets, _ = sections(name[:-4], blob)[row['object_segment']]
                 if (kind != row['kind'] or offset != int(row['ds_offset'], 16)

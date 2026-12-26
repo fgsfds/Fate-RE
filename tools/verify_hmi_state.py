@@ -52,7 +52,34 @@ HMI_GROUPS = {
 
 # Each driver file name belongs to the object that actually loads it.
 LOADERS = {'hmindet': ('open_audio_detector_', 2), 'hmiimage': ('load_audio_driver_image_', 1)}
-UNITS = ('timstate', 'hmidata', *LOADERS)
+# The two bridge blocks have no pointer initializers. The original assembler
+# gave each its own end marker before the linker's inter-module alignment.
+STORAGE = {
+    'dmstate': ('audio driver exchange', 250, (
+        ('_dpmi_state_start', 0), ('_copied_driver_record', 4),
+        ('_driver_records', 84), ('_driver_records_selector', 88),
+        ('_driver_callbacks', 92), ('_driver_callbacks_selector', 96),
+        ('_dpmi_memory_info', 100), ('_real_mode_audio_registers', 148),
+        ('_detector_parameter_ax', 228), ('_detector_parameter_cl', 232),
+        ('_detector_parameter_ch', 236), ('_detector_parameter_dx', 240),
+        ('_driver_selector', 244), ('_dpmi_state_end', 246))),
+    'mixstate': ('software mixer state', 72, (
+        ('_mixer_state_start', 0), ('_pcm_current_sample', 4), ('_pcm_mix_end', 8),
+        ('_pcm_mix_buffer_bytes', 12), ('_pcm_mix_cursor', 16), ('_pcm_previous_sample', 20),
+        ('_pcm_sample_end', 24), ('_pcm_fractional_step', 28), ('_pcm_source_step', 32),
+        ('_pcm_mix_flags', 40), ('_pcm_output_flags', 48), ('_pcm_left_gain', 52),
+        ('_pcm_right_gain', 56), ('_pcm_selected_mixer', 64), ('_mixer_state_end', 68))),
+}
+UNITS = ('timstate', 'hmidata', *STORAGE, *LOADERS)
+
+
+def check_storage(name, size, expected, shapes, data, publics):
+    base = DATA_OFFSETS[expected[0][0]]
+    if (shapes != [('_DATA', 'DATA', size)]
+            or publics != [(data, off, symbol) for symbol, off in expected]
+            or any(DATA_OFFSETS.get(k, base + off) != base + off for k, off in expected)):
+        raise ValueError(f'{name} initialized layout differs')
+    return base
 
 
 def sections(name, blob, *, layout=None):
@@ -87,20 +114,26 @@ def sections(name, blob, *, layout=None):
         return {'CONST': ('HMI ' + ('detector' if name == 'hmindet' else 'driver') + ' filename',
                           DATA_OFFSETS[anchor], bytes(segments[pool]['data']), {}, set())}
 
+    if name in STORAGE:
+        kind, size, expected = STORAGE[name]
+        if not parts or externals != [None] or fixes:
+            raise ValueError(f'Unexpected {name} pointer or empty storage')
+        data = parts[0][0]
+        base = check_storage(name, size, expected, shapes, data, publics)
+        return {'_DATA': (kind, base, bytes(segments[data]['data']), {}, set())}
+
     if name == 'timstate':
-        if shapes != [('_DATA', 'DATA', 8252)]:
+        if not parts:
             raise ValueError('Unexpected interrupt state layout')
         data = parts[0][0]
-        base = DATA_OFFSETS['_timer_state_start']
         expected = (
             ('_timer_state_start', 0), ('_old_vector_offset', 4), ('_old_vector_selector', 8),
             ('_dispatch_offset', 16), ('_dispatch_selector', 20), ('_irq_stack', 22),
             ('_irq_stack_selector', 26), ('_saved_stack', 30), ('_saved_stack_selector', 34),
             ('_dispatch_stack', 8230), ('_saved_chain_eax', 8234), ('_inside_timer_irq', 8238),
             ('_pit_programming_enabled', 8240), ('_use_dpmi_vector', 8244), ('_timer_state_end', 8248))
-        if (publics != [(data, off, symbol) for symbol, off in expected]
-                or any(DATA_OFFSETS.get(k, base+off) != base+off for k, off in expected)
-                or len(fixes) != 1 or externals != [None, '_dispatch_stack']):
+        base = check_storage(name, 8252, expected, shapes, data, publics)
+        if len(fixes) != 1 or externals != [None, '_dispatch_stack']:
             raise ValueError('Timer stack layout or reference differs')
         symbols = {symbol: base + off for seg, off, symbol in publics}
         payload, targets = bind_data_fields(data, segments[data]['data'], externals, fixes, symbols)

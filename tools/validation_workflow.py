@@ -19,7 +19,7 @@ def validation_inputs():
     paths.update(path for path in (TOOLS / 'tests/fixtures').rglob('*')
                  if path.is_file() and '__pycache__' not in path.parts and path.suffix != '.pyc')
     paths.update(path for path in (ROOT / 'src').rglob('*')
-                 if path.suffix.lower() in ('.c', '.h', '.asm'))
+                 if path.suffix.lower() in ('.c', '.h', '.asm', '.inc'))
     paths.update(path for path in (TOOLS / 'data').iterdir() if path.is_file())
     paths.update((TOOLS / 'inputs.sha256', ROOT / 'docs/RECONSTRUCTION.md'))
     return {path.relative_to(ROOT).as_posix(): digest(path) for path in sorted(paths)}

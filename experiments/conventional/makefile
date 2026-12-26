@@ -164,7 +164,7 @@ pcmpair : pcm.exe pcmsos.exe .SYMBOLIC
 pcmsos.exe : pcmhost.obj sosw1cr.lib pcmsos.rsp
     $(LD) @pcmsos.rsp
 
-pcminput.obj : pcminput.c
+pcminput.obj : pcminput.c mixstate.h
     $(CC) pcminput.c /3r /s /bt=dos /fo=$@
 
 pcmaudio.obj : pcmaudio.c
@@ -285,6 +285,9 @@ tvnoop.obj : tvnoop.c
     $(CC) tvnoop.c $(HMIFLAGS) /fo=$@
 timstate.obj : timstate.c timdata.h
 hmidata.obj : hmidata.c hmidrv.h hmitimer.h timdata.h
+dmstate.obj : dmstate.c
+mixstate.obj : mixstate.c mixstate.h
+mixserv.obj : mixserv.asm mixbody.inc
 hmihost.obj : hmihost.c
     $(CC) hmihost.c /4r /s /od /bt=dos /fo=$@
 
@@ -292,7 +295,8 @@ hmi.lib : timercb.obj hmictrl.obj drvinit.obj audstart.obj audctrl.obj &
           hmilock.obj hmiimage.obj hmiwork.obj hmicaps.obj hmindet.obj hmierr.obj hmi.lst
     $(AR) hmi.lib /n /b @hmi.lst
 
-hmi.exe : hmi.lib timerirq.obj hmimark.obj tvnoop.obj timstate.obj hmidata.obj hmihost.obj hmi.rsp
+hmi.exe : hmi.lib timerirq.obj hmimark.obj tvnoop.obj mixserv.obj pcm.lib &
+          timstate.obj hmidata.obj dmstate.obj mixstate.obj hmihost.obj hmi.rsp
     $(LD) @hmi.rsp
 
 # Runtime callbacks, cache, networking and the two DPMI entry points.

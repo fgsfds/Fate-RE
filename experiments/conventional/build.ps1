@@ -56,7 +56,7 @@ $external = @{
 $legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
-        !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates' -and $path -eq 'binw/wasm.exe')) { continue }
+        !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates', 'hmi' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -210,6 +210,10 @@ if ($Target -eq 'hmi') {
         'src/runtime/timer_vector_noop.c' = 'tvnoop.c'
         'src/runtime/timer_state.c' = 'timstate.c'
         'src/runtime/audio_driver_state.c' = 'hmidata.c'
+        'src/runtime/audio_dpmi_state.c' = 'dmstate.c'
+        'src/runtime/audio_mixer_state.c' = 'mixstate.c'
+        'src/runtime/mixbody.inc' = 'mixbody.inc'
+        'experiments/conventional/mixserv.asm' = 'mixserv.asm'
         'src/runtime/hmidrv.h' = 'hmidrv.h'
         'src/runtime/hmisamp.h' = 'hmisamp.h'
         'src/runtime/hmitimer.h' = 'hmitimer.h'
@@ -497,8 +501,6 @@ if ($Target -in 'defaults', 'updates') {
 }
 if ($Target -eq 'pcm') {
     $sources = @{
-        'src/runtime/audio_input_pcm.c' = 'pcminput.c'
-        'src/runtime/audio_output_pcm.c' = 'pcmaudio.c'
         'experiments/conventional/pcmhost.c' = 'pcmhost.c'
         'experiments/conventional/pcm.rsp' = 'pcm.rsp'
     }
@@ -511,6 +513,11 @@ if ($Target -eq 'pcm') {
         Copy-PinnedInput $SosLibrary 'sosw1cr.lib' $hash
         $sources['experiments/conventional/pcmsos.rsp'] = 'pcmsos.rsp'
     }
+}
+if ($Target -in 'pcm', 'hmi') {
+    $sources['src/runtime/audio_input_pcm.c'] = 'pcminput.c'
+    $sources['src/runtime/audio_output_pcm.c'] = 'pcmaudio.c'
+    $sources['src/runtime/mixstate.h'] = 'mixstate.h'
 }
 if ($Target -in 'gamecore', 'startup') {
     $sources = @{
@@ -698,6 +705,14 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 if ($Target -eq 'render') {
     (Get-Item -LiteralPath (Join-Path $stage 'raster.asm')).LastWriteTime = $sourceTime
 }
+if ($Target -eq 'hmi') {
+    foreach ($item in 'mixserv.asm', 'mixbody.inc') {
+        (Get-Item -LiteralPath (Join-Path $stage $item)).LastWriteTime = $sourceTime
+    }
+    $mixIncludes = @(Get-Content -LiteralPath (Join-Path $stage 'mixserv.asm') | ForEach-Object {
+        if ($_ -match '^\s*include\s+(\S+)') { $Matches[1] }
+    })
+}
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
@@ -707,6 +722,7 @@ if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'gamecore', 's
     }
 }
 $includes = @{}
+if ($Target -eq 'hmi') { $includes['mixserv.asm'] = $mixIncludes }
 foreach ($file in $files) {
     $file.LastWriteTime = $sourceTime
     $includes[$file.Name] = @()
@@ -807,7 +823,8 @@ if ($isolated) {
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'hmi') {
-            $members += 'timerirq', 'hmimark', 'tvnoop', 'timstate', 'hmidata', 'hmihost'
+            $members += 'timerirq', 'hmimark', 'tvnoop', 'timstate', 'hmidata', 'hmihost',
+                        'dmstate', 'mixstate', 'mixserv', 'pcminput', 'pcmaudio'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'menus') {
@@ -824,6 +841,7 @@ if ($isolated) {
                 'loadslot' { 'svgame.c' }
                 'saveslot' { 'svgame.c' }
                 'sprret'   { 'mirret.asm' }
+                'mixserv'  { 'mixserv.asm' }
                 default    { "$object.c" }
             }
             Assert-UnitInputs $object (Get-UnitInputs $source)
@@ -932,7 +950,7 @@ $required = switch ($Target) {
     'updates' { 'updates.exe', 'updates.map', 'updates.lib'; $objects }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
-    'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib'; $objects }
+    'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib'; $objects }
     'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }

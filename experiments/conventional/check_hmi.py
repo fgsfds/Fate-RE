@@ -5,6 +5,7 @@ import json
 from pathlib import Path, PureWindowsPath
 import re
 
+import check_pcm
 from check_library import CLIB105, LEGACY, batch_scopes, compare_archive
 from check_storage import data_scopes, signature
 from verify import DEMO, report, require
@@ -24,8 +25,11 @@ UNITS = {
     'hmindet': (3193, 10, 177, 67, 0x6b0ea),
     'hmierr': (84, 3, 1, 0, 0x6bd63),
 }
+SERVICE = {'mixserv': (1168, 1, 43, 0, 0x66b75)}
+CODE = {**UNITS, **SERVICE, **check_pcm.UNITS}
 # Size, native address, demo address. The timer vector code is split in the demo.
-DATA = {'timstate': (8252, 0x20280, 0x944f8), 'hmidata': (1384, 0x222bc, 0x96534)}
+DATA = {'timstate': (8252, 0x20280, 0x944f8), 'hmidata': (1384, 0x222bc, 0x96534),
+        'dmstate': (250, 0x22824, 0x96b0c), 'mixstate': (72, 0x22920, 0x96c08)}
 LITERALS = {'hmiimage': (11, 0x20004, 0x81e80), 'hmindet': (11, 0x20010, 0x81ef0),
             'hmidata': (562, 0x2001c, 0x81c4c)}
 CRT = ('strcpy', 'set386', 'fmemcpy', 'memcpy', 'strcat', 'open', 'read', 'lseek', 'close',
@@ -36,8 +40,8 @@ CRT = ('strcpy', 'set386', 'fmemcpy', 'memcpy', 'strcat', 'open', 'read', 'lseek
        'exit', 'initfile', 'ioexit', 'xmsg', 'allocfp', 'fclose', 'enterdb', 'gtpid', 'flush',
        'ftell', 'remove', 'qwrit', 'tell', 'unlnk')
 IMAGES = {
-    LEGACY: (10832, 629, 'ed88be2c194df417e1af504544153d350d7b6d71bd56663572c243e1ae2443ba'),
-    CLIB105: (11392, 630, 'de367939b9446e67cff792ae85016064b62a7ff95631a98d813de9f875c09fd3'),
+    LEGACY: (10832, 11, 1313, '597d9d6a71322f06ba2e75449fc7a29000235f7c6947295713807401c30756e8'),
+    CLIB105: (11392, 12, 1314, 'd070a194cbad5af3439b3911b2918a565c974f37a6c678fdbf9c48b5fa3faf01'),
 }
 
 
@@ -46,8 +50,13 @@ def check_objects(stage, rekit, controls):
     scopes = batch_scopes(rekit, lib, UNITS, controls, direct=('timerirq',))
     require(signature(scopes) == 'c0244d642b1e5d7bcbebfd2f35cb78723efdc22618663de7c77eb0de01698fee',
             'HMI CODE, publics or ordered fixups changed')
+    pcm = batch_scopes(rekit, stage / 'pcm.lib', check_pcm.UNITS, controls,
+                       direct=SERVICE, experimental=SERVICE)
+    require(signature(pcm) == '3202b5eb9fac13916e324d5598cc47c3eefdd8629f72dd94ee62636d5a757b34',
+            'Changed mixer service or PCM dispatch')
+    scopes.update(pcm)
     stored = data_scopes(stage, rekit, controls, DATA,
-                         'c2c8c4a0675f4cd921683de64285d35a9d3496c7b588d3f9a4ce580b9334bf4d')
+                         'ea804e42def222476ceb4f04ae7eb460c971fc07ac01e64074dc1e7c82d4fd82')
     scopes.update(zip(DATA, stored, strict=True))
     strings = data_scopes(stage, rekit, controls, LITERALS,
                           '17d4c2164e7c1c4aeddb3f89812715f712778ee6cdc76dae9efc3a703efd5bfe',
@@ -76,8 +85,13 @@ def verify_bindings(positions, scopes):
                 require((field['object'], field['inferred_base']) == symbols[target],
                         f'Incorrect provider for {target}')
                 internal.append(target)
-    require((len(symbols), len(internal), len(set(internal))) == (101, 407, 53),
+    require((len(symbols), len(internal), len(set(internal))) == (293, 1113, 237),
             'Unexpected HMI public references')
+    callers = [b['site'] for b in positions['drvinit']['bindings']
+               if b['relative'] and b['target'].get('external') == 'service_driver_']
+    require(callers == [2240, 2275, 2310, 2345, 2380], 'Mixer service entry points changed')
+    tables = [b['target']['external'] for b in positions['mixserv']['bindings'] if b['object'] == 1]
+    require(tables == ['_audio_input_dispatch', '_audio_output_dispatch'], 'Mixer dispatch tables')
     callbacks = [field['target'].get('external') for field in positions['hmidata']['bindings']
                  if field['object'] == 1]
     require(callbacks == [f'service_audio_driver_{i}_' for i in range(5)], 'Driver callback order')
@@ -124,20 +138,23 @@ def placements(stage, rekit, image, scopes, strings, demo=False):
         modules = re.findall(r'^Module: .*?clib3r\.lib\(([^)]+)\)', link_map.read_text('ascii'), re.I | re.M)
         require(tuple(modules) == CRT, 'Unexpected CRT selection')
         opts = [stage / 'timerirq.obj', stage / 'hmihost.obj', '--wlink-map', link_map, '--require-clean-map']
-    scan = report(rekit, 'omf-candidates', image, lib, *opts, '--segment', '_TEXT',
-                  '--with-data', '2', stage / 'timstate.obj',
-                  '--with-data-segment', '2', '_DATA', stage / 'hmidata.obj')
-    archive, *support, timer, driver = scan['inputs']
+    for name in DATA:
+        opts.extend(['--with-data-segment', '2', '_DATA', stage / (name + '.obj')])
+    scan = report(rekit, 'omf-candidates', image, lib, stage / 'pcm.lib', stage / 'mixserv.obj',
+                  *opts, '--segment', '_TEXT', '--peer-data')
+    archive, pcm, service, *support = scan['inputs'][:-len(DATA)]
+    storage = scan['inputs'][-len(DATA):]
+    require(scan['peer_data']['narrowed'] == 1, 'Expected one repeated DATA block')
     if demo:
         diff = scan['provider_comparison']
         require(diff['equal'] and diff['control_sha256'] == sha256((stage / 'hmi.exe').read_bytes()).hexdigest()
-                and (diff['external_names'], diff['providers']) == (121, 121), 'Changed HMI provider identities')
+                and (diff['external_names'], diff['providers']) == (296, 296), 'Changed HMI provider identities')
     else:
         proof = scan['wlink_map']
         require(not proof['diagnostics'] and not proof['unsupported_inputs'] and
-                (proof['supported_placements'], proof['public_names'], proof['referenced_names']) == (15, 140, 121),
+                (proof['supported_placements'], proof['public_names'], proof['referenced_names']) == (20, 331, 296),
                 'Incomplete HMI map evidence')
-        for row, (size, address, count) in zip(support, [(158, 0x132ec, 3), (768, 0x1347c, 0)], strict=True):
+        for row, (size, address, count) in zip(support, [(158, 0x132ec, 3), (747, 0x161b4, 0)], strict=True):
             module, = row['matches']
             pos, = module['placements']
             require((module['segment']['size'], pos['address'], len(pos['bindings'])) == (size, address, count)
@@ -145,20 +162,36 @@ def placements(stage, rekit, image, scopes, strings, demo=False):
 
     positions = {}
     current = 0x10010
-    for (name, spec), module in zip(UNITS.items(), archive['matches'], strict=True):
+    modules = [*archive['matches'], *service['matches'], *pcm['matches']]
+    for (name, spec), module in zip(CODE.items(), modules, strict=True):
         size, publics, absolute, relative, original = spec
         pos, = module['placements']
-        require(PureWindowsPath(module['member']['name']).stem.lower() == name and
-                pos['address'] == (original if demo else current) and module['segment']['size'] == size and
+        if name in SERVICE:
+            require(not module['member'] and current == 0x132ec, 'Expected the loose WASM mixer')
+            current = 0x1347c  # The IRQ helpers and range markers precede the service.
+        else:
+            require(PureWindowsPath(module['member']['name']).stem.lower() == name, f'{name} archive order')
+        if name in check_pcm.UNITS:
+            check_pcm.check_bindings(name, pos, demo)
+        require(pos['address'] == (original if demo else current) and module['segment']['size'] == size and
                 module['publics'] == scopes[name]['symbols'] and len(module['publics']) == publics and
                 len(pos['bindings']) == absolute + relative and
                 sum(row['relative'] for row in pos['bindings']) == relative and
                 (demo or pos['wlink']['supported']), f'{name} layout or field count')
         current += size
         positions[name] = pos
-    for (name, (size, native, original)), row in zip(DATA.items(), [timer, driver], strict=True):
+    for (name, (size, native, original)), row in zip(DATA.items(), storage, strict=True):
         module, = row['matches']
         pos, = module['placements']
+        if name == 'dmstate':
+            # Long zero runs have many byte matches. The lock and detector
+            # modules independently identify the block without using the map.
+            proof = module['peer_data']
+            claims = proof['evidence']
+            require(proof['checked_start'] == pos['offset'] and len(claims) == 12 and
+                    {(c['input'], c['member']) for c in claims} == {(1, 6), (1, 10)} and
+                    {c['public_offset'] for c in claims} == {0, 228, 232, 236, 240, 246},
+                    'Driver state requires independent lock and detector references')
         require(module['segment']['size'] == size and pos['address'] == (original if demo else native)
                 and module['publics'] == scopes[name]['symbols'] and
                 len(pos['bindings']) == scopes[name]['relocations'] and
@@ -174,21 +207,21 @@ def verify(stage, rekit, reference, controls=None):
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(key in IMAGES, 'Unknown CLIB3R')
-    header, records, digest = IMAGES[key]
+    header, pages, records, digest = IMAGES[key]
     image = stage / 'hmi.exe'
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == digest and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (header, 2, 9, records, records - 1, 1),
+             le['cross_page_sites']) == (header, 2, pages, records, records - 2, 2),
             'Unexpected HMI image or LE layout')
     if key == LEGACY:
         require(demo[:header] == image.read_bytes()[:header], 'DOS stub or alignment changed')
     scopes, strings = check_objects(stage, rekit, controls)
     linked = placements(stage, rekit, image, scopes, strings)
     original = placements(stage, rekit, reference, scopes, strings, demo=True)
-    return dict(sha256=digest, records=records, code=sum(s[0] for s in UNITS.values()),
-                publics=sum(s[1] for s in UNITS.values()), absolute=sum(s[2] for s in UNITS.values()),
-                relative=sum(s[3] for s in UNITS.values()), initialized=sum(s[0] for s in DATA.values()),
+    return dict(sha256=digest, records=records, code=sum(s[0] for s in CODE.values()),
+                publics=sum(s[1] for s in CODE.values()), absolute=sum(s[2] for s in CODE.values()),
+                relative=sum(s[3] for s in CODE.values()), initialized=sum(s[0] for s in DATA.values()),
                 constants=sum(s[0] for s in LITERALS.values()),
                 data_sites=sum(scopes[name]['relocations'] for name in DATA), runtime_members=len(CRT),
                 linked=linked, demo=original)
@@ -205,9 +238,10 @@ if __name__ == '__main__':
     results = verify(args.stage, args.rekit, args.reference, args.controls)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
-        for unit in (*UNITS, *DATA, 'hmihost', 'hmimark', 'tvnoop', 'timerirq'):
+        for unit in (*CODE, *DATA, 'hmihost', 'hmimark', 'tvnoop', 'timerirq'):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed HMI build')
-        results['repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'hmi.lib')
+        results['repeat'] = {lib: compare_archive(args.rekit, args.stage, args.repeat, lib)
+                             for lib in ('hmi.lib', 'pcm.lib')}
     print(json.dumps(results, indent=2))

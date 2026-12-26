@@ -269,6 +269,10 @@ data_141b8:
 data_16ab0:
     times 4 db 0x00
 
+; Dword alignment between the driver bridge and the mixer.
+data_16c06:
+    dw 0
+
 graphics_text_defaults:
     db 0x01
     times 11 db 0x00

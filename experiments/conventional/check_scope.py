@@ -67,7 +67,7 @@ def trials():
     yield units(check_updates.UNITS) + units(check_updates.INPUT)
     yield (units(check_updates.ENTRY) + units(check_updates.SLOTS) + units(check_updates.RECIPROCAL)
            + units({k: check_updates.DIRECT[k] for k in ('ksqrt', 'krand', 'sprlists')}))
-    yield units(check_hmi.UNITS)
+    yield units(check_hmi.CODE)
 
 
 def verify(image):
