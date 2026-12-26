@@ -666,7 +666,11 @@ LEAVES['clearview_'] = (0x82399, 751)
 LEAVES['prepwall_'] = (0x6cb1e, 919)
 LEAVES['transmaskwallscan_'] = (0x6f3d1, 440)
 LEAVES['completemirror_'] = (0x82f1e, 1192)
-LEAVES.update({'init_fpu_callbacks_': (0x89c00, 49), 'check_fpu_callbacks_': (0x89c31, 10)})
+LEAVES.update({
+    '__save_8087_': (0x89bf7, 5), '__rest_8087_': (0x89bfc, 4),
+    '__init_8087_': (0x89c00, 49), '_fpreset_': (0x89c31, 10),
+    '__chk8087_': (0x89c3b, 64),
+})
 LEAVES['wallfront_'] = (0x6a913, 532)
 LEAVES['cansee_'] = (0x76333, 482)
 LEAVES['draw_ega_text_'] = (0x7b42c, 690)
@@ -751,13 +755,7 @@ FUNCTION_ADDRESSES.update({
 LEAVES['getangle_'] = (0x71f4c, 236)
 LEAVES['validate_key_binding_'] = (0x5f9b0, 124)
 LEAVES['run_key_binding_menu_'] = (0x5fa92, 458)
-LEAVES.update({
-    'env_scan_strings_': (0x93cd4, 40),
-    'env_allocate_and_copy_': (0x93cfc, 92),
-    'env_finish_vector_': (0x93d58, 37),
-    'env_free_strings_': (0x93d7d, 7),
-    'env_restore_registers_': (0x93d84, 9),
-})
+LEAVES['__setenvp_'] = (0x93cb9, 212)
 LEAVES['select_vesa_draw_page_'] = (0x6977c, 164)
 LEAVES['draw_weapon_overlay_'] = (0x5d595, 169)
 LEAVES['teleport_sprite_'] = (0x53fec, 182)
@@ -1305,7 +1303,8 @@ LEAVES.update({
     'driver_secondary_command_3_': (0x8bdfb, 39),
     'translate_exec_result_': (0x8ad18, 5),
     'set_dos_errno_': (0x8ad1d, 102),
-    'parse_command_line_': (0x88ad2, 233),
+    '__Init_Argv_': (0x88a15, 189),
+    '_SplitParms_': (0x88ad2, 233),
     'apply_mouse_button_binding_': (0x5ffaa, 255),
     'dos_find_next_': (0x8cb8f, 28),
     'dos_find_first_': (0x8cb72, 29),
@@ -2296,7 +2295,6 @@ FUNCTION_ADDRESSES.update({
     'run_mouse_button_menu_': 0x3abbc,
     'run_key_binding_menu_': 0x3a492,
     'memset_': 0x61350,
-    'env_restore_registers_': 0x6e784,
     'format_string_': 0x601f3,
     'validate_key_binding_': 0x3a3b0,
     'run_help_page_menu_': 0x3a753,
@@ -2786,7 +2784,7 @@ FUNCTION_ADDRESSES.update({
     'chain_original_timer_': 0x64f44,
     'malloc_': 0x6126d,
 })
-CODE_OFFSETS.update({'save_fpu_state_': 0x545f7, 'restore_fpu_state_': 0x545fc})
+CODE_OFFSETS.update({'__save_8087_': 0x545f7, '__rest_8087_': 0x545fc})
 CODE_OFFSETS['run_exit_callbacks_'] = 0x30bd6
 CODE_OFFSETS['keyboard_interrupt_'] = 0x1f27e
 CODE_OFFSETS['advance_timer_clock_'] = 0x247f7
@@ -3249,17 +3247,10 @@ def bind_section_branches(code, public, address, functions, fields, kept_start, 
                 raise ValueError('Placed section branch exceeds original width') from error
 
 
-# The native intrinsic copy body is also used in the retained argument parser.
-# Its complete wrapper remains guarded even where only [9,31) is linked.
-RUNTIME_MEMCPY_REUSED_LEAVES = {
-    'arguments_buffer_copy_': 0x88a63,
-}
+# Verify the standalone memcpy wrapper independently of the intrinsic in initargv.
 LEAF_CONTEXT_BYTES['memcpy_'] = bytes.fromhex(
     '51565789c789d689d9068cd88ec05789c8c1e902f2a58ac880e103f2a45f0789f85f5e59c3')
 LEAF_CONTEXT_RECORDS['memcpy_'] = {'fixups': [], 'flat_groups': []}
-for _symbol, _raw in RUNTIME_MEMCPY_REUSED_LEAVES.items():
-    LEAVES[_symbol] = (_raw, 22)
-    LEAF_CODE_SLICES[_symbol] = ('memcpy_', 9, 31, 37)
 
 
 FUNCTION_ADDRESSES['adjust_player_status_'] = 0x29317
@@ -3362,6 +3353,12 @@ HOOK_CALLBACKS = ('__hook387', '__unhook387')
 # Whole small-model members whose target frames were independently
 # verified against the 10.0a OMF records. Include static code and DATA.
 RUNTIME_MEMBERS = (
+    (('__Init_Argv_', '_SplitParms_'),
+     '2b05297408872508b2d285aa6ede9ff7a34ab10fd03e0ca767f156dbdf5903b9'),
+    (('__setenvp_',),
+     '949e47f06e16d17c4d33a0142347353b7e056fa984c76a50a91e6875ae3cb981'),
+    (('__save_8087_', '__rest_8087_', '__init_8087_', '_fpreset_', '__chk8087_'),
+     'd232655b96373da28118e54d248cc3ea8a67662351d699b3dbe7b72bf0b8dcb7'),
     (('_dos_getvect_',),
      '5b1e3307ce157b6d26f9a3aed6d48d5c451f1a79c43187049afc778be84bd8a2'),
     (('_dos_setvect_',),
@@ -4045,8 +4042,6 @@ LEAVES.update({
 
 LEAVES['wait_vertical_retrace_'] = (0x66182, 23)
 LEAVES['printscreeninterrupt_'] = (0x79a68, 3)
-LEAVES['save_fpu_state_'] = (0x89bf7, 5)
-LEAVES['restore_fpu_state_'] = (0x89bfc, 4)
 LEAVES['or_masked_byte_'] = (0x991a5, 6)
 LEAVES['xor_masked_byte_'] = (0x991bb, 6)
 LEAVES['step_planar_left_'] = (0x9783a, 7)
@@ -21271,29 +21266,6 @@ for _ranged in (_one_ranged, _two_ranged, _movement, _destination, _setup, _phys
 # The probe publishes the detected type and presence byte together.
 DATA_OFFSETS['_fpu_type'] = 0x141a8
 DATA_OFFSETS['_skip_fpu_type_update'] = 0x14498
-LEAVES['probe_fpu_type_update_'] = (0x89c64, 21)
-LEAF_CODE_SLICES['probe_fpu_type_update_'] = ('update_fpu_probe_type_', 0, 21, 22)
-LEAF_CONTEXT_SUFFIXES['update_fpu_probe_type_'] = b'\xc3'
-LEAF_CONTEXT_FIXUPS['update_fpu_probe_type_'] = {
-    2: ('_skip_fpu_type_update', False), 11: ('_fpu_type', False), 17: ('_fpu_present', False),
-}
-LEAVES['probe_fpu_presence_store_'] = (0x89c46, 6)
-LEAF_CODE_SLICES['probe_fpu_presence_store_'] = ('store_fpu_probe_presence_', 0, 6, 7)
-LEAF_CONTEXT_SUFFIXES['store_fpu_probe_presence_'] = b'\xc3'
-LEAF_CONTEXT_FIXUPS['store_fpu_probe_presence_'] = {2: ('_fpu_present', False)}
-LEAVES['probe_fpu_type_load_'] = (0x89c3c, 6)
-LEAF_CODE_SLICES['probe_fpu_type_load_'] = ('read_fpu_probe_type_', 0, 6, 7)
-LEAF_CONTEXT_SUFFIXES['read_fpu_probe_type_'] = b'\xc3'
-LEAF_CONTEXT_FIXUPS['read_fpu_probe_type_'] = {2: ('_fpu_type', False)}
-LEAVES['probe_fpu_type_test_'] = (0x89c42, 2)
-LEAF_CODE_SLICES['probe_fpu_type_test_'] = ('fpu_probe_type_is_zero_', 0, 2, 9)
-LEAF_CONTEXT_SUFFIXES['fpu_probe_type_is_zero_'] = bytes.fromhex('0f94c00fb6c0c3')
-LEAF_CONTEXT_FIXUPS['fpu_probe_type_is_zero_'] = {}
-FUNCTION_ADDRESSES['init_fpu_callbacks_'] = 0x64600
-LEAVES['probe_fpu_type_select_'] = (0x89c57, 13)
-LEAF_CODE_SLICES['probe_fpu_type_select_'] = ('choose_fpu_probe_type_', 0, 13, 14)
-LEAF_CONTEXT_SUFFIXES['choose_fpu_probe_type_'] = b'\xc3'
-LEAF_CONTEXT_FIXUPS['choose_fpu_probe_type_'] = {7: ('init_fpu_callbacks_', True)}
 
 # Reuse the native heap-field accessors in the free-list unlink and scan paths.
 for _symbol, _raw, _public, _lo, _hi in (
@@ -22430,23 +22402,21 @@ for _i, (_address, _start, _end) in enumerate([(404966, 18, 20), (404970, 28, 30
     LEAVES[_symbol] = (_address + 0x25600, _end - _start)
     LEAF_CODE_SLICES[_symbol] = ('fill_bytes_', _start, _end, 0x74)
 
-# CRT argument initialization retains the previously verified copy owner.
-DATA_OFFSETS.update({'_command_line': 0x14470, '_program_name': 0x14474})
-FUNCTION_ADDRESSES['parse_command_line_'] = 0x634d2
-LEAF_CONTEXT_SHA256['initialize_arguments_'] = '39dfd178ee31217daa00fec49bdb4b0e23f3938524faf21e5ae78c7936d6ee3d'
-LEAF_CONTEXT_FIXUPS['initialize_arguments_'] = {
-    14: ('_command_line', False), 21: ('parse_command_line_', True),
-    32: ('_command_line', False), 56: ('malloc_', True),
-    74: ('_argument_vector', False), 90: ('_command_line', False),
-    118: ('_program_name', False), 134: ('parse_command_line_', True),
-    158: ('_argument_vector', False), 163: ('_argument_count', False),
-    172: ('_argc_value', False), 177: ('_argument_vector', False),
-    182: ('_argv_pointer', False),
-}
-for _i, (_address, _start, _end) in enumerate([(406549, 0, 6), (406560, 13, 25), (406578, 30, 36), (406586, 40, 46), (406596, 50, 60), (406608, 62, 64), (406618, 66, 68), (406622, 73, 78), (406655, 117, 122), (406675, 133, 138), (406702, 157, 167), (406712, 176, 181), (406723, 181, 186), (406731, 189, 196)]):
-    _symbol = f'init_arguments_part_{_i}_'
-    LEAVES[_symbol] = (_address + 0x25600, _end - _start)
-    LEAF_CODE_SLICES[_symbol] = ('initialize_arguments_', _start, _end, 0xc4)
+# The startup objects retain the Watcom spellings of these shared symbols.
+DATA_OFFSETS.update({
+    '__LpCmdLine': 0x14470, '__LpPgmName': 0x14474,
+    '__argc': DATA_OFFSETS['_argument_count'], '__argv': DATA_OFFSETS['_argument_vector'],
+    '____Argc': DATA_OFFSETS['_argc_value'], '____Argv': DATA_OFFSETS['_argv_pointer'],
+    '__Envptr': DATA_OFFSETS['_dos_environment_offset'], '_environ': DATA_OFFSETS['_environment_vector'],
+    '___env_mask': DATA_OFFSETS['_environment_flags'],
+    '__real87': DATA_OFFSETS['_fpu_present'], '__8087': DATA_OFFSETS['_fpu_type'],
+    '__no87': DATA_OFFSETS['_skip_fpu_type_update'], '__8087cw': DATA_OFFSETS['_fpu_control_word'],
+    '___Save8087': DATA_OFFSETS['_save_spawn_state'], '___Rest8087': DATA_OFFSETS['_restore_spawn_state'],
+})
+FUNCTION_ADDRESSES.update({
+    '_SplitParms_': 0x634d2, '_nmalloc_': FUNCTION_ADDRESSES['malloc_'], '_nfree_': FUNCTION_ADDRESSES['free_'],
+    '__init_80x87': FUNCTION_ADDRESSES['configure_fpu_'], '__init_8087_': 0x64600,
+})
 
 # DOS break adjustment. The interrupt primitive is counted as inline assembly.
 LEAF_CONTEXT_SHA256['sbrk_'] = '0034306e22e48dabd72b408fadeb2796c87b8fea21fed29f3b942c1ac96df7cd'

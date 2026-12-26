@@ -233,9 +233,9 @@ def verify(stage, rekit, reference, key, *, vendor=None, control=None, math=None
                     [(p['page'], p['moved']) for p in comparison['reordered_pages']] ==
                     [(5, 36)], 'Unexpected WLINK 10.0 control difference')
         else:
-            # The source hooks match 10.0a. They shrink the 10.5 member by ten bytes.
+            # The 10.0a hook and probe shrink the 10.5 CODE by ten and six bytes.
             require(comparison['control_sha256'] == CONTROL105 and not comparison['order_only'] and
-                    comparison['changed_record_pages'] == [8, 9, 11] and
-                    comparison['binding_changes'] == dict(added=86, removed=86, changed=10),
+                    comparison['changed_record_pages'] == [5, 6, 7, 8, 9, 11] and
+                    comparison['binding_changes'] == dict(added=268, removed=268, changed=266),
                     'Unexpected WLINK 10.5 control difference')
     return dict(code=13771, data=225, absolute=443, relative=299, callbacks=2)

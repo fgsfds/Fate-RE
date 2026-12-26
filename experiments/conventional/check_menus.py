@@ -6,6 +6,7 @@ import json
 from pathlib import Path, PureWindowsPath
 
 import check_emulator
+import check_runtime_startup
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
 from check_storage import data_scopes, local_fields
 from verify import DEMO, report, require
@@ -47,13 +48,13 @@ ENDS = {'trim_and_uppercase_': ('draw_animated_intro_', 51, 50),
         'reset_menu_animation_clock_': ('dispatch_main_menu_', 136, 136)}
 CRT = tuple("""sprintf open read close lseek write flushall strlen strupr strcpy set386 toupper
 accss _8087386 printf stricmp strcat cstrt386 prtf isatt seterrno dosret umaskval iomode iob _clse stack386 stk386
-stinit flush __stos chk8087 crwd386 fprtf cmain386 inirt386 seg386 itoa noefgfmt ltoa errno xmsg
+stinit flush __stos crwd386 fprtf cmain386 inirt386 seg386 itoa noefgfmt ltoa errno xmsg
 initfile ioexit qwrit 8087cw save8087 ini87386 fputc ioalloc cinit ___argc exit enterdb nmalloc
 allocfp fclose d_setvec chktty amblksiz memalloc grownear nmemneed heapmod nfree gtpid ftell remove
 minreal heapen sbrk386 tell unlnk""".split())
 IMAGES = {
     LEGACY: (10832, 1817, 1, 'ed8962717dd0666c33ccdd368e489b2c77fabff73a800dc9c88fdbd749084e13'),
-    CLIB105: (11392, 1819, 2, '45d12a77c1cd271f67ed67eaaf82f926e5b37c39b1085fd8b8909801e4a8b5a3'),
+    CLIB105: (11392, 1818, 1, '862a5ecfc06da996596b82b7993088fc1d399b9fa925b52b66f568e99212578d'),
 }
 SIGNATURES = {
     LEGACY: '3d63653cfa64675e088e42fabe77eaf1ec027e35d4cf42992fa54b5dd2da5b88',
@@ -328,7 +329,7 @@ def dialogs(stage, rekit, image, reference, digest, targets):
                 data_sites=376, providers=len(groups), internal=len(fields))
 
 
-def verify(stage, rekit, reference, controls=None, **comparisons):
+def verify(stage, rekit, reference, controls=None, *, startup_control=None, **comparisons):
     demo = reference.read_bytes()
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
@@ -390,11 +391,13 @@ def verify(stage, rekit, reference, controls=None, **comparisons):
     units = {**UNITS, **DIRECT}
     original.update({n: row[4] for n, row in units.items() if n != 'menuunit'})
     demo_code = sum(s[0] for s in PROVEN.values()) + sum(s[0] for n, s in CHAIN.items() if n != 'menuunit')
+    startup = check_runtime_startup.verify(stage, rekit, reference, controls, 'menus', key, digest,
+                                           crt=comparisons.get('crt'), control=startup_control)
     return dict(sha256=digest, records=records, signature=signature,
                 code=sum(s[0] for s in units.values()), publics=sum(s[1] for s in units.values()),
                 absolute=sum(s[2] for s in units.values()), relative=sum(s[3] for s in units.values()),
                 demo_code=demo_code, internal=matched, data=storage,
-                shared_exits=shared_returns(rekit, lib), runtime_members=len(CRT),
+                shared_exits=shared_returns(rekit, lib), runtime_members=len(CRT), startup=startup,
                 linked=linked, demo=original, emulator=emulator)
 
 
@@ -407,11 +410,12 @@ if __name__ == '__main__':
     parser.add_argument('--repeat', type=Path, help='A second clean stage made with the same compiler')
     parser.add_argument('--compare-emu', type=Path, help='Original EMU387 library, for comparison only')
     parser.add_argument('--compare-math', type=Path, help='Historical 10.0a or 10.5 MATH387R control')
-    parser.add_argument('--compare-crt', type=Path, help='Historical 10.0a CLIB3R control for hook387')
+    parser.add_argument('--compare-crt', type=Path, help='Historical 10.0a CLIB3R control for hook387 and rtstart.lib')
     parser.add_argument('--compare-menu', type=Path, help='Earlier menus.exe with source EMU387 and vendor math/hooks')
+    parser.add_argument('--compare-startup', type=Path, help='Control EXE linked without rtstart.lib')
     args = parser.parse_args()
     results = verify(args.stage, args.rekit, args.reference, args.controls,
-                     vendor=args.compare_emu, control=args.compare_menu, math=args.compare_math, crt=args.compare_crt)
+                     startup_control=args.compare_startup, vendor=args.compare_emu, control=args.compare_menu, math=args.compare_math, crt=args.compare_crt)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
         for unit in (*UNITS, *DIRECT, *DEFAULTS, 'lvldefs', 'shutstat', 'capmain', 'cfgmenu', 'dlgstate', 'menuhost',
@@ -421,4 +425,5 @@ if __name__ == '__main__':
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed menu build')
         results['hooks_repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'hooks.lib')
         results['repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'menus.lib')
+        results['startup_repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'rtstart.lib')
     print(json.dumps(results, indent=2))

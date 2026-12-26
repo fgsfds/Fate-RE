@@ -1,4 +1,4 @@
-"""Check reused native memcpy interiors, segmented state and caller boundaries."""
+"""Check the native argument copy against memcpy, segmented state and caller boundaries."""
 import argparse
 from itertools import product
 from pathlib import Path
@@ -15,13 +15,12 @@ from unicorn.x86_const import (
 )
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    LEAVES, RUNTIME_MEMCPY_REUSED_LEAVES, bind_leaf_details, verify_leaf_relocations,
+    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
 )
 
 SOURCE, DEST, STACK = 0x200010, 0x210010, 0x3ff000
 BUFFER = 1024
 PAYLOAD = bytes((i * 73 + 19) & 255 for i in range(BUFFER))
-OWNERS = {'arguments_buffer_copy_': (0x63415, 189)}
 KEEP = (UC_X86_REG_EBX, UC_X86_REG_EDX, UC_X86_REG_EBP)
 COUNTS = (0, 1, 2, 3, 4, 7, 16, 255, 256, 513)
 
@@ -119,47 +118,53 @@ def add_prefix_fixup(blob):
     raise AssertionError('Missing CODE LEDATA32')
 
 
-def check(executable, obj):
+def check(executable, obj, initargv):
     pointers = read_le_fixups(executable)['pointers']
     dis = Cs(CS_ARCH_X86, CS_MODE_32)
     dis.detail = True
     cases = list(product(COUNTS, range(4), range(4)))
-    for symbol, raw in RUNTIME_MEMCPY_REUSED_LEAVES.items():
-        entry, size = raw - 0x25600, LEAVES[symbol][1]
-        code, refs = bind_leaf_details(obj, symbol, {}, address=entry)
-        original = executable[raw:raw + size]
-        assert len(code) == size == 22 and code == original and not refs
-        verify_leaf_relocations(code, refs, pointers, entry)
-        owner, owner_size = OWNERS[symbol]
-        instructions = list(dis.disasm(executable[owner + 0x25600:owner + 0x25600 + owner_size], owner))
-        assert sum(ins.size for ins in instructions) == owner_size
-        assert entry in {ins.address for ins in instructions}
-        assert entry + size in {ins.address for ins in instructions}
-        for ins in instructions:
-            if (ins.group(CS_GRP_JUMP) or ins.group(CS_GRP_CALL)) and ins.operands[0].type == X86_OP_IMM:
-                assert not entry < ins.operands[0].imm < entry + size
-        for case in cases:
-            exercise(original, entry, *case)
-            exercise(code, entry, *case)
-        for offset, replacement in ((0, 0x52), (32, 0xd8), (36, 0xcb)):
-            try:
-                bind_leaf_details(mutate_code(obj, offset, replacement), symbol, {}, address=entry)
-            except ValueError as error:
-                assert str(error) == 'Compiler private context bytes differ', str(error)
-            else:
-                raise AssertionError('Excluded compiler wrapper mutation accepted')
+    raw, owner_size = LEAVES['__Init_Argv_']
+    owner, size = raw - 0x25600, 22
+    caller, _ = bind_leaf_details(initargv, '__Init_Argv_', DATA_OFFSETS, address=owner,
+                                  functions=FUNCTION_ADDRESSES)
+    assert caller == executable[raw:raw + owner_size]
+    symbol = 'memcpy_'
+    wrapper, refs = bind_leaf_details(obj, symbol, {}, address=LEAVES[symbol][0] - 0x25600)
+    code = bytes(caller[78:100])
+    entry = owner + 78
+    original = executable[raw + 78:raw + 100]
+    assert len(code) == size and code == original == wrapper[9:31] and not refs
+    verify_leaf_relocations(code, refs, pointers, entry)
+    instructions = list(dis.disasm(executable[owner + 0x25600:owner + 0x25600 + owner_size], owner))
+    assert sum(ins.size for ins in instructions) == owner_size
+    assert entry in {ins.address for ins in instructions}
+    assert entry + size in {ins.address for ins in instructions}
+    for ins in instructions:
+        if (ins.group(CS_GRP_JUMP) or ins.group(CS_GRP_CALL)) and ins.operands[0].type == X86_OP_IMM:
+            assert not entry < ins.operands[0].imm < entry + size
+    for case in cases:
+        exercise(original, entry, *case)
+        exercise(code, entry, *case)
+    for offset, replacement in ((0, 0x52), (32, 0xd8), (36, 0xcb)):
         try:
-            bind_leaf_details(add_prefix_fixup(obj), symbol, {}, address=entry)
+            bind_leaf_details(mutate_code(obj, offset, replacement), symbol, {}, address=entry)
         except ValueError as error:
-            assert str(error) == 'Compiler context fixup records differ', str(error)
+            assert str(error) == 'Compiler private context bytes differ', str(error)
         else:
-            raise AssertionError('Excluded compiler relocation mutation accepted')
-    print(f'PASS: 1 native copy interior, 22 exact bytes, no LE pointers, {len(cases)} segmented original/restored cases per owner, 4 private-context mutation rejections')
+            raise AssertionError('Standalone compiler wrapper mutation accepted')
+    try:
+        bind_leaf_details(add_prefix_fixup(obj), symbol, {}, address=entry)
+    except ValueError as error:
+        assert str(error) == 'Compiler context fixup records differ', str(error)
+    else:
+        raise AssertionError('Standalone compiler relocation mutation accepted')
+    print(f'PASS: 1 native argument copy, 22 exact bytes, no LE pointers, {len(cases)} segmented original/restored cases per owner, 4 private-context mutation rejections')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
+    parser.add_argument('initializer', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes(), args.initializer.read_bytes())

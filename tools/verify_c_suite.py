@@ -158,14 +158,7 @@ OBJECT_NAMES['copytilepiece_'] = 'tilecopy'
 OBJECT_NAMES['preparemirror_'] = 'prepmir'
 OBJECT_NAMES['load_art_files_'] = 'loadart'
 OBJECT_NAMES.update(dict.fromkeys(KEY_BINDINGS, 'keyunit'))
-ENV_COPY_ENTRIES = (
-    'env_scan_strings_',
-    'env_allocate_and_copy_',
-    'env_finish_vector_',
-    'env_free_strings_',
-    'env_restore_registers_',
-)
-OBJECT_NAMES.update(dict.fromkeys(ENV_COPY_ENTRIES, 'envcopy'))
+OBJECT_NAMES['__setenvp_'] = 'setenvp'
 OBJECT_NAMES.update(dict.fromkeys(('owallmost_', 'wallmost_'), 'wallproj'))
 OBJECT_NAMES['hline_'] = 'hline'
 OBJECT_NAMES['clearview_'] = 'viewfill'
@@ -176,8 +169,8 @@ OBJECT_NAMES['drawrooms_'] = 'rooms'
 OBJECT_NAMES['transmaskwallscan_'] = 'transwal'
 OBJECT_NAMES['completemirror_'] = 'cmpmir'
 OBJECT_NAMES['allocate_stream_'] = 'alstream'
-OBJECT_NAMES['init_fpu_callbacks_'] = 'spnfpu'
-OBJECT_NAMES['check_fpu_callbacks_'] = 'spnfpu'
+CHECK_8087 = ('__save_8087_', '__rest_8087_', '__init_8087_', '_fpreset_', '__chk8087_')
+OBJECT_NAMES.update(dict.fromkeys(CHECK_8087, 'chk8087'))
 OBJECT_NAMES['wallfront_geometry_'] = 'walfrnt'
 OBJECT_NAMES['wallfront_'] = 'walfrnt'
 OBJECT_NAMES['cansee_'] = 'vizporta'
@@ -430,8 +423,6 @@ OBJECT_NAMES['i32_to_float_'] = 'i32float'
 OBJECT_NAMES['truncate_float_'] = 'flttrunc'
 OBJECT_NAMES['truncate_float_zero_'] = 'flttrunc'
 OBJECT_NAMES['printscreeninterrupt_'] = 'editor16'
-OBJECT_NAMES['save_fpu_state_'] = 'spawnfpu'
-OBJECT_NAMES['restore_fpu_state_'] = 'spawnfpu'
 OBJECT_NAMES['or_masked_byte_'] = 'gfxbits'
 OBJECT_NAMES['xor_masked_byte_'] = 'gfxbits'
 OBJECT_NAMES['step_planar_left_'] = 'gfxplane'
@@ -731,7 +722,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_PATH_HELPERS, 'dospath'))
 OBJECT_NAMES['dos_search_status_'] = 'dossstat'
 OBJECT_NAMES['copy_dta_to_caller_'] = 'dosdta'
 OBJECT_NAMES['copy_caller_to_dta_'] = 'dosdta'
-OBJECT_NAMES['parse_command_line_'] = 'crtparse'
+OBJECT_NAMES.update(dict.fromkeys(('__Init_Argv_', '_SplitParms_'), 'initargv'))
 OBJECT_NAMES.update(dict.fromkeys(('dosret0_', 'translate_exec_result_'), 'doserrno'))
 FLOAT_INTEGER_CONVERSIONS = (
     'float_to_i32_', 'float_to_u32_', 'float_to_i16_',
@@ -3807,8 +3798,6 @@ OBJECT_NAMES.update({
     'clippoly_stitch_5bf96_': 'clipjnb',
     'clippoly_stitch_5bf9e_': 'clipjnb',
 })
-from verify_c_leaf import RUNTIME_MEMCPY_REUSED_LEAVES
-OBJECT_NAMES.update(dict.fromkeys(RUNTIME_MEMCPY_REUSED_LEAVES, 'rtmemcpy'))
 
 
 COMPILER_GROUP_PUBLIC_LAYOUTS = {
@@ -3846,7 +3835,7 @@ GROUPS = {
     'dospath': (93, DOS_PATH_HELPERS),
     'doserrno': (114, ('dosret0_', 'translate_exec_result_', 'set_dos_errno_')),
     'fltint': (60, FLOAT_INTEGER_CONVERSIONS),
-    'crtparse': (233, ('parse_command_line_',)),
+    'initargv': (422, ('__Init_Argv_', '_SplitParms_')),
     'restcur': (15, ('restore_cursor_if_enabled_',)),
     'oldpal': (37, ('find_legacy_palette_index_',)),
     'delimmap': (62, ('__setbits_',)),
@@ -4023,7 +4012,7 @@ GROUPS = {
     'wallproj': (3752, ('owallmost_', 'wallmost_')),
     'planes': (3281, ('ceilscan_', 'florscan_')),
     'grougeom': (330, ('grouscan_tile_geometry_',)),
-    'envcopy': (185, ENV_COPY_ENTRIES),
+    'setenvp': (212, ('__setenvp_',)),
     'hline': (565, ('hline_',)),
     'viewfill': (751, ('clearview_',)),
     'prepwall': (919, ('prepwall_',)),
@@ -4031,7 +4020,7 @@ GROUPS = {
     'wallcols': (6219, ('wallscan_', 'maskwallscan_')),
     'transwal': (440, ('transmaskwallscan_',)),
     'cmpmir': (1192, ('completemirror_',)),
-    'spnfpu': (59, ('init_fpu_callbacks_', 'check_fpu_callbacks_')),
+    'chk8087': (132, CHECK_8087),
     'pcminput': (8000, PCM_INPUT),
     'walfrnt': (532, ()),
     'vizporta': (482, ('cansee_',)),
@@ -4243,7 +4232,8 @@ def verify_compiler_groups(exe, directory, names=None):
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
             contiguous = name in HMI_GROUPS or name in DESCRIPTOR_UNITS or name in (
-                'hook387', 'xmsg', 'fprtf', 'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
+                'hook387', 'xmsg', 'fprtf', 'initargv', 'chk8087',
+                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
                 'demomenu', 'mouseui', 'ctlmenu', 'rtfgetc', 'rtfseek', 'stdwrap', 'rtfclose',
                 'rtrecycl', 'errno', 'rtdoopen', 'rtclose', 'rttmp', 'strmbuf', 'rtflush')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
@@ -5347,8 +5337,6 @@ OBJECT_NAMES.update({f'fill_dwords_part_{i}_': 'filldw' for i in range(18)})
 OBJECT_NAMES['fill_bytes_'] = 'fillby'
 OBJECT_NAMES.update({f'fill_bytes_part_{i}_': 'fillby' for i in range(8)})
 
-OBJECT_NAMES['initialize_arguments_'] = 'initargs'
-OBJECT_NAMES.update({f'init_arguments_part_{i}_': 'initargs' for i in range(14)})
 OBJECT_NAMES['sbrk_'] = 'adjbrk'
 OBJECT_NAMES.update({f'adjust_break_part_{i}_': 'adjbrk' for i in range(9)})
 
@@ -5487,19 +5475,6 @@ for _public, _object, _lo, _hi, _extent, _hash, _sites in EXTENDED_STORES:
 from verify_c_leaf import COORDINATE_READS
 for _raw, _, _ in COORDINATE_READS:
     OBJECT_NAMES[f'clip_coordinate_read_{_raw:x}_'] = 'coordrd'
-
-GROUPS['fpupdate'] = (22, ('probe_fpu_type_update_',))
-OBJECT_NAMES['probe_fpu_type_update_'] = 'fpupdate'
-COMPILER_GROUP_PUBLIC_LAYOUTS['fpupdate'] = (('update_fpu_probe_type_', 0),)
-GROUPS['fpinit'] = (23, ('probe_fpu_presence_store_', 'probe_fpu_type_load_', 'probe_fpu_type_test_'))
-OBJECT_NAMES['probe_fpu_presence_store_'] = 'fpinit'
-OBJECT_NAMES['probe_fpu_type_load_'] = 'fpinit'
-OBJECT_NAMES['probe_fpu_type_test_'] = 'fpinit'
-COMPILER_GROUP_PUBLIC_LAYOUTS['fpinit'] = (('store_fpu_probe_presence_', 0), ('read_fpu_probe_type_', 7),
-                                           ('fpu_probe_type_is_zero_', 14))
-GROUPS['fpdetect'] = (14, ('probe_fpu_type_select_',))
-OBJECT_NAMES['probe_fpu_type_select_'] = 'fpdetect'
-COMPILER_GROUP_PUBLIC_LAYOUTS['fpdetect'] = (('choose_fpu_probe_type_', 0),)
 
 from verify_c_leaf import _X87_EXTRA_ADDRESSES
 for _raw, _ in _X87_EXTRA_ADDRESSES:

@@ -7,27 +7,36 @@ from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
+    UC_X86_REG_GDTR, UC_X86_REG_DS, UC_X86_REG_ES, UC_X86_REG_FS, UC_X86_REG_SS,
 )
 
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
     DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
 )
-from verify_c_suite import ENV_COPY_ENTRIES
 
-ENTRY = LEAVES[ENV_COPY_ENTRIES[0]][0] - 0x25600
+ENTRY = LEAVES['__setenvp_'][0] - 0x25600
 SOURCE, STRINGS, VECTOR = 0x200000, 0x201000, 0x202000
 STACK, STOP = 0x7000, 0x7800
 SAVED = (UC_X86_REG_EDI, UC_X86_REG_ESI, UC_X86_REG_EDX, UC_X86_REG_ECX, UC_X86_REG_EBX)
 
 
-def scenario(code, strings, results):
+def scenario(code, strings, results, *, initialized=False):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, 0x400000)
     cpu.mem_write(ENTRY, code)
-    cpu.mem_write(STACK, pack('<8I', 0, 0, 11, 12, 13, 14, 15, STOP))
+    cpu.mem_write(0x1000, pack('<QQQQ', 0, 0x00cf9b000000ffff, 0x00cf93000000ffff, 0x00cf93100000ffff))
+    cpu.reg_write(UC_X86_REG_GDTR, (0, 0x1000, 31, 0))
+    for reg in (UC_X86_REG_DS, UC_X86_REG_ES, UC_X86_REG_FS, UC_X86_REG_SS):
+        cpu.reg_write(reg, 16)
+    for reg, value in zip(SAVED, range(11, 16)):
+        cpu.reg_write(reg, value)
+    cpu.mem_write(STACK, pack('<I', STOP))
     cpu.reg_write(UC_X86_REG_ESP, STACK)
-    cpu.mem_write(DATA_OFFSETS['_dos_environment_offset'], pack('<I', SOURCE))
+    # Selector 24 adds a nonzero base. A near read would miss the strings.
+    cpu.mem_write(DATA_OFFSETS['__Envptr'], pack('<IH', SOURCE - 0x100000, 24))
+    if initialized:
+        cpu.mem_write(DATA_OFFSETS['_environ'], pack('<I', VECTOR))
     payload = b''.join(value + b'\x00' for value in strings)
     cpu.mem_write(SOURCE, payload + b'\x00')
     cpu.mem_write(STRINGS, b'\xcd' * 128)
@@ -57,8 +66,14 @@ def scenario(code, strings, results):
 
     cpu.emu_start(ENTRY, STOP, count=1000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
-    assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 32
+    assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert tuple(cpu.reg_read(reg) for reg in SAVED) == (11, 12, 13, 14, 15)
+    assert cpu.reg_read(UC_X86_REG_FS) == cpu.reg_read(UC_X86_REG_ES) == 16
+    if initialized:
+        assert not allocations and not frees and not clears
+        assert cpu.mem_read(DATA_OFFSETS['_environ'], 4) == pack('<I', VECTOR)
+        assert cpu.mem_read(VECTOR, 128) == b'\xcd' * 128
+        return
     assert allocations[0] == max(1, len(payload))
     head = unpack_from('<I', cpu.mem_read(DATA_OFFSETS['_environment_vector'], 4))[0]
     flags = unpack_from('<I', cpu.mem_read(DATA_OFFSETS['_environment_flags'], 4))[0]
@@ -84,28 +99,19 @@ def scenario(code, strings, results):
 
 
 def check(executable, obj):
-    original, restored = bytearray(), bytearray()
-    sites = 0
-    pointers = read_le_fixups(executable)['pointers']
-    for symbol in ENV_COPY_ENTRIES:
-        raw, size = LEAVES[symbol]
-        entry = raw - 0x25600
-        assert entry == ENTRY + len(original)
-        expected = executable[raw:raw + size]
-        code, bindings = bind_leaf_details(
-            obj, symbol, DATA_OFFSETS, address=entry, functions=FUNCTION_ADDRESSES,
-        )
-        assert expected == code, symbol
-        verify_leaf_relocations(code, bindings, pointers, entry)
-        original.extend(expected)
-        restored.extend(code)
-        sites += len(bindings)
-    for code in (bytes(original), bytes(restored)):
+    raw, size = LEAVES['__setenvp_']
+    original = executable[raw:raw + size]
+    restored, bindings = bind_leaf_details(obj, '__setenvp_', DATA_OFFSETS, address=ENTRY,
+                                          functions=FUNCTION_ADDRESSES)
+    assert original == restored and size == 212 and len(bindings) == 7
+    verify_leaf_relocations(restored, bindings, read_le_fixups(executable)['pointers'], ENTRY)
+    for code in (original, bytes(restored)):
+        scenario(code, (b'A=1',), (), initialized=True)
         scenario(code, (b'A=1', b'PATH=C:\\DOS'), (STRINGS, VECTOR))
         scenario(code, (), (STRINGS, VECTOR))
         scenario(code, (b'A=1',), (0,))
         scenario(code, (b'A=1',), (STRINGS, 0))
-    print(f'PASS: {len(original)} exact bytes, {sites} LE relocations, 4 original/restored environment cases')
+    print(f'PASS: {len(original)} exact bytes, {len(bindings)} LE relocations, 5 original/restored environment cases')
 
 
 def main():

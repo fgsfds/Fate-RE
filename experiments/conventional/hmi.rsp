@@ -8,3 +8,4 @@ file mixserv.obj
 file pcm.lib
 file timstate.obj,hmidata.obj,dmstate.obj,mixstate.obj
 file hmihost.obj
+library rtstart.lib

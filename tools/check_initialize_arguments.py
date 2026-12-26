@@ -10,7 +10,7 @@ from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn import x86_const as r
 
 from compare_exe import TARGET_SHA256
-from verify_c_leaf import parsed_leaf_object
+from verify_c_leaf import DATA_OFFSETS, bind_leaf_details
 
 
 def main():
@@ -21,17 +21,13 @@ def main():
     image = args.executable.read_bytes()
     if hashlib.sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unexpected reference executable')
-    segments, _, externals, _, fixes = parsed_leaf_object(args.object.read_bytes())
-    code = bytearray(segments[1]['data'])
-    addresses = {'_command_line': 0x14470, '_program_name': 0x14474,
-                 '_argument_vector': 0x141a0, '_argument_count': 0x1419c,
-                 '_argc_value': 0x28924c, '_argv_pointer': 0x289250,
-                 'parse_command_line_': 0x130000, 'malloc_': 0x140000}
-    for fix in fixes:
-        value = addresses[externals[fix.target[1]]]
-        if fix.relative:
-            value -= 0x100000 + fix.offset + 4
-        struct.pack_into('<I', code, fix.offset, value & 0xffffffff)
+    obj = args.object.read_bytes()
+    # Run the rebuilt private parser in the same module as its caller.
+    # Only the test allocator needs a different target.
+    code, _ = bind_leaf_details(obj, '__Init_Argv_', DATA_OFFSETS, address=0x100000,
+                                functions={'_SplitParms_': 0x100000 + 189, 'malloc_': 0x140000})
+    split, _ = bind_leaf_details(obj, '_SplitParms_', DATA_OFFSETS, address=0x100000 + len(code))
+    assert len(code) == 189 and len(split) == 233
     original = bytearray(image[0x88a15:0x88ad2])
     decoder = Cs(CS_ARCH_X86, CS_MODE_32)
     decoder.detail = True
@@ -49,7 +45,7 @@ def main():
     for segment in (r.UC_X86_REG_DS, r.UC_X86_REG_ES, r.UC_X86_REG_SS):
         machine.reg_write(segment, 16)
 
-    machine.mem_write(0x100000, bytes(code))
+    machine.mem_write(0x100000, bytes(code + split))
     machine.mem_write(0x110000, bytes(original))
     machine.mem_write(0x130000, image[0x88ad2:0x88ad2 + 233])
     machine.mem_write(0x140000, b'\xc3')

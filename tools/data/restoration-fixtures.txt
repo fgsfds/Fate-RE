@@ -75,7 +75,7 @@ check_load_art {exe} {build}/loadart.obj | loadart
 check_pushmove {exe} {build}/pushmove.obj --setup-object {build}/pusetup.obj --frame-object {build}/puframe.obj | pushmove pusetup puframe
 check_spawn_search {exe} | spsearch
 check_spawn_environment {exe} | spenv
-check_environment_copy {exe} {build}/envcopy.obj | envcopy
+check_environment_copy {exe} {build}/setenvp.obj | setenvp
 check_spawn_process {exe} | spawnve
 check_sprite_sequence_state {exe} {build}/sprseq.obj | sprseq
 check_editor_video {exe} {build} | editor16 stereo
@@ -103,7 +103,8 @@ check_initksqrt {exe} {build}/videoun.obj --initializer {build}/sqrtinit.obj | s
 check_krecip {exe} {build}/krecip.obj | krecip
 check_cansee_handoff {exe} {build} | vizporta tilecopy
 check_copytilepiece_candidate {exe} {build}/tilecopy.obj | tilecopy
-check_crt_arguments {exe} | crtparse
+check_crt_arguments {exe} | initargv
+check_initialize_arguments {exe} {build}/initargv.obj | initargv
 check_heap_release {exe} {build}/heapfree.obj | heapfree heapul
 check_heap_resize {exe} {build}/heaprsz.obj | heaprsz heapfree heapul
 check_heap_allocate {exe} {build}/heapall.obj | heapall heapfree heapul
@@ -124,7 +125,7 @@ check_release_dos_selector {exe} {build}/rds.obj | rds
 check_configure_fpu {exe} {build}/fpu.obj | fpu
 check_mono_pixel_address {exe} {build}/vgapix.obj | vgapix
 check_float_integer_conversions {exe} | fltint u32float i32float flttrunc fltwiden
-check_spawn_fpu_callbacks {exe} | spnfpu
+check_spawn_fpu_callbacks {exe} | chk8087
 check_mouse_binding {exe} | mouseui
 check_mouse_scale {exe} {build}/mouseui.obj | mouseui
 check_mouse_button_menu {exe} {build}/mouseui.obj | mouseui
@@ -553,7 +554,7 @@ check_board_actor_word_sequence --exe {exe} --build {build} --output {build}/boa
 check_board_actor_word_immediates --exe {exe} --build {build} --output {build}/board-actor-word-immediates.json | actinit actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026 actlit actreg aidx0 aidx1 aidx2 aidx3 aidx4 actdir
 check_board_actor_tile_immediates --exe {exe} --build {build} --output {build}/board-actor-tile-immediates.json | actinit actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026 actlit actreg aidx0 aidx1 aidx2 aidx3 aidx4 actdir
 check_setbrightness {exe} {build}/setbrigh.obj | setbrigh
-check_runtime_copy_interiors {exe} {build}/rtmemcpy.obj | rtmemcpy
+check_runtime_copy_interiors {exe} {build}/rtmemcpy.obj {build}/initargv.obj | rtmemcpy initargv
 check_fwrite_items {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_header {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_postcopy {exe} {build}/rtfwrite.obj | rtfwrite

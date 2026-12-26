@@ -971,6 +971,14 @@ if ($Target -eq 'walls') {
     }
 }
 if ($Target -in 'netlink', 'syncplay', 'render') { $sources += $cacheSources }
+$runtimeStartup = $Target -in 'frontend', 'menus', 'hmi'
+if ($runtimeStartup) {
+    $sources += @{
+        'src/runtime/spawn_fpu_callbacks.c' = 'chk8087.c'
+        'src/runtime/initialize_arguments.c' = 'initargv.c'
+        'src/runtime/environment_copy.c' = 'setenvp.c'
+    }
+}
 if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
     throw 'Conflicting DOS source names'
 }
@@ -1139,6 +1147,10 @@ if ($isolated) {
             $members += 'setupdat', 'animdefs', 'ksqrt', 'getangle', 'mouse', 'vgapal', 'rtfmove', 'fronthst'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
+        if ($runtimeStartup) {
+            $members += 'chk8087', 'initargv', 'setenvp'
+            $objects = @($members | ForEach-Object { "$_.obj" })
+        }
         foreach ($object in $members) {
             $source = switch ($object) {
                 'loadslot' { 'svgame.c' }
@@ -1184,7 +1196,7 @@ if ($Target -eq 'menus') {
 }
 $dosPath = if ($legacyLink) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
 $makeTarget = if ($SosLibrary) { 'pcmpair' } else { $Target }
-if ($legacyLink -and $Target -in 'menus', 'updates') {
+if ($legacyLink -and ($runtimeStartup -or $Target -eq 'updates')) {
     # Reproduce the verified small-model library objects with 10.5
     # while exercising the older compiler on the game units.
     New-Item -ItemType Directory -Path (Join-Path $stage 'bin105') | Out-Null
@@ -1292,9 +1304,9 @@ $required = switch ($Target) {
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'syncplay' { 'syncplay.exe', 'syncplay.map', 'netlink.lib'; $objects }
-    'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib'; $objects }
-    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'hooks.lib', 'lib386/dos/emu387.lib', 'lib386/math387r.lib'; $objects }
-    'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
+    'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib', 'rtstart.lib'; $objects }
+    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'hooks.lib', 'lib386/dos/emu387.lib', 'lib386/math387r.lib', 'rtstart.lib'; $objects }
+    'frontend' { 'front.exe', 'front.map', 'front.lib', 'rtstart.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'sprdefs.obj', 'gchost.obj'; $objects }
     'movement' { 'movement.lib', 'moveunit.obj' }

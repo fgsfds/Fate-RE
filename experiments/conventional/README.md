@@ -1260,6 +1260,33 @@ fields cross pages at `_tilesizx` and `_picking_x`. The third crosses
 a page at `_numpalookups` in the palette lookup routine. WLINK selects
 71 runtime modules, including `outpw` between `strcpy` and `isatt`.
 
+## Source-built DOS startup
+
+The front end, menus and HMI trials share one WLIB archive, `rtstart.lib`.
+[WMAKE](makefile) compiles all three members with WCC386 10.5 using
+`/4r /ms /r /s /fpc /zl /zld /bt=dos /or /zp1` and one `/nm` name
+per member. Argument and environment setup also use `/ola`. WLINK searches
+the library ahead of the default runtime and extracts just the requested
+member in each trial.
+
+| WLIB order | Consumer | Demo CODE address | Bytes | LE sites | Relative calls |
+| --- | --- | --- | ---: | ---: | ---: |
+| [chk8087](../../src/runtime/spawn_fpu_callbacks.c) | menus | `0x645f7` | 132 | 12 | 2 |
+| [initargv](../../src/runtime/initialize_arguments.c) | frontend | `0x63415` | 422 | 13 | 3 |
+| [setenvp](../../src/runtime/environment_copy.c) | hmi | `0x6e6b9` | 212 | 7 | 4 |
+| **Total** | | | **766** | **32** | **9** |
+
+Each trial runs the [startup verifier](check_runtime_startup.py).
+It compares both private callback addresses and both calls to the private
+argument parser, checks every fixup and verifies the WLINK map. Use
+`--compare-crt PATH/CLIB3R.LIB` for a member comparison against 10.0a.
+For `--compare-startup PATH/CONTROL.EXE`, link the same objects in a
+separate stage with only the line `library rtstart.lib` removed from
+the response. Rebuild the control after any change to the other objects.
+The [comparison results](../../docs/HISTORICAL-LINKING.md#source-built-dos-startup)
+distinguish the two runtime versions. These 766 bytes count once across
+the three trials. The trial executables are for linking and inspection only.
+
 ## Linked presentation, sound and settings
 
 The `frontend` target builds 15 complete CODE objects for [front.lib](front.lst).
@@ -1276,7 +1303,8 @@ Use matching-decomp 2.5.223 or newer. Repeat both stages for the older
 compiler, linker and CRT with `-Watcom100a work/historical-kit`. Include
 the kit's `LIB386/DOS/GRAPH.LIB` alongside `CLIB3R.LIB`. The
 [staging script](build.ps1) checks the graphics library hash for each kit.
-Only the verifier reads the demo and 22 exact-build control objects.
+Only the verifier reads the demo, the 22 front-end objects and the three
+[startup objects](#source-built-dos-startup) from the exact build.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
@@ -1292,7 +1320,8 @@ images. These comprise 116 calls, 44 CODE pointers, 120 table references
 and 80 string references. The timer, audio and game error names resolve to
 one function. Four animation names share storage with their respective
 providers. The 315 external names have 309 distinct providers in both
-layouts. Each map selects the same 76 CLIB3R and 59 GRAPH members.
+layouts. Each map selects 75 CLIB3R members, 59 GRAPH members and
+`initargv` from the startup archive.
 
 WLINK places the 1,440 bytes of setup and CD strings together at DATA
 offset 4 (demo `0x61c`). The 148 bytes of video defaults and tables precede
@@ -1302,10 +1331,10 @@ between those two ranges. WLINK generates all 13 table pointers.
 
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 2,211 | 2,210 | `6e634a2caaf8e57880e2e762816e1c44f2ebaa80456d77dca4fe56451dfd80fb` |
-| 10.0a and 10.0 | 2,188 | 2,187 | `f00a0eee5e286526fab9616664f0b22c544f1939d5b87150d1befa7499705cf9` |
+| 10.5 | 2,212 | 2,210 | `d58c40ba34ea3135f0c1b8bf36f22ed6530f585ade8e8e087a23019e3c7e1995` |
+| 10.0a and 10.0 | 2,189 | 2,187 | `6aa8eb0386f0e422847f5be7cb36fdc1636d5da8c8fa194fa8a33a298361aa83` |
 
-One field crosses a page boundary in each 17-page image. Each pair of
+Two fields cross page boundaries in each 17-page image. Each pair of
 clean builds reproduced the objects and executable. The WLIB members
 differ only in their timestamps. The historical image also reproduces the
 demo's 10,832-byte DOS prefix. Interpolation, input, palette, the weapon
@@ -1321,8 +1350,9 @@ objects with `/4r /s /or /bt=dos`. WLIB takes the eight members in
 text selection and configuration. It then links the [tile preload and
 startup](../../src/fate/initialize_game_subsystems.c), [shutdown, level
 selection and main loop](../../src/fate/frame_prefix.c) and the audio
-settings shared with the front end. Each map selects 73 CLIB3R members
-and five [source-built x87 members](#source-built-x87-emulator). The [harness](menuhost.c)
+settings shared with the front end. Each map selects 72 CLIB3R members,
+five [source-built x87 members](#source-built-x87-emulator)
+and [the x87 probe](#source-built-dos-startup). The [harness](menuhost.c)
 supplies storage and external callbacks. **Never run this image.**
 
 Use matching-decomp 2.5.231 or newer and a Python environment with
@@ -1384,12 +1414,12 @@ the linked ranges, including 44 relative targets.
 
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 1,819 | 1,817 | `45d12a77c1cd271f67ed67eaaf82f926e5b37c39b1085fd8b8909801e4a8b5a3` |
+| 10.5 | 1,818 | 1,817 | `862a5ecfc06da996596b82b7993088fc1d399b9fa925b52b66f568e99212578d` |
 | 10.0a and 10.0 | 1,817 | 1,816 | `ed8962717dd0666c33ccdd368e489b2c77fabff73a800dc9c88fdbd749084e13` |
 
-Two fields cross pages in the 10.5 link and one crosses in the older
-link. Each pair of clean stages gave identical objects and executable
-bytes. Only the eight menu timestamps and one hook timestamp can differ. The older link
+One field crosses a page boundary in each link. Each pair of clean
+stages gave identical objects and executable bytes. Only WLIB timestamps
+and their checksums can differ in the menu, hook and startup libraries. The older link
 matches the first 10,832 demo bytes.
 
 ### Source-built x87 emulator
@@ -1491,10 +1521,11 @@ the absence of overlapping LE sites and the independent map entry.
 | 10.5 | 1,314 | 1,312 | `d070a194cbad5af3439b3911b2918a565c974f37a6c678fdbf9c48b5fa3faf01` |
 | 10.0 and 10.0a | 1,313 | 1,311 | `597d9d6a71322f06ba2e75449fc7a29000235f7c6947295713807401c30756e8` |
 
-Each link selects 55 CRT members and has two relocations across page
-boundaries. Both repeat builds reproduced all 22 objects and the executable.
-Only the 11 HMI and two PCM archive timestamps changed. The older stub
-matches the first 10,832 demo bytes. The chart excludes the IRQ helper,
+Each link selects 54 CRT members and [environment setup](#source-built-dos-startup).
+Two relocations cross page boundaries. Repeat builds reproduced all 22
+HMI and PCM objects and the executable. Only WLIB timestamps and their
+checksums changed in the HMI, PCM and startup archives. The older stub
+matches the first 10,832 demo bytes. The HMI row excludes the IRQ helper,
 range markers, host and runtime. The IRQ helper combines nonconsecutive
 demo routines.
 

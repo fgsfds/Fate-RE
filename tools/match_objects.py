@@ -72,10 +72,14 @@ def _expand_lidata(payload, width, limit):
 
 
 def read_code_object(blob):
-    # These two callbacks are address-taken statics. Only their owning
-    # objects can use them as function boundaries. Public scans elsewhere
-    # must continue to exclude LPUBDEF.
-    return read_object(blob, code_locals={b'fprtf': 'file_putc_', b'noefgfmt': '_no_support_loaded_'})
+    # Keep module-local code boundaries private. Ordinary public scans
+    # must continue to exclude LPUBDEF, including address-taken callbacks.
+    return read_object(blob, code_locals={
+        b'fprtf': ('file_putc_',),
+        b'noefgfmt': ('_no_support_loaded_',),
+        b'initargv': ('_SplitParms_',),
+        b'chk8087': ('__save_8087_', '__rest_8087_'),
+    })
 
 
 def read_object(blob, *, scalar_size=None, code_locals=None):
@@ -91,7 +95,7 @@ def read_object(blob, *, scalar_size=None, code_locals=None):
     names = ['']
     segments = [None]
     publics = []
-    private_name = None
+    private_names = ()
     offset = 0
     while offset < len(blob):
         kind = blob[offset]
@@ -113,7 +117,7 @@ def read_object(blob, *, scalar_size=None, code_locals=None):
         if code_locals and kind == 0x80:
             if not data or data[0] != len(data) - 1:
                 raise ValueError('Invalid THEADR name')
-            private_name = code_locals.get(data[1:])
+            private_names = code_locals.get(data[1:], ())
         if kind == 0x96:
             cursor = 0
             while cursor < len(data):
@@ -153,7 +157,7 @@ def read_object(blob, *, scalar_size=None, code_locals=None):
             if start+len(payload) > len(segments[seg]['data']):
                 raise ValueError('LEDATA exceeds segment')
             segments[seg]['data'][start:start+len(payload)] = payload
-        elif kind in (0x90, 0x91) or (private_name and kind in (0xb6, 0xb7)):
+        elif kind in (0x90, 0x91) or (private_names and kind in (0xb6, 0xb7)):
             group, cursor = index(data, 0)
             seg, cursor = index(data, cursor)
             if seg == 0:
@@ -167,7 +171,7 @@ def read_object(blob, *, scalar_size=None, code_locals=None):
                 cursor += width
                 type_index, cursor = index(data, cursor)
                 if kind in (0xb6, 0xb7):
-                    if name != private_name:
+                    if name not in private_names:
                         continue
                     if (not 0 < seg < len(segments) or segments[seg]['cls'] != 'CODE'
                             or address >= len(segments[seg]['data'])):

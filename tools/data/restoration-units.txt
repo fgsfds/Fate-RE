@@ -125,7 +125,6 @@ runtime/software_float_truncate flttrunc
 runtime/software_float_widen fltwiden /4r /s /or /bt=dos
 runtime/dos_errno doserrno
 runtime/float_integer_conversions fltint /4r /s /bt=dos
-runtime/parse_command_line crtparse /3r /s /bt=dos
 runtime/restore_graphics_cursor restcur
 runtime/find_legacy_palette_index oldpal
 runtime/delimiter_map delimmap /4r /ms /r /s /or /fpc /zl /zld /nm=bits /bt=dos
@@ -168,7 +167,7 @@ runtime/spawn_path pathutil /3r /s /bt=dos
 runtime/spawn_search spsearch /3r /s /bt=dos
 runtime/spawn_environment spenv /3r /s /bt=dos
 runtime/spawn_process spawnve /3r /s /bt=dos
-runtime/spawn_fpu_callbacks spnfpu
+runtime/spawn_fpu_callbacks chk8087 /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=chk8087
 runtime/compare_ascii_case rtstric /4r /ms /r /s /or /fpc /zl /zld /nm=stricmp /bt=dos
 runtime/compare_ascii_case_n rtnicmp /4r /ms /r /s /or /fpc /zl /zld /nm=strnicmp /bt=dos
 runtime/move_memory rtmemmv /4r /ms /r /s /or /fpc /zl /zld /nm=memmove /bt=dos
@@ -324,7 +323,7 @@ engine/setviewtotile viewtile
 engine/setbrightness setbrigh
 fate/projectile_hit prjhit /3r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/actor_movement actmove
-runtime/environment_copy envcopy
+runtime/environment_copy setenvp /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /ola /nm=setenvp
 fate/sprite_route_dispatch routedsp
 fate/route_sectors routesec
 fate/update_sector_panning sectpan
@@ -419,7 +418,6 @@ fate/resolve_teleport_destination telepdst
 runtime/audio_driver_commands audcmds
 runtime/graphics_planar_scan planar2
 runtime/graphics_planar_setup planset
-runtime/spawn_fpu spawnfpu
 runtime/graphics_planar_device gfxplane
 runtime/graphics_bitmap_bits gfxbits
 runtime/graphics_bitmap_masks bmpmasks
@@ -1051,7 +1049,7 @@ runtime/graphics_pattern_whole patwhole /4r /s /or /bt=dos
 runtime/graphics_crtc_bank crtcsel /4r /s /or /bt=dos
 runtime/fill_dwords filldw /4r /s /or /bt=dos
 runtime/fill_bytes fillby /4r /s /or /bt=dos
-runtime/initialize_arguments initargs /4r /s /or /bt=dos
+runtime/initialize_arguments initargv /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /ola /nm=initargv
 runtime/x87_status_top_merge x87top /4r /s /or /bt=dos
 runtime/dpmi_region_words dpmiword /4r /s /or /bt=dos
 runtime/adjust_break adjbrk /4r /s /or /bt=dos
@@ -1096,9 +1094,6 @@ runtime/fp_immediate_ops immops /4r /s /or /bt=dos
 runtime/extended_more_fields morefld /4r /s /or /bt=dos
 runtime/extended_field_stores fldstore /4r /s /or /bt=dos
 runtime/graphics_coordinate_reads coordrd /4r /s /or /bt=dos
-runtime/fpu_probe_update fpupdate /4r /s /or /os /bt=dos
-runtime/fpu_probe_initial fpinit /4r /s /or /os /bt=dos
-runtime/fpu_probe_detect fpdetect /4r /s /or /os /bt=dos
 runtime/compare_extended_model cmpext /4r /s /os /bt=dos
 runtime/extended_compare_fields cmpfld /4r /s /or /bt=dos
 runtime/extend_double_model extdbl

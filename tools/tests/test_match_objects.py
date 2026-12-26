@@ -19,7 +19,9 @@ class ObjectMatching(unittest.TestCase):
     def test_module_private_entries_do_not_become_exports(self):
         from match_objects import read_code_object
         body, code = self.fixture()
-        for module, name in ((b'fprtf', b'file_putc_'), (b'noefgfmt', b'_no_support_loaded_')):
+        for module, name in ((b'fprtf', b'file_putc_'), (b'noefgfmt', b'_no_support_loaded_'),
+                             (b'initargv', b'_SplitParms_'), (b'chk8087', b'__save_8087_'),
+                             (b'chk8087', b'__rest_8087_')):
             header = record(0x80, bytes([len(module)]) + module)
             entry = b'\0\1' + bytes([len(name)]) + name
             for tag, width in ((0xb6, 2), (0xb7, 4)):

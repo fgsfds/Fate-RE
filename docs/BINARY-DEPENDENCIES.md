@@ -965,7 +965,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,423 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,299 bytes in the
 optional library comparison. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -983,15 +983,17 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `io386` | 49 |
 | `sbrk386` | 113 |
 | `__stos` | 94 |
-| `initargv` | 81 |
-| `chk8087` | 16 |
 | `memalloc` | 51 |
 | `fdfs386` | 29 |
 | `stk386` | 39 |
 | `grownear` | 29 |
-| `setenvp` | 27 |
 | `strcat` | 8 |
-| Total | 2,423 |
+| Total | 2,299 |
+
+The [startup library](../experiments/conventional/README.md#source-built-dos-startup)
+supplies all 766 bytes of `initargv`, `chk8087` and `setenvp` from source.
+This retires 81, 16 and 27 bytes respectively from the optional 10.0a
+selection. Both exact profiles already used zero precompiled CODE.
 
 [The x87 hooks](../src/runtime/hook387.c) now supply all 291 bytes of
 `hook387`, including the 278 bytes formerly selected from CLIB3R.

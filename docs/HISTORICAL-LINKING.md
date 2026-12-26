@@ -864,6 +864,28 @@ order for this trial. The 10.0a kit needs its own `LIB386/DOS/GRAPH.LIB`.
 The remaining host storage has no claim to the final DATA or BSS layout.
 Replace individual host definitions as their producers become linkable.
 
+## Source-built DOS startup
+
+The [startup trial](../experiments/conventional/README.md#source-built-dos-startup)
+rebuilds DOS CLIB3R members 189, 197 and 354 from C. The 10.0a control
+matches the three complete CODE segments and their 41 OMF fields. WLINK
+generates 32 absolute sites. The nine relative calls include two internal
+calls to the private parser at offset 189. Both x87 callbacks are local
+definitions at offsets 0 and 5. Neither needs a public alias.
+
+| Program | Selected member | 10.0a CODE bytes | 10.5 CODE bytes | WLINK 10.0 vs vendor control | WLINK 10.5 vs vendor control |
+| --- | --- | ---: | ---: | --- | --- |
+| Front end | `initargv` | 422 | 436 | Identical | 789 sites removed, 789 added, 376 targets changed |
+| HMI | `setenvp` | 212 | 212 | Identical | Identical |
+| Menus | `chk8087` | 132 | 138 | Identical | 268 sites removed, 268 added, 266 targets changed |
+
+Each comparison changes only the startup archive search. The front-end
+control uses the current configuration module, which calls `itoa_`.
+The earlier `ltoa_` import reversed the selection order of two CRT
+members and changed the following offsets. Regenerating that control
+isolated the effect of the shorter parser. HMI kept the same environment
+code under both linkers. All six images repeated byte for byte.
+
 ## x87 library and fixup order
 
 The [menu trial](../experiments/conventional/README.md#source-built-x87-emulator)
@@ -919,7 +941,10 @@ DATA frames. All 40 OMF fields match the historical definitions.
   `810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50`.
   The new 291-byte hooks replace a 301-byte CRT member. Later addresses
   move, with 86 sites removed, 86 added and 10 changed bindings.
-  The two linkers therefore require different control checks.
+  The [startup change](#source-built-dos-startup) then replaces the
+  138-byte probe with 132 bytes. Compared to the original 10.5 image,
+  the combined change affects pages 5, 6, 7, 8, 9 and 11 with 268 sites
+  removed, 268 added and 266 changed bindings.
 
 The [menu verifier](../experiments/conventional/check_menus.py) checks
 both source-built outcomes. Neither experiment edits linker output.

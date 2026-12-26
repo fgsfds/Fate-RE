@@ -12,14 +12,11 @@ class HistoricalRuntime(TestCase):
     def test_inventory_ownership_and_totals(self):
         rows = crt.inventory()
         # Register transfers and strcat segment bytes are supplied by C.
-        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 2423)
-        self.assertEqual(len(rows), 14)
-        self.assertNotIn('hook387', {r['name'] for r in rows})
-        self.assertNotIn('fmemmove', {r['name'] for r in rows})
-        self.assertNotIn('nmalloc', {r['name'] for r in rows})
-        self.assertNotIn('read', {r['name'] for r in rows})
-        self.assertNotIn('write', {r['name'] for r in rows})
-        self.assertNotIn('open', {r['name'] for r in rows})
+        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 2299)
+        self.assertEqual(len(rows), 11)
+        restored = {'hook387', 'fmemmove', 'nmalloc', 'read', 'write', 'open',
+                    'chk8087', 'initargv', 'setenvp'}
+        self.assertFalse(restored.intersection(r['name'] for r in rows))
         assembly = read_inventory('matching-assembly')
         intervals = []
         for row in rows:

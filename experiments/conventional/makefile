@@ -349,6 +349,17 @@ xmsg.obj : xmsg.c
 rtsrc.lib : d_getvec.obj d_setvec.obj fprtf.obj noefgfmt.obj xmsg.obj
     $(AR) $@ /n /b -+xmsg.obj -+noefgfmt.obj -+fprtf.obj -+d_setvec.obj -+d_getvec.obj
 
+# Each consumer resolves its own startup entry through WLINK library search.
+chk8087.obj : chk8087.c
+    $(CC105) chk8087.c $(RTFLAGS) /nm=chk8087 /fo=$@
+initargv.obj : initargv.c
+    $(CC105) initargv.c $(RTFLAGS) /ola /nm=initargv /fo=$@
+setenvp.obj : setenvp.c
+    $(CC105) setenvp.c $(RTFLAGS) /ola /nm=setenvp /fo=$@
+
+rtstart.lib : chk8087.obj initargv.obj setenvp.obj
+    $(AR) $@ /n /b -+setenvp.obj -+initargv.obj -+chk8087.obj
+
 updates.exe : updates.lib rtsrc.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
               inpsnap.obj boardent.obj playrec.obj boardvp.obj spawnpos.obj telepdst.obj telepspr.obj &
               ripinit.obj ripflow.obj animstep.obj anim.obj gamekeys.obj loadslot.obj saveslot.obj &
@@ -421,7 +432,7 @@ front.lib : interp.obj intdraw.obj sttext.obj viewbdf.obj presgrp.obj &
     $(AR) front.lib /n /b @front.lst
 
 front.exe : setupdat.obj front.lib animdefs.obj ksqrt.obj getangle.obj mouse.obj &
-           vgapal.obj rtfmove.obj fronthst.obj front.rsp
+           vgapal.obj rtfmove.obj fronthst.obj rtstart.lib front.rsp
     $(LD) @front.rsp
 
 # Preserve the cross-function epilogues and switch table alignment.
@@ -498,7 +509,7 @@ menus.lib : menuunit.obj keyunit.obj demomenu.obj helpmenu.obj mouseui.obj diffm
 menus.exe : itemsel.obj gamecfg.obj animdefs.obj arcdefs.obj menudefs.obj &
             capmain.obj menus.lib cfgmenu.obj dlgstate.obj gameinit.obj shutstat.obj &
             frameprf.obj lvldefs.obj audset.obj menuhost.obj &
-            lib386\dos\emu387.lib lib386\math387r.lib hooks.lib menus.rsp
+            lib386\dos\emu387.lib lib386\math387r.lib hooks.lib rtstart.lib menus.rsp
     $(LD) @menus.rsp
 
 # The 11 complete HMI C modules retain the unoptimized 386 calling convention.
@@ -557,7 +568,7 @@ hmi.lib : timercb.obj hmictrl.obj drvinit.obj audstart.obj audctrl.obj &
     $(AR) hmi.lib /n /b @hmi.lst
 
 hmi.exe : hmi.lib timerirq.obj hmimark.obj tvnoop.obj mixserv.obj pcm.lib &
-          timstate.obj hmidata.obj dmstate.obj mixstate.obj hmihost.obj hmi.rsp
+          timstate.obj hmidata.obj dmstate.obj mixstate.obj hmihost.obj rtstart.lib hmi.rsp
     $(LD) @hmi.rsp
 
 # Runtime callbacks, cache, networking and the two DPMI entry points.

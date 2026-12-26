@@ -41,7 +41,7 @@ def check_parse(memory, command, words, split):
     cpu = setup(memory)
     cpu.mem_write(INPUT, command + b'\0\xa5')
     cpu.mem_write(VECTOR, b'\xa5' * 64)
-    assert invoke(cpu, 'parse_command_line_', INPUT, VECTOR if split else 0, END) == len(words)
+    assert invoke(cpu, '_SplitParms_', INPUT, VECTOR if split else 0, END) == len(words)
     assert unpack('<I', cpu.mem_read(END, 4))[0] == INPUT + len(command)
     assert cpu.mem_read(INPUT + len(command) + 1, 1) == b'\xa5'
     if split:

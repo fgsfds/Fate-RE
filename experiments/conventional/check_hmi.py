@@ -6,6 +6,7 @@ from pathlib import Path, PureWindowsPath
 import re
 
 import check_pcm
+import check_runtime_startup
 from check_library import CLIB105, LEGACY, batch_scopes, compare_archive
 from check_storage import data_scopes, signature
 from verify import DEMO, report, require
@@ -36,7 +37,7 @@ CRT = ('strcpy', 'set386', 'fmemcpy', 'memcpy', 'strcat', 'open', 'read', 'lseek
        'nmalloc', 'nfree', 'getenv', 'cstrt386', '__stos', 'isatt', 'seterrno', 'dosret',
        'umaskval', 'iomode', 'iob', '_clse', 'memalloc', 'grownear', 'nmemneed', 'heapmod',
        'environ', 'strnicmp', 'cmain386', 'inirt386', 'seg386', 'crwd386', 'errno', 'stinit',
-       'minreal', 'heapen', 'sbrk386', 'amblksiz', 'setenvp', 'stack386', 'cinit', '___argc',
+       'minreal', 'heapen', 'sbrk386', 'amblksiz', 'stack386', 'cinit', '___argc',
        'exit', 'initfile', 'ioexit', 'xmsg', 'allocfp', 'fclose', 'enterdb', 'gtpid', 'flush',
        'ftell', 'remove', 'qwrit', 'tell', 'unlnk')
 IMAGES = {
@@ -202,7 +203,7 @@ def placements(stage, rekit, image, scopes, strings, demo=False):
     return dict(internal=count, addresses={k: v['address'] for k, v in positions.items()})
 
 
-def verify(stage, rekit, reference, controls=None):
+def verify(stage, rekit, reference, controls=None, *, crt=None, startup_control=None):
     demo = reference.read_bytes()
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
@@ -219,11 +220,13 @@ def verify(stage, rekit, reference, controls=None):
     scopes, strings = check_objects(stage, rekit, controls)
     linked = placements(stage, rekit, image, scopes, strings)
     original = placements(stage, rekit, reference, scopes, strings, demo=True)
+    startup = check_runtime_startup.verify(stage, rekit, reference, controls, 'hmi', key, digest,
+                                           crt=crt, control=startup_control)
     return dict(sha256=digest, records=records, code=sum(s[0] for s in CODE.values()),
                 publics=sum(s[1] for s in CODE.values()), absolute=sum(s[2] for s in CODE.values()),
                 relative=sum(s[3] for s in CODE.values()), initialized=sum(s[0] for s in DATA.values()),
                 constants=sum(s[0] for s in LITERALS.values()),
-                data_sites=sum(scopes[name]['relocations'] for name in DATA), runtime_members=len(CRT),
+                data_sites=sum(scopes[name]['relocations'] for name in DATA), runtime_members=len(CRT), startup=startup,
                 linked=linked, demo=original)
 
 
@@ -234,8 +237,11 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, required=True)
     parser.add_argument('--controls', type=Path, help='Exact build directory with the loose HMI objects')
     parser.add_argument('--repeat', type=Path, help='A second clean stage made with the same tools')
+    parser.add_argument('--compare-crt', type=Path, help='Historical 10.0a CLIB3R control for rtstart.lib')
+    parser.add_argument('--compare-startup', type=Path, help='Control EXE linked without rtstart.lib')
     args = parser.parse_args()
-    results = verify(args.stage, args.rekit, args.reference, args.controls)
+    results = verify(args.stage, args.rekit, args.reference, args.controls,
+                     crt=args.compare_crt, startup_control=args.compare_startup)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
         for unit in (*CODE, *DATA, 'hmihost', 'hmimark', 'tvnoop', 'timerirq'):
@@ -244,4 +250,5 @@ if __name__ == '__main__':
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed HMI build')
         results['repeat'] = {lib: compare_archive(args.rekit, args.stage, args.repeat, lib)
                              for lib in ('hmi.lib', 'pcm.lib')}
+        results['startup_repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'rtstart.lib')
     print(json.dumps(results, indent=2))

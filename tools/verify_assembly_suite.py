@@ -248,8 +248,6 @@ AUDIO_SERVICE_POINTERS = {
 
 
 ROUTINES = [
-    ('initialize_environment', 'runtime/environment_init.asm', 'environment_init.bin', 0x6e6b9, 27,
-     {0xa: 0x973d8, 0x17: 0x944a1}),
     ('square_root_extended', 'runtime/fpu_sqrt.asm', 'fpu_sqrt.bin', 0x6aae4, 204, {}),
     ('evaluate_polynomial_in_place', 'runtime/fpu_sqrt.asm', 'fpu_sqrt.bin', 0x6abb0, 32, {}),
     ('exp2_minus_one', 'runtime/fpu_exponential.asm', 'fpu_exponential.bin', 0x6a910, 468, {0x177: 0x6a8e8}),
@@ -376,8 +374,6 @@ ROUTINES = [
     ('extender_exception_entry', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67dbc, 33, {}),
     ('alternate_exception_entry', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67de0, 74, {}),
     ('emulator_exception_entry', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67e2c, 35, {}),
-    ('probe_fpu', 'runtime/fpu_probe.asm', 'fpu_probe.bin', 0x6463b, 64,
-     {3: 0x941a8, 0xd: 0x941a9, 0x2b: 0x94498, 0x34: 0x941a8, 0x3a: 0x941a9}),
     ('runtime_init', 'runtime/fpu_startup.asm', 'fpu_startup.bin', 0x6439c, 48, {0x1f: 0x97490}),
     ('install_fpu_handler', 'runtime/fpu_startup.asm', 'fpu_startup.bin', 0x643cc, 203,
      {0x2: 0x941a8, 0x9: 0x944f4, 0x12: 0x944f2, 0x19: 0x944f2, 0x31: 0x9449c,
@@ -595,7 +591,6 @@ ROUTINES = [
       0x32: 0x973f6, 0x37: 0x973f8, 0x3c: 0x973fc, 0x44: 0x973e6, 0x4b: 0x973ea,
       0x57: 0x97404, 0x5d: 0x97400, 0x64: 0x97406, 0x6a: 0x973e0, 0x85: 0x94494,
       0x97: 0x97404, 0x9d: 0x97400, 0xa4: 0x97406, 0xab: 0x94494}),
-    ('initialize_arguments', 'runtime/crt_arguments.asm', 'crt_arguments.bin', 0x63415, 189, {0xc: 0x94470, 0x1f: 0x94470, 0x41: 0x94470, 0x4a: 0x941a0, 0x66: 0x941a0, 0x6b: 0x94474, 0x85: 0x941a0, 0x8d: 0x9419c, 0x9a: 0x941a0, 0x9f: 0x9419c, 0xa4: 0x941a0, 0xaa: 0x30924c, 0xaf: 0x309250}),
     ('fill_byte_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62de0, 49, {}),
     ('fill_dword_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e17, 108, {}),
     ('__MemAllocator', 'runtime/memallocator.asm', 'memallocator.bin', 0x64f9e, 168, {}),
@@ -1156,7 +1151,6 @@ GROUP_SLICES = {
 
 
 
-    'initialize_arguments': (1, 423),
 
 
 
@@ -1265,7 +1259,6 @@ DATA_POINTER_SITES = {
     'blit_bitmap_bits': (68, 89, 111, 140),
     'clip_graphics_line': (92, 120, 138, 166, 215, 245, 264, 294),
     'draw_graphics_span': (20, 27, 46, 56, 80, 100, 142, 149, 163, 169),
-    'initialize_environment': (0xa, 0x17),
     'service_audio_driver': tuple(site for site, target in AUDIO_SERVICE_POINTERS.items() if target >= 0x80000),
     'start_real_mode_audio_service': (13, 58, 67),
     'stop_real_mode_audio_service': (13, 58),
@@ -1277,7 +1270,6 @@ DATA_POINTER_SITES = {
     'sbrk_suffix': (71, 76),
     'signal_x87_exception': (0x29,),
     'emulate_x87_instruction': (0x68, 0xf3),
-    'probe_fpu': (3, 0xd, 0x2b, 0x34, 0x3a),
     'runtime_init': (0x1f,),
     'install_fpu_handler': (2, 9, 0x12, 0x19, 0x31, 0x40, 0x54, 0x78, 0x95, 0xa0, 0xaa),
     'install_extender_vector': (0xa, 0x11, 0x17),
@@ -1290,7 +1282,6 @@ DATA_POINTER_SITES = {
     'report_stack_overflow': (1,),
     'dos_exec': (0x13, 0x1a, 0x21, 0x26, 0x2c, 0x32, 0x37, 0x3c, 0x44, 0x4b,
                  0x57, 0x5d, 0x64, 0x6a, 0x85, 0x97, 0x9d, 0xa4, 0xab),
-    'initialize_arguments': (12, 31, 65, 74, 102, 107, 133, 141, 154, 159, 164, 170, 175),
 
 
 
@@ -1472,31 +1463,6 @@ for _a, _b in ((0, 0x2d), (0x8a, 0x90), (0xb6, 0xbb), (0xda, 0xdc), (0x143, 0x14
     ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
     GROUP_SLICES[_symbol] = (_offset + _a, _group)
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
-
-# Keep the argument parser frame around its native memcpy interior.
-from verify_c_leaf import LEAVES as _copy_leaves
-_owner, _copy = 'initialize_arguments', 'arguments_buffer_copy_'
-_original = next(row for row in ROUTINES if row[0] == _owner)
-ROUTINES.remove(_original)
-_name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
-_data = DATA_POINTER_SITES.pop(_name, ())
-_raw, _length = _copy_leaves[_copy]
-_begin = _raw - 0x25600 - _base
-_end = _begin + _length
-if not 0 < _begin < _end < _size:
-    raise ValueError('Runtime copy partition outside owner')
-if any(site < bound < site + 4 for site in _fields for bound in (_begin, _end)):
-    raise ValueError('Runtime copy partition splits a pointer')
-if any(_begin <= site < _end for site in _fields):
-    raise ValueError('Native runtime copy unexpectedly owns a pointer')
-for _a, _b in ((0, _begin), (_end, _size)):
-    _symbol = _name.rstrip('_') + '_retained_' + format(_a, 'x')
-    _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
-    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
-    GROUP_SLICES[_symbol] = (_offset + _a, _group)
-    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
-
 
 _original=next(row for row in ROUTINES if row[0]=='spritevline_')
 ROUTINES.remove(_original)
@@ -2171,14 +2137,6 @@ _split_assembly_c_slices('fill_dword_pattern',
 _split_assembly_c_slices('fill_byte_pattern',
     ((6, 8), (10, 12), (12, 13), (20, 23), (23, 28), (34, 36), (45, 48), (48, 49)), 'bytes')
 
-_split_assembly_c_slices('initialize_arguments_retained_0',
-    ((0, 6), (11, 23), (29, 35), (37, 43), (47, 57), (59, 61), (69, 71), (73, 78)),
-    'initargs', {0xc: 0x94470, 0x1f: 0x94470, 0x4a: 0x941a0})
-_split_assembly_c_slices('initialize_arguments_retained_64',
-    ((6, 11), (26, 31), (53, 63), (63, 68), (74, 79), (82, 89)),
-    'initargs', {0x7: 0x94474, 0x36: 0x941a0, 0x3b: 0x9419c,
-                 0x40: 0x941a0, 0x4b: 0x309250})
-
 for _at, _end, _targets in (
         (0x7, 0x2a, {0x9: 0x9449a, 0x12: 0x9449b, 0x1b: 0x9449a}),
         (0x2c, 0x32, {}), (0x3e, 0x45, {}), (0x62, 0x64, {}),
@@ -2451,17 +2409,6 @@ for _raw, _, _ in COORDINATE_READS:
         ROUTINES[_index] = (_name, *ROUTINES[_index][1:])
         GROUP_SLICES[_name] = GROUP_SLICES.pop(_retained)
         DATA_POINTER_SITES[_name] = DATA_POINTER_SITES.pop(_retained)
-
-_split_assembly_c_slices('probe_fpu', ((0x29, 0x3e),), 'type_update',
-                         {0x2b: 0x94498, 0x34: 0x941a8, 0x3a: 0x941a9})
-_split_assembly_c_slices('probe_fpu_type_update_retained_0', ((0xb, 0x11),),
-                         'presence_store', {0xd: 0x941a9})
-_split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retained_0',
-                         ((1, 7),), 'type_load', {3: 0x941a8})
-_split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retained_0_type_load_retained_suffix',
-                         ((0, 2),), 'type_test')
-_split_assembly_c_slices('probe_fpu_type_update_retained_0_presence_store_retained_suffix',
-                         ((0xb, 0x18),), 'type_select')
 
 from verify_c_leaf import _X87_EXTRA_ADDRESSES
 for _raw, _ in _X87_EXTRA_ADDRESSES:
