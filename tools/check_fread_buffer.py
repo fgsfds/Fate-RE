@@ -1,9 +1,10 @@
-"""Verify composed fread with modeled allocation, descriptor reads and refill."""
+"""Verify the complete fread implementation with modeled allocation, descriptor reads and refill."""
 import argparse
 from itertools import product
 from pathlib import Path
 from struct import pack, unpack
-from unittest.mock import patch
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP
+from capstone.x86 import X86_OP_IMM
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
@@ -11,55 +12,60 @@ from unicorn.x86_const import (
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS, UC_X86_REG_DS, UC_X86_REG_ES,
     UC_X86_REG_SS, UC_X86_REG_GDTR,
 )
-from check_fread_header import bind_entry
-from check_runtime_copy_interiors import mutate_code, mutate_external, add_prefix_fixup
-from le_fixups import read_le_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, FREAD_BUFFER_PARTS, FREAD_TEXT_PARTS, FREAD_EOF_PARTS,
-                           LEAF_SECTION_BRANCHES, LEAF_CODE_SLICES, bind_leaf_details, verify_leaf_relocations)
+from verify_c_leaf import parsed_leaf_object
+from check_fread_header import BASE, RAW, SIZE, bind_fread
+from check_runtime_copy_interiors import (
+    COUNTS, add_prefix_fixup, exercise as exercise_copy, mutate_code, mutate_external,
+)
 
-BASE, RAW, SIZE = 0x60638, 0x85c38, 458
 STACK, STREAM, DEST, BUFFER, STOP = 0x3ff000, 0x380000, 0x320010, 0x330010, 0x2000
 ERRNO, ALLOCATE, READ, FILL = 0x6468e, 0x64932, 0x649a9, 0x64a80
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 POISON = (0xaabb1122, 0xaabb2233, 0xaabb3344)
 
 
-def compose(image, obj, entry_obj, copy_obj, text_obj, eof_obj):
-    result = bytearray(image[RAW:RAW + SIZE])
-    result[:56] = bind_entry(image, entry_obj)
-    pointers = read_le_fixups(image)['pointers']
-    copy, refs = bind_leaf_details(copy_obj, 'fread_buffer_copy_', {}, address=BASE+0x79)
-    verify_leaf_relocations(copy, refs, pointers, BASE+0x79)
-    assert copy == result[0x79:0x8f]
-    result[0x79:0x8f] = copy
-    covered = set()
-    for symbol, (a, b, at) in FREAD_BUFFER_PARTS.items():
-        part, refs = bind_leaf_details(obj, symbol, DATA_OFFSETS, address=BASE+at,
-                                      functions=FUNCTION_ADDRESSES)
-        assert len(part) == b-a and not refs
-        verify_leaf_relocations(part, refs, pointers, BASE+at)
-        positions = set(range(at, at+len(part)))
-        assert not covered & positions
-        covered.update(positions)
-        result[at:at+len(part)] = part
-    expected = set(range(0x38,0x57)) | set(range(0x5b,0x79))
-    expected |= set(range(0x8f,0x144)) | set(range(0x1b8,0x1ca))
-    assert covered == expected and len(covered) == 260
-    assert result == image[RAW:RAW+SIZE], 'Placed fread buffer branch target differs'
-    covered |= set(range(56)) | set(range(0x79,0x8f))
-    for parts,context in ((FREAD_TEXT_PARTS,text_obj),(FREAD_EOF_PARTS,eof_obj)):
-        for symbol,(a,b,at) in parts.items():
-            code,refs = bind_leaf_details(context,symbol,DATA_OFFSETS,address=BASE+at,
-                                         functions=FUNCTION_ADDRESSES)
-            assert len(code)==b-a and not refs
-            verify_leaf_relocations(code,refs,pointers,BASE+at)
-            sites=set(range(at,at+len(code)))
-            assert not sites & covered, 'Overlapping fread text placement'
-            covered |= sites
-            result[at:at+len(code)] = code
-    assert covered == set(range(SIZE)), 'Incomplete native fread coverage'
-    assert result == image[RAW:RAW+SIZE], 'Placed fread text branch target differs'
-    return bytes(result)
+def check_object(image, obj, body):
+    """Exercise the inlined copy and reject edits to the unsliced compiler object."""
+    dis = Cs(CS_ARCH_X86, CS_MODE_32)
+    dis.detail = True
+    insns = list(dis.disasm(body, BASE))
+    start, end = BASE + 0x79, BASE + 0x8f
+    boundaries = {ins.address for ins in insns}
+    assert sum(ins.size for ins in insns) == SIZE and {start, end} <= boundaries
+    # Include both edges of the frame, the copy and the text EOF comparison.
+    sites = {0, 0x58, 0x79, 0x8e, 0x19f, 0x1a1, SIZE - 1}
+    for ins in insns:
+        if ins.group(CS_GRP_JUMP) or ins.group(CS_GRP_CALL):
+            assert ins.operands[0].type == X86_OP_IMM
+            target = ins.operands[0].imm
+            assert not start < target < end
+            if ins.group(CS_GRP_JUMP):
+                assert target in boundaries
+            sites.add(ins.address - BASE + ins.imm_offset)
+    raw = parsed_leaf_object(obj)[0][1]['data']
+    for offset in sorted(sites):
+        # The object still contains unlinked call displacements.
+        corrupt = mutate_code(obj, offset, raw[offset] ^ 1)
+        try:
+            bind_fread(image, corrupt)
+        except ValueError as error:
+            assert str(error) == 'Changed fread code', str(error)
+        else:
+            raise AssertionError(f'Accepted an edit at fread+{offset:#x}')
+    for corrupt, expected in (
+            (mutate_external(obj, b'fill_buffer_', b'kill_buffer_'), 'Changed fread call sites'),
+            (add_prefix_fixup(obj), 'Unexpected fread fixup kind')):
+        try:
+            bind_fread(image, corrupt)
+        except ValueError as error:
+            assert str(error) == expected, str(error)
+        else:
+            raise AssertionError('Accepted a changed fread dependency')
+    cases = list(product(COUNTS, range(4), range(4)))
+    for code in (image[RAW:RAW+SIZE], body):
+        for case in cases:
+            exercise_copy(code[0x79:0x8f], start, *case)
+    return len(cases), len(sites) + 2
 
 
 class Reader:
@@ -212,8 +218,8 @@ def exercise(body, case):
     assert actual_events+reader.events == events and reader.cursor == file_cursor
 
 
-def check(image,obj,entry_obj,copy_obj,text_obj,eof_obj):
-    body = compose(image,obj,entry_obj,copy_obj,text_obj,eof_obj)
+def check(image, obj):
+    body = bind_fread(image, obj)
     binary_payload = bytes((i*73+19)&255 for i in range(3000))
     cases = []
     for size,count,buffered,capacity in ((1,3,5,128),(2,3,2,128),(3,43,0,128),
@@ -226,49 +232,7 @@ def check(image,obj,entry_obj,copy_obj,text_obj,eof_obj):
             cases.append((payload,buffered,3,line,fault,False,2,4,has_buffer))
     for case in cases:
         for code in (image[RAW:RAW+SIZE],body): exercise(code,case)
-    for corrupt in (mutate_code(obj,0,0x52),mutate_code(obj,470,0xcb),
-                    mutate_external(obj,b'fill_buffer_',b'kill_buffer_')):
-        try: compose(image,corrupt,entry_obj,copy_obj,text_obj,eof_obj)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else: raise AssertionError('Private fread buffer context mutation accepted')
-    total,placed,targets = LEAF_SECTION_BRANCHES['fread_buffer_context_']
-    for site in targets:
-        for field in (1,2):
-            wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
-            with patch.dict(LEAF_SECTION_BRANCHES,{'fread_buffer_context_':(total,placed,wrong)}):
-                try: compose(image,obj,entry_obj,copy_obj,text_obj,eof_obj)
-                except (AssertionError,ValueError) as error:
-                    assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed fread buffer branch target differs'),str(error)
-                else: raise AssertionError('Incorrect fread buffer branch metadata accepted')
-    for context,mutants in ((text_obj,(mutate_code(text_obj,0x14e,0x88),
-                                      mutate_code(text_obj,475,0xcb),
-                                      mutate_external(text_obj,b'fill_buffer_',b'kill_buffer_'))),
-                            (eof_obj,(mutate_code(eof_obj,3,0x90),
-                                     mutate_code(eof_obj,11,0xcb),add_prefix_fixup(eof_obj)))):
-        for corrupt in mutants:
-            try: compose(image,obj,entry_obj,copy_obj,
-                         corrupt if context is text_obj else text_obj,
-                         corrupt if context is eof_obj else eof_obj)
-            except ValueError as error:
-                assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-            else: raise AssertionError('Private text/predicate context mutation accepted')
-    total,placed,targets = LEAF_SECTION_BRANCHES['fread_text_context_']
-    for site in targets:
-        for field in (1,2):
-            wrong=dict(targets);entry=list(wrong[site]);entry[field]+=1;wrong[site]=tuple(entry)
-            with patch.dict(LEAF_SECTION_BRANCHES,{'fread_text_context_':(total,placed,wrong)}):
-                try: compose(image,obj,entry_obj,copy_obj,text_obj,eof_obj)
-                except (AssertionError,ValueError) as error:
-                    assert str(error)==('Section branch compiler target differs' if field==1 else 'Placed fread text branch target differs'),str(error)
-                else: raise AssertionError('Incorrect fread text branch metadata accepted')
-    # Linking the private end-pointer spill would overlap placed saved EBP.
-    with patch.dict(FREAD_TEXT_PARTS,{'fread_text_refill_':(0x14e,0x167,0x14a)}), patch.dict(
-            LEAF_CODE_SLICES,{'fread_text_refill_':('fread_text_context_',0x14e,0x167,476)}):
-        try: compose(image,obj,entry_obj,copy_obj,text_obj,eof_obj)
-        except AssertionError as error:
-            assert str(error)=='Overlapping fread text placement',str(error)
-        else: raise AssertionError('Private end-pointer spill placement accepted')
+    copies, mutants = check_object(image, obj, body)
     # Catch accidental use of the old private EDI cache in the request store.
     mutant=bytearray(body);assert mutant[0x57:0x5b]==bytes.fromhex('895c2408')
     mutant[0x58]=0x7c
@@ -276,7 +240,8 @@ def check(image,obj,entry_obj,copy_obj,text_obj,eof_obj):
     except AssertionError: pass
     else: raise AssertionError('EBX-to-EDI store mutation escaped the oracle')
     check_eof_flags(body[0x19f:0x1a2])
-    print(f'PASS:all458 fread bytes native and exact,typed LE,{len(cases)} original/C cases,57 context/branch/frame/store negatives; allocation/read/refill modeled')
+    print(f'PASS: 458 exact fread bytes, {len(cases)} original/C cases, {copies} segmented copies, '
+          f'{mutants} object negatives and request store negative, allocation/read/refill modeled')
 
 
 def check_eof_flags(code):
@@ -301,6 +266,7 @@ def check_eof_flags(code):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ('executable','object','entry_object','copy_object','text_object','eof_object'): parser.add_argument(name,type=Path)
-    args=parser.parse_args()
-    check(*(getattr(args,name).read_bytes() for name in ('executable','object','entry_object','copy_object','text_object','eof_object')))
+    parser.add_argument('executable', type=Path)
+    parser.add_argument('object', type=Path)
+    args = parser.parse_args()
+    check(args.executable.read_bytes(), args.object.read_bytes())

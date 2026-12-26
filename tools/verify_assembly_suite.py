@@ -613,7 +613,6 @@ ROUTINES = [
     ('restore_timer_vector', 'runtime/timer_hardware.asm', 'timer_hardware.bin', 0x64ec8, 124, {0xe: 0x96528, 0x23: 0x9652c, 0x37: 0x94500, 0x3d: 0x944fc, 0x50: 0x94500, 0x56: 0x944fc}),
     ('chain_original_timer', 'runtime/timer_hardware.asm', 'timer_hardware.bin', 0x64f44, 89, {0x2: 0x96528, 0x10: 0x96526, 0x18: 0x9651e, 0x25: 0x94516, 0x2a: 0x96522, 0x31: 0x9651e, 0x38: 0x944fc, 0x40: 0x94500, 0x49: 0x96522, 0x50: 0x9651e}),
     ('fwrite_', 'runtime/stdio_write.asm', 'stdio_write.bin', 0x60944, 487, {}),
-    ('fread_', 'runtime/stdio_read_close.asm', 'stdio_read_close.bin', 0x60638, 458, {}),
     ('strcpy_', 'runtime/dos_helpers.asm', 'dos_helpers.bin', 0x60333, 31, {}),
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
     ('draw_sprite_horizontal_unrolled_', 'engine/draw_sprite_horizontal_unrolled.asm', 'draw_sprite_horizontal_unrolled.bin', 0x75120, 271,
@@ -1201,7 +1200,6 @@ GROUP_SLICES = {
     'chain_original_timer': (583, 673),
 
 
-    'fread_': (0, 780),
 
     'strcpy_': (17, 233),
                 'slopevlin_': (80, 341), 'sethlinesizes_': (0, 732), 'hlineasm4_': (352, 732), 'mhline_': (0, 305), 'mhlineskipmodify_': (80, 305),
@@ -1496,8 +1494,7 @@ for _a, _b in ((0, 0x2d), (0x8a, 0x90), (0xb6, 0xbb), (0xda, 0xdc), (0x143, 0x14
 
 # Keep each original caller frame around the reused native memcpy interior.
 from verify_c_leaf import LEAVES as _copy_leaves
-for _owner, _copy in (('fread_', 'fread_buffer_copy_'),
-                      ('fwrite_', 'fwrite_buffer_copy_'),
+for _owner, _copy in (('fwrite_', 'fwrite_buffer_copy_'),
                       ('initialize_arguments', 'arguments_buffer_copy_')):
     _original = next(row for row in ROUTINES if row[0] == _owner)
     ROUTINES.remove(_original)
@@ -1604,48 +1601,6 @@ if _original[3:] != (0x60a8e, 18, {}):
 GROUP_SLICES.pop(_original[0])
 if DATA_POINTER_SITES.pop(_original[0], ()):
     raise ValueError('Unexpected fwrite dispatch pointers')
-
-
-# Native permission/request entry retains the original fread local/input frame.
-_original = next(row for row in ROUTINES if row[0] == 'fread_retained_0')
-ROUTINES.remove(_original)
-_name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name)
-_data = DATA_POINTER_SITES.pop(_name, ())
-if _base != 0x60638 or _size != 0x79 or _fields or _data:
-    raise ValueError('Unexpected fread entry partition')
-ROUTINES.append(('fread_retained_38', _source, _file, _base + 56, _size - 56, {}))
-GROUP_SLICES['fread_retained_38'] = (_offset + 56, _group)
-DATA_POINTER_SITES['fread_retained_38'] = ()
-
-
-# Binary refill/counter/return phases are native; retain the original request
-# store and the text path at their original addresses.
-for _old, _ranges in (('fread_retained_38', ((0x57, 0x5b),)),
-                       ('fread_retained_8f', ((0x144, 0x1b8),))):
-    _row = next(row for row in ROUTINES if row[0] == _old)
-    ROUTINES.remove(_row)
-    _name, _source, _file, _base, _size, _fields = _row
-    _offset, _group = GROUP_SLICES.pop(_name)
-    if _fields or DATA_POINTER_SITES.pop(_name, ()):
-        raise ValueError('Unexpected fread binary pointers')
-    if (_base, _size) != ((0x60670, 0x41) if _old.endswith('_38') else (0x606c7, 0x13b)):
-        raise ValueError('Unexpected fread binary partition')
-    for _a, _b in _ranges:
-        _symbol = 'fread_retained_' + format(_a, 'x')
-        ROUTINES.append((_symbol, _source, _file, 0x60638 + _a, _b - _a, {}))
-        GROUP_SLICES[_symbol] = (_offset + 0x60638 + _a - _base, _group)
-        DATA_POINTER_SITES[_symbol] = ()
-
-
-# All 458 fread bytes now come from checked C contexts and the shared copy.
-for _name, _base, _size in (('fread_retained_57',0x6068f,4),
-                             ('fread_retained_144',0x6077c,116)):
-    _row = next(row for row in ROUTINES if row[0] == _name)
-    if _row[3:] != (_base,_size,{}) or DATA_POINTER_SITES.pop(_name, ()):
-        raise ValueError('Unexpected final fread assembly partition')
-    ROUTINES.remove(_row)
-    GROUP_SLICES.pop(_name)
 
 
 _original=next(row for row in ROUTINES if row[0]=='spritevline_')

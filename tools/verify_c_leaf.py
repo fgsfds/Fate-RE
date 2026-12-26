@@ -3255,10 +3255,9 @@ def bind_section_branches(code, public, address, functions, fields, kept_start, 
                 raise ValueError('Placed section branch exceeds original width') from error
 
 
-# The native intrinsic copy body is also used in three retained runtime frames.
+# The native intrinsic copy body is also used in two retained runtime frames.
 # Its complete wrapper remains guarded even where only [9,31) is linked.
 RUNTIME_MEMCPY_REUSED_LEAVES = {
-    'fread_buffer_copy_': 0x85cb1,
     'fwrite_buffer_copy_': 0x86023,
     'arguments_buffer_copy_': 0x88a63,
 }
@@ -19696,118 +19695,7 @@ LEAF_CODE_SLICES.update({'player_geometry_27d_': ('update_player_geometry_', 484
 LEAVES.update({'player_entry_0_': (330221, 9), 'player_entry_2a_': (330263, 3), 'player_entry_79_': (330342, 5), 'player_entry_8c_': (330361, 33), 'player_entry_33_': (330272, 2), 'player_entry_35_': (330274, 5), 'player_entry_3a_': (330279, 5), 'player_entry_41_': (330286, 5), 'player_entry_49_': (330294, 5), 'player_entry_69_': (330326, 5), 'player_entry_174_': (330593, 7), 'player_strafe_test_': (330577, 2)})
 LEAF_CODE_SLICES.update({'player_entry_0_': ('player_motion_entry_', 0, 9, 1082), 'player_entry_2a_': ('player_motion_entry_', 60, 63, 1082), 'player_entry_79_': ('player_motion_entry_', 136, 141, 1082), 'player_entry_8c_': ('player_motion_entry_', 159, 192, 1082), 'player_entry_33_': ('player_motion_entry_', 69, 71, 1082), 'player_entry_35_': ('player_motion_entry_', 77, 82, 1082), 'player_entry_3a_': ('player_motion_entry_', 93, 98, 1082), 'player_entry_41_': ('player_motion_entry_', 88, 93, 1082), 'player_entry_49_': ('player_motion_entry_', 102, 107, 1082), 'player_entry_69_': ('player_motion_entry_', 117, 122, 1082), 'player_entry_174_': ('player_motion_entry_', 419, 426, 1082), 'player_strafe_test_': ('player_strafe_present_', 0, 2, 11)})
 
-# Original fread entry: the private request copy into EDX is unplaced. The
-# retained continuations take request from EBX and overwrite EDX before use.
-FREAD_ENTRY_PARTS = {'fread_header_': (0, 0x2d, 0), 'fread_request_guard_': (0x2f, 0x3a, 0x2d)}
-for _symbol, (_a, _b, _at) in FREAD_ENTRY_PARTS.items():
-    LEAVES[_symbol] = (0x85c38 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fread_context_', _a, _b, 463)
-FUNCTION_ADDRESSES['fread_context_'] = 0x60638
-LEAF_CONTEXT_SHA256['fread_context_'] = '29e7b08873f814145cd1a94bb25a45cb9fa8d523bcf22a5a56c0c2451d6802ec'
-LEAF_CONTEXT_RECORDS['fread_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 67, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 239, 4, 9, True, [5, None], [2, 3], 0, 'read_descriptor_raw_'], [1, 308, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 340, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 382, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_']], 'flat_groups': []}
-LEAF_SECTION_BRANCHES['fread_context_'] = (463, 458, {
-    0x25: (b'\xe9', 0x1c8, 0x1c3), 0x35: (b'\xe9', 0x1c8, 0x1c3),
-})
-
-# The selected binary path borrows the original 28-byte frame. Its retained
-# remaining-count store uses live EBX, not the unplaced private EDI cache.
-# Reordered loads/stores touch disjoint locals; stream accesses retain order.
-# BH/BL masks commute and their flags are dead before the descriptor call.
-FREAD_BUFFER_PARTS = {
-    'fread_buffer_setup_': (0x3e, 0x5d, 0x38),
-    'fread_buffer_count_': (0x61, 0x72, 0x5b),
-    'fread_buffer_source_': (0x76, 0x7f, 0x6c),
-    'fread_buffer_written_': (0x72, 0x76, 0x75),
-    'fread_copy_remaining_': (0x95, 0x99, 0x8f),
-    'fread_copy_source_': (0x9b, 0x9e, 0x93),
-    'fread_copy_destination_': (0x9e, 0xa1, 0x96),
-    'fread_copy_accumulate_': (0x99, 0x9b, 0x99),
-    'fread_copy_save_destination_': (0xb5, 0xb9, 0x9b),
-    'fread_copy_save_written_': (0xa1, 0xa5, 0x9f),
-    'fread_copy_buffered_': (0xa7, 0xaa, 0xa3),
-    'fread_copy_advance_source_': (0xaa, 0xac, 0xa6),
-    'fread_copy_reduce_remaining_': (0xa5, 0xa7, 0xa8),
-    'fread_copy_reduce_buffered_': (0xaf, 0xb1, 0xaa),
-    'fread_copy_save_source_': (0xac, 0xaf, 0xac),
-    'fread_copy_save_remaining_': (0xb1, 0xb5, 0xaf),
-    'fread_copy_save_buffered_': (0xb9, 0xbc, 0xb3),
-    'fread_read_dispatch_': (0xbc, 0xe7, 0xb6),
-    'fread_read_round_high_': (0xe9, 0xec, 0xe1),
-    'fread_read_round_low_': (0xe7, 0xe9, 0xe4),
-    'fread_read_and_refill_': (0xec, 0x14a, 0xe6),
-    'fread_return_items_': (0x1ca, 0x1ce, 0x1b8),
-    'fread_return_divisor_': (0x1c5, 0x1ca, 0x1bc),
-    'fread_return_cleanup_': (0x1ce, 0x1d7, 0x1c1),
-}
-for _symbol, (_a, _b, _at) in FREAD_BUFFER_PARTS.items():
-    LEAVES[_symbol] = (0x85c38 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fread_buffer_context_', _a, _b, 471)
-FUNCTION_ADDRESSES['fread_buffer_context_'] = 0x60638
-LEAF_CONTEXT_SHA256['fread_buffer_context_'] = '3f670f2bf6994e6612bdfd834301180f1579d4045a2bd2ee39b5049589185100'
-LEAF_CONTEXT_RECORDS['fread_buffer_context_'] = {'fixups': [[1, 26, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 71, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 244, 4, 9, True, [5, None], [2, 3], 0, 'read_descriptor_raw_'], [1, 313, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 345, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 390, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_']], 'flat_groups': []}
-LEAF_SECTION_BRANCHES['fread_buffer_context_'] = (471, 458, {
-    0x42: (b'u', 0x4b, 0x45),
-    0x57: (b'\x0f\x84', 0x14a, 0x144),
-    0x66: (b't', 0xbc, 0xb6),
-    0x6e: (b'v', 0x72, 0x6c),
-    0xc2: (b'\x0f\x84', 0x1c5, 0x1b8),
-    0xcb: (b's', 0xd3, 0xcd),
-    0xd1: (b't', 0x136, 0x130),
-    0xdd: (b'u', 0xec, 0xe6),
-    0xe5: (b'v', 0xec, 0xe6),
-    0xfb: (b'u', 0x106, 0x100),
-    0x101: (b'\xe9', 0x1c5, 0x1b8),
-    0x108: (b'u', 0x113, 0x10d),
-    0x10e: (b'\xe9', 0x1c5, 0x1b8),
-    0x131: (b'\xe9', 0x61, 0x5b),
-    0x13f: (b'\x0f\x84', 0x1c5, 0x1b8),
-    0x145: (b'\xe9', 0x61, 0x5b),
-})
-
-
-# The private text frame is 32 bytes; the placed owner is 28. Never place its
-# SP+0x10 end-pointer spill/reload over the saved EBP. EAX already holds each
-# fetched character, so the private ESI caches are unplaced. DEC/LEA commute.
-FREAD_TEXT_PARTS = {
-    'fread_text_remaining_': (0x5b, 0x5f, 0x57),
-    'fread_text_end_': (0x148, 0x14e, 0x144),
-    'fread_text_refill_': (0x156, 0x167, 0x14a),
-    'fread_text_first_load_': (0x167, 0x16d, 0x15b),
-    'fread_text_first_decrement_': (0x170, 0x171, 0x161),
-    'fread_text_first_advance_': (0x16d, 0x170, 0x162),
-    'fread_text_first_fetch_': (0x171, 0x17e, 0x165),
-    'fread_text_cr_refill_': (0x180, 0x196, 0x172),
-    'fread_text_second_load_': (0x196, 0x19c, 0x188),
-    'fread_text_second_decrement_': (0x19f, 0x1a0, 0x18e),
-    'fread_text_second_advance_': (0x19c, 0x19f, 0x18f),
-    'fread_text_second_fetch_': (0x1a0, 0x1ad, 0x192),
-    'fread_text_eof_branch_': (0x1b4, 0x1ba, 0x1a2),
-    'fread_text_store_loop_': (0x1ba, 0x1ca, 0x1a8),
-}
-for _symbol, (_a, _b, _at) in FREAD_TEXT_PARTS.items():
-    LEAVES[_symbol] = (0x85c38 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fread_text_context_', _a, _b, 476)
-FUNCTION_ADDRESSES['fread_text_context_'] = 0x60638
-LEAF_CONTEXT_SHA256['fread_text_context_'] = 'bec912bdda06cca9cef078519dac6afe7578d7b810b97e3ef837bbc3ea5157c5'
-LEAF_CONTEXT_RECORDS['fread_text_context_'] = {'fixups': [[1, 26, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 69, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 242, 4, 9, True, [5, None], [2, 3], 0, 'read_descriptor_raw_'], [1, 311, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 351, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_'], [1, 398, 4, 9, True, [5, None], [2, 4], 0, 'fill_buffer_']], 'flat_groups': []}
-LEAF_SECTION_BRANCHES['fread_text_context_'] = (476, 458, {
-    0x15a: (b'u', 0x167, 0x15b),
-    0x165: (b't', 0x1ca, 0x1b8),
-    0x183: (b'u', 0x1af, 0x19f),
-    0x189: (b'u', 0x196, 0x188),
-    0x194: (b't', 0x1ca, 0x1b8),
-    0x1b4: (b'\x0f\x84', 0x108, 0x104),
-    0x1c8: (b'u', 0x156, 0x14a),
-})
-
-# A complete C equality predicate supplies only CMP and its live flags; its
-# boolean materialization and return are guarded but never executed here.
-FREAD_EOF_PARTS = {'fread_text_eof_compare_': (0, 3, 0x19f)}
-LEAVES['fread_text_eof_compare_'] = (0x85dd7, 3)
-LEAF_CODE_SLICES['fread_text_eof_compare_'] = ('fread_eof_context_', 0, 3, 12)
-LEAF_CONTEXT_SHA256['fread_eof_context_'] = 'c4f1773396ef940ac29539552fee8980a01d3ce6fa3e8a46f4ab70bfcb3be1c1'
-LEAF_CONTEXT_RECORDS['fread_eof_context_'] = {'fixups': [], 'flat_groups': []}
-
+LEAVES['fread_'] = (0x85c38, 458)
 
 # Globals shared by the startup and destination loaders.
 DATA_OFFSETS.update({

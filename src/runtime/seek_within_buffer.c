@@ -10,8 +10,6 @@ extern long count_in_edi(long);
 #pragma aux count_in_edi = parm [edi] value [edi] modify exact [];
 extern unsigned char *cursor_in_esi(unsigned char *);
 #pragma aux cursor_in_esi = parm [esi] value [esi] modify exact [];
-extern int success_in_eax(int);
-#pragma aux success_in_eax = parm [eax] value [eax] modify exact [];
 int seek_within_buffer(long, RuntimeStream *);
 #pragma aux seek_within_buffer modify exact [eax edx];
 int seek_within_buffer(long offset, RuntimeStream *stream)
@@ -33,7 +31,7 @@ int seek_within_buffer(long offset, RuntimeStream *stream)
     cursor = cursor_in_esi(cursor + offset);
     count -= offset;
     stream->next = cursor;
-    result = success_in_eax(0);
+    result = 0;
     stream->buffered = count;
     return result;
 

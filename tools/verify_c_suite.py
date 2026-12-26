@@ -417,7 +417,8 @@ OBJECT_NAMES['draw_animated_intro_'] = 'menuunit'
 OBJECT_NAMES['fatal_runtime_error_'] = 'rootfatl'
 OBJECT_NAMES['notify_debugger_'] = 'rtdbg'
 OBJECT_NAMES['allocate_stream_buffer_'] = 'strmbuf'
-OBJECT_NAMES['fill_buffer_'] = 'rtfillb'
+OBJECT_NAMES['fill_buffer_'] = 'rtfgetc'
+OBJECT_NAMES['refill_and_get_character_'] = 'rtfgetc'
 OBJECT_NAMES['fgetc_'] = 'rtfgetc'
 OBJECT_NAMES['initialize_standard_streams_'] = 'rtinitst'
 OBJECT_NAMES['flush_stream_'] = 'rtflush'
@@ -703,10 +704,10 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_DESCRIPTOR_MODES, 'iomode'))
 STDIO_HELPERS = (
     'toupper_', 'hex_digit_', 'fopen_', 'close_', 'flushall_', 'flush_matching_streams_', '_fsopen_', 'freopen_',
     '__shutdown_stream_', 'fclose_', 'free_recycled_streams_', 'recycle_stream_', 'call_stream_hook_',
-    'refill_and_get_character_', 'ftell_', 'detect_terminal_',
+    'ftell_', 'detect_terminal_',
 )
 OBJECT_NAMES.update(dict.fromkeys(STDIO_HELPERS, 'stdwrap'))
-OBJECT_NAMES['seek_within_buffer_'] = 'bufseek'
+OBJECT_NAMES['seek_within_buffer_'] = 'rtfseek'
 OBJECT_NAMES.update({'atoi_': 'rtatoi', 'strlen_': 'rtstrlen', 'memcpy_': 'rtmemcpy',
                      '_fmemcpy_': 'rtfmemcp'})
 from verify_c_leaf import GRAPHICS_LINE_COPY_ALIASES
@@ -3836,8 +3837,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['slpcfg'] = (('setupslopevlin_', 0), ('setupslopev
 
 GROUPS = {
     'transcol': (1542, ('transmaskvline_', 'transmaskvline2_')),
-    'stdwrap': (462, STDIO_HELPERS),
-    'bufseek': (66, ('seek_within_buffer_',)),
+    'stdwrap': (415, STDIO_HELPERS),
     'rtatoi': (87, ('atoi_',)),
     'rtstrlen': (25, ('strlen_',)),
     'rtmemcpy': (37, ('memcpy_',)),
@@ -3949,12 +3949,12 @@ GROUPS = {
     'rootfatl': (29, ('fatal_runtime_error_',)),
     'rtdbg': (38, ('notify_debugger_',)),
     'strmbuf': (119, ('allocate_stream_buffer_',)),
-    'rtfillb': (171, ('fill_buffer_',)),
-    'rtfgetc': (137, ('fgetc_',)),
+    'rtfread': (458, ('fread_',)),
+    'rtfgetc': (355, ('fgetc_', 'refill_and_get_character_', 'fill_buffer_')),
     'rtinitst': (120, ('initialize_standard_streams_',)),
     'rtflush': (191, ('flush_stream_',)),
     'rtclidx': (87, CLOSE_STREAMS),
-    'rtfseek': (252, ('fseek_',)),
+    'rtfseek': (318, ('seek_within_buffer_', 'fseek_')),
     'rtdoopen': (200, ('__doopen_',)),
     'pathpart': (68, ('copy_path_part_',)),
     'farstrln': (71, ('bounded_far_strlen_', 'bounded_far_wcslen_')),
@@ -4138,11 +4138,7 @@ GROUPS = {
 }
 
 
-from verify_c_leaf import FREAD_ENTRY_PARTS, FREAD_BUFFER_PARTS, FREAD_TEXT_PARTS, FREAD_EOF_PARTS
-OBJECT_NAMES.update(dict.fromkeys(FREAD_ENTRY_PARTS, 'rtfread'))
-OBJECT_NAMES.update(dict.fromkeys(FREAD_BUFFER_PARTS, 'rdfbuf'))
-OBJECT_NAMES.update(dict.fromkeys(FREAD_TEXT_PARTS, 'rdftxt'))
-OBJECT_NAMES.update(dict.fromkeys(FREAD_EOF_PARTS, 'rdfeof'))
+OBJECT_NAMES['fread_'] = 'rtfread'
 OBJECT_NAMES['interact_with_sector_sprites_'] = 'pickup'
 
 
@@ -4224,7 +4220,7 @@ def verify_compiler_groups(exe, directory, names=None):
             # Intact units must match all public positions relative to their first symbol.
             contiguous = name in HMI_GROUPS or name in (
                 'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
-                'demomenu', 'mouseui', 'ctlmenu')
+                'demomenu', 'mouseui', 'ctlmenu', 'rtfgetc', 'rtfseek')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
@@ -4246,7 +4242,7 @@ def verify_compiler_groups(exe, directory, names=None):
             sections(name, (directory / (name + '.obj')).read_bytes(), layout=layout)
             continue
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_')):
+    for name,size,public in (('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.

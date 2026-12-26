@@ -6,7 +6,7 @@ extern int flush_matching_streams(unsigned long);
 #pragma aux flush_matching_streams modify exact [eax];
 extern int read_console_character(void);
 #pragma aux read_console_character modify exact [eax];
-extern long read_descriptor_raw(int, void *, unsigned);
+extern int read_descriptor_raw(int, void *, unsigned);
 #pragma aux read_descriptor_raw modify exact [eax ebx edx];
 
 /* Preserve the original register-call stream pointer across DOS reads. */
@@ -30,13 +30,9 @@ extern unsigned char *buffer_in_ebx(unsigned char *);
 #pragma aux buffer_in_ebx = parm [ebx] value [ebx] modify exact [];
 extern long in_ebx(long);
 #pragma aux in_ebx = parm [ebx] value [ebx] modify exact [];
-extern long count_in_esi(long);
-#pragma aux count_in_esi = parm [esi] value [esi] modify exact [];
 extern unsigned char character_in_al(void);
 #pragma aux character_in_al = value [al] modify exact [];
 
-long fill_buffer(RuntimeStream *);
-#pragma aux fill_buffer modify exact [eax];
 long fill_buffer(RuntimeStream *stream)
 {
     unsigned char mode, flags;

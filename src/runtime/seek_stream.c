@@ -1,6 +1,12 @@
 #include "rtstream.h"
 
-extern int set_errno(int);
+#ifdef FATE_DOS_SHORT_NAMES
+#include "bufseek.c"
+#else
+#include "seek_within_buffer.c"
+#endif
+
+extern void set_errno(int);
 #pragma aux set_errno modify exact [eax];
 extern int flush_stream(RuntimeStream *);
 #pragma aux flush_stream modify exact [eax];
@@ -8,8 +14,6 @@ extern long lseek(int, long, int);
 #pragma aux lseek modify exact [eax edx ebx];
 extern long tell(int);
 #pragma aux tell modify exact [eax];
-extern int seek_within_buffer(long, RuntimeStream *);
-#pragma aux seek_within_buffer modify exact [eax edx];
 
 /* Keep the original calling convention and register allocation. */
 extern long offset_in_esi(long);

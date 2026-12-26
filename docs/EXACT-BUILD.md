@@ -76,6 +76,25 @@ calls at two addresses. It checks the private returns and the two
 jump exits, maps the deferred spill back to the game frame and compares
 the resulting state and callbacks with the original prefix.
 
+## Stream input
+
+The bundled compiler now emits three complete stream input objects.
+
+| Object | Public entries in order | CODE bytes |
+| --- | --- | ---: |
+| [rtfread](../src/runtime/stdio_read_items.c) | `fread` | 458 |
+| [rtfgetc](../src/runtime/stdio_read_character.c) | `fgetc`, `refill_and_get_character`, `fill_buffer` | 355 |
+| [rtfseek](../src/runtime/seek_stream.c) | `seek_within_buffer`, `fseek` | 318 |
+
+[Deer-RE's fread](https://github.com/fgsfds/Deer-RE/blob/83288c94291a6532600cb55232745c209d618b5a/src/runtime/fread.c)
+adapted the earlier Fate source. Its register staging for the intrinsic
+copy helped replace Fate's 42 placed ranges with one compiler segment.
+Fate keeps the stream cursor across direct reads and rounds the request
+down to a 512-byte boundary. The [object check](../tools/check_fread_header.py)
+requires six relative calls. The [behavior tests](../tools/check_fread_buffer.py)
+cover text and binary input, partial items, allocation, short reads and
+segmented copies. These changes consolidate existing C coverage.
+
 ## Choosing a compiler for a trial
 
 Use the compiler and flags already measured for the unit. Most probes

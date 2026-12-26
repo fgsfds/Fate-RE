@@ -197,32 +197,6 @@ int call_stream_hook(void)
     return stream_hook();
 }
 
-extern int fill_buffer(RuntimeStream *);
-#pragma aux fill_buffer modify exact [eax];
-extern long buffered_in_ebx(long);
-#pragma aux buffered_in_ebx = parm [ebx] value [ebx] modify exact [];
-extern unsigned char *cursor_in_ecx(unsigned char *);
-#pragma aux cursor_in_ecx = parm [ecx] value [ecx] modify exact [];
-extern unsigned value_from_al(unsigned char);
-#pragma aux value_from_al = parm [al] value [eax] modify exact [];
-int refill_and_get_character(RuntimeStream *);
-#pragma aux refill_and_get_character modify exact [eax];
-int refill_and_get_character(RuntimeStream *stream)
-{
-    RuntimeStream *saved = match_stream_in_edx(stream);
-    long count;
-    unsigned char *next;
-    if (!fill_buffer(stream))
-        return -1;
-    count = buffered_in_ebx(saved->buffered);
-    next = cursor_in_ecx(saved->next);
-    count = buffered_in_ebx(count - 1);
-    next = cursor_in_ecx(next + 1);
-    saved->buffered = count;
-    saved->next = next;
-    return value_from_al(next[-1]) & 0xff;
-}
-
 extern long tell(int);
 #pragma aux tell modify exact [eax];
 extern long position_in_ebx(long);

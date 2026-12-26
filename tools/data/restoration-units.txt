@@ -89,7 +89,6 @@ runtime/dos_exit exitwrap
 runtime/dos_descriptor_mode iomode
 runtime/stdio_helpers stdwrap
 runtime/allocate_stream alstream
-runtime/seek_within_buffer bufseek /4r /s /bt=dos
 runtime/atoi rtatoi /4r /s /os /bt=dos
 runtime/string_length rtstrlen /4r /s /or /os /ms /r /bt=dos
 runtime/strstr strfind /3r /s /bt=dos
@@ -115,13 +114,12 @@ runtime/find_character rtstrchr
 runtime/fatal_error rootfatl
 runtime/notify_debugger rtdbg /4r /s /or /os /bt=dos
 runtime/allocate_stream_buffer strmbuf
-runtime/refill_stream_buffer rtfillb
-runtime/stdio_read_character rtfgetc
+runtime/stdio_read_character rtfgetc /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 runtime/stdio_write_character rtfputc
 runtime/initialize_standard_streams rtinitst
 runtime/flush_stream rtflush
 runtime/close_streams_from_index rtclidx /4r /s /bt=dos
-runtime/seek_stream rtfseek
+runtime/seek_stream rtfseek /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 runtime/open_stdio_stream rtdoopen
 runtime/copy_path_part pathpart /4r /s /or /ms /r /bt=dos
 runtime/bounded_far_strlen farstrln /4r /s /or /ms /r /bt=dos
@@ -870,9 +868,6 @@ runtime/stdio_write_items rtfwtxt /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_CONTEX
 runtime/stdio_write_items rtfwret /4r /s /or /ms /r /bt=dos /dFWRITE_RETURN_CONTEXT
 runtime/stdio_write_items rtfwtlp /4r /s /or /ms /r /bt=dos /dFWRITE_TEXT_LOOP_CONTEXT
 runtime/stdio_read_items rtfread /4r /s /or /ms /r /bt=dos
-runtime/stdio_read_items rdfbuf /4r /s /or /ms /r /bt=dos /dFREAD_BUFFER_CONTEXT
-runtime/stdio_read_items rdftxt /4r /s /or /ms /r /bt=dos /dFREAD_TEXT_CONTEXT
-runtime/stdio_read_items rdfeof /4r /s /or /ms /r /bt=dos /dFREAD_EOF_CONTEXT
 fate/board_setup boardset
 fate/board_setup bsslots /4r /s /or /bt=dos /dSETUP_SLOTS
 fate/board_setup bsdepth /4r /s /or /bt=dos /dSETUP_DEPTH

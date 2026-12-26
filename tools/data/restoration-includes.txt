@@ -129,3 +129,5 @@ fate/preload_game_tiles pretiles
 fate/game_loop gameloop
 fate/select_map selmap
 fate/shutdown shutdown
+runtime/refill_stream_buffer rtfillb
+runtime/seek_within_buffer bufseek

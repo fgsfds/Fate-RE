@@ -1,8 +1,8 @@
 #include "rtstream.h"
 
-extern int set_errno(int);
+extern void set_errno(int);
 #pragma aux set_errno modify exact [eax];
-extern int refill_and_get_character(RuntimeStream *);
+int refill_and_get_character(RuntimeStream *);
 #pragma aux refill_and_get_character modify exact [eax];
 
 /* Register constraints for the two inlined buffer reads and the flag updates. */
@@ -72,3 +72,35 @@ int fgetc(RuntimeStream *stream)
     }
     return character;
 }
+
+extern RuntimeStream *match_stream_in_edx(RuntimeStream *);
+#pragma aux match_stream_in_edx = parm [edx] value [edx] modify exact [];
+long fill_buffer(RuntimeStream *);
+#pragma aux fill_buffer modify exact [eax];
+extern long buffered_in_ebx(long);
+#pragma aux buffered_in_ebx = parm [ebx] value [ebx] modify exact [];
+extern unsigned char *cursor_in_ecx(unsigned char *);
+#pragma aux cursor_in_ecx = parm [ecx] value [ecx] modify exact [];
+extern unsigned value_from_al(unsigned char);
+#pragma aux value_from_al = parm [al] value [eax] modify exact [];
+int refill_and_get_character(RuntimeStream *stream)
+{
+    RuntimeStream *saved = match_stream_in_edx(stream);
+    long count;
+    unsigned char *next;
+    if (!fill_buffer(stream))
+        return -1;
+    count = buffered_in_ebx(saved->buffered);
+    next = cursor_in_ecx(saved->next);
+    count = buffered_in_ebx(count - 1);
+    next = cursor_in_ecx(next + 1);
+    saved->buffered = count;
+    saved->next = next;
+    return value_from_al(next[-1]) & 0xff;
+}
+
+#ifdef FATE_DOS_SHORT_NAMES
+#include "rtfillb.c"
+#else
+#include "refill_stream_buffer.c"
+#endif
