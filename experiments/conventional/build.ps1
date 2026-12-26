@@ -702,6 +702,12 @@ if ($Target -in 'defaults', 'updates') {
     }
     if ($Target -eq 'updates') {
         $sources += @{
+            'src/runtime/rtstream.h' = 'rtstream.h'
+            'src/runtime/dos_interrupt_vectors.c' = 'd_getvec.c'
+            'src/runtime/set_interrupt_vector.c' = 'd_setvec.c'
+            'src/runtime/format_stream.c' = 'fprtf.c'
+            'src/runtime/float_fallback.c' = 'noefgfmt.c'
+            'src/runtime/fatal_error.c' = 'xmsg.c'
             'src/fate/sprite_interaction.c' = 'pickup.c'
             'src/fate/weapon_animation.c' = 'wanim.c'
             'src/fate/animrow.h' = 'animrow.h'
@@ -1102,7 +1108,8 @@ if ($isolated) {
                         'animstep', 'anim', 'gamekeys', 'loadslot', 'saveslot', 'prestep', 'interp',
                         'statadj', 'frmtime', 'clbox', 'krand', 'inside', 'getangle', 'ksqrt', 'krecip',
                         'sprlists', 'updsect', 'randcrt', 'animdefs', 'framedat', 'actstate', 'svtext',
-                        'sprdefs', 'cfgdata', 'vidmsgs', 'svhost', 'uphost', 'sprret'
+                        'sprdefs', 'cfgdata', 'vidmsgs', 'svhost', 'uphost', 'sprret',
+                        'd_getvec', 'd_setvec', 'fprtf', 'noefgfmt', 'xmsg'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'defaults') {
@@ -1177,9 +1184,9 @@ if ($Target -eq 'menus') {
 }
 $dosPath = if ($legacyLink) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
 $makeTarget = if ($SosLibrary) { 'pcmpair' } else { $Target }
-if ($legacyLink -and $Target -eq 'menus') {
-    # The hook's byte and word comparisons widen with WCC386 10.0a.
-    # Keep 10.5 for this member while exercising the older menu compiler.
+if ($legacyLink -and $Target -in 'menus', 'updates') {
+    # Reproduce the verified small-model library objects with 10.5
+    # while exercising the older compiler on the game units.
     New-Item -ItemType Directory -Path (Join-Path $stage 'bin105') | Out-Null
     foreach ($file in 'wcc386.exe', 'w32run.exe') {
         Copy-PinnedInput (Join-Path $inputs "watcom/binw/$file") "bin105/$file" $bundled["watcom/binw/$file"]
@@ -1281,7 +1288,7 @@ $required = switch ($Target) {
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj',
                 'routes.exe', 'routes.map', 'routesec.obj', 'rtehost.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib'; $objects }
-    'updates' { 'updates.exe', 'updates.map', 'updates.lib'; $objects }
+    'updates' { 'updates.exe', 'updates.map', 'updates.lib', 'rtsrc.lib'; $objects }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'syncplay' { 'syncplay.exe', 'syncplay.map', 'netlink.lib'; $objects }

@@ -635,6 +635,22 @@ audio and sequence providers still need full integration.
 
 ## Board updates and hit dispatch
 
+WCC386 10.5 with `/4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1` and
+the corresponding `/nm` name reproduces five 10.0a DOS CLIB3R members.
+The only observed OMF difference is the grouping of the name list.
+Watcom 10.5 combines two adjacent LNAMES records, saving four bytes per
+object. Public and private names, initialized segments and FIXUPP records
+agree. The [runtime check](../experiments/conventional/check_runtime_io.py)
+compares the compiled objects to the archive and both linked images.
+
+With WLINK 10.0 and the 10.0a runtime, substituting these five objects
+preserves the entire previous board trial. Against the 10.5 control,
+`d_getvec` grows from 50 to 52 bytes, `d_setvec` shrinks from 45 to 43
+and `fprtf` grows from 144 to 150. The six extra bytes fit in the gap
+before `set386` at `0x16420`. LE record changes stay on zero-based
+pages 22 and 25. The 10.5 linker moves 23 source sites and changes the
+targets at three more. Both images keep their respective file sizes.
+
 The [updates trial](../experiments/conventional/README.md#linked-board-updates)
 preserves the 8,098 consecutive bytes from inventory refresh through hit
 dispatch. Both compilers emit the same five complete WLIB members with

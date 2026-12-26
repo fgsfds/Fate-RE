@@ -332,7 +332,24 @@ uphost.obj : uphost.c inithost.c boardini.h objseq.h crush.h syncin.h kbdvect.h
 updates.lib : pickup.obj wanim.obj sprview.obj tagcode.obj hitdisp.obj updates.lst
     $(AR) updates.lib /n /b @updates.lst
 
-updates.exe : updates.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
+# Keep WCC386 10.5 for the small-model runtime in both link trials.
+RTFLAGS = $(STRINGFLAGS) /or /zp1
+
+d_getvec.obj : d_getvec.c
+    $(CC105) d_getvec.c $(RTFLAGS) /nm=d_getvec /fo=$@
+d_setvec.obj : d_setvec.c
+    $(CC105) d_setvec.c $(RTFLAGS) /nm=d_setvec /fo=$@
+fprtf.obj : fprtf.c rtstream.h
+    $(CC105) fprtf.c $(RTFLAGS) /nm=fprtf /fo=$@
+noefgfmt.obj : noefgfmt.c
+    $(CC105) noefgfmt.c $(RTFLAGS) /nm=noefgfmt /fo=$@
+xmsg.obj : xmsg.c
+    $(CC105) xmsg.c $(RTFLAGS) /nm=xmsg /fo=$@
+
+rtsrc.lib : d_getvec.obj d_setvec.obj fprtf.obj noefgfmt.obj xmsg.obj
+    $(AR) $@ /n /b -+xmsg.obj -+noefgfmt.obj -+fprtf.obj -+d_setvec.obj -+d_getvec.obj
+
+updates.exe : updates.lib rtsrc.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
               inpsnap.obj boardent.obj playrec.obj boardvp.obj spawnpos.obj telepdst.obj telepspr.obj &
               ripinit.obj ripflow.obj animstep.obj anim.obj gamekeys.obj loadslot.obj saveslot.obj &
               prestep.obj frmtime.obj inside.obj updsect.obj randcrt.obj cfgdata.obj vidmsgs.obj &

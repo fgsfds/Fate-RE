@@ -16,6 +16,23 @@ class ObjectMatching(unittest.TestCase):
         blob += record(0x91, b'\x00\x01\x04test\x00\x00\x00\x00\x00')
         return blob, code
 
+    def test_module_private_entries_do_not_become_exports(self):
+        from match_objects import read_code_object
+        body, code = self.fixture()
+        for module, name in ((b'fprtf', b'file_putc_'), (b'noefgfmt', b'_no_support_loaded_')):
+            header = record(0x80, bytes([len(module)]) + module)
+            entry = b'\0\1' + bytes([len(name)]) + name
+            for tag, width in ((0xb6, 2), (0xb7, 4)):
+                local = record(tag, entry + bytes(width + 1))
+                blob = header + body + local
+                self.assertEqual(read_object(blob)[1], [(1, 0, 'test')])
+                self.assertEqual(read_code_object(blob)[1], [(1, 0, 'test'), (1, 0, name.decode())])
+                other = record(0x80, b'\5other') + body + local
+                self.assertEqual(read_code_object(other)[1], [(1, 0, 'test')])
+                past = record(tag, entry + len(code).to_bytes(width, 'little') + b'\0')
+                with self.assertRaisesRegex(ValueError, 'outside CODE'):
+                    read_code_object(header + body + past)
+
     def test_indices(self):
         self.assertEqual(index(b'\x81\x23', 0), (291, 2))
 

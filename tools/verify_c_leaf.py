@@ -13,7 +13,7 @@ from pathlib import Path
 from types import MappingProxyType
 from bind_initialized_data import LOCAL_STRINGS, local_string
 from compare_exe import TARGET_SHA256
-from match_objects import read_object
+from match_objects import read_code_object
 from omf_fixups import Reader, read_externals, read_fixups
 from le_fixups import read_le_fixups, pointer_range
 from verification_diagnostics import code_mismatch, relocation_mismatch
@@ -145,7 +145,7 @@ CODE_OFFSETS = {'comhandler_': 0x3215b,
                 '_x87_tag_clear': 0x57a9e}
 CODE_OFFSETS['_x87_tag_masks'] = CODE_OFFSETS['_x87_tag_clear']
 CODE_OFFSETS.update({
-    'stream_format_putc_': 0x5316b,
+    'file_putc_': 0x5316b,
     'timer_module_noop_': 0x50b2b,
     'timer_tail_noop_': 0x51258,
     'timer_dispatch_callbacks_': 0x5119e,
@@ -1351,9 +1351,9 @@ LEAVES.update({
     'ltoa_': (0x8caff, 27),
     'itoa_': (0x8832e, 27),
     '__CommonInit_': (0x8ca74, 11),
-    'float_support_missing_': (0x8ca7f, 18),
-    'stream_format_putc_': (0x8876b, 17),
-    'write_stream_format_': (0x8877c, 133),
+    '_no_support_loaded_': (0x8ca7f, 18),
+    'file_putc_': (0x8876b, 17),
+    '__fprtf_': (0x8877c, 133),
     'vsprintf_putc_': (0x884b7, 19),
     'sprintf_putc_': (0x857e0, 19),
     'sprintf_': (0x857f3, 48),
@@ -1409,7 +1409,7 @@ LEAVES.update({
     '__unhook387': (0x90334, 89),
     '__init_387_emulator': (0x85922, 5),
     '__fini_387_emulator': (0x85927, 5),
-    'console_exit_thunk_': (0x93c97, 5),
+    '__exit_with_msg_': (0x93c97, 5),
     'shutdown_all_streams_': (0x9043e, 12),
     'exit_': (0x85953, 24),
     '_exit_': (0x8596b, 22),
@@ -1483,7 +1483,7 @@ LEAVES.update({
     'draw_small_tile_text_': (0x5dbf4, 223),
     'draw_intro_screen_': (0x5de08, 207),
     'draw_animated_intro_': (0x5ded7, 319),
-    'fatal_runtime_error_': (0x93c9c, 29),
+    '__fatal_runtime_error_': (0x93c9c, 29),
     'notify_debugger_': (0x93ed2, 38),
     'scale_mouse_': (0x5ff6d, 61),
     'get_errno_address_': (0x8d009, 6),
@@ -3301,7 +3301,7 @@ def read_code_fixups(blob, publics):
 @lru_cache(maxsize=512)
 def parsed_leaf_object(blob):
     """Cache only immutable parser results, never placed code or binding outputs."""
-    segments, publics = read_object(blob)
+    segments, publics = read_code_object(blob)
     immutable = tuple(None if segment is None else MappingProxyType(
         {**segment, 'data': bytes(segment['data'])}) for segment in segments)
     return (immutable, tuple(publics), tuple(read_externals(blob)),
@@ -3357,6 +3357,29 @@ RADIX_OBJECTS = {
 
 
 HOOK_CALLBACKS = ('__hook387', '__unhook387')
+
+
+# Whole small-model members whose target frames were independently
+# verified against the 10.0a OMF records. Include static code and DATA.
+RUNTIME_MEMBERS = (
+    (('_dos_getvect_',),
+     '5b1e3307ce157b6d26f9a3aed6d48d5c451f1a79c43187049afc778be84bd8a2'),
+    (('_dos_setvect_',),
+     '5675123869c43ed02665e89d4c74f2644a725490e9672cf4725ea787ab0a5d29'),
+    (('__exit_with_msg_', '__fatal_runtime_error_'),
+     '57743dcfa8fc6f1aac5ebe8d948a9ac8a0800fda2a02ec6e3dd0c7b585a19198'),
+    (('file_putc_', '__fprtf_'),
+     'ed1fec9a39d9d75c80d3e75999d747cf8f1704a6bd21490e76712e1d592dcf6f'),
+    (('_no_support_loaded_',),
+     '90d3d444a144e213533d97195267340a2d507ef3fe4df1f152275ef23d067035'),
+)
+RUNTIME_OBJECTS = {name: digest for names, digest in RUNTIME_MEMBERS for name in names}
+
+
+def check_runtime_member(blob, symbol):
+    from omf_identity import content_digest
+    if content_digest(blob) != RUNTIME_OBJECTS[symbol]:
+        raise ValueError('Unexpected small-model runtime object for ' + symbol)
 
 
 def check_hook_object(blob):
@@ -3468,6 +3491,9 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                     and public_name in LEAF_CONTEXT_RECORD_SHA256 and not flat_groups
                     and publics == ((seg, 0, public_name), *WHOLE_DGROUP_PUBLICS[public_name])
                     and len(code) == len(segments[seg]['data']))
+    runtime_member = public_name in RUNTIME_OBJECTS
+    if runtime_member:
+        check_runtime_member(blob, public_name)
     hook = public_name in HOOK_CALLBACKS
     if hook:
         check_hook_object(blob)
@@ -3605,10 +3631,10 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                                  and code[offset-len(opcode):offset] == opcode)))
         flat_frame = fix.frame[0] == 1 and fix.frame[1] in flat_groups
         local_code = local_alphabet and is_code_pointer and name == '_Alphabet'
-        # The verified hook member has DGROUP at index 1 and otherwise
-        # uses the target frame for external names, including __int7.
-        hook_frame = hook and (pooled or fix.frame == (5, None))
-        if not (flat_frame or small_model_call or small_model_data or local_code or hook_frame):
+        # Verified small-model members use DGROUP for the string pool
+        # and the target frame for external names, including CODE pointers.
+        member_frame = (hook or runtime_member) and (pooled or fix.frame == (5, None))
+        if not (flat_frame or small_model_call or small_model_data or local_code or member_frame):
             raise ValueError('Unsupported leaf frame')
         if is_code_pointer and name in values:
             raise ValueError(f'Ambiguous absolute DATA/CODE symbol: {name}')
@@ -21817,6 +21843,16 @@ LEAF_CONTEXT_RECORD_SHA256['memset_'] = 'f0bf9e732b20a2b12986366e72131cfc30333c9
 DATA_OFFSETS.update({'_dpmi_vendor': 0x1eb0, '_hooked': 0x1748c,
                      '_has_wgod_emu': 0x1748d, '_FPArea': 0x28925c})
 CODE_OFFSETS['__int7'] = 0x57e2c
+DATA_OFFSETS['__Extender'] = DATA_OFFSETS['_dos_extender_type']
+FUNCTION_ADDRESSES.update({
+    '__fprtf_': FUNCTION_ADDRESSES['write_stream_format_'],
+    '__prtf_': FUNCTION_ADDRESSES['format_engine_'],
+    '__ioalloc_': FUNCTION_ADDRESSES['allocate_stream_buffer_'],
+    '__flush_': FUNCTION_ADDRESSES['flush_stream_'],
+    '__EnterWVIDEO_': FUNCTION_ADDRESSES['notify_debugger_'],
+    '__do_exit_with_msg__': FUNCTION_ADDRESSES['write_console_and_exit_'],
+    '__fatal_runtime_error_': FUNCTION_ADDRESSES['fatal_runtime_error_'],
+})
 
 # Near search, tokenizer and delimiter table.
 LEAF_CONTEXT_SHA256['strstr_'] = '171be38107a07f478f46485f7b5d88044ead4db1ef28a95470bef8d3c5200f35'

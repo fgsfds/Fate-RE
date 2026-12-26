@@ -45,7 +45,7 @@ check_restore_board_actor_sprites {exe} {build}/boardact.obj | boardact
 check_update_sprite_view {exe} {build}/sprview.obj | sprview
 check_initialize_board_entry {exe} {build}/boardent.obj | boardent
 check_radix {exe} | rtitoa rtltoa
-check_format_engine {exe} | prtf fmtconv fmtspc fmtflags rtitoa rtltoa streamfm numfmt printput
+check_format_engine {exe} | prtf fmtconv fmtspc fmtflags rtitoa rtltoa fprtf numfmt printput
 check_allocate_stream {exe} | alstream
 check_proximity_sprites {exe} {build}/proxupd.obj | proxupd
 check_cansee {exe} {build}/vizporta.obj | vizporta

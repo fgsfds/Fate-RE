@@ -1,0 +1,35 @@
+{
+  "symbol": "__fprtf_",
+  "before_symbol": "write_stream_format_",
+  "bytes": 133,
+  "previous_inline": 11,
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "transferred_ranges": [
+    [
+      3,
+      4
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      18,
+      21
+    ],
+    [
+      128,
+      129
+    ]
+  ],
+  "before_sha256": "f8e88333a9bfc361ff6cfd165bc270239c5932048f6f6e307456521434148f59",
+  "after_sha256": "ed1fec9a39d9d75c80d3e75999d747cf8f1704a6bd21490e76712e1d592dcf6f",
+  "marker_sha256": "e27cea66e86c22d3ae34d7ea3922d51dd9dd4e92e05d3621966cb70aadb60484",
+  "after_marker_sha256": "ed1fec9a39d9d75c80d3e75999d747cf8f1704a6bd21490e76712e1d592dcf6f",
+  "before_source_sha256": "d300c5c319c58c7efaab350c13c07dea9f9317b56cb02d4290f565734285611e",
+  "source_sha256": "c01435bbd1f708a8b0e21ed0c55b195345bfc676481966a463caa1ab42d44629",
+  "source_headers": {
+    "src/runtime/rtstream.h": "f66e164bb507a92c8d7eb3dead85f2fa6238974e5331e34d7d120049ed125b21"
+  }
+}

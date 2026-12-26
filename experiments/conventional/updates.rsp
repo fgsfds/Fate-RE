@@ -12,6 +12,7 @@ file frmtime.obj,clbox.obj,krand.obj,inside.obj,getangle.obj,ksqrt.obj,krecip.ob
 file sprlists.obj,updsect.obj,randcrt.obj
 file animdefs.obj,framedat.obj,actstate.obj,svtext.obj,sprdefs.obj,cfgdata.obj,vidmsgs.obj,svhost.obj
 file uphost.obj,sprret.obj
+library rtsrc.lib
 alias warpsprite_=teleport_sprite_
 alias reset_playback_timer_=reset_frame_timing_
 alias snapshot_playback_input_=snapshot_input_

@@ -38,6 +38,7 @@ LINKED = (
     # The stream trial already covers memset, toupper, both fill functions and _fmemmove.
     ('String and memory functions', 1554 - 24 - 14 - 163 - 98, 10),
     ('x87 emulator, startup and hooks', 12838 + 10 + 29 + 603 + 291, 400 + 36 + 7),
+    ('DOS vectors and stream formatting', 52 + 43 + 150 + 18 + 34, 4),
 )
 ARCHIVED = ()
 

@@ -71,7 +71,14 @@ def _expand_lidata(payload, width, limit):
     return bytes(output)
 
 
-def read_object(blob, *, scalar_size=None):
+def read_code_object(blob):
+    # These two callbacks are address-taken statics. Only their owning
+    # objects can use them as function boundaries. Public scans elsewhere
+    # must continue to exclude LPUBDEF.
+    return read_object(blob, code_locals={b'fprtf': 'file_putc_', b'noefgfmt': '_no_support_loaded_'})
+
+
+def read_object(blob, *, scalar_size=None, code_locals=None):
     """Optionally require one complete initialized DATA segment.
 
     Only this mode accepts iterated fills. Reject external symbols,
@@ -84,6 +91,7 @@ def read_object(blob, *, scalar_size=None):
     names = ['']
     segments = [None]
     publics = []
+    private_name = None
     offset = 0
     while offset < len(blob):
         kind = blob[offset]
@@ -102,6 +110,10 @@ def read_object(blob, *, scalar_size=None):
                 raise ValueError('Expected one complete scalar module')
             if kind in (0x8a, 0x8b) and data != b'\0':
                 raise ValueError('Unexpected scalar module entry')
+        if code_locals and kind == 0x80:
+            if not data or data[0] != len(data) - 1:
+                raise ValueError('Invalid THEADR name')
+            private_name = code_locals.get(data[1:])
         if kind == 0x96:
             cursor = 0
             while cursor < len(data):
@@ -141,7 +153,7 @@ def read_object(blob, *, scalar_size=None):
             if start+len(payload) > len(segments[seg]['data']):
                 raise ValueError('LEDATA exceeds segment')
             segments[seg]['data'][start:start+len(payload)] = payload
-        elif kind in (0x90, 0x91):
+        elif kind in (0x90, 0x91) or (private_name and kind in (0xb6, 0xb7)):
             group, cursor = index(data, 0)
             seg, cursor = index(data, cursor)
             if seg == 0:
@@ -154,6 +166,12 @@ def read_object(blob, *, scalar_size=None):
                 address = int.from_bytes(data[cursor:cursor+width], 'little')
                 cursor += width
                 type_index, cursor = index(data, cursor)
+                if kind in (0xb6, 0xb7):
+                    if name != private_name:
+                        continue
+                    if (not 0 < seg < len(segments) or segments[seg]['cls'] != 'CODE'
+                            or address >= len(segments[seg]['data'])):
+                        raise ValueError('Local code entry outside CODE')
                 publics.append((seg, address, name))
         offset = end
     if scalar_size is not None and written != scalar_size:

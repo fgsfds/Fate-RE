@@ -547,6 +547,13 @@ map. The noefgfmt hit lacks a checkable CODE public and the nomem public
 is absent. Retain all three findings for review. The control's map does
 not identify the original game's runtime providers.
 
+A [separate board trial](../experiments/conventional/README.md#linked-board-updates)
+now distinguishes the two 18-byte candidates using the complete diagnostic
+and both initialized callback pointers. The pointers name a private handler
+in `noefgfmt`. That module, `d_getvec`, `d_setvec`, `fprtf` and `xmsg`
+come from source in the board trial and both exact builds. The optional
+10.0a archive comparison contributes no bytes to those five objects.
+
 ### Initial and destination map control
 
 With the same `$rekit` and inputs as the [direct link](#direct-use-of-build-objects),

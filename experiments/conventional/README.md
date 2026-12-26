@@ -786,9 +786,11 @@ differed only in the eight member timestamps.
 
 The [WLIB list](updates.lst) puts five complete objects in their demo order.
 The [response file](updates.rsp) adds 32 loose CODE objects and seven
-initialized DATA objects. The [host](uphost.c), [slot storage](svhost.c)
+initialized DATA objects. WLIB builds five more runtime members into
+`rtsrc.lib`. WLINK searches it before CLIB3R.
+The [host](uphost.c), [slot storage](svhost.c)
 and [shared return](mirret.asm) stand in for missing providers.
-Use this executable for link checks only.
+Use this executable for link checks only. The checker requires matching-decomp 2.5.233 or newer.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target updates
@@ -797,8 +799,12 @@ python experiments/conventional/check_updates.py $a $rekit --reference work/refe
 ```
 
 Add `-Watcom100a $watcom100a` to both builds for the older compiler,
-linker, extender and runtime. The optional controls are the 44 loose
-objects from a verified exact build. They enter only the post-link check.
+linker, extender and runtime. Both trials compile the five runtime objects
+with 10.5. The optional controls are the 49 loose objects from a verified
+exact build. Add `--compare-crt "$watcom100a/lib386/dos/clib3r.lib"` to
+check the five 10.0a archive members and `--compare-updates $prior` to
+compare a previous `updates.exe` linked entirely against the vendor CRT.
+These inputs enter only the post-link check.
 
 | Object | CODE bytes | Absolute | Relative | WLINK address | Demo address |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -829,7 +835,7 @@ images. WLINK resolves playback calls to the input snapshot, board entry, frame
 timer reset and keyboard restoration. The two slot procedures use the crusher
 transfers. Teleportation uses the engine sector lookup and sprite list update.
 The ripple loop calls the restored CRT random number generator twice.
-The CRT library supplies the port writer, vector services and `__GETDS`.
+The CRT library supplies the port writer and `__GETDS`.
 The palette and viewport callbacks still use stand-ins.
 
 The [checker](check_updates.py) compares 81,088 CODE bytes, 6,179 absolute
@@ -846,12 +852,22 @@ supply 11,382 bytes and 538 sites. The seven objects between board entry and
 animation plus the CRT random number generator add 2,968 bytes and 137 sites.
 The renderer, collision and multiplayer trials already cover the other helpers.
 
-Both clean stages for each runtime produced identical executables. WLIB
-archives differed only in the five member timestamps.
+The [runtime check](check_runtime_io.py) adds 297 CODE bytes, four
+absolute fields and eight relative fields. Both vector services resolve
+the same extender flag. The formatter points to its private character
+writer. Two pointers in DATA share the private floating-point fallback.
+The checker verifies both pointers and the complete 36-byte message.
+The remaining 67 or 69 vendor CRT providers are excluded from progress.
+
+Both clean stages for each runtime produced identical executables. Each
+WLIB archive differed only in its five member timestamps. The 10.0a
+executable also matches the previous vendor CRT control. The [10.5
+differences](../../docs/HISTORICAL-LINKING.md#board-updates-and-hit-dispatch)
+affect two LE record pages.
 
 | Runtime | LE records | Unique sites | SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 6,383 | 6,380 | `335d2f705ade16561c877308e0cb3254150cb738786f894a31b1e67f8e96ebc1` |
+| 10.5 | 6,383 | 6,380 | `484c33d15c62ebbc9ef92373664836ea8a6592cbf669ea5f0addcdb809c4783e` |
 | 10.0a | 6,387 | 6,384 | `1e56cdaa6ce6875633dfb59a2f5cdf98ac9b1d06ed5cc5b213e25b734bfdffa3` |
 
 ## Linked level scripts

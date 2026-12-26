@@ -3,6 +3,25 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### DOS vectors and stream formatting
+
+The [vector reader](../src/runtime/dos_interrupt_vectors.c),
+[vector writer](../src/runtime/set_interrupt_vector.c),
+[stream formatter](../src/runtime/format_stream.c),
+[floating-point fallback](../src/runtime/float_fallback.c) and
+[fatal error handler](../src/runtime/fatal_error.c) now build as five
+complete objects. The refactoring draws on
+[Deer-RE at 66896e14](https://github.com/fgsfds/Deer-RE/tree/66896e14ee563ca918fa1462a6a1b4427944e995/src/runtime).
+Both projects trace the vector routines back to Fate's earlier C.
+
+The [formatter audit](../tools/data/watcom-stream-format-transfer.json)
+moves 11 inline bytes to compiler output. Passing the diagnostic and status
+in the original registers accounts for two more bytes. The five objects
+add **13 restored C bytes** in total. They also supply the 36-byte error
+message and two function pointers in C. Both callbacks remain private.
+The [WLINK trial](../experiments/conventional/README.md#linked-board-updates)
+counts all 297 linked CODE bytes independently of the C attribution.
+
 ### Software x87 interrupt handlers
 
 [hook387.c](../src/runtime/hook387.c) installs and removes the DOS/4G
@@ -1771,15 +1790,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 374,684 | 90.364% |
+| Compiler-generated instructions | 374,697 | 90.367% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 14,986 | 3.614% |
+| Inline assembly in C objects | 14,973 | 3.611% |
 | Standalone assembly, tables and alignment | 19,638 | 4.736% |
 | Precompiled libraries | 0 | 0.000% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 34,624 bytes (8.350% of CODE).**
+**Remaining assembly is 34,611 bytes (8.347% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

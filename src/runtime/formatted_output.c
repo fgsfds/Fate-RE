@@ -23,19 +23,3 @@ void vsprintf_putc(FormatSink *sink, unsigned char ch)
     *sink->next++ = ch;
     ++sink->count;
 }
-
-typedef struct {
-    void *stream;
-    char fields[12];
-    unsigned count;
-} StreamFormatSink;
-
-extern int fputc(int, void *);
-#pragma aux fputc modify exact [eax edx];
-void stream_format_putc(StreamFormatSink *, int);
-#pragma aux stream_format_putc modify exact [eax edx];
-void stream_format_putc(StreamFormatSink *sink, int character)
-{
-    fputc(character, sink->stream);
-    ++sink->count;
-}

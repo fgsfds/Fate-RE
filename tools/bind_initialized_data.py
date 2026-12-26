@@ -23,7 +23,7 @@ def bind_initialized_data(blob, public, size, symbols):
                             read_fixups(blob, allow_unfixed_lidata=True), symbols)
 
 
-def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=None):
+def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=None, frame=(1, 2)):
     """Resolve OMF fields of one DATA segment, including local string references."""
     payload = bytearray(data)
     size = len(payload)
@@ -32,7 +32,7 @@ def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=Non
     for fix in fixups:
         off = fix.offset
         if (fix.segment != segment or fix.width != 4 or fix.location != 9 or fix.relative
-                or fix.frame != (1, 2) or fix.displacement or not 0 <= off <= size - 4
+                or fix.frame != frame or fix.displacement or not 0 <= off <= size - 4
                 or occupied.intersection(range(off, off + 4))):
             raise ValueError(f'Unsupported DATA pointer at {off:#x}')
         addend = struct.unpack_from('<I', payload, off)[0]
@@ -58,6 +58,7 @@ def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=Non
 
 # Anchor, extent and valid PUSH/MOV operands for local string pools.
 LOCAL_STRINGS = {
+    '_no_support_loaded_': ('_float_support_message', 36, {0xb8: (b'Floating-point support not loaded\r\n',)}),
     '__hook387': ('_dpmi_vendor', 16, {0xbe: (b'RATIONAL DOS/4G',)}),
     'confirm_reset_key_bindings_': ('_key_blank_name', 852, {0xb9: (b'KEYBOARD DEFAULTS',)}),
     'run_key_binding_menu_': ('_key_blank_name', 852, {
@@ -71,9 +72,9 @@ LOCAL_STRINGS = {
 def local_string(symbol, segments, fix, instruction):
     """Validate a whole pooled string. The binder adds its OMF offset once."""
     kind, index = fix.target
-    # Small-model hook387 declares DGROUP first. The other callers declare
+    # Small-model members declare DGROUP first. The other callers declare
     # FLAT first. The marker audit and exact binder must agree on the frame.
-    dgroup = 1 if symbol == '__hook387' else 2
+    dgroup = 1 if symbol in ('__hook387', '_no_support_loaded_') else 2
     if (symbol not in LOCAL_STRINGS or kind != 0 or not 0 < index < len(segments)
             or fix.relative or fix.width != 4 or fix.location != 9
             or fix.frame != (1, dgroup) or fix.displacement or len(instruction) != 5):

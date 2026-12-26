@@ -171,6 +171,20 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
     return positions
 
 
+def check_sections(stage, rekit, library, members, ordinals=None):
+    """WLIB adds a timestamp comment. Compare every initialized segment."""
+    if ordinals is None:
+        ordinals = range(1, len(members) + 1)
+    for ordinal, (name, sections) in zip(ordinals, members, strict=True):
+        for section, size, fields in sections:
+            part = report(rekit, 'diff', stage / (name + '.obj'), library,
+                          '--actual-member', str(ordinal), '--segment', section)
+            a, b = part['segments']
+            require(a == b and part['expected_size'] == size and part['bytes_equal']
+                    and part['relocations_equal'] and part['relocation_counts'] == [fields, fields],
+                    f'Different archive section {name}/{section}')
+
+
 def compare_archive(rekit, first, second, archive):
     """Keep the strict result visible, even if the whole difference is explained."""
     command = [sys.executable, rekit, 'lib-diff', first / archive, second / archive]

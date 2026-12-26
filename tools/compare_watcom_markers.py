@@ -13,7 +13,7 @@ from capstone.x86_const import (X86_INS_JMP, X86_OP_IMM, X86_OP_MEM, X86_REG_CS,
 
 from bind_initialized_data import LOCAL_STRINGS, local_string
 from leaf_batch import actor_slice_binder
-from match_objects import read_object
+from match_objects import read_code_object as read_object
 from omf_fixups import read_externals, read_fixups
 from verify_c_leaf import (flat_frame_groups, read_code_fixups, LEAF_CONTEXT_LITERALS,
                            LEAF_CODE_SLICES, LEAVES, DATA_OFFSETS,

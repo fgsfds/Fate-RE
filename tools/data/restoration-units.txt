@@ -87,7 +87,8 @@ runtime/strncmp rtncmp /4r /ms /r /s /or /fpc /zl /zld /nm=strncmp /bt=dos
 runtime/text_output_enabled txtenabl /4r /s /or /bt=dos
 runtime/strcat_segmented catseg /4r /s /or /ot /ms /r /bt=dos
 runtime/formatted_output printfmt
-runtime/float_fallback fltfback
+runtime/common_init rtcommon
+runtime/float_fallback noefgfmt /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=noefgfmt
 runtime/sprintf_putc printput
 runtime/dos_interrupt_helpers rtirq
 runtime/dos_exit exitwrap
@@ -130,7 +131,7 @@ runtime/find_legacy_palette_index oldpal
 runtime/delimiter_map delimmap /4r /ms /r /s /or /fpc /zl /zld /nm=bits /bt=dos
 runtime/tokenize rttok /4r /ms /r /s /or /ol /fpc /zl /zld /nm=strtok /bt=dos
 runtime/find_character rtstrchr /4r /ms /r /s /or /fpc /zl /zld /nm=strchr /bt=dos
-runtime/fatal_error rootfatl
+runtime/fatal_error xmsg /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=xmsg
 runtime/notify_debugger rtdbg /4r /s /or /os /bt=dos
 runtime/allocate_stream_buffer strmbuf
 runtime/stdio_read_character rtfgetc /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
@@ -160,7 +161,7 @@ runtime/parse_format_flags fmtflags /4r /s /or /os /bt=dos
 runtime/parse_format_specifier fmtspc /3r /s /bt=dos
 runtime/itoa rtitoa /4r /ms /r /s /or /fpc /zl /zld /nm=itoa /bt=dos
 runtime/ltoa rtltoa /4r /ms /r /s /or /fpc /zl /zld /nm=ltoa /bt=dos
-runtime/format_stream streamfm /3r /s /bt=dos
+runtime/format_stream fprtf /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=fprtf
 runtime/format_engine prtf /3r /s /bt=dos
 runtime/format_value fmtconv /3r /s /bt=dos
 runtime/spawn_path pathutil /3r /s /bt=dos
@@ -208,7 +209,8 @@ runtime/port_word_io portio
 runtime/hook387 hook387 /4r /ms /r /s /or /fpc /zl /zld /nm=hook387 /bt=dos
 runtime/emulator_init ini387 /4r /s /or /bt=dos /fpc /zl /zld /nm=386inite
 runtime/dos_runtime_transfers rtthunk
-runtime/dos_interrupt_vectors rtgetvec /4r /s /or /os /bt=dos
+runtime/dos_interrupt_vectors d_getvec /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=d_getvec
+runtime/set_interrupt_vector d_setvec /4r /ms /r /s /or /bt=dos /fpc /zl /zld /zp1 /nm=d_setvec
 runtime/errno errno
 runtime/error_addresses erraddr
 runtime/graphics_state gfxstate

@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 import check_defaults
+import check_runtime_io
 from check_storage import check_data, data_scopes, signature
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
 from verify import DEMO, report, require
@@ -54,27 +55,27 @@ DIRECT = {
 # DOS stub length, LE pages, fixups, cross-page pairs, host size, return block, image.
 IMAGES = {
     CLIB105: (11392, 26, 6383, 3, 333, 0x23e20,
-              '335d2f705ade16561c877308e0cb3254150cb738786f894a31b1e67f8e96ebc1'),
+              '484c33d15c62ebbc9ef92373664836ea8a6592cbf669ea5f0addcdb809c4783e'),
     LEGACY: (10832, 26, 6387, 3, 339, 0x23e24,
              '1e56cdaa6ce6875633dfb59a2f5cdf98ac9b1d06ed5cc5b213e25b734bfdffa3'),
 }
 PROVIDERS = {
     CLIB105: """
-        disable enable fwrite fread exit outp sprintf strlen d_getvec d_setvec cstrt386 strcat fopen
+        disable enable fwrite fread exit outp sprintf strlen cstrt386 strcat fopen
         fclose printf seterrno ioalloc qwrit errno flush fputc qread fgetc prtf crwd386 cmain386
         inirt386 seg386 tolower iob open allocfp fseek chktty stinit gtpid ftell lseek
-        _clse nfree remove fprtf nmalloc iomode dosret flushall gtche itoa noefgfmt ltoa toupper
+        _clse nfree remove nmalloc iomode dosret flushall gtche itoa ltoa toupper
         stack386 cinit ___argc isatt umaskval set386 tell initfile ioexit memalloc
-        heapmod unlnk grownear nmemneed xmsg amblksiz __stos minreal heapen sbrk386
+        heapmod unlnk grownear nmemneed amblksiz __stos minreal heapen sbrk386
         enterdb
     """,
     LEGACY: """
-        disable enable fwrite fread exit outp sprintf strlen d_getvec d_setvec cstrt386 strcat fopen
+        disable enable fwrite fread exit outp sprintf strlen cstrt386 strcat fopen
         fclose printf seterrno ioalloc write flush fputc qread fgetc prtf crwd386 cmain386
         inirt386 seg386 tolower iob open allocfp fseek chktty stinit gtpid ftell lseek
-        _clse nfree remove fprtf errno nmalloc iomode dosret stack386 stk386 qwrit flushall
-        gtche itoa noefgfmt ltoa toupper cinit ___argc isatt umaskval set386 tell
-        initfile ioexit memalloc heapmod unlnk grownear nmemneed xmsg amblksiz __stos
+        _clse nfree remove errno nmalloc iomode dosret stack386 stk386 qwrit flushall
+        gtche itoa ltoa toupper cinit ___argc isatt umaskval set386 tell
+        initfile ioexit memalloc heapmod unlnk grownear nmemneed amblksiz __stos
         minreal heapen sbrk386 enterdb
     """,
 }
@@ -219,7 +220,7 @@ def check_edges(code, fields, scopes, data, aliases, epilogue):
     }, 'Changed references to initialized DATA')
 
 
-def verify(stage, rekit, reference=None, controls=None):
+def verify(stage, rekit, reference=None, controls=None, *, crt=None, control=None):
     image = stage / 'updates.exe'
     runtime = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(runtime in IMAGES, 'Unknown board update runtime')
@@ -281,6 +282,8 @@ def verify(stage, rekit, reference=None, controls=None):
         if runtime == LEGACY:
             require(image.read_bytes()[:offset] == reference.read_bytes()[:offset], 'DOS stub differs')
         result['demo'] = inspect(reference, True)
+    result['runtime'] = check_runtime_io.verify(stage, rekit, reference, controls, runtime, expected,
+                                                crt=crt, control=control)
     return result
 
 
@@ -288,15 +291,20 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
-    parser.add_argument('--controls', type=Path, help='Exact build with all 44 CODE and DATA objects')
+    parser.add_argument('--controls', type=Path, help='Exact build with all 49 CODE and DATA objects')
     parser.add_argument('--reference', type=Path)
     parser.add_argument('--repeat', type=Path, help='Second clean WMAKE stage')
+    parser.add_argument('--compare-crt', type=Path, help='Watcom 10.0a DOS CLIB3R archive')
+    parser.add_argument('--compare-updates', type=Path, help='Board trial before introducing rtsrc.lib')
     args = parser.parse_args()
-    result = verify(args.stage, args.rekit, args.reference, args.controls)
+    result = verify(args.stage, args.rekit, args.reference, args.controls,
+                    crt=args.compare_crt, control=args.compare_updates)
     if args.repeat:
         require(args.stage.resolve() != args.repeat.resolve(), 'Use a second stage')
         other = verify(args.repeat, args.rekit, controls=args.controls)
         require((result['code'], result['sha256']) == (other['code'], other['sha256']),
                 'Board update placement changed')
+        require(result['runtime'] == other['runtime'], 'Changed runtime placements')
+        result['runtime_archive'] = compare_archive(args.rekit, args.stage, args.repeat, 'rtsrc.lib')
         result['archive'] = compare_archive(args.rekit, args.stage, args.repeat, 'updates.lib')
     print(json.dumps(result, indent=2))

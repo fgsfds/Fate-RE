@@ -573,6 +573,30 @@
       "object_content_sha256": "e2de7b81a915887739cb466702aee99c24ae0d0e580ec68c231967a280668681"
     },
     {
+      "kind": "missing floating-point support message",
+      "object": "noefgfmt.obj",
+      "bytes": 36,
+      "object_sha256": "90d3d444a144e213533d97195267340a2d507ef3fe4df1f152275ef23d067035",
+      "payload_sha256": "f981a7528b9a6ebfb1e3db4c1f10d93840c410dc67ef18d3c52968cdc27550de",
+      "raw_offset": "0x9d48c",
+      "ds_offset": "0x1e8c",
+      "le_targets": 0,
+      "object_segment": "CONST",
+      "object_content_sha256": "90d3d444a144e213533d97195267340a2d507ef3fe4df1f152275ef23d067035"
+    },
+    {
+      "kind": "runtime floating-point callback defaults",
+      "object": "noefgfmt.obj",
+      "bytes": 8,
+      "object_sha256": "90d3d444a144e213533d97195267340a2d507ef3fe4df1f152275ef23d067035",
+      "payload_sha256": "eee697fd25068b3c66e71069dde76244654828a7e8c6dd8438806f831ffbe58d",
+      "raw_offset": "0xb29d0",
+      "ds_offset": "0x173d0",
+      "le_targets": 2,
+      "object_segment": "_DATA",
+      "object_content_sha256": "90d3d444a144e213533d97195267340a2d507ef3fe4df1f152275ef23d067035"
+    },
+    {
       "kind": "CRT character classes",
       "object": "rtctype.obj",
       "object_sha256": "d4c80146337eec877be02b8ebbf8e4a9985fe07c56589f5351835be5dbf4fd25",
@@ -936,14 +960,6 @@
       "ds_offset": "0x288"
     },
     {
-      "kind": "missing floating-point support message",
-      "binary": "float_message.bin",
-      "bytes": 36,
-      "payload_sha256": "f981a7528b9a6ebfb1e3db4c1f10d93840c410dc67ef18d3c52968cdc27550de",
-      "raw_offset": "0x9d48c",
-      "ds_offset": "0x1e8c"
-    },
-    {
       "kind": "graphics cga device tables",
       "object": "gfxcgat.obj",
       "object_sha256": "6dfb61531cea234b626c1a939f9a4ff85630fb5bbf9db3ae5f6093fff2711f09",
@@ -1029,15 +1045,6 @@
       "raw_offset": "0xaf7ac",
       "ds_offset": "0x141ac",
       "le_targets": 3
-    },
-    {
-      "kind": "runtime floating-point callback defaults",
-      "binary": "float_callbacks.bin",
-      "bytes": 8,
-      "payload_sha256": "eee697fd25068b3c66e71069dde76244654828a7e8c6dd8438806f831ffbe58d",
-      "raw_offset": "0xb29d0",
-      "ds_offset": "0x173d0",
-      "le_targets": 2
     },
     {
       "kind": "runtime spawn callback defaults",

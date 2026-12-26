@@ -12,7 +12,7 @@ from compare_exe import TARGET_SHA256
 from compare_watcom_markers import compare
 from verify_c_leaf import (LEAF_CODE_SLICES,
                            leaf_public_name, leaf_code_bounds)
-from match_objects import read_object
+from match_objects import read_code_object as read_object
 from le_fixups import read_le_fixups
 
 

@@ -415,7 +415,8 @@ OBJECT_NAMES.update(dict.fromkeys(PALETTE_REPLACEMENT, 'palrepl'))
 OBJECT_NAMES['show_intro_'] = 'menuunit'
 OBJECT_NAMES['draw_intro_screen_'] = 'menuunit'
 OBJECT_NAMES['draw_animated_intro_'] = 'menuunit'
-OBJECT_NAMES['fatal_runtime_error_'] = 'rootfatl'
+OBJECT_NAMES['__fatal_runtime_error_'] = 'xmsg'
+OBJECT_NAMES['__exit_with_msg_'] = 'xmsg'
 OBJECT_NAMES['notify_debugger_'] = 'rtdbg'
 OBJECT_NAMES['allocate_stream_buffer_'] = 'strmbuf'
 OBJECT_NAMES['fill_buffer_'] = 'rtfgetc'
@@ -555,7 +556,7 @@ STRCAT_INTRINSIC = ('strcat_prologue_', 'strcat_segment_enter_', 'strcat_scan_co
                     'strcat_epilogue_')
 OBJECT_NAMES.update(dict.fromkeys(STRCAT_INTRINSIC, 'catseg'))
 
-FORMATTED_OUTPUT = ('vsprintf_', 'vsprintf_putc_', 'stream_format_putc_')
+FORMATTED_OUTPUT = ('vsprintf_', 'vsprintf_putc_')
 OBJECT_NAMES.update(dict.fromkeys(FORMATTED_OUTPUT, 'printfmt'))
 OBJECT_NAMES['sprintf_putc_'] = 'printput'
 OBJECT_NAMES['sprintf_'] = 'fmtsp'
@@ -564,7 +565,7 @@ OBJECT_NAMES['parse_format_specifier_'] = 'fmtspc'
 OBJECT_NAMES['format_engine_'] = 'prtf'
 OBJECT_NAMES['convert_format_value_'] = 'fmtconv'
 OBJECT_NAMES['search_and_spawn_'] = 'spsearch'
-OBJECT_NAMES['write_stream_format_'] = 'streamfm'
+OBJECT_NAMES.update(dict.fromkeys(('file_putc_', '__fprtf_'), 'fprtf'))
 OBJECT_NAMES.update(dict.fromkeys(('split_path_', 'path_noop_', 'make_path_'), 'pathutil'))
 OBJECT_NAMES.update(dict.fromkeys(('utoa_', 'itoa_'), 'rtitoa'))
 OBJECT_NAMES.update(dict.fromkeys(('ultoa_', 'ltoa_'), 'rtltoa'))
@@ -577,8 +578,7 @@ OBJECT_NAMES.update(dict.fromkeys(DOS_OPEN, 'rtopen'))
 OBJECT_NAMES['close_file_'] = 'rtclose'
 OBJECT_NAMES['__doclose_'] = 'rtdocls'
 OBJECT_NAMES['__MkTmpFile_'] = 'rttmp'
-DOS_INTERRUPT_VECTORS = ('_dos_getvect_', '_dos_setvect_')
-OBJECT_NAMES.update(dict.fromkeys(DOS_INTERRUPT_VECTORS, 'rtgetvec'))
+OBJECT_NAMES.update({'_dos_getvect_': 'd_getvec', '_dos_setvect_': 'd_setvec'})
 OBJECT_NAMES['__open_flags_'] = 'openflag'
 NEAR_HEAP_BOOKKEEPING = ('unlink_near_heap_', 'free_space_at_break_', 'link_and_initialize_heap_')
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_BOOKKEEPING, 'heapul'))
@@ -635,8 +635,7 @@ OBJECT_NAMES.update(dict.fromkeys(TIMER_IRQ_MASK, 'timerirq'))
 HEAP_REQUEST_ROUTINES = ('round_heap_request_', 'request_more_heap_')
 OBJECT_NAMES.update(dict.fromkeys(HEAP_REQUEST_ROUTINES, 'heaprnd'))
 OBJECT_NAMES['select_shell_switch_'] = 'rtshell'
-FLOAT_FALLBACK = ('__CommonInit_', 'float_support_missing_')
-OBJECT_NAMES.update(dict.fromkeys(FLOAT_FALLBACK, 'fltfback'))
+OBJECT_NAMES.update({'__CommonInit_': 'rtcommon', '_no_support_loaded_': 'noefgfmt'})
 
 DOS_EXIT_WRAPPERS = ('exit_', '_exit_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_EXIT_WRAPPERS, 'exitwrap'))
@@ -646,7 +645,7 @@ OBJECT_NAMES.update(dict.fromkeys(HOOK_CALLBACKS, 'hook387'))
 EMULATOR_CALLBACKS = ('__init_387_emulator', '__fini_387_emulator')
 OBJECT_NAMES.update(dict.fromkeys(EMULATOR_CALLBACKS, 'ini387'))
 DOS_RUNTIME_TRANSFERS = (
-    'console_exit_thunk_', 'shutdown_all_streams_',
+    'shutdown_all_streams_',
     'fnop_', 'skip_register_operation_', 'skip_memory_operation_',
 )
 OBJECT_NAMES.update(dict.fromkeys(DOS_RUNTIME_TRANSFERS, 'rtthunk'))
@@ -3824,8 +3823,8 @@ COMPILER_GROUP_PUBLIC_LAYOUTS = {
     ),
     'rndsst': (('round_single_store', 0), ('round_double_overflow_mask', 10)),
     'rtthunk': (
-        ('console_exit_thunk_', 0), ('shutdown_all_streams_', 5),
-        ('fnop_', 17), ('skip_register_operation_', 17), ('skip_memory_operation_', 17),
+        ('shutdown_all_streams_', 0),
+        ('fnop_', 12), ('skip_register_operation_', 12), ('skip_memory_operation_', 12),
     ),
 }
 COMPILER_GROUP_PUBLIC_LAYOUTS['editor16'] = _editor.GROUP
@@ -3886,10 +3885,11 @@ GROUPS = {
     'fpudsv': (140, ('fsub_m64real_', 'fsubr_m64real_', 'fdiv_m64real_', 'fdivr_m64real_')),
     'ini387': (10, EMULATOR_CALLBACKS),
     'hook387': (291, HOOK_CALLBACKS),
-    'rtthunk': (22, DOS_RUNTIME_TRANSFERS),
+    'rtthunk': (17, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
-    'printfmt': (57, FORMATTED_OUTPUT),
-    'fltfback': (29, FLOAT_FALLBACK),
+    'printfmt': (40, FORMATTED_OUTPUT),
+    'rtcommon': (11, ('__CommonInit_',)),
+    'noefgfmt': (18, ('_no_support_loaded_',)),
     'printput': (19, ('sprintf_putc_',)),
     'fmtsp': (48, ('sprintf_',)),
     'fmtflags': (91, ('parse_format_flags_',)),
@@ -3897,7 +3897,7 @@ GROUPS = {
     'prtf': (641, ('format_engine_',)),
     'fmtconv': (1097, ('convert_format_value_',)),
     'spsearch': (305, ('search_and_spawn_',)),
-    'streamfm': (133, ('write_stream_format_',)),
+    'fprtf': (150, ('file_putc_', '__fprtf_')),
     'pathutil': (341, ('split_path_', 'path_noop_', 'make_path_')),
     'rtitoa': (138, ('utoa_', 'itoa_')),
     'rtltoa': (137, ('ultoa_', 'ltoa_')),
@@ -3909,7 +3909,8 @@ GROUPS = {
     'rtclose': (140, ('close_file_', 'freopen_')),
     'rtdocls': (137, ('__doclose_',)),
     'rttmp': (117, ('hex_digit_', '__MkTmpFile_')),
-    'rtgetvec': (95, DOS_INTERRUPT_VECTORS),
+    'd_getvec': (52, ('_dos_getvect_',)),
+    'd_setvec': (43, ('_dos_setvect_',)),
     'openflag': (180, ('__open_flags_',)),
     'heapul': (257, NEAR_HEAP_BOOKKEEPING),
     'heaprsz': (259, NEAR_HEAP_RESIZE),
@@ -3959,7 +3960,7 @@ GROUPS = {
     'coordmap': (370, COORDINATE_TRANSFORMS),
     'viewbdf': (201, ('draw_view_border_',)),
     'sttext': (197, ('draw_status_message_',)),
-    'rootfatl': (29, ('fatal_runtime_error_',)),
+    'xmsg': (34, ('__exit_with_msg_', '__fatal_runtime_error_')),
     'rtdbg': (38, ('notify_debugger_',)),
     'strmbuf': (168, ('detect_terminal_', 'allocate_stream_buffer_')),
     'rtfread': (458, ('fread_',)),
@@ -4162,7 +4163,8 @@ OBJECT_NAMES['interact_with_sector_sprites_'] = 'pickup'
 
 def verify_group_layout(blob, size, layout):
     """Require one complete CODE group and exact public offsets, including tails."""
-    segments, publics = read_object(blob)
+    from match_objects import read_code_object
+    segments, publics = read_code_object(blob)
     code_segments = [i for i, segment in enumerate(segments[1:], 1) if segment['cls'] == 'CODE']
     if len(code_segments) != 1:
         raise ValueError('Expected exactly one group CODE segment')
@@ -4241,7 +4243,7 @@ def verify_compiler_groups(exe, directory, names=None):
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
             contiguous = name in HMI_GROUPS or name in DESCRIPTOR_UNITS or name in (
-                'hook387', 'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
+                'hook387', 'xmsg', 'fprtf', 'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
                 'demomenu', 'mouseui', 'ctlmenu', 'rtfgetc', 'rtfseek', 'stdwrap', 'rtfclose',
                 'rtrecycl', 'errno', 'rtdoopen', 'rtclose', 'rttmp', 'strmbuf', 'rtflush')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
@@ -4260,7 +4262,7 @@ def verify_compiler_groups(exe, directory, names=None):
             from verify_key_bindings import sections
             sections((directory/'keyunit.obj').read_bytes(), layout=layout)
             continue
-        if name in ('rttok', 'delimmap', 'hook387'):
+        if name in ('rttok', 'delimmap', 'hook387', 'noefgfmt'):
             from verify_runtime_tables import sections
             sections(name, (directory / (name + '.obj')).read_bytes(), layout=layout)
             continue

@@ -1,15 +1,12 @@
-extern int common_init_value;
-extern const char float_support_message[];
-extern void fatal_float_error(int, const char *);
-#pragma aux fatal_float_error "fatal_runtime_error_" parm [edx] [eax] modify exact [eax edx];
-void __CommonInit(void)
+/* Adapted from Deer-RE 66896e14 for the DOS CLIB3R member. */
+extern void __fatal_runtime_error(const char *, int);
+#pragma aux __fatal_runtime_error parm reverse [edx] [eax] modify exact [eax edx];
+
+static void _no_support_loaded(void)
 {
-    common_init_value = 0x8000;
+    __fatal_runtime_error("Floating-point support not loaded\r\n", 1);
 }
 
-void float_support_missing(void);
-#pragma aux float_support_missing modify exact [eax];
-void float_support_missing(void)
-{
-    fatal_float_error(1, float_support_message);
-}
+typedef void FormatHandler(void);
+FormatHandler *__EFG_printf = _no_support_loaded;
+FormatHandler *__EFG_scanf = _no_support_loaded;

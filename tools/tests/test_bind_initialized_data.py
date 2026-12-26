@@ -24,6 +24,22 @@ class InitializedDataBinding(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown DATA pointer'):
             self.bind([fix], {})
 
+    def test_private_callback_uses_target_frame_only_when_requested(self):
+        symbol = '_no_support_loaded_'
+        fixtures = [Fixup(4, k, 4, 9, False, (5, None), (2, 1), 0) for k in (0, 4)]
+        params = (4, bytes(8), [None, symbol], fixtures, {symbol: 23})
+        with self.assertRaisesRegex(ValueError, 'Unsupported DATA'):
+            bind_data_fields(*params)
+        self.assertEqual(bind_data_fields(*params, frame=(5, None)), (pack('<II', 23, 23), {0: 23, 4: 23}))
+
+    def test_small_model_fallback_message(self):
+        pool = dict(name='CONST', cls='DATA', data=b'Floating-point support not loaded\r\n\0')
+        field = Fixup(1, 2, 4, 9, False, (1, 1), (0, 2), 0)
+        args = ('_no_support_loaded_', [None, None, pool], field)
+        self.assertEqual(local_string(*args, b'\xb8' + bytes(4)), '_float_support_message')
+        with self.assertRaises(ValueError):
+            local_string(*args, b'\xb8\1' + bytes(3))
+
     def test_small_model_dpmi_vendor_and_frame(self):
         pool = dict(name='CONST', cls='DATA', data=b'RATIONAL DOS/4G\0')
         insn = b'\xbe' + bytes(4)

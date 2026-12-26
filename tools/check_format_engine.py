@@ -23,7 +23,7 @@ def mirror_alphabets(cpu, memory):
         cpu.mem_write(start - 0x10000, memory[start:end])
 
 
-def check(memory, pattern, expected, *, converted=None, args=b'', stores=(), payload=b''):
+def format_cpu(memory):
     cpu = Uc(UC_ARCH_X86,UC_MODE_32)
     cpu.mem_map(0,len(memory))
     cpu.mem_write(0,memory)
@@ -31,6 +31,11 @@ def check(memory, pattern, expected, *, converted=None, args=b'', stores=(), pay
     cpu.reg_write(UC_X86_REG_GDTR,(0,0x1000,23,0))
     for reg in (UC_X86_REG_DS,UC_X86_REG_ES,UC_X86_REG_SS):
         cpu.reg_write(reg,0x10)
+    return cpu
+
+
+def check(memory, pattern, expected, *, converted=None, args=b'', stores=(), payload=b''):
+    cpu = format_cpu(memory)
     for offset,data in ((PATTERN,pattern+b'\0'),(CURSOR,pack('<I',ARGS)),(ARGS,args),
                         (COUNT,b'\xa5'*32),(STACK,pack('<I',STOP)),(CALLBACK,b'\xc3'),(PAYLOAD,payload)):
         if data:
@@ -80,6 +85,56 @@ def check(memory, pattern, expected, *, converted=None, args=b'', stores=(), pay
         assert cpu.mem_read(COUNT+offset,len(value))==value
 
 
+def check_stream(memory, flags, *, allocate=False, error=None):
+    """Run the real formatter, driver and private callback. Record just the stream I/O."""
+    stream = 0x39a000
+    cpu = format_cpu(memory)
+    cpu.mem_write(stream + 8, pack('<II', 0 if allocate else PAYLOAD, flags))
+    cpu.mem_write(PATTERN, b'ab\0')
+    cpu.mem_write(CURSOR, pack('<I', ARGS))
+    cpu.mem_write(STACK, pack('<I', STOP))
+    calls = {FUNCTION_ADDRESSES[s]: s for s in ('__ioalloc_', 'fputc_', '__flush_')}
+    for address in calls:
+        cpu.mem_write(address, b'\xc3')
+
+    expected = flags & ~0x30
+    temporary = bool(flags & 0x400)
+    events = []
+
+    def visit(cpu, address, size, context):
+        name = calls.get(address)
+        if not name:
+            return
+        arg = cpu.reg_read(UC_X86_REG_EAX)
+        state, = unpack('<I', cpu.mem_read(stream + 12, 4))
+        if name == 'fputc_':
+            assert cpu.reg_read(UC_X86_REG_EDX) == stream
+            events.append((arg, state))
+        else:
+            assert arg == stream
+            events.append((name, state))
+            if name == '__ioalloc_':
+                cpu.mem_write(stream + 8, pack('<I', PAYLOAD))
+        if name == error:
+            cpu.mem_write(stream + 12, pack('<I', state | 0x20))
+
+    cpu.hook_add(UC_HOOK_CODE, visit)
+    for reg, value in ((UC_X86_REG_EAX, stream), (UC_X86_REG_EDX, PATTERN),
+                       (UC_X86_REG_EBX, CURSOR), (UC_X86_REG_ESP, STACK)):
+        cpu.reg_write(reg, value)
+    cpu.emu_start(FUNCTION_ADDRESSES['__fprtf_'], STOP, count=20000)
+    assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
+    active = (expected & ~0x400) | 0x100 if temporary else expected
+    write_error = 0x20 if error == 'fputc_' else 0
+    trace = [('__ioalloc_', expected)] if allocate else []
+    trace.extend([(ord('a'), active), (ord('b'), active | write_error)])
+    if temporary:
+        trace.append(('__flush_', expected | write_error))
+    assert events == trace, events
+    assert cpu.reg_read(UC_X86_REG_EAX) == (0xffffffff if error else 2)
+    assert cpu.mem_read(stream + 12, 4) == pack('<I', flags | (0x20 if error else 0))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executable", type=Path)
@@ -111,4 +166,8 @@ if __name__ == "__main__":
     check(memory, b'%.2hf', b'2.00', args=pack('<I', 0x1ffff))
     check(memory, b'%.3hf', b'-1.500', args=pack('<i', -0x18000))
     check(memory, b'%c%?', b'Z?', args=pack('<I', ord('Z')))
-    print('PASS: 25 printf output, conversion, and %n scenarios')
+    check_stream(memory, 0x132)
+    check_stream(memory, 0x412, allocate=True)
+    check_stream(memory, 0x102, error='fputc_')
+    check_stream(memory, 0x412, error='__flush_')
+    print('PASS: 25 printf output, conversion and %n scenarios, 4 stream scenarios')

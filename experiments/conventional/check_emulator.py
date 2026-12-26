@@ -3,7 +3,7 @@ from collections import Counter
 from hashlib import sha256
 import re
 
-from check_library import LEGACY
+from check_library import LEGACY, check_sections
 from verify import DEMO, report, require
 
 
@@ -26,20 +26,6 @@ MEMBERS = (('386inite', (('_TEXT', 10, 2), ('XI', 6, 1), ('YI', 6, 1))),
            ('emu387', (('_TEXT', 12838, 692), ('_DATA', 122, 0))))
 PUBLICS = ({'__init_387_emulator': 0, '__fini_387_emulator': 5},
            {'__int7_pl3': 888, '__int7_X32VM': 924, '__int7': 1000})
-
-
-def check_sections(stage, rekit, library, members, ordinals=None):
-    """WLIB adds a timestamp comment. Compare every initialized segment."""
-    if ordinals is None:
-        ordinals = range(1, len(members) + 1)
-    for ordinal, (name, sections) in zip(ordinals, members, strict=True):
-        for section, size, fields in sections:
-            part = report(rekit, 'diff', stage / (name + '.obj'), library,
-                          '--actual-member', str(ordinal), '--segment', section)
-            a, b = part['segments']
-            require(a == b and part['expected_size'] == size and part['bytes_equal']
-                    and part['relocations_equal'] and part['relocation_counts'] == [fields, fields],
-                    f'Different archive section {name}/{section}')
 
 
 def placements(rekit, image, library, link_map=None, *, vendor=False):
