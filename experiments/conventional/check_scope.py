@@ -72,6 +72,10 @@ def trials():
     yield units(check_hmi.CODE)
     # syncplay reuses the complete netlink archive and both engine heap entries.
     yield units(check_syncplay.UNITS)
+    # Only the continuous playback block and the CRT RNG add new ranges.
+    # Keep the four previously checked helpers here to reject partial overlaps.
+    yield units(check_updates.PLAYBACK) + units({name: check_updates.DIRECT[name]
+                                                for name in ('inpsnap', 'frmtime', 'inside', 'updsect', 'randcrt')})
 
 
 def verify(image):

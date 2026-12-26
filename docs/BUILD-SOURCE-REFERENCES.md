@@ -278,6 +278,15 @@ flush-mask assignments from Deer's `src/runtime/fputc.c`. Removing the ECX
 constraint preserved each compiler's bytes, publics and fixups. Watcom 10.5
 produces Fate's 164-byte routine. The 179-byte 10.0a output remains a control.
 
+Reviewing `src/do_interpolations.c` in Deer-RE at
+`6a0f33d7371154a421b4c5faac7bb290b728011c` suggested checking wraparound
+at both ends of the fixed-point multiply. Fate's existing
+[Build-derived routine](../src/fate/interpolation_draw.c) reads the global
+ratio and caches consecutive equal deltas. Unsigned subtraction and addition
+make the observed 32-bit wrap explicit. The [fixture](../tools/check_interpolation.py)
+also covers the most negative delta and both signed ratio limits. The comparison
+contributed the test idea. Fate uses its own source, ABI and object code.
+
 Compared with `8f9995bb`, 139 arithmetic expansions and the 120 Mode X
 instructions add 952 bytes of evidence. The bundled build accounts for
 784 of these as inline assembly and 144 as standalone assembly. The

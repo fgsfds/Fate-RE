@@ -5,11 +5,8 @@ import argparse
 import json
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import *
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-from match_objects import index as omf_index
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES,
-                           bind_leaf_details, verify_leaf_relocations, parsed_leaf_object)
+from check_start_hook import DS
+from ripple_fixture import Ripple
 
 ENTRY, STOP, STACK, TEXTURE = 0x2eb57, 0x3fff00, 0x3ff000, 0x380000
 COUNT, FRAME, RADII, SPEED = 0x770e0, 0x770f4, 0x62fcc, 0x630fc
@@ -50,12 +47,12 @@ def expected(texture, radii, xs, ys, count, draws, speed):
     return output, radii, xs, ys, count, random_index, pixels
 
 
-def exercise(memory, count, seed, body=None):
+def exercise(memory, count, seed, body=None, entry=ENTRY):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
     if body is not None:
-        cpu.mem_write(ENTRY, body)
+        cpu.mem_write(entry, body)
     def put(offset, values):
         cpu.mem_write(DS + offset, struct.pack('<' + 'I' * len(values),
                                              *(v & 0xffffffff for v in values)))
@@ -92,7 +89,7 @@ def exercise(memory, count, seed, body=None):
         uc.reg_write(UC_X86_REG_ESP, esp + 4)
         uc.reg_write(UC_X86_REG_EIP, ret)
     cpu.hook_add(UC_HOOK_CODE, rng, begin=0x602d0, end=0x602d0)
-    cpu.emu_start(ENTRY, STOP, count=500000)
+    cpu.emu_start(entry, STOP, count=500000)
     assert cpu.reg_read(UC_X86_REG_EIP) == STOP
     assert cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert cpu.mem_read(STACK + 4, 16) == b'\xcc' * 16
@@ -217,30 +214,6 @@ def check_border(code, seed, alignment):
         expected_plane[17029 + i] = pixels[i] & 31
     assert cpu.mem_read(DS + BUFFER - 1, 17162) == b'\xa7' + expected_plane + b'\xa7'
     assert cpu.mem_read(source - 16, 16416) == b'\xcc' * 16 + pixels + b'\xdd' * 16
-
-
-def mutate_border_guard(blob, relative):
-    _, publics, *_ = parsed_leaf_object(blob)
-    segment, public_start, _ = next(row for row in publics if row[2] == 'ripple_border_columns_')
-    target, changed, cursor = public_start + relative, bytearray(blob), 0
-    while cursor < len(blob):
-        kind = blob[cursor]
-        length = int.from_bytes(blob[cursor + 1:cursor + 3], 'little')
-        end = cursor + 3 + length
-        if kind in (0xa0, 0xa1):
-            data = blob[cursor + 3:end - 1]
-            seg, position = omf_index(data, 0)
-            width = 4 if kind == 0xa1 else 2
-            origin = int.from_bytes(data[position:position + width], 'little')
-            payload = position + width
-            if seg == segment and origin <= target < origin + len(data) - payload:
-                changed[cursor + 3 + payload + target - origin] ^= 1
-                changed[end - 1] = 0
-                changed[end - 1] = (-sum(changed[cursor:end])) & 255
-                return bytes(changed)
-        cursor = end
-    raise AssertionError('Missing compiler border-copy guard bytes')
-
 
 
 def particle_cpu(code, entry):
@@ -389,37 +362,11 @@ def main():
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     executable = args.exe.read_bytes()
-    memory = image(executable)
-    obj = (args.build / 'ripsum.obj').read_bytes()
-    code = None
-    for symbol in ('ripple_sum_first_', 'ripple_sum_second_',
-                   'ripple_sum_third_', 'ripple_sum_fourth_'):
-        raw, size = LEAVES[symbol]
-        body, bindings = bind_leaf_details(obj, symbol, DATA_OFFSETS,
-                                           address=raw - 0x25600,
-                                           functions=FUNCTION_ADDRESSES)
-        assert body == executable[raw:raw + size]
-        verify_leaf_relocations(body, bindings, read_le_fixups(executable)['pointers'],
-                                raw - 0x25600)
-        assert not bindings
-        if code is not None:
-            assert body == code
-        code = body
-    controls = {}
-    obj_control = (args.build / 'ripctl.obj').read_bytes()
-    for symbol, kind in (('ripple_spawn_limit_phase_', 'limit'),
-                         ('ripple_mask_row_phase_', 'row')):
-        raw, size = LEAVES[symbol]
-        body, bindings = bind_leaf_details(obj_control, symbol, DATA_OFFSETS,
-                                           address=raw - 0x25600,
-                                           functions=FUNCTION_ADDRESSES)
-        assert body == executable[raw:raw + size]
-        verify_leaf_relocations(body, bindings, read_le_fixups(executable)['pointers'],
-                                raw - 0x25600)
-        relocated, _ = bind_leaf_details(
-            obj_control, symbol, {name: DS + off for name, off in DATA_OFFSETS.items()},
-            address=raw - 0x25600, functions=FUNCTION_ADDRESSES)
-        controls[kind] = relocated
+    unit = Ripple(executable, args.build)
+    native, memory = unit.loaded, unit.memory
+    code = native[601:639]
+    assert all(native[start:start+38] == code for start in (644, 704, 755))
+    controls = {'limit': native[11:33], 'row': native[369:401]}
     for value in range(33):
         check_control_leaf(controls['limit'], 'limit', value)
     for value in (0, 1, 7, 255):
@@ -437,32 +384,10 @@ def main():
     assert altered[28] == 0x7f
     altered[28] = 0x7e
     require_rejected(lambda: check_control_leaf(bytes(altered), 'row', 1))
-    border_obj = (args.build / 'ripbord.obj').read_bytes()
-    border_code = b''
-    for symbol in ('ripple_border_initialize_', 'ripple_border_loop_'):
-        raw, size = LEAVES[symbol]
-        body, bindings = bind_leaf_details(border_obj, symbol, DATA_OFFSETS,
-                                           address=raw - 0x25600,
-                                           functions=FUNCTION_ADDRESSES)
-        assert body == executable[raw:raw + size]
-        verify_leaf_relocations(body, bindings, read_le_fixups(executable)['pointers'],
-                                raw - 0x25600)
-        relocated, _ = bind_leaf_details(
-            border_obj, symbol, {name: DS + off for name, off in DATA_OFFSETS.items()},
-            address=raw - 0x25600, functions=FUNCTION_ADDRESSES)
-        border_code += relocated
+    border_code = native[410:450]
     for seed in range(4):
         for alignment in range(4):
             check_border(border_code, seed, alignment)
-    for offset in (0, 5):
-        altered_obj = mutate_border_guard(border_obj, offset)
-        try:
-            bind_leaf_details(altered_obj, 'ripple_border_initialize_', DATA_OFFSETS,
-                              address=0x2ecf1, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) == 'Unlinked ripple pixel copy differs'
-        else:
-            raise AssertionError('Unlinked border guard mutation escaped')
     altered = bytearray(border_code)
     assert altered[13] == 0x1f
     altered[13] = 0x1e
@@ -471,21 +396,8 @@ def main():
     assert altered[38] == 0x7c
     altered[38] = 0x7e
     require_rejected(lambda: check_border(bytes(altered), 0, 0))
-    particle_obj = (args.build / 'rippart.obj').read_bytes()
-    particles = {}
-    for symbol, kind in (('ripple_store_y_phase_', 'slot'),
-                         ('ripple_floor_phase_', 'floor'),
-                         ('ripple_advance_radius_phase_', 'radius')):
-        raw, size = LEAVES[symbol]
-        body, bindings = bind_leaf_details(particle_obj, symbol, DATA_OFFSETS,
-                                           address=raw - 0x25600,
-                                           functions=FUNCTION_ADDRESSES)
-        assert body == executable[raw:raw + size]
-        verify_leaf_relocations(body, bindings, read_le_fixups(executable)['pointers'],
-                                raw - 0x25600)
-        particles[kind], _ = bind_leaf_details(
-            particle_obj, symbol, {name: DS + off for name, off in DATA_OFFSETS.items()},
-            address=raw - 0x25600, functions=FUNCTION_ADDRESSES)
+    particles = {'slot': native[77:110], 'floor': native[249:263],
+                 'radius': native[271:344]}
     for value in range(256):
         check_floor(particles['floor'], value)
     for slot in range(32):
@@ -518,21 +430,9 @@ def main():
         assert str(error) == 'Particle publication write order differs'
     else:
         raise AssertionError('Reordered removal publication escaped the oracle')
-    x_pieces = []
-    for symbol in ('ripple_x_draw_', 'ripple_x_index_', 'ripple_x_store_'):
-        raw, size = LEAVES[symbol]
-        body, bindings = bind_leaf_details(particle_obj, symbol, DATA_OFFSETS,
-                                           address=raw - 0x25600,
-                                           functions=FUNCTION_ADDRESSES)
-        assert body == executable[raw:raw + size]
-        verify_leaf_relocations(body, bindings, read_le_fixups(executable)['pointers'],
-                                raw - 0x25600)
-        relocated, _ = bind_leaf_details(
-            particle_obj, symbol, {name: DS + off for name, off in DATA_OFFSETS.items()},
-            address=raw - 0x25600, functions=FUNCTION_ADDRESSES)
-        x_pieces.append(relocated)
-    x_natural = b''.join(x_pieces)
-    x_ordered = x_pieces[0] + b'\x89\xcd' + x_pieces[1] + b'\x29\xf5' + x_pieces[2]
+    # Also exercise the stores in isolation from the interleaved countdown.
+    x_ordered = native[48:69]
+    x_natural = native[48:50] + native[52:60] + native[62:69]
     assert executable[0x54189:0x5418b] == b'\x89\xcd'
     assert executable[0x54193:0x54195] == b'\x29\xf5'
     draws = (0, 1, 127, 128, 0xffffffff, 0x80000155)
@@ -551,22 +451,8 @@ def main():
     assert altered[12:14] == b'\x29\xf5'
     altered[12] = 0x01
     require_rejected(lambda: check_particle(bytes(altered), 'xslot', 0, draw=127, remaining=0))
-    corner_pieces = []
-    for symbol in ('ripple_corners_load_', 'ripple_corners_mask_', 'ripple_corners_store_'):
-        raw, size = LEAVES[symbol]
-        body, bindings = bind_leaf_details(border_obj, symbol, DATA_OFFSETS,
-                                           address=raw - 0x25600,
-                                           functions=FUNCTION_ADDRESSES)
-        assert body == executable[raw:raw + size]
-        verify_leaf_relocations(body, bindings, read_le_fixups(executable)['pointers'],
-                                raw - 0x25600)
-        relocated, _ = bind_leaf_details(
-            border_obj, symbol, {name: DS + off for name, off in DATA_OFFSETS.items()},
-            address=raw - 0x25600, functions=FUNCTION_ADDRESSES)
-        corner_pieces.append(relocated)
-    corner_natural = b''.join(corner_pieces)
-    corner_ordered = (corner_pieces[0] + b'\x89\xd6' + corner_pieces[1]
-                      + b'\x31\xed' + corner_pieces[2])
+    corner_ordered = native[509:558]
+    corner_natural = native[509:547] + native[549:551] + native[553:558]
     assert executable[0x5437a:0x5437c] == b'\x89\xd6'
     assert executable[0x5437e:0x54380] == b'\x31\xed'
     for seed in range(4):
@@ -601,13 +487,11 @@ def main():
     require_rejected(lambda: exercise(bytes(altered_image), 32, 2))
     result = dict(status='PASS', parent_cases=32, leaf_cases=len(samples),
                   mutation_controls=16, spawn_limit_cases=33, masked_row_cases=16,
-                  border_cases=16, unlinked_border_guard_controls=2,
+                  border_cases=16,
                   slot_cases=192, pixel_floor_cases=256, radius_cases=radius_cases,
                   x_slot_cases=192, x_interleaving_cases=96, corner_cases=16,
-                  corner_interleaving_cases=16, linked_c_bytes=428,
-                  unique_compiler_body_bytes=314, unlinked_return_bytes=9,
-                  unlinked_border_context_bytes=7,
-                  le_sites=23)
+                  corner_interleaving_cases=16, linked_c_bytes=len(native),
+                  le_sites=len(unit.refs))
     if args.output:
         args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))

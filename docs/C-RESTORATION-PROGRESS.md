@@ -3,6 +3,24 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Water animation, playback and teleportation
+
+[Water animation](../src/fate/animate_ripple_texture.c) now compiles as one
+855-byte function with Watcom 10.5 and 10.0a. It replaces 81 placements from
+12 C objects. All 37 DATA references and both calls to the random number
+generator come from the compiler. The eight ripple fixtures check the complete
+object, including a [second load address](../tools/check_ripple_control.py),
+particle write order, the seven-neighbor stencil and the four output lanes.
+These bytes already counted as C.
+
+[Playback](../src/fate/run_recorded_session.c) and input history now share
+the [five-byte record](../src/fate/syncin.h). [Sprite teleportation](../src/fate/teleport_sprite.c)
+reads the sector from the [engine sprite](../src/engine/bsprite.h).
+The [relocated test](../tools/check_teleport_sprite.py) checks the coordinate
+copy before the sector change and the visibility bit afterwards.
+The [WLINK trial](../experiments/conventional/README.md#linked-board-updates)
+keeps 15,761 consecutive bytes from board entry through saving a slot.
+
 ### Display setup and engine geometry
 
 [Display setup](../src/engine/setgamemode_display.c) now covers the

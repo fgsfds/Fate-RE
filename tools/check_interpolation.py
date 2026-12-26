@@ -51,7 +51,11 @@ def bodies(exe, simulation, drawing):
     return original, compiled
 
 
-def exercise(code, ratio):
+def signed_word(value):
+    return (value + 0x80000000) % 0x100000000 - 0x80000000
+
+
+def exercise(code, ratio, old, live):
     uc = Uc(UC_ARCH_X86, UC_MODE_32)
     uc.mem_map(0x10000, 0x1f0000)
     for address, data in code.items():
@@ -76,8 +80,6 @@ def exercise(code, ratio):
     for fn in (2, 3, 4):
         call(fn)
     check('_numinterpolations', 0)
-    old = (100, -30, -65, 8)
-    live = (-9, 123, 88, 8)
     locations = tuple(VALUES + 4 * i for i in range(len(old)))
     uc.mem_write(VALUES - 4, words(-11, 1, 2, 3, 4, -12))
     for ptr in (*locations, locations[1]):
@@ -94,7 +96,8 @@ def exercise(code, ratio):
     uc.mem_write(VALUES, words(*live))
     call(3)
     check('_bakipos', *live)
-    result = [a + (((b - a) * ratio) >> 16) for a, b in zip(old, live)]
+    # SUB wraps before IMUL. SHRD keeps product bits 16..47, then ADD wraps again.
+    result = [signed_word(a + ((signed_word(b - a) * ratio) >> 16)) for a, b in zip(old, live)]
     assert uc.mem_read(VALUES - 4, 24) == words(-11, *result, -12)
     call(4)
     assert uc.mem_read(VALUES - 4, 24) == words(-11, *live, -12)
@@ -118,7 +121,15 @@ if __name__ == '__main__':
     parser.add_argument('simulation', type=Path)
     parser.add_argument('drawing', type=Path)
     args = parser.parse_args()
+    low, high = -0x80000000, 0x7fffffff
+    positions = (
+        ((100, -30, -65, 8), (-9, 123, 88, 8)),
+        ((high, low, high - 1, low + 1), (low, high, low + 1, high - 1)),
+        # Adjacent equal deltas use the cached scale, including the most negative delta.
+        ((0, high, 0, low), (low, -1, high, -1)),
+    )
     for code in bodies(args.exe.read_bytes(), args.simulation.read_bytes(), args.drawing.read_bytes()):
-        for ratio in (0, 1, 0x8000, 0xffff, 0x10000, 0x14000, -0x4000):
-            exercise(code, ratio)
-    print('PASS: five functions, 329 bytes, 30 LE pointers, seven ratios for both builds')
+        for ratio in (0, 1, 0x8000, 0xffff, 0x10000, 0x14000, -0x4000, low, high):
+            for old, live in positions:
+                exercise(code, ratio, old, live)
+    print('PASS: five functions, 329 bytes, 30 LE pointers, 27 interpolation cases per image')

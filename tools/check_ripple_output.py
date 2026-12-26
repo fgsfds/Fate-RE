@@ -3,19 +3,14 @@ import argparse,json,struct
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
-from check_start_hook import DS,image
-from le_fixups import read_le_fixups
-from verify_c_leaf import *
+from check_start_hook import DS
+from ripple_fixture import BASE,Ripple
+from verify_c_leaf import DATA_OFFSETS
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--exe',type=Path,required=True);p.add_argument('--build',type=Path,required=True)
 p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-exe=a.exe.read_bytes();image(exe);obj=(a.build/'ripout.obj').read_bytes();codes={}
-for symbol,kind in (('ripple_output_row_phase_','row'),('ripple_store_output_phase_','store')):
- raw,size=LEAVES[symbol]
- code,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=raw-0x25600)
- assert code==exe[raw:raw+size]
- verify_leaf_relocations(code,refs,read_le_fixups(exe)['pointers'],raw-0x25600)
- codes[kind],_=bind_leaf_details(obj,symbol,{k:DS+v for k,v in DATA_OFFSETS.items()},address=raw-0x25600)
+native=Ripple(a.exe.read_bytes(),a.build).loaded
+codes={'row':native[563:594],'store':native[808:816]}
 STACK,STOP=0x3ff000,0x3fff00
 def exercise(code,kind,row=0,index=0,alignment=0,word=0):
  entry=0x2ed8a if kind=='row' else 0x2ee7f
@@ -57,20 +52,8 @@ for kind,offset in (('row',28),('store',2)):
  try:exercise(bytes(changed),kind)
  except AssertionError:pass
  else:raise AssertionError('Output handoff mutation escaped')
-controls={}
-for symbol,kind,object_name in (
- ('ripple_mask_begin_phase_','begin','ripout'),
- ('ripple_output_word_guard_phase_','word_guard','riploop'),
- ('ripple_output_row_increment_phase_','increment','riploop'),
- ('ripple_output_row_guard_phase_','row_guard','riploop')):
- raw,size=LEAVES[symbol];loaded=raw-0x25600
- blob=(a.build/(object_name+'.obj')).read_bytes()
- code,refs=bind_leaf_details(blob,symbol,DATA_OFFSETS,address=loaded,functions=FUNCTION_ADDRESSES)
- assert code==exe[raw:raw+size]
- verify_leaf_relocations(code,refs,read_le_fixups(exe)['pointers'],loaded)
- code,_=bind_leaf_details(blob,symbol,{k:DS+v for k,v in DATA_OFFSETS.items()},
-                          address=loaded,functions=FUNCTION_ADDRESSES)
- controls[kind]=(loaded,code)
+controls={key:(BASE+start,native[start:end]) for key,start,end in (
+ ('begin',358,365),('word_guard',816,826),('increment',826,827),('row_guard',827,845))}
 
 def control(kind,left=0,right=0,frame_count=0):
  entry,code=controls[kind]

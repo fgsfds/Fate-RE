@@ -39,10 +39,12 @@ def data_scopes(stage, rekit, controls, objects_by_name, expected, *, segment='_
     return scopes[:count]
 
 
-def check_data(stage, rekit, image, scopes, demo, objects_by_name):
+def check_data(stage, rekit, image, scopes, demo, objects_by_name, *, segment=None):
     objects = [stage / (name + '.obj') for name in objects_by_name]
     options = [] if demo else ['--wlink-map', image.with_suffix('.map'), '--require-all-members',
                                '--require-clean-map']
+    if segment:
+        options.extend(['--segment', segment, '--unique-nonempty'])
     proof = report(rekit, 'omf-candidates', image, *objects, '--data', '--object', '2', *options)
     if not demo:
         proof_map = proof['wlink_map']

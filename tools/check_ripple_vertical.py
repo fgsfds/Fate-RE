@@ -1,4 +1,4 @@
-"""Compare both compiled vertical border contexts and exercise each loop entry."""
+"""Check the vertical phase in the complete ripple object."""
 import argparse
 from hashlib import sha256
 import json
@@ -6,9 +6,8 @@ from pathlib import Path
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import *
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-import verify_c_leaf as verifier
+from check_start_hook import DS
+from ripple_fixture import BASE, SOURCE, Ripple
 
 ENTRY, END, STACK, TEXTURE = 0x2ed1d, 0x2ed54, 0x3ff000, 0x380000
 BORDER_OFFSET = 0x6331c
@@ -18,29 +17,12 @@ parser.add_argument('--build',type=Path,required=True)
 parser.add_argument('--output',type=Path,required=True)
 args=parser.parse_args()
 reference=args.exe.read_bytes()
-assert sha256(reference).hexdigest()==verifier.TARGET_SHA256
-obj=(args.build/'ripbord.obj').read_bytes()
-source=Path(__file__).resolve().parents[1].joinpath('src/fate/ripple_border.c').read_bytes()
-fixups = read_le_fixups(reference)['pointers']
-spans = ((0x2ed1d, 11, 'ripple_vertical_head_'), (0x2ed29, 35, 'ripple_vertical_tail_'))
-memory = image(reference)
+unit = Ripple(reference, args.build)
+relocations = unit.sites(ENTRY, END)
 cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-cpu.mem_map(0, len(memory))
-cpu.mem_write(0, memory)
-relocations = 0
-for start, size, public in spans:
-    symbol = f'{public}check_'
-    verifier.LEAF_CODE_SLICES[symbol] = (public, 0, size, size+1)
-    verifier.LEAF_CONTEXT_SUFFIXES[public] = b'\xc3'
-    verifier.FUNCTION_ADDRESSES[public] = start
-    code, bindings = verifier.bind_leaf_details(
-        obj, symbol, verifier.DATA_OFFSETS, address=start)
-    assert code == reference[start+0x25600:start+0x25600+size], (public, code.hex())
-    verifier.verify_leaf_relocations(code, bindings, fixups, start)
-    loaded, _ = verifier.bind_leaf_details(
-        obj, symbol, {k: DS+v for k,v in verifier.DATA_OFFSETS.items()}, address=start)
-    cpu.mem_write(start, loaded)
-    relocations += len(bindings)
+cpu.mem_map(0, len(unit.memory))
+cpu.mem_write(0, unit.memory)
+cpu.mem_write(BASE, unit.loaded)
 
 count = 0
 for seed in range(4):
@@ -80,9 +62,9 @@ for seed in range(4):
         count += 1
 
 report = {
-    'status': 'PASS', 'cases': count, 'exact_code_bytes': sum(s[1] for s in spans),
-    'exact_data_relocations': relocations, 'guarded_private_suffixes': ['c3','c3'],
-    'object_sha256': sha256(obj).hexdigest(), 'source_sha256': sha256(source).hexdigest(),
+    'status': 'PASS', 'cases': count, 'exact_code_bytes': END-ENTRY,
+    'exact_data_relocations': relocations,
+    'object_sha256': sha256(unit.blob).hexdigest(), 'source_sha256': sha256(SOURCE.read_bytes()).hexdigest(),
 }
 output = json.dumps(report,indent=2)
 args.output.write_text(output+'\n')

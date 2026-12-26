@@ -743,7 +743,7 @@ differed only in the eight member timestamps.
 ## Linked board updates
 
 The [WLIB list](updates.lst) puts five complete objects in their demo order.
-The [response file](updates.rsp) adds twenty loose CODE objects and five
+The [response file](updates.rsp) adds 32 loose CODE objects and seven
 initialized DATA objects. The [host](uphost.c), [slot storage](svhost.c)
 and [shared return](mirret.asm) stand in for missing providers.
 Use this executable for link checks only.
@@ -755,7 +755,7 @@ python experiments/conventional/check_updates.py $a $rekit --reference work/refe
 ```
 
 Add `-Watcom100a $watcom100a` to both builds for the older compiler,
-linker, extender and runtime. The optional controls are the 30 loose
+linker, extender and runtime. The optional controls are the 44 loose
 objects from a verified exact build. They enter only the post-link check.
 
 | Object | CODE bytes | Absolute | Relative | WLINK address | Demo address |
@@ -765,39 +765,52 @@ objects from a verified exact build. They enter only the post-link check.
 | `sprview` | 895 | 69 | 1 | `0x10db4` | `0x2a1ef` |
 | `tagcode` | 3,579 | 253 | 21 | `0x11133` | `0x2a56e` |
 | `hitdisp` | 132 | 6 | 4 | `0x11f2e` | `0x2b369` |
-| `boardent` | 541 | 31 | 2 | `0x1f359` | `0x2e133` |
-| `gamekeys` | 1,078 | 97 | 8 | `0x1f6fd` | `0x2f035` |
-| `loadslot` | 5,432 | 254 | 244 | `0x1fb33` | `0x2f46b` |
-| `saveslot` | 5,409 | 253 | 242 | `0x2106b` | `0x309a3` |
-| `krecip` | 60 | 5 | 0 | `0x229f5` | `0x4ca6e` |
+| `inpsnap` | 129 | 15 | 0 | `0x1f359` | `0x2d1bd` |
+| `boardent` | 541 | 31 | 2 | `0x1f3da` | `0x2e133` |
+| `playrec` | 475 | 40 | 13 | `0x1f5f7` | `0x2e350` |
+| `boardvp` | 209 | 9 | 7 | `0x1f7d2` | `0x2e52b` |
+| `spawnpos` | 507 | 15 | 3 | `0x1f8a3` | `0x2e5fc` |
+| `telepdst` | 501 | 20 | 6 | `0x1fa9e` | `0x2e7f7` |
+| `telepspr` | 182 | 7 | 2 | `0x1fc93` | `0x2e9ec` |
+| `ripinit` | 181 | 8 | 2 | `0x1fd49` | `0x2eaa2` |
+| `ripflow` | 855 | 37 | 2 | `0x1fdfe` | `0x2eb57` |
+| `animstep` | 243 | 24 | 2 | `0x20155` | `0x2eeae` |
+| `anim` | 148 | 10 | 1 | `0x20248` | `0x2efa1` |
+| `gamekeys` | 1,078 | 97 | 8 | `0x202dc` | `0x2f035` |
+| `loadslot` | 5,432 | 254 | 244 | `0x20712` | `0x2f46b` |
+| `saveslot` | 5,409 | 253 | 242 | `0x21c4a` | `0x309a3` |
+| `krecip` | 60 | 5 | 0 | `0x23722` | `0x4ca6e` |
+| `randcrt` | 58 | 1 | 2 | `0x23c96` | `0x602ca` |
 
-The two animation objects, `gamekeys`, `loadslot` and `saveslot` cover
-12,310 consecutive bytes in both images. WLINK resolves the board's neighbor test to the
-restored portal search and binds the handler's CODE address in the
-installer. The CRT supplies the vector services and `__GETDS`.
+Board entry through the slot writer occupies 15,761 consecutive bytes in both
+images. WLINK resolves playback calls to the input snapshot, board entry, frame
+timer reset and keyboard restoration. The two slot procedures use the crusher
+transfers. Teleportation uses the engine sector lookup and sprite list update.
+The ripple loop calls the restored CRT random number generator twice.
+The CRT library supplies the port writer, vector services and `__GETDS`.
+The palette and viewport callbacks still use stand-ins.
 
-Both slot procedures use the real crusher transfers and the packed
-input records. Loading calls board entry, which uses the engine's
-sprite insertion routine. The palette callback is a stand-in.
-The [checker](check_updates.py) compares all 77,473 bytes of game and
-engine CODE, 6,009 absolute and 628 relative fields, and 7,695 bytes of
-initialized game DATA. The five DATA objects supply 57 public symbols.
-The checker follows 210 references to those objects, including 94 to the
-interaction state shared with the startup trial. It verifies 447 external
-names and 388 distinct providers against the demo. The sprite switch accounts for 53 destinations and two table
-references. Seventeen calls from the archive reach linked game or engine
-functions. The progress table counts the five archive members and
-`gamekeys.obj` once, for 9,176 bytes and 633 absolute fields. The two slot
-routines, board entry and reciprocal add 11,442 bytes and 543 sites.
-The square root and sprite list routines already have coverage in other trials.
+The [checker](check_updates.py) compares 81,088 CODE bytes, 6,179 absolute
+and 669 relative fields. Seven initialized objects supply 8,671 bytes and
+107 public symbols. The checker follows 246 references to these objects,
+including the keyboard settings, timing fields and frame rate format.
+It verifies 508 external names and 439 distinct providers against the demo.
+The sprite switch accounts for 53 destinations and two table references.
+Eighteen calls from the archive reach linked game or engine functions.
+
+The progress table counts the archive members and `gamekeys` once, for
+9,176 bytes and 633 absolute fields. The slot procedures and board entry
+supply 11,382 bytes and 538 sites. The seven objects between board entry and
+animation plus the CRT random number generator add 2,968 bytes and 137 sites.
+The renderer, collision and multiplayer trials already cover the other helpers.
 
 Both clean stages for each runtime produced identical executables. WLIB
 archives differed only in the five member timestamps.
 
 | Runtime | LE records | Unique sites | SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 6,200 | 6,197 | `001c547dbcec713250695cf2742a14f2076a1d64c5d95963b842d0d0ca03e6b0` |
-| 10.0a | 6,204 | 6,201 | `3e9aa0108c3c5200510d411ed36af330dfba03c293d3288e7a147f7a21ed6cd4` |
+| 10.5 | 6,383 | 6,380 | `335d2f705ade16561c877308e0cb3254150cb738786f894a31b1e67f8e96ebc1` |
+| 10.0a | 6,387 | 6,384 | `1e56cdaa6ce6875633dfb59a2f5cdf98ac9b1d06ed5cc5b213e25b734bfdffa3` |
 
 ## Linked board paths
 

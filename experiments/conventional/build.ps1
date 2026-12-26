@@ -553,6 +553,21 @@ if ($Target -in 'defaults', 'updates') {
             'src/fate/animation_defaults.c' = 'animdefs.c'
             'src/fate/level_animation_data.c' = 'framedat.c'
             'src/fate/initialize_board_entry.c' = 'boardent.c'
+            'src/fate/run_recorded_session.c' = 'playrec.c'
+            'src/fate/input_snapshot.c' = 'inpsnap.c'
+            'src/fate/initialize_board_sprite_state.c' = 'boardvp.c'
+            'src/fate/find_spawn_position.c' = 'spawnpos.c'
+            'src/fate/resolve_teleport_destination.c' = 'telepdst.c'
+            'src/fate/teleport_sprite.c' = 'telepspr.c'
+            'src/fate/copybuf.h' = 'copybuf.h'
+            'src/fate/initialize_ripple_tables.c' = 'ripinit.c'
+            'src/fate/animate_ripple_texture.c' = 'ripflow.c'
+            'src/fate/interaction_configuration.c' = 'cfgdata.c'
+            'src/engine/frame_timing.c' = 'frmtime.c'
+            'src/engine/video_messages.c' = 'vidmsgs.c'
+            'src/engine/inside.c' = 'inside.c'
+            'src/engine/updatesector.c' = 'updsect.c'
+            'src/runtime/random.c' = 'randcrt.c'
             'src/fate/save_game.c' = 'svgame.c'
             'src/fate/save_game_strings.c' = 'svtext.c'
             'src/fate/svtext.h' = 'svtext.h'
@@ -908,10 +923,12 @@ if ($isolated) {
         if ($Target -eq 'updates') {
             if ($rules -notmatch '(?mi)^SVHEADERS\s*=\s*(.+)$') { throw 'Missing slot header list' }
             $rules = $rules.Replace('$(SVHEADERS)', $Matches[1].Trim())
-            $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'boardent', 'animstep', 'anim',
-                        'gamekeys', 'loadslot', 'saveslot', 'prestep', 'interp', 'statadj', 'clbox', 'krand',
-                        'getangle', 'ksqrt', 'krecip', 'sprlists', 'animdefs', 'framedat', 'actstate', 'svtext', 'sprdefs',
-                        'svhost', 'uphost', 'sprret'
+            $members += 'actinit', 'initseq', 'crushers', 'flatsp', 'crushvw', 'inpsnap', 'boardent',
+                        'playrec', 'boardvp', 'spawnpos', 'telepdst', 'telepspr', 'ripinit', 'ripflow',
+                        'animstep', 'anim', 'gamekeys', 'loadslot', 'saveslot', 'prestep', 'interp',
+                        'statadj', 'frmtime', 'clbox', 'krand', 'inside', 'getangle', 'ksqrt', 'krecip',
+                        'sprlists', 'updsect', 'randcrt', 'animdefs', 'framedat', 'actstate', 'svtext',
+                        'sprdefs', 'cfgdata', 'vidmsgs', 'svhost', 'uphost', 'sprret'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'defaults') {

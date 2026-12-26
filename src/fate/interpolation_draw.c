@@ -5,30 +5,34 @@
 extern long numinterpolations, smoothratio;
 extern long *curipos[];
 extern long oldipos[], bakipos[];
+
+long mulscale16(long, long);
 #pragma aux mulscale16 =\
     "imul ebx",\
     "shrd eax, edx, 16",\
     parm nomemory [eax][ebx]\
     modify exact [eax edx]
 
-/* Save and interpolate the live values only for this draw. */
+/* The live delta wraps at 32 bits before the signed fixed-point multiply.
+ * Applying the scaled adjustment can wrap again at the other endpoint. */
 void dointerpolations(void)
 {
-	long i, j, odelta, ndelta;
+    long i, delta = 0, previous_delta, scaled = 0;
 
-	ndelta = 0; j = 0;
-	for(i=numinterpolations-1;i>=0;i--)
-	{
-		bakipos[i] = *curipos[i];
-		odelta = ndelta; ndelta = (*curipos[i])-oldipos[i];
-		if (odelta != ndelta) j = mulscale16(ndelta,smoothratio);
-		*curipos[i] = oldipos[i]+j;
-	}
+    for (i = numinterpolations - 1; i >= 0; --i) {
+        bakipos[i] = *curipos[i];
+        previous_delta = delta;
+        delta = (long)((unsigned long)*curipos[i] - (unsigned long)oldipos[i]);
+        if (previous_delta != delta)
+            scaled = mulscale16(delta, smoothratio);
+        *curipos[i] = (long)((unsigned long)oldipos[i] + (unsigned long)scaled);
+    }
 }
 
 void restoreinterpolations(void)
 {
-	long i;
+    long i;
 
-	for(i=numinterpolations-1;i>=0;i--) *curipos[i] = bakipos[i];
+    for (i = numinterpolations - 1; i >= 0; --i)
+        *curipos[i] = bakipos[i];
 }

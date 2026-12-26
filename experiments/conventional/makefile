@@ -132,6 +132,17 @@ krand.obj : krand.c
 animdefs.obj : animdefs.c
 framedat.obj : framedat.c animrow.h
 boardent.obj : boardent.c
+playrec.obj : playrec.c syncin.h
+    $(CC) playrec.c /3r /s /or /bt=dos /fo=$@
+boardvp.obj : boardvp.c
+spawnpos.obj : spawnpos.c
+telepdst.obj : telepdst.c
+telepspr.obj : telepspr.c bsprite.h copybuf.h
+ripinit.obj : ripinit.c
+ripflow.obj : ripflow.c
+cfgdata.obj : cfgdata.c
+frmtime.obj : frmtime.c
+randcrt.obj : randcrt.c
 sprlists.obj : sprlists.c initspr.c insert.c sprchang.c bsprite.h
 krecip.obj : krecip.c
 actstate.obj : actstate.c actstate.h acttempl.h
@@ -152,7 +163,9 @@ updates.lib : pickup.obj wanim.obj sprview.obj tagcode.obj hitdisp.obj updates.l
     $(AR) updates.lib /n /b @updates.lst
 
 updates.exe : updates.lib actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
-              boardent.obj animstep.obj anim.obj gamekeys.obj loadslot.obj saveslot.obj prestep.obj &
+              inpsnap.obj boardent.obj playrec.obj boardvp.obj spawnpos.obj telepdst.obj telepspr.obj &
+              ripinit.obj ripflow.obj animstep.obj anim.obj gamekeys.obj loadslot.obj saveslot.obj &
+              prestep.obj frmtime.obj inside.obj updsect.obj randcrt.obj cfgdata.obj vidmsgs.obj &
               interp.obj statadj.obj clbox.obj krand.obj getangle.obj ksqrt.obj krecip.obj sprlists.obj &
               animdefs.obj framedat.obj actstate.obj svtext.obj sprdefs.obj svhost.obj uphost.obj sprret.obj updates.rsp
     $(LD) @updates.rsp
@@ -495,8 +508,8 @@ rndhost.obj : rndhost.c bgeom.h bsprite.h vesa.h dpmiregs.h
 rot100.obj : rot100.c
 clipfour.obj : clipfour.c
 map100.obj : map100.c
-clbox.obj : clbox.c
-updsect.obj : updsect.c
+clbox.obj : clbox.c bgeom.h
+updsect.obj : updsect.c bgeom.h
 getangle.obj : getangle.c
 
 # One pass retains the historical branch reservations and ALIGN fills.
@@ -520,7 +533,7 @@ render.exe : rndhost.obj returns.obj vidmsgs.obj &
 collide : collide.exe .SYMBOLIC
 
 hit100.obj : hit100.c bgeom.h bsprite.h
-inside.obj : inside.c
+inside.obj : inside.c bgeom.h
 clipline.obj : clipline.c
 clipadd.obj : clipadd.c
 keepaway.obj : keepaway.c

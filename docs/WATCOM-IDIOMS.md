@@ -34,6 +34,15 @@ mask/RET. Shift/OR rotate stays expanded under all three variants.
 
 ## Stack layout across a whole routine
 
+[Water animation](../src/fate/animate_ripple_texture.c) uses one volatile
+scratch structure for the loop index, row end, amplitude, origin and final
+column. Keeping the initial jumps to the bottom tests preserves the shared
+conditions. A plain pre-tested loop can have the right size and still put a
+second test at the top. An empty Watcom call between the radius store and
+the count update preserves write order on 10.0a. The register constraints
+emit no instructions. Test the writes as well as their final values, since
+a misplaced count update can leave the same state at return.
+
 For [screen presentation](../src/engine/present_regions.c), a matching
 length and frame size initially hid a nine-slot rotation. Grouping the
 column cursor and the two inclusive limits fixed the layout. A 16-bit
@@ -129,7 +138,7 @@ flags, memory order and incoming edges through separated phases. Do not patch
 private branches merely to fit a placement. Checked displacement
 rebinding is permitted only when the binder verifies the compiler target, maps
 it to the original continuation and preserves opcode/width. This includes
-existing shared-tail, ripple and pointer-loop rules, each with its own proof.
+existing shared-tail and pointer-loop rules, each with its own proof.
 Shared suffixes or merged E8 calls
 require checked mappings; include Capstone `BRANCH_RELATIVE` LOOP forms in
 transfer checks.

@@ -1,4 +1,4 @@
-"""Check the frozen radial sample object without changing shared fixtures."""
+"""Check the sample phase in the complete ripple object."""
 import argparse
 from hashlib import sha256
 import json
@@ -7,38 +7,22 @@ from struct import pack
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import *
-from check_start_hook import DS, image
-from le_fixups import read_le_fixups
-import verify_c_leaf as verifier
+from ripple_fixture import BASE, SOURCE, Ripple
 
 ENTRY, END, STACK, STOP = 0x2EC1C, 0x2EC50, 0x3FF000, 0x3FFF00
 TEXTURE = 0x380000
-PUBLIC = 'ripple_radial_sample_'
-SYMBOL = 'ripple_radial_sample_check_'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--exe', type=Path, required=True)
 parser.add_argument('--build', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 args = parser.parse_args()
 reference = args.exe.read_bytes()
-assert sha256(reference).hexdigest() == verifier.TARGET_SHA256
-obj = (args.build / 'riprad.obj').read_bytes()
-source = Path(__file__).resolve().parents[1].joinpath('src/fate/ripple_radial.c').read_bytes()
-
-verifier.LEAF_CODE_SLICES[SYMBOL] = (PUBLIC, 0, END-ENTRY, END-ENTRY+1)
-verifier.LEAF_CONTEXT_SUFFIXES[PUBLIC] = b'\xc3'
-verifier.FUNCTION_ADDRESSES[PUBLIC] = ENTRY
-code, bindings = verifier.bind_leaf_details(obj, SYMBOL, verifier.DATA_OFFSETS, address=ENTRY)
-assert code == reference[ENTRY+0x25600:END+0x25600]
-verifier.verify_leaf_relocations(code, bindings, read_le_fixups(reference)['pointers'], ENTRY)
-loaded, _ = verifier.bind_leaf_details(
-    obj, SYMBOL, {k: DS+v for k, v in verifier.DATA_OFFSETS.items()}, address=ENTRY)
-
-memory = image(reference)
+unit = Ripple(reference, args.build)
+relocations = unit.sites(ENTRY, END)
 cpu = Uc(UC_ARCH_X86, UC_MODE_32)
-cpu.mem_map(0, len(memory))
-cpu.mem_write(0, memory)
-cpu.mem_write(ENTRY, loaded+b'\xc3')
+cpu.mem_map(0, len(unit.memory))
+cpu.mem_write(0, unit.memory)
+cpu.mem_write(BASE, unit.loaded)
 patterns = (
     (0, 0, 0, 0, 0, 0),
     (127, 127, 1, 1, 1, 255),
@@ -66,12 +50,12 @@ for radius in range(1, 11):
             index = x*128+y
             texture[index] = initial
             cpu.mem_write(TEXTURE-1, b'\x5a'+texture+b'\x5a')
-            cpu.emu_start(ENTRY, STOP, count=80)
-            assert cpu.reg_read(UC_X86_REG_EIP) == STOP
+            cpu.emu_start(ENTRY, END, count=80)
+            assert cpu.reg_read(UC_X86_REG_EIP) == END
             assert cpu.reg_read(UC_X86_REG_ECX) == TEXTURE+index
             assert cpu.reg_read(UC_X86_REG_EBX) == y
             assert cpu.reg_read(UC_X86_REG_EAX) == ((index&~255) | (amplitude&255))
-            assert cpu.reg_read(UC_X86_REG_ESP) == STACK+4
+            assert cpu.reg_read(UC_X86_REG_ESP) == STACK
             for reg, value in ((UC_X86_REG_EDI,radius), (UC_X86_REG_ESI,sample),
                     (UC_X86_REG_EDX,TEXTURE), (UC_X86_REG_EBP,origin_y)):
                 assert cpu.reg_read(reg) == value
@@ -80,10 +64,10 @@ for radius in range(1, 11):
             assert cpu.mem_read(TEXTURE-1,16386) == b'\x5a'+texture+b'\x5a'
             count += 1
 report = {
-    'status': 'PASS', 'cases': count, 'exact_code_bytes': len(code),
-    'exact_data_relocations': len(bindings), 'guarded_private_suffix': 'c3',
-    'object_sha256': sha256(obj).hexdigest(),
-    'source_sha256': sha256(source).hexdigest(),
+    'status': 'PASS', 'cases': count, 'exact_code_bytes': END-ENTRY,
+    'exact_data_relocations': relocations,
+    'object_sha256': sha256(unit.blob).hexdigest(),
+    'source_sha256': sha256(SOURCE.read_bytes()).hexdigest(),
 }
 output = json.dumps(report, indent=2)
 args.output.write_text(output+'\n')

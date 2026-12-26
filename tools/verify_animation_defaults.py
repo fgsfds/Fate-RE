@@ -76,10 +76,32 @@ def verify_sprite_defaults(exe, blob):
     return check_defaults(exe, blob)
 
 
+def verify_sequence_messages(exe, blob):
+    from verify_sequence_messages import verify as check_messages
+    return check_messages(exe, blob)
+
+
+def verify_terminal_defaults(exe, blob):
+    from verify_terminal_defaults import verify as check_terminals
+    return check_terminals(exe, blob)
+
+
+def verify_actor_state(exe, blob):
+    from verify_actor_initial_state import verify as check_actors
+    return check_actors(exe, blob)
+
+
+def verify_configuration(exe, blob):
+    from verify_interaction_configuration import verify as check_configuration
+    return check_configuration(exe, blob)
+
+
 SCALAR_OBJECTS = {
     'animdefs': verify, 'arcdefs': verify_archive, 'menudefs': verify_menu,
     'lvldefs': verify_levels, 'navdata': verify_navigation, 'framedat': verify_frames,
     'svtext': verify_slot_strings, 'sprdefs': verify_sprite_defaults,
+    'seqtexts': verify_sequence_messages, 'termdata': verify_terminal_defaults,
+    'actstate': verify_actor_state, 'cfgdata': verify_configuration,
 }
 
 

@@ -3,27 +3,26 @@ import argparse,json,struct
 from pathlib import Path
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import *
-from check_start_hook import DS,image
-from le_fixups import read_le_fixups
+from check_start_hook import DS
 from match_objects import index as omf_index
-from verify_c_leaf import (LEAVES,DATA_OFFSETS,FUNCTION_ADDRESSES,bind_leaf_details,
-                           parsed_leaf_object,verify_leaf_relocations)
+from ripple_fixture import BASE,PUBLIC,Ripple
+from verify_c_leaf import DATA_OFFSETS,FUNCTION_ADDRESSES,bind_leaf_details,parsed_leaf_object
 
 STACK,STOP=0x3ff000,0x3fff00
 REGS=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
       UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP)
-# symbol stem, object, independent operation
+# Offsets within the complete function, lengths and independent operations.
 PHASES=(
- ('frame_allocate','ripidx','allocate'),('index_seed','ripidx','write_eax'),
- ('index_commit','ripidx','write_ebp'),('index_spawn_read','ripidx','read_ecx'),
- ('index_radial_seed','ripidx','write_eax'),('index_floor_read','ripidx','read_eax'),
- ('index_step','ripidx','step_index'),('index_radial_read','ripidx','read_eax'),
- ('frame_release','ripidx','release'),('frame_return','ripidx','return'),
- ('particle_guard','riptest','particle_guard'),('sample_step','riptest','step_sample'),
- ('sample_test','riptest','test_sample'),('spawn_test','riptest','test_spawn'),
- ('last_slot','riptest','last_slot'),('random_x_call','riptest','draw'),
- ('random_y_call','riptest','draw'),('mask_guard_compare','riploop','compare_row'),
- ('vertical_guard_compare','riploop','compare_row'))
+ (6,3,'allocate'),(38,3,'write_eax'),
+ (74,3,'write_ebp'),(110,3,'read_ecx'),
+ (123,3,'write_eax'),(268,3,'read_eax'),
+ (344,3,'step_index'),(347,3,'read_eax'),
+ (845,3,'release'),(854,1,'return'),
+ (350,8,'particle_guard'),(263,1,'step_sample'),
+ (264,2,'test_sample'),(113,2,'test_spawn'),
+ (117,6,'last_slot'),(43,5,'draw'),
+ (69,5,'draw'),(402,6,'compare_row'),
+ (501,6,'compare_row'))
 
 def mutate_public_byte(blob,public,relative,*,mask=1):
  _,publics,*_=parsed_leaf_object(blob)
@@ -39,7 +38,7 @@ def mutate_public_byte(blob,public,relative,*,mask=1):
     changed[end-1]=(-sum(changed[cursor:end]))&255
     return bytes(changed)
   cursor=end
- raise AssertionError('Missing private context byte')
+ raise AssertionError('Missing ripple code byte')
 
 def exercise(entry,code,mode,value):
  cpu=Uc(UC_ARCH_X86,UC_MODE_32);cpu.mem_map(0,0x400000);cpu.mem_write(entry,code)
@@ -99,32 +98,23 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--exe',type=Path,required=True);p.add_argument('--build',type=Path,required=True)
  p.add_argument('--output',type=Path,required=True);a=p.parse_args()
- exe=a.exe.read_bytes();image(exe);fixups=read_le_fixups(exe)['pointers'];objects={}
+ unit=Ripple(a.exe.read_bytes(),a.build)
  cases=0;byte_count=0;le_count=0
- for stem,obj,mode in PHASES:
-  symbol='ripple_'+stem+'_phase_';raw,size=LEAVES[symbol];entry=raw-0x25600
-  blob=objects.setdefault(obj,(a.build/(obj+'.obj')).read_bytes())
-  code,refs=bind_leaf_details(blob,symbol,DATA_OFFSETS,address=entry,functions=FUNCTION_ADDRESSES)
-  assert code==exe[raw:raw+size]
-  verify_leaf_relocations(code,refs,fixups,entry);byte_count+=size;le_count+=len(refs)
-  code,_=bind_leaf_details(blob,symbol,{k:DS+v for k,v in DATA_OFFSETS.items()},address=entry,functions=FUNCTION_ADDRESSES)
+ for offset,size,mode in PHASES:
+  entry=BASE+offset
+  code=unit.loaded[offset:offset+size]
+  byte_count+=size;le_count+=unit.sites(entry,entry+size)
   values=range(32) if mode=='step_index' else range(128) if mode=='step_sample' else range(33) if mode=='last_slot' else (0,1,127,128) if mode=='compare_row' else (0,0xffffffff,0x80000000,0x12345678) if mode=='draw' else (-1,0,1,31) if mode not in ('allocate','release','return') else (0,)
   for value in values:exercise(entry,code,mode,value);cases+=1
- controls=(
-  ('ripidx','ripple_seed_and_read_ecx_',2,'ripple_index_seed_phase_'),
-  ('ripidx','ripple_commit_and_read_eax_',12,'ripple_index_commit_phase_'),
-  ('ripidx','ripple_step_and_read_eax_',3,'ripple_index_step_phase_'),
-  ('ripidx','ripple_step_and_read_eax_',10,'ripple_index_step_phase_'),
-  ('riptest','ripple_sample_guard_',4,'ripple_sample_test_phase_'),
-  ('riptest','ripple_random_draw_',6,'ripple_random_x_call_phase_'))
- for obj,public,offset,symbol in controls:
-  bad=mutate_public_byte(objects[obj],public,offset);raw,_=LEAVES[symbol]
-  try:bind_leaf_details(bad,symbol,DATA_OFFSETS,address=raw-0x25600,functions=FUNCTION_ADDRESSES)
+ controls=(6,38,74,344,264,43)
+ for offset in controls:
+  bad=mutate_public_byte(unit.blob,PUBLIC,offset)
+  try:bind_leaf_details(bad,PUBLIC,DATA_OFFSETS,address=BASE,functions=FUNCTION_ADDRESSES)
   except ValueError as exc:
    assert 'context' in str(exc).lower(),str(exc)
-  else:raise AssertionError('Private context mutation escaped')
- result=dict(status='PASS',cases=cases,spans=len(PHASES),native_bytes=byte_count,
-             le_sites=le_count,private_context_controls=len(controls))
+  else:raise AssertionError('Ripple code mutation escaped')
+ result=dict(status='PASS',cases=cases,phases=len(PHASES),native_bytes=byte_count,
+             le_sites=le_count,mutation_controls=len(controls))
  a.output.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result))
 
 if __name__=='__main__':main()

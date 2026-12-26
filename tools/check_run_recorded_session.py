@@ -25,9 +25,7 @@ OFFSET = {
     '_viewed_player': 0x3cfa, '_playback_first_player': 0x19028a, '_playback_next_player': 0x18fd78,
     '_playback_actor_clock': 0x770b8, '_playback_frame_count': 0x770d0, '_totalclock': 0x287e88,
     '_playback_keys': 0x6793c, '_playback_player_mode': 0x62f1c, '_playback_board_name': 0x1e5ac,
-    '_recorded_input_a': 0x2db6c, '_recorded_input_b': 0x2db6d, '_recorded_input_c': 0x2db6e,
-    '_recorded_input_word': 0x2db6f, '_playback_input_a': 0x5ac3c, '_playback_input_b': 0x5ac3d,
-    '_playback_input_c': 0x5ac3e, '_playback_input_word': 0x5ac3f, '_playback_quit': 0x6793d,
+    '_frame_recorded_input': 0x2db6c, '_current_input': 0x5ac3c,
 }
 DATA = {name: BASE + offset for name, offset in OFFSET.items()}
 CALLBACK = {
@@ -48,7 +46,7 @@ def exercise(body, tick, listener, *, quit_now=False, controls=False, mode=2):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, body)
-    cpu.mem_write(DATA['_recorded_input_a'], b''.join(b''.join(row) for row in RECORDS))
+    cpu.mem_write(DATA['_frame_recorded_input'], b''.join(b''.join(row) for row in RECORDS))
 
     def write(field, fmt, val, offset=0):
         cpu.mem_write(DATA[field] + offset, pack(fmt, val))
@@ -61,9 +59,10 @@ def exercise(body, tick, listener, *, quit_now=False, controls=False, mode=2):
         ('_last_tick', '<i', 91), ('_input_clock', '<i', 92),
         ('_playback_first_player', '<h', PLAYERS[0]), ('_viewed_player', '<h', listener),
         ('_playback_actor_clock', '<i', 50), ('_totalclock', '<i', tick),
-        ('_playback_frame_count', '<i', len(RECORDS)), ('_playback_quit', '<B', quit_now),
+        ('_playback_frame_count', '<i', len(RECORDS)),
     ):
         write(field, fmt, val)
+    write('_playback_keys', '<B', quit_now, 1)
     write('_session_key_bindings', '<B', 49, 15)
     write('_session_key_bindings', '<B', 80, 14)
     write('_playback_next_player', '<h', PLAYERS[1], 2 * PLAYERS[0])
@@ -80,12 +79,12 @@ def exercise(body, tick, listener, *, quit_now=False, controls=False, mode=2):
         edx = machine.reg_read(UC_X86_REG_EDX)
         if name == 'render_playback_frame_':
             seen.append(('render', eax, edx))
-            write('_playback_quit', '<B', 1)
+            write('_playback_keys', '<B', 1, 1)
         elif name == 'process_playback_frame_':
             seen.append(('process',))
             write('_playback_actor_clock', '<i', read('_playback_actor_clock', '<i') + 3)
         elif name == 'snapshot_playback_input_':
-            records = tuple(bytes(machine.mem_read(DATA['_playback_input_a'] + 5 * player, 5))
+            records = tuple(bytes(machine.mem_read(DATA['_current_input'] + 5 * player, 5))
                             for player in PLAYERS)
             seen.append(('inputs', records))
         elif name == 'initialize_board_entry_':

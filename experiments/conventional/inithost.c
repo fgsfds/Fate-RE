@@ -49,7 +49,9 @@ long prestep_value, prestep_speed, prestep_direction;
 unsigned char prestep_hold;
 #endif
 long animatecnt, *animateptr[512], animategoal[512], animatevel[512], animateacc[512];
+#ifndef FATE_BOARD_UPDATES
 long numinterpolations, startofdynamicinterpolations;
+#endif
 long *curipos[1024], oldipos[1024], bakipos[1024];
 
 char crush_invalid_sector_text[64], crush_invalid_bank_text[64];

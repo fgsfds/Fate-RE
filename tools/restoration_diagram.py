@@ -33,6 +33,7 @@ LINKED = (
     ('Slot transfers and board entry', 5432 + 5409 + 541, 254 + 253 + 31),
     ('HMI drivers, timers and sampled audio', 13020 + 1168, 433 + 43),
     ('Multiplayer gameplay and input', 493 + 3958 + 9760, 836),
+    ('Playback, spawn, teleport, ripples and RNG', 2910 + 58, 136 + 1),
 )
 ARCHIVED = ()
 

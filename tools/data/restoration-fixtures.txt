@@ -150,6 +150,7 @@ verify_actor_initial_state {exe} {build} | actstate agoal0 boardact svread svwri
 verify_sprite_defaults {exe} {build} | sprdefs sprmake loadslot saveslot svread svwrite svbytes
 verify_interaction_configuration {exe} {build} | cfgdata playrec procfram sprview faketick interp
 check_resolve_teleport_destination {exe} {build}/telepdst.obj | telepdst
+check_teleport_sprite {exe} {build}/telepspr.obj | telepspr
 check_find_spawn_position {exe} {build}/spawnpos.obj | spawnpos
 check_run_recorded_session {exe} {build}/playrec.obj | playrec
 check_rotatesprite {exe} {build}/rotspr.obj | rotspr
@@ -200,21 +201,21 @@ check_setgamemode_stereo --exe {exe} --object {build}/ststate.obj --output {buil
 
 check_setgamemode_dispatch --exe {exe} --object {build}/vmoddsp.obj --output {build}/setgamemode-dispatch-behavior.json | vmoddsp
 
-check_ripple_texture --exe {exe} --build {build} --output {build}/ripple-texture-behavior.json | ripsum ripctl ripbord rippart ripout riploop ripbook ripidx riptest ripflow
+check_ripple_texture --exe {exe} --build {build} --output {build}/ripple-texture-behavior.json | ripflow
 
-check_ripple_radial_sample --exe {exe} --build {build} --output {build}/ripple-radial-sample.json | riprad ripinit ripbook
+check_ripple_radial_sample --exe {exe} --build {build} --output {build}/ripple-radial-sample.json | ripflow ripinit
 
-check_ripple_radial_setup --exe {exe} --build {build} --output {build}/ripple-radial-setup.json | riprad ripinit ripbook
+check_ripple_radial_setup --exe {exe} --build {build} --output {build}/ripple-radial-setup.json | ripflow ripinit
 
-check_ripple_packing --exe {exe} --build {build} --output {build}/ripple-packing.json | rippack
+check_ripple_packing --exe {exe} --build {build} --output {build}/ripple-packing.json | ripflow
 
-check_ripple_vertical --exe {exe} --build {build} --output {build}/ripple-vertical.json | ripbord ripbook
+check_ripple_vertical --exe {exe} --build {build} --output {build}/ripple-vertical.json | ripflow
 
-check_ripple_output --exe {exe} --build {build} --output {build}/ripple-output.json | ripout riploop ripidx riptest
+check_ripple_output --exe {exe} --build {build} --output {build}/ripple-output.json | ripflow
 
-check_ripple_stack --exe {exe} --build {build} --output {build}/ripple-stack.json | ripidx riptest riploop
+check_ripple_stack --exe {exe} --build {build} --output {build}/ripple-stack.json | ripflow
 
-check_ripple_control --exe {exe} --build {build} --output {build}/ripple-control.json | ripflow ripsum ripctl ripbord rippart riprad rippack ripout riploop ripbook ripidx riptest
+check_ripple_control --exe {exe} --build {build} --output {build}/ripple-control.json | ripflow
 
 check_game_save {exe} {build} | loadslot saveslot crushers svtext
 check_save_field_io --exe {exe} --build {build} --output {build}/save-field-io.json | svread svwrite svbytes

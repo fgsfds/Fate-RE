@@ -8,7 +8,6 @@ unsigned char player_mode[16];
 long keyboard_forward, keyboard_strafe, keyboard_turn;
 long second_player_selection;
 Input second_player_input;
-short listener_index, saved_mouse_buttons, brightness;
 short mouse_buttons, mouse_dx, mouse_dy;
 short smoothed_mouse_dx;
 short numwalls;

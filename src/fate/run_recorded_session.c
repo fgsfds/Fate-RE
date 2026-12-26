@@ -1,4 +1,6 @@
 /* Replay recorded input and render the session until the quit key is pressed. */
+#include "syncin.h"
+
 extern unsigned char session_key_bindings[19], timer_enabled;
 extern long frame_recording_mode, input_clock;
 extern unsigned long last_tick;
@@ -6,9 +8,12 @@ extern short viewed_player, playback_first_player, playback_next_player[];
 extern long playback_actor_clock, playback_frame_count, totalclock;
 extern unsigned char playback_keys[], playback_player_mode[];
 extern char playback_board_name[];
-extern unsigned char recorded_input_a[], recorded_input_b[], recorded_input_c[];
-extern unsigned char recorded_input_word[];
-extern unsigned char playback_input_a[], playback_input_b[], playback_input_c[], playback_input_word[];
+extern Input frame_recorded_input[], current_input[];
+
+/* Both offsets are byte counts into packed Input arrays. EDX is reused
+ * for the button word after the last read of the recorded frame. */
+#define RECORDED_INPUT (*(Input *)((unsigned char *)frame_recorded_input + edx_value()))
+#define LIVE_INPUT (*(Input *)((unsigned char *)current_input + eax_value()))
 
 extern void prepare_loaded_board(const char *);
 #pragma aux prepare_loaded_board parm [eax] modify exact [eax];
@@ -27,7 +32,6 @@ extern void uninitmultiplayers(void), shutdown_step_b(void), shutdown_step_d(voi
 extern void shutdown_step_e(void), shutdown_engine(void), uninitgroupfile(void);
 extern void playback_exit(int);
 #pragma aux playback_exit "exit_" parm [eax] modify exact [eax];
-extern unsigned char playback_quit;
 
 /* Watcom saves EBX through EDI. The clock reset below also needs
  * EBP, which is outside the compiler's declared clobber set. */
@@ -111,7 +115,7 @@ void run_recorded_session(void)
     frame_recording_mode = edx_value();
 
 check_quit:
-    if (playback_quit)
+    if (playback_keys[1])  /* Escape */
         goto shutdown;
 check_clock:
     /* Replay one input frame per three elapsed simulation ticks. */
@@ -148,17 +152,17 @@ copy_input:
     in_eax(eax_value() + edi_value());
     in_ecx(ecx_value() * 2);
     in_edx(ecx_value() + eax_value());
-    in_eax((in_eax(esi_value()) * 4 + esi_value()));
-    field = in_cl(recorded_input_a[edx_value()]);
-    playback_input_a[eax_value()] = field;
-    field = in_cl(recorded_input_b[edx_value()]);
+    in_eax(in_eax(esi_value()) * sizeof(Input));
+    field = in_cl(RECORDED_INPUT.forward);
+    LIVE_INPUT.forward = field;
+    field = in_cl(RECORDED_INPUT.strafe);
     in_edi(edi_value() + 1);
-    playback_input_b[eax_value()] = field;
-    field = in_cl(recorded_input_c[edx_value()]);
-    next = in_dx(*(const short *)(recorded_input_word + edx_value()));
-    playback_input_c[eax_value()] = field;
+    LIVE_INPUT.strafe = field;
+    field = in_cl(RECORDED_INPUT.turn);
+    next = in_dx(RECORDED_INPUT.buttons);
+    LIVE_INPUT.turn = field;
     in_esi(playback_next_player[esi_value()]);
-    *(short *)(playback_input_word + eax_value()) = dx_value();
+    LIVE_INPUT.buttons = dx_value();
 check_input:
     if (esi_value() >= 0)
         goto copy_input;

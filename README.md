@@ -40,13 +40,13 @@ supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 293,771 distinct CODE bytes (70.850%).
-WLINK placed 293,771 of those bytes (70.850% of demo CODE)
+WMAKE built 296,739 distinct CODE bytes (71.566%).
+WLINK placed 296,739 of those bytes (71.566% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **17,141 of 22,549 unique LE relocation
-sites in demo CODE (76.017%)**. This measures the
+The linked ranges contain **17,278 of 22,549 unique LE relocation
+sites in demo CODE (76.624%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -73,6 +73,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Slot transfers and board entry | WLINK | 11,382 | 538 |
 | HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
+| Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte

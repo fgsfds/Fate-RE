@@ -58,7 +58,11 @@ def verify(exe, directory, binaries):
                        ('lvldefs', 'level clocks, HUD state and board names'),
                        ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables'),
                        ('svtext', 'save game file and status strings'),
-                       ('sprdefs', 'interaction defaults and sprite templates')]:
+                       ('sprdefs', 'interaction defaults and sprite templates'),
+                       ('seqtexts', 'sequence and sprite diagnostics'),
+                       ('termdata', 'terminal records and inventory defaults'),
+                       ('actstate', 'inventory, actor waypoints and sprite templates'),
+                       ('cfgdata', 'interaction configuration and defaults')]:
         obj = name + '.obj'
         verified = SCALAR_OBJECTS[name](exe, (directory / obj).read_bytes())
         row = dict(kind=kind, object=obj, object_sha256=verified['object_sha256'], bytes=verified['bytes'],
@@ -66,30 +70,6 @@ def verify(exe, directory, binaries):
         if name != 'animdefs':
             row['payload_sha256'] = verified['payload_sha256']
         rows.append(row)
-    from verify_sequence_messages import verify as verify_messages
-    messages = verify_messages(exe, (directory/'seqtexts.obj').read_bytes())
-    rows.append(dict(kind='sequence and sprite diagnostics', object='seqtexts.obj',
-                     object_sha256=messages['object_sha256'], bytes=messages['bytes'],
-                     payload_sha256=messages['payload_sha256'],
-                     raw_offset=messages['raw_offset'], ds_offset=messages['ds_offset']))
-    from verify_terminal_defaults import verify as verify_terminals
-    terminals = verify_terminals(exe, (directory/'termdata.obj').read_bytes())
-    rows.append(dict(kind='terminal records and inventory defaults', object='termdata.obj',
-                     object_sha256=terminals['object_sha256'], bytes=terminals['bytes'],
-                     payload_sha256=terminals['payload_sha256'],
-                     raw_offset=terminals['raw_offset'], ds_offset=terminals['ds_offset']))
-    from verify_actor_initial_state import verify as verify_actor_state
-    actors = verify_actor_state(exe, (directory/'actstate.obj').read_bytes())
-    rows.append(dict(kind='inventory, actor waypoints and sprite templates', object='actstate.obj',
-                     object_sha256=actors['object_sha256'], bytes=actors['bytes'],
-                     payload_sha256=actors['payload_sha256'],
-                     raw_offset=actors['raw_offset'], ds_offset=actors['ds_offset']))
-    from verify_interaction_configuration import verify as verify_configuration
-    config = verify_configuration(exe, (directory/'cfgdata.obj').read_bytes())
-    rows.append(dict(kind='interaction configuration and defaults', object='cfgdata.obj',
-                     object_sha256=config['object_sha256'], bytes=config['bytes'],
-                     payload_sha256=config['payload_sha256'],
-                     raw_offset=config['raw_offset'], ds_offset=config['ds_offset']))
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']

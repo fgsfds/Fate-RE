@@ -21,6 +21,15 @@ UNITS = {
 }
 INPUT = {'gamekeys': (1078, 5, 97, 8, 0x2f035)}
 ENTRY = {'boardent': (541, 1, 31, 2, 0x2e133)}
+PLAYBACK = {
+    'playrec': (475, 1, 40, 13, 0x2e350),
+    'boardvp': (209, 1, 9, 7, 0x2e52b),
+    'spawnpos': (507, 1, 15, 3, 0x2e5fc),
+    'telepdst': (501, 1, 20, 6, 0x2e7f7),
+    'telepspr': (182, 1, 7, 2, 0x2e9ec),
+    'ripinit': (181, 1, 8, 2, 0x2eaa2),
+    'ripflow': (855, 1, 37, 2, 0x2eb57),
+}
 SLOTS = {
     'loadslot': (5432, 1, 254, 244, 0x2f46b),
     'saveslot': (5409, 1, 253, 242, 0x309a3),
@@ -28,50 +37,57 @@ SLOTS = {
 RECIPROCAL = {'krecip': (60, 1, 5, 0, 0x4ca6e)}
 DIRECT = {
     **{k: v for k, v in check_defaults.UNITS.items() if k not in ('animstep', 'anim', 'prestep')},
-    **ENTRY, 'animstep': check_defaults.UNITS['animstep'], 'anim': check_defaults.UNITS['anim'],
+    'inpsnap': (129, 1, 15, 0, 0x2d1bd),
+    **ENTRY, **PLAYBACK, 'animstep': check_defaults.UNITS['animstep'], 'anim': check_defaults.UNITS['anim'],
     **INPUT, **SLOTS, 'prestep': check_defaults.UNITS['prestep'], **check_defaults.DIRECT,
+    'frmtime': (145, 2, 7, 1, 0x4c036),
     'clbox': (235, 1, 2, 0, 0x4c0c7),
     'krand': (20, 1, 2, 0, 0x562e5),
+    'inside': (189, 1, 6, 0, 0x4c88f),
     'getangle': (236, 1, 2, 0, 0x4c94c),
     'ksqrt': (54, 1, 2, 0, 0x4ca38),
     **RECIPROCAL,
     'sprlists': (1152, 9, 72, 17, 0x507e3),
+    'updsect': (184, 1, 5, 3, 0x542c4),
+    'randcrt': (58, 3, 1, 2, 0x602ca),
 }
 # DOS stub length, LE pages, fixups, cross-page pairs, host size, return block, image.
 IMAGES = {
-    CLIB105: (11392, 25, 6200, 3, 198, 0x22f78,
-              '001c547dbcec713250695cf2742a14f2076a1d64c5d95963b842d0d0ca03e6b0'),
-    LEGACY: (10832, 26, 6204, 3, 204, 0x22f80,
-             '3e9aa0108c3c5200510d411ed36af330dfba03c293d3288e7a147f7a21ed6cd4'),
+    CLIB105: (11392, 26, 6383, 3, 333, 0x23e20,
+              '335d2f705ade16561c877308e0cb3254150cb738786f894a31b1e67f8e96ebc1'),
+    LEGACY: (10832, 26, 6387, 3, 339, 0x23e24,
+             '1e56cdaa6ce6875633dfb59a2f5cdf98ac9b1d06ed5cc5b213e25b734bfdffa3'),
 }
 PROVIDERS = {
     CLIB105: """
-        disable enable fwrite fread sprintf strlen d_getvec d_setvec cstrt386 strcat fopen
-        fclose seterrno ioalloc qwrit errno flush fputc qread fgetc prtf crwd386 cmain386
+        disable enable fwrite fread exit outp sprintf strlen d_getvec d_setvec cstrt386 strcat fopen
+        fclose printf seterrno ioalloc qwrit errno flush fputc qread fgetc prtf crwd386 cmain386
         inirt386 seg386 tolower iob open allocfp fseek chktty stinit gtpid ftell lseek
-        _clse nfree remove nmalloc iomode dosret flushall gtche itoa noefgfmt ltoa toupper
-        stack386 cinit ___argc exit isatt umaskval set386 tell initfile ioexit memalloc
+        _clse nfree remove fprtf nmalloc iomode dosret flushall gtche itoa noefgfmt ltoa toupper
+        stack386 cinit ___argc isatt umaskval set386 tell initfile ioexit memalloc
         heapmod unlnk grownear nmemneed xmsg amblksiz __stos minreal heapen sbrk386
         enterdb
     """,
     LEGACY: """
-        disable enable fwrite fread sprintf strlen d_getvec d_setvec cstrt386 strcat fopen
-        fclose seterrno ioalloc write flush fputc qread fgetc prtf crwd386 cmain386
+        disable enable fwrite fread exit outp sprintf strlen d_getvec d_setvec cstrt386 strcat fopen
+        fclose printf seterrno ioalloc write flush fputc qread fgetc prtf crwd386 cmain386
         inirt386 seg386 tolower iob open allocfp fseek chktty stinit gtpid ftell lseek
-        _clse nfree remove errno nmalloc iomode dosret stack386 stk386 qwrit flushall
-        gtche itoa noefgfmt ltoa toupper cinit ___argc exit isatt umaskval set386 tell
+        _clse nfree remove fprtf errno nmalloc iomode dosret stack386 stk386 qwrit flushall
+        gtche itoa noefgfmt ltoa toupper cinit ___argc isatt umaskval set386 tell
         initfile ioexit memalloc heapmod unlnk grownear nmemneed xmsg amblksiz __stos
         minreal heapen sbrk386 enterdb
     """,
 }
-CODE_SIGNATURE = '61be1c7f386386034e856ab8fbca127b67d89a3306cce0fbe1d0484bc473d33b'
-DATA_SIGNATURE = '4c517460495e99b32d0ce2d4627f2f36b9bc353f553e238fb218dcb2498f0cdb'
-ALIAS_SIGNATURE = 'd35929f7a64eeaa946be77b5872203057f5fd4f1d5b4a5c836e973df9154de45'
+CODE_SIGNATURE = 'ff0116d9248dcd33cfe720a383930aaacbf6aaf45f440af0c84b1e9664d54e2f'
+DATA_SIGNATURE = 'bb5e15df6e14b0e4fbcdadd1090ea06dc084077804cbc41798b5ae4cc6bccc49'
+ALIAS_SIGNATURE = '082a97c6ff5b98328ba55dfef2f3234d37eb0c118b847e64700c78e21acee80a'
+MESSAGE_SIGNATURE = '9d2acaec648d5e182066ab243bca34ac6557848950828bbc157800a707d094e0'
+MESSAGES = {'vidmsgs': (696, 4, 0x1944)}
 # Segment size, WLINK object 2 offset, demo object 2 offset.
 DATA = {
-    'animdefs': (13, 0x58, 0x12d84), 'framedat': (1076, 0x68, 0x127f4),
-    'actstate': (2431, 0x49c, 0x225d), 'svtext': (63, 0xe1c, 0x5dc),
-    'sprdefs': (4112, 0xe5c, 0x2bdc),
+    'animdefs': (13, 0x310, 0x12d84), 'framedat': (1076, 0x320, 0x127f4),
+    'actstate': (2431, 0x754, 0x225d), 'svtext': (63, 0x10d4, 0x5dc),
+    'sprdefs': (4112, 0x1114, 0x2bdc), 'cfgdata': (280, 0x2124, 0x3bec),
 }
 
 
@@ -80,6 +96,17 @@ def check_slot_calls(fields):
     expected = {
         'loadslot': common + Counter({'fread_': 236, 'read_crusher_state_': 1, 'initialize_board_entry_': 2}),
         'saveslot': common + Counter({'fwrite_': 236, 'write_crusher_state_': 1}),
+        'playrec': Counter('prepare_loaded_board_ initialize_board_entry_ reset_playback_timer_ '
+                           'snapshot_playback_input_ process_playback_frame_ render_playback_frame_ '
+                           'uninitmultiplayers_ shutdown_step_b_ shutdown_step_d_ shutdown_step_e_ '
+                           'shutdown_engine_ uninitgroupfile_ exit_'.split()),
+        'boardvp': Counter({'initialize_video_mode_': 1, 'outp_': 4, 'setview_': 1, 'draw_view_border_': 1}),
+        'spawnpos': Counter({'krand_': 1, 'inside_': 1, 'pushmove_': 1}),
+        'telepdst': Counter({'updatesector_': 1, 'getangle_': 1, 'krand_': 2, 'play_positioned_sound_': 2}),
+        'telepspr': Counter({'resolve_teleport_destination_': 1, 'changespritesect_': 1}),
+        'ripinit': Counter({'ksqrt_': 2}),
+        'ripflow': Counter({'random_value_': 2}),
+        'randcrt': Counter({'initrandnext_': 2}),
         'boardent': Counter({'insertsprite_': 1, 'makepalookup_': 1}),
         'sprlists': Counter({'shared_graphics_epilogue_': 9, 'insertspritesect_': 2,
                              'insertspritestat_': 2, 'deletespritesect_': 2, 'deletespritestat_': 2}),
@@ -98,8 +125,33 @@ def check_slot_calls(fields):
         require(len(bases) == 1, f'Unshared slot storage for {symbol}')
 
 
+def check_playback(fields):
+    def references(unit, symbol, addends=None):
+        refs = [f for f in fields[unit] if f['target'].get('external') == symbol]
+        require(refs and all(f['object'] == 2 and not f['relative'] for f in refs),
+                f'{unit} lost its DATA references to {symbol}')
+        if addends is not None:
+            require([f['addend'] for f in refs] == addends, f'{unit} changed fields in {symbol}')
+        bases = {f['inferred_base'] for f in refs}
+        require(len(bases) == 1, f'{unit} has conflicting bases for {symbol}')
+        return bases.pop()
+
+    offsets = [0, 1, 2, 3]
+    references('playrec', '_frame_recorded_input', offsets)
+    references('inpsnap', '_input_history', offsets)
+    require(references('playrec', '_current_input', offsets) ==
+            references('inpsnap', '_current_input', offsets), 'Replay and snapshot inputs diverged')
+    require(references('telepspr', '_sprite', [24, 0]) ==
+            references('boardent', '_board_player_sprites'), 'Teleport sector left the sprite array')
+    for symbol in ('_radial_sample_count', '_radial_x_offsets', '_radial_y_offsets',
+                   '_ripple_speed', '_ripple_frame', '_ripple_count'):
+        require(references('ripinit', symbol) == references('ripflow', symbol),
+                f'Rings and table initialization disagree on {symbol}')
+
+
 def check_edges(code, fields, scopes, data, aliases, epilogue):
     check_slot_calls(fields)
+    check_playback(fields)
     targets = {p['name']: code[unit] - 0x10000 + p['offset']
                for unit, scope in scopes.items() for p in scope['symbols']}
     targets['shared_graphics_epilogue_'] = epilogue
@@ -143,7 +195,7 @@ def check_edges(code, fields, scopes, data, aliases, epilogue):
     require(calls == {'adjust_status_value_': 3, 'getangle_': 1, 'activatehitag_': 3,
                       'classify_sector_hit_': 2, 'handle_board_sector_event_': 1,
                       'trigger_tagged_crushers_': 1, 'krand_': 2, 'clipinsidebox_': 1,
-                      'stopinterpolation_': 2, 'testneighborsectors_': 1},
+                      'stopinterpolation_': 2, 'testneighborsectors_': 1, 'warpsprite_': 1},
             'Unexpected direct game and engine calls')
     require(reads == {
         '_prestep_value': 8, '_prestep_direction': 6, '_prestep_hold': 2,
@@ -159,6 +211,11 @@ def check_edges(code, fields, scopes, data, aliases, epilogue):
         '_close_hit_tile': 2, '_moving_sprite_count': 2, '_pan_sector_count': 2, '_float_sprite_count': 2,
         '_projectile_count': 2, '_map_x': 2, '_map_scale_or_y': 2, '_map_offset_y': 2,
         '_held_sprite': 2, '_mouse_motion_disabled': 2, '_cursor_mode': 2, '_trigger_count': 2,
+        '_viewed_player': 7, '_numinterpolations': 7, '_last_tick': 4, '_input_clock': 3,
+        '_session_key_bindings': 2, '_saved_mouse_buttons': 2, '_brightness': 2,
+        '_frame_status_mask': 1, '_timer_enabled': 1, '_frame_recording_mode': 1,
+        '_network_enabled': 1, '_event_read_index': 1, '_received_write_index': 1,
+        '_event_write_index': 1, '_startofdynamicinterpolations': 1, '_frame_rate_format': 1,
     }, 'Changed references to initialized DATA')
 
 
@@ -174,17 +231,20 @@ def verify(stage, rekit, reference=None, controls=None):
             (offset, 2, pages, records, records - splits, splits), 'Unexpected board update LE')
     response = (stage / 'updates.rsp').read_text('ascii')
     aliases = dict(re.findall(r'^alias (\w+)=(\w+)$', response, re.M))
-    require(len(aliases) == 64 and signature(aliases) == ALIAS_SIGNATURE, 'Unexpected response aliases')
-    support = {'uphost.obj': (host, 0x22eb1), 'sprret.obj': (10, restore)}
+    require(len(aliases) == 79 and signature(aliases) == ALIAS_SIGNATURE, 'Unexpected response aliases')
+    support = {'uphost.obj': (host, 0x23cd0), 'sprret.obj': (10, restore)}
     trial = Archive('updates', UNITS, tuple(PROVIDERS[runtime].split()),
-                    support, (27, 74, 449), direct=DIRECT, aliases=aliases)
+                    support, (39, 100, 510), direct=DIRECT, aliases=aliases)
     scopes = batch_scopes(rekit, stage / 'updates.lib', UNITS, controls, direct=DIRECT)
     require(signature(list(scopes.values())) == CODE_SIGNATURE, 'Changed board update objects')
     storage = data_scopes(stage, rekit, controls, DATA, DATA_SIGNATURE)
 
+    messages = data_scopes(stage, rekit, controls, MESSAGES, MESSAGE_SIGNATURE,
+                           segment='CONST', unique_nonempty=True)
+
     def compare(info):
         require(info['equal'] and info['control_sha256'] == expected and
-                (info['external_names'], info['providers']) == (447, 388),
+                (info['external_names'], info['providers']) == (508, 439),
                 'Provider grouping or target object changed')
 
     def inspect(executable, demo):
@@ -201,14 +261,18 @@ def verify(stage, rekit, reference=None, controls=None):
         for name in UNITS if demo else code:
             require(code[name] == cursor, f'{name} changed order or alignment')
             cursor += scopes[name]['layout']['size']
-        require(cursor == (0x2b3ed if demo else 0x22eb1), 'Unexpected end of game code')
-        require(code['animstep'] + 243 == code['anim'] and code['anim'] + 148 == code['gamekeys'],
-                'The animation and input objects must be consecutive')
-        require(code['gamekeys'] + 1078 == code['loadslot'] and code['loadslot'] + 5432 == code['saveslot'],
-                'The input and slot transfers must be consecutive')
+        require(cursor == (0x2b3ed if demo else 0x23cd0), 'Unexpected end of game code')
+        # This entire subsequence has the same order and adjacency in both images.
+        sequence = (*ENTRY, *PLAYBACK, 'animstep', 'anim', *INPUT, *SLOTS)
+        for left, right in zip(sequence, sequence[1:]):
+            require(code[left] + DIRECT[left][0] == code[right], f'Gap after {left} before {right}')
+        require(code['saveslot'] + SLOTS['saveslot'][0] - code['boardent'] == 15761,
+                'Board entry through the slot writer changed extent')
         # The sprite list exits enter four bytes into the verified ten-byte restore.
         epilogue = (0x4abbf if demo else restore + 4) - 0x10000
-        check_edges(code, fields, scopes, check_data(stage, rekit, executable, storage, demo, DATA), aliases, epilogue)
+        data = check_data(stage, rekit, executable, storage, demo, DATA)
+        data.update(check_data(stage, rekit, executable, messages, demo, MESSAGES, segment='CONST'))
+        check_edges(code, fields, scopes, data, aliases, epilogue)
         return code
 
     result = dict(sha256=expected, records=records, code=inspect(image, False))
@@ -224,7 +288,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
-    parser.add_argument('--controls', type=Path, help='Exact build with all 29 CODE and DATA objects')
+    parser.add_argument('--controls', type=Path, help='Exact build with all 44 CODE and DATA objects')
     parser.add_argument('--reference', type=Path)
     parser.add_argument('--repeat', type=Path, help='Second clean WMAKE stage')
     args = parser.parse_args()

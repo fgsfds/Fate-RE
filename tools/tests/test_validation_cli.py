@@ -82,6 +82,7 @@ class TargetedFixtureModes(unittest.TestCase):
         from verify_animation_defaults import SCALAR_OBJECTS
         self.assertEqual(set(SCALAR_OBJECTS), {
             'navdata', 'animdefs', 'arcdefs', 'menudefs', 'lvldefs', 'framedat', 'svtext', 'sprdefs',
+            'seqtexts', 'termdata', 'actstate', 'cfgdata',
         })
         with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
             build = Path(directory)
@@ -108,6 +109,20 @@ class TargetedFixtureModes(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Unexpected relocation'):
                 restore.targeted(args, ['navdata'])
             self.assertEqual(json.loads((build / 'targeted-validation.json').read_bytes())['status'], 'pending')
+
+    def test_shared_scalar_tables_use_their_consumer_aware_verifiers(self):
+        from verify_animation_defaults import SCALAR_OBJECTS
+        for name, module in (('cfgdata', 'verify_interaction_configuration'),
+                             ('termdata', 'verify_terminal_defaults'),
+                             ('actstate', 'verify_actor_initial_state'),
+                             ('seqtexts', 'verify_sequence_messages')):
+            with self.subTest(name=name), patch(module + '.verify') as check:
+                result = SCALAR_OBJECTS[name](b'target', b'object')
+                check.assert_called_once_with(b'target', b'object')
+                self.assertIs(result, check.return_value)
+                check.side_effect = ValueError('Wrong consumer')
+                with self.assertRaisesRegex(ValueError, 'Wrong consumer'):
+                    SCALAR_OBJECTS[name](b'target', b'object')
 
     def test_pointer_free_tables_share_the_suite_verifier_and_skip_code(self):
         with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
