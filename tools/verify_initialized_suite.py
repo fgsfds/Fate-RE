@@ -54,6 +54,8 @@ def verify(exe, directory, binaries):
                      raw_offset=strings['raw_offset'], ds_offset=strings['ds_offset']))
     from verify_animation_defaults import SCALAR_OBJECTS
     for name, kind in [('animdefs', 'animation defaults'),
+                       ('arcdefs', 'text archive defaults'), ('menudefs', 'menu defaults'),
+                       ('lvldefs', 'level clocks, HUD state and board names'),
                        ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables'),
                        ('svtext', 'save game file and status strings'),
                        ('sprdefs', 'interaction defaults and sprite templates')]:
@@ -61,7 +63,7 @@ def verify(exe, directory, binaries):
         verified = SCALAR_OBJECTS[name](exe, (directory / obj).read_bytes())
         row = dict(kind=kind, object=obj, object_sha256=verified['object_sha256'], bytes=verified['bytes'],
                    raw_offset=verified['raw_offset'], ds_offset=verified['ds_offset'])
-        if name in ('navdata', 'framedat', 'svtext', 'sprdefs'):
+        if name != 'animdefs':
             row['payload_sha256'] = verified['payload_sha256']
         rows.append(row)
     from verify_sequence_messages import verify as verify_messages
@@ -150,7 +152,6 @@ def verify(exe, directory, binaries):
     rows.extend(verify_runtime_defaults(exe, (directory/'rtdefs.obj').read_bytes()))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
-        ('game tile archive and allocation diagnostic', 'game_subsystem_strings.bin', 0x9c91c, 0x131c, 42),
         ('crusher runtime diagnostics', 'crusher_runtime_strings.bin', 0x9ca5c, 0x145c, 564),
         ('crusher sprite diagnostics', 'crushed_sprite_strings.bin', 0x9cd10, 0x1710, 55),
         ('network startup diagnostics', 'network_startup_messages.bin', 0x9cecc, 0x18cc, 81),
@@ -164,15 +165,12 @@ def verify(exe, directory, binaries):
         ('DPMI video memory diagnostics', 'dpmi_video_messages.bin', 0x9cf44, 0x1944, 158),
         ('gameplay board modification extension', 'gameplay_mod_extension.bin', 0x9b8d0, 0x2d0, 5),
         ('fatal error newline', 'fate_error_newline.bin', 0x9ba0c, 0x40c, 2),
-        ('game shutdown message', 'fate_game_over_message.bin', 0x9c948, 0x1348, 17),
-        ('game subsystem flags', 'fate_shutdown_flags.bin', 0xaf1a8, 0x13ba8, 8),
         ('numbered board extension and diagnostics', 'numbered_board_messages.bin', 0x9ba84, 0x484, 69),
         ('board preparation diagnostics', 'board_setup_messages.bin', 0x9bacc, 0x4cc, 53),
         ('player health messages', 'player_health_messages.bin', 0x9bb1e, 0x51e, 24),
         ('board loader extensions and diagnostics', 'board_loader_messages.bin', 0x9ba10, 0x410, 115),
         ('actor restoration diagnostic', 'restore_actor_message.bin', 0x9b9e0, 0x3e0, 43),
         ('navigation and puzzle state defaults', 'navigation_puzzle_defaults.bin', 0xadde4, 0x127e4, 16),
-        ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),
         ('level board transition diagnostics', 'level_board_transition_messages.bin', 0x9b888, 0x288, 71),
@@ -360,7 +358,8 @@ def verify(exe, directory, binaries):
         (0x536, 166, ()),
         (0x61b, 1, ()),
         (0x1346, 2, ()),
-        (0x1359, 259, ()),
+        (0x1359, 3, ()),
+        (0x1366, 246, ()),
         (0x1690, 128, ()),
         (0x1747, 1, ()),
         (0x18cb, 1, ()),
@@ -373,7 +372,8 @@ def verify(exe, directory, binaries):
         (0x1efb, 1, ()),
         (0x1f17, 1, ()),
         (0x1f1d, 263, ()),
-        (0x12d91, 135, ()),
+        (0x12d91, 3, ()),  # dword alignment before the archive state
+        (0x12dd2, 2, ()),  # dword alignment after the 46-byte text record
         (0x13bb0, 16, ()),
         (0x13cd9, 3, ()),
         (0x141a8, 4, ()),

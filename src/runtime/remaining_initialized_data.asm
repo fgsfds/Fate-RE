@@ -72,10 +72,9 @@ data_1346:
 
 data_1359:
     times 3 db 0x00
-    db 'TERM'
-    db 0x00
-    db '.map'
-    times 3 db 0x00
+
+data_1366:
+    times 2 db 0x00
     db 'is_crushsector: invalid sector'
     db 0x00
     db 'clearcrushsector: out of range'
@@ -155,34 +154,10 @@ character_classification:
     db 0x01
     times 131 db 0x00
 
-menu_and_text_archive_defaults:
-    times 7 db 0x00
-    times 4 db 0xff
-    times 78 db 0x00
-    db 0x01
+alignment_after_animation_defaults:
     times 3 db 0x00
-    db 0x01
+alignment_after_text_archive_record:
     times 2 db 0x00
-    db 0x80
-    times 2 db 0x00
-    db 0x08
-    times 3 db 0x00
-    db 0x0d
-    times 3 db 0x00
-    db 0x08
-    times 3 db 0x00
-    db 0x0c
-    times 3 db 0x00
-    db 0x10
-    times 3 db 0x00
-    db 0x08
-    times 3 db 0x00
-    db 0x0a
-    times 3 db 0x00
-    db 0x10
-    times 3 db 0x00
-    db 0x08
-    times 3 db 0x00
 
 data_13bb0:
     times 16 db 0x00

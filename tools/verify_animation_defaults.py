@@ -33,6 +33,27 @@ def verify(exe, blob):
     return verify_scalars(exe, blob, RAW, DS, SIZE, PUBLICS)
 
 
+def verify_archive(exe, blob):
+    fields = [('_text_archive_open', 0), ('_text_archive_handle', 4),
+              ('_text_archive_index', 8), ('_text_archive_records', 12),
+              ('_text_archive_record', 16)]
+    return verify_scalars(exe, blob, 0xae394, 0x12d94, 62, fields, allow_fills=True)
+
+
+def verify_menu(exe, blob):
+    fields = [('_menu_loop_state', 0), ('_menu_reserved', 4), ('_menu_first_row_y', 8),
+              ('_menu_tile_frame', 12), ('_menu_color_frame', 16), ('_menu_font_zoom', 20),
+              ('_small_text_character_widths', 32), ('_menu_row_height', 44), ('_menu_plain_row_height', 56)]
+    return verify_scalars(exe, blob, 0xae3d4, 0x12dd4, 68, fields)
+
+
+def verify_levels(exe, blob):
+    fields = [('_loop_last_tick', 0), ('_last_sequence_clock', 4), ('_last_frame_tick', 8),
+              ('_show_left_icon', 12), ('_show_middle_icon', 14), ('_show_right_icon', 16),
+              ('_horizontal_run_toggle', 18), ('_destination_level', 20), ('_level_names', 21)]
+    return verify_scalars(exe, blob, 0x9d62c, 0x202c, 561, fields, allow_fills=True)
+
+
 def verify_navigation(exe, blob):
     return verify_scalars(exe, blob, 0xa031c, 0x4d1c, 56008, [('_board_path_data', 0)])
 
@@ -56,8 +77,8 @@ def verify_sprite_defaults(exe, blob):
 
 
 SCALAR_OBJECTS = {
-    'animdefs': verify,
-    'navdata': verify_navigation, 'framedat': verify_frames,
+    'animdefs': verify, 'arcdefs': verify_archive, 'menudefs': verify_menu,
+    'lvldefs': verify_levels, 'navdata': verify_navigation, 'framedat': verify_frames,
     'svtext': verify_slot_strings, 'sprdefs': verify_sprite_defaults,
 }
 

@@ -1037,8 +1037,11 @@ WCC386 builds [text selection](../../src/fate/text_selection.c),
 [game configuration](../../src/fate/game_config.c) and eight complete menu
 objects with `/4r /s /or /bt=dos`. WLIB takes the eight members in
 [reverse order](menus.lst). [WLINK](menus.rsp) places the archive after
-the two loose objects, then links the audio settings shared with the
-front end. Each map selects 67 CLIB3R members, the two MATH387R members
+text selection and configuration. It then links the [tile preload and
+startup](../../src/fate/initialize_game_subsystems.c), [shutdown, level
+selection and main loop](../../src/fate/frame_prefix.c) and the audio
+settings shared with the front end. Each map selects 74 CLIB3R members,
+the two MATH387R members
 `fchop` and `dosinite`, and EMU387. The [harness](menuhost.c) supplies
 storage and external callbacks. **Never run this image.**
 
@@ -1053,11 +1056,14 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target menus
 python experiments/conventional/check_menus.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
 ```
 
-The demo interval `[0x3803e, 0x3b14b)` moves to `[0x10010, 0x1311d)`.
-All 12,557 bytes retain their relative positions. Including the 175 bytes
-of audio settings, the [verifier](check_menus.py) checks 70 public symbols,
-726 absolute fields and 249 relative fields. It follows 12 shared exits
-and five aliases, including the mouse scale and movement limit arrays.
+The demo interval `[0x3803e, 0x3b609)` moves to `[0x10010, 0x135db)`.
+All 13,771 bytes retain their relative positions. Including the 175 bytes
+of audio settings, the [verifier](check_menus.py) checks 75 public symbols,
+811 absolute fields and 294 relative fields. It follows 12 shared exits
+and 13 aliases. The preview and the main loop use the same player index,
+position, angle, horizon and sector. Comparing provider groups across the
+two partial menu ranges and the complete modules catches separate storage
+for any of these fields. In each layout, 393 names resolve to 381 targets.
 The audio settings count only in the front-end trial.
 
 | Demo CODE counted here | Bytes | LE sites |
@@ -1067,7 +1073,9 @@ The audio settings count only in the front-end trial.
 | `reset_menu_animation_clock_` through `dispatch_main_menu_` | 4,745 | 300 |
 | Keyboard | 889 | 56 |
 | Demo, help, mouse, difficulty, audio and control dialogs | 2,701 | 176 |
-| **Total** | **10,855** | **649** |
+| Tile preload and subsystem startup | 514 | 25 |
+| Shutdown, level selection and game loop | 700 | 60 |
+| **Total** | **12,069** | **734** |
 
 The 1,702 intervening bytes receive no credit. The span of `show_intro_`
 includes the row jump table, and the two compilers emit distinct private
@@ -1075,23 +1083,33 @@ renderer instructions. The exact build checks the intro separately and
 uses six passes for the row renderer. The two verified ranges in the
 same object preserve 22 internal pointers and 30 relative targets.
 
-WLINK preserves two continuous DATA ranges. The 1,888 bytes of `CONST`
-start at offset `0x4` in the trial and `0xbbc` in the demo. The 3,472
-bytes of initialized tables start at `0x7c8` and `0x12e18` respectively.
-The main, keyboard, configuration and control records require 29, 311,
-24 and 12 symbolic pointers. These 376 DATA sites are separate from the
-CODE counts. The complete modules reference 170 names with 168 providers
-in both layouts. The verifier compares 520 internal fields, including 42
-relative targets, across the two DATA ranges, menu CODE and audio settings.
+WLINK preserves three initialized ranges. Offsets are relative to DATA.
+
+| Range | Demo | Trial | Bytes including alignment |
+| --- | ---: | ---: | ---: |
+| Constants from text selection through level selection | `0xbbc` | `0x4` | 1,962 |
+| Animation, archive, menu defaults, dialog tables and shutdown flags | `0x12d84` | `0x814` | 3,628 |
+| Level defaults, including the basename table | `0x202c` | `0x1640` | 561 |
+
+The linker supplies five alignment bytes in each of the first two ranges.
+The 62-byte archive state alone fits at 20 demo offsets. Eighteen accesses
+to five fields select one, including the message at record offset four.
+The eight zeroed shutdown flags are identified by 15 references across
+startup and shutdown. Group cleanup is the only flag referenced just
+by shutdown. The main, keyboard, configuration and control records
+use 29, 311, 24 and 12 symbolic pointers. These 376 DATA sites are separate
+from the CODE totals. In all, the verifier compares 572 fields within
+the linked ranges, including 44 relative targets.
 
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 1,731 | 1,730 | `d23a9d0b21381e82a32478769c706f17aa4cf29dd4e5d7e7c1386617b84a25d1` |
-| 10.0a and 10.0 | 1,730 | 1,729 | `abd08d9a87803ccc5d40990560e8c0c9715ec74e3088360d1bc56b19956af582` |
+| 10.5 | 1,819 | 1,817 | `810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50` |
+| 10.0a and 10.0 | 1,817 | 1,816 | `01780996b5e95687051719a0b370624eb25dea9b44a73fb7df8ff63812dfe13b` |
 
-One field crosses a page in each image. Each pair of clean stages gave
-identical objects and executable bytes. Only the eight WLIB member
-timestamps changed. The older link matches the first 10,832 demo bytes.
+Two fields cross pages in the 10.5 link and one crosses in the older
+link. Each pair of clean stages gave identical objects and executable
+bytes. Only the eight WLIB member timestamps can differ. The older link
+matches the first 10,832 demo bytes.
 
 ## Linked HMI drivers and timers
 

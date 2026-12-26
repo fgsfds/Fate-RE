@@ -335,7 +335,7 @@ OBJECT_NAMES['resolve_teleport_destination_'] = 'telepdst'
 OBJECT_NAMES['sectors_share_portal_'] = 'gamekeys'
 OBJECT_NAMES['draw_status_banner_'] = 'menuunit'
 OBJECT_NAMES['draw_small_tile_text_'] = 'menuunit'
-OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
+OBJECT_NAMES['preload_game_tiles_'] = 'gameinit'
 OBJECT_NAMES['initialize_game_menus_'] = 'menuunit'
 CONFIG_READERS = ('read_configuration_boolean_', 'read_configuration_integer_',
                   'read_configuration_string_')
@@ -4110,7 +4110,7 @@ GROUPS = {
     'ctlmenu': (279, LIMITS_MENU),
     'keyunit': (889, KEY_BINDINGS),
     'boardvp': (209, ('initialize_board_sprite_state_',)),
-    'gameinit': (219, ('initialize_game_subsystems_',)),
+    'gameinit': (514, ('preload_game_tiles_', 'initialize_game_subsystems_')),
     'ripinit': (181, ('initialize_ripple_tables_',)),
     'statadj': (203, ('adjust_status_value_',)),
     'vidcfg': (376, VIDEO_SETTINGS),
@@ -4126,7 +4126,6 @@ GROUPS = {
     'boardfin': (723, ('finalize_board_state_',)),
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
-    'pretiles': (295, ('preload_game_tiles_',)),
     'vesares': (32, ('reset_vesa_state_',)),
     'gamecfg': (532, GAME_CONFIG),
     'engheap': (10, ENGINE_HEAP),
@@ -4220,7 +4219,7 @@ def verify_compiler_groups(exe, directory, names=None):
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
             contiguous = name in HMI_GROUPS or name in (
-                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio',
+                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
                 'demomenu', 'mouseui', 'ctlmenu')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')

@@ -3,6 +3,29 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Startup, shutdown and the main loop
+
+[Startup](../src/fate/initialize_game_subsystems.c) compiles with the tile
+preloader. Their 514 bytes lead directly into the 700 bytes of [shutdown,
+level selection and the game loop](../src/fate/frame_prefix.c). Watcom
+uses the third network argument in BL and preserves EDX across the video
+settings call. These declarations replace empty register helpers.
+The loop walks the shared [sector and wall structures](../src/engine/bgeom.h).
+
+The [lifecycle fixture](../tools/check_subsystem_lifecycle.py) runs 38
+cases at the original addresses and again with CODE and DATA moved. It
+checks tile ranges, startup arguments, conditional cleanup, level wrap,
+queued input and visits to adjoining sectors. Hardware and subsystem calls
+are intercepted. Both Watcom profiles match all five routines and 85 LE
+sites in the [menu link](../experiments/conventional/README.md#linked-menus-and-save-slots).
+
+Another 768 initialized bytes now come from C. The [text archive](../src/fate/text_archive_defaults.c)
+and [menu defaults](../src/fate/menu_defaults.c) supply 130 bytes and
+the [level table](../src/fate/level_defaults.c) supplies 561. The rest
+consists of 69 characters including terminators and eight [shutdown
+flags](../src/fate/subsystem_state.c). WLINK aligns these objects without
+a placement script.
+
 ### Timer, driver and sample modules
 
 The [HMI trial](../experiments/conventional/README.md#linked-hmi-drivers-and-timers)
@@ -171,7 +194,7 @@ including the renderer context. The six existing renderer passes still
 supply its linked instructions. The last 4,745 bytes have three jump
 tables, 278 DATA fields, 22 CODE fields and 102 relative references.
 The [WLINK trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
-independently verifies 10,855 demo bytes and 649 LE sites, excluding
+independently verifies 12,069 demo bytes and 734 LE sites, excluding
 the intervening renderer and its preceding public. The text selection and
 configuration modules precede the menu archive. Six more complete objects
 follow the keyboard module in demo order. The compiler now supplies the

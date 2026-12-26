@@ -257,6 +257,20 @@ if ($Target -eq 'hmi') {
 }
 if ($Target -eq 'menus') {
     $sources = @{
+        'src/fate/animation_defaults.c' = 'animdefs.c'
+        'src/fate/text_archive_defaults.c' = 'arcdefs.c'
+        'src/fate/level_defaults.c' = 'lvldefs.c'
+        'src/fate/subsystem_state.c' = 'shutstat.c'
+        'src/fate/subsys.h' = 'subsys.h'
+        'src/fate/preload_game_tiles.c' = 'pretiles.c'
+        'src/fate/initialize_game_subsystems.c' = 'gameinit.c'
+        'src/fate/frame_prefix.c' = 'frameprf.c'
+        'src/fate/shutdown.c' = 'shutdown.c'
+        'src/fate/select_map.c' = 'selmap.c'
+        'src/fate/game_loop.c' = 'gameloop.c'
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'src/fate/menu_defaults.c' = 'menudefs.c'
         'src/fate/text_selection.c' = 'itemsel.c'
         'src/fate/game_config.c' = 'gamecfg.c'
         'src/fate/gameset.h' = 'gameset.h'
@@ -900,7 +914,8 @@ if ($isolated) {
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'menus') {
-            $members += 'itemsel', 'gamecfg', 'capmain', 'cfgmenu', 'dlgstate', 'audset', 'menuhost'
+            $members += 'itemsel', 'gamecfg', 'animdefs', 'arcdefs', 'menudefs', 'capmain', 'cfgmenu',
+                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }

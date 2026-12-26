@@ -463,34 +463,22 @@ FUNCTION_ADDRESSES.update({
 })
 LEAVES['game_loop_'] = (0x60a96, 371)
 DATA_OFFSETS.update({
-    '_loop_exit': 0x6793d,
-    '_loop_candidate': 0x7dee4,
-    '_loop_request_a': 0x3be6,
-    '_loop_request_b': 0x2bdc,
-    '_loop_candidate_b': 0x7dee6,
-    '_loop_toggle_a': 0x2297,
-    '_loop_toggle_b': 0x2299,
-    '_loop_skip_neighbors': 0x2bfa,
-    '_loop_sector': 0x5acfc,
-    '_loop_scale': 0x3cfa,
+    '_loop_toggle_a': 0x2297,  # actor_sound_state reads the action word
+    '_loop_updates': 0x7a994,  # float_sprite_update uses the per-step count
+    '_loop_toggle_b': 0x2299,  # save records persist the action latch
+    '_action_latch': 0x2299,
     '_loop_last_tick': 0x202c,
-    '_loop_queue_read': 0x770cc,
-    '_loop_queue_write': 0x770c4,
-    '_loop_updates': 0x7a994,
     '_main_state_b': 0x3cee,
     '_totalclock': 0x287e88,
     '_sector': 0x27c3a0,
     '_wall': 0x2310a0,
 })
 FUNCTION_ADDRESSES.update({
-    'loop_poll_': 0x111a1,
-    'loop_process_': 0x2d23e,
-    'loop_special_': 0x109f9,
+    'update_mouse_held_sprite_': 0x111a1,
+    'spawn_counted_player_effect_': 0x109f9,
     'interact_with_sector_sprites_': 0x2949c,
     'lookup_record_value_': 0x10ff3,
     'remove_listed_sprite_': 0x10f9f,
-    'loop_render_': 0x14133,
-    'loop_timing_': 0x2c48d,
     'loop_finish_': 0x3526c,
 })
 DATA_OFFSETS.update({
@@ -510,11 +498,8 @@ DATA_OFFSETS['_object_sequence_definitions'] = 0x6807c
 LEAVES['main_load_selection_'] = (0x60a04, 146)
 DATA_OFFSETS.update({
     '_main_resource': 0x1e5ac,
-    '_selection_names': 0x2041,
     '_selection_terminator': 0x135c,
     '_selection_extension': 0x1361,
-    '_selection_scan': 0x7f87e,
-    '_selection_current': 0x7f87d,
 })
 FUNCTION_ADDRESSES.update({
     'strcpy_': 0x60333,
@@ -525,31 +510,30 @@ LEAVES['main_run_'] = (0x6094d, 183)
 DATA_OFFSETS.update({
     '_network_enabled': 0x3c98,
     '_network_settings': 0x3c99,
-    '_engine_1ed1a0': 0x1ed1a0,
-    '_engine_1ed1a2': 0x1ed1a2,
-    '_engine_289150': 0x289150,
     '_art_archive_filename': 0x131c,
     '_slime_allocation_error': 0x1329,
     '_shutdown_network': 0x13ba8,
-    '_shutdown_b': 0x13ba9,
-    '_shutdown_c': 0x13baa,
-    '_shutdown_d': 0x13bab,
-    '_shutdown_e': 0x13bac,
+    '_shutdown_audio': 0x13ba9,
+    '_shutdown_cd': 0x13baa,
+    '_shutdown_timer': 0x13bab,
+    '_shutdown_keyboard': 0x13bac,
     '_shutdown_video': 0x13bad,
     '_shutdown_group': 0x13bae,
-    '_shutdown_h': 0x13baf,
+    '_shutdown_text': 0x13baf,
     '_shutdown_message': 0x1348,
 })
 FUNCTION_ADDRESSES.update({
     'uninitmultiplayers_': 0x4164f,
     'shutdown_serial_network_': 0x41cde,
-    'shutdown_step_b_': 0x34bf6,
-    'shutdown_step_c_': 0x37a68,
-    'shutdown_step_d_': 0x34860,
-    'shutdown_step_e_': 0x2f258,
+    # Board setup and recorded playback still use their original spellings.
+    'shutdown_step_b_': 0x34bf6, 'shutdown_step_d_': 0x34860, 'shutdown_step_e_': 0x2f258,
+    'shutdown_game_audio_': 0x34bf6,
+    'shutdown_cd_audio_': 0x37a68,
+    'shutdown_game_timer_': 0x34860,
+    'restore_keyboard_interrupt_': 0x2f258,
     'uninitengine_': 0x4b390,
     'uninitgroupfile_': 0x4124c,
-    'shutdown_step_h_': 0x380b4,
+    'close_text_archive_': 0x380b4,
     'printf_': 0x40bb4,
 })
 LEAVES['main_prepare_callback_'] = (0x35610, 28)
@@ -1612,7 +1596,6 @@ DATA_OFFSETS.update({
     '_menu_animation_clock': 0x13150,
     '_menu_first_row_y': 0x12ddc,
     '_menu_tile_frame': 0x12de0,
-    '_menu_marker_scale': 0x12de8,
     '_menu_color_frame': 0x12de4,
     '_hit_sectors': 0x27c3a0,
     '_hit_sprites': 0x2040a0,
@@ -4186,7 +4169,7 @@ LEAVES['scan_two_planes_right_'] = (0x97cf5, 4)
 LEAVES['get_audio_data_selector_'] = (0x8c16b, 4)
 LEAVES['get_audio_code_selector_'] = (0x8c16f, 4)
 
-DATA_OFFSETS.update({'_loading_caption_columns': 0x12df8, '_loading_caption': 0xd7c,
+DATA_OFFSETS.update({'_loading_caption': 0xd7c,
                      '_game_in_progress': 0x772b8, '_main_menu_selection': 0x1740ec,
                      '_menu_dispatch_active': 0x77118})
 FUNCTION_ADDRESSES.update({'draw_menu_text_': 0x386d3, 'dispatch_main_menu_': 0x3a148})

@@ -39,6 +39,15 @@ byte of the final CRT relocation.
 See the [independent WLINK experiment](HISTORICAL-LINKING.md) for the
 separate source-only probe and the criteria for retiring the packer.
 
+## Menu and lifecycle objects
+
+The [lifecycle checks](../tools/check_subsystem_lifecycle.py) use two
+complete objects. `gameinit.obj` includes `pretiles.c` and `frameprf.obj`
+includes `shutdown.c`, `selmap.c` and `gameloop.c`. Recompile the owning
+object after changing an included file. The [independent menu trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
+places both objects after the menu library with WLINK and checks the
+shared shutdown state. Only the exact build uses the packer.
+
 ## Player movement
 
 The 4,176-byte update at loaded `0x2b3ed` shares one stack frame from

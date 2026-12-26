@@ -9,7 +9,7 @@ DATA = {
     '_game_in_progress': 0x772b8,
     '_loaded_game_ready': 0x77114,
     '_loading_caption': 0xd7c,
-    '_loading_caption_columns': 0x12df8,
+    '_small_text_character_widths': 0x12df4,
     '_main_entries': 0x173ff0,
     '_main_menu_selection': 0x1740ec,
     '_main_menu_title': 0xd72,

@@ -47,10 +47,11 @@ def exercise(memory, body, case, *, guest=None):
     for name, value in (('game_in_progress', game), ('menu_dispatch_active', active),
                         ('totalclock', 0x1234567), ('menu_saved_tick', -34567),
                         ('menu_animation_clock', 128), ('main_menu_selection', 7),
-                        ('loading_caption_columns', 25), ('presentation_width', 640),
+                        ('presentation_width', 640),
                         ('presentation_height', 480), ('loaded_game_ready', -4),
                         ('menu_loop_state', 99)):
         put(name, 'i', value)
+    cpu.mem_write(DS + D['_small_text_character_widths'], struct.pack('<iii', 7, 25, 11))
     put('new_game_requested', 'h', -3)
     put('difficulty_divisor', 'h', 7)
     trace, menus = [], 0

@@ -248,7 +248,6 @@ fate/key_bindings keyunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/menus menuunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/select_vesa_draw_page vesapage
 fate/draw_weapon_overlay weapover
-fate/preload_game_tiles pretiles
 fate/demo_menu demomenu
 fate/help_menu helpmenu
 fate/mouse_menu mouseui /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
@@ -256,7 +255,9 @@ fate/run_difficulty_menu diffmenu
 fate/run_audio_menu audmenu
 fate/run_control_limits_menu ctlmenu
 fate/game_config gamecfg
-fate/initialize_game_subsystems gameinit
+fate/initialize_game_subsystems gameinit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/subsystem_state shutstat
+fate/level_defaults lvldefs
 fate/initialize_ripple_tables ripinit
 fate/adjust_status_value statadj
 fate/adjust_player_status adjpstat
@@ -273,6 +274,8 @@ fate/animation anim
 fate/advance_animation animstep
 fate/animation_prestep prestep
 fate/animation_defaults animdefs
+fate/text_archive_defaults arcdefs
+fate/menu_defaults menudefs
 fate/level_animation_data framedat
 fate/sequence_messages seqtexts
 fate/terminal_and_inventory_defaults termdata
@@ -368,10 +371,7 @@ runtime/segread segread
 engine/getangle getangle
 fate/presentation_input presinp
 fate/dispatcher dispatch
-fate/game_loop gameloop
 fate/init_object_sequences initseq
-fate/select_map selmap
-fate/shutdown shutdown
 fate/frame_prefix frameprf /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/frame_group framegrp /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/startup_strings maintext

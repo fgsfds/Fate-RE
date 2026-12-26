@@ -15,7 +15,7 @@ STACK, STOP, ROTATE = 0x3f0000, 0x3ff000, 0x57181
 ROWS, ITEM, SECOND = 0x311000, 0x312000, 0x313000
 OFFSETS = {
     '_tilesizy': 0x1f4020, '_presentation_width': 0x287e90, '_presentation_height': 0x287e8c,
-    '_menu_tile_frame': 0x12de0, '_menu_marker_scale': 0x12de8,
+    '_menu_tile_frame': 0x12de0, '_menu_font_zoom': 0x12de8,
 }
 MARKER_TILE = 0x824
 
@@ -52,8 +52,8 @@ def exercise(entry, body, selected, kind, scale, tile, y, height):
     write('_presentation_width', '<I', 640)
     write('_presentation_height', '<I', 480)
     write('_menu_tile_frame', '<h', 2)
-    write('_menu_marker_scale', '<I', 0x10345, scale * 4)
-    write('_menu_marker_scale', '<I', 0x22345, 3 * 4)
+    write('_menu_font_zoom', '<I', 0x10345, scale * 4)
+    write('_menu_font_zoom', '<I', 0x22345, 3 * 4)
 
     def rotate(m):
         regs = [m.register(key) for key in ('eax', 'edx', 'ebx', 'ecx')]

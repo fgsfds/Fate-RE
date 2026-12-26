@@ -1,4 +1,4 @@
-/* Natural exact compiler group preceding the separately matched initializer. */
+/* Teardown, board selection and the main loop precede the sequence initializer. */
 #ifdef FATE_DOS_SHORT_NAMES
 #include "shutdown.c"
 #include "selmap.c"

@@ -32,7 +32,7 @@ The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matc
 Our source supplies the other 9,858 bytes of those members.
 
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
-supply 89,530 and 5,995 bytes respectively. GRAPH.LIB supplies
+supply 90,298 and 5,227 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
 
 </details>
@@ -40,13 +40,13 @@ supply 89,530 and 5,995 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 285,806 distinct CODE bytes (68.929%).
-WLINK placed 285,806 of those bytes (68.929% of demo CODE)
+WMAKE built 287,020 distinct CODE bytes (69.222%).
+WLINK placed 287,020 of those bytes (69.222% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **16,685 of 22,549 unique LE relocation
-sites in demo CODE (73.994%)**. This measures the
+The linked ranges contain **16,770 of 22,549 unique LE relocation
+sites in demo CODE (74.371%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -68,7 +68,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
 | Presentation, sound and settings | WLINK | 12,888 | 576 |
-| Menus, configuration and save slots | WLINK | 10,855 | 649 |
+| Menus, configuration and game loop | WLINK | 12,069 | 734 |
 | Board updates, hit dispatch and input | WLINK | 9,176 | 633 |
 | Slot transfers, board entry and reciprocal | WLINK | 11,442 | 543 |
 | HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
@@ -87,7 +87,9 @@ are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses
 interpolation, input, palette and the weapon update. WLINK places all
 15,194 bytes together, including the video console and CD control. It
 resolves 13 configuration pointers in DATA. The menu trial links
-text selection and configuration to the menus, keyboard and mouse controls.
+text selection, configuration and controls to startup, shutdown and the
+game loop. Both paths share eight subsystem flags. The preview and
+game loop use the same player state across separate public ranges.
 WLINK resolves 376 pointers outside CODE, including 311 in the keyboard
 tables. The private row renderer and its preceding public remain outside
 the verified ranges. The menu cache uses a temporary target for the marker return.

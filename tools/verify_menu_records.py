@@ -9,6 +9,7 @@ RECORDS = {
     'setupdat': ('sound, video and launch options', 0x61c, 1380, 0x12cf0, 148, 13, 12, 85),
     'capmain': ('main menu', 0xc08, 380, 0x12e18, 828, 29, 20, 43),
     'cfgmenu': ('configuration menu', 0x10d8, 404, 0x138cc, 452, 24, 21, 45),
+    'shutstat': ('game shutdown', 0x1348, 17, 0x13ba8, 8, 0, 0, 9),
     'dlgstate': ('difficulty, audio and control menus', 0x126c, 176, 0x13a90, 280, 12, 12, 21),
 }
 
@@ -33,6 +34,10 @@ def bind_captions(table, data, pool, base, captions, externals, fixes, count):
 
 # Unit, CODE size, CONST size and the ordered public names of all messages.
 WITH_CODE = {
+    'gameinit': ('art archive and allocation diagnostic', 514, 42,
+                 ('_art_archive_filename', '_slime_allocation_error')),
+    'frameprf': ('map terminator and extension', 700, 10,
+                 ('_selection_terminator', '_selection_extension')),
     'itemsel': ('text archive filename and diagnostics', 334, 76,
                 ('_text_archive_filename', '_text_seek_error', '_text_read_error')),
     'cdaudio': ('CD audio status messages', 2295, 60,

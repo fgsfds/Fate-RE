@@ -117,3 +117,7 @@ fate/save_slot_preview svprev
 fate/save_menus savmenu
 fate/confirm_menu_action cfmact
 fate/mainmenu mainmenu
+fate/preload_game_tiles pretiles
+fate/game_loop gameloop
+fate/select_map selmap
+fate/shutdown shutdown

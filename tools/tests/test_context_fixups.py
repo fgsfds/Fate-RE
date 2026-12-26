@@ -14,11 +14,14 @@ def context_object(select=False, *, mutate=None, wrong_call=False, missing=None)
         code[7:9]=b'\x74\x08';code[15:17]=b'\xeb\x06';code[23:]=b'\xa1'+bytes(4)+b'\xc3'
     else:
         public='main_caption_setup_';code=bytearray(b'\x90'*46)
-        fields={2:('_loading_caption_columns',False),12:('_loading_caption',False),41:('draw_menu_text_',True)}
+        fields={2:('_small_text_character_widths',False),12:('_loading_caption',False),41:('draw_menu_text_',True)}
         code[40:]=b'\xe8'+bytes(4)+b'\xc3'
     names=sorted({name for name,relative in fields.values()}|{'nextpage_'})
     indices={name:i+1 for i,name in enumerate(names)}
     for off in fields:code[off:off+4]=bytes(4)
+    if not select:
+        # The loading caption takes the second long in the width table.
+        code[2:6] = (4).to_bytes(4, 'little')
     if mutate:mutate(code)
     fixes=bytearray()
     for off,(name,relative) in fields.items():
@@ -43,7 +46,7 @@ class PrivateContextFixups(unittest.TestCase):
                 'main_caption_setup_': b'\xe8\0\0\0\0\xc3',
                 'main_menu_select_': b'\xa1\0\0\0\0\xc3'}),
             (leaf.LEAF_CONTEXT_FIXUPS, {
-                'main_caption_setup_': {2: ('_loading_caption_columns', False),
+                'main_caption_setup_': {2: ('_small_text_character_widths', False, 4),
                                         12: ('_loading_caption', False), 41: ('draw_menu_text_', True)},
                 'main_menu_select_': {2: ('_game_in_progress', False), 11: ('_main_menu_selection', False),
                                       19: ('_main_menu_selection', False), 24: ('_menu_dispatch_active', False)}}),
@@ -66,6 +69,10 @@ class PrivateContextFixups(unittest.TestCase):
         code,refs=self.bind(context_object())
         self.assertEqual(len(code),40)
         self.assertEqual(refs,{2:0x12df8,12:0xd7c})
+
+    def test_rejects_width_of_first_column(self):
+        with self.assertRaises(ValueError):
+            self.bind(context_object(mutate=lambda code: code.__setitem__(2, 0)))
 
     def test_rejects_changed_private_call_target_opcode_and_addend(self):
         for obj in (context_object(wrong_call=True),context_object(missing=41),

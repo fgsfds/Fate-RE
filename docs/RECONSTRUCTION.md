@@ -49,11 +49,18 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 89,530 bytes
-  and assembled blocks supply 5,995 bytes.
+  95,525 stored bytes. C objects supply 90,298 bytes
+  and assembled blocks supply 5,227 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->
+
+The [lifecycle check](../tools/check_subsystem_lifecycle.py) verifies
+tile preload, subsystem setup, cleanup, level choice and the frame loop.
+The [linked menu check](../experiments/conventional/check_menus.py)
+locates the eight zeroed shutdown flags using references from both
+CODE objects. The archive state has 20 possible byte matches before
+the verifier checks the consumers of all five fields.
 
 The largest groups of initialized C data are
 56,008 bytes of board navigation layouts, 4,112 bytes of [interaction state

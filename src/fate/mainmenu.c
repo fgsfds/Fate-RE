@@ -9,7 +9,7 @@ extern long menu_saved_tick;
 extern long game_in_progress, menu_dispatch_active, loaded_game_ready;
 extern unsigned main_menu_selection;
 extern short new_game_requested, difficulty_divisor;
-extern long loading_caption_columns;
+extern const long small_text_character_widths[3];
 extern const unsigned char main_menu_title[], loading_caption[];
 extern MenuRecord *main_entries[], *pause_entries[];
 
@@ -74,7 +74,7 @@ int dispatch_main_menu(void)
                 result = 1;
                 rotatesprite(160L<<16,100L<<16,65536L,0,0x9a1,0,0,2,
                              0,0,presentation_width-1,presentation_height-1);
-                draw_menu_text(160-((long)((unsigned long)loading_caption_columns*7U)>>1),
+                draw_menu_text(160-((long)((unsigned long)small_text_character_widths[1]*7U)>>1),
                                78,-1,loading_caption,1);
                 nextpage();
             preload:

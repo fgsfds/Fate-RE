@@ -26963,8 +26963,8 @@
     },
     {
       "symbol": "preload_game_tiles_",
-      "object": "pretiles.obj",
-      "object_sha256": "df1a8979f87d38a466496a444ab484039c36af72cc554dc2de3f08da69803be1",
+      "object": "gameinit.obj",
+      "object_sha256": "11617a84b0a645b059e92ae138d519d66d626abad4fd6e81939ff3e4143ac1a2",
       "sha256": "465fd7b48214ef7981c9aeb6049f6930fe780e5bc9e9b4db3ac12ad2af3a0c5b",
       "raw_offset": "0x6074b",
       "loaded_address": "0x3b14b",
@@ -26974,7 +26974,7 @@
     {
       "symbol": "initialize_game_subsystems_",
       "object": "gameinit.obj",
-      "object_sha256": "efb2c479a724100ad56c0f16e8c391f7f17f5a1fc1031280fd7cf4ac4cad14a6",
+      "object_sha256": "11617a84b0a645b059e92ae138d519d66d626abad4fd6e81939ff3e4143ac1a2",
       "sha256": "1e6a49ca693b636656280ddc5083a1c38387caf39860bb4c80e010a714718fca",
       "raw_offset": "0x60872",
       "loaded_address": "0x3b272",

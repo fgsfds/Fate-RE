@@ -443,10 +443,18 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --pickups --reference work/reference.exe
 ```
 
-Both commands produce a 228,353-byte DOS/4G image with 7,084 LE records and
-SHA-256 `b65cff7206e68aa87552f0674809e9374b8af3e4a455a54df9454e06025bf0b6`.
+Both commands produce a 228,441-byte DOS/4G image with 7,083 LE records and
+SHA-256 `9aca0bbbdaeaffea1be1eea5f069b41252412fdb67715987c04d9b763a7b6a57`.
 
-This control and its eight extensions still compile `reclook.obj` separately.
+In this control and its eight extensions, `itemsel.obj` supplies 76 bytes of
+text strings and `frameprf.obj` supplies the 10 bytes for `TERM` and `.map`.
+Five public definitions account for those 86 bytes. Together with the four
+engine objects they supply 2,774 stored DATA bytes. The host uses the real
+archive close routine and shares the board name and input queue with the
+map loaders when those are present. The frame caller uses the map loader's
+teardown names so the loader keeps its Watcom register declarations.
+
+All nine controls compile `reclook.obj` separately.
 All three lookups now use the same template base with field offsets 9, 29
 and 29. Rebuilding with the earlier shifted view moved only three absolute
 operands and their LE targets by nine bytes in each image. The conventional
@@ -454,9 +462,9 @@ build links these functions as part of `sprmake.obj`.
 
 The [host](../experiments/pickup_host.c) provides link-only state and empty
 callbacks. Never ship or execute the control. The independent link checks
-the providers and addresses of 474 public definitions and 529 referenced
+the providers and addresses of 479 public definitions and 529 referenced
 names in the WLINK map. The optional comparison confirms 13 whole CODE
-segments with 7,670 symbolic references, including 129 names resolved
+segments with 7,670 symbolic references, including 123 names resolved
 outside these objects. It uses the game's own bindings for that comparison.
 
 | Game object | Target address | CODE bytes | FIXUPP |
@@ -503,12 +511,12 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --boards
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --boards --reference work/reference.exe
 ```
 
-Both commands produce a 241,665-byte DOS/4G image with SHA-256
-`92190f192dbfb683b7e8184b5abd5a4db598698204ce971af59cbc6bdf4fd522`.
-The 7,610 LE records cover 7,608 distinct sites, including two fields
+Both commands produce a 241,753-byte DOS/4G image with SHA-256
+`d2c9462baed6f2cc8c84c5e369bd7e2e1e15546df54c0fd6651ddedb706eee71`.
+The 7,611 LE records cover 7,608 distinct sites, including three fields
 that cross pages. WLINK resolves 8,255 OMF references across four original
-Build and 13 complete game objects. The map confirms 480 public definitions,
-637 referenced names and 58 of 61 runtime candidates. The three outstanding
+Build and 13 complete game objects. The map confirms 485 public definitions,
+628 referenced names and 58 of 61 runtime candidates. The three outstanding
 runtime cases are the same as in the pickup control.
 
 | Added object | Compiled CODE | FIXUPP | Original comparison |
@@ -546,11 +554,11 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --board-entry --reference work/reference.exe
 ```
 
-WLINK produces a 242,177-byte image with SHA-256
-`079ca7f0b3127ed937127c5d62167b6e24f05ab2dc5e5251edfea4a23a844ff7`.
-Its 7,683 LE records cover 7,677 sites. Four unmodified engine objects and
-15 game objects contribute 8,332 OMF bindings. The map confirms all 486
-public definitions and 640 referenced names. The 15 game objects account
+WLINK produces a 242,265-byte image with SHA-256
+`9e3f8ceab6c2f0dd37dae2dbbe85fc8720c3ac6a741a57236279df9be75f2b41`.
+Its 7,685 LE records cover 7,677 sites. Four unmodified engine objects and
+15 game objects contribute 8,332 OMF bindings. The map confirms all 491
+public definitions and 631 referenced names. The 15 game objects account
 for 13,224 CODE bytes. The runtime check corroborates 58 of 61 candidates.
 
 The host replaces the empty player callback with a 256-byte scratch array.
@@ -570,7 +578,7 @@ The four arrays share a 2,754-byte uninitialized segment with offsets 0,
 128, 160 and 2,208. Changing local names affected the order in Watcom trials. The
 experiment preserves the tested names and assigns the public names
 separately. WLINK chooses the base. The reference check independently
-places the segment at DATA + 0x1d08c and checks all four public offsets.
+places the segment at DATA + 0x1de48 and checks all four public offsets.
 
 The separate reference comparison confirms 13 whole game objects totaling
 6,763 bytes, including the initializer and visibility pass. The two loaders
@@ -591,10 +599,10 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --motion
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --motion --reference work/reference.exe
 ```
 
-Both runs produced a 263,939-byte DOS/4G image with SHA-256
-`a9971f924067bc257021375a4605f42d1cafd5076cbe9257f571e7ea64b7e4f5`.
-Its 8,262 LE records cover 8,260 sites. The WLINK map confirmed 484
-public definitions, 656 referenced names and 8,492 OMF bindings across
+Both runs produced a 264,027-byte DOS/4G image with SHA-256
+`2ce03d3f02ab7554f98d65ae73baa9d87afab4ad428d6cf3c2e474314cca475f`.
+Its 8,264 LE records cover 8,260 sites. The WLINK map confirmed 489
+public definitions, 647 referenced names and 8,492 OMF bindings across
 17 game and four Build objects. The map corroborates 63 of 66 candidate
 CLIB3R placements. The three exceptions are unchanged from the board
 control. The linker also resolved `__CHP` to MATH387R's 29-byte
@@ -614,7 +622,7 @@ multiset of external data targets. The seven local references also match
 at the original sites. The exact build continues to use complete compiler
 contexts for those routines. The control earns no additional source credit.
 
-The [probe](../experiments/probe_build.py) gives nine shared globals and
+The [probe](../experiments/probe_build.py) gives shared globals and
 callbacks common C names before compiling. For example, the two sprite
 producers clear bits in ENGINE.OBJ's `show2dsprite` and save the initial
 position in the board loader's `frame_sprite_positions`. The reference
@@ -642,10 +650,10 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --frames
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --frames --reference work/reference.exe
 ```
 
-Both links produced 270,647 bytes with SHA-256
-`89d4460f5f0edd5a7a862bb15dc2b18729eb9447c0454e97131f2f1739231445`.
-WLINK emitted 8,384 LE records at 8,379 sites. Its map corroborates 485
-public definitions, 670 referenced names and 8,612 OMF bindings across
+Both links produced 270,735 bytes with SHA-256
+`ba1ed046aef7a2e08984d1b406b332baf94efed9857a9ae486fea6f8fa3438c1`.
+WLINK emitted 8,385 LE records at 8,379 sites. Its map corroborates 490
+public definitions, 661 referenced names and 8,612 OMF bindings across
 18 game CODE objects and four Build objects. The separate DATA scan
 confirms all ten public definitions from the 1,076-byte table object.
 It excludes the unstored tail of the LE object.
@@ -653,7 +661,7 @@ It excludes the unstored tail of the LE object.
 The frame control and its four extensions read the button word through
 `frame_current_input[0]` at offset 3. The host no longer allocates another
 two bytes for this field. The map and OMF checks confirm the shared input
-provider. The linked sizes and LE record counts stayed the same.
+provider.
 
 The [animation function](../src/fate/weapon_animation.c) compiles to
 1,307 bytes with 119 DATA references and one call resolved by
@@ -665,8 +673,8 @@ located [table object](../src/fate/level_animation_data.c) in both images.
 
 | Input | WLINK trial | Original |
 | --- | --- | --- |
-| `wanim.obj` CODE address | `0x14149` | `0x29cd4` |
-| `framedat.obj` DATA offset | `0x51c` | `0x127f4` |
+| `wanim.obj` CODE address | `0x14148` | `0x29cd4` |
+| `framedat.obj` DATA offset | `0x574` | `0x127f4` |
 
 Thirteen game CODE objects match complete segments in the original,
 totaling 6,887 bytes. Five retain the layout differences described above.
@@ -687,21 +695,21 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sequences
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sequences --reference work/reference.exe
 ```
 
-Both invocations produced 301,751 bytes with SHA-256
-`4313ac6784de439b6669c6683e3f81908847ca891080926ebefb69bab43cb087`.
-WLINK emitted 10,422 LE records at 10,410 sites. The CODE scan verifies
-10,660 OMF bindings, 489 public definitions and 676 referenced names
+Both invocations produced 301,839 bytes with SHA-256
+`a47130152e5b5b4b1e6485461ce5b5d40e33b8363235089cd5ceae90a89579b5`.
+WLINK emitted 10,423 LE records at 10,410 sites. The CODE scan verifies
+10,660 OMF bindings, 494 public definitions and 667 referenced names
 across 22 game objects and four unmodified Build objects. The 22 game
 objects supply 37,309 bytes in the test image. Sixteen of them also
 match complete CODE segments in the game, totaling 25,292 bytes.
 
 | New object | WLINK trial | Game | Result |
 | --- | ---: | ---: | --- |
-| `startseq.obj` | `0x1464d` | `0x11fdd` | 1,025 compiled bytes versus 1,017 in the game |
-| `advance.obj` | `0x14a4e` | `0x123d6` | 203 bytes and 17 bindings match |
-| `add.obj` | `0x14b19` | `0x134c2` | 88 bytes and 10 bindings match |
-| `initseq.obj` | `0x14b71` | `0x3b609` | 18,114 bytes and 1,956 bindings match |
-| `seqtexts.obj` | DATA + `0x950` | DATA + `0x108` | 384 bytes and all ten public offsets match |
+| `startseq.obj` | `0x1464c` | `0x11fdd` | 1,025 compiled bytes versus 1,017 in the game |
+| `advance.obj` | `0x14a4d` | `0x123d6` | 203 bytes and 17 bindings match |
+| `add.obj` | `0x14b18` | `0x134c2` | 88 bytes and 10 bindings match |
+| `initseq.obj` | `0x14b70` | `0x3b609` | 18,114 bytes and 1,956 bindings match |
+| `seqtexts.obj` | DATA + `0x9a8` | DATA + `0x108` | 384 bytes and all ten public offsets match |
 
 Watcom 10.0a issues one extra reference to the sprite flags at offset 12.
 The post-link check verifies the other 50 DATA targets with multiplicity
@@ -734,20 +742,20 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --teleports
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --teleports --reference work/reference.exe
 ```
 
-Both commands produced 310,735 bytes with SHA-256
-`e4e2fd82b2efd2262485084384c8815853612006cb4312fe0d1d63f1c4203541`.
+Both commands produced 310,823 bytes with SHA-256
+`14007e00816fc53c01d1b5511958af71eec4463d1f5ab1dc93251eaa177f5ee0`.
 WLINK wrote 10,502 LE records at 10,495 sites. The map corroborates
 26 game CODE objects, four Build objects and three game DATA objects.
-The CODE scan checks 10,766 OMF bindings, 493 public definitions and
-698 referenced names. The three DATA objects add 31 public definitions.
+The CODE scan checks 10,766 OMF bindings, 498 public definitions and
+689 referenced names. The three DATA objects add 31 public definitions.
 
 | New object | WLINK trial | Game | Match |
 | --- | ---: | ---: | --- |
-| `telterm.obj` | `0x19244` | `0x13d9f` | 334 bytes and 29 bindings |
-| `savboard.obj` | `0x19392` | `0x13eed` | 349 bytes and 33 bindings |
-| `spawnpos.obj` | `0x194ef` | `0x2e5fc` | 507 bytes and 18 bindings |
-| `telepdst.obj` | `0x196ea` | `0x2e7f7` | 501 bytes and 26 bindings |
-| `termdata.obj` | DATA + `0xad0` | DATA + `0x3e04` | 3,864 bytes and 11 public offsets |
+| `telterm.obj` | `0x19243` | `0x13d9f` | 334 bytes and 29 bindings |
+| `savboard.obj` | `0x19391` | `0x13eed` | 349 bytes and 33 bindings |
+| `spawnpos.obj` | `0x194ee` | `0x2e5fc` | 507 bytes and 18 bindings |
+| `telepdst.obj` | `0x196e9` | `0x2e7f7` | 501 bytes and 26 bindings |
+| `termdata.obj` | DATA + `0xb28` | DATA + `0x3e04` | 3,864 bytes and 11 public offsets |
 
 The first two functions are adjacent in both images, as are the last
 two. The scan resolves all six record fields to the terminal array
@@ -772,17 +780,17 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sprite-view
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --sprite-view --reference work/reference.exe
 ```
 
-Both commands produce 315,623 bytes with SHA-256
-`06ce870ceb0dd22722d3947e80963aae653e8fe057eb1a010ea8b710d9a300f3`.
-The LE image contains 10,635 records at 10,628 sites. The map corroborates
-36 placements, 554 public definitions and 707 referenced names. The CODE
+Both commands produce 315,711 bytes with SHA-256
+`c2dc76b55140c78fb7fb62cb46abb3cf29224890e0cd41b8b063d05b4cc65e13`.
+The LE image contains 10,639 records at 10,628 sites. The map corroborates
+36 placements, 559 public definitions and 702 referenced names. The CODE
 scan checks 10,906 OMF bindings.
 
 | New object | WLINK trial | Game | Match |
 | --- | ---: | ---: | --- |
-| `sprview.obj` | `0x198df` | `0x2a1ef` | 895 bytes including both switch tables, 70 bindings |
-| `procfram.obj` | `0x19c5e` | `0x2d23e` | 732 bytes and 70 bindings |
-| `cfgdata.obj` | DATA + `0x19e8` | DATA + `0x3bec` | 280 bytes and 28 public offsets |
+| `sprview.obj` | `0x198de` | `0x2a1ef` | 895 bytes including both switch tables, 70 bindings |
+| `procfram.obj` | `0x19c5d` | `0x2d23e` | 732 bytes and 70 bindings |
+| `cfgdata.obj` | DATA + `0x1a40` | DATA + `0x3bec` | 280 bytes and 28 public offsets |
 
 The loop calls `process_gameplay_frame_`, which calls the restored
 `updateinterpolations_`. Both sprite routines read one status mask.
@@ -809,16 +817,16 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --blast
 python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --blast --reference work/reference.exe
 ```
 
-Both produce 316,151 bytes with SHA-256
-`b0f40ed0bd7ae637c9a097af82f3b7b73640d39a50b00057b90c9e86500a62e8`.
-The image has 10,659 LE records at 10,652 sites. WLINK confirms 38
-placements, 559 public definitions and 712 referenced names. The CODE
+Both produce 316,239 bytes with SHA-256
+`ca0e3fe76e0c85f7ff235433a40f7b9427032faa3ada083dcac6dcffc3ec5090`.
+The image has 10,662 LE records at 10,652 sites. WLINK confirms 38
+placements, 564 public definitions and 707 referenced names. The CODE
 scan checks 10,944 OMF bindings.
 
 | Provider | WLINK trial | Game | Evidence |
 | --- | ---: | ---: | --- |
-| `blast.obj` | `0x19f3a` | `0x10d3a` | 532 bytes, 14 calls and 24 absolute references |
-| `forcecon.obj` | DATA + `0x4` | DATA + `0xf8` | Four floats, 16 bytes, one operand each |
+| `blast.obj` | `0x19f39` | `0x10d3a` | 532 bytes, 14 calls and 24 absolute references |
+| `forcecon.obj` | DATA + `0x5c` | DATA + `0xf8` | Four floats, 16 bytes, one operand each |
 | `MATH387R.LIB` member `fchop` | `0x39bae` | `0x60304` | 29 bytes, all three casts call `__CHP` |
 
 The motion routine calls the restored function directly. The host still

@@ -24,13 +24,20 @@ UNITS = {
 DIRECT = {
     'itemsel': (334, 3, 24, 8, 0x3803e),
     'gamecfg': (532, 2, 20, 29, 0x3818c),
+    'gameinit': (514, 2, 25, 24, 0x3b14b),
+    'frameprf': (700, 3, 60, 21, 0x3b34d),
     'audset': (175, 8, 16, 0, 0x35683),
 }
 # All contributions in physical WLINK order. The audio settings have
 # independent placement in the demo and already count in the front end.
-CHAIN = {'itemsel': DIRECT['itemsel'], 'gamecfg': DIRECT['gamecfg'], **UNITS}
+CHAIN = {'itemsel': DIRECT['itemsel'], 'gamecfg': DIRECT['gamecfg'], **UNITS,
+         'gameinit': DIRECT['gameinit'], 'frameprf': DIRECT['frameprf']}
+# WLINK aligns every _DATA contribution to a dword. The 13-byte animation
+# and 62-byte archive blocks account for three and two bytes of alignment.
+DEFAULTS = {'animdefs': 13, 'arcdefs': 62, 'menudefs': 68}
 TABLES = {'capmain': (828, 29), 'keyunit': (1912, 311), 'cfgmenu': (452, 24), 'dlgstate': (280, 12)}
-STRINGS = {'itemsel': 76, 'capmain': 380, 'keyunit': 852, 'cfgmenu': 404, 'dlgstate': 176}
+STRINGS = {'itemsel': 76, 'capmain': 380, 'keyunit': 852, 'cfgmenu': 404, 'dlgstate': 176,
+           'gameinit': 42, 'shutstat': 17, 'frameprf': 10}
 # show_intro shares its OMF public span with the following renderer table.
 # Exclude both that span and the private renderer from the independent totals.
 PROVEN = {'trim_and_uppercase_': (1654, 9, 73, 34, 0x383a0),
@@ -38,22 +45,25 @@ PROVEN = {'trim_and_uppercase_': (1654, 9, 73, 34, 0x383a0),
 ENDS = {'trim_and_uppercase_': ('draw_animated_intro_', 51, 50),
         'reset_menu_animation_clock_': ('dispatch_main_menu_', 136, 136)}
 CRT = tuple("""sprintf open read close lseek write flushall strlen strupr strcpy set386 toupper
-accss _8087386 cstrt386 prtf isatt seterrno dosret umaskval iomode iob _clse stack386 stk386
-stinit flush __stos chk8087 crwd386 cmain386 inirt386 seg386 itoa noefgfmt ltoa errno xmsg
-initfile ioexit qwrit hook387 8087cw save8087 ini87386 cinit ___argc exit enterdb nmalloc
-allocfp fclose d_setvec amblksiz memalloc grownear nmemneed heapmod nfree gtpid ftell remove
+accss _8087386 printf stricmp strcat cstrt386 prtf isatt seterrno dosret umaskval iomode iob _clse stack386 stk386
+stinit flush __stos chk8087 crwd386 fprtf cmain386 inirt386 seg386 itoa noefgfmt ltoa errno xmsg
+initfile ioexit qwrit hook387 8087cw save8087 ini87386 fputc ioalloc cinit ___argc exit enterdb nmalloc
+allocfp fclose d_setvec chktty amblksiz memalloc grownear nmemneed heapmod nfree gtpid ftell remove
 minreal heapen sbrk386 tell unlnk""".split())
 IMAGES = {
-    LEGACY: (10832, 1730, 'abd08d9a87803ccc5d40990560e8c0c9715ec74e3088360d1bc56b19956af582'),
-    CLIB105: (11392, 1731, 'd23a9d0b21381e82a32478769c706f17aa4cf29dd4e5d7e7c1386617b84a25d1'),
+    LEGACY: (10832, 1817, 1, '01780996b5e95687051719a0b370624eb25dea9b44a73fb7df8ff63812dfe13b'),
+    CLIB105: (11392, 1819, 2, '810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50'),
 }
 SIGNATURES = {
-    LEGACY: 'deb9764ff3deae962026d7d28d6238712610f942cfc351caa51bea815fadaf1d',
-    CLIB105: 'e15036e9c5bebe37f1d4f9bc1cf42eb1b3bd15f1ca694c52605b831ad22f514f',
+    LEGACY: '3d63653cfa64675e088e42fabe77eaf1ec027e35d4cf42992fa54b5dd2da5b88',
+    CLIB105: '725f6c770955ff263b029d7565374fd35fb94d992dd437d860e6d55d7b941fa9',
 }
-MENUS = Archive('menus', UNITS, CRT, {'menuhost.obj': (432, 0x131cc)}, (12, 90, 285), direct=DIRECT,
+MENUS = Archive('menus', UNITS, CRT, {'menuhost.obj': (1020, 0x1368a)}, (14, 123, 354), direct=DIRECT,
                 aliases={'draw_menu_entries_': 'menu_shared_return_',
                          '_status_character_width': '_small_text_character_widths',
+                         '_settings_entries': '_controller_entries', '_viewed_player': '_listener_index',
+                         **{'_player_' + field: '_preview_' + field
+                            for field in ('sector', 'angle', 'x', 'y', 'z', 'horizon')},
                          'format_string_': 'sprintf_', '_mouse_scales': '_mouse_x_scale',
                          '_movement_limits': '_strafe_limit'})
 
@@ -101,7 +111,26 @@ def internal(pos, start=0):
     return fields
 
 
-def check_demo(rekit, lib, reference, image, digest, linked):
+def add_providers(targets, pos, *, skip_renderer=False):
+    # The partial public selections and the complete modules are found in
+    # separate searches. Preserve identity even across search boundaries.
+    for field in pos['bindings']:
+        if skip_renderer and 1654 <= field['site'] < 3356:
+            continue
+        name = field['target'].get('external')
+        if name:
+            address = field['object'], field['inferred_base']
+            require(targets.setdefault(name, address) == address, f'Conflicting targets for {name}')
+
+
+def provider_groups(targets):
+    groups = {}
+    for symbol, address in targets.items():
+        groups.setdefault(address, set()).add(symbol)
+    return {frozenset(group) for group in groups.values()}
+
+
+def check_demo(rekit, lib, reference, image, digest, linked, targets):
     positions, fields = {}, {}
     for first, (size, publics, absolute, relative, address) in PROVEN.items():
         last, names, providers = ENDS[first]
@@ -121,6 +150,7 @@ def check_demo(rekit, lib, reference, image, digest, linked):
         require((pos['address'], len(match['publics']), len(pos['bindings']),
                  sum(row['relative'] for row in pos['bindings'])) ==
                 (address, publics, absolute + relative, relative), f'{first}: changed demo fields')
+        add_providers(targets, pos)
         before = internal(pos, start)
         after = {k: v for k, v in linked.items() if start <= k[0] < start + size}
         require(before == after, f'{first}: changed internal targets')
@@ -135,44 +165,65 @@ def initialized_data(stage, rekit, controls):
     for section in ('CONST', '_DATA'):
         result = report(rekit, 'diff', obj, lib, '--segment', section, '--actual-member', '2')
         require(result['bytes_equal'] and result['relocations_equal'], f'Changed archived {section}')
+    defaults = data_scopes(stage, rekit, controls, tuple(DEFAULTS),
+                           '6204a73c61d9099b203384cdecd4dd1b422a91a03021b32df00ec83fcaf13ca5')
+    require([(v['layout']['size'], v['relocations']) for v in defaults] ==
+            [(size, 0) for size in DEFAULTS.values()], 'Changed animation, text or menu defaults')
     order = ('keyunit', 'capmain', 'cfgmenu', 'dlgstate')
     tables = data_scopes(stage, rekit, controls, order,
                          '65b2bcf2c5c34f84e6ea0aa4e59cd749af49a2c574799163d3d59d072fbae200')
     require([(t['layout']['size'], t['relocations']) for t in tables] == [TABLES[n] for n in order],
             'Changed dialog tables or pointer counts')
+    state = data_scopes(stage, rekit, controls, ('shutstat', 'lvldefs'),
+                        '84da45882c624824b4dac9607d7f2cf8d3d62f4bb3a4e6b2e6f1f99386ce7faa')
+    require([(s['layout']['size'], s['relocations']) for s in state] == [(8, 0), (561, 0)],
+            'Changed shutdown flags or level names')
     data_scopes(stage, rekit, controls, tuple(STRINGS),
-                'e28f926f8f7e440f41cafb95e1ac01215f38713e43c34f1b7ded7a8de6f2979c',
+                'f10b26efb8bcc92974aff0da1c4c9f13d300fa906447ddb6d316b11ce8675901',
                 segment='CONST', unique_nonempty=True)
 
 
-def dialogs(stage, rekit, image, reference, digest):
+def dialogs(stage, rekit, image, reference, digest, targets):
     """Require the same relative layout and consumers across complete modules."""
     controls = {}
+    # The aggregate comparison also covers both alignment gaps between
+    # individually matched modules. In the demo DATA starts at file 0x9b600.
+    block = reference.read_bytes()[0xae384:0xae418]
+    require(len(block) == 148 and image.read_bytes().count(block) == 1, 'Changed menu defaults or alignment')
+    tail = reference.read_bytes()[0x9c91c:0x9c966]
+    require(len(tail) == 74 and image.read_bytes().count(tail) == 1, 'Changed lifecycle strings or padding')
     for demo, exe in ((False, image), (True, reference)):
         # The private renderer differs. Compare the complete members as
         # loose objects against the demo and verify their archive copies separately.
         code = [n for n in UNITS if n != 'menuunit'] if demo else ['menus']
         sources = [stage / (n + ('.lib' if n == 'menus' else '.obj')) for n in [*code, *DIRECT]]
-        data = [sources[0], *(stage / (n + '.obj') for n in TABLES if n != 'keyunit')]
+        data = [sources[0], *(stage / (n + '.obj') for n in (*TABLES, *DEFAULTS, 'lvldefs') if n != 'keyunit')]
         options = [arg for path in data for arg in ('--with-data', '2', path)]
+        # CONST #2 is empty. The message in #5 is unique. Its DATA
+        # companion is all zeros and needs the start/stop references.
+        options.extend(['--with-data-segment', '2', '5', stage / 'shutstat.obj'])
         options.extend(['--compare-providers', image] if demo else
                        ['--wlink-map', stage / 'menus.map', '--wlink-aliases', stage / 'menus.rsp',
                         '--require-clean-map'])
         result = report(rekit, 'omf-candidates', exe, *sources, '--segment', '_TEXT',
-                        '--peer-companions', *options)
+                        '--peer-companions', '--peer-data', *options)
+        require(result['peer_data']['narrowed'] == int(demo), 'Unexpected DATA narrowing')
         if demo:
             peers = result['provider_comparison']
             require(peers['equal'] and peers['control_sha256'] == digest and
-                    (peers['external_names'], peers['providers']) == (170, 168), 'Changed menu providers')
+                    (peers['external_names'], peers['providers']) == (246, 244), 'Changed menu providers')
         else:
             proof = result['wlink_map']
             require((proof['supported_placements'], proof['public_names'], proof['referenced_names']) ==
-                    (15, 190, 333) and not proof['unsupported_inputs'], 'Incomplete dialog map evidence')
+                    (22, 235, 402) and not proof['unsupported_inputs'], 'Incomplete dialog map evidence')
+        aliases = {'_mouse_scales': ('_mouse_x_scale', 0), '_movement_limits': ('_strafe_limit', 0)}
+        if not demo:
+            aliases['_status_character_width'] = ('_small_text_character_widths', 0)
         links = result['correlations']
         require(not links['conflicts'] and not links['competing_starts'] and
-                len(links['data_links']) == (41 if demo else 67) and
+                len(links['data_links']) == (57 if demo else 91) and
                 {a['symbol']: (a['provider']['spelling'], a['delta']) for a in links['data_aliases']} ==
-                {'_mouse_scales': ('_mouse_x_scale', 0), '_movement_limits': ('_strafe_limit', 0)},
+                aliases,
                 'Changed menu data providers')
 
         positions = {}
@@ -183,11 +234,26 @@ def dialogs(stage, rekit, image, reference, digest):
                 pos, = match['placements']
                 segment = match['segment']['name']
                 require((name, segment) not in positions, f'Duplicate segment for {name}')
+                if demo and name == 'arcdefs':
+                    # The mostly empty record alone has twenty candidate starts.
+                    peers = match['peer_data']
+                    refs = Counter(h['public'] for h in peers['evidence'])
+                    require(len(peers['rejected']) == 19 and
+                            refs == {'_text_archive_open': 4, '_text_archive_handle': 5,
+                                     '_text_archive_index': 3, '_text_archive_records': 3,
+                                     '_text_archive_record': 3} and
+                            all(sources[h['input'] - 1].stem == 'itemsel' and
+                                h['inferred_base'] == pos['offset'] + h['public_offset']
+                                for h in peers['evidence']) and
+                            sorted(h['addend'] for h in peers['evidence']) == [0] * 17 + [4],
+                            'Archive state needs all five references from text selection')
                 positions[name, segment] = pos
         full = {**UNITS, **DIRECT}
         if demo:
             full.pop('menuunit')
-        require(set(positions) == ({(n, '_TEXT') for n in full} | {(n, '_DATA') for n in TABLES}),
+        require(set(positions) == ({(n, '_TEXT') for n in full} |
+                                   {(n, '_DATA') for n in (*DEFAULTS, *TABLES, 'lvldefs')} |
+                                   {('shutstat', 'CONST')}),
                 'Missing menu module or segment')
         for n, (size, count, absolute, relative, address) in full.items():
             pos = positions[n, '_TEXT']
@@ -196,22 +262,43 @@ def dialogs(stage, rekit, image, reference, digest):
             if demo:
                 require(pos['address'] == address, f'{n} demo placement')
 
-        # The expected bases are verification inputs only. No padding can
-        # appear between contributions within either initialized range.
-        pool, tables = (0xbbc, 0x12e18) if demo else (4, 0x7c8)
+        # CONST and _DATA have independent WLINK alignment.
+        pool, tables, levels = (0xbbc, 0x12d84, 0x202c) if demo else (4, 0x814, 0x1640)
         start = pool
         for name, size in STRINGS.items():
-            source = positions[name, '_TEXT' if name == 'itemsel' else '_DATA']
-            segment, = [c for c in source['companions'] if c['segment']['name'] == 'CONST']
-            require((segment['status'], segment['object'], segment['offset'], segment['segment']['size']) ==
-                    ('bytes_equal', 2, start, size), f'{name} string pool or alignment')
-            start += size
+            if name == 'shutstat':
+                message = positions[name, 'CONST']
+                require(message['offset'] == start and not message['bindings'], 'Shutdown text placement')
+            else:
+                source = positions[name, '_TEXT' if name in full else '_DATA']
+                segment, = [c for c in source['companions'] if c['segment']['name'] == 'CONST']
+                require((segment['status'], segment['object'], segment['offset'], segment['segment']['size']) ==
+                        ('bytes_equal', 2, start, size), f'{name} string pool or alignment')
+            start = (start + size + 3) & ~3
         start = tables
+        for name, size in DEFAULTS.items():
+            pos = positions[name, '_DATA']
+            require(pos['offset'] == start and not pos['bindings'], f'{name} default placement')
+            start += (size + 3) & ~3
+        require(start == tables + 148, 'Unexpected default alignment')
         for name, (size, sites) in TABLES.items():
             pos = positions[name, '_DATA']
             require(pos['offset'] == start and len(pos['bindings']) == sites, f'{name} table layout')
             start += size
 
+        flags, = positions['shutstat', 'CONST']['companions']
+        require((flags['segment']['name'], flags['status'], flags['object'], flags['offset']) ==
+                ('_DATA', 'bytes_equal', 2, start), 'Shutdown flag placement')
+        names = ('network', 'audio', 'cd', 'timer', 'keyboard', 'video', 'group', 'text')
+        expected = {(unit, '_shutdown_' + name, index) for index, name in enumerate(names)
+                    for unit in ('frameprf', 'gameinit') if unit != 'gameinit' or name != 'group'}
+        evidence = flags['peer_evidence']
+        require(len(evidence) == len(expected) and
+                {(sources[e['input'] - 1].stem, e['public'], e['public_offset']) for e in evidence} == expected
+                and all(e['object'] == 2 and e['inferred_base'] == start + e['public_offset'] for e in evidence),
+                'Startup and shutdown must address the same eight flags')
+        names_table = positions['lvldefs', '_DATA']
+        require(names_table['offset'] == levels and not names_table['bindings'], 'Level name placement')
         text, table = positions['keyunit', '_TEXT'], positions['keyunit', '_DATA']
         for pos, partner in ((text, table), (table, text)):
             peer, = [c for c in pos['companions'] if c['status'] == 'matched_segment']
@@ -224,14 +311,20 @@ def dialogs(stage, rekit, image, reference, digest):
         require(calls == {('run_menu_loop_', 4763): 3, ('draw_menu_frame_', 4465): 2},
                 'Keyboard dialog calls')
         positions.pop(('menuunit', '_TEXT'), None)
-        origins = dict(menu=(1, positions['itemsel', '_TEXT']['offset'], 12557),
+        for pos in positions.values():
+            add_providers(targets[demo], pos)
+        origins = dict(menu=(1, positions['itemsel', '_TEXT']['offset'], 13771),
                        audio=(1, positions['audset', '_TEXT']['offset'], 175),
-                       tables=(2, tables, 3472), pool=(2, pool, 1888))
+                       tables=(2, tables, 3628), pool=(2, pool, 1962), levels=(2, levels, 561))
         controls[demo] = local_fields(positions, origins)
     fields = controls[True]
-    require(fields == controls[False] and len(fields) == 520 and sum(k[2] for k in fields) == 42,
+    require(fields == controls[False] and len(fields) == 572 and sum(k[2] for k in fields) == 44,
             'Changed internal calls or data references')
-    return dict(constants=1888, tables=3472, data_sites=376, providers=168, internal=len(fields))
+    groups = provider_groups(targets[True])
+    require(len(targets[True]) == 393 and len(groups) == 381 and groups == provider_groups(targets[False]),
+            'Changed provider identity across menu ranges')
+    return dict(constants=1957, defaults=143, alignment=10, tables=3472, levels=561, shutdown_flags=8,
+                data_sites=376, providers=len(groups), internal=len(fields))
 
 
 def verify(stage, rekit, reference, controls=None):
@@ -239,12 +332,12 @@ def verify(stage, rekit, reference, controls=None):
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(key in IMAGES, 'Unknown CLIB3R')
-    header, records, digest = IMAGES[key]
+    header, records, cross, digest = IMAGES[key]
     image = stage / 'menus.exe'
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == digest and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (header, 2, 12, records, records - 1, 1),
+             le['cross_page_sites']) == (header, 2, 12, records, records - cross, cross),
             'Unexpected menu image or LE layout')
     if key == LEGACY:
         require(demo[:header] == image.read_bytes()[:header], 'DOS stub or alignment changed')
@@ -252,7 +345,7 @@ def verify(stage, rekit, reference, controls=None):
     scopes = batch_scopes(rekit, lib, UNITS, controls if key == CLIB105 else None, direct=DIRECT)
     signature = scope_digest({'menuunit': scopes['menuunit']})
     require(scope_digest({k: v for k, v in scopes.items() if k != 'menuunit'}) ==
-            'd2063cca038e45cf5b70a5db582e9fa0c6c306097c21299b49a977f719b2c06e',
+            '3b71909a9d01636f27fda7716dc077d9eed6e385a3a7256a1de2c8260aff8719',
             'Changed menu code, publics or fixups')
     initialized_data(stage, rekit, controls)
     require(signature == SIGNATURES[key], 'Changed menu CODE, symbols or ordered OMF fields')
@@ -272,10 +365,12 @@ def verify(stage, rekit, reference, controls=None):
                 'Changed menu declarations or public fields')
 
     fields = {}
+    targets = {False: {}, True: {}}
 
     def bindings(unit, pos, original):
         if unit == 'menuunit':
             fields.update(internal(pos))
+            add_providers(targets[False], pos, skip_renderer=True)
             calls = [(r['site'], r['target']['external'], r['offset'] - 0x2317)
                      for r in pos['bindings'] if r['relative'] and 0x2317 <= r['offset'] < 0x2690]
             require(calls == [(204, 'initialize_key_menu_', 0), (5090, 'run_keyboard_settings_', 791)],
@@ -288,8 +383,8 @@ def verify(stage, rekit, reference, controls=None):
         start += size
     require(linked['audset'] == start, 'Missing audio settings provider')
     require(len(fields) == 69 and sum(k[1] for k in fields) == 39, 'Changed linked menu targets')
-    original, matched = check_demo(rekit, stage / 'menuunit.obj', reference, image, digest, fields)
-    storage = dialogs(stage, rekit, image, reference, digest)
+    original, matched = check_demo(rekit, stage / 'menuunit.obj', reference, image, digest, fields, targets[True])
+    storage = dialogs(stage, rekit, image, reference, digest, targets)
     units = {**UNITS, **DIRECT}
     original.update({n: row[4] for n, row in units.items() if n != 'menuunit'})
     demo_code = sum(s[0] for s in PROVEN.values()) + sum(s[0] for n, s in CHAIN.items() if n != 'menuunit')
@@ -312,7 +407,7 @@ if __name__ == '__main__':
     results = verify(args.stage, args.rekit, args.reference, args.controls)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
-        for unit in (*UNITS, *DIRECT, 'capmain', 'cfgmenu', 'dlgstate', 'menuhost'):
+        for unit in (*UNITS, *DIRECT, *DEFAULTS, 'lvldefs', 'shutstat', 'capmain', 'cfgmenu', 'dlgstate', 'menuhost'):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed menu build')
