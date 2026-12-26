@@ -16,6 +16,7 @@ from check_geometry import BLOCK, GEOMETRY
 from check_palette import PALETTE
 from check_pcm import PCM
 import check_render
+import check_syncplay
 from check_slopes import SLOPES
 from check_unit import EDITOR, MOVEMENT
 import check_updates
@@ -69,6 +70,8 @@ def trials():
     yield (units(check_updates.ENTRY) + units(check_updates.SLOTS) + units(check_updates.RECIPROCAL)
            + units({k: check_updates.DIRECT[k] for k in ('ksqrt', 'krand', 'sprlists')}))
     yield units(check_hmi.CODE)
+    # syncplay reuses the complete netlink archive and both engine heap entries.
+    yield units(check_syncplay.UNITS)
 
 
 def verify(image):

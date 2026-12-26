@@ -4,12 +4,8 @@
  * player, then appends the generated checksums in little-endian order.
  * The tick accumulator wraps modulo 2^32. The tick test is signed.
  * The keyboard and clock can change in interrupt handlers. */
-#pragma pack(1)
-typedef struct {
-    unsigned char forward, strafe, turn;
-    short buttons;
-} Input;
-#pragma pack()
+#include "syncin.h"
+
 
 extern volatile long totalclock;
 extern unsigned long last_tick;

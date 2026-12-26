@@ -24,12 +24,12 @@ STACK, STOP = 0x3ff000, 0x3fff00
 PRESERVED = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
              UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 SYMBOLS = (
-    '_checksum_player_sector', '_checksum_player_z', '_checksum_player_y',
-    '_checksum_player_x', '_checksum_player_horizon', '_checksum_player_angle',
-    '_checksum_status_right_tenths', '_checksum_checksum_table',
-    '_checksum_next_player', '_checksum_first_player',
-    '_checksum_next_sprite_stat', '_checksum_sprite', '_checksum_random_seed',
-    '_checksum_hit_sprite_list_head',
+    '_player_sector', '_player_z', '_player_y',
+    '_player_x', '_player_horizon', '_player_angle',
+    '_status_right_tenths', '_crctable',
+    '_connectpoint2', '_connecthead',
+    '_nextspritestat', '_sprite', '_randomseed',
+    '_headspritestat',
 )
 
 

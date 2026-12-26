@@ -286,24 +286,6 @@ DATA_OFFSETS.update({
 FUNCTION_ADDRESSES['update_menu_selection_'] = 0x39235
 
 
-# Synchronization checksum reads these fields through its own typed view.
-DATA_OFFSETS.update({
-    '_checksum_checksum_table': 0x18f778,
-    '_checksum_first_player': 0x19028a,
-    '_checksum_hit_sprite_list_head': 0x28811c,
-    '_checksum_next_player': 0x18fd78,
-    '_checksum_next_sprite_stat': 0x1fbca0,
-    '_checksum_player_angle': 0x6308c,
-    '_checksum_player_horizon': 0x62f8c,
-    '_checksum_player_sector': 0x5acfc,
-    '_checksum_player_x': 0x5ad9c,
-    '_checksum_player_y': 0x5ad5c,
-    '_checksum_player_z': 0x5ad1c,
-    '_checksum_random_seed': 0x287e78,
-    '_checksum_sprite': 0x2040a0,
-    '_checksum_status_right_tenths': 0x6319c,
-})
-
 # Gameplay input frames, interpolation snapshots, and recording state.
 DATA_OFFSETS.update({
     '_actor_clock': 0x770b8,
@@ -337,7 +319,6 @@ DATA_OFFSETS.update({
     '_frame_previous_sector': 0x5acdc,
     '_frame_recorded_input': 0x2db6c,
     '_frame_recording_mode': 0x3cd6,
-    '_frame_sprite': 0x2040a0,
     '_frame_sprite_positions': 0x20a2c,
     '_frame_status_mask': 0x3ccb,
     '_headspritestat': 0x28811c,
@@ -868,13 +849,6 @@ DATA_OFFSETS.update({
     '_rotate_text_deadline': 0x7709c,
 })
 DATA_OFFSETS.update({
-    '_sync_player_count': 0x13ce0,
-    '_sync_local_player': 0x13ce2,
-    '_sync_packet': 0x1d92c,
-    '_sync_packet_ready_stage': 0x1d92d,
-    '_sync_peer_ready_stage': 0x20a1c,
-    '_sync_next_player': 0x18fd78,
-    '_sync_first_player': 0x19028a,
 })
 LEAVES['finalize_board_state_'] = (0x59811, 723)
 DATA_OFFSETS.update({
@@ -970,11 +944,8 @@ LEAVES.update({
     'actor_angle_normalize_mode_one_six_': (0x3e8be, 38),
 })
 LEAVES['move_sprite_'] = (0x58fb9, 311)
-DATA_OFFSETS.update({'_move_sprites': 0x2040a0, '_move_tile_heights': 0x1f4020})
 DATA_OFFSETS.update({'_move_ceiling_z': 0x770a4, '_move_ceiling_hit': 0x770a8,
                      '_move_floor_z': 0x770b4, '_move_floor_hit': 0x770b0})
-FUNCTION_ADDRESSES.update({'move_clip_': 0x5291f, 'move_change_sector_': 0x50bc3,
-                           'move_zrange_': 0x562f9, 'move_add_listed_': 0x134c2})
 
 
 LEAVES['audio_volume_'] = (0x5a41b, 92)
@@ -3198,17 +3169,7 @@ LEAF_PRIVATE_PREFIXES = {}
 
 # Unchanged compiler sections surrounding a separately verified assembly island.
 # Each row names the real OMF public, kept bounds, and required full public size.
-LEAF_CONTEXT_SUFFIXES = {
-    'receive_button_low_': b'\xc3',
-    'receive_checksum_order_': b'\xc3',
-    'receive_message_delta_': b'\xc3',
-    'receive_message_clock_': b'\xc3',
-    'compare_received_checksums_': b'\xc3',
-    'receiver_parity_tick_': b'\xc3',
-    'receive_button_high_': b'\xc3',
-    'receive_ready_context_': b'\xc3',
-    'receive_ready_send_': b'\xe9\x00\x00\x00\x00',
-}
+LEAF_CONTEXT_SUFFIXES = {}
 
 # Exact literal prefixes belong to unlinked compiler context, not C coverage.
 # public -> (prefix bytes, SHA-256, operand offsets -> literal-prefix offsets,
@@ -3247,24 +3208,6 @@ LEAF_CODE_SLICES = {
     'polynomial_in_place_extended_store_': ('store_extended_value_ecx', 0, 9, 10),
     'round_single_store_': ('round_single_store', 0, 9, 10),
     'round_double_overflow_mask_': ('round_double_overflow_mask', 0, 13, 14),
-    'receive_packets_button_low_': ('receive_button_low_', 0, 17, 28),
-    'receive_packets_crc_order_': ('receive_checksum_order_', 0, 3, 24),
-    'receive_packets_message_delta_': ('receive_message_delta_', 0, 10, 11),
-    'receive_packets_message_clock_': ('receive_message_clock_', 0, 20, 21),
-    'receive_packets_button_high_': ('receive_button_high_', 0, 9, 10),
-    'receive_packets_ready_head_': ('receive_ready_context_', 0, 18, 37),
-    'receive_packets_ready_send_': ('receive_ready_send_', 0, 13, 18),
-    'receive_packets_checksums_': ('compare_received_checksums_', 0, 105, 106),
-    'receive_packets_parity_': ('receiver_parity_tick_', 0, 7, 32),
-    'receive_packets_entry_': ('receive_packets_', 0, 342, 910),
-    'receive_packets_crc_store_': ('receive_packets_', 345, 370, 910),
-    'receive_packets_delta_': ('receive_packets_', 472, 615, 910),
-    'receive_packets_buttons_': ('receive_packets_', 636, 687, 910),
-    'receive_packets_text_': ('receive_packets_', 696, 739, 910),
-    'receive_packets_ready_': ('receive_packets_', 767, 783, 910),
-    'receive_packets_ready_test_': ('receive_packets_', 801, 820, 910),
-    'receive_packets_poll_': ('receive_packets_', 833, 874, 910),
-    'receive_packets_finish_': ('receive_packets_', 876, 910, 910),
 }
 
 GRAPHICS_LINE_COPY_ALIASES = tuple(
@@ -3280,17 +3223,7 @@ for _alias in GRAPHICS_LINE_COPY_ALIASES:
 
 
 
-LEAVES.update({
-    'receive_packets_entry_': (0x57a07, 342),
-    'receive_packets_crc_store_': (0x57b60, 25),
-    'receive_packets_delta_': (0x57be2, 143),
-    'receive_packets_buttons_': (0x57c82, 51),
-    'receive_packets_text_': (0x57cbe, 43),
-    'receive_packets_ready_': (0x57d07, 16),
-    'receive_packets_ready_test_': (0x57d29, 19),
-    'receive_packets_poll_': (0x57d49, 41),
-    'receive_packets_finish_': (0x57d79, 34),
-})
+LEAVES['receive_packets_'] = (0x57a07, 916)
 DATA_OFFSETS.update({
     '_sync_error': 0x3cda,
     '_received_write_index': 0x3ce0,
@@ -3308,71 +3241,12 @@ DATA_OFFSETS.update({
 })
 FUNCTION_ADDRESSES.update({
     'snapshot_input_': 0x2d1bd,
-    'receive_ready_send_': 0x3273c,
-})
-
-LEAVES.update({
-    'receive_packets_checksums_': (0x57b79, 105),
-    'receive_packets_button_low_': (0x57c71, 17),
-    'receive_packets_crc_order_': (0x57b5d, 3),
-    'receive_packets_message_delta_': (0x57ce9, 10),
-    'receive_packets_message_clock_': (0x57cf3, 20),
-    'receive_packets_button_high_': (0x57cb5, 9),
-    'receive_packets_ready_head_': (0x57d17, 18),
-    'receive_packets_ready_send_': (0x57d3c, 13),
-    'receive_packets_parity_': (0x57d72, 7),
-})
-DATA_OFFSETS.update({
-    '_receiver_button_bytes': 0x5ac3c,
-    '_receiver_crc_words': 0x1e5fc,
-    '_receiver_crc_cursor': 0x3ce0,
-    '_checksum_write_cursor': 0x3cdc,
-    '_checksum_received_cursor': 0x3ce0,
-    '_checksum_read_cursor': 0x3ce4,
 })
 
 # Selected sections of one compiler public may straddle retained assembly.
 # Entries record immutable opcodes, compiler target offsets, and original target
 # offsets. Only displacement operands in the selected section are rebound.
-LEAF_SECTION_BRANCHES = {
-    'receive_packets_': (910, 916, {
-        15: (b'\x0f\x84', 901, 907),
-        49: (b'\x0f\x8e', 855, 856),
-        62: (b'r', 90, 90),
-        64: (b'\x0f\x86', 701, 700),
-        72: (b'r', 27, 27),
-        74: (b'\x0f\x86', 772, 773),
-        82: (b'\x0f\x84', 843, 844),
-        88: (b'\xeb', 27, 27),
-        92: (b'\x0f\x87', 491, 494),
-        121: (b'\xe9', 284, 284),
-        152: (b't', 175, 175),
-        179: (b't', 202, 202),
-        206: (b't', 229, 229),
-        233: (b't', 273, 273),
-        286: (b'\x0f\x8d', 126, 126),
-        299: (b't', 370, 370),
-        368: (b'\xeb', 292, 292),
-        486: (b'\xe9', 27, 27),
-        507: (b't', 538, 541),
-        541: (b't', 568, 571),
-        571: (b't', 598, 601),
-        601: (b't', 646, 645),
-        649: (b'\x0f\x84', 27, 27),
-        696: (b'\xe9', 27, 27),
-        720: (b'\xeb', 735, 734),
-        737: (b'}', 722, 721),
-        767: (b'\xe9', 27, 27),
-        801: (b'\x0f\x85', 27, 27),
-        814: (b'\x0f\x85', 27, 27),
-        838: (b'\xe9', 27, 27),
-        850: (b'\xe9', 27, 27),
-        868: (b't', 901, 907),
-        876: (b'u', 901, 907),
-        885: (b't', 895, 901),
-        893: (b'\xeb', 901, 907),
-    }),
-}
+LEAF_SECTION_BRANCHES = {}
 
 
 def bind_section_branches(code, public, address, functions, fields, kept_start, kept_end, *, metadata=None):

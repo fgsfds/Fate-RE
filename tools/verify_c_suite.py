@@ -784,17 +784,7 @@ LEAVES.update({
 
 
 
-OBJECT_NAMES.update({
-    'receive_packets_entry_': 'recvpkt',
-    'receive_packets_crc_store_': 'recvpkt',
-    'receive_packets_delta_': 'recvpkt',
-    'receive_packets_buttons_': 'recvpkt',
-    'receive_packets_text_': 'recvpkt',
-    'receive_packets_ready_': 'recvpkt',
-    'receive_packets_ready_test_': 'recvpkt',
-    'receive_packets_poll_': 'recvpkt',
-    'receive_packets_finish_': 'recvpkt',
-})
+OBJECT_NAMES['receive_packets_'] = 'recvpkt'
 
 # Whole packet and driver unit. Direct jumps to the shared return already
 # have their final displacements in the compiler output.
@@ -807,16 +797,6 @@ NETWORK_PACKET_GROUP = (
     ('processreservedmessage_', 4008),
 )
 OBJECT_NAMES.update({symbol: 'netinitc' for symbol, _ in NETWORK_PACKET_GROUP})
-
-OBJECT_NAMES.update({'receive_packets_button_low_': 'recvfrag',
-                     'receive_packets_crc_order_': 'recvfrag',
-                     'receive_packets_message_delta_': 'recvfrag',
-                     'receive_packets_message_clock_': 'recvfrag',
-                     'receive_packets_button_high_': 'recvhigh',
-                     'receive_packets_ready_head_': 'recvhead',
-                     'receive_packets_ready_send_': 'recvsend',
-                     'receive_packets_checksums_': 'recvcrc',
-                     'receive_packets_parity_': 'recvpar'})
 
 OBJECT_NAMES.update({'puzzle_tile_solution_': 'sectpuz',
                      'puzzle_activate_walls_': 'puzact',
@@ -4267,11 +4247,6 @@ def verify_compiler_groups(exe, directory, names=None):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.
-    for name, size, public in (('recvhigh', 10, 'receive_button_high_'),
-                               ('recvhead', 37, 'receive_ready_context_'),
-                               ('recvsend', 18, 'receive_ready_send_')):
-        if selected(name):
-            verify_group_layout((directory/(name+'.obj')).read_bytes(), size, [(public, 0)])
     if selected('bplanes'):
         from bind_board_pulse_planes import verify_context
         verify_context((directory/'bplanes.obj').read_bytes())
@@ -4548,18 +4523,8 @@ def verify_compiler_groups(exe, directory, names=None):
         verify_group_layout((directory/'encexit.obj').read_bytes(), 1385, [('encounter_exit_context_', 160)])
     if selected('netinitc'):
         verify_group_layout((directory/'netinitc.obj').read_bytes(), 4727, list(NETWORK_PACKET_GROUP))
-    if selected('recvfrag'):
-        verify_group_layout((directory/'recvfrag.obj').read_bytes(), 84, [
-            ('receive_button_low_', 0), ('receive_checksum_order_', 28),
-            ('receive_message_delta_', 52), ('receive_message_clock_', 63)])
-    if selected('recvcrc'):
-        verify_group_layout((directory/'recvcrc.obj').read_bytes(), 106,
-                            [('compare_received_checksums_', 0)])
-    if selected('recvpar'):
-        verify_group_layout((directory/'recvpar.obj').read_bytes(), 32,
-                            [('receiver_parity_tick_', 0)])
     if selected('recvpkt'):
-        verify_group_layout((directory/'recvpkt.obj').read_bytes(), 910, [('receive_packets_', 0)])
+        verify_group_layout((directory/'recvpkt.obj').read_bytes(), 916, [('receive_packets_', 0)])
     # Watcom merges identical empty functions. The linker places each at its
     # original dispatch address, which has its own entry in the inventory.
     if selected('lvlstub'):

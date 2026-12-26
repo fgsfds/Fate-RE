@@ -18,6 +18,7 @@ fate/copybuf.h
 fate/dosio.h
 fate/kbdvect.h
 fate/syncin.h
+fate/movement.h
 fate/dpmiregs.h
 fate/levmods.h
 fate/keydata.h

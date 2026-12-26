@@ -1,26 +1,9 @@
-#pragma pack(push, 1)
-typedef struct {
-    long x, y, z;
-    short cstat, tile;
-    char reserved1[2];
-    unsigned char clipdist;
-    char reserved2[2];
-    unsigned char yrepeat;
-    char reserved3[2];
-    short sectnum;
-    char reserved4[18];
-} MoveSprite;
-#pragma pack(pop)
+#include "movement.h"
 
-extern MoveSprite move_sprites[];
-extern short move_tile_heights[];
 extern long move_ceiling_z, move_ceiling_hit, move_floor_z, move_floor_hit;
-extern int move_clip(long *, long *, long *, short *, long, long, long, long, long, unsigned long);
-extern int move_change_sector(short, short);
-extern void move_zrange(long, long, long, short, long *, long *, long *, long *, long, unsigned long);
-#pragma aux move_clip modify exact [eax ebx ecx edx];
-#pragma aux move_change_sector modify exact [eax edx];
-#pragma aux move_zrange modify exact [eax ebx ecx edx];
+#pragma aux clipmove modify exact [eax ebx ecx edx];
+#pragma aux changespritesect modify exact [eax edx];
+#pragma aux getzrange modify exact [eax ebx ecx edx];
 
 /* Keep the sprite offsets and collision result in their original Watcom registers. */
 extern int preserve_collision(int);
@@ -39,7 +22,7 @@ int move_sprite(short slot, long dx, long dy, long dz, int ceiling_distance, int
 #pragma aux move_sprite parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 int move_sprite(short slot, long dx, long dy, long dz, int ceiling_distance, int floor_distance, int clip_type)
 {
-    MoveSprite *target = &move_sprites[slot];
+    spritetype *target = &sprite[slot];
     int z_offset;
     short where, saved_cstat;
     short clipped_sector;
@@ -47,25 +30,25 @@ int move_sprite(short slot, long dx, long dy, long dz, int ceiling_distance, int
     long z;
 
     if (!hold_alignment_flag((short)hold_cstat(target->cstat) & 128)) {
-        z_offset = -(2 * (hold_repeat(target->yrepeat) * move_tile_heights[target->tile]));
+        z_offset = -(2 * (hold_repeat(target->yrepeat) * tilesizy[target->picnum]));
     } else
         z_offset = 0;
 
     where = target->sectnum;
     z = target->z + z_offset;
-    raw_collision = move_clip(&target->x, &target->y, &z, &where, dx, dy,
+    raw_collision = clipmove(&target->x, &target->y, &z, &where, dx, dy,
                               target->clipdist << 2, ceiling_distance, floor_distance, (unsigned char)clip_type);
     clipped_sector = hold_clipped_sector(where);
     collision = preserve_collision(raw_collision);
     if (clipped_sector < 0)
         collision = -1;
     if (where != target->sectnum && where >= 0)
-        move_change_sector(slot, where);
+        changespritesect(slot, where);
 
     /* Exclude the moving sprite from the vertical collision query. */
     saved_cstat = target->cstat;
     target->cstat &= ~1;
-    move_zrange(target->x, target->y, target->z - 1, target->sectnum,
+    getzrange(target->x, target->y, target->z - 1, target->sectnum,
                 &move_ceiling_z, &move_ceiling_hit, &move_floor_z, &move_floor_hit,
                 target->clipdist << 2, (unsigned char)clip_type);
     target->cstat = saved_cstat;

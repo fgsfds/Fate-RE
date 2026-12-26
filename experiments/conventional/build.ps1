@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a,
     [ValidateNotNullOrEmpty()][string]$Tasm,
@@ -21,10 +21,10 @@ if (($Target -eq 'render') -ne $PSBoundParameters.ContainsKey('Tasm')) {
 if ($SosLibrary -and $Target -ne 'pcm') {
     throw 'Only the PCM comparison accepts -SosLibrary.'
 }
-if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
+if ($Target -in 'walls', 'collide', 'render', 'syncplay' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'updates', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'updates', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -53,7 +53,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'paths' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates', 'hmi' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -137,7 +137,7 @@ $sources = @{
     'src/fate/interpolation.c' = 'interp.c'
     'src/fate/interpolation_draw.c' = 'intdraw.c'
 }
-if ($Target -in 'netlink', 'render') {
+if ($Target -in 'netlink', 'syncplay', 'render') {
     $cacheSources = @{
         'src/cache/cacheunit.c' = 'cacheunt.c'
         'src/cache/cacheprefix.c' = 'cacheprf.c'
@@ -157,7 +157,7 @@ if ($Target -in 'netlink', 'render') {
         'src/cache/globals.c' = 'cacheglo.c'
     }
 }
-if ($Target -eq 'netlink') {
+if ($Target -in 'netlink', 'syncplay') {
     $sources = @{
         'src/fate/network_initialize.c' = 'initnet.c'
         'src/fate/serial_shutdown.c' = 'serstop.c'
@@ -197,6 +197,31 @@ if ($Target -eq 'netlink') {
         'experiments/conventional/netstate.c' = 'netstate.c'
         'experiments/conventional/netlink.lst' = 'netlink.lst'
         'experiments/conventional/netlink.rsp' = 'netlink.rsp'
+        'experiments/conventional/netalias.rsp' = 'netalias.rsp'
+    }
+}
+if ($Target -eq 'syncplay') {
+    $sources += @{
+        'src/fate/add_listed_sprite.c' = 'add.c'
+        'src/fate/move_listed_sprite.c' = 'movelist.c'
+        'src/fate/input_snapshot.c' = 'inpsnap.c'
+        'src/fate/process_gameplay_frame.c' = 'procfram.c'
+        'src/fate/collect_input.c' = 'inp100.c'
+        'src/fate/faketimerhandler.c' = 'faketick.c'
+        'src/fate/receive_packets.c' = 'recvpkt.c'
+        'src/fate/draw_map_overlays.c' = 'ov100.c'
+        'src/fate/sprite_collision_move.c' = 'mvspr.c'
+        'src/fate/synchronize_network_players.c' = 'netrsync.c'
+        'src/fate/checksum_gameplay_state.c' = 'gamesum.c'
+        'src/fate/finalize_board_state.c' = 'boardfin.c'
+        'src/fate/movement.h' = 'movement.h'
+        'src/fate/syncin.h' = 'syncin.h'
+        'src/engine/bgeom.h' = 'bgeom.h'
+        'src/engine/bsprite.h' = 'bsprite.h'
+        'experiments/input_host.c' = 'inpstate.c'
+        'experiments/conventional/synchost.c' = 'synchost.c'
+        'experiments/conventional/syncplay.rsp' = 'syncplay.rsp'
+        'experiments/conventional/syncbind.rsp' = 'syncbind.rsp'
     }
 }
 if ($Target -eq 'hmi') {
@@ -725,14 +750,14 @@ if ($Target -eq 'walls') {
         'experiments/conventional/wallunit.c' = 'wallunit.c'
     }
 }
-if ($Target -in 'netlink', 'render') { $sources += $cacheSources }
+if ($Target -in 'netlink', 'syncplay', 'render') { $sources += $cacheSources }
 if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
     throw 'Conflicting DOS source names'
 }
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render', 'startup'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -758,7 +783,7 @@ if ($Target -eq 'hmi') {
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'gamecore', 'startup', 'editor', 'render') {
+if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'gamecore', 'startup', 'editor', 'render') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -823,12 +848,13 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'hmi', 'netlink', 'defaults', 'updates', 'collide') {
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'defaults', 'updates', 'collide') {
         $library = switch ($Target) {
             'frontend' { 'front' }
             'menus' { 'menus' }
             'hmi' { 'hmi' }
             'netlink' { 'netlink' }
+            'syncplay' { 'netlink' }
             'defaults' { 'defaults' }
             'updates' { 'updates' }
             'collide' { 'collide' }
@@ -860,8 +886,12 @@ if ($isolated) {
             $members += 'interp', 'statadj', 'inithost'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
-        if ($Target -eq 'netlink') {
+        if ($Target -in 'netlink', 'syncplay') {
             $members += 'engheap', 'netstate', 'nethost'
+            if ($Target -eq 'syncplay') {
+                $members += 'add', 'movelist', 'inpsnap', 'procfram', 'inp100', 'faketick',
+                            'recvpkt', 'ov100', 'mvspr', 'netrsync', 'gamesum', 'boardfin', 'synchost'
+            }
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'hmi') {
@@ -992,6 +1022,7 @@ $required = switch ($Target) {
     'updates' { 'updates.exe', 'updates.map', 'updates.lib'; $objects }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
+    'syncplay' { 'syncplay.exe', 'syncplay.map', 'netlink.lib'; $objects }
     'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib'; $objects }
     'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }

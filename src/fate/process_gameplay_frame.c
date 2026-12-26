@@ -1,28 +1,21 @@
 /* Consume one queued input frame, snapshot interpolation state, and advance play. */
-#pragma pack(1)
-typedef struct FrameInput {
-    unsigned char forward, strafe, turn;
-    unsigned short buttons;
-} FrameInput;
-#pragma pack()
-typedef struct FrameSprite {
-    long x,y,z;
-    unsigned char rest[32];
-} FrameSprite;
-extern short connecthead, connectpoint2[], player_count;
+#include "syncin.h"
+
+#include "bsprite.h"
+
+extern short connecthead, connectpoint2[], numplayers;
 extern short headspritestat[], nextspritestat[];
 extern unsigned long processed_frame_count, actor_clock, input_read_index;
 extern long event_write_index;
 extern short event_queue[];
 extern unsigned char network_enabled;
 extern long recorded_frame_count, frame_recording_mode;
-extern FrameInput input_history[][16], frame_current_input[], frame_recorded_input[][2];
-extern long frame_player_x[], frame_player_y[], frame_player_z[], frame_player_horizon[], frame_player_height[];
+extern Input input_history[][16], frame_recorded_input[][2];
+extern long player_x[], player_y[], player_z[], player_horizon[], frame_player_height[];
 extern long frame_old_x[], frame_old_y[], frame_old_z[], frame_old_horizon[], frame_old_height[];
-extern short frame_player_angle[], frame_old_angle[], frame_player_sector[], frame_previous_sector[];
+extern short player_angle[], frame_old_angle[], player_sector[], frame_previous_sector[];
 extern signed char frame_status_mask[];
-extern FrameSprite frame_sprite[];
-extern long frame_sprite_positions[][3];
+extern long sprite_old_positions[][3];
 /* Copy exactly three position dwords; the only handwritten instructions here. */
 extern void frame_copy_position(const void *,void *,unsigned);
 #pragma aux frame_copy_position = "rep movsd" parm [esi] [edi] [ecx] modify exact [ecx esi edi];
@@ -65,12 +58,12 @@ void process_gameplay_frame(void)
         event_write_index=(event_write_index+1U)&255U;
     }
     for(current=connecthead;(short)current>=0;current=connectpoint2[(short)current]) {
-        frame_old_x[(short)current]=frame_player_x[(short)current];
-        frame_old_y[(short)current]=frame_player_y[(short)current];
-        frame_old_z[(short)current]=frame_player_z[(short)current];
-        frame_old_horizon[(short)current]=frame_player_horizon[(short)current];
+        frame_old_x[(short)current]=player_x[(short)current];
+        frame_old_y[(short)current]=player_y[(short)current];
+        frame_old_z[(short)current]=player_z[(short)current];
+        frame_old_horizon[(short)current]=player_horizon[(short)current];
         frame_old_height[(short)current]=frame_player_height[(short)current];
-        frame_old_angle[(short)current]=frame_player_angle[(short)current];
+        frame_old_angle[(short)current]=player_angle[(short)current];
     }
     for(current=10;(short)current>=0;--current) {
         if(frame_status_mask[(short)current]<0)continue;
@@ -82,13 +75,13 @@ void process_gameplay_frame(void)
             mask=frame_mask_esi(frame_status_mask[status_index]);
             frame=frame_counter_eax(processed_frame_count);
             if(((frame-(unsigned long)sprite_index)&(unsigned long)mask)==0)
-                frame_copy_position(&frame_sprite[sprite_index],frame_sprite_positions[sprite_index],3);
+                frame_copy_position(&sprite[sprite_index],sprite_old_positions[sprite_index],3);
         }
     }
     for(current=connecthead;(short)current>=0;current=connectpoint2[(short)current])
-        frame_previous_sector[(short)current]=frame_player_sector[(short)current];
+        frame_previous_sector[(short)current]=player_sector[(short)current];
     updateinterpolations();
-    if(frame_integer_eax(player_count)<=2 && frame_recording_mode==1) {
+    if(frame_integer_eax(numplayers)<=2 && frame_recording_mode==1) {
         slot=0;
         for(current=connecthead;current>=0;current=connectpoint2[current],++slot) {
             /* Count dies before the column reuses ESI, matching the original. */

@@ -40,13 +40,13 @@ supply 89,530 and 5,995 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 271,595 distinct CODE bytes (65.502%).
-WLINK placed 271,595 of those bytes (65.502% of demo CODE)
+WMAKE built 285,806 distinct CODE bytes (68.929%).
+WLINK placed 285,806 of those bytes (68.929% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **15,849 of 22,549 unique LE relocation
-sites in demo CODE (70.287%)**. This measures the
+The linked ranges contain **16,685 of 22,549 unique LE relocation
+sites in demo CODE (73.994%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -72,6 +72,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Board updates, hit dispatch and input | WLINK | 9,176 | 633 |
 | Slot transfers, board entry and reciprocal | WLINK | 11,442 | 543 |
 | HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
+| Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -94,7 +95,9 @@ The HMI trial links 11 driver, timer and sample modules to the mixer
 service and both PCM dispatch tables. It emits 30 DATA pointers for
 the timer stack, driver services and error messages.
 The network trial includes
-the two engine heap wrappers and all 15 packet exits. The counts
+the two engine heap wrappers and all 15 packet exits. The multiplayer
+trial links that same library to input, frame processing, packet reception,
+the overlay and player synchronization. It adds 15 internal calls. The counts
 exclude test callers, temporary return stubs and runtime
 libraries. See the [build experiments](experiments/conventional/README.md)
 for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).
@@ -116,8 +119,9 @@ the [textured map](src/engine/drawmapview.c),
 [sliding and collision lines](src/engine/clip_lines.c),
 [wall separation](src/engine/wall_push.c) and the
 [gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 37,458 assembly bytes (9.034%), including
-20,641 standalone (4.978%) and 16,817 inline (4.056%).
+The historical build has 36,930 assembly bytes (8.907%), including
+20,434 standalone (4.928%) and 16,496 inline (3.978%).
+It selects no precompiled CODE (0%).
 The chart's source breakdown describes the bundled build. Each profile counts
 its own emitted code. Several complete historical units retain original
 inline helpers where the bundled build uses smaller C fragments.

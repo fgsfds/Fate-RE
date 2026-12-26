@@ -239,7 +239,6 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if frames:
         extra += FRAME_HOST
         shutil.copyfile(ROOT / 'src/fate/animrow.h', d / 'animrow.h')
-        shutil.copyfile(ROOT / 'src/fate/syncin.h', d / 'syncin.h')
     if sequences:
         extra = '#define SEQUENCE_CONTROL\n' + extra + SEQUENCE_HOST
         shutil.copyfile(ROOT / 'src/fate/seqctx.h', d / 'seqctx.h')
@@ -258,6 +257,7 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     if blast:
         host = '#define BLAST_CONTROL\n' + host + 'unsigned char actor_kind[501];\n'
     (d / 'host.c').write_text(host, encoding='ascii')
+    shutil.copyfile(ROOT / 'src/fate/syncin.h', d / 'syncin.h')
     sources = {'tick': 'faketimerhandler'}
     if inputs:
         sources.update(INPUT_MODULES)
@@ -329,8 +329,6 @@ def build(watcom, external, doors=False, actors=False, pickups=False, boards=Fal
     commands = ['@echo off', 'set WATCOM=C:']
     for key in ('host', *sources):
         opt = '' if key == 'disp' else '/or'
-        if key == 'rx':
-            opt += ' /dRECEIVER_100'
         if key == 'blast':
             # Emit x87 instructions and request the math archive explicitly.
             # Suppress the extra automatic NOEMU387 search for this unit.

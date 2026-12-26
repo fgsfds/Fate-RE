@@ -20,6 +20,8 @@ class Archive:
     control_paths: dict = field(default_factory=dict)  # overrides relative to controls
     direct: dict = field(default_factory=dict)  # ordered loose game objects, same shape as units
     aliases: dict = field(default_factory=dict)  # external spelling to mapped provider
+    library: str = ''  # defaults to <trial>.lib
+    alias_files: tuple = ()  # explicit files read by WLINK, defaults to <trial>.rsp
 
 
 LEGACY = '8241274ed4fd62f81b1524025cf0207245690241a340ba7388624145518a3eca'
@@ -59,7 +61,7 @@ def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT'
 
 def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_bindings=None,
                 scopes=None, compare_providers=None, peer_code=None, data_inputs=None):
-    lib = stage / (trial.name + '.lib')
+    lib = stage / (trial.library or (trial.name + '.lib'))
     if scopes is None:
         members = report(rekit, 'relocs', lib, '--members')
         require(tuple(PureWindowsPath(m['name']).stem.lower() for m in members) == tuple(trial.units),
@@ -80,7 +82,8 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
         if trial.direct:
             options.append('--require-all-members')
         if trial.aliases:
-            options.extend(['--wlink-aliases', stage / (trial.name + '.rsp')])
+            for response in trial.alias_files or (trial.name + '.rsp',):
+                options.extend(['--wlink-aliases', stage / response])
         options.extend(['--wlink-map', link_map, '--require-clean-map'])
     if peer_code:
         minimum, check_evidence = peer_code

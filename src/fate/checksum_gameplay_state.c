@@ -1,32 +1,22 @@
 /* Watcom 32-bit ABI: long is 32 bits, short is 16 bits. */
-#pragma pack(push, 1)
-typedef struct {
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum, angle, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} ChecksumSprite;
-#pragma pack(pop)
+#include "bsprite.h"
 
-extern long checksum_random_seed;
-extern long checksum_checksum_table[256];
-extern long checksum_player_x[], checksum_player_y[], checksum_player_z[];
-extern long checksum_player_horizon[], checksum_status_right_tenths[];
-extern short checksum_player_angle[], checksum_player_sector[];
-extern short checksum_first_player, checksum_next_player[];
-extern short checksum_hit_sprite_list_head[], checksum_next_sprite_stat[];
-extern ChecksumSprite checksum_sprite[];
+extern long randomseed;
+extern long crctable[256];
+extern long player_x[], player_y[], player_z[];
+extern long player_horizon[], status_right_tenths[];
+extern short player_angle[], player_sector[];
+extern short connecthead, connectpoint2[];
+extern short headspritestat[], nextspritestat[];
 
 /* Four-byte table slots contribute only their low word. Each assignment
  * truncates the promoted, nonnegative shifted accumulator back to 16 bits. */
 #define CHECKSUM_BYTE(value) \
-    checksum = (checksum << 8) ^ (unsigned short)checksum_checksum_table[ \
+    checksum = (checksum << 8) ^ (unsigned short)crctable[ \
         ((unsigned short)checksum >> 8) ^ ((value) & 255L)]
 /* Operand order preserves Watcom temporary lifetimes at two byte feeds. */
 #define CHECKSUM_BYTE_INPUT_FIRST(value) \
-    checksum = (checksum << 8) ^ (unsigned short)checksum_checksum_table[ \
+    checksum = (checksum << 8) ^ (unsigned short)crctable[ \
         ((value) & 255L) ^ ((unsigned short)checksum >> 8)]
 #define CHECKSUM_WORD(value) \
     CHECKSUM_BYTE(value); \
@@ -37,37 +27,37 @@ extern ChecksumSprite checksum_sprite[];
     CHECKSUM_BYTE((value) >> 24)
 
 /* Returns an unsigned, zero-extended 16-bit checksum in EAX, including when
- * there are no players or sprites. Upper checksum_random_seed bytes are excluded. */
+ * there are no players or sprites. Upper randomseed bytes are excluded. */
 unsigned long checksum_gameplay_state(void)
 {
     unsigned short checksum;
     long player, index;
-    ChecksumSprite *item;
+    spritetype *item;
 
-    checksum = (unsigned short)checksum_checksum_table[checksum_random_seed & 255L];
-    CHECKSUM_BYTE(checksum_random_seed >> 8);
+    checksum = (unsigned short)crctable[randomseed & 255L];
+    CHECKSUM_BYTE(randomseed >> 8);
 
-    for (player = checksum_first_player; player >= 0; player = checksum_next_player[player]) {
-        CHECKSUM_LONG(checksum_player_x[player]);
-        CHECKSUM_LONG(checksum_player_y[player]);
-        CHECKSUM_LONG(checksum_player_z[player]);
-        CHECKSUM_BYTE(checksum_player_angle[player]);
-        CHECKSUM_BYTE_INPUT_FIRST(checksum_player_angle[player] >> 8);
-        CHECKSUM_LONG(checksum_player_horizon[player]);
-        CHECKSUM_LONG(checksum_status_right_tenths[player]);
-        CHECKSUM_WORD(checksum_player_sector[player]);
+    for (player = connecthead; player >= 0; player = connectpoint2[player]) {
+        CHECKSUM_LONG(player_x[player]);
+        CHECKSUM_LONG(player_y[player]);
+        CHECKSUM_LONG(player_z[player]);
+        CHECKSUM_BYTE(player_angle[player]);
+        CHECKSUM_BYTE_INPUT_FIRST(player_angle[player] >> 8);
+        CHECKSUM_LONG(player_horizon[player]);
+        CHECKSUM_LONG(status_right_tenths[player]);
+        CHECKSUM_WORD(player_sector[player]);
     }
 
     for (player = 7; player >= 0; --player) {
-        for (index = checksum_hit_sprite_list_head[player]; index >= 0;
-             index = checksum_next_sprite_stat[index]) {
-            item = &checksum_sprite[index];
+        for (index = headspritestat[player]; index >= 0;
+             index = nextspritestat[index]) {
+            item = &sprite[index];
             CHECKSUM_LONG(item->x);
             CHECKSUM_WORD(item->y);
             CHECKSUM_BYTE(item->y >> 16);
             CHECKSUM_BYTE_INPUT_FIRST(item->y >> 24);
             CHECKSUM_LONG(item->z);
-            CHECKSUM_WORD(item->angle);
+            CHECKSUM_WORD(item->ang);
         }
     }
     return checksum & 65535UL;

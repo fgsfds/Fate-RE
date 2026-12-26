@@ -25,6 +25,8 @@ navigation data. The
 and slope rendering in demo order. The
 [render target](#linked-room-and-sprite-renderer) adds the room, wall
 and sprite passes, the mirror return and the complete TASM rasterizer. The
+[multiplayer target](#linked-multiplayer-gameplay) links the input and
+gameplay loops to the network archive. The
 [exact game build](../../docs/EXACT-BUILD.md) remains the default.
 
 **Do not run these small images.** They test symbol resolution. The callers
@@ -1149,7 +1151,8 @@ The [netlink target](makefile) compiles 17 consecutive units and uses
 [netlink.lst](netlink.lst) to preserve their physical order in WLIB.
 [WLINK](netlink.rsp) links the archive, the two heap wrappers, the network
 defaults and a [link-only host](nethost.c). The host provides temporary
-storage and a formatter callback. Do not run this executable.
+storage and a formatter callback. Both network targets use the same
+[twelve aliases](netalias.rsp). Do not run these executables.
 
 Use matching-decomp 2.5.211 or newer and the pinned Python dependencies
 for the optional verification. Run from the repository root. Repeat with
@@ -1194,6 +1197,42 @@ The earlier DOS prefix matches the first 10,832 demo bytes. Two clean
 runs per kit reproduced every loose object and the executable. The 17
 archive member timestamps differed. The linked-range totals exclude the
 host and the selected CLIB3R members.
+
+## Linked multiplayer gameplay
+
+The [syncplay target](syncplay.rsp) uses WMAKE and WLIB from 10.5 with
+WCC386 and WLINK from the 10.0a kit. It links the complete [network
+archive](#linked-cache-networking-and-dpmi) and heap wrappers after
+twelve loose gameplay objects. The [host](synchost.c) provides temporary
+storage and callbacks. Its BSS layout is local to this trial. Do not run it.
+
+Use matching-decomp 2.5.224 or newer for the optional checks. A completed
+two-profile exact build supplies the input and overlay controls under
+`wat100a/` and the other controls at its root.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $watcom100a -Target syncplay
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Watcom100a $watcom100a -Target syncplay
+python experiments/conventional/check_syncplay.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
+```
+
+The [verifier](check_syncplay.py) compares all 26,102 CODE bytes and 1,704
+OMF fields with the demo and the loose objects. The new ranges cover sprite
+list maintenance (493 bytes), input and frame processing (3,958), and the
+timer through board setup (9,760). Together they add 836 distinct LE sites
+and 47 relative fields. Fifteen calls now resolve to other game objects,
+including seven to the network library. Every internal destination agrees
+by module and offset even though the three ranges move independently.
+
+The map confirms 72 public names and 349 referenced names. The verifier
+checks both [network](netalias.rsp) and [gameplay](syncbind.rsp) aliases,
+compares 348 external names across 333 providers and uses the two cache
+call pairs to rule out a second heap wrapper candidate in the linked image.
+The two clean links reproduced all loose objects and the executable.
+Only the 17 WLIB member timestamps differed. WLINK selected 64 CLIB3R
+members and emitted 1,730 LE fixups on 11 pages. The 10,832-byte DOS
+prefix matches the demo. The hosts, runtime and repeated network ranges
+add no new coverage.
 
 ## Recounting the linked ranges
 

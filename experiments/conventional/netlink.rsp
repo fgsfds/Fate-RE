@@ -4,15 +4,4 @@ option verbose
 option map=netlink.map
 file netlink.lib
 file engheap.obj,netstate.obj,nethost.obj
-alias _omessconnectindex_backing=_fileoffs
-alias printf_=print_runtime_message_
-alias send_packet_=sendpacket_
-alias send_ready_packet_=sendpacket_
-alias simulate_network_interrupt_=simulateint_
-alias disable_interrupts_=_disable_
-alias enable_interrupts_=_enable_
-alias _ipx_send_event=_ecbget
-alias _network_id_byte=_mypriority
-alias _transport=_multioption
-alias _serial_uses_uart=_hangup
-alias _ready_player_count=_numplayers
+@netalias.rsp

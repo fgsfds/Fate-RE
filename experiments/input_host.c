@@ -22,7 +22,11 @@ long selection;
 unsigned char key_strafe, key_left, key_right, key_toggle_word, key_reset_view;
 long keyboard_turn, keyboard_strafe, strafe_step, strafe_limit;
 unsigned short toggled_word;
+#ifdef FATE_SYNCPLAY
+long player_horizon[16];
+#else
 long view_adjustment;
+#endif
 unsigned char key_forward, key_backward, key_strafe_left, key_strafe_right;
 
 short mouse_dx, mouse_dy, mouse_buttons;

@@ -1,12 +1,7 @@
 /* Collect the five-byte local record consumed by faketimerhandler.
  * The keyboard interrupt updates the key array and the FIFO indices. */
-#pragma pack(1)
-typedef struct {
-    unsigned char forward, strafe, turn;
-    short buttons;
-} Input;
-#pragma pack()
-typedef char check_record_size[sizeof(Input) == 5 ? 1 : -1];
+#include "syncin.h"
+
 
 extern Input local_input;
 extern unsigned char input_mode, key_toggle_mode, toggled_mode;

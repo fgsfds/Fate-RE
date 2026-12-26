@@ -18,11 +18,11 @@ SYMBOL = 'synchronize_network_players_'
 RAW_OFFSET, SIZE = LEAVES[SYMBOL]
 ENTRY = RAW_OFFSET - 0x25600
 RECEIVE = FUNCTION_ADDRESSES['receive_packets_']
-SEND = FUNCTION_ADDRESSES['send_packet_']
+SEND = FUNCTION_ADDRESSES['sendpacket_']
 STACK, STOP = 0x3ff000, 0x3fff00
 BANK = {name: DS + DATA_OFFSETS[name] for name in (
-    '_sync_player_count', '_sync_local_player', '_sync_first_player', '_sync_next_player',
-    '_sync_peer_ready_stage', '_sync_packet', '_totalclock',
+    '_numplayers', '_myconnectindex', '_connecthead', '_connectpoint2',
+    '_peer_ready_stage', '_packet', '_totalclock',
 )}
 PRESERVED = (UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX,
              UC_X86_REG_EDI, UC_X86_REG_EDX, UC_X86_REG_ESI)
@@ -37,13 +37,13 @@ def exercise(memory, body, role):
     def write(name, fmt, value):
         cpu.mem_write(BANK[name], pack('<' + fmt, value))
 
-    write('_sync_player_count', 'h', 1 if role == 'solo' else 3)
-    write('_sync_first_player', 'h', 0)
-    write('_sync_local_player', 'h', 2 if role == 'client' else 0)
+    write('_numplayers', 'h', 1 if role == 'solo' else 3)
+    write('_connecthead', 'h', 0)
+    write('_myconnectindex', 'h', 2 if role == 'client' else 0)
     write('_totalclock', 'i', 100)
-    cpu.mem_write(BANK['_sync_next_player'], pack('<5h', 2, -1, 4, -1, -1))
-    ready = BANK['_sync_peer_ready_stage']
-    packet = BANK['_sync_packet']
+    cpu.mem_write(BANK['_connectpoint2'], pack('<5h', 2, -1, 4, -1, -1))
+    ready = BANK['_peer_ready_stage']
+    packet = BANK['_packet']
     cpu.mem_write(ready, b'\x7f' * 5)
     cpu.mem_write(packet, b'\xa5\xa5')
     cpu.mem_write(STACK, pack('<I', STOP))

@@ -33,6 +33,7 @@ LINKED = (
     ('Board updates, hit dispatch and input', 8098 + 1078, 536 + 97),
     ('Slot transfers, board entry and reciprocal', 5432 + 5409 + 541 + 60, 254 + 253 + 31 + 5),
     ('HMI drivers, timers and sampled audio', 13020 + 1168, 433 + 43),
+    ('Multiplayer gameplay and input', 493 + 3958 + 9760, 836),
 )
 ARCHIVED = ()
 
@@ -175,7 +176,9 @@ def trial_details(total):
         'service and both PCM dispatch tables. It emits 30 DATA pointers for',
         'the timer stack, driver services and error messages.',
         'The network trial includes',
-        'the two engine heap wrappers and all 15 packet exits. The counts',
+        'the two engine heap wrappers and all 15 packet exits. The multiplayer',
+        'trial links that same library to input, frame processing, packet reception,',
+        'the overlay and player synchronization. It adds 15 internal calls. The counts',
         'exclude test callers, temporary return stubs and runtime',
         'libraries. See the [build experiments](experiments/conventional/README.md)',
         'for commands, verification results and the [relocation count](experiments/conventional/check_scope.py).',

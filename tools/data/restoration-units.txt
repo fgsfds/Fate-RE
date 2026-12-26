@@ -428,12 +428,6 @@ fate/status_panel statpan
 fate/gameplay_update gamup
 network/netsend netsend
 fate/receive_packets recvpkt
-fate/receive_checksums recvcrc
-fate/receive_parity recvpar
-fate/receive_button_high recvhigh
-fate/receive_ready_head recvhead
-fate/receive_ready_send recvsend
-fate/receive_fragments recvfrag
 fate/sector_activation actsect
 fate/sector_activation actframe /4r /s /or /bt=dos /dACTIVATION_FRAME
 fate/level_sector_puzzle sectpuz

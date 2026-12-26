@@ -281,9 +281,9 @@ linked helpers and cover all 291 instructions, including clamping to each
 endpoint of a portal and stopping at the push limit. Six additional cases
 check the portal frame at the original address.
 
-The twenty-second module compiles [packet reception](../src/fate/receive_packets.c)
-with `/dRECEIVER_100`. One 916-byte function replaces 18 sections from
-seven bundled C objects. Its OMF records provide 65 data references and
+The twenty-second module and the bundled build compile the same
+[packet reader](../src/fate/receive_packets.c). One 916-byte function
+replaces 18 C sections from seven objects. Its OMF records provide 65 data references and
 four calls. A [second placement](../tools/check_game_receive_packets.py)
 at 0x70000 exercises all 244 instructions in 104 cases, including checksum
 ring wrap, text delays and adjustments to the last tick.

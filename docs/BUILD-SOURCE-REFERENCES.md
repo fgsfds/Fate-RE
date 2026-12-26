@@ -1215,7 +1215,7 @@ commit `e75bb067c0d3eba8f716b7781a5c5b6ec93cc2d4`:
 | Member | SHA-256 | Local consumers |
 | --- | --- | --- |
 | `MULTI.C` | `1dae938eb772e05e424c0185ef6ea83745ea62ba8bb7528846f3a82a77bf467f` | `src/network/netsend.c`, `sendpacket.c`, `getpkt.c`, `netctrl.c`, `ipxctx.c`, `serialin.c`, `src/fate/network_initialize.c`, `network_shutdown.c` |
-| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `receive_checksums.c`, `receive_parity.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c`, `tagcode.c`, `game_input.c` |
+| `GAME.C` | `054f06aa497958293fe2224064d25ab752d21fc313c1dd3755ec53999ba3b67d` | `src/fate/receive_packets.c`, `synchronize_network_players.c`, `faketimerhandler.c`, `draw_map_overlays.c`, `render_gameplay_frame.c`, `tagcode.c`, `game_input.c` |
 
 Lines 153–363 of `MULTI.C` cover initialization, shutdown, IPX, serial
 setup and socket close. Line 78 declares the two volatile queue indices.
@@ -1241,9 +1241,13 @@ History peer -1 uses proven target DS overlays, not separate portable arrays.
 local-0xff broadcast path is outside the valid domain because historical `j`
 is uninitialized. Keep GS-preservation contracts, packet/ring bounds and truncated
 length semantics from the source. The [receiver](../src/fate/receive_packets.c) uses a signed word
-for the snapshot count in the 10.0a build. Only parity is observable. Its two
-empty Watcom barriers preserve the checksum cursor reload and the order of
-the message delay calculation and volatile clock read. Neither emits bytes.
+for the parity test. The count wraps as an unsigned word. Two empty Watcom
+barriers preserve the checksum cursor reload and the order of the message
+delay calculation and volatile clock read. Empty register constraints pin
+the delay and parity calculation for both compilers. None emit bytes.
+The [network polling loops](../src/fate/synchronize_network_players.c)
+adapt `waitforeverybody` from the same GAME.C. The two stages, packet
+sizes and resend timing follow the demo.
 
 The [IRQ1 handler](../src/fate/keyboard_interrupt.c) adapts lines 5004–5033
 of this GAME.C. Fate acknowledges IRQ1 before reading the scan code and uses

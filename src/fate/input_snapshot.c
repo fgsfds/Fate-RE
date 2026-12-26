@@ -1,9 +1,5 @@
-#pragma pack(1)
-typedef struct {
-    unsigned char forward, strafe, turn;
-    unsigned short buttons;
-} Input;
-#pragma pack()
+#include "syncin.h"
+
 extern long totalclock, input_clock;
 extern unsigned long input_frame;
 extern short connecthead, connectpoint2[];

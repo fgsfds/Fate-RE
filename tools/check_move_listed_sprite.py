@@ -16,9 +16,9 @@ from match_objects import read_object
 from research_startup import layout
 
 ADDRESS, SIZE = 0x1351a, 405
-DATA = {'_move_sprites': 0x2040a0, '_move_tile_heights': 0x1f4020}
-FUNCTIONS = {'move_clip_': 0x5291f, 'move_change_sector_': 0x50bc3,
-             'move_zrange_': 0x562f9, 'move_add_listed_': 0x134c2}
+DATA = {'_sprite': 0x2040a0, '_tilesizy': 0x1f4020}
+FUNCTIONS = {'clipmove_': 0x5291f, 'changespritesect_': 0x50bc3,
+             'getzrange_': 0x562f9, 'add_listed_sprite_': 0x134c2}
 
 
 def map_evidence(path):

@@ -250,8 +250,8 @@ python experiments/probe_build.py C:\WATCOM100A C:\WH2\SRC $rekit --inputs --ref
 
 This link replaces the host's three empty callbacks. It compiles the
 same five functions and the [mouse defaults](../src/fate/mouse_defaults.c)
-from the source tree without rewriting names. Only the receiver selects
-a separate compiler context with `/dRECEIVER_100`. The [test state](../experiments/input_host.c)
+from the source tree without rewriting names. Both compiler versions
+use the same packet reader. The [test state](../experiments/input_host.c)
 supplies the remaining input globals. Its layout is local to the probe.
 
 | Game function | CODE bytes | OMF references |

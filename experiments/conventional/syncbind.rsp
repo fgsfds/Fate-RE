@@ -1,0 +1,8 @@
+alias format_listed_sprite_error_=sprintf_
+alias report_listed_sprite_error_=report_game_error_
+alias _listed_sprite_records=_sprite
+alias _event_queue=_generated_checksum
+alias _view_adjustment=_player_horizon
+alias _map_sprite_type_by_status=_frame_status_mask
+alias _show_2d_walls=_show2dwall
+alias _show_2d_sprites=_show2dsprite

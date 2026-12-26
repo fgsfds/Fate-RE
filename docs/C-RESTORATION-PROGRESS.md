@@ -1019,9 +1019,13 @@ and runs 16 scenarios at the original address and a second placement.
 Each run through the suite reaches all 169 instructions, including both
 sides of the 256-unit recoil cutoff.
 
-Watcom 10.0a now builds [packet reception](../src/fate/receive_packets.c)
-as one 916-byte C function. It replaces 18 sections from seven objects
-in that build. The bundled compiler still uses all 18 C sections.
+Both Watcom 10.0a and 10.5 build [packet reception](../src/fate/receive_packets.c)
+as one 916-byte C function. It replaces 18 sections from seven objects.
+Both compilers generate all branches, including checksum ring wrap and
+the two-stage ready handshake. The [player synchronization loop](../src/fate/synchronize_network_players.c)
+also matches in both versions, with all 335 bytes and 25 LE sites intact.
+The [multiplayer link](../experiments/conventional/README.md#linked-multiplayer-gameplay)
+connects the reader and polling loops to the network library.
 The [receiver test](../tools/check_game_receive_packets.py) checks 104
 cases and executes every instruction at an alternate address. Both builds
 already counted the full function as compiler-generated.

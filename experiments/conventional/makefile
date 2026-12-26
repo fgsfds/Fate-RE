@@ -363,8 +363,33 @@ netlink.lib : rtprint.obj exitcb.obj exitreg.obj cacheunt.obj initnet.obj &
               dpmirm.obj dpmifar.obj netlink.lst
     $(AR) netlink.lib /n /b @netlink.lst
 
-netlink.exe : netlink.lib engheap.obj netstate.obj nethost.obj netlink.rsp
+netlink.exe : netlink.lib engheap.obj netstate.obj nethost.obj netlink.rsp netalias.rsp
     $(LD) @netlink.rsp
+
+# Watcom 10.0a preserves both complete input collection and map drawing.
+syncplay : syncplay.exe .SYMBOLIC
+
+add.obj : add.c
+movelist.obj : movelist.c movement.h bsprite.h
+inpsnap.obj : inpsnap.c syncin.h
+procfram.obj : procfram.c syncin.h bsprite.h
+inp100.obj : inp100.c syncin.h
+faketick.obj : faketick.c syncin.h
+recvpkt.obj : recvpkt.c syncin.h
+ov100.obj : ov100.c
+mvspr.obj : mvspr.c movement.h bsprite.h
+netrsync.obj : netrsync.c
+gamesum.obj : gamesum.c bsprite.h
+boardfin.obj : boardfin.c
+
+synchost.obj : synchost.c bgeom.h bsprite.h syncin.h inpstate.c
+    $(CC) synchost.c $(HOSTFLAGS) /fo=$@
+
+syncplay.exe : add.obj movelist.obj inpsnap.obj procfram.obj inp100.obj faketick.obj &
+               recvpkt.obj ov100.obj mvspr.obj netrsync.obj gamesum.obj boardfin.obj &
+               netlink.lib engheap.obj netstate.obj nethost.obj synchost.obj &
+               syncplay.rsp netalias.rsp syncbind.rsp
+    $(LD) @syncplay.rsp
 
 palette : palette.exe .SYMBOLIC
 

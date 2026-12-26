@@ -1,6 +1,7 @@
 """Verify the cache, network and DPMI archive without running its link-only host."""
 import argparse
 from collections import Counter
+from functools import partial
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -53,15 +54,17 @@ IMAGES = {
 SIGNATURE = '0f37851f152efbc68c1c10baa93e48acdba1914056145a88f60346a5da9d98ec'
 
 
-def check_heap(info, demo):
+def check_heap(info, demo, *, linked_rejections):
     # Two five-byte jumps have only two literal bytes. Require the complete
-    # scan, including all four other possible locations, before narrowing.
-    require(info['peer_code']['narrowed'] == int(demo), 'Unexpected peer selection')
-    if not demo:
+    # scan, including all other possible locations, before narrowing.
+    rejected = 4 if demo else linked_rejections
+    require(info['peer_code']['narrowed'] == int(bool(rejected)), 'Unexpected peer selection')
+    if not rejected:
         return
-    match, = info['inputs'][1]['matches']
+    heap, = (row for row in info['inputs'] if Path(row['path']).name.lower() == 'engheap.obj')
+    match, = heap['matches']
     evidence = match['peer_code']
-    require(len(evidence['rejected']) == 4, 'Changed heap candidates')
+    require(len(evidence['rejected']) == rejected, 'Changed heap candidates')
     seen = Counter((e['input'], e['member'], e['public'], e['public_offset'])
                    for e in evidence['evidence'])
     require(seen == {(1, 4, 'engine_malloc_', 0): 2, (1, 4, 'engine_free_', 5): 2},
@@ -109,11 +112,11 @@ def check_cache_storage(rekit, stage, image, fileoffs):
     require(parts['_BSS']['offset'] + 49424 == fileoffs + 4, 'Unexpected end of cache BSS')
 
 
-def check_storage(rekit, stage, image, fileoffs, demo, controls):
+def check_storage(rekit, stage, image, fileoffs, demo, controls, name='netlink'):
     check_cache_storage(rekit, stage, image, fileoffs)
     if demo:
         return
-    link_map = stage / 'netlink.map'
+    link_map = stage / (name + '.map')
     check_history_map(link_map.read_text('ascii'), fileoffs)
     data = report(rekit, 'omf-candidates', image, stage / 'netstate.obj', '--data', '--object', '2',
                   '--wlink-map', link_map, '--require-clean-map', '--require-all-members')
@@ -125,10 +128,13 @@ def check_storage(rekit, stage, image, fileoffs, demo, controls):
         require(left == right and left['layout']['size'] == 10, 'Changed network defaults')
 
 
-def inspect_fields(positions, fields):
+def inspect_fields(positions, fields, extra=None):
+    units = {**UNITS, **DIRECT, **(extra or {})}
     internal = {}
     refs = {}
     for unit, rows in fields.items():
+        if unit not in units:
+            continue
         for row in rows:
             if row['object'] == 2:
                 name = row['target'].get('external')
@@ -136,7 +142,7 @@ def inspect_fields(positions, fields):
                     refs.setdefault(name, []).append(row['offset'])
                 continue
             require(row['object'] == 1, 'Unknown LE object')
-            for name, desc in {**UNITS, **DIRECT}.items():
+            for name, desc in units.items():
                 local = 0x10000 + row['offset'] - positions[name]
                 if 0 <= local < desc[0]:
                     key = (unit, row['site'], row['relative'])
@@ -150,29 +156,38 @@ def inspect_fields(positions, fields):
 
 
 def verify(stage, rekit, reference, controls=None):
-    demo = reference.read_bytes()
-    require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(key in IMAGES, 'Unknown CLIB3R')
     header, count, host_size, digest = IMAGES[key]
     trial = Archive('netlink', UNITS, CRT, {'nethost.obj': (host_size, 0x12e83)},
-                    (19, 45, 156), direct=DIRECT, aliases=ALIASES)
-    image = stage / 'netlink.exe'
+                    (19, 45, 156), direct=DIRECT, aliases=ALIASES, alias_files=('netalias.rsp',))
+    return check_link(stage, rekit, reference, controls, trial, header=header, pages=6,
+                      count=count, cross=1, digest=digest, expected_signature=SIGNATURE,
+                      provider_counts=(155, 146), calls=62, linked_rejections=0)
+
+
+def check_link(stage, rekit, reference, controls, trial, *, header, pages, count,
+               cross, digest, expected_signature, provider_counts, calls, linked_rejections):
+    """Prove the network archive in isolation or following loose gameplay objects."""
+    image = stage / (trial.name + '.exe')
+    demo = reference.read_bytes()
+    require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == digest and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (header, 2, 6, count, count - 1, 1),
+             le['cross_page_sites']) == (header, 2, pages, count, count - cross, cross),
             'Unexpected network link or LE layout')
-    if key == LEGACY:
+    if header == IMAGES[LEGACY][0]:
         require(demo[:header] == image.read_bytes()[:header], 'Changed legacy DOS stub')
     library = stage / 'netlink.lib'
-    scopes = batch_scopes(rekit, library, UNITS, controls, direct=DIRECT)
+    scopes = batch_scopes(rekit, library, UNITS, controls, direct=trial.direct,
+                          control_paths=trial.control_paths if controls else None)
     signature = sha256(json.dumps(list(scopes.values()), sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    require(signature == SIGNATURE, 'Changed CODE bytes, symbols or ordered OMF fields')
+    require(signature == expected_signature, 'Changed CODE bytes, symbols or ordered OMF fields')
 
     def providers(comparison):
         require(comparison['equal'] and comparison['control_sha256'] == digest and
-                (comparison['external_names'], comparison['providers']) == (155, 146),
+                (comparison['external_names'], comparison['providers']) == provider_counts,
                 'Changed provider identities or target objects')
 
     fields = {True: {}, False: {}}
@@ -180,29 +195,32 @@ def verify(stage, rekit, reference, controls=None):
     def bindings(unit, pos, original):
         fields[original][unit] = pos['bindings']
 
-    options = dict(scopes=scopes, check_bindings=bindings, peer_code=(2, check_heap))
+    heap = partial(check_heap, linked_rejections=linked_rejections)
+    options = dict(scopes=scopes, check_bindings=bindings, peer_code=(2, heap))
     original = check_units(trial, rekit, stage, reference, demo=True, compare_providers=providers, **options)
     linked = check_units(trial, rekit, stage, image, **options)
     cursor = 0x10010
-    for unit, spec in {**UNITS, **DIRECT}.items():
+    extra = {n: v for n, v in trial.direct.items() if n not in DIRECT}
+    units = {**extra, **UNITS, **DIRECT}
+    for unit, spec in units.items():
         require(linked[unit] == cursor, f'Unexpected order or alignment at {unit}')
         cursor += spec[0]
-    before, demo_fileoffs = inspect_fields(original, fields[True])
-    after, linked_fileoffs = inspect_fields(linked, fields[False])
-    require(before == after and Counter(key[2] for key in after) == {False: 14, True: 62},
+    before, demo_fileoffs = inspect_fields(original, fields[True], extra)
+    after, linked_fileoffs = inspect_fields(linked, fields[False], extra)
+    require(before == after and Counter(key[2] for key in after) == {False: 14, True: calls},
             'Changed internal CODE destinations')
     check_storage(rekit, stage, reference, demo_fileoffs, True, controls)
-    check_storage(rekit, stage, image, linked_fileoffs, False, controls)
-    sizes = list({**UNITS, **DIRECT}.values())
+    check_storage(rekit, stage, image, linked_fileoffs, False, controls, trial.name)
+    sizes = list(units.values())
     return dict(sha256=digest, records=count, signature=signature, code=sum(v[0] for v in sizes),
                 publics=sum(v[1] for v in sizes), absolute=sum(v[2] for v in sizes),
                 relative=sum(v[3] for v in sizes), internal=len(after),
-                shared_exits=shared_returns(rekit, library), runtime_members=len(CRT),
+                shared_exits=shared_returns(rekit, library), runtime_members=len(trial.crt),
                 linked=linked, demo=original)
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+def run(description, verify, extra=()):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, required=True)
@@ -212,9 +230,13 @@ if __name__ == '__main__':
     results = verify(args.stage, args.rekit, args.reference, args.controls)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
-        for unit in (*UNITS, *DIRECT, 'netstate', 'nethost'):
+        for unit in (*UNITS, *DIRECT, 'netstate', 'nethost', *extra):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed network build')
         results['repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'netlink.lib')
     print(json.dumps(results, indent=2))
+
+
+if __name__ == '__main__':
+    run(__doc__, verify)

@@ -15,15 +15,15 @@ ENTRY, SIZE, DS, DATA_SIZE = 0x32407, 916, 0x80000, 3538944
 STACK, STOP = 0x3f0000, 0x3fff00
 A = dict(network_enabled=0x3c98, sync_error=0x3cda,
          event_write_index=0x3cdc, received_write_index=0x3ce0,
-         event_read_index=0x3ce4, last_tick=0x3cea, player_count=0x13ce0,
-         local_player=0x13ce2, packet=0x1d92c, received_checksum=0x1e5fc,
+         event_read_index=0x3ce4, last_tick=0x3cea, numplayers=0x13ce0,
+         myconnectindex=0x13ce2, packet=0x1d92c, received_checksum=0x1e5fc,
          generated_checksum=0x1f7fc, peer_ready_stage=0x20a1c,
          current_input=0x5ac3c, quit_requested=0x6793d,
          message_deadline=0x7709c, message_text=0x7aa70,
          message_length=0x7f874, connectpoint2=0x18fd78,
          connecthead=0x19028a, totalclock=0x287e88)
 F = dict(getpacket_=0x42985, sendpacket_=0x424ec,
-         snapshot_input_=0x2d1bd, random_value_=0x602d0)
+         snapshot_input_=0x2d1bd, rand_=0x602d0)
 CONTRACT = Contract(ENTRY, STOP, STACK, 4,
                     preserved=('ebx','ecx','edx','esi','edi','ebp'),
                     instruction_limit=300000, wall_timeout_us=1000000)
@@ -129,8 +129,8 @@ def initial_memory(c):
     chain=c['chain']; assert 1<=len(chain)<=16 and len(set(chain))==len(chain)
     assert all(0<=p<16 for p in chain) and c['local'] in chain
     put(m,A['network_enabled'],c['enabled'],1)
-    put(m,A['player_count'],len(chain),2)
-    put(m,A['local_player'],c['local'],2); put(m,A['connecthead'],chain[0],2)
+    put(m,A['numplayers'],len(chain),2)
+    put(m,A['myconnectindex'],c['local'],2); put(m,A['connecthead'],chain[0],2)
     for p in range(16): put(m,A['connectpoint2']+2*p,0xffff,2)
     for p,nxt in zip(chain,(*chain[1:],-1)): put(m,A['connectpoint2']+2*p,nxt,2)
     for name,key in [('event_read_index','read'),('event_write_index','written'),('received_write_index','received')]:
@@ -245,65 +245,14 @@ def exercise(body, c, *, entry=ENTRY, visited=None):
     def random_value(m):
         m.record('random_value',c['rng']); return dict(eax=c['rng'])
     machine.stub(F['getpacket_'],receive); machine.stub(F['sendpacket_'],send)
-    machine.stub(F['snapshot_input_'],snapshot); machine.stub(F['random_value_'],random_value)
+    machine.stub(F['snapshot_input_'],snapshot); machine.stub(F['rand_'],random_value)
     return machine.run(dict(eax=0x1234abcd,ebx=0x12345678,ecx=0x87654321,
                             edx=0x2468ace0,esi=0x23456789,edi=0x3456789a,
                             ebp=0x456789ab,eflags=0x202))
 
 
-HYBRID_C = (('recvpkt.obj', 'receive_packets_entry_', 0, 342), ('recvpkt.obj', 'receive_packets_crc_store_', 345, 25), ('recvpkt.obj', 'receive_packets_delta_', 475, 143), ('recvpkt.obj', 'receive_packets_buttons_', 635, 51), ('recvpkt.obj', 'receive_packets_text_', 695, 43), ('recvpkt.obj', 'receive_packets_ready_', 768, 16), ('recvpkt.obj', 'receive_packets_ready_test_', 802, 19), ('recvpkt.obj', 'receive_packets_poll_', 834, 41), ('recvpkt.obj', 'receive_packets_finish_', 882, 34), ('recvcrc.obj', 'receive_packets_checksums_', 370, 105), ('recvpar.obj', 'receive_packets_parity_', 875, 7), ('recvhigh.obj', 'receive_packets_button_high_', 686, 9), ('recvhead.obj', 'receive_packets_ready_head_', 784, 18), ('recvsend.obj', 'receive_packets_ready_send_', 821, 13), ('recvfrag.obj', 'receive_packets_button_low_', 618, 17), ('recvfrag.obj', 'receive_packets_crc_order_', 342, 3), ('recvfrag.obj', 'receive_packets_message_delta_', 738, 10), ('recvfrag.obj', 'receive_packets_message_clock_', 748, 20))
-HYBRID_ASM = ()
-
-
-def bind_hybrid(exe, obj, build):
-    from verify_c_leaf import bind_leaf_details, verify_leaf_relocations
-    from le_fixups import read_le_fixups, pointer_range
-    pointers=read_le_fixups(exe)['pointers']
-    target=exe[ENTRY+0x25600:ENTRY+0x25600+SIZE]
-    candidate=bytearray(b'\xcc'*SIZE)
-    covered=set()
-    native_sites=0
-    functions=dict(F,receive_packets_=ENTRY,receive_ready_send_=0x3273c)
-    def place(start, code):
-        sites=set(range(start,start+len(code)))
-        assert 0<=start and start+len(code)<=SIZE and not covered.intersection(sites)
-        covered.update(sites)
-        candidate[start:start+len(code)]=code
-    data_values={'_'+k:v for k,v in A.items()}
-    data_values.update(_receiver_button_bytes=A['current_input'],
-                    _receiver_crc_words=A['received_checksum'],
-                    _receiver_crc_cursor=A['received_write_index'],
-                    _checksum_write_cursor=A['event_write_index'],
-                    _checksum_received_cursor=A['received_write_index'],
-                    _checksum_read_cursor=A['event_read_index'])
-    for filename,symbol,start,size in HYBRID_C:
-        blob=obj if filename=='recvpkt.obj' else (build/filename).read_bytes()
-        refs={}
-        code,bindings=bind_leaf_details(blob,symbol,data_values,
-            address=ENTRY+start,functions=functions,code_bindings=refs)
-        assert len(code)==size
-        verify_leaf_relocations(code,bindings,pointers,ENTRY+start,code_bindings=refs)
-        native_sites+=len(bindings)
-        place(start,code)
-    for filename,start,size in HYBRID_ASM:
-        code=(build/'asm'/filename).read_bytes()
-        assert len(code)==size
-        place(start,code)
-    assert covered==set(range(SIZE)), 'hybrid does not partition the whole receiver'
-    assert native_sites==65, 'expected 65 selected C LE sites'
-    assert bytes(candidate)==target, 'hybrid differs from pinned whole receiver'
-    reference=bytearray(target)
-    fixups=pointer_range(pointers,ENTRY,SIZE)
-    assert len(fixups)==65
-    for site,address in fixups.items():
-        assert int.from_bytes(candidate[site:site+4],'little')+0x80000==address
-        reference[site:site+4]=address.to_bytes(4,'little')
-        candidate[site:site+4]=address.to_bytes(4,'little')
-    return bytes(reference),bytes(candidate),len(fixups)
-
-
 def check_generated(module, blob):
-    """Exercise the complete 10.0a output independently of the bundled fragments."""
+    """Exercise the complete packet reader at a second placement."""
     from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
     replay = 0x70000
@@ -343,17 +292,13 @@ def main():
             random_value='Records RNG call and returns selected 0/1; modifies EAX only'),
         model_scope='Valid terminating chains and packets, 256-word checksum rings, byte message truncation, complete DS, six preserved GP registers; helper application side effects are stubbed')
     try:
-        if args.build and not args.behavior_only:
-            reference,candidate,fixups=bind_hybrid(exe,obj,args.build)
-            report.update(native_c_bytes=916,retained_assembly_bytes=0,native_le_sites=65)
-        else:
-            reference,candidate,fixups=bind_bodies(exe,obj,'receive_packets_',ENTRY,SIZE,
-                {'_'+k:v for k,v in A.items()},F,data_base=DS,behavior_only=args.behavior_only)
+        reference,candidate,fixups=bind_bodies(exe,obj,'receive_packets_',ENTRY,SIZE,
+            {'_'+k:v for k,v in A.items()},F,data_base=DS,behavior_only=args.behavior_only)
+        if not args.behavior_only:
+            assert fixups == 65
+            report.update(native_c_bytes=SIZE,retained_assembly_bytes=0,native_le_sites=fixups)
         report.update(candidate_bytes=len(candidate),candidate_absolute_fixups=fixups,
                       exact_verified=not args.behavior_only)
-        if args.build and not args.behavior_only:
-            report.update(fragment_object_sha256={name:sha((args.build/name).read_bytes())
-                    for name in ('recvcrc.obj','recvpar.obj','recvhigh.obj','recvhead.obj','recvsend.obj','recvfrag.obj')})
         selected=cases()
         for c in selected:
             expected=expected_behavior(c)

@@ -166,7 +166,8 @@ def input_collection():
         '_brightness', '_brightness_palette', '_key_fifo_read', '_key_fifo_write',
     )
     return Module(Unit('fate/collect_input', 'inp100'), 'collect_input_', 3097, 0, data,
-                  'check_collect_input', ('getmousevalues_', 'scale_mouse_', 'setbrightness_'))
+                  'check_collect_input', ('getmousevalues_', 'scale_mouse_', 'setbrightness_'),
+                  headers=('syncin.h',))
 
 
 def page_presentation():
@@ -373,15 +374,15 @@ def gameplay_frame():
 
 
 def packet_reader():
-    # One complete historical C module replaces all 18 bundled placements.
+    # Both compilers use the same complete function. Check the older output independently.
     data = ('_network_enabled', '_packet', '_numplayers', '_connecthead', '_current_input',
             '_connectpoint2', '_received_write_index', '_received_checksum', '_event_write_index',
             '_event_read_index', '_sync_error', '_generated_checksum', '_message_length',
             '_message_text', '_totalclock', '_message_deadline', '_peer_ready_stage',
             '_quit_requested', '_myconnectindex', '_last_tick')
     calls = ('getpacket_', 'snapshot_input_', 'sendpacket_', 'rand_')
-    unit = Unit('fate/receive_packets', 'rx100', DEFAULT_FLAGS + ' /dRECEIVER_100')
-    return Module(unit, 'receive_packets_', 916, 0, data, 'check_game_receive_packets', calls)
+    unit = Unit('fate/receive_packets', 'rx100')
+    return Module(unit, 'receive_packets_', 916, 0, data, 'check_game_receive_packets', calls, headers=('syncin.h',))
 
 
 def ega_text():
@@ -478,6 +479,7 @@ def measure_inline(module, stage):
 # Only declaration-only headers belong here. A header with an inline
 # helper would need its own instrumented copy for the marker compilation.
 DECLARATIONS = {
+    'syncin.h': '9c2c1420f12e37d70e0964e7c57472d00159d73e5c27fd7493ca5e3b903e27cb',
     'vgaport.h': 'b22c3545c10bf4fbf0c18e7488108a9e651c6d85bd507135dd568dca274a21fd',
     'bgeom.h': '10fdb196571ccf555e66c0a790a79658ee31c4719e78ec2e1f56ae9977667c44',
     'bsprite.h': '9ae15444f41dc2fa3e98a378fdcef62beed451587458cd015fd9fa1869134813',

@@ -171,6 +171,7 @@ check_actor_profile_two_movement {exe} {build} | act2m1 act2side act2clk act2wal
 check_actor_profile_one_ranged {exe} {build} | act1m2 act1step act1aim
 check_menu_selection {exe} {build}/menuunit.obj | menuunit
 check_gameplay_frame {exe} {build}/procfram.obj | procfram
+check_move_listed_sprite {exe} {build}/movelist.obj {build}/add.obj --output {build}/move-listed-sprite.json | movelist add
 check_gameplay_checksum {exe} {build}/gamesum.obj | gamesum
 
 check_status_panel --exe {exe} --build {build} | statpan
@@ -183,7 +184,7 @@ check_receivepacket --exe {exe} --production-object {build}/netinitc.obj --outpu
 check_netctrl --exe {exe} --object {build}/netinitc.obj --output {build}/netctrl-behavior.json | netinitc
 check_network_init --exe {exe} --build {build} --output {build}/network-init-behavior.json | initnet
 check_serial_init --exe {exe} --build {build} --output {build}/serial-init-behavior.json | initnet
-check_game_receive_packets --exe {exe} --build {build} --output {build}/game-receive-behavior.json | recvpkt recvcrc recvpar recvhigh recvhead recvsend recvfrag
+check_game_receive_packets --exe {exe} --build {build} --output {build}/game-receive-behavior.json | recvpkt
 check_main_menu --exe {exe} --build {build} --output {build}/main-menu-behavior.json | menuunit
 check_sector_puzzle --exe {exe} --build {build} --output {build}/sector-puzzle-behavior.json | sectpuz puzact
 check_encounter_exit --exe {exe} --build {build} --output {build}/encounter-exit-behavior.json | encexit

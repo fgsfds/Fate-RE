@@ -1,0 +1,11 @@
+system dos4g
+name syncplay.exe
+option verbose
+option map=syncplay.map
+file add.obj,movelist.obj
+file inpsnap.obj,procfram.obj,inp100.obj
+file faketick.obj,recvpkt.obj,ov100.obj,mvspr.obj,netrsync.obj,gamesum.obj,boardfin.obj
+file netlink.lib
+file engheap.obj,netstate.obj,nethost.obj,synchost.obj
+@netalias.rsp
+@syncbind.rsp
