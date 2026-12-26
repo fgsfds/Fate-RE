@@ -1,16 +1,3 @@
-extern char *ultoa(unsigned long, char *, int);
-#pragma aux ultoa modify exact [eax edx ebx];
-char *ltoa(long number, char *dst, int radix)
-{
-    char *result = dst;
-    if (radix == 10 && number < 0) {
-        number = (long)(-(unsigned long)number);
-        *dst++ = '-';
-    }
-    ultoa(number, dst, radix);
-    return result;
-}
-
 typedef struct {
     char *next;
     char fields[12];

@@ -385,6 +385,7 @@ def read_attribution_audit():
             raise ValueError('Text shift evidence digest differs')
         transfer = json.loads(evidence)
         previous = json.loads((ROOT / 'tools/data/watcom-text-start-transfer.json').read_bytes())
+        shared = transfer['shared_mode_map']
         start, end = transfer['transferred']
         expected = []
         for lo, hi in previous['inline_offsets']:
@@ -401,7 +402,9 @@ def read_attribution_audit():
                 or transfer['inline_bytes'] != transfer['previous_inline'] - (end - start)
                 or transfer['inline_offsets'] != expected
                 or transfer['before_source_sha256'] != previous['source_sha256']
-                or not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), transfer['source_sha256'])):
+                or shared['before_source_sha256'] != transfer['source_sha256']
+                or not text_sha_matches((ROOT / 'src/runtime/set_video_mode.c').read_bytes(), shared['source_sha256'])
+                or not text_sha_matches((ROOT / 'src/runtime/gfxmode.h').read_bytes(), shared['header_sha256'])):
             raise ValueError('Invalid text shift transfer evidence')
     if 'render_native_evidence_sha256' in audit:
         evidence = (ROOT / 'tools/data/render-native-attribution.json').read_bytes()

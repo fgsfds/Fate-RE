@@ -535,20 +535,39 @@ def identical_jump_group(ordinary, marked):
             and (insn.mnemonic == 'jmp' or bytes(insn.bytes) == b'\xc3'))
 
 
+def intrinsic_memchr_entry(span, test, branch):
+    """Prove the two side entries in Watcom's small-model byte scan."""
+    # PUSH ES, JECXZ miss, MOV EDX,DS, MOV ES,EDX, REPNE SCASB,
+    # JNE miss, DEC EDI, TEST AX,imm16, POP ES. The immediate at
+    # 'miss' decodes as MOV EDI,ECX. Both paths restore ES.
+    if test < 7 or branch not in (test - 6, test - 2):
+        return False
+    indices = range(test - 7, test + 2)
+    if any(i in span.references or span.inline[i] for i in indices):
+        return False
+    start = span.instructions[test - 7].address
+    block = span.instructions[test - 7:test + 2]
+    return (block[-1].address == start + 16 and
+            b''.join(insn.bytes for insn in block) == bytes.fromhex(
+                '06 e3 0b 8c da 8e c2 f2 ae 75 03 4f 66 a9 89 cf 07'))
+
+
 def branch_target_pair(ordinary, marked, symbol, base, probe, before, after,
-                       ordinary_tables, marked_tables):
+                       ordinary_tables, marked_tables, branch=None):
     if (base.positions.get(before, len(base.instructions)) < len(base.instructions)
             and probe.positions.get(after, len(probe.instructions)) < len(probe.instructions)):
         return base.positions[before] == probe.positions[after]
 
     # Watcom can skip MOV EDI,ECX by consuming its two bytes as the
     # immediate of TEST AX,imm16. Both paths rejoin at the next instruction.
-    # Prove the exact two decodings at the same inline instruction index.
+    # Outside a marked pragma, require the entire unbroken compiler intrinsic.
     if before not in base.positions and after not in probe.positions:
         i = base.positions.get(before - 2)
         if (i is not None and i == probe.positions.get(after - 2)
-                and i + 1 < len(base.instructions) and probe.inline[i]
-                and i not in base.references and i not in probe.references):
+                and i + 1 < len(base.instructions)
+                and i not in base.references and i not in probe.references
+                and (probe.inline[i] or (intrinsic_memchr_entry(base, i, branch)
+                                         and intrinsic_memchr_entry(probe, i, branch)))):
             a, b = base.instructions[i], probe.instructions[i]
             if (a.address == before - 2 and b.address == after - 2
                     and a.bytes == b.bytes == bytes.fromhex('66 a9 89 cf')):
@@ -674,7 +693,7 @@ def compare(ordinary, marked, symbol, verified_tables=(), *, invocation_ranges=N
                 unchanged = (direct_branch(counting) and
                              branch_target_pair(ordinary, marked, symbol, base, probe,
                                                 before, counting.operands[0].imm,
-                                                ordinary_tables, marked_tables))
+                                                ordinary_tables, marked_tables, index))
         elif any(isinstance(ref[5], tuple) for ref in base.references.get(index, ())):
             if len(base.references[index]) != 1:
                 raise ValueError('Ambiguous switch dispatch instruction')

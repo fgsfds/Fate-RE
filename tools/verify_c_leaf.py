@@ -139,7 +139,7 @@ DATA_OFFSETS.update({
 })
 
 # Absolute CODE pointers are object-relative, unlike loaded relative-call targets.
-CODE_OFFSETS = {'comhandler_': 0x3215b, '_format_digits': 0x57491, '_integer_digits': 0x52cbf,
+CODE_OFFSETS = {'comhandler_': 0x3215b,
                 '_x87_state_slots': 0x57a4e, '_x87_previous_top': 0x57a50,
                 '_x87_top_bits': 0x57a52,
                 '_x87_tag_clear': 0x57a9e}
@@ -1349,8 +1349,8 @@ LEAVES.update({
     'strupr_': (0x884fc, 31),
     'strncpy_': (0x8889a, 37),
     'strncmp_': (0x888bf, 41),
-    'format_integer_': (0x8caff, 27),
-    'ltoa_': (0x8832e, 27),
+    'ltoa_': (0x8caff, 27),
+    'itoa_': (0x8832e, 27),
     '__CommonInit_': (0x8ca74, 11),
     'float_support_missing_': (0x8ca7f, 18),
     'stream_format_putc_': (0x8876b, 17),
@@ -1362,8 +1362,8 @@ LEAVES.update({
     'parse_format_specifier_': (0x88e3c, 307),
     'format_engine_': (0x88bbb, 641),
     'convert_format_value_': (0x89154, 1097),
-    'format_unsigned_': (0x8cab6, 73),
-    'ultoa_': (0x882e4, 74),
+    'ultoa_': (0x8cab6, 73),
+    'utoa_': (0x882e4, 74),
     'stricmp_': (0x88395, 57),
     'memmove_': (0x88349, 76),
     'memset_': (0x86950, 24),
@@ -1440,7 +1440,7 @@ LEAVES.update({
     'restore_cursor_if_enabled_': (0x9562e, 15),
     'find_legacy_palette_index_': (0x96eef, 37),
     'write_palette_entry_': (0x96dd7, 213),
-    'build_delimiter_map_': (0x8c658, 62),
+    '__setbits_': (0x8c658, 62),
     'strstr_': (0x8851b, 194),
     'strtok_': (0x885dd, 149),
     'strchr_': (0x93ef8, 26),
@@ -1921,8 +1921,8 @@ DATA_OFFSETS.update({
     '_cursor_restore_enabled': 0x16c74,
     '_legacy_rgb_palette': 0x17390,
     '_ega_component_bits': 0x1738c,
-    '_bit_masks': 0x2024,
-    '_token_resume': 0x14250,
+    '__Bits': 0x2024,
+    '_nexttok': 0x14250,
     '_pending_console_char': 0x1448c,
     '_dos_major_version': 0x144a3,
     '_dos_errno_values': 0x16a9c,
@@ -2614,16 +2614,15 @@ FUNCTION_ADDRESSES.update({
     'report_audio_config_error_': 0x26a03,
     'toupper_': 0x62dce,
     'parse_format_flags_': 0x6396f,
-    'format_unsigned_': 0x674b6,
-    'ultoa_': 0x62ce4,
-    'ltoa_': 0x62d2e,
+    'ultoa_': 0x674b6,
+    'utoa_': 0x62ce4,
+    'itoa_': 0x62d2e,
     'format_engine_': 0x635bb,
     'parse_format_specifier_': 0x6383c,
     'convert_format_value_': 0x63b54,
     'call_float_formatter_': 0x63b4d,
     'uppercase_output_': 0x63f9d,
-    'format_integer_': 0x674ff,
-    'format_signed_integer_': 0x674ff,
+    'ltoa_': 0x674ff,
     'format_padded_hex_': 0x63a11,
     'format_fixed_point_': 0x63a72,
     'bounded_far_strlen_': 0x639ca,
@@ -2664,7 +2663,7 @@ FUNCTION_ADDRESSES.update({
     'read_descriptor_raw_': 0x649a9,
     'read_console_character_': 0x6aea1,
     'flush_matching_streams_': 0x62e88,
-    'build_delimiter_map_': 0x67058,
+    '__setbits_': 0x67058,
     'copy_dta_to_caller_': 0x675ae,
     'copy_caller_to_dta_': 0x675d1,
     'dos_search_status_': 0x6e78e,
@@ -3343,6 +3342,16 @@ def _engine_returns(name, code, publics, externals, flat_groups, fixups):
     return check(code, publics, parsed_record_digest(externals, flat_groups, fixups), layout)
 
 
+# In each small-model module _Alphabet is local to the same CODE segment.
+# Pin the complete OMF, including LPUBDEF, LEXTDEF and both native FIXUPP
+# records. A global address for that name would conflate the two modules.
+RADIX_ALPHABET = b'0123456789abcdefghijklmnopqrstuvwxyz\0'
+RADIX_OBJECTS = {
+    'utoa_': '828ee5111375d0821277cbb2967d9107efd34c2de38c302334ebf372fe807d80',
+    'ultoa_': 'ec1d45c08a66e192e7071e46d11b45746e431b6a2028731faf33d645b6a409c4',
+}
+
+
 def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                       absolute_code=None, code_bindings=None):
     """Return unchanged (code, all_absolute_bindings), plus optional CODE metadata.
@@ -3442,7 +3451,15 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                           values, functions, code_bindings, *LEAF_SWITCH_PREFIXES[public_name])
     whole_dgroup = (public_name in WHOLE_DGROUP_PUBLICS and expected_digest is not None
                     and public_name in LEAF_CONTEXT_RECORD_SHA256 and not flat_groups
-                    and publics == ((seg, 0, public_name),) and len(code) == len(segments[seg]['data']))
+                    and publics == ((seg, 0, public_name), *WHOLE_DGROUP_PUBLICS[public_name])
+                    and len(code) == len(segments[seg]['data']))
+    local_alphabet = public_name in RADIX_OBJECTS
+    if local_alphabet:
+        from omf_identity import content_digest
+        if (content_digest(blob) != RADIX_OBJECTS[public_name] or address is None
+                or start != len(RADIX_ALPHABET) or segments[seg]['data'][:start] != RADIX_ALPHABET):
+            raise ValueError('Invalid radix conversion object or missing CODE address')
+        absolute_code = dict(absolute_code or {}, _Alphabet=address - start - 0x10000)
     context_fixups = LEAF_CONTEXT_FIXUPS.get(public_name)
     if context_fixups is not None:
         observed = [f for f in fixups if f.segment == seg and start <= f.offset < end]
@@ -3569,7 +3586,8 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                             and (whole_dgroup or (data_name == name and offset >= len(opcode)
                                  and code[offset-len(opcode):offset] == opcode)))
         flat_frame = fix.frame[0] == 1 and fix.frame[1] in flat_groups
-        if not (flat_frame or small_model_call or small_model_data):
+        local_code = local_alphabet and is_code_pointer and name == '_Alphabet'
+        if not (flat_frame or small_model_call or small_model_data or local_code):
             raise ValueError('Unsupported leaf frame')
         if is_code_pointer and name in values:
             raise ValueError(f'Ambiguous absolute DATA/CODE symbol: {name}')
@@ -21762,15 +21780,26 @@ LEAF_CODE_SLICES['move_text_rows_frame_page_'] = ('move_text_rows_frame_', 0x42,
 FUNCTION_ADDRESSES['expand_dgroup_'] = 0x65535
 FUNCTION_ADDRESSES['request_more_heap_'] = 0x656f0
 LEAVES['near_allocate_'] = (0x8686d, 227)
-# The three runtime objects use target-framed near calls and DATA in
-# DGROUP. Verify whole CODE and ordered FIXUPP, including external names.
-WHOLE_DGROUP_PUBLICS = frozenset(('near_allocate_', 'free_'))
+# These runtime objects use target-framed near calls and DATA in DGROUP.
+# Require whole CODE, the complete public layout and ordered FIXUPP names.
+WHOLE_DGROUP_PUBLICS = {
+    'near_allocate_': (), 'free_': (), 'strtok_': (),
+    '__setbits_': ((3, 0, '__Bits'),),
+}
 LEAF_CONTEXT_SHA256['near_allocate_'] = '59021df45a39d61bf83b6c3f95b15b684211b7b6eba09678421c439c5bc18ff8'
 LEAF_CONTEXT_RECORD_SHA256['near_allocate_'] = 'e108d8cffecc57e2a71365f161eb2be2c51890616b05a47c509215d657eb4c3a'
 LEAF_CONTEXT_SHA256['free_'] = 'f872cf9e9cc4681fe34a5b1ea5bced4a588cdb14bf3e3fedcaa35349f2d240f0'
 LEAF_CONTEXT_RECORD_SHA256['free_'] = 'f93af38f0320a303749eedd4ccc1b05173783931070a8dc1bfc9e17d023d0c0a'
 LEAF_CONTEXT_SHA256['memset_'] = '1375112f4506731219a65b00cc60b6528052ad6340b85c536d1bc4e55fb6f707'
 LEAF_CONTEXT_RECORD_SHA256['memset_'] = '2718ce9d05a2b89b9360268a30b1337f68f8c5fc6dbbe4982aec6d14005e1226'
+
+# Near search, tokenizer and delimiter table.
+LEAF_CONTEXT_SHA256['strstr_'] = '171be38107a07f478f46485f7b5d88044ead4db1ef28a95470bef8d3c5200f35'
+LEAF_CONTEXT_RECORD_SHA256['strstr_'] = 'd2388097d5c4c45ad16bdc36ac42722cf6f596e4f7ed1ef035782d90667c3f2f'
+LEAF_CONTEXT_SHA256['strtok_'] = '1da2cc9e536d588f187e1a7f1d155380faa27f26d32b8c46df4335798c0e76ae'
+LEAF_CONTEXT_RECORD_SHA256['strtok_'] = '40214746f1424b8ab57c666c28edb1cb6e00b634d588930fdc96aa02e69c3ca2'
+LEAF_CONTEXT_SHA256['__setbits_'] = '3e3bd01b7fe37807b4916af02df35fcc2322d708ecda16a8a80857020380f36d'
+LEAF_CONTEXT_RECORD_SHA256['__setbits_'] = 'a3744eb9e4aaeb38e3e6458ef030a72cad84541f70125b2e3a1a9d75d76b8a06'
 
 # Small-model far copy, including the forward MOVSW/MOVSB intrinsic.
 LEAVES['_fmemmove_'] = (0x886ce, 98)

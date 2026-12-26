@@ -423,7 +423,8 @@ def targeted(args, names):
         import verify_hmi_state
         import verify_menu_records
         import verify_plain_data
-        for verifier in (verify_hmi_state, verify_menu_records, verify_plain_data):
+        import verify_runtime_tables
+        for verifier in (verify_hmi_state, verify_menu_records, verify_plain_data, verify_runtime_tables):
             for name in sorted(set(verifier.UNITS).intersection(names)):
                 assert_fresh(args.build, {name})
                 parts = verifier.verify(name, exe, (args.build / (name + '.obj')).read_bytes())
@@ -434,7 +435,8 @@ def targeted(args, names):
             table = verify_descriptors(exe, (args.build / 'dosdesc.obj').read_bytes())
             data['dosdesc'] = dict(bytes=table['bytes'], spans=[table])
         # These objects also contain the code that consumes the strings.
-        mixed = verify_hmi_state.LOADERS.keys() | verify_menu_records.WITH_CODE.keys()
+        mixed = (verify_hmi_state.LOADERS.keys() | verify_menu_records.WITH_CODE.keys()
+                 | verify_runtime_tables.STRINGS.keys())
         code = set(names) - (data.keys() - mixed)
         rows = verify_objects(args.reference, args.build, code) if code else []
         if 'keyunit' in code:

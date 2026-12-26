@@ -7,7 +7,6 @@ typedef struct {
 } StreamSlot;
 
 typedef struct {
-    unsigned char prefix[6];
     StreamSlot streams[5];
     unsigned char workspace[390];
     unsigned char marker;
@@ -15,7 +14,6 @@ typedef struct {
 #pragma pack(pop)
 
 StreamInitialState runtime_stream_initial_state = {
-    { 0 },
     {
         { { 0 }, 1, 0, { 0 } },
         { { 0 }, 2, 1, { 0 } },

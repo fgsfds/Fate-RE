@@ -17,7 +17,7 @@ from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_LEVEL_SCRIPTS, DATA_OFF
                            AUTOMAP_ALIGNMENT_REUSED_LEAVES,
                            AUTOMAP_SPRITE_MATERIAL_REUSED_LEAVES,
                            AUTOMAP_REUSED_LEAVES,
-                           CODE_OFFSETS, FUNCTION_ADDRESSES,
+                           CODE_OFFSETS, FUNCTION_ADDRESSES, RADIX_ALPHABET,
                            SPRITE_PATH_BOARDS, X87_POP_GROUPS, X87_D9_HANDLERS,
                            X87_REGISTER_GROUPS, X87_EXTENDED_HANDLERS, X87_STATE_HANDLERS,
                            PRESENTATION_PREFIX, PRESENTATION_ARRAY_BYTES, verify_leaf_relocations)
@@ -549,10 +549,10 @@ OBJECT_NAMES['discard_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES['save_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES.update({'restore_level_modifications_': 'levrest', 'save_level_modifications_': 'levsave'})
 
-STRING_FORMAT_HELPERS = ('strncpy_', 'format_integer_', 'strncmp_', 'strcat_prologue_', 'strcat_scan_copy_', 'strcat_copy_pair_', 'strcat_restore_dest_', 'strcat_epilogue_', 'copy_string_pair_')
+STRING_FORMAT_HELPERS = ('strncpy_', 'strncmp_', 'strcat_prologue_', 'strcat_scan_copy_', 'strcat_copy_pair_', 'strcat_restore_dest_', 'strcat_epilogue_', 'copy_string_pair_')
 OBJECT_NAMES.update(dict.fromkeys(STRING_FORMAT_HELPERS, 'strmore'))
 
-FORMATTED_OUTPUT = ('ltoa_', 'vsprintf_', 'vsprintf_putc_', 'stream_format_putc_')
+FORMATTED_OUTPUT = ('vsprintf_', 'vsprintf_putc_', 'stream_format_putc_')
 OBJECT_NAMES.update(dict.fromkeys(FORMATTED_OUTPUT, 'printfmt'))
 OBJECT_NAMES['sprintf_putc_'] = 'printput'
 OBJECT_NAMES['sprintf_'] = 'fmtsp'
@@ -563,8 +563,8 @@ OBJECT_NAMES['convert_format_value_'] = 'fmtconv'
 OBJECT_NAMES['search_and_spawn_'] = 'spsearch'
 OBJECT_NAMES['write_stream_format_'] = 'streamfm'
 OBJECT_NAMES.update(dict.fromkeys(('split_path_', 'path_noop_', 'make_path_'), 'pathutil'))
-OBJECT_NAMES['format_unsigned_'] = 'radix'
-OBJECT_NAMES['ultoa_'] = 'radix'
+OBJECT_NAMES.update(dict.fromkeys(('utoa_', 'itoa_'), 'rtitoa'))
+OBJECT_NAMES.update(dict.fromkeys(('ultoa_', 'ltoa_'), 'rtltoa'))
 ASCII_CASE_COMPARISONS = ('stricmp_', 'strnicmp_')
 OBJECT_NAMES.update(dict.fromkeys(ASCII_CASE_COMPARISONS, 'rtstric'))
 OBJECT_NAMES['memmove_'] = 'rtmemmv'
@@ -733,7 +733,7 @@ FLOAT_INTEGER_CONVERSIONS = (
 )
 OBJECT_NAMES.update(dict.fromkeys(FLOAT_INTEGER_CONVERSIONS, 'fltint'))
 OBJECT_NAMES.update({'set_dos_errno_': 'doserrno', 'restore_cursor_if_enabled_': 'restcur',
-                     'find_legacy_palette_index_': 'oldpal', 'build_delimiter_map_': 'delimmap',
+                     'find_legacy_palette_index_': 'oldpal', '__setbits_': 'delimmap',
                      'strtok_': 'rttok', 'strchr_': 'rtstrchr', 'strstr_': 'strfind',
                      'set_text_video_mode_': 'txtvmode', 'detect_mono_adapter_': 'monodet'})
 PLANAR_DRAWING = (
@@ -3844,7 +3844,7 @@ GROUPS = {
     'crtparse': (233, ('parse_command_line_',)),
     'restcur': (15, ('restore_cursor_if_enabled_',)),
     'oldpal': (37, ('find_legacy_palette_index_',)),
-    'delimmap': (62, ('build_delimiter_map_',)),
+    'delimmap': (62, ('__setbits_',)),
     'strfind': (194, ('strstr_',)),
     'rttok': (149, ('strtok_',)),
     'rtstrchr': (26, ('strchr_',)),
@@ -3880,7 +3880,7 @@ GROUPS = {
     'fpudsv': (140, ('fsub_m64real_', 'fsubr_m64real_', 'fdiv_m64real_', 'fdivr_m64real_')),
     'rtthunk': (32, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
-    'printfmt': (84, FORMATTED_OUTPUT),
+    'printfmt': (57, FORMATTED_OUTPUT),
     'fltfback': (29, FLOAT_FALLBACK),
     'printput': (19, ('sprintf_putc_',)),
     'fmtsp': (48, ('sprintf_',)),
@@ -3891,7 +3891,8 @@ GROUPS = {
     'spsearch': (305, ('search_and_spawn_',)),
     'streamfm': (133, ('write_stream_format_',)),
     'pathutil': (341, ('split_path_', 'path_noop_', 'make_path_')),
-    'radix': (147, ('format_unsigned_', 'ultoa_')),
+    'rtitoa': (138, ('utoa_', 'itoa_')),
+    'rtltoa': (137, ('ultoa_', 'ltoa_')),
     'rtstric': (144, ASCII_CASE_COMPARISONS),
     'rtmemmv': (76, ('memmove_',)),
     'rtmemst': (24, ('memset_',)),
@@ -3916,7 +3917,7 @@ GROUPS = {
     'fpu': (39, CONFIGURE_FPU),
     'heaprnd': (122, HEAP_REQUEST_ROUTINES),
     'rtshell': (38, ('select_shell_switch_',)),
-    'strmore': (183, STRING_FORMAT_HELPERS),
+    'strmore': (156, STRING_FORMAT_HELPERS),
     'serstop': (123, ('shutdown_serial_network_',)),
     'joinnet': (236, ('send_network_join_request_',)),
     'ipxsock': (214, ('set_network_socket_',)),
@@ -4211,6 +4212,10 @@ def verify_compiler_groups(exe, directory, names=None):
         # can place the same functions apart, with other routines between them.
         layout = []
         offset = PRESENTATION_PREFIX if name == 'presgrp' else 0
+        if name in ('rtitoa', 'rtltoa'):
+            offset = len(RADIX_ALPHABET)
+            if LEAVES[symbols[1]][0] != sum(LEAVES[symbols[0]]):
+                raise ValueError(f'{name} must stay contiguous')
         if name == 'vidcfg':
             layout.append(('_video_mode_default', 0))
             offset = 8
@@ -4241,6 +4246,10 @@ def verify_compiler_groups(exe, directory, names=None):
         if name == 'keyunit':
             from verify_key_bindings import sections
             sections((directory/'keyunit.obj').read_bytes(), layout=layout)
+            continue
+        if name in ('rttok', 'delimmap'):
+            from verify_runtime_tables import sections
+            sections(name, (directory / (name + '.obj')).read_bytes(), layout=layout)
             continue
         if name in ('hmindet', 'hmiimage'):
             from verify_hmi_state import sections
@@ -5100,7 +5109,7 @@ OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', '
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
-    ('strncpy_', 0), ('format_integer_', 37), ('strncmp_', 64), ('strcat_', 105), ('copy_string_pair_', 152))
+    ('strncpy_', 0), ('strncmp_', 37), ('strcat_', 78), ('copy_string_pair_', 125))
 
 # The scan estimate uses two slices of one compiler public.
 from heap_field_placements import ORIGINAL_SIZES as HEAP_FIELD_ORIGINAL_SIZES
@@ -5889,35 +5898,12 @@ if __name__ == '__main__':
             object_code_offset=0, raw_offset=hex(raw), loaded_address=hex(address),
             bytes=size, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
 
-    # Watcom places these read-only radix alphabets in a separate CODE segment.
-    digit_blob = read_blob('digittab.obj')
-    digit_segments, digit_publics = read_object(digit_blob)
-    if digit_publics != [(5, 0, '_format_digits'), (5, 37, '_integer_digits')]:
-        raise ValueError('Radix table public layout differs')
-    digit_segment = digit_segments[5]
-    if (digit_segment['cls'].upper() != 'CODE' or len(digit_segment['data']) != 74
-            or any(item and item['data'] for i, item in enumerate(digit_segments) if i != 5)):
-        raise ValueError('Radix tables have unexpected segments')
-    from omf_fixups import read_fixups
-    if read_fixups(digit_blob):
-        raise ValueError('Radix tables contain unexpected fixups')
-    for label, start, address in (('format_digits', 0, 0x67491), ('integer_digits', 37, 0x62cbf)):
-        table = bytes(digit_segment['data'][start:start+37])
-        raw = address + 0x25600
-        if table != b'0123456789abcdefghijklmnopqrstuvwxyz\0' or table != exe[raw:raw+37]:
-            raise ValueError('Radix table differs: '+label)
-        verify_leaf_relocations(table, {}, pointers, address)
-        sites = set(range(raw, raw+37))
-        if covered & sites:
-            raise ValueError('Overlapping radix table')
-        covered.update(sites)
-        non_routine.append(dict(kind='compiler-generated radix table', object='digittab.obj',
-            object_sha256=hashlib.sha256(digit_blob).hexdigest(), object_code_segment=5,
-            object_code_offset=start, raw_offset=hex(raw), loaded_address=hex(address),
-            bytes=37, sha256=hashlib.sha256(table).hexdigest(), le_pointers=0))
-
     # These initializers precede the first function in each CODE segment.
     for filename, public, raw_base, arrays in (
+            ('rtitoa.obj', 'utoa_', LEAVES['utoa_'][0] - len(RADIX_ALPHABET),
+             (('radix', len(RADIX_ALPHABET)),)),
+            ('rtltoa.obj', 'ultoa_', LEAVES['ultoa_'][0] - len(RADIX_ALPHABET),
+             (('radix', len(RADIX_ALPHABET)),)),
             ('vidcfg.obj', VIDEO_SETTINGS[0], LEAVES[VIDEO_SETTINGS[0]][0] - 8,
              (('video mode default', 8),)),
             ('encspawn.obj', 'encounter_spawn_context_', 0x1de8e + 0x25600,
@@ -5936,6 +5922,8 @@ if __name__ == '__main__':
             raw = raw_base + start
             address = raw - 0x25600
             table = bytes(segments[1]['data'][start:start + length])
+            if label == 'radix' and table != RADIX_ALPHABET:
+                raise ValueError('Radix alphabet differs in ' + filename)
             if table != exe[raw:raw+length] or covered.intersection(range(raw, raw+length)):
                 raise ValueError('Overlapping or changed compiler initializer ' + label)
             verify_leaf_relocations(table, {}, pointers, address)

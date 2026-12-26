@@ -25,5 +25,15 @@
   "source_sha256": "f6e775674503b91c82571cb0993137da7114ccfb52699952f67ce6d0013cabec",
   "ordinary_object_sha256": "5e7a4496de5e2d6ad38e4f2ef4c8f58280954e5c0618e534246b0b73b5c1dd07",
   "marker_object_sha256": "2d20c050febd178132be8e9aa2de2273832682ec7327e1d59b4c349c25a96c9b",
-  "method": "Watcom 10.5 ordinary and pragma-marked objects, 254-byte exact placed comparison"
+  "method": "Watcom 10.5 ordinary and pragma-marked objects, 254-byte exact placed comparison",
+  "shared_mode_map": {
+    "before_source_sha256": "f6e775674503b91c82571cb0993137da7114ccfb52699952f67ce6d0013cabec",
+    "source_sha256": "3d929f87e2712c3816f658ef5ee5f67139b0bf8c5c6f7e5daf220de77d562375",
+    "header_sha256": "b0e22b5f73bf369b1336c83ab6ba5e33e90ca518f76e1cf92531ad00ee80c737",
+    "before_ordinary_object_sha256": "061186a749a6556d73242809056e0ac46b8c45c65dd52b5a2b6360756bf5f75f",
+    "ordinary_object_sha256": "c44f4a71d0c66dd3638189ead5dbf424a4e0aadc241e4d9df31db24895abd7e3",
+    "before_marker_object_sha256": "1f1bb8266f6b013df454b29e26f7e26ae0d92b78353e672b96c902c770247107",
+    "marker_object_sha256": "22996ad12299e65ab62e2d4c2b81f96e34c22beda74c5feab8bac3b45eff5c08",
+    "verification": "The only new normalized OMF record in each build is the gfxmode.h dependency. All segments, publics, externals, groups, fixups and measured inline ranges agree."
+  }
 }

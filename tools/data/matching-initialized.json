@@ -513,6 +513,42 @@
       "object_content_sha256": "47d7ebced285fac10db2d2be923ffb71c140d1ad64a909d40dbf8af177161639"
     },
     {
+      "kind": "token continuation pointer",
+      "object": "rttok.obj",
+      "bytes": 4,
+      "object_sha256": "704d0a679fba7f3ed3e0c8b38cfafd93ce2023915b702977e87012a68c654ade",
+      "payload_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "raw_offset": "0xaf850",
+      "ds_offset": "0x14250",
+      "le_targets": 0,
+      "object_segment": "_DATA",
+      "object_content_sha256": "704d0a679fba7f3ed3e0c8b38cfafd93ce2023915b702977e87012a68c654ade"
+    },
+    {
+      "kind": "delimiter bit masks",
+      "object": "delimmap.obj",
+      "bytes": 8,
+      "object_sha256": "3fad691169ae50a49e7150bec96cd161be3dd47f939aa78b6b3b2587745c125d",
+      "payload_sha256": "5ac9831b2e30eb285ef34f8501620f878432d5c04331ad1ae47f977a83ba41a5",
+      "raw_offset": "0x9d624",
+      "ds_offset": "0x2024",
+      "le_targets": 0,
+      "object_segment": "CONST2",
+      "object_content_sha256": "3fad691169ae50a49e7150bec96cd161be3dd47f939aa78b6b3b2587745c125d"
+    },
+    {
+      "kind": "graphics mode device map",
+      "object": "gfxmode.obj",
+      "bytes": 140,
+      "object_sha256": "2d68ef11b691807271c6adbbaaa7c962d3d31827bbca349cd79ff0bdc2396593",
+      "payload_sha256": "d4d672f86983b9fdc1098e7db7903afa6ec9bf71bf25860b26756f745aa818ce",
+      "raw_offset": "0xaf7c4",
+      "ds_offset": "0x141c4",
+      "le_targets": 22,
+      "object_segment": "_DATA",
+      "object_content_sha256": "f789c95a9909bb67a566d8b2d03feb52bf01a3942a1d9406fcc6a9955824c07b"
+    },
+    {
       "kind": "Build video strings and renderer diagnostics",
       "object": "vidmsgs.obj",
       "object_sha256": "81fec0f978c21f7a929e51a3091ea1d0987834734709ff37700be5b8d0b41036",
@@ -569,20 +605,11 @@
     {
       "kind": "runtime static stream defaults",
       "object": "strmdefs.obj",
-      "object_sha256": "4c522741a06ba936814e143072ac66ca00d6b66aa6fd06004ca18daaad2e7bf5",
-      "bytes": 527,
-      "raw_offset": "0xaf84e",
-      "ds_offset": "0x1424e",
-      "object_content_sha256": "f96f086d1c4526d85280ca9f807050ea1cd0c4aa3f99a6b0b4c8c3ae93d5a87f"
-    },
-    {
-      "kind": "delimiter bit masks",
-      "object": "delmask.obj",
-      "object_sha256": "c6646037b835d12436b4dffdbd418745ae6cc2771d8beb9f67ce19e58c6d7428",
-      "bytes": 8,
-      "raw_offset": "0x9d624",
-      "ds_offset": "0x2024",
-      "object_content_sha256": "67aebc78199ba5228b5a1a935790634eb60fba7610b72b3926b68df49e189597"
+      "object_sha256": "e5c5acc920ff884c37cb1e806145fa125035211dad49884c1526c4af7042ce6a",
+      "bytes": 521,
+      "raw_offset": "0xaf854",
+      "ds_offset": "0x14254",
+      "object_content_sha256": "03932bc0b1c5a2b44c9843b3f227d2775d080105ac7ac0ce4f4070abcf737581"
     },
     {
       "kind": "runtime near-heap defaults",
@@ -960,15 +987,6 @@
       "raw_offset": "0xafa61",
       "ds_offset": "0x14461",
       "le_targets": 2
-    },
-    {
-      "kind": "graphics mode device map",
-      "binary": "graphics_mode_device_map.bin",
-      "bytes": 138,
-      "payload_sha256": "de4f4dbcfad1a70bbfc4da86dfce3c4cbeeff6695a736ed28e771434f454de1a",
-      "raw_offset": "0xaf7c4",
-      "ds_offset": "0x141c4",
-      "le_targets": 22
     },
     {
       "kind": "runtime DOS descriptor defaults",

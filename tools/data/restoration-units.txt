@@ -106,7 +106,7 @@ runtime/recycle_stream rtrecycl
 runtime/allocate_stream alstream
 runtime/atoi rtatoi /4r /s /os /bt=dos
 runtime/string_length rtstrlen /4r /s /or /os /ms /r /bt=dos
-runtime/strstr strfind /3r /s /bt=dos
+runtime/strstr strfind /4r /ms /r /s /or /fpc /zl /zld /nm=strstr /bt=dos
 runtime/memory_copy rtmemcpy /4r /s /or /ot /ms /r /bt=dos
 runtime/far_memory_copy rtfmemcp /4r /s /or /ot /ms /r /bt=dos
 runtime/far_move rtfmove /4r /s /or /ol /ms /r /fpc /zl /zld /nm=fmemmove /bt=dos
@@ -123,8 +123,8 @@ runtime/float_integer_conversions fltint /4r /s /bt=dos
 runtime/parse_command_line crtparse /3r /s /bt=dos
 runtime/restore_graphics_cursor restcur
 runtime/find_legacy_palette_index oldpal
-runtime/delimiter_map delimmap
-runtime/tokenize rttok
+runtime/delimiter_map delimmap /4r /ms /r /s /or /fpc /zl /zld /nm=bits /bt=dos
+runtime/tokenize rttok /4r /ms /r /s /or /ol /fpc /zl /zld /nm=strtok /bt=dos
 runtime/find_character rtstrchr
 runtime/fatal_error rootfatl
 runtime/notify_debugger rtdbg /4r /s /or /os /bt=dos
@@ -154,7 +154,8 @@ runtime/c_runtime_main rtcmain
 runtime/format_sprintf fmtsp
 runtime/parse_format_flags fmtflags /4r /s /or /os /bt=dos
 runtime/parse_format_specifier fmtspc /3r /s /bt=dos
-runtime/format_radix radix /3r /s /bt=dos
+runtime/itoa rtitoa /4r /ms /r /s /or /fpc /zl /zld /nm=itoa /bt=dos
+runtime/ltoa rtltoa /4r /ms /r /s /or /fpc /zl /zld /nm=ltoa /bt=dos
 runtime/format_stream streamfm /3r /s /bt=dos
 runtime/format_engine prtf /3r /s /bt=dos
 runtime/format_value fmtconv /3r /s /bt=dos
@@ -1011,6 +1012,7 @@ runtime/graphics_planar_device_tables gfxplnr
 runtime/graphics_banked_device_tables gfxbank
 runtime/graphics_io_ports gfxports
 runtime/graphics_hercules_device_table gfxherc
+runtime/graphics_mode_device_map gfxmode
 
 runtime/system_shell_strings shlstr
 runtime/graphics_bitand_loop bitand /4r /s /or /bt=dos
@@ -1049,14 +1051,12 @@ runtime/resize_limit_publication reslimit
 runtime/resize_failure resfail
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
-runtime/digit_tables digittab
 runtime/fpu_constant_tables fpuctbl
 runtime/fpu_fraction_masks fpufrac
 runtime/fpu_extended_constants fpuconst
 runtime/fpu_polynomial_constants fpupoly
 runtime/fpu_dispatch_tables fpudisp
 runtime/double_to_float dblflt
-runtime/delimiter_masks delmask
 runtime/dos_errno_values errvals
 runtime/x87_initial_state x87state
 runtime/crt_init_records crtinitr

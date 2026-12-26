@@ -9,11 +9,19 @@ from unicorn.x86_const import (
     UC_X86_REG_ES, UC_X86_REG_SS, UC_X86_REG_GDTR,
 )
 from check_start_hook import image
-from verify_c_leaf import CODE_OFFSETS, FUNCTION_ADDRESSES
+from verify_c_leaf import FUNCTION_ADDRESSES, RADIX_ALPHABET
 
 PATTERN, PAYLOAD, CURSOR, ARGS, COUNT = 0x390000,0x390100,0x390200,0x390300,0x390400
 STACK, STOP, CALLBACK = 0x3ff000,0x3fff00,0x3fff10
 CONVERT = FUNCTION_ADDRESSES['convert_format_value_']
+
+def mirror_alphabets(cpu, memory):
+    # CS starts at 0x10000 in DOS. Mirror both local CODE tables for flat CS.
+    for symbol in ('utoa_', 'ultoa_'):
+        end = FUNCTION_ADDRESSES[symbol]
+        start = end - len(RADIX_ALPHABET)
+        cpu.mem_write(start - 0x10000, memory[start:end])
+
 
 def check(memory, pattern, expected, *, converted=None, args=b'', stores=(), payload=b''):
     cpu = Uc(UC_ARCH_X86,UC_MODE_32)
@@ -31,12 +39,7 @@ def check(memory, pattern, expected, *, converted=None, args=b'', stores=(), pay
     if converted is not None:
         cpu.mem_write(CONVERT, b'\xc3')
     else:
-        # The DOS code segment starts at 0x10000. Mirror its radix tables
-        # at the CS-relative offsets used by this flat emulator fixture.
-        for symbol in ('_format_digits', '_integer_digits'):
-            offset = CODE_OFFSETS[symbol]
-            start = offset + 0x10000
-            cpu.mem_write(offset, memory[start:start + 37])
+        mirror_alphabets(cpu, memory)
     conversions = iter(converted or ())
 
     def dword(address):

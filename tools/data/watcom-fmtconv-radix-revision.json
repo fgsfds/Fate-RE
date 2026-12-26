@@ -1,0 +1,30 @@
+{
+  "kind": "source_revision",
+  "method": "Compare full ordinary and marker OMF records after renaming the listed EXTDEF symbols on the baseline and normalizing Watcom timestamps. All segment bytes, publics, FIXUPP records and measured routine rows are identical.",
+  "unit": "fmtconv.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "before_source_sha256": "900f4348ce9db8020e70ed1dff78ccd548b066ffb7567e723dd01d66bfb224c8",
+  "source_sha256": "2abffb7c3ca17051ff4936179dcecd22375327f4b8beabd7dff118ea1aa8072a",
+  "baseline_inventory_sha256": "0d04bc2fa334bdf2766c818a9769e8b2aedec91a8be31e42276fbcd594723462",
+  "inventory_sha256": "fae39fc1b372c80a1b2424c113088d6cdc44a3cc0034b2c2440a2182d0e9215d",
+  "baseline_report_sha256": "2f15bc346f85fbfad88e692f2a80a3b1a05381f17fa25b7679adef126f99db6a",
+  "updated_report_sha256": "0a7d27af3e5d57db6510cdc296a07aaf39b4ac111996f3011fa67958b416ef07",
+  "measured_publics": 1,
+  "measured_bytes": 1097,
+  "renamed_externals": {
+    "ltoa_": "itoa_",
+    "format_integer_": "ltoa_",
+    "format_signed_integer_": "ltoa_",
+    "format_unsigned_": "ultoa_"
+  },
+  "prior_ordinary_sha256": "6b3b26ab70a4c5b894a92e284d7a9c9217a87d6240d0f397d1545a15e07da60f",
+  "baseline_ordinary_sha256": "f44ead98254b10aab5b8f3fd80b19d8c86a580925e52af3c2fbb9f7c2f354746",
+  "ordinary_object_sha256": "491cc176551fe781256abfb7ad51171bfb29e9a854e3ec9b28537e5747e405e2",
+  "baseline_ordinary_content_sha256": "3c7ad6a1c5d7dca22d8d5a8b53293a7349b07f8b063041e826df2c8c7fbd0443",
+  "ordinary_content_sha256": "3c7ad6a1c5d7dca22d8d5a8b53293a7349b07f8b063041e826df2c8c7fbd0443",
+  "prior_marker_sha256": "4fe8354572df386e3267ade281871761d6a6810d019f173f2937171a7752cc9b",
+  "baseline_marker_sha256": "fbaecf12ed9df7e4ba838be619bda1690ccb596a99308b71ab463e92bf8b1ab1",
+  "marker_object_sha256": "9c186cc04de40dbabc218bb9c2c56a56ddc1fc0930ed74af0c694c10463eeb5e",
+  "baseline_marker_content_sha256": "fdb5bf692608443feb307e52f9b4f9cc5d67c1a01e8c39a88e2b236b88544dbe",
+  "marker_content_sha256": "fdb5bf692608443feb307e52f9b4f9cc5d67c1a01e8c39a88e2b236b88544dbe"
+}

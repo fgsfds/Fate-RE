@@ -13,8 +13,9 @@ def section_verifiers():
     """Use the same module owners for verification and exact image construction."""
     import verify_menu_records
     import verify_hmi_state
+    import verify_runtime_tables
     owners = {}
-    for verifier in (verify_menu_records, verify_hmi_state):
+    for verifier in (verify_menu_records, verify_hmi_state, verify_runtime_tables):
         for name in verifier.UNITS:
             if name in owners:
                 raise ValueError(f'Duplicate initialized data owner for {name}')
@@ -183,7 +184,6 @@ def verify(exe, directory, binaries):
     # Verify repeated pointer fields and retain the surrounding scalar fields.
     for binary, ds, size, offsets, target_base in (
         ('crt_startup_defaults.bin', 0x14461, 151, (0, 68), (0x80000, 0x10000)),
-        ('graphics_mode_device_map.bin', 0x141c4, 138, range(2, 134, 6), 0x80000),
     ):
         payload = (binaries/binary).read_bytes()
         address = 0x80000 + ds
@@ -192,8 +192,7 @@ def verify(exe, directory, binaries):
             raise ValueError(f'{binary} DATA differs')
         expected = {}
         relocated = bytearray(payload)
-        bases = (target_base,) * len(offsets) if isinstance(target_base, int) else target_base
-        for offset, base in zip(offsets, bases, strict=True):
+        for offset, base in zip(offsets, target_base, strict=True):
             target = struct.unpack_from('<I', payload, offset)[0] + base
             expected[address + offset] = target
             struct.pack_into('<I', relocated, offset, target)

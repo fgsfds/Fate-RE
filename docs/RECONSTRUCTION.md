@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- **Restored C** accounts for 374,323 instruction bytes (90.277% of CODE).
+- **Restored C** accounts for 374,464 instruction bytes (90.311% of CODE).
   It excludes precompiled libraries, assembly, tables and alignment.
 - The [Watcom object inventory](../tools/data/matching-routines.json) covers 8,177 routines
   and tables totaling 394,723 bytes (95.20% of CODE).
-  These mixed C/inline-assembly objects include 15,069 inline bytes
+  These mixed C/inline-assembly objects include 14,928 inline bytes
   and 5,331 bytes of compiler tables and alignment.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) lists the assembled source.
   The default build uses 19,916 bytes (4.803% of CODE)
@@ -52,8 +52,8 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   0 bytes (0.000% of CODE) in the default build.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 91,006 bytes
-  and assembled blocks supply 4,519 bytes.
+  95,525 stored bytes. C objects supply 91,144 bytes
+  and assembled blocks supply 4,381 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->

@@ -47,6 +47,8 @@ fate/terminal.h
 fate/vesa.h
 fate/vgapal.h
 fate/viddefs.h
+runtime/gfxmode.h
+runtime/rtdigits.h
 runtime/emuframe.h
 runtime/emupush.h
 runtime/emupop.h

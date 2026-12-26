@@ -19,19 +19,6 @@ check_count:
     return result;
 }
 
-extern void format_unsigned(unsigned long, char *, unsigned);
-#pragma aux format_unsigned modify exact [eax edx ebx];
-char *format_integer(long number, char *dst, unsigned radix)
-{
-    char *result = dst;
-    if (radix == 10 && number < 0) {
-        number = (long)(-(unsigned long)number);
-        *dst++ = '-';
-    }
-    format_unsigned(number, dst, radix);
-    return result;
-}
-
 /* Match the original low/high register bytes and zero-extended subtraction. */
 extern unsigned char load_left_byte(unsigned char);
 #pragma aux load_left_byte = parm [cl] value [cl] modify exact [];

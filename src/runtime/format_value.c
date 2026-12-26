@@ -8,18 +8,19 @@ typedef struct {
     char prefix[5];
 } FormatState;
 
-extern char *ltoa(long, char *, unsigned);
+extern char *itoa(int, char *, int);
+#pragma aux itoa modify exact [eax ebx edx];
+extern char *ltoa(long, char *, int);
 #pragma aux ltoa modify exact [eax ebx edx];
-extern void format_signed_integer(long, char *, unsigned);
-#pragma aux format_signed_integer modify exact [eax ebx edx];
+/* Keep this call distinct so Watcom does not merge the two output paths. */
+extern char *format_signed_integer(long, char *, int);
+#pragma aux format_signed_integer "ltoa_" modify exact [eax ebx edx];
 extern void fixed_result_segments(void);
 #pragma aux fixed_result_segments = 0x8c 0xd8 0x8c 0xda 0x8e 0xc0 modify exact [eax edx];
 extern void load_pointer_offset(void);
 #pragma aux load_pointer_offset = "mov ebp,[eax-4]" modify exact [];
-extern void format_integer(long, char *, unsigned);
-#pragma aux format_integer modify exact [eax ebx edx];
-extern void format_unsigned(unsigned long, char *, unsigned);
-#pragma aux format_unsigned modify exact [eax ebx edx];
+extern char *ultoa(unsigned long, char *, int);
+#pragma aux ultoa modify exact [eax ebx edx];
 extern void format_padded_hex(unsigned long, char *, int);
 #pragma aux format_padded_hex modify exact [eax ebx edx];
 extern void format_fixed_point(char *, long, FormatState *);
@@ -367,7 +368,7 @@ octal:
     }
     number = in_eax(argument_value());
     target = (char *)in_edx((long)output());
-    format_integer(number, target, current_base());
+    ltoa(number, target, current_base());
 
 check_zero_precision:
     if (!state()->length && *output() == '0')
@@ -401,7 +402,7 @@ signed_short:
     *(unsigned long *)remaining_arguments() = argument_value();
     in_edx((long)output());
     number = in_eax(*(long *)(argument_value() - 4));
-    ltoa(number, integer_buffer(), current_base());
+    itoa((int)number, integer_buffer(), current_base());
     goto check_zero_precision;
 
 string:
@@ -492,7 +493,7 @@ hexadecimal:
 unsigned_digits:
     number = in_eax(argument_value());
     target = (char *)in_edx((long)output());
-    format_unsigned((unsigned long)number, target, current_base());
+    ultoa((unsigned long)number, target, current_base());
     if (state()->type != 'X')
         goto check_zero_precision;
     uppercase_output((char *)in_eax((long)output()));

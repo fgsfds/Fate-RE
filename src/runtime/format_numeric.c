@@ -1,6 +1,6 @@
 /* Format pointer components and signed 16.16 values for the printf engine. */
-extern char *ltoa(long, char *, int);
-#pragma aux ltoa modify exact [eax edx ebx];
+extern char *itoa(int, char *, int);
+#pragma aux itoa modify exact [eax edx ebx];
 
 /* Bind cursor updates and byte loads to the formatter registers. */
 extern void cursor_to_ebx(char *);
@@ -70,7 +70,7 @@ void format_padded_hex(long number, char *out, int width)
     prepare_hex(out, width);
     radix_in_ebx(16);
     hex_begin_in_edi(hex_frame_base());
-    ltoa(hex_input(), hex_buffer(), hex_radix());
+    itoa(hex_input(), hex_buffer(), hex_radix());
     /* The intrinsic scans the buffer while ES matches DS. */
     begin_hex_scan();
     set_scan_count(strlen(hex_begin()));
@@ -179,7 +179,7 @@ void format_fixed_point(char *out, long number, FormatSpec *spec)
     int_to_eax(0);
     magnitude_to_edx((unsigned long)fixed_output());
     word_in_ax(magnitude.words[1]);
-    ltoa(fixed_integer(), fixed_integer_buffer(), fixed_radix());
+    itoa(fixed_integer(), fixed_integer_buffer(), fixed_radix());
     cursor_to_ebx(fixed_output());
     for (;;) {
         digit = byte_in_ah(*fixed_output());

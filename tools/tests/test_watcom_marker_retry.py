@@ -161,6 +161,22 @@ class MarkerRetryTests(unittest.TestCase):
                 compare(ordinary, object_with_code(bytes([0x75, delta, 0xf1, 0x90, 0xf4])),
                         'test', linked_end=3)
 
+    def test_compiler_memchr_requires_both_entries_and_the_exact_contiguous_scan(self):
+        scan = bytes.fromhex('06 e3 0b 8c da 8e c2 f2 ae 75 03 4f 66 a9 89 cf 07')
+        def pair(code):
+            return (object_with_code(b'\x90' + code + b'\xc3'),
+                    object_with_code(b'\xf1\x90\xf4' + code + b'\xc3'))
+        plain, tagged = pair(scan * 2)
+        self.assertEqual(compare(plain, tagged, 'test')[:3], (36, 1, [(0, 1)]))
+        for pos in (0, 2, 4, 8, 10, 11, 15, 16):
+            changed = bytearray(scan)
+            changed[pos] ^= 1
+            with self.subTest(offset=pos), self.assertRaises((KeyError, ValueError)):
+                compare(*pair(changed), 'test')
+        # This unrelated jump also enters the immediate, outside the scan.
+        with self.assertRaises((KeyError, ValueError)):
+            compare(*pair(b'\xeb\x0e' + scan), 'test')
+
     def test_branch_to_mov_inside_test_immediate(self):
         body = bytes.fromhex('75 02 66 a9 89 cf 07 c3')
         def tagged(code):

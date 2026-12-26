@@ -1,0 +1,27 @@
+{
+  "kind": "source_revision",
+  "method": "Compare full ordinary and marker OMF records after renaming the listed EXTDEF symbols on the baseline and normalizing Watcom timestamps. All segment bytes, publics, FIXUPP records and measured routine rows are identical.",
+  "unit": "numfmt.obj",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "before_source_sha256": "774499ce887c9e611c5c53247a082364fc6c9147ee4eab4979afd54b32d86bed",
+  "source_sha256": "e595f36ba894129d6f31198e470445dfa88af5e864ceb17bff80e634d6929239",
+  "baseline_inventory_sha256": "0d04bc2fa334bdf2766c818a9769e8b2aedec91a8be31e42276fbcd594723462",
+  "inventory_sha256": "fae39fc1b372c80a1b2424c113088d6cdc44a3cc0034b2c2440a2182d0e9215d",
+  "baseline_report_sha256": "2f15bc346f85fbfad88e692f2a80a3b1a05381f17fa25b7679adef126f99db6a",
+  "updated_report_sha256": "0a7d27af3e5d57db6510cdc296a07aaf39b4ac111996f3011fa67958b416ef07",
+  "measured_publics": 2,
+  "measured_bytes": 316,
+  "renamed_externals": {
+    "ltoa_": "itoa_"
+  },
+  "prior_ordinary_sha256": "9bf3cf73a8aee099c732e3bb9224e0d19e9d02df2aa93b1c61836a805718006d",
+  "baseline_ordinary_sha256": "080cac4ba058ecfc8f43c2d8b2c3f17368b0cbd9f5d90f0f8ee64062f4ceedad",
+  "ordinary_object_sha256": "62a5c0f98b4e8040b6aef02f68e8a1e5b6cf9e252e8cb1f88b77e49f6e0f4845",
+  "baseline_ordinary_content_sha256": "d4058b89cae4adc301563966375fc69700fe549d998796669e21f0f584c95652",
+  "ordinary_content_sha256": "d4058b89cae4adc301563966375fc69700fe549d998796669e21f0f584c95652",
+  "prior_marker_sha256": "ab9b3e13e43625588ea98ae8196d3d893215eb78d99a15e5cf99e548f6abae3d",
+  "baseline_marker_sha256": "9a32b9ecb42aebb90716cc06e477448af894aecbbcc33f7395d1eb4d871ea3e1",
+  "marker_object_sha256": "21d90543ce4517bfb7e8897004f1d600987952bb97c01edf3fc4c750af7b5b17",
+  "baseline_marker_content_sha256": "8dd2689a619e3bc098a7f790752815ea1186af40314f56769fcb5d522112883d",
+  "marker_content_sha256": "8dd2689a619e3bc098a7f790752815ea1186af40314f56769fcb5d522112883d"
+}

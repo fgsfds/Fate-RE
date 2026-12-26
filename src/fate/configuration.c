@@ -7,7 +7,7 @@ extern void free(void *);
 extern unsigned strlen(const char *);
 #pragma aux strlen modify exact [eax];
 extern char *configuration_long_to_string(long, char *, int);
-#pragma aux configuration_long_to_string "ltoa_" parm [eax] [edx] [ebx] modify exact [eax edx ebx];
+#pragma aux configuration_long_to_string "itoa_" parm [eax] [edx] [ebx] modify exact [eax edx ebx];
 extern void *configuration_memmove(void *, const void *, unsigned);
 #pragma aux configuration_memmove "memmove_" parm [eax] [edx] [ebx] modify exact [eax edx ebx];
 

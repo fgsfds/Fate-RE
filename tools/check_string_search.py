@@ -43,7 +43,7 @@ CASES = (
 )
 
 
-def check(memory, haystack, needle, match):
+def machine(memory):
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0, len(memory))
     cpu.mem_write(0, memory)
@@ -54,6 +54,11 @@ def check(memory, haystack, needle, match):
     cpu.reg_write(UC_X86_REG_DS, 0x10)
     cpu.reg_write(UC_X86_REG_SS, 0x10)
     cpu.reg_write(UC_X86_REG_ES, 0x18)
+    return cpu
+
+
+def check(memory, haystack, needle, match):
+    cpu = machine(memory)
     cpu.mem_write(HAYSTACK, haystack + b'\0')
     cpu.mem_write(NEEDLE, needle + b'\0')
 

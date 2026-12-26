@@ -1,17 +1,8 @@
+#include "gfxmode.h"
+
 /* Retain the incoming mode in SI until the startup-mode check. */
 extern short request_in_si(short request);
 #pragma aux request_in_si = "" parm [si] value [si] modify exact [];
-struct graphics_device;
-
-/* Each table entry contains a mode word and a 32-bit pointer. */
-#pragma pack(push, 1)
-struct video_mode_entry {
-    short mode;
-    const struct graphics_device *device;
-};
-#pragma pack(pop)
-
-extern const struct video_mode_entry video_device_table[];
 extern const struct graphics_device *graphics_device;
 extern short graphics_error, video_mode, bitmap_bits_per_pixel;
 extern short cursor_enabled, cursor_visible, initial_text_rows, text_rows;
@@ -42,7 +33,7 @@ short set_video_mode(short request)
         graphics_error = -1;
         return 0;
     }
-    for (entry = video_device_table;; ++entry) {
+    for (entry = video_device_table.entries;; ++entry) {
         if (entry->mode == -1) {
             graphics_error = -4;
             return 0;
