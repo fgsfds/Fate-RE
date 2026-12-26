@@ -92,13 +92,12 @@ runtime/dos_descriptor_mode iomode
 runtime/close_descriptor cldesc
 runtime/remove_dos_file dosunlnk
 runtime/detect_dos_device isatty
-runtime/read_descriptor_raw rawread
+runtime/read_descriptor_raw rawread /4r /s /or /ms /r /bt=dos
 runtime/read_console_character conread
 runtime/getch rtgetch
 runtime/file_length rtflen
-runtime/dos_open_contexts openpart
-runtime/read_descriptor rtread
-runtime/write_descriptor rtwrite
+runtime/read_descriptor rtread /4r /s /or /ms /r /bt=dos
+runtime/write_descriptor rtwrite /4r /s /or /ms /r /bt=dos
 runtime/stdio_helpers stdwrap
 runtime/ascii_uppercase asciiup
 runtime/close_handle clthunk
@@ -114,7 +113,7 @@ runtime/far_move rtfmove /4r /s /or /bt=dos
 runtime/dos_path_helpers dospath
 runtime/dos_search_status dossstat
 runtime/dos_dta_copy dosdta
-runtime/dos_stream_write dwrite
+runtime/dos_stream_write dwrite /4r /s /or /ms /r /bt=dos
 runtime/software_u32_float u32float
 runtime/software_i32_float i32float
 runtime/software_float_truncate flttrunc
@@ -167,7 +166,7 @@ runtime/spawn_fpu_callbacks spnfpu
 runtime/compare_ascii_case rtstric
 runtime/move_memory rtmemmv
 runtime/fill_memory rtmemst
-runtime/open_file rtopen
+runtime/open_file rtopen /4r /s /or /ms /r /bt=dos
 runtime/close_file rtclose
 runtime/close_stream_resources rtdocls
 runtime/make_temporary_filename rttmp
@@ -181,7 +180,6 @@ runtime/near_heap_growth heapgrow
 runtime/heap_region_checks regcheck
 runtime/dispatch_heap_growth dispgrow
 runtime/heap_growth_checks growchk
-runtime/dos_file_open_binary dosbin
 runtime/dos_access dosacc
 runtime/timer_irq_mask timerirq
 runtime/audio_command_wrappers audiocmd
@@ -1050,7 +1048,6 @@ runtime/resize_limit_publication reslimit
 runtime/resize_failure resfail
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
-runtime/apply_open_mode openmode
 runtime/digit_tables digittab
 runtime/fpu_constant_tables fpuctbl
 runtime/fpu_fraction_masks fpufrac
@@ -1134,7 +1131,6 @@ runtime/graphics_rom_scan_step romstep
 runtime/graphics_adapter_results adapres
 
 
-runtime/open_access_frame opnframe
 runtime/extended_bit_fields expbits /4r /s /or /os /bt=dos
 runtime/fp_word_constants fpwords /4r /s /or /os /bt=dos
 runtime/fp_constants fpconst /4r /s /or /os /bt=dos

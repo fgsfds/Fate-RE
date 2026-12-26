@@ -11,12 +11,13 @@ from build_object_images import remaining_slices, read_inventory
 class HistoricalRuntime(TestCase):
     def test_inventory_ownership_and_totals(self):
         rows = crt.inventory()
-        # Open-result tests, register transfers and strcat segment bytes are supplied by C.
-        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 2936)
-        self.assertEqual(len(rows), 17)
+        # Register transfers and strcat segment bytes are supplied by C.
+        self.assertEqual(sum(n for r in rows for _, n in crt.selected_ranges(r)), 2790)
+        self.assertEqual(len(rows), 16)
         self.assertNotIn('nmalloc', {r['name'] for r in rows})
         self.assertNotIn('read', {r['name'] for r in rows})
         self.assertNotIn('write', {r['name'] for r in rows})
+        self.assertNotIn('open', {r['name'] for r in rows})
         assembly = read_inventory('matching-assembly')
         intervals = []
         for row in rows:

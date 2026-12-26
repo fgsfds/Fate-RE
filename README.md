@@ -13,16 +13,16 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <!-- code-attribution:start -->
 ![Restored C, remaining assembly, precompiled libraries and conventional build coverage](docs/restoration-progress.svg)
 
-**Remaining assembly 6.321%** (26,208 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
+**Remaining assembly 6.267%** (25,984 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
 
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-Of 414,639 CODE bytes, the default build uses 11,067 standalone assembly bytes
-(2.669%, including tables and alignment) and 15,141 inline bytes
-(3.652%). Together they make up the remaining assembly.
+Of 414,639 CODE bytes, the default build uses 10,921 standalone assembly bytes
+(2.634%, including tables and alignment) and 15,063 inline bytes
+(3.633%). Together they make up the remaining assembly.
 
-C generated **374,016 instruction bytes (90.203%)**.
+C generated **374,240 instruction bytes (90.257%)**.
 Compiler tables and alignment account for 5,331 more bytes.
 All CODE bytes are now accounted for.
 
@@ -40,13 +40,13 @@ supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 309,109 distinct CODE bytes (74.549%).
-WLINK placed 309,109 of those bytes (74.549% of demo CODE)
+WMAKE built 309,699 distinct CODE bytes (74.691%).
+WLINK placed 309,699 of those bytes (74.691% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **17,845 of 22,549 unique LE relocation
-sites in demo CODE (79.139%)**. This measures the
+The linked ranges contain **17,847 of 22,549 unique LE relocation
+sites in demo CODE (79.148%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -75,7 +75,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 | Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |
 | Level scripts and gameplay | WLINK | 7,441 | 532 |
-| Stream and DOS file services | WLINK | 4,926 | 35 |
+| Stream and DOS file services | WLINK | 5,516 | 37 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte

@@ -36,7 +36,7 @@ LINKED = (
     ('Playback, spawn, teleport, ripples and RNG', 2910 + 58, 136 + 1),
     ('Level scripts and gameplay', 2 + 815 + 462 + 737 + 935 + 308 + 941 + 433 + 334 + 582 + 1245 + 647,
      55 + 34 + 46 + 81 + 23 + 61 + 23 + 24 + 41 + 113 + 31),
-    ('Stream and DOS file services', 4926, 35),
+    ('Stream and DOS file services', 5516, 37),
 )
 ARCHIVED = ()
 

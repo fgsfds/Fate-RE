@@ -135,20 +135,22 @@ def public_sites(ranges, size):
 
 def check_standalone_inline(transfer, rows):
     """Only previously standalone bytes may become new inline instructions."""
-    total = gain = 0
+    total = gain = removed = 0
     for row in rows:
         size = row['bytes']
         standalone = public_sites(row.get('previous_standalone_ranges', ()), size)
         before = public_sites(row.get('previous_inline_ranges', ()), size)
         after = public_sites(row['inline_offsets'], size)
         moved = public_sites(row.get('standalone_to_inline_ranges', ()), size)
-        if (standalone & before or not moved <= standalone or after != before | moved
-                or len(after) != row['inline_bytes'] or row.get('transferred_ranges')):
+        recovered = public_sites(row.get('transferred_ranges', ()), size)
+        if (standalone & before or not moved <= standalone or not recovered <= before
+                or after != (before - recovered) | moved or len(after) != row['inline_bytes']):
             raise ValueError('Changed standalone and inline byte ownership')
         total += len(standalone)
-        gain += len(standalone - moved)
+        removed += len(recovered)
+        gain += len(standalone - moved) + len(recovered)
     if (total != transfer['previous_standalone_bytes'] or gain != transfer['net_compiler_bytes']
-            or transfer.get('previous_inline_transferred', 0)):
+            or transfer.get('previous_inline_transferred', 0) != removed):
         raise ValueError('Incorrect standalone transfer totals')
 
 

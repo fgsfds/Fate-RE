@@ -18,24 +18,87 @@ from verify_c_suite import GROUPS
 
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
-    rtlseek rtread clthunk rtwrite asciiup stdwrap rtgetch rtflen
+    rtopen rtlseek rtread clthunk rtwrite asciiup stdwrap rtgetch rtflen
     asciilow errno alstream rtrecycl rtfseek strmbuf rawread
     rtfgetc pspsel rtflush cldesc rtfputc isatty doserrno iomode
     rtstack erraddr rttell conread dwrite dosunlnk
 '''.split())
-# The exact build reuses part of alstream elsewhere. Count its original entry once.
+# alstream is a single public outside the grouped unit table.
 WHOLE = {'alstream': ('allocate_stream_',)}
-STORAGE = {'errvals': ('_dos_errno_values', 20, 0x38), 'dosdesc': ('_descriptor_defaults', 88, 0x4c)}
+STORAGE = {'errvals': ('_dos_errno_values', 20, 0x34), 'dosdesc': ('_descriptor_defaults', 88, 0x48)}
 DATA_SIGNATURE = 'b8bdd46b437655f587424a1fd5557cd492ffbbc8d9aebd33fa1f06576510ac86'
 CRT = tuple('''
-    stk386 crwd386 open nfree nmalloc set386 cstrt386 xmsg seterrno dosret umaskval iomode iob memalloc
-    heapmod grownear nmemneed __stos cmain386 inirt386 seg386 enterdb errno stinit minreal heapen
-    sbrk386 amblksiz cinit ___argc exit initfile ioexit allocfp
+    stk386 crwd386 umaskval iob nfree nmalloc set386 cstrt386 xmsg stinit memalloc heapmod grownear
+    nmemneed __stos cmain386 inirt386 seg386 enterdb initfile ioexit minreal heapen sbrk386 amblksiz
+    cinit ___argc exit allocfp errno seterrno
 '''.split())
 IMAGES = {
-    CLIB105: (11392, 192, 'b0c197161c602a7eb54df6230eddb93154abd4dc6ec2210faed7b78333c61d55'),
-    LEGACY: (10832, 191, '8ee7ff25fc0ec8097287510d180171eb1f91d95ba55c4b0ef25ffdc1728fc974'),
+    CLIB105: (11392, 185, 184, 1, '0f24cf1e9a56978b635563901ff63bb113a72088ce20f14930c53b88f4d3f3e6'),
+    LEGACY: (10832, 183, 183, 0, '4e84222f2ec2e08cf3efc1747efb91ab30f80de49bec4c8879aea7d20a2f2fc5'),
 }
+
+# Post-link controls only. The seven objects are always built from source.
+IO_UNITS = ('rtfread', 'rtfwrite', 'rtopen', 'rawread', 'dwrite', 'rtread', 'rtwrite')
+IO_MEMBERS = {
+    LEGACY: (154, 159, 324, 328, 329, 330, 337),
+    CLIB105: (110, 136, 453, 471, 472, 473, 480),
+}
+CRT_NAMES = {
+    '__set_errno_': 'set_errno_', '__set_errno_dos_': 'set_dos_errno_',
+    '__ioalloc_': 'allocate_stream_buffer_', '__fill_buffer_': 'fill_buffer_',
+    '__qread_': 'read_descriptor_raw_', '__qwrite_': 'write_stream_descriptor_',
+    '__flush_': 'flush_stream_', '__IOMode_': 'get_io_mode_', '__SetIOMode_': 'set_io_mode_',
+    '___umaskval': '_file_creation_mask', '__fmode': '_default_file_mode',
+    '__STKOVERFLOW_': 'report_stack_overflow_',
+}
+
+
+def check_runtime_io(stage, rekit, image, inputs, data, library):
+    clib = stage / 'lib386/dos/clib3r.lib'
+    # Use the resolved address as a search window. A four-byte zero mask
+    # has too many candidates without the consumer and map evidence.
+    mask, streams = (334, 167) if library == LEGACY else (477, 144)
+    for ordinal, name, size in ((mask, '___umaskval', 4), (streams, '__fmode', 529)):
+        base = data[CRT_NAMES[name]]
+        result = report(rekit, 'omf-candidates', image, clib, '--data', '--object', '2',
+                        '--members', str(ordinal), '--min-literal-bytes', '1',
+                        '--wlink-map', stage / 'streams.map', '--require-clean-map',
+                        '--target-range', str(base), '4')
+        part, = result['inputs'][0]['matches']
+        pos, = [p for p in part['placements'] if p['wlink']['supported']]
+        field, = [p for p in part['publics'] if p['name'] == name and not p['local']]
+        require(part['segment']['size'] == size and part['segment']['segment'] == field['segment']
+                and pos['offset'] + field['offset'] == base, f'Wrong provider for {name}')
+
+    ordinals = IO_MEMBERS[library]
+    probe, = report(rekit, 'omf-candidates', image, clib, '--all-code',
+                    '--members', ','.join(map(str, ordinals)))['inputs']
+    require(probe['sha256'] == library and tuple(probe['selected_members']) == ordinals
+            and probe['counts']['compared'] == len(IO_UNITS) and not probe['skipped'],
+            'Incomplete stream library comparison')
+    if library == CLIB105:
+        require(not probe['matches'], 'Unexpected Watcom 10.5 I/O match')
+        return
+    require(tuple(m['member']['ordinal'] for m in probe['matches']) == ordinals,
+            'Missing Watcom 10.0a I/O member')
+    size = sites = 0
+    for unit, member in zip(IO_UNITS, probe['matches'], strict=True):
+        source, = inputs[unit]['matches']
+        public = [dict(p, name=CRT_NAMES.get(p['name'], p['name'])) for p in member['publics']]
+        require(public == source['publics'] and member['segment'] == source['segment']
+                and source['literal_bytes'] == member['literal_bytes'], f'Different {unit} layout')
+        pos, = member['placements']
+        compiled, = [p for p in source['placements'] if p['wlink']['supported']]
+        bindings = []
+        for item in pos['bindings']:
+            target = item['target']
+            name = target['external']
+            bindings.append(dict(item, target=dict(target, external=CRT_NAMES.get(name, name))))
+        require(pos['address'] == compiled['address'] and bindings == compiled['bindings'],
+                f'Different {unit} library fixups')
+        size += source['segment']['size']
+        sites += len(bindings)
+    require((size, sites) == (2430, 41), 'Changed runtime comparison scope')
 
 
 def layout(unit):
@@ -73,12 +136,14 @@ def candidates(stage, rekit, image, demo):
         link = proof['wlink_map']
         require(not link['unsupported_inputs'] and not link['diagnostics'] and
                 (link['supported_placements'], link['public_names'], link['referenced_names']) ==
-                (40, 62, 58), 'Incomplete stream map')
+                (41, 65, 59), 'Incomplete stream map')
         aliases = [(row['alias'], row['target']['symbol'], row['target']['object'],
                     row['target']['module'].split('(')[-1].rstrip(')'), row['verified'])
                    for row in link['aliases']]
         require(aliases == [('report_stack_overflow_', '__STKOVERFLOW_', 1, 'stk386', True),
-                            ('_stack_bottom', '__STACKLOW', 2, 'crwd386', True)], 'Wrong stack providers')
+                            ('_stack_bottom', '__STACKLOW', 2, 'crwd386', True),
+                            ('_file_creation_mask', '___umaskval', 2, 'umaskval', True),
+                            ('_default_file_mode', '__fmode', 2, 'iob', True)], 'Wrong runtime providers')
     return inputs
 
 
@@ -98,7 +163,7 @@ def placement(obj, unit, size, entries, demo, address):
     return pos
 
 
-def check_image(stage, rekit, image, *, demo=False):
+def check_image(stage, rekit, image, *, library=None, demo=False):
     inputs = candidates(stage, rekit, image, demo)
     entries, data, positions = {}, {}, []
     cursor = 0x10010
@@ -141,13 +206,17 @@ def check_image(stage, rekit, image, *, demo=False):
                         (not demo or base == DATA_OFFSETS[name]), f'Wrong data base for {name}')
                 fields[name].append(field['addend'])
     imports = {name: count for name, count in uses.items() if name not in entries}
-    require(imports == {'sopen_': 1, 'free_': 2, 'malloc_': 3, 'memset_': 1,
+    require(imports == {'free_': 2, 'malloc_': 3, 'memset_': 1,
                         'report_stack_overflow_': 1}, 'Wrong CRT imports')
     require(fields['_static_streams'] == [0, 520] and fields['_dos_errno_values'] == [-3] and
             fields['_descriptor_defaults'] == [0, 84, 84, 84, 84], 'Changed table access')
+    require(uses['sopen_'] == 2 and fields['_file_creation_mask'] == [0] and
+            fields['_default_file_mode'] == [0, 0, 0], 'Wrong shared open path')
+    if not demo:
+        check_runtime_io(stage, rekit, image, inputs, data, library)
     result = dict(code=cursor - 0x10010, publics=len(entries), calls=sum(uses.values()),
                   absolute=sum(map(len, fields.values())))
-    require(result == dict(code=4926, publics=59, calls=108, absolute=35), 'Changed stream coverage')
+    require(result == dict(code=5516, publics=62, calls=118, absolute=37), 'Changed stream coverage')
     return result
 
 
@@ -160,7 +229,7 @@ def verify(stage, rekit, reference=None, controls=None):
                     parsed_leaf_object((controls / name).read_bytes()), f'{name} differs from exact build')
     library = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(library in IMAGES, 'Unknown stream runtime')
-    header, records, digest = IMAGES[library]
+    header, records, unique, split, digest = IMAGES[library]
     members = re.findall(r'^Module: .*?clib3r\.lib\(([^)]+)\)',
                          (stage / 'streams.map').read_text('ascii'), re.I | re.M)
     require(tuple(members) == CRT, 'Unexpected stream runtime members')
@@ -168,9 +237,10 @@ def verify(stage, rekit, reference=None, controls=None):
     le = report(rekit, 'le-summary', image)
     require(le['sha256'] == digest and not le['issues'] and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (header, 2, 4, records, records, 0),
+             le['cross_page_sites']) == (header, 2, 4, records, unique, split),
             'Changed stream image')
-    result = dict(sha256=digest, records=records, trial=check_image(stage, rekit, image))
+    result = dict(sha256=digest, records=records, unique_sites=unique, cross_page_sites=split,
+                  trial=check_image(stage, rekit, image, library=library))
     if reference:
         require(sha256(reference.read_bytes()).hexdigest() == DEMO, 'Unknown reference')
         result['demo'] = check_image(stage, rekit, reference, demo=True)

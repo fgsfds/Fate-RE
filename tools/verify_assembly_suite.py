@@ -603,7 +603,6 @@ ROUTINES = [
     ('far_memmove', 'runtime/dos_interrupt_wrappers.asm', 'dos_interrupt_wrappers.bin', 0x630ce, 98, {}),
     ('fill_byte_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62de0, 49, {}),
     ('fill_dword_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e17, 108, {}),
-    ('sopen_', 'runtime/dos_file_open.asm', 'dos_file_open.bin', 0x6138c, 453, {0xee: 0x96ab0, 0x1a7: 0x9445d}),
     ('__MemAllocator', 'runtime/memallocator.asm', 'memallocator.bin', 0x64f9e, 168, {}),
     ('__MemFree', 'runtime/memallocator.asm', 'memallocator.bin', 0x65046, 267, {}),
     ('timer_irq', 'runtime/timer_hardware.asm', 'timer_hardware.bin', 0x64cfd, 114, {0x13: 0x96526, 0x2c: 0x96526, 0x34: 0x94516, 0x3b: 0x9451a, 0x42: 0x9450e, 0x50: 0x9651e, 0x56: 0x94508, 0x63: 0x94516, 0x6a: 0x96526}),
@@ -1181,7 +1180,6 @@ GROUP_SLICES = {
 
 
 
-    'sopen_': (0, 619),
 
     '__MemAllocator': (0, 435),
     '__MemFree': (168, 435),
@@ -1336,7 +1334,6 @@ DATA_POINTER_SITES = {
 
 
 
-    'sopen_': (238, 423),
 
 
     'timer_irq': (19, 44, 52, 59, 66, 80, 86, 99, 106),
@@ -1845,7 +1842,6 @@ _split_assembly_c_slices('execute_graphics_line_kernel',
                           ((194, 212), (270, 288), (375, 393)), 'copy')
 
 _split_assembly_c_slices('strcat_', ((0, 7), (7, 10), (10, 25), (31, 45), (47, 48), (48, 49), (49, 55)), 'intrinsic')
-_split_assembly_c_slices('sopen_', ((0xc, 0x14), (0x18, 0x1d), (0x27, 0x29), (0x29, 0x2b), (0x2b, 0x30), (0x30, 0x38), (0x3c, 0x3e), (0x40, 0x42), (0x4b, 0x4e), (0x54, 0x57), (0x59, 0x62), (0x6b, 0x84), (0x92, 0x94), (0x94, 0x96), (0x96, 0x98), (0x98, 0x9e), (0xa6, 0xb0), (0xe3, 0xfd), (0xfd, 0xff), (0xff, 0x105), (0x105, 0x107), (0x107, 0x10d), (0x119, 0x121), (0x130, 0x132), (0x134, 0x13c), (0x148, 0x14a), (0x156, 0x168), (0x172, 0x175), (0x17b, 0x17e), (0x184, 0x187), (0x191, 0x193), (0x197, 0x199), (0x199, 0x1a5), (0x1a5, 0x1b1), (0x1b1, 0x1b3)), 'default_mode', {0xee: 0x96ab0, 0x1a7: 0x9445d})
 _split_assembly_c_slices('strcpy_', ((0, 28),), 'copy')
 _split_assembly_c_slices('__MemFree', ((0xa, 0x23), (0x23, 0x42), (0x42, 0x68), (0x6a, 0x71), (0x71, 0x78), (0x85, 0x9d), (0x9d, 0xa7), (0xa7, 0xbe), (0xbe, 0xdd), (0xdd, 0xee), (0xee, 0x106)), 'update')
 _split_assembly_c_slices('__MemAllocator', ((10, 31), (0x1f, 0x33), (0x33, 0x4f), (0x53, 0x63), (0x63, 0x81), (0x81, 0x96), (0x96, 0x9e)), 'c')
@@ -2238,11 +2234,6 @@ _split_assembly_c_slices(_row[0], ((6, 14), (0x14, 0x1b)), 'stack_bounds',
 
 _split_assembly_c_slices('report_stack_overflow', ((0, 15),), 'overflow_report', {1: 0x96c52})
 
-for _start, _end in ((0x614db, 0x614e2), (0x6151a, 0x6151d), (0x6153f, 0x61548)):
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_file_open.asm'
-                and row[3] <= _start and _end <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'handle_mode')
-
 for _start, _end, _source in (
     (0x71daf, 0x71dc4, 'runtime/graphics_draw_line.asm'),
     (0x70fe5, 0x70ff1, 'runtime/graphics_text_rows.asm'),
@@ -2529,15 +2520,13 @@ if _address == _row[3]:
 _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 5 - _row[3]),),
                          'binary64_exponent_limit')
 
-for _raw, _size in ((0x8698c, 5), (0x86a69, 6), (0x86b4b, 5),
-                    (0x8f192, 1), (0x8f1a2, 1), (0x8f1a3, 1), (0x8f1ab, 1), (0x8f1d5, 3)):
+for _raw, _size in ((0x8f192, 1), (0x8f1a2, 1), (0x8f1a3, 1), (0x8f1ab, 1), (0x8f1d5, 3)):
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
     if _address == _row[3]:
         SPLIT_ENTRY_POINTS[_row[0]] = _address
-    _label = 'integer_frame' if _raw >= 0x8f192 else 'open_frame'
     _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + _size - _row[3]),),
-                             f'{_label}_{_raw:x}')
+                             f'integer_frame_{_raw:x}')
 
 for _raw in (0x8f39e, 0x8f39f, 0x8f3e0, 0x8f3e1, 0x8f3e2):
     _address = _raw - 0x25600
@@ -2763,14 +2752,6 @@ for _raw in TOP_INDEX_OFFSETS:
     _start = _address - _row[3]
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 13),), 'x87_top_index')
-
-from open_result_placements import OPEN_RESULT_OFFSETS
-for _raw in OPEN_RESULT_OFFSETS:
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + 6),), 'open_result_test')
 
 from x87_top_placements import STATUS_STORE_DX_OFFSETS, TAG_MERGE_AX_OFFSETS
 for _raw in sorted(STATUS_STORE_DX_OFFSETS + TAG_MERGE_AX_OFFSETS):

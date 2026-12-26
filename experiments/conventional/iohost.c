@@ -3,7 +3,6 @@
 
 StreamLink *open_streams, *recycled_streams;
 unsigned char static_streams[20 * 26];
-unsigned default_file_mode = 0x200;
 unsigned char dos_major_version;
 unsigned long psp_selector;
 int (*stream_hook)(void);

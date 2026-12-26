@@ -1,0 +1,24 @@
+{
+  "symbol": "read_descriptor_raw_",
+  "bytes": 31,
+  "previous_inline": 8,
+  "inline_bytes": 6,
+  "inline_offsets": [
+    [
+      7,
+      13
+    ]
+  ],
+  "before_sha256": "e567be0d857fea0516f517bd6391d5e895420311d2dc3ed51ae382c3692eb3f1",
+  "after_sha256": "de858d0edfa4e11500e51c63ff72a33c9060778c15b1c69617df78c78b867fb8",
+  "marker_sha256": "146b0a677de31a9520042262d873574a9da3a44538fd317fbaca27e2c34aeea4",
+  "transferred_ranges": [
+    [
+      5,
+      7
+    ]
+  ],
+  "after_marker_sha256": "aaf8f0f7bc53361a3de5d8cbbb794e7a278a260b2f30f6d5729eea6d4998f094",
+  "before_source_sha256": "b88747a6f8c2e04cf0641706e77421b8055b14a0a9d64c4585239ef5abe8ce2c",
+  "source_sha256": "2a24c330635cff19c708471bfae808e9d4d4b5c7a5ec550065e221a577e5fbec"
+}

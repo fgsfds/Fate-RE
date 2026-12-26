@@ -1233,11 +1233,18 @@ The [binary32 packing model](../src/runtime/pack_single_model.c) supplies the fi
 
 [DOS descriptor output](../src/runtime/write_descriptor.c) supplies all 465 bytes of `write`. The compiler generates 428 bytes. The remaining 37 are DOS services with carry conversion and the dynamic stack operations. Of the former 203 standalone bytes, 192 are now compiler-generated and 11 are inline. The [buffer tests](../tools/check_write_buffer_size.py) exercise seven operations on 1,005 inputs. The [whole-call tests](../tools/check_dos_write.py) exercise 60 cases.
 
-[Open translation register setup](../src/runtime/open_access_frame.c) supplies the eight bytes following access-mode selection.
+The [DOS open module](../src/runtime/open_file.c) supplies three complete
+functions in one 590-byte object. Its 532 compiler bytes include 146
+formerly standalone and 54 formerly inline bytes. The other 58 bytes
+perform DOS services and carry conversion. The [open tests](../tools/check_dos_open.py)
+exercise 70 calls and both LE data targets. The [device tests](../tools/check_set_binary.py)
+check four IOCTL outcomes.
 
-[Translation-mode selection](../src/runtime/dos_descriptor_mode.c) now supplies the complete 26-byte branch sequence and its default-mode reference.
-
-[Open access frame flags](../src/runtime/open_access_frame.c) now reproduce the complete 41-byte access-mode calculation, including its branches.
+The [raw reader](../src/runtime/read_descriptor_raw.c) and
+[raw writer](../src/runtime/dos_stream_write.c) now use 135 compiler
+bytes and 20 inline bytes. Reusing the DOS register declarations from
+[Deer-RE](EXACT-BUILD.md#raw-descriptors-and-file-creation) moved 24 bytes
+from inline assembly to C without changing either routine's code.
 
 The [heap field helpers](../src/runtime/heap_region_fields.c) also supply the allocation-count load in the free-list scan.
 
@@ -1697,15 +1704,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 374,016 | 90.203% |
+| Compiler-generated instructions | 374,240 | 90.257% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 15,141 | 3.652% |
-| Standalone assembly, tables and alignment | 11,067 | 2.669% |
+| Inline assembly in C objects | 15,063 | 3.633% |
+| Standalone assembly, tables and alignment | 10,921 | 2.634% |
 | Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 26,208 bytes (6.321% of CODE).**
+**Remaining assembly is 25,984 bytes (6.267% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

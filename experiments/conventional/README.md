@@ -925,20 +925,20 @@ verification inputs.
 
 ## Linked stream and DOS file services
 
-`streams` links 37 restored CODE objects in [demo order](streams.rsp).
+`streams` links 38 restored CODE objects in [demo order](streams.rsp).
 The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
 call the same descriptor and buffer services as the other entries.
 The first eight objects reproduce 1,824 consecutive bytes starting at
-`0x6040b`. The next two objects, `lseek` and `read`, cover 340 bytes at
-`0x615b6`. The block from `tolower` through `fputc` covers 1,664 bytes
+`0x6040b`. The complete `open` module, `lseek` and `read` cover
+930 consecutive bytes at `0x61368`. The block from `tolower` through `fputc` covers 1,664 bytes
 at `0x6467b`. Several of these objects also supply small pieces of other
 routines in the exact build. Only complete source objects count here.
 
 The [link harness](iohost.c) supplies an empty main and temporary
-runtime state. Of 108 calls and tail jumps, 100 resolve inside the
-restored objects. The other eight go to `sopen`, `malloc`, `free`, `memset`
-and the stack overflow handler in CLIB3R. Both linkers select the same
-34 library members. The map identifies the source contributions even
+runtime state. Of 118 calls and tail jumps, 111 resolve inside the
+restored objects. The other seven go to `malloc`, `free`, `memset` and the
+stack overflow handler in CLIB3R. Both linkers select the same
+31 library members. The map identifies the source contributions even
 when the library supplies another copy of a helper or table.
 
 The complete [writer](../../src/runtime/write_descriptor.c) and
@@ -948,6 +948,15 @@ overflow call to `__STKOVERFLOW_` from `stk386` and the stack limit to
 `__STACKLOW` from `crwd386`. Both aliases are checked against both maps.
 The original `stk386` entry at offset 57 from `0x67010` also gives the
 demo call target at `0x67049`.
+
+The [open module](../../src/runtime/open_file.c) supplies the target
+of both calls to `sopen`. WLINK resolves the creation mask to `___umaskval`
+from `umaskval` and the translation default to `__fmode` from `iob`.
+The linked values are zero and `0x100`, respectively, as in the demo.
+The former harness default of `0x200` conflicted with the alias. The
+post-link check verifies the two provider segments and public offsets
+in each image. It also compares seven complete I/O members against the
+[historical library controls](../../docs/EXACT-BUILD.md#raw-descriptors-and-file-creation).
 
 The [descriptor defaults](../../src/runtime/dos_descriptor_defaults.c)
 begin with a count and 20 mode words. WLINK resolves the final pointer
@@ -966,10 +975,11 @@ python experiments/conventional/check_streams.py $a $rekit --repeat $b --referen
 ```
 
 Add `-Watcom100a $kit` to both builds to compare historical links.
-Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 40
-objects and each executable. WLINK 10.5 emits 192 LE records and WLINK
-10.0 emits 191. Each record has a distinct site. The [post-link checks](check_streams.py)
-verify 4,926 CODE bytes, 59 public entries, 35 absolute references in
+Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 41
+objects and each executable. WLINK 10.5 emits 185 LE records for 184
+distinct sites, including one site spanning a page boundary. WLINK
+10.0 emits 183 records at 183 sites. The [post-link checks](check_streams.py)
+verify 5,516 CODE bytes, 62 public entries, 37 absolute references in
 CODE and one pointer in 108 bytes of initialized DATA. The five-byte
 `close` transfer has multiple literal matches. Its destination identifies
 the jump to the restored descriptor close routine. The trial excludes

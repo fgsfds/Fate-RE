@@ -1,0 +1,297 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "adf239f945db488a452cc28bf948d558e7ce819d866c090bce4b8983c8c7546f",
+  "source_headers": {
+    "src/runtime/dosmode.h": "c2c1dc11a99ea0e294a337a3a4cacf16bb55f2112935f9fb259a2d5408fadeb8"
+  },
+  "objects": {
+    "rtopen.obj": {
+      "object_sha256": "88afa7eb5cf53db6e58634a6dd5af9e07f733b91809c4fe3929eb26a50e32586",
+      "marker_object_sha256": "6235c27228cb8e1b49a546dd39910bc70eb9353a2e3b569343b277bcf01727da"
+    }
+  },
+  "baseline_inventory_sha256": "f4a6f2930fbf9274add1ecb0de271b8716f1ac000577f5aab72967257b9817a1",
+  "inventory_sha256": "8283cf9007e39927aeb5bb49a941be4ac9919657b390262ffaa5340ef419e6aa",
+  "previous_standalone_bytes": 146,
+  "previous_inline_transferred": 54,
+  "net_compiler_bytes": 200,
+  "transfers": [
+    {
+      "symbol": "open_",
+      "object": "rtopen.obj",
+      "raw_offset": 551272,
+      "bytes": 36,
+      "compiler_bytes": 36,
+      "inline_bytes": 0,
+      "inline_offsets": [],
+      "compiler_public": "open_",
+      "compiler_public_bytes": 36,
+      "compiler_slice": [
+        0,
+        36
+      ],
+      "previous_inline_ranges": [],
+      "previous_standalone_ranges": [],
+      "transferred_ranges": []
+    },
+    {
+      "symbol": "sopen_",
+      "object": "rtopen.obj",
+      "raw_offset": 551308,
+      "bytes": 453,
+      "compiler_bytes": 411,
+      "inline_bytes": 42,
+      "inline_offsets": [
+        [
+          50,
+          56
+        ],
+        [
+          111,
+          117
+        ],
+        [
+          152,
+          158
+        ],
+        [
+          170,
+          176
+        ],
+        [
+          263,
+          269
+        ],
+        [
+          283,
+          289
+        ],
+        [
+          310,
+          316
+        ]
+      ],
+      "compiler_public": "sopen_",
+      "compiler_public_bytes": 453,
+      "compiler_slice": [
+        0,
+        453
+      ],
+      "previous_inline_ranges": [
+        [
+          50,
+          56
+        ],
+        [
+          111,
+          117
+        ],
+        [
+          152,
+          158
+        ],
+        [
+          170,
+          176
+        ],
+        [
+          263,
+          269
+        ],
+        [
+          283,
+          289
+        ],
+        [
+          310,
+          316
+        ]
+      ],
+      "previous_standalone_ranges": [
+        [
+          5,
+          12
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          29,
+          39
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          62,
+          64
+        ],
+        [
+          66,
+          75
+        ],
+        [
+          78,
+          84
+        ],
+        [
+          87,
+          89
+        ],
+        [
+          98,
+          107
+        ],
+        [
+          132,
+          146
+        ],
+        [
+          164,
+          166
+        ],
+        [
+          176,
+          221
+        ],
+        [
+          275,
+          281
+        ],
+        [
+          295,
+          304
+        ],
+        [
+          306,
+          308
+        ],
+        [
+          322,
+          328
+        ],
+        [
+          330,
+          335
+        ],
+        [
+          444,
+          447
+        ],
+        [
+          452,
+          453
+        ]
+      ],
+      "transferred_ranges": [],
+      "absorbs": [
+        "open_result_test_86a2a_",
+        "open_result_test_86a99_",
+        "open_result_test_86aad_",
+        "open_result_test_86ac8_"
+      ],
+      "retired_sources": {
+        "src/runtime/open_access_frame.c": "16bb7d0b163b3be29299d128da60cc62d261688748dcb058d28879b7eba5a078"
+      }
+    },
+    {
+      "symbol": "__set_binary_",
+      "object": "rtopen.obj",
+      "raw_offset": 551761,
+      "bytes": 101,
+      "compiler_bytes": 85,
+      "inline_bytes": 16,
+      "inline_offsets": [
+        [
+          34,
+          36
+        ],
+        [
+          38,
+          44
+        ],
+        [
+          72,
+          74
+        ],
+        [
+          78,
+          84
+        ]
+      ],
+      "compiler_public": "__set_binary_",
+      "compiler_public_bytes": 101,
+      "compiler_slice": [
+        0,
+        101
+      ],
+      "previous_inline_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          34,
+          51
+        ],
+        [
+          53,
+          57
+        ],
+        [
+          62,
+          91
+        ],
+        [
+          93,
+          101
+        ]
+      ],
+      "previous_standalone_ranges": [],
+      "transferred_ranges": [
+        [
+          0,
+          7
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          44,
+          51
+        ],
+        [
+          53,
+          57
+        ],
+        [
+          62,
+          72
+        ],
+        [
+          74,
+          78
+        ],
+        [
+          84,
+          91
+        ],
+        [
+          93,
+          101
+        ]
+      ]
+    }
+  ]
+}

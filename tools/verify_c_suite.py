@@ -569,7 +569,8 @@ ASCII_CASE_COMPARISONS = ('stricmp_', 'strnicmp_')
 OBJECT_NAMES.update(dict.fromkeys(ASCII_CASE_COMPARISONS, 'rtstric'))
 OBJECT_NAMES['memmove_'] = 'rtmemmv'
 OBJECT_NAMES['memset_'] = 'rtmemst'
-OBJECT_NAMES['open_'] = 'rtopen'
+DOS_OPEN = ('open_', 'sopen_', '__set_binary_')
+OBJECT_NAMES.update(dict.fromkeys(DOS_OPEN, 'rtopen'))
 OBJECT_NAMES['close_file_'] = 'rtclose'
 OBJECT_NAMES['__doclose_'] = 'rtdocls'
 OBJECT_NAMES['__MkTmpFile_'] = 'rttmp'
@@ -596,11 +597,6 @@ NEAR_HEAP_GROWTH = (
     'expand_allocate_dos_', 'expand_check_block_', 'expand_heap_limit_calc_', 'release_initial_heap_block_', 'extend_contiguous_heap_', 'resize_heap_growth_segment_',
 )
 OBJECT_NAMES.update(dict.fromkeys(NEAR_HEAP_GROWTH, 'heapgrow'))
-DOS_BINARY_MODE = (
-    '__set_binary_', 'set_binary_device_get_', 'set_binary_dos_error_',
-    'set_binary_device_set_', 'set_binary_success_', 'set_binary_restore_',
-)
-OBJECT_NAMES.update(dict.fromkeys(DOS_BINARY_MODE, 'dosbin'))
 DOS_ACCESS = ('access_', 'access_translate_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_ACCESS, 'dosacc'))
 TIMER_IRQ_MASK = ('mask_timer_irq_', 'unmask_timer_irq_', 'program_pit_')
@@ -3861,7 +3857,6 @@ GROUPS = {
     'upal': (344, BIOS_PALETTE_UPLOAD),
     'portio': (33, PORT_IO),
     **DESCRIPTOR_UNITS,
-    'openpart': (220, ()),
     'rtread': (275, ('read_',)),
     'rtwrite': (465, ('write_',)),
     'dwrite': (124, ('write_stream_descriptor_',)),
@@ -3900,7 +3895,7 @@ GROUPS = {
     'rtstric': (144, ASCII_CASE_COMPARISONS),
     'rtmemmv': (76, ('memmove_',)),
     'rtmemst': (24, ('memset_',)),
-    'rtopen': (36, ('open_',)),
+    'rtopen': (590, DOS_OPEN),
     'rtclose': (140, ('close_file_', 'freopen_')),
     'rtdocls': (137, ('__doclose_',)),
     'rttmp': (117, ('hex_digit_', '__MkTmpFile_')),
@@ -3910,7 +3905,6 @@ GROUPS = {
     'heaprsz': (259, NEAR_HEAP_RESIZE),
     'heapall': (594, NEAR_HEAP_ALLOCATE),
     'heapgrow': (334, NEAR_HEAP_GROWTH),
-    'dosbin': (101, DOS_BINARY_MODE),
     'dosacc': (59, DOS_ACCESS),
     'timerirq': (158, TIMER_IRQ_MASK),
     'audiocmd': (446, AUDIO_COMMAND_WRAPPERS),
@@ -5104,34 +5098,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 
 OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
-OBJECT_NAMES.update(dict.fromkeys((
-    'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_',
-    'open_file_path_', 'open_file_sentinel_', 'open_file_service_',
-    'open_file_test_', 'open_file_clear_', 'open_access_test_',
-    'open_handle_test_', 'open_terminal_check_', 'reject_existing_dos_file_',
-    'truncate_handle_', 'truncate_count_', 'truncate_service_',
-    'truncate_interrupt_', 'create_path_', 'create_attribute_',
-    'create_service_', 'create_interrupt_', 'prepare_dos_creation_attributes_',
-    'created_close_service_', 'reopen_path_', 'reopen_service_',
-    'truncate_close_service_', 'created_handle_clear_', 'derive_dos_handle_flags_',
-    'access_mode_readwrite_', 'access_mode_read_', 'access_mode_write_',
-    'access_mode_copy_', 'access_mode_text_', 'translation_test_',
-    'translation_copy_',
-), 'openpart'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['openpart'] = (
-    ('skip_dos_path_spaces_', 0),
-    ('combine_dos_open_mode_', 8),
-    ('open_existing_dos_file_', 15),
-    ('select_open_dos_handle_', 30),
-    ('check_existing_dos_handle_', 39),
-    ('reject_existing_dos_file_', 70),
-    ('truncate_open_dos_file_', 95),
-    ('create_open_dos_file_', 107),
-    ('prepare_dos_creation_attributes_', 123),
-    ('derive_dos_handle_flags_', 149),
-    ('apply_dos_access_mode_', 167),
-    ('select_dos_translation_', 194),
-)
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
     ('strncpy_', 0), ('format_integer_', 37), ('strncmp_', 64), ('strcat_', 105), ('copy_string_pair_', 152))
@@ -5408,9 +5374,6 @@ GROUPS['ovrflow'] = (18, ('stack_overflow_report_',))
 OBJECT_NAMES['stack_overflow_report_'] = 'ovrflow'
 COMPILER_GROUP_PUBLIC_LAYOUTS['ovrflow'] = (('report_stack_overflow_', 0),)
 
-GROUPS['openmode'] = (114, ('open_mode_lookup_', 'open_mode_publish_'))
-OBJECT_NAMES.update(dict.fromkeys(GROUPS['openmode'][1], 'openmode'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['openmode'] = (('apply_open_mode_', 0),)
 
 OBJECT_NAMES.update({
     'line_kernel_finish_': 'gfxlpre', 'text_rows_error_return_': 'stdrows',
@@ -5543,9 +5506,6 @@ for _raw in _EXTENDED_HIGH_BIT_SITES:
     OBJECT_NAMES[f'extended_high_bit_{_raw:x}_'] = 'pkdbl'
 
 OBJECT_NAMES['extend_double_exponent_limit_'] = 'pkdbl'
-OBJECT_NAMES['sopen_register_saves_'] = 'alstream'
-OBJECT_NAMES['sopen_mode_cursor_'] = 'rtopen'
-OBJECT_NAMES['sopen_register_restore_'] = 'adjbrk'
 OBJECT_NAMES['extend_integer_save_'] = 'extint'
 for _raw in (0x8f1a2, 0x8f1a3, 0x8f1ab, 0x8f1d5):
     OBJECT_NAMES[f'extend_integer_frame_{_raw:x}_'] = 'extint'
@@ -5644,16 +5604,8 @@ for _n in (7, 8, 10, 12):
 
 OBJECT_NAMES.update(dict.fromkeys(('free_scan_allocation_count_',), 'heapfld'))
 
-OBJECT_NAMES['apply_open_access_frame_'] = 'opnframe'
 OBJECT_NAMES['save_interrupt_register_block_'] = 'regsav'
 OBJECT_NAMES['load_interrupt_register_block_'] = 'regsav'
-from open_result_placements import OPEN_RESULT_OFFSETS
-OBJECT_NAMES.update({f'open_result_test_{raw:x}_': 'opnframe' for raw in OPEN_RESULT_OFFSETS})
-
-OBJECT_NAMES['open_translation_frame_'] = 'openpart'
-
-OBJECT_NAMES['prepare_open_translation_'] = 'opnframe'
-
 OBJECT_NAMES['sqrt_special_exponent_compare_'] = 'pksngl'
 
 

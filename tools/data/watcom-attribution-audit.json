@@ -1,15 +1,15 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "94512110fadc5293b17cbcaab9db3529199e01de5dc46c3f92bc5a8d1abbe4d4",
-  "report_sha256": "cf8ac6027826d7ecd90356680a0e15e9d3c8fa6d8c68cb43147ab4b72bc92418",
+  "build_inventory_sha256": "8283cf9007e39927aeb5bb49a941be4ac9919657b390262ffaa5340ef419e6aa",
+  "report_sha256": "65ff99e008af611ceb9695e44309fb60a8284264d3a55101f8cb129ee04f5ca1",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 374016,
+  "compiler_instructions": 374240,
   "compiler_tables_and_alignment": 5331,
-  "inline_assembly": 15141,
-  "standalone_assembly": 20151,
+  "inline_assembly": 15063,
+  "standalone_assembly": 20005,
   "unattributed": 0,
-  "measured_routines": 8222,
+  "measured_routines": 8179,
   "unresolved_routines": 0,
   "reviewed_transfer_sha256": "009f4005843cd57a51d538b9336722f29ee78d51d112015884e561da07aa78c9",
   "presentation_extent_evidence_sha256": "d1f8f788c9c37eca1f37e21962d4a194315c1cc8d61a00e55d89da91b5115d32",
@@ -778,6 +778,16 @@
       "source": "src/engine/pixels.c",
       "evidence": "tools/data/watcom-pixel-read-transfer.json",
       "sha256": "071c251de31a0fa2c15791e35f971814414d3dc4d0ccf4ef4a58be07bfe90d3b"
+    },
+    {
+      "source": "src/runtime/read_descriptor_raw.c",
+      "evidence": "tools/data/watcom-raw-read-transfer.json",
+      "sha256": "110de0ef4e3f3980c6e5b2e1e933f555e3312497e38e4cb967afb294e19f3038"
+    },
+    {
+      "source": "src/runtime/dos_stream_write.c",
+      "evidence": "tools/data/watcom-raw-write-transfer.json",
+      "sha256": "ed501a1605bb97ea281787be0b7b758a87bc7dfd1b2bfef372aac2bd4bd4baaf"
     }
   ],
   "standalone_transfers": [
@@ -1422,6 +1432,11 @@
       "source": "src/runtime/write_descriptor.c",
       "evidence": "tools/data/watcom-write-descriptor-transfer.json",
       "sha256": "cb2a32ace2e3b70fb039a7cdb69a5ce37a9c3d26fb40840219d296331f306d94"
+    },
+    {
+      "source": "src/runtime/open_file.c",
+      "evidence": "tools/data/watcom-open-descriptor-transfer.json",
+      "sha256": "653e65661237e17f86c2e2b73ecaad4888cc5cbe89e930a207669c15c52cae00"
     }
   ],
   "text_start_transfer_sha256": "3dc510d969ab9b6e9e4303a270862301002fa7dd39d5b6267b7cce1f2876978f",

@@ -107,7 +107,8 @@ check_heap_release {exe} {build}/heapfree.obj | heapfree heapul
 check_heap_resize {exe} {build}/heaprsz.obj | heaprsz heapfree heapul
 check_heap_allocate {exe} {build}/heapall.obj | heapall heapfree heapul
 check_heap_growth {exe} {build}/heapgrow.obj | heapgrow heapall heapul
-check_set_binary {exe} {build}/dosbin.obj | dosbin
+check_set_binary {exe} {build}/rtopen.obj | rtopen
+check_dos_open {exe} {build}/rtopen.obj | rtopen
 check_dos_access {exe} {build}/dosacc.obj | dosacc
 check_timer_irq_mask {exe} {build}/timerirq.obj | timerirq
 check_program_pit {exe} {build}/timerirq.obj | timerirq
@@ -559,7 +560,7 @@ check_fwrite_text {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_return {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_text_loop {exe} {build}/rtfwrite.obj | rtfwrite
 check_player_status_native {exe} {build}/adjpstat.obj | adjpstat
-check_dos_read {exe} {build}/rtread.obj | rtread
+check_dos_read {exe} {build}/rtread.obj --raw-object {build}/rawread.obj | rtread rawread
 check_fread_header {exe} {build}/rtfread.obj | rtfread
 check_fread_buffer {exe} {build}/rtfread.obj | rtfread
 check_board_setup {exe} {build} | boardset bsslots bsdepth bswalls bscenter bsmode bsheight bsangle

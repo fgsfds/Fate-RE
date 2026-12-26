@@ -98,7 +98,7 @@ segmented copies. These changes consolidate existing C coverage.
 
 [rtread](../src/runtime/read_descriptor.c) replaces the partial C objects,
 the shared `fwrite` epilogue and the remaining assembly of `read`. WCC386
-10.5 with `/4r /s /or /bt=dos` emits all four relative calls. Two inline
+10.5 with `/4r /s /or /ms /r /bt=dos` emits all four relative calls. Two inline
 DOS interrupts with carry conversion account for 12 bytes. The compiler
 generates the other 263. The [descriptor tests](../tools/check_dos_read.py)
 check in-place CR removal, the seek past Ctrl-Z, device reads and errors.
@@ -121,7 +121,7 @@ A return of -1 preserves the descriptor error. The [whole-call tests](../tools/c
 model these outcomes along with text mode, allocation and buffer flushing.
 
 [rtwrite](../src/runtime/write_descriptor.c) supplies the entire 465-byte
-DOS descriptor writer with WCC386 10.5 and `/4r /s /or /bt=dos`. In text
+DOS descriptor writer with WCC386 10.5 and `/4r /s /or /ms /r /bt=dos`. In text
 mode a CR can fill the buffer before the corresponding LF is consumed.
 After a short write, the result adds the bytes accepted by DOS in that
 chunk to the source count saved at the last successful flush. The
@@ -137,6 +137,39 @@ used a temporary register. Controlled builds of that candidate yielded
 the temporary and widened the mode and newline tests. Both controls
 used the same local mode union, omitting unrelated packed declarations
 that 10.0a rejects. These results describe that candidate alone.
+
+## Raw descriptors and file creation
+
+[Deer-RE's raw reader](https://github.com/fgsfds/Deer-RE/blob/2b9aa9897bba3e554a3cfe290b058da319d7012c/src/runtime/qread.c)
+passes the DOS function number in AH. Fate preserves a second copy of
+the result in EDX and masks the low error word in EAX. The cast alone
+selects a different five-byte instruction sequence. The
+[raw writer](https://github.com/fgsfds/Deer-RE/blob/2b9aa9897bba3e554a3cfe290b058da319d7012c/src/runtime/qwrit.c)
+and [seek declarations](https://github.com/fgsfds/Deer-RE/blob/2b9aa9897bba3e554a3cfe290b058da319d7012c/src/runtime/rtwrite.h)
+adapt earlier Fate work. Fate holds the low DOS error word across the
+status test and sets the write arguments in a different order. WCC386
+generates the stack frame, buffer spill and reload. Only the two
+interrupts and carry rotations remain inline in the 124-byte writer.
+
+[rtopen](../src/runtime/open_file.c) replaces 46 C placements and 146
+standalone bytes. `open` forwards a stack argument to `sopen`, which
+strips leading spaces, checks existing handles and reopens a newly
+created file with the requested sharing mode. A failed truncation
+retains its DOS error even if closing the handle fails. The third
+entry, `__set_binary`, updates the descriptor and uses IOCTL for devices.
+Its query clears AL and its update clears DH with `mov`. WCC386 chose
+`xor` for zero assignments. These four bytes are included in the 58
+inline bytes across the module.
+
+The five descriptor objects and the two item routines use WCC386 10.5
+with `/4r /s /or /ms /r /bt=dos`. The small model changes OMF frames
+from FLAT to the target itself. Both forms produced identical CODE
+in the five descriptor objects. The [stream checks](../experiments/conventional/check_streams.py)
+compare 2,430 bytes and 41 ordered fixups across seven whole members
+of Watcom 10.0a CLIB3R, allowing only the named symbol translations.
+The seven corresponding 10.5 library members do not match as whole
+segments. This distinguishes the runtime libraries even though 10.5
+can compile the matching code.
 
 ## Choosing a compiler for a trial
 

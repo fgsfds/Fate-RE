@@ -10,13 +10,12 @@ from unicorn.x86_const import (
     UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
 
-from le_fixups import read_le_fixups
-from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, bind_leaf_details, verify_leaf_relocations,
-)
+from verify_stream_items import StreamObject
 
-SYMBOL = 'write_stream_descriptor_'
-ENTRY = FUNCTION_ADDRESSES[SYMBOL]
+WRITE = StreamObject('write_stream_descriptor_', 0x6aebe, 124, (
+    (15, 'get_io_mode_'), (62, 'set_dos_errno_'), (110, 'set_errno_'),
+))
+ENTRY = WRITE.base
 GET_MODE, SET_ERRNO, SET_DOS_ERRNO = 0x65783, 0x6468e, 0x6571d
 BUFFER, STACK, STOP = 0x300000, 0x3f0000, 0x3ff000
 DESCRIPTOR, COUNT = 7, 12
@@ -96,12 +95,9 @@ def exercise(code, mode, seek_error, written, write_error):
 
 
 def check(executable, obj):
-    raw, length = LEAVES[SYMBOL]
-    expected = executable[raw:raw + length]
-    code, references = bind_leaf_details(obj, SYMBOL, DATA_OFFSETS, address=ENTRY,
-                                         functions=FUNCTION_ADDRESSES)
-    assert code == expected and not references
-    verify_leaf_relocations(code, references, read_le_fixups(executable)['pointers'], ENTRY)
+    code = WRITE.bind(executable, obj)
+    WRITE.check_frame(executable, obj)
+    expected = executable[WRITE.raw:WRITE.raw + WRITE.size]
     for body in (expected, code):
         for scenario in ((0, 0, COUNT, 0), (0, 0, 4, 0), (0, 0, 0, 0),
                          (0, 0, 0, 5), (0x80, 0, COUNT, 0), (0x80, 6, 0, 0)):

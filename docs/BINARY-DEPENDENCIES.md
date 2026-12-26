@@ -916,7 +916,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,936 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,790 bytes in the
 optional build. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -933,7 +933,6 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `spawn386` | 206 |
 | `hook387` | 278 |
 | `io386` | 49 |
-| `open` | 146 |
 | `sbrk386` | 113 |
 | `__stos` | 94 |
 | `fmemmove` | 89 |
@@ -945,7 +944,7 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `grownear` | 29 |
 | `setenvp` | 27 |
 | `strcat` | 8 |
-| Total | 2,936 |
+| Total | 2,790 |
 
 The [source allocator](../src/runtime/near_malloc.c) now supplies the entire
 227-byte `nmalloc` function, including 96 bytes previously selected from the
@@ -953,7 +952,10 @@ historical library. The [source reader](../src/runtime/read_descriptor.c)
 also supplies all 275 bytes of `read`, retiring the last 80 bytes selected
 from that member. The [source writer](../src/runtime/write_descriptor.c)
 supplies all 465 bytes of `write`, including the 203 previously selected
-from CLIB3R. These three archive members remain comparison references.
+from CLIB3R. The [open module](../src/runtime/open_file.c) supplies all
+590 bytes of open, shared open and binary mode selection, including the
+146 formerly selected from the archive. All four members remain useful
+comparison references.
 
 The selected bytes earn zero reconstructed C credit. The default source build
 is unchanged. Supply the authorized archive locally and keep it outside Git.

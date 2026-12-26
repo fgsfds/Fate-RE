@@ -12,6 +12,7 @@ from unicorn.x86_const import (
 from verify_c_leaf import FUNCTION_ADDRESSES
 from verify_stream_items import StreamObject
 
+RAW = StreamObject('read_descriptor_raw_', 0x649a9, 31, ((25, 'set_dos_errno_'),))
 READ = StreamObject('read_', 0x615f7, 275, (
     (13, 'get_io_mode_'), (33, 'set_errno_'), (95, 'set_dos_errno_'), (200, 'lseek_'),
 ))
@@ -128,6 +129,54 @@ def exercise(code, case):
     assert cpu.mem_read(BUFFER - 8, len(initial)) == initial[:8] + case.contents + initial[8 + len(case.contents):], case
 
 
+def exercise_raw(code, requested, transferred, error):
+    cpu = Uc(UC_ARCH_X86, UC_MODE_32)
+    cpu.mem_map(0, 0x400000)
+    cpu.mem_write(RAW.base, code)
+    cpu.mem_write(STACK, pack('<I', STOP))
+    cpu.reg_write(UC_X86_REG_ESP, STACK)
+    cpu.reg_write(UC_X86_REG_EAX, 7)
+    cpu.reg_write(UC_X86_REG_EDX, BUFFER)
+    cpu.reg_write(UC_X86_REG_EBX, requested)
+    for reg, value in zip(SAVED, POISON):
+        cpu.reg_write(reg, value)
+    calls = []
+
+    def interrupt(machine, number, _):
+        assert number == 0x21 and machine.reg_read(UC_X86_REG_EAX) >> 8 & 0xff == 0x3f
+        assert machine.reg_read(UC_X86_REG_EBX) == 7
+        assert machine.reg_read(UC_X86_REG_EDX) == BUFFER
+        assert machine.reg_read(UC_X86_REG_ECX) == requested
+        calls.append('read')
+        flags = machine.reg_read(UC_X86_REG_EFLAGS)
+        machine.reg_write(UC_X86_REG_EFLAGS, (flags & ~1) | int(bool(error)))
+        machine.reg_write(UC_X86_REG_EAX, 0x12340000 | error if error else transferred)
+
+    def dos_errno(machine, *_):
+        calls.append(machine.reg_read(UC_X86_REG_EAX))
+        machine.reg_write(UC_X86_REG_EAX, 0xffffffff)
+
+    target = FUNCTION_ADDRESSES['set_dos_errno_']
+    cpu.mem_write(target, b'\xc3')
+    cpu.hook_add(UC_HOOK_CODE, dos_errno, begin=target, end=target)
+    cpu.hook_add(UC_HOOK_INTR, interrupt)
+    cpu.emu_start(RAW.base, STOP, count=100)
+    assert cpu.reg_read(UC_X86_REG_EIP) == STOP and cpu.reg_read(UC_X86_REG_ESP) == STACK + 4
+    assert tuple(map(cpu.reg_read, SAVED)) == POISON
+    assert calls == (['read', error] if error else ['read'])
+    assert cpu.reg_read(UC_X86_REG_EAX) == (0xffffffff if error else transferred)
+
+
+def check_raw(image, obj):
+    compiled = RAW.bind(image, obj)
+    RAW.check_frame(image, obj)
+    tests = ((0, 0, 0), (32, 0, 0), (32, 5, 0), (0x10002, 0x10002, 0), (32, 0, 6))
+    for code in (image[RAW.raw:RAW.raw + RAW.size], compiled):
+        for test in tests:
+            exercise_raw(code, *test)
+    print(f'PASS: {len(tests)} original and restored raw read calls, wrong frame rejected')
+
+
 def check(image, obj):
     compiled = READ.bind(image, obj)
     READ.check_frame(image, obj)
@@ -153,5 +202,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
+    parser.add_argument('--raw-object', type=Path)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes())
+    executable = args.executable.read_bytes()
+    check(executable, args.object.read_bytes())
+    if args.raw_object:
+        check_raw(executable, args.raw_object.read_bytes())

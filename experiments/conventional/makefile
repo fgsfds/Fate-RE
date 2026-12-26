@@ -5,7 +5,7 @@ AR = wlib
 LD = wlink
 CFLAGS = /4r /s /or /bt=dos
 HOSTFLAGS = /4r /s /os /bt=dos
-ITEMFLAGS = /4r /s /or /ms /r /bt=dos
+STREAMFLAGS = /4r /s /or /ms /r /bt=dos
 GAME = interp.obj intdraw.obj
 BUILD = ksqrt.obj krand.obj slphgt.obj
 SUPPORT = host.obj state.obj returns.obj
@@ -125,17 +125,21 @@ openflag.obj : openflag.c
 rtdoopen.obj : rtdoopen.c rtstream.h
 rtclose.obj : rtclose.c rtstream.h
 rtfread.obj : rtfread.c rtstream.h
-    $(CC) rtfread.c $(ITEMFLAGS) /fo=$@
+    $(CC) rtfread.c $(STREAMFLAGS) /fo=$@
 rtfclose.obj : rtfclose.c rtstream.h
 rttmp.obj : rttmp.c
 rtdocls.obj : rtdocls.c rtstream.h
 rtfwrite.obj : rtfwrite.c rtstream.h
-    $(CC) rtfwrite.c $(ITEMFLAGS) /fo=$@
+    $(CC) rtfwrite.c $(STREAMFLAGS) /fo=$@
+rtopen.obj : rtopen.c dosmode.h
+    $(CC) rtopen.c $(STREAMFLAGS) /fo=$@
 rtlseek.obj : rtlseek.c
     $(CC) rtlseek.c /4r /s /bt=dos /fo=$@
 rtread.obj : rtread.c dosmode.h
+    $(CC) rtread.c $(STREAMFLAGS) /fo=$@
 clthunk.obj : clthunk.c
 rtwrite.obj : rtwrite.c dosmode.h
+    $(CC) rtwrite.c $(STREAMFLAGS) /fo=$@
 rtstack.obj : rtstack.c
     $(CC) rtstack.c /4r /s /bt=dos /fo=$@
 asciiup.obj : asciiup.c
@@ -156,6 +160,7 @@ doserrno.obj : doserrno.c
 erraddr.obj : erraddr.c
 rttell.obj : rttell.c
 dwrite.obj : dwrite.c
+    $(CC) dwrite.c $(STREAMFLAGS) /fo=$@
 iohost.obj : iohost.c rtstream.h
     $(CC) iohost.c $(HOSTFLAGS) /fo=$@
 errvals.obj : errvals.c
@@ -163,6 +168,7 @@ errvals.obj : errvals.c
 rtgetch.obj : rtgetch.c doskey.h
 rtflen.obj : rtflen.c
 rawread.obj : rawread.c
+    $(CC) rawread.c $(STREAMFLAGS) /fo=$@
 cldesc.obj : cldesc.c dosmode.h
 isatty.obj : isatty.c
 iomode.obj : iomode.c dosmode.h
@@ -172,7 +178,7 @@ dosdesc.obj : dosdesc.c dosmode.h
     $(CC) dosdesc.c /4r /s /or /os /bt=dos /fo=$@
 
 streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj rtfwrite.obj &
-              rtlseek.obj rtread.obj clthunk.obj rtwrite.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
+              rtopen.obj rtlseek.obj rtread.obj clthunk.obj rtwrite.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
               asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj &
               rtfgetc.obj pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj &
               rtstack.obj erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj &

@@ -1231,12 +1231,8 @@ LEAVES.update({
     'set_audio_flag_b_': (0x5acb9, 29),
     'abs_': (0x8592c, 7),
     'get_io_mode_': (0x8ad83, 85),
-    '__set_binary_': (0x86b51, 32),
-    'set_binary_device_get_': (0x86b71, 19),
-    'set_binary_dos_error_': (0x86b84, 13),
-    'set_binary_device_set_': (0x86b91, 27),
-    'set_binary_success_': (0x86bac, 2),
-    'set_binary_restore_': (0x86bae, 8),
+    'sopen_': (0x8698c, 453),
+    '__set_binary_': (0x86b51, 101),
     'set_io_mode_': (0x8add8, 21),
     'close_descriptor_': (0x8a220, 50),
     'isatty_': (0x8acf3, 30),
@@ -2704,11 +2700,6 @@ FUNCTION_ADDRESSES.update({
     'access_translate_': 0x6314d,
     'dosret0_': 0x65711,
     '__set_binary_': 0x61551,
-    'set_binary_device_get_': 0x61571,
-    'set_binary_dos_error_': 0x61584,
-    'set_binary_device_set_': 0x61591,
-    'set_binary_success_': 0x615ac,
-    'set_binary_restore_': 0x615ae,
     'runtime_init_': 0x6439c,
     'runtime_fini_': 0x64521,
     'write_console_and_exit_': 0x60199,
@@ -2901,6 +2892,10 @@ CODE_OFFSETS.update({
 # These small-model operands address the original DATA object through DS.
 # Each entry identifies the exact routine, operand, external, and opcode.
 SMALL_MODEL_DATA_REFERENCES = {
+    'sopen_': {
+        238: ('_file_creation_mask', b'\x33\x05'),
+        423: ('_default_file_mode', b'\x81\x3d'),
+    },
     'clear_text_region_': {
         22: ('_video_mode', b'\x66\x83\x3d'),
         31: ('_mono_text_selector', b'\x8e\x25'),
@@ -21236,24 +21231,6 @@ for _symbol, _raw, _public, _lo, _hi in (
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, __import__('heap_field_placements').CONTEXTS[_public][0])
 
-# Complete access-mode flag calculation in the active open frame.
-LEAF_CONTEXT_SHA256['apply_open_access_frame_'] = '2f8d5431bde338fe58a35dc254cd65a8d069281a80f44c8c682a40336ba51cf8'
-LEAF_CONTEXT_FIXUPS['apply_open_access_frame_'] = {}
-LEAVES['apply_open_access_frame_'] = (0x86af4, 41)
-LEAF_CODE_SLICES['apply_open_access_frame_'] = ('apply_open_access_frame_', 0, 41, 41)
-
-# Full translation-mode selection, including the default-mode reference.
-LEAF_CONTEXT_SHA256['select_dos_translation_'] = '9cbfdcc3f1bd6a0f42e587c58005ac13cc25003b480dc0e6d2b44c14c313948d'
-LEAF_CONTEXT_FIXUPS['select_dos_translation_'] = {14: ('_default_translation_mode', False)}
-LEAVES['open_translation_frame_'] = (0x86b25, 26)
-LEAF_CODE_SLICES['open_translation_frame_'] = ('select_dos_translation_', 0, 26, 26)
-
-# Native register setup following the access flag calculation.
-LEAF_CONTEXT_SHA256['prepare_open_translation_'] = '9f91fe1a701f270fde624115f1deabf146538800196786bb836f272b0ea7a5bb'
-LEAF_CONTEXT_FIXUPS['prepare_open_translation_'] = {}
-LEAVES['prepare_open_translation_'] = (0x86b1d, 8)
-LEAF_CODE_SLICES['prepare_open_translation_'] = ('prepare_open_translation_', 0, 8, 8)
-
 # The square-root special-value check uses the same native exponent comparison.
 LEAVES['sqrt_special_exponent_compare_'] = (0x9012f, 5)
 LEAF_CODE_SLICES['sqrt_special_exponent_compare_'] = ('pack_single_model_', 0x5e, 0x63, 156)
@@ -21446,47 +21423,7 @@ LEAVES['heap_region_test_'] = (0x8ac09, 2)
 LEAF_CODE_SLICES['heap_region_test_'] = ('is_contiguous_heap_region_', 2, 4, 25)
 LEAVES['heap_region_compare_'] = (0x8ac0d, 9)
 LEAF_CODE_SLICES['heap_region_compare_'] = ('is_contiguous_heap_region_', 7, 16, 25)
-LEAVES['skip_dos_path_spaces_'] = (0x86998, 8)
-LEAF_CODE_SLICES['skip_dos_path_spaces_'] = ('skip_dos_path_spaces_', 0, 8, 8)
-LEAVES['open_mode_mask_'] = (0x869a4, 5)
-LEAF_CODE_SLICES['open_mode_mask_'] = ('combine_dos_open_mode_', 0, 5, 7)
-LEAVES['open_mode_share_'] = (0x869b3, 2)
-LEAF_CODE_SLICES['open_mode_share_'] = ('combine_dos_open_mode_', 5, 7, 7)
-for _name, _raw, _public, _start, _end, _size in (('open_file_path_', 0x869b5, 'open_existing_dos_file_', 5, 7, 15), ('open_file_sentinel_', 0x869b7, 'open_existing_dos_file_', 0, 5, 15), ('open_file_service_', 0x869bc, 'open_existing_dos_file_', 7, 15, 15), ('open_file_test_', 0x869c8, 'select_open_dos_handle_', 0, 2, 9), ('open_file_clear_', 0x869cc, 'select_open_dos_handle_', 4, 6, 9)):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
-for _name, _raw, _start, _end in (('open_access_test_', 0x869d7, 0, 3), ('open_handle_test_', 0x869e0, 5, 8), ('open_terminal_check_', 0x869e5, 13, 22)):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('check_existing_dos_handle_', _start, _end, 31)
-LEAVES['reject_existing_dos_file_'] = (0x869f7, 25)
-LEAF_CODE_SLICES['reject_existing_dos_file_'] = ('reject_existing_dos_file_', 0, 25, 25)
-for _name, _raw, _public, _start, _end, _size in (('truncate_handle_', 0x86a1e, 'truncate_open_dos_file_', 2, 4, 12), ('truncate_count_', 0x86a20, 'truncate_open_dos_file_', 4, 6, 12), ('truncate_service_', 0x86a22, 'truncate_open_dos_file_', 0, 2, 12), ('truncate_interrupt_', 0x86a24, 'truncate_open_dos_file_', 6, 12, 12), ('create_path_', 0x86a89, 'create_open_dos_file_', 0, 2, 16), ('create_attribute_', 0x86a8b, 'create_open_dos_file_', 4, 10, 16), ('create_service_', 0x86a91, 'create_open_dos_file_', 2, 4, 16), ('create_interrupt_', 0x86a93, 'create_open_dos_file_', 10, 16, 16)):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
 DATA_OFFSETS['_file_creation_mask'] = 0x16ab0
-LEAVES['prepare_dos_creation_attributes_'] = (0x86a6f, 26)
-LEAF_CODE_SLICES['prepare_dos_creation_attributes_'] = ('prepare_dos_creation_attributes_', 0, 26, 26)
-
-for _name, _raw, _public, _start, _end, _size in (
-    ('created_close_service_', 0x86aa5, 'reject_existing_dos_file_', 2, 10, 25),
-    ('reopen_path_', 0x86abc, 'open_existing_dos_file_', 5, 7, 15),
-    ('reopen_service_', 0x86ac0, 'open_existing_dos_file_', 7, 15, 15),
-):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
-
-for _name, _raw, _public, _start, _end, _size in (
-    ('truncate_close_service_', 0x86a32, 'reject_existing_dos_file_', 0, 10, 25),
-    ('created_handle_clear_', 0x86ad4, 'select_open_dos_handle_', 4, 6, 9),
-):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
-
-LEAVES['derive_dos_handle_flags_'] = (0x86ae2, 18)
-LEAF_CODE_SLICES['derive_dos_handle_flags_'] = ('derive_dos_handle_flags_', 0, 18, 18)
-
-DATA_OFFSETS['_default_translation_mode'] = 0x1445d
-
 # The text row selector is bound as a complete compiler context. Each small
 # model DATA operand is pinned to its instruction prefix and target.
 FUNCTION_ADDRESSES.update({'configure_other_text_font_': 0x712b3,
@@ -22511,19 +22448,6 @@ LEAF_CONTEXT_FIXUPS['report_stack_overflow_'] = {
     1: ('_overflow_message', False), 11: ('fatal_runtime_error_', True),
 }
 
-# Handle-mode lookup and publication in the shared DOS open frame.
-LEAF_CONTEXT_SHA256['apply_open_mode_'] = '9ad54b98e9f3f50064304a150b0595ff2af9a412b3e3df13c922214ab14a8b80'
-LEAF_CONTEXT_FIXUPS['apply_open_mode_'] = {
-    0x7: ('get_io_mode_', True), 0x12: ('isatty_', True),
-    0x4e: ('_default_file_mode', False), 0x69: ('set_io_mode_', True),
-}
-for _symbol, _raw, _lo, _hi in (
-    ('open_mode_lookup_', 0x86adb, 4, 0xb),
-    ('open_mode_publish_', 0x86b3f, 0x66, 0x6f),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('apply_open_mode_', _lo, _hi, 114)
-
 # Additional exact spans found in the existing graphics and text compiler contexts.
 for _symbol, _raw, _public, _lo, _hi, _size in (
     ('line_kernel_finish_', 0x973af, 'dispatch_device_line_prefix_', 0xa3, 0xb8, 184),
@@ -22728,11 +22652,7 @@ for _raw, _field, _size in extended_field_placements():
     LEAF_CONTEXT_FIXUPS[_public] = {}
 
 LEAF_CONTEXT_SHA256['write_stream_descriptor_'] = 'c6bc51c4eb8bed9aed93f6703ed21469bf9d67b418d1b23e4e554fec2dec63ba'
-LEAF_CONTEXT_FIXUPS['write_stream_descriptor_'] = {
-    0x0f: ('get_io_mode_', True),
-    0x3e: ('set_dos_errno_', True),
-    0x6e: ('set_errno_', True),
-}
+LEAF_CONTEXT_RECORD_SHA256['write_stream_descriptor_'] = 'c50ae1f28af4e7a4399e9dc28ce02b6cc894def13e3f1963852b2dee136f1945'
 # Reuse the native slot-address calculation in additional x87 handlers.
 _X87_EXTRA_ADDRESSES = (
     (0x8d584, 'slot_address_ebx_'),
@@ -22776,16 +22696,6 @@ for _raw in _EXTENDED_HIGH_BIT_SITES:
 # Both conversions test the binary64 exponent limit in CX.
 LEAVES['extend_double_exponent_limit_'] = (0x8f1ec, 5)
 LEAF_CODE_SLICES['extend_double_exponent_limit_'] = ('pack_double_model_', 120, 125, 382)
-
-# Common register-save frame and variadic mode cursor in the DOS open path.
-LEAVES['sopen_register_saves_'] = (0x8698c, 5)
-LEAF_CODE_SLICES['sopen_register_saves_'] = ('allocate_stream_', 0, 5, 168)
-LEAVES['sopen_mode_cursor_'] = (0x86a69, 6)
-LEAF_CODE_SLICES['sopen_mode_cursor_'] = ('open_', 6, 12, 36)
-
-# Native register restoration shared with the DOS open path.
-LEAVES['sopen_register_restore_'] = (0x86b4b, 5)
-LEAF_CODE_SLICES['sopen_register_restore_'] = ('sbrk_', 198, 203, 204)
 
 # The signed integer expansion uses the compiler's EBX save and restore.
 LEAVES['extend_integer_save_'] = (0x8f192, 1)
@@ -23395,14 +23305,6 @@ for _raw in TOP_INDEX_OFFSETS:
     _symbol = f'x87_top_index_{_raw:x}_'
     LEAVES[_symbol] = (_raw, 13)
     LEAF_CODE_SLICES[_symbol] = ('load_x87_top_index_', 0, 13, 14)
-
-from open_result_placements import OPEN_RESULT_OFFSETS
-LEAF_CONTEXT_SHA256['save_open_result_'] = '1a7d9426fb3791815dc7cea232873443419e97217db1c01ef10986e9d7cdd487'
-LEAF_CONTEXT_FIXUPS['save_open_result_'] = {}
-for _raw in OPEN_RESULT_OFFSETS:
-    _symbol = f'open_result_test_{_raw:x}_'
-    LEAVES[_symbol] = (_raw, 6)
-    LEAF_CODE_SLICES[_symbol] = ('save_open_result_', 0, 6, 14)
 
 from x87_top_placements import STATUS_STORE_DX_OFFSETS, TAG_MERGE_AX_OFFSETS
 for _kind, _offsets, _public, _code in (

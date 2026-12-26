@@ -1,0 +1,40 @@
+{
+  "symbol": "write_stream_descriptor_",
+  "bytes": 124,
+  "previous_inline": 36,
+  "inline_bytes": 14,
+  "inline_offsets": [
+    [
+      36,
+      44
+    ],
+    [
+      77,
+      83
+    ]
+  ],
+  "before_sha256": "38c2942efdf4ded50bf8994fc65663706499023c1d32ca12586488f390d1eff7",
+  "after_sha256": "69ea818f465707ff5383459a93fa6d82736dc73c8eb5ce408d776305057b995c",
+  "marker_sha256": "00620663efd4b0d61e84d7d249665c8830a8a20b02418e28f722a64087d01217",
+  "transferred_ranges": [
+    [
+      0,
+      7
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      68,
+      71
+    ],
+    [
+      116,
+      123
+    ]
+  ],
+  "after_marker_sha256": "656880a7895ccef94b417321c478b0c2e8b15ada85558fe95c3be5d478c733cd",
+  "before_source_sha256": "029d0f090c5059bb4c051621283e84bfae3c42bd19e7a62a4b6e1e0e2b54838d",
+  "source_sha256": "06011e819ba1e3118ecd4c2d05291b4b173dffca244a3cad2ba9655ef67f0915"
+}
