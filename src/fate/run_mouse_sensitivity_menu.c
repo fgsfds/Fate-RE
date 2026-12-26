@@ -21,12 +21,12 @@ int run_mouse_sensitivity_menu(void)
     mouse_button_entries[0]->detail.slider.limit = 16;
     keep_sensitivity_item(mouse_button_entries[1])->detail.slider.value =
         (long)(mouse_y_scale * mouse_sensitivity_multiplier);
-    second = mouse_button_entries[1];
+    second = second_slider(mouse_button_entries[1]);
     running = keep_menu_running(1);
     second->detail.slider.limit = 16;
 
     while (running) {
-        short tile = keep_menu_tile(0x820);
+        short tile = menu_background(0x820);
         if (!(running = keep_menu_running(run_menu_loop(
                 &mouse_sensitivity_selection, 3,
                 keep_menu_tile_after_arguments(tile, &mouse_sensitivity_selection, 3, mouse_sensitivity_title),

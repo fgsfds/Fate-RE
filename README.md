@@ -13,17 +13,17 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 <!-- code-attribution:start -->
 ![Restored C, remaining assembly, precompiled libraries and conventional build coverage](docs/restoration-progress.svg)
 
-**Remaining assembly 6.389%** (26,490 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
+**Remaining assembly 6.388%** (26,487 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
 
 <details>
 <summary>CODE attribution and precompiled libraries</summary>
 
-Of 414,639 CODE bytes, the default build uses 11,358 standalone assembly bytes
+Of 414,639 CODE bytes, the default build uses 11,355 standalone assembly bytes
 (2.739%, including tables and alignment) and 15,132 inline bytes
 (3.649%). Together they make up the remaining assembly.
 
 C generated **373,742 instruction bytes (90.137%)**.
-Compiler tables and alignment account for 5,323 more bytes.
+Compiler tables and alignment account for 5,326 more bytes.
 All CODE bytes are now accounted for.
 
 Precompiled CODE comes from Watcom GRAPH.LIB (3,035), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,877).
@@ -32,7 +32,7 @@ The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matc
 Our source supplies the other 9,858 bytes of those members.
 
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
-supply 86,051 and 9,474 bytes respectively. GRAPH.LIB supplies
+supply 87,942 and 7,583 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
 
 </details>
@@ -40,13 +40,13 @@ supply 86,051 and 9,474 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 262,709 distinct CODE bytes (63.358%).
-WLINK placed 262,709 of those bytes (63.358% of demo CODE)
+WMAKE built 266,276 distinct CODE bytes (64.219%).
+WLINK placed 266,276 of those bytes (64.219% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **15,314 of 22,549 unique LE relocation
-sites in demo CODE (67.914%)**. This measures the
+The linked ranges contain **15,534 of 22,549 unique LE relocation
+sites in demo CODE (68.890%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -68,7 +68,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
 | Presentation, sound and settings | WLINK | 7,569 | 261 |
-| Menus, keyboard and save slots | WLINK | 7,288 | 429 |
+| Menus, configuration and save slots | WLINK | 10,855 | 649 |
 | Board updates, hit dispatch and input | WLINK | 9,176 | 633 |
 | Slot transfers, board entry and reciprocal | WLINK | 11,442 | 543 |
 | HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
@@ -83,10 +83,11 @@ table. Together the linked objects call 38 of the 41 TASM entries.
 The renderer reuses the cache, exit and DPMI routines, engine heap,
 geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members
 are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses
-interpolation, input, palette and four loose objects. The menu trial
-includes all six keyboard functions and retains six shared exits.
-WLINK also generates the 306 keyboard table fixups outside CODE.
-The menu cache uses a temporary target for the marker return.
+interpolation, input, palette and four loose objects. The menu trial links
+text selection and configuration to the menus, keyboard and mouse controls.
+WLINK resolves 376 pointers outside CODE, including 311 in the keyboard
+tables. The private row renderer and its preceding public remain outside
+the verified ranges. The menu cache uses a temporary target for the marker return.
 The HMI trial links 11 driver, timer and sample modules to the mixer
 service and both PCM dispatch tables. It emits 30 DATA pointers for
 the timer stack, driver services and error messages.

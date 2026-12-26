@@ -1,7 +1,6 @@
 #include "menucall.h"
 #include "keydata.h"
 extern unsigned key_confirm_selection;
-extern const char key_confirm_title[];
 extern MenuRecord *key_confirm_entries[];
 
 extern void reset_key_bindings(void);
@@ -18,8 +17,8 @@ void confirm_reset_key_bindings(void)
         short tile = keep_menu_tile(0x834);
         if (!(running = run_menu_loop(
                 &key_confirm_selection, 2,
-                keep_menu_tile_after_arguments(tile, &key_confirm_selection, 2, key_confirm_title),
-                key_menu_caption(key_confirm_title), key_confirm_entries)))
+                keep_menu_tile_after_arguments(tile, &key_confirm_selection, 2, KEY_DEFAULTS_TITLE),
+                key_menu_caption(KEY_DEFAULTS_TITLE), key_confirm_entries)))
             continue;
         switch (key_confirm_selection) {
         case 0:

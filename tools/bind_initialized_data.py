@@ -56,26 +56,33 @@ def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=Non
     return bytes(payload), targets
 
 
-# Opcode, DATA anchor, size and required leading string for local CONST uses.
+# Anchor, extent and valid PUSH/MOV operands for local string pools.
 LOCAL_STRINGS = {
-    'run_key_binding_menu_': (0x68, '_key_blank_name', 719, b'\0'),
-    'open_audio_detector_': (0xba, '_detector_filename', 11, b'hmidet.386\0'),
-    'load_audio_driver_image_': (0xba, '_driver_filename', 11, b'hmidrv.386\0'),
+    'confirm_reset_key_bindings_': ('_key_blank_name', 852, {0xb9: (b'KEYBOARD DEFAULTS',)}),
+    'run_key_binding_menu_': ('_key_blank_name', 852, {
+        0x68: (b'', b'%s %-6s'), 0xb9: (b'KEYBOARD CONFIG', b'PRESS A KEY', b'BAD CHOICE')}),
+    'run_keyboard_settings_': ('_key_blank_name', 852, {0xb9: (b'KEYBOARD OPTIONS',)}),
+    'open_audio_detector_': ('_detector_filename', 11, {0xba: (b'hmidet.386',)}),
+    'load_audio_driver_image_': ('_driver_filename', 11, {0xba: (b'hmidrv.386',)}),
 }
 
 
 def local_string(symbol, segments, fix, instruction):
-    """Check a PUSH or MOV of the first string in a compiler constant pool."""
+    """Validate a whole pooled string. The binder adds its OMF offset once."""
     kind, index = fix.target
     if (symbol not in LOCAL_STRINGS or kind != 0 or not 0 < index < len(segments)
             or fix.relative or fix.width != 4 or fix.location != 9
-            or fix.frame != (1, 2) or fix.displacement):
+            or fix.frame != (1, 2) or fix.displacement or len(instruction) != 5):
         raise ValueError(f'Unexpected string reference for {symbol}')
-    opcode, anchor, size, string = LOCAL_STRINGS[symbol]
+    anchor, size, allowed = LOCAL_STRINGS[symbol]
     pool = segments[index]
-    if (instruction != bytes((opcode, 0, 0, 0, 0)) or not pool or pool['name'] != 'CONST'
-            or pool['cls'] != 'DATA' or len(pool['data']) != size or not pool['data'].startswith(string)):
-        raise ValueError(f'Unexpected string pool or load for {symbol}')
+    if not pool or pool['name'] != 'CONST' or pool['cls'] != 'DATA' or len(pool['data']) != size:
+        raise ValueError(f'Unexpected string pool for {symbol}')
+    data = pool['data']
+    off = int.from_bytes(instruction[1:], 'little')
+    if (off >= size or (off and data[off - 1]) or (off and not data[off])
+            or not any(data.startswith(label + b'\0', off) for label in allowed.get(instruction[0], ()))):
+        raise ValueError(f'Unexpected string operand for {symbol}')
     return anchor
 
 

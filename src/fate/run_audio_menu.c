@@ -1,6 +1,15 @@
+#include "menuinit.h"
 #include "menucall.h"
 
+extern MenuRecord audio_records[];
 extern MenuRecord *audio_entries[];
+
+void initialize_audio_menu(void)
+{
+    int index;
+    INIT_ENTRIES(index, audio_entries, audio_records, 5);
+}
+
 extern unsigned audio_menu_selection;
 extern const char audio_menu_title[];
 
@@ -37,12 +46,12 @@ int run_audio_menu(void)
     value = get_audio_level_b();
     keep_audio_menu_item(audio_entries[1])->detail.slider.value = value;
     audio_entries[0]->detail.slider.limit = 16;
-    second = audio_entries[1];
+    second = second_slider(audio_entries[1]);
     running = keep_menu_running(1);
     second->detail.slider.limit = 16;
 
     while (running) {
-        short tile = keep_menu_tile(0x821);
+        short tile = menu_background(0x821);
         if (!(running = keep_menu_running(run_menu_loop(
                 &audio_menu_selection, 5,
                 keep_menu_tile_after_arguments(tile, &audio_menu_selection, 5, audio_menu_title),

@@ -153,6 +153,8 @@ def code_images(objects, binaries, *, exclude_offsets=(), exclude_ranges=()):
 
 
 def data_images(objects, binaries, library):
+    from verify_initialized_suite import section_verifiers
+    modules = {name + '.obj': owner for name, owner in section_verifiers().items()}
     network = {name: offset for name, offset, _, _ in SCALARS}
     for row in read_inventory('matching-initialized'):
         if 'binary' in row:
@@ -172,13 +174,12 @@ def data_images(objects, binaries, library):
                 payload, targets = bind_descriptor_defaults(blob)
                 if len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']:
                     raise ValueError('Verified descriptor defaults changed')
-            elif name in ('timstate.obj', 'hmidata.obj', 'hmiimage.obj', 'hmindet.obj',
-                          'dmstate.obj', 'mixstate.obj'):
-                from verify_hmi_state import sections
-                kind, offset, payload, targets, _ = sections(name[:-4], blob)[row['object_segment']]
+            elif name in modules:
+                verifier = modules[name]
+                kind, offset, payload, targets, _ = verifier.sections(name[:-4], blob)[row['object_segment']]
                 if (kind != row['kind'] or offset != int(row['ds_offset'], 16)
                         or len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']):
-                    raise ValueError(f'Verified HMI data changed: {name}')
+                    raise ValueError(f'Verified module data changed: {name}')
             elif name == 'keyunit.obj':
                 from verify_key_bindings import sections
                 anchor, payload, targets = sections(blob)[row['object_segment']]

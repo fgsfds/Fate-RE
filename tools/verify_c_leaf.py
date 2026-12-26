@@ -11,6 +11,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
+from bind_initialized_data import LOCAL_STRINGS, local_string
 from compare_exe import TARGET_SHA256
 from match_objects import read_object
 from omf_fixups import Reader, read_externals, read_fixups
@@ -937,9 +938,8 @@ LEAVES['run_mouse_button_menu_'] = (0x601bc, 550)
 DATA_OFFSETS.update({
     '_mouse_row_format': 0x122c, '_mouse_blank': 0x1232,
     '_mouse_empty_format': 0x1233, '_mouse_menu_title': 0x123b,
-    '_mouse_menu_prompt': 0x1248, '_mouse_action_labels': 0x13558,
-    '_mouse_bindings': 0x139f4, '_mouse_button_names': 0x139f7,
-    '_mouse_menu_entries': 0x1741f4, '_mouse_menu_rows': 0x174268,
+    '_mouse_menu_prompt': 0x1248,
+    '_mouse_button_names': 0x139f7,
     '_mouse_menu_selection': 0x1745ac, '_mouse_buttons': 0x7dee2,
 })
 LEAVES['append_configuration_section_'] = (0x5b52c, 164)
@@ -1132,11 +1132,7 @@ LEAVES.update({
     'setsprite_': (0x75cf6, 98),
     'report_game_error_': (0x4c003, 39),
     'audio_source_attenuation_': (0x5a3b6, 101),
-    'run_help_page_menu_': (0x5fd53, 95),
-    'run_first_help_pages_': (0x5fdb2, 78),
-    'run_second_help_pages_': (0x5fe00, 113),
     'menu_glyph_tile_': (0x5da99, 117),
-    'run_help_submenu_': (0x5fe71, 58),
     'stop_sound_': (0x5a282, 140),
     'initialize_sound_slots_': (0x5a113, 227),
     'initialize_game_audio_': (0x5a05a, 185),
@@ -1578,10 +1574,7 @@ LEAVES.update({
     'get_audio_flag_b_': (0x5ac93, 9),
     'video_mode_name_': (0x5c1f4, 8),
     'initialize_demo_menu_': (0x5fcbe, 39),
-    'initialize_difficulty_menu_': (0x60444, 39),
-    'initialize_audio_menu_': (0x60504, 39),
     'initialize_control_limits_menu_': (0x60634, 39),
-    'initialize_help_menus_': (0x5fce8, 107),
     'initialize_mouse_menus_': (0x5ff24, 73),
     'initialize_key_menu_': (0x5f945, 107),
     'reset_key_bindings_': (0x5fa2c, 23),
@@ -1620,10 +1613,9 @@ EMPTY_LEVEL_SCRIPTS = {
     for index in range(count)
 }
 LEAVES['address_cga_two_bit_prefix_'] = (0x9575e, 22)
-EMPTY_GAME_HOOKS = {**EMPTY_LEVEL_SCRIPTS, 'empty_menu_hook_': (0x5ff20, 1)}
-DISABLED_MENU_HOOKS = {'disabled_menu_hook_': (0x5ff21, 3), 'new_game_disabled_': (0x5fce5, 3)}
-LEAVES.update(EMPTY_GAME_HOOKS)
-LEAVES.update(DISABLED_MENU_HOOKS)
+LEAVES.update(EMPTY_LEVEL_SCRIPTS)
+LEAVES.update({'empty_menu_hook_': (0x5ff20, 1), 'disabled_menu_hook_': (0x5ff21, 3),
+               'new_game_disabled_': (0x5fce5, 3)})
 
 DATA_OFFSETS.update({
     '_audio_level_a': 0x12cdc,
@@ -2241,7 +2233,6 @@ DATA_OFFSETS.update({
     '_confirm_menu_title': 0xd65,
     '_key_confirm_selection': 0x174258,
     '_key_confirm_title': 0x1086,
-    '_mouse_settings_selection': 0x1745ac,
     '_mouse_settings_title': 0x125b,
     '_key_settings_selection': 0x174260,
     '_key_settings_title': 0x10c7,
@@ -2285,7 +2276,6 @@ DATA_OFFSETS.update({
     '_game_configuration_filename': 0xce4,
     '_mouse_button_bindings': 0x139f4,
     '_pending_mouse_action': 0x13a89,
-    '_mouse_action_keys': 0x1363d,
     '_mouse_key_state': 0x6793c,
     '_previous_mouse_action': 0x13a8d,
     '_mouse_input_actions': 0x7defc,
@@ -3892,8 +3882,7 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             generated_code_bindings[offset] = value
             continue
         # These modules address a local CONST pool in the same object.
-        pooled = fix.target[0] == 0 and public_name in (
-            'run_key_binding_menu_', 'open_audio_detector_', 'load_audio_driver_image_')
+        pooled = fix.target[0] == 0 and public_name in LOCAL_STRINGS
         if fix.location != 9 or (fix.target[0] != 2 and not pooled):
             raise ValueError('Unsupported leaf relocation')
         # Small-model Watcom emits frame-by-target near calls. Both addresses
@@ -3902,7 +3891,6 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                             and not fix.displacement and offset > 0
                             and code[offset-1:offset+4] == b'\xe8\x00\x00\x00\x00')
         if pooled:
-            from bind_initialized_data import local_string
             name = local_string(public_name, segments, fix, code[offset-1:offset+4])
         elif not 0 < fix.target[1] < len(externals):
             raise ValueError('External index outside table')

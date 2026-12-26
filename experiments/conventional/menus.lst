@@ -1,2 +1,8 @@
+-+ctlmenu.obj
+-+audmenu.obj
+-+diffmenu.obj
+-+mouseui.obj
+-+helpmenu.obj
+-+demomenu.obj
 -+keyunit.obj
 -+menuunit.obj

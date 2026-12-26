@@ -16,13 +16,13 @@ RECORDS, LABELS, NAMES = 0x300000, 0x310000, 0x320000
 BASE, FIXTURE = 0x80000, 'mouse-button-menu'
 OFFSETS = dict(
     _mouse_row_format=0x122c, _mouse_blank=0x1232, _mouse_empty_format=0x1233,
-    _mouse_menu_title=0x123b, _mouse_menu_prompt=0x1248, _mouse_action_labels=0x13558,
-    _mouse_bindings=0x139f4, _mouse_button_names=0x139f7, _mouse_menu_entries=0x1741f4,
-    _mouse_menu_rows=0x174268, _mouse_menu_selection=0x1745ac, _mouse_buttons=0x7dee2,
+    _mouse_menu_title=0x123b, _mouse_menu_prompt=0x1248, _key_actions=0x13554,
+    _mouse_button_bindings=0x139f4, _mouse_button_names=0x139f7, _key_entries=0x1741f4,
+    _key_menu_rows=0x174268, _mouse_menu_selection=0x1745ac, _mouse_buttons=0x7dee2,
 )
 FUNCTIONS = dict(presentation_input_=POLL, draw_menu_frame_=DRAW,
                  run_menu_loop_=MENU, format_string_=FORMAT)
-DATA = {name.removeprefix('_mouse_'): BASE + offset for name, offset in OFFSETS.items()}
+DATA = {name.removeprefix('_mouse_').lstrip('_'): BASE + offset for name, offset in OFFSETS.items()}
 
 
 def named_cases():
@@ -70,18 +70,18 @@ def expected_bindings(case):
 
 
 def exercise(body, case):
-    writable = [Region('bindings', DATA['bindings'], 3),
-                Region('rows', DATA['menu_rows'], 25 * 30)]
+    writable = [Region('bindings', DATA['button_bindings'], 3),
+                Region('rows', DATA['key_menu_rows'], 25 * 30)]
     writable.extend(Region(f'value{index}', RECORDS + index * 21 + 7, 4) for index in range(25))
     contract = Contract(ENTRY, STOP, STACK, 4,
                         preserved=('ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp'), results=('eax',))
     machine = Machine(contract, body, writable)
-    machine.write(DATA['bindings'], bytes(case['bindings']))
-    machine.write(DATA['menu_rows'], b'\xaa' * 750)
+    machine.write(DATA['button_bindings'], bytes(case['bindings']))
+    machine.write(DATA['key_menu_rows'], b'\xaa' * 750)
     for index in range(25):
-        machine.write(DATA['menu_entries'] + index * 4, pack('<I', RECORDS + index * 21))
+        machine.write(DATA['key_entries'] + index * 4, pack('<I', RECORDS + index * 21))
         machine.write(RECORDS + index * 21, b'\x55' * 21)
-        machine.write(DATA['action_labels'] + index * 8, pack('<I', LABELS + index * 40))
+        machine.write(DATA['key_actions'] + index * 8, pack('<II', index, LABELS + index * 40))
     for button in range(3):
         machine.write(DATA['button_names'] + button * 4, pack('<I', NAMES + button * 16))
     events = iter(case['events'])
@@ -90,8 +90,8 @@ def exercise(body, case):
 
     def format_row(cpu):
         destination, fmt, label, button = unpack('<4I', cpu.read(cpu.register('esp') + 4, 16))
-        assert DATA['menu_rows'] <= destination < DATA['menu_rows'] + 750
-        assert (destination - DATA['menu_rows']) % 30 == 0
+        assert DATA['key_menu_rows'] <= destination < DATA['key_menu_rows'] + 750
+        assert (destination - DATA['key_menu_rows']) % 30 == 0
         assert label in {LABELS + index * 40 for index in range(25)}
         assert fmt in (DATA['row_format'], DATA['empty_format'])
         assert button in (DATA['blank'], NAMES, NAMES + 16, NAMES + 32)
@@ -105,7 +105,7 @@ def exercise(body, case):
         rows, = unpack('<I', cpu.read(cpu.register('esp') + 4, 4))
         args = tuple(cpu.register(name) for name in ('eax', 'edx', 'ebx', 'ecx'))
         assert args == (DATA['menu_selection'], 25, 0x83d, DATA['menu_title'])
-        assert rows == DATA['menu_entries']
+        assert rows == DATA['key_entries']
         current = next(events, None)
         cpu.record('menu', *args, rows, current['selection'] if current else -1)
         if current:
@@ -128,7 +128,7 @@ def exercise(body, case):
         rows, = unpack('<I', cpu.read(cpu.register('esp') + 4, 4))
         args = tuple(cpu.register(name) for name in ('eax', 'edx', 'ebx', 'ecx'))
         assert args == (current['selection'], 25, 0x83d, DATA['menu_prompt'])
-        assert rows == DATA['menu_entries']
+        assert rows == DATA['key_entries']
         cpu.record('draw', *args, rows)
         return {'eax': 0xdeadface}
 

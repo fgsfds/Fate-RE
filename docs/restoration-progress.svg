@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 552" width="960" height="552"
      role="img" aria-labelledby="title desc">
   <title id="title">Fate-RE source restoration and conventional build coverage</title>
-  <desc id="desc">Of 414,639 CODE bytes, C generated 373,742 instruction bytes. Source assembly accounts for 26,490 bytes (6.389%), including 15,132 inline and 11,358 standalone. Precompiled libraries supply 9,084 bytes (2.191%). Compiler tables and alignment use 5,323 bytes. 0 bytes remain unclassified. WMAKE trials cover 262,709 bytes, including 262,709 linked by WLINK. The linked ranges contain 15,314 of 22,549 LE sites in CODE.</desc>
+  <desc id="desc">Of 414,639 CODE bytes, C generated 373,742 instruction bytes. Source assembly accounts for 26,487 bytes (6.388%), including 15,132 inline and 11,355 standalone. Precompiled libraries supply 9,084 bytes (2.191%). Compiler tables and alignment use 5,326 bytes. 0 bytes remain unclassified. WMAKE trials cover 266,276 bytes, including 266,276 linked by WLINK. The linked ranges contain 15,534 of 22,549 LE sites in CODE.</desc>
   <rect width="960" height="552" rx="16" fill="#101b2b"/>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="36" y="45" fill="#f4f8fc" font-size="26" font-weight="700">Source restoration</text>
@@ -10,25 +10,25 @@
     <text x="36" y="131" fill="#f4f8fc" font-size="18" font-weight="600">C instructions</text>
     <text x="36" y="155" fill="#b1c1d3" font-size="16" font-weight="400">373,742 bytes</text>
     <rect x="36.00" y="178" width="800.41" height="14" fill="#67e5c2"/>
-    <text x="258" y="103" fill="#ffc37c" font-size="36" font-weight="700">6.389%</text>
+    <text x="258" y="103" fill="#ffc37c" font-size="36" font-weight="700">6.388%</text>
     <text x="258" y="131" fill="#f4f8fc" font-size="18" font-weight="600">Remaining assembly</text>
-    <text x="258" y="155" fill="#b1c1d3" font-size="16" font-weight="400">26,490 bytes</text>
+    <text x="258" y="155" fill="#b1c1d3" font-size="16" font-weight="400">26,487 bytes</text>
     <rect x="836.41" y="178" width="56.73" height="14" fill="#ffc37c"/>
     <text x="480" y="103" fill="#75bdff" font-size="36" font-weight="700">2.191%</text>
     <text x="480" y="131" fill="#f4f8fc" font-size="18" font-weight="600">Precompiled libraries</text>
     <text x="480" y="155" fill="#b1c1d3" font-size="16" font-weight="400">9,084 bytes</text>
-    <rect x="893.15" y="178" width="19.45" height="14" fill="#75bdff"/>
+    <rect x="893.14" y="178" width="19.45" height="14" fill="#75bdff"/>
     <text x="702" y="103" fill="#b5b1ff" font-size="36" font-weight="700">1.284%</text>
     <text x="702" y="131" fill="#f4f8fc" font-size="18" font-weight="600">C tables &amp; alignment</text>
-    <text x="702" y="155" fill="#b1c1d3" font-size="16" font-weight="400">5,323 bytes</text>
-    <rect x="912.60" y="178" width="11.40" height="14" fill="#b5b1ff"/>
+    <text x="702" y="155" fill="#b1c1d3" font-size="16" font-weight="400">5,326 bytes</text>
+    <rect x="912.59" y="178" width="11.41" height="14" fill="#b5b1ff"/>
     <text x="36" y="234" fill="#f4f8fc" font-size="20" font-weight="700">Assembly from source</text>
-    <text x="924" y="233" fill="#b1c1d3" font-size="16" font-weight="400" text-anchor="end">26,490 bytes in total</text>
+    <text x="924" y="233" fill="#b1c1d3" font-size="16" font-weight="400" text-anchor="end">26,487 bytes in total</text>
     <text x="36" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Inline assembly</text>
     <text x="36" y="295" fill="#ffc37c" font-size="21" font-weight="600">15,132 B</text>
     <text x="157" y="295" fill="#f4f8fc" font-size="18" font-weight="400">3.649%</text>
     <text x="480" y="266" fill="#b1c1d3" font-size="17" font-weight="400">Standalone assembly, tables &amp; alignment</text>
-    <text x="480" y="295" fill="#ffc37c" font-size="21" font-weight="600">11,358 B</text>
+    <text x="480" y="295" fill="#ffc37c" font-size="21" font-weight="600">11,355 B</text>
     <text x="601" y="295" fill="#f4f8fc" font-size="18" font-weight="400">2.739%</text>
     <rect x="36.00" y="322" width="888.00" height="1" fill="#304056"/>
     <text x="36" y="365" fill="#f4f8fc" font-size="24" font-weight="700">Conventional build trials</text>
@@ -36,21 +36,21 @@
     <text x="36" y="407" fill="#75bdff" font-size="18" font-weight="700">WMAKE</text>
     <text x="152" y="407" fill="#b1c1d3" font-size="17" font-weight="400">19 groups</text>
     <rect x="243.00" y="395" width="426.00" height="10" fill="#304056"/>
-    <rect x="243.00" y="395" width="269.91" height="10" fill="#75bdff"/>
-    <text x="804" y="407" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">262,709 B</text>
-    <text x="924" y="407" fill="#75bdff" font-size="18" font-weight="700" text-anchor="end">63.358%</text>
+    <rect x="243.00" y="395" width="273.57" height="10" fill="#75bdff"/>
+    <text x="804" y="407" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">266,276 B</text>
+    <text x="924" y="407" fill="#75bdff" font-size="18" font-weight="700" text-anchor="end">64.219%</text>
     <text x="36" y="447" fill="#67e5c2" font-size="18" font-weight="700">WLINK</text>
     <text x="152" y="447" fill="#b1c1d3" font-size="17" font-weight="400">19 groups</text>
     <rect x="243.00" y="435" width="426.00" height="10" fill="#304056"/>
-    <rect x="243.00" y="435" width="269.91" height="10" fill="#67e5c2"/>
-    <text x="804" y="447" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">262,709 B</text>
-    <text x="924" y="447" fill="#67e5c2" font-size="18" font-weight="700" text-anchor="end">63.358%</text>
+    <rect x="243.00" y="435" width="273.57" height="10" fill="#67e5c2"/>
+    <text x="804" y="447" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">266,276 B</text>
+    <text x="924" y="447" fill="#67e5c2" font-size="18" font-weight="700" text-anchor="end">64.219%</text>
     <text x="36" y="487" fill="#b5b1ff" font-size="18" font-weight="700">LE sites</text>
     <text x="152" y="487" fill="#b1c1d3" font-size="17" font-weight="400">covered</text>
     <rect x="243.00" y="475" width="426.00" height="10" fill="#304056"/>
-    <rect x="243.00" y="475" width="289.32" height="10" fill="#b5b1ff"/>
-    <text x="804" y="487" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">15,314 / 22,549</text>
-    <text x="924" y="487" fill="#b5b1ff" font-size="18" font-weight="700" text-anchor="end">67.914%</text>
+    <rect x="243.00" y="475" width="293.47" height="10" fill="#b5b1ff"/>
+    <text x="804" y="487" fill="#f4f8fc" font-size="17" font-weight="400" text-anchor="end">15,534 / 22,549</text>
+    <text x="924" y="487" fill="#b5b1ff" font-size="18" font-weight="700" text-anchor="end">68.890%</text>
     <text x="36" y="529" fill="#b1c1d3" font-size="16" font-weight="400">WMAKE includes the WLINK trials. The full build still uses Python to place code and emit LE fixups.</text>
   </g>
 </svg>

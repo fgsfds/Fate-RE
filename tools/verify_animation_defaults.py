@@ -33,11 +33,6 @@ def verify(exe, blob):
     return verify_scalars(exe, blob, RAW, DS, SIZE, PUBLICS)
 
 
-def verify_mouse(exe, blob):
-    return verify_scalars(exe, blob, 0xaf081, 0x13a81, 8,
-                          [('_mouse_x_scale', 0), ('_mouse_y_scale', 4)])
-
-
 def verify_navigation(exe, blob):
     return verify_scalars(exe, blob, 0xa031c, 0x4d1c, 56008, [('_board_path_data', 0)])
 
@@ -61,7 +56,7 @@ def verify_sprite_defaults(exe, blob):
 
 
 SCALAR_OBJECTS = {
-    'animdefs': verify, 'mousedef': verify_mouse,
+    'animdefs': verify,
     'navdata': verify_navigation, 'framedat': verify_frames,
     'svtext': verify_slot_strings, 'sprdefs': verify_sprite_defaults,
 }

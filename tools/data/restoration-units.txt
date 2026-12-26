@@ -121,7 +121,6 @@ runtime/software_float_widen fltwiden /4r /s /or /bt=dos
 runtime/dos_errno doserrno
 runtime/float_integer_conversions fltint /4r /s /bt=dos
 runtime/parse_command_line crtparse /3r /s /bt=dos
-fate/apply_mouse_button_binding mouseact /3r /s /bt=dos
 runtime/restore_graphics_cursor restcur
 runtime/find_legacy_palette_index oldpal
 runtime/delimiter_map delimmap
@@ -206,7 +205,6 @@ runtime/dos_runtime_transfers rtthunk
 runtime/dos_interrupt_vectors rtgetvec /4r /s /or /os /bt=dos
 runtime/errno errno
 runtime/error_addresses erraddr
-fate/mouse_scale mouscale
 runtime/graphics_state gfxstate
 runtime/graphics_device gfxdev
 runtime/viewport_bitmap_size vpbits /4r /s /or /os /bt=dos
@@ -240,9 +238,7 @@ fate/dispatch_hit_event hitdisp
 fate/palette_fade palfade /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/frame_timing frmtime
 fate/menu_state state
-fate/help_pages helppage
 fate/empty_game_hooks lvlstub
-fate/disabled_menu_hooks menuhook
 fate/pan_sector_registration panreg
 fate/video_settings_help vidhelp
 fate/video_text vidtext
@@ -261,19 +257,17 @@ runtime/fpu_address_ebp_disp32 fpu32ebp /3r /s /or /bt=dos
 engine/sprite_column_setup sprsetup
 engine/reverse_span_setup revspan
 engine/translucency_mode transmod /4r /s /os /bt=dos
-fate/menu_entries menuinit
 fate/key_bindings keyunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/menus menuunit /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/select_vesa_draw_page vesapage
 fate/draw_weapon_overlay weapover
 fate/preload_game_tiles pretiles
+fate/demo_menu demomenu
+fate/help_menu helpmenu
+fate/mouse_menu mouseui /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/run_difficulty_menu diffmenu
-fate/run_help_menu helpmenu /4r /s /bt=dos
-fate/run_mouse_settings mouseset /4r /s /bt=dos
-fate/run_audio_menu audmenu /4r /s /bt=dos
-fate/run_control_limits_menu ctlmenu /4r /s /bt=dos
-fate/run_mouse_sensitivity_menu mousesen /4r /s /bt=dos
-fate/run_mouse_button_menu mousebtn
+fate/run_audio_menu audmenu
+fate/run_control_limits_menu ctlmenu
 fate/game_config gamecfg
 fate/initialize_game_subsystems gameinit
 fate/initialize_ripple_tables ripinit
@@ -299,7 +293,6 @@ fate/terminal_and_inventory_defaults termdata
 fate/actor_initial_state actstate
 fate/interaction_sprite_templates sprdefs
 fate/interaction_configuration cfgdata
-fate/mouse_defaults mousedef
 engine/sprite_position sprpos
 engine/spritelists sprlists
 engine/loadtables loadtabl
@@ -1214,8 +1207,9 @@ runtime/fp_constants fpconst /4r /s /or /os /bt=dos
 runtime/runtime_data_defaults rtdefs /4r /s /or /os /bt=dos
 runtime/dos_descriptor_defaults dosdesc /4r /s /or /os /bt=dos
 fate/keyboard_ascii_tables keyascii /4r /s /or /os /bt=dos
-fate/configuration_menu_captions cfgmenu /4r /s /or /os /bt=dos
-fate/main_menu_captions capmain /4r /s /or /os /bt=dos
+fate/main_menu_records capmain
+fate/configuration_menu_records cfgmenu /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
+fate/control_menu_records dlgstate
 runtime/graphics_vendor_modes gfxvmod /4r /s /or /os /bt=dos
 runtime/graphics_planar_maps gfxmaps /4r /s /or /os /bt=dos
 runtime/graphics_crt_timing gfxcrt /4r /s /or /os /bt=dos

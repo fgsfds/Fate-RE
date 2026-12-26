@@ -714,12 +714,6 @@ NON_ROUTINE_UNITS = [
     ('raster_alignment_752a4', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x752a4, 12, {}),
     ('raster_alignment_75307', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x75307, 9, {}),
     ('retrace_alignment', 'fate/wait_vertical_retrace.asm', 'wait_vertical_retrace.bin', 0x40b81, 1, {}),
-    ('difficulty_dispatch_alignment', 'fate/run_difficulty_menu.asm', 'run_difficulty_menu.bin', 0x3ae6b, 1,
-     {}),
-    ('audio_dispatch_alignment', 'fate/run_audio_menu.asm', 'run_audio_menu.bin', 0x3af2b, 1,
-     {}),
-    ('help_dispatch_alignment', 'fate/run_help_menu.asm', 'run_help_menu.bin', 0x3a8ab, 1,
-     {}),
     ('apply_video_mode_alignment', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x370ec, 2,
      {}),
     ('parse_video_mode_alignment', 'fate/parse_video_mode.asm', 'parse_video_mode.bin', 0x36bfc, 2,
@@ -797,9 +791,6 @@ PUBLIC_ENTRIES = {
     'step_cga_up_alternate': 0x71e28,
 }
 NON_ROUTINE_KINDS['apply_video_mode_alignment'] = 'alignment before dispatch table'
-NON_ROUTINE_KINDS['help_dispatch_alignment'] = 'alignment before dispatch table'
-NON_ROUTINE_KINDS['difficulty_dispatch_alignment'] = 'alignment before dispatch table'
-NON_ROUTINE_KINDS['audio_dispatch_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['retrace_alignment'] = 'alignment before retrace routine'
 NON_ROUTINE_KINDS['raster_alignment_75075'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_75112'] = 'alignment between raster routines'
@@ -875,9 +866,6 @@ GROUP_SLICES = {
     'raster_alignment_752a4': (28, 49),
     'raster_alignment_75307': (40, 49),
     'retrace_alignment': (0, 24),
-    'difficulty_dispatch_alignment': (0, 1),
-    'audio_dispatch_alignment': (0, 1),
-    'help_dispatch_alignment': (0, 1),
     'write_text_window': (0, 686),
     'scroll_text_window': (291, 746),
     'move_graphics_rows': (0, 531),

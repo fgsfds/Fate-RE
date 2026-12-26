@@ -26,7 +26,7 @@ def check(memory, buttons, bindings, keys, pending, previous, flags, expected):
     key_map = bytes(keys.get(i, 32) for i in range(25))
     key_state = address('_mouse_key_state')
     cpu.mem_write(address('_mouse_button_bindings'), bytes(bindings))
-    cpu.mem_write(address('_mouse_action_keys'), key_map)
+    cpu.mem_write(address('_active_key_bindings'), key_map)
     cpu.mem_write(address('_pending_mouse_action'), pack('<i', pending))
     cpu.mem_write(address('_previous_mouse_action'), pack('<H', previous))
     cpu.mem_write(address('_mouse_input_actions'), pack('<H', flags))

@@ -23,6 +23,8 @@ fate/levmods.h
 fate/keydata.h
 fate/menucall.h
 fate/menuinit.h
+fate/menurows.h
+fate/gameset.h
 fate/menurec.h
 fate/menusect.h
 fate/navdata.h

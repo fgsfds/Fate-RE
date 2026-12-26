@@ -451,7 +451,18 @@ class SwitchAlignmentTests(unittest.TestCase):
             with self.subTest(options=options), self.assertRaisesRegex(ValueError, 'alignment'):
                 before_table(**options)
 
-    def test_alignment_requires_return_and_at_most_three_bytes(self):
+    def test_loop_before_alignment_must_jump_to_an_earlier_instruction(self):
+        for jump in (b'\xeb\xfc', b'\xe9\xf9\xff\xff\xff'):
+            span = self.decode_before_table(b'\x31\xc0' + jump + b'\x90')
+            self.assertEqual([ins.mnemonic for ins in span.instructions], ['xor', 'jmp'])
+            self.assertEqual(span.instructions[-1].operands[0].imm, 0)
+        # Middle of XOR, self, padding, next table, prior public, conditional, indirect.
+        for jump in (b'\xeb\xfd', b'\xeb\xfe', b'\xeb\0', b'\xeb\1',
+                     b'\xeb\xfb', b'\x75\xfc', b'\xff\xe0'):
+            with self.subTest(jump=jump), self.assertRaisesRegex(ValueError, 'alignment'):
+                self.decode_before_table(b'\x31\xc0' + jump + b'\x90')
+
+    def test_alignment_requires_checked_transfer_and_at_most_three_bytes(self):
         for body in (b'\x40\x90\x8b\xc0', b'\xc3\x8b\xc0\x8b\xc0',
                      b'\xc3\x90\x31\xc0'):
             with self.subTest(body=body), self.assertRaisesRegex(ValueError, 'alignment'):

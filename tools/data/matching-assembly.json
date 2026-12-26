@@ -1,7 +1,7 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "routines": 1036,
-  "unique_code_bytes": 20442,
+  "unique_code_bytes": 20439,
   "le_pointers": 431,
   "non_routine_code_spans": [
     {
@@ -663,42 +663,6 @@
       "binary_offset": 0,
       "le_pointers": 0,
       "kind": "alignment before retrace routine"
-    },
-    {
-      "symbol": "difficulty_dispatch_alignment",
-      "source": "src/fate/run_difficulty_menu.asm",
-      "binary": "run_difficulty_menu.bin",
-      "sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
-      "bytes": 1,
-      "raw_offset": "0x6046b",
-      "loaded_address": "0x3ae6b",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "alignment before dispatch table"
-    },
-    {
-      "symbol": "audio_dispatch_alignment",
-      "source": "src/fate/run_audio_menu.asm",
-      "binary": "run_audio_menu.bin",
-      "sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
-      "bytes": 1,
-      "raw_offset": "0x6052b",
-      "loaded_address": "0x3af2b",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "alignment before dispatch table"
-    },
-    {
-      "symbol": "help_dispatch_alignment",
-      "source": "src/fate/run_help_menu.asm",
-      "binary": "run_help_menu.bin",
-      "sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
-      "bytes": 1,
-      "raw_offset": "0x5feab",
-      "loaded_address": "0x3a8ab",
-      "binary_offset": 0,
-      "le_pointers": 0,
-      "kind": "alignment before dispatch table"
     },
     {
       "symbol": "apply_video_mode_alignment",

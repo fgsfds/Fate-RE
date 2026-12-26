@@ -1,6 +1,14 @@
-#include "menurec.h"
+#include "menuinit.h"
 
+extern MenuRecord difficulty_records[];
 extern MenuRecord *difficulty_entries[];
+
+void initialize_difficulty_menu(void)
+{
+    int index;
+    INIT_ENTRIES(index, difficulty_entries, difficulty_records, 4);
+}
+
 extern unsigned difficulty_selection;
 extern const char difficulty_menu_title[];
 extern short difficulty_divisor;

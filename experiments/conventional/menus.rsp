@@ -2,8 +2,16 @@ system dos4g
 name menus.exe
 option verbose
 option map=menus.map
+file itemsel.obj
+file gamecfg.obj
+file capmain.obj
 file menus.lib
+file cfgmenu.obj
+file dlgstate.obj
+file audset.obj
 file menuhost.obj
 alias draw_menu_entries_=menu_shared_return_
 alias _status_character_width=_small_text_character_widths
 alias format_string_=sprintf_
+alias _mouse_scales=_mouse_x_scale
+alias _movement_limits=_strafe_limit

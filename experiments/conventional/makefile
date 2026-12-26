@@ -228,16 +228,32 @@ menuunit.obj : menuunit.c trimtext.c gamemenu.c menugly.c statusbn.c &
     $(CC) menuunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
 
 keyunit.obj : keyunit.c keyvalid.c cfmreset.c keybind.c keyset.c keydata.h &
-              bindmenu.h menuinit.h menurec.h menucall.h
+              bindmenu.h menuinit.h menurec.h menurows.h menucall.h
     $(CC) keyunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+itemsel.obj : itemsel.c dosio.h
+gamecfg.obj : gamecfg.c dosio.h gameset.h
+demomenu.obj : demomenu.c menuinit.h menurec.h
+helpmenu.obj : helpmenu.c menuinit.h menucall.h menurec.h
+mouseui.obj : mouseui.c menuinit.h menurec.h keydata.h gameset.h bindmenu.h menucall.h &
+              mouscale.c mouseact.c mousesen.c mousebtn.c mouseset.c
+    $(CC) mouseui.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+diffmenu.obj : diffmenu.c menuinit.h menurec.h
+audmenu.obj : audmenu.c menuinit.h menucall.h menurec.h
+ctlmenu.obj : ctlmenu.c menuinit.h menucall.h menurec.h
+capmain.obj : capmain.c menurows.h menurec.h
+cfgmenu.obj : cfgmenu.c menurows.h menurec.h mousedef.c
+    $(CC) cfgmenu.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+dlgstate.obj : dlgstate.c menurows.h menurec.h gameset.h
 
 menuhost.obj : menuhost.c saverow.h menurec.h
     $(CC) menuhost.c /4r /s /od /bt=dos /fo=$@
 
-menus.lib : menuunit.obj keyunit.obj menus.lst
+menus.lib : menuunit.obj keyunit.obj demomenu.obj helpmenu.obj mouseui.obj diffmenu.obj audmenu.obj ctlmenu.obj menus.lst
     $(AR) menus.lib /n /b @menus.lst
 
-menus.exe : menus.lib menuhost.obj menus.rsp
+menus.exe : itemsel.obj gamecfg.obj capmain.obj menus.lib cfgmenu.obj dlgstate.obj &
+            audset.obj menuhost.obj menus.rsp
     $(LD) @menus.rsp
 
 # The 11 complete HMI C modules retain the unoptimized 386 calling convention.

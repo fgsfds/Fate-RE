@@ -2,11 +2,9 @@
 
 extern const char mouse_row_format[], mouse_empty_format[], mouse_blank[];
 extern const char mouse_menu_title[], mouse_menu_prompt[];
-extern const char *mouse_action_labels[], *mouse_button_names[];
-extern unsigned char mouse_bindings[];
-extern MenuRecord *mouse_menu_entries[];
+extern const char *mouse_button_names[];
+/* Keyboard and mouse binding dialogs edit the same 25 rows. */
 extern unsigned mouse_menu_selection;
-extern char mouse_menu_rows[][30];
 extern short mouse_buttons;
 
 /* Empty auxiliaries retain the original register choices. */
@@ -33,19 +31,19 @@ int run_mouse_button_menu(void)
 
     /* Show the first button mapped to each action. */
     for (i = 0; i < 25; ++i) {
-        mouse_menu_entries[i]->detail.binding = -1;
+        key_entries[i]->detail.binding = -1;
         for (button = 0; button < 3; ++button) {
-            if (mouse_bindings[button] == i) {
-                format_menu_row(mouse_menu_rows[i], mouse_row_format,
-                                mouse_action_labels[2 * i], mouse_button_names[button]);
-                mouse_menu_entries[i]->detail.binding = button;
+            if (mouse_button_bindings[button] == i) {
+                format_menu_row(key_menu_rows[i], mouse_row_format,
+                                key_actions[i].label, mouse_button_names[button]);
+                key_entries[i]->detail.binding = button;
                 break;
             }
         }
-        if (mouse_menu_entries[i]->detail.binding == -1) {
+        if (key_entries[i]->detail.binding == -1) {
             active = in_eax(i);
-            format_menu_row(mouse_menu_rows[active], mouse_empty_format,
-                            (label = mouse_action_labels[2 * i], keep_action_label(), label),
+            format_menu_row(key_menu_rows[active], mouse_empty_format,
+                            (label = key_actions[i].label, keep_action_label(), label),
                             mouse_blank);
         }
     }
@@ -54,15 +52,15 @@ int run_mouse_button_menu(void)
     while (running) {
         hold_menu_tile(0x83d);
         running = keep_running(run_menu_loop(
-            &mouse_menu_selection, 25, menu_tile_number(), mouse_menu_title, mouse_menu_entries));
+            &mouse_menu_selection, 25, menu_tile_number(), mouse_menu_title, key_entries));
         if (!running)
             continue;
         active = in_eax(mouse_menu_selection);
-        format_menu_row(mouse_menu_rows[active], mouse_empty_format,
-                        name_in_edx(mouse_action_labels[2 * active]), mouse_blank);
+        format_menu_row(key_menu_rows[active], mouse_empty_format,
+                        name_in_edx(key_actions[active].label), mouse_blank);
         while (!presentation_input())
             draw_menu_frame(in_eax(mouse_menu_selection), 25, menu_tile_number(),
-                            mouse_menu_prompt, mouse_menu_entries);
+                            mouse_menu_prompt, key_entries);
 
         buttons = read_buttons(mouse_buttons);
         if (!buttons)
@@ -76,15 +74,15 @@ int run_mouse_button_menu(void)
 
         /* Clear the old action before assigning this button to the selection. */
         for (owner = 0; owner < 25; ++owner) {
-            entry = binding_entry(mouse_menu_entries[owner]);
+            entry = binding_entry(key_entries[owner]);
             if (entry->detail.binding == pressed) {
                 entry->detail.binding = -1;
                 /* Each row spans 30 bytes. Keep the half-stride in EAX
                  * while Watcom pushes the action label from ESI. */
                 format_menu_row(
-                    (char *)mouse_menu_rows + 2 * ((owner << 4) - owner),
+                    (char *)key_menu_rows + 2 * ((owner << 4) - owner),
                     mouse_empty_format,
-                    (label = name_in_esi(mouse_action_labels[2 * owner]),
+                    (label = name_in_esi(key_actions[owner].label),
                      in_eax((owner << 4) - owner), label), mouse_blank);
                 break;
             }
@@ -92,18 +90,18 @@ int run_mouse_button_menu(void)
         label = mouse_button_names[pressed];
         keep_button_name();
         active = in_eax(mouse_menu_selection);
-        format_menu_row(mouse_menu_rows[active], mouse_row_format,
-                        name_in_edx(mouse_action_labels[2 * active]), label);
-        mouse_menu_entries[mouse_menu_selection]->detail.binding = pressed;
+        format_menu_row(key_menu_rows[active], mouse_row_format,
+                        name_in_edx(key_actions[active].label), label);
+        key_entries[mouse_menu_selection]->detail.binding = pressed;
     }
 
     /* Leave unassigned buttons unchanged and clear the temporary values. */
     for (i = 0; i < 25; ++i) {
-        button = mouse_menu_entries[i]->detail.binding;
+        button = key_entries[i]->detail.binding;
         if (button != -1)
-            mouse_bindings[button] = i;
+            mouse_button_bindings[button] = i;
     }
     for (i = 0; i < 25; ++i)
-        mouse_menu_entries[i]->detail.binding = 0;
+        key_entries[i]->detail.binding = 0;
     return running;
 }

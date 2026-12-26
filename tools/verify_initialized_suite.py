@@ -9,6 +9,19 @@ from le_fixups import read_le_fixups
 from verify_assembly_suite import require_disjoint
 
 
+def section_verifiers():
+    """Use the same module owners for verification and exact image construction."""
+    import verify_menu_records
+    import verify_hmi_state
+    owners = {}
+    for verifier in (verify_menu_records, verify_hmi_state):
+        for name in verifier.UNITS:
+            if name in owners:
+                raise ValueError(f'Duplicate initialized data owner for {name}')
+            owners[name] = verifier
+    return owners
+
+
 def verify(exe, directory, binaries):
     from verify_cache_unit import verify as cache_verify
     from verify_network_defaults import verify as defaults_verify
@@ -40,7 +53,7 @@ def verify(exe, directory, binaries):
                      object_sha256=strings['object_sha256'], bytes=strings['bytes'],
                      raw_offset=strings['raw_offset'], ds_offset=strings['ds_offset']))
     from verify_animation_defaults import SCALAR_OBJECTS
-    for name, kind in [('animdefs', 'animation defaults'), ('mousedef', 'mouse sensitivity defaults'),
+    for name, kind in [('animdefs', 'animation defaults'),
                        ('navdata', 'board navigation layouts'), ('framedat', 'board scripts and animation tables'),
                        ('svtext', 'save game file and status strings'),
                        ('sprdefs', 'interaction defaults and sprite templates')]:
@@ -80,10 +93,9 @@ def verify(exe, directory, binaries):
     pointers = read_le_fixups(exe)['pointers']
     from verify_key_bindings import verify as verify_keys
     rows.extend(verify_keys(exe, (directory/'keyunit.obj').read_bytes(), loaded, pointers))
-    import verify_hmi_state
-    for name in verify_hmi_state.UNITS:
+    for name, verifier in section_verifiers().items():
         blob = (directory / (name + '.obj')).read_bytes()
-        rows.extend(verify_hmi_state.verify(name, exe, blob, loaded, pointers))
+        rows.extend(verifier.verify(name, exe, blob, loaded, pointers))
     # These C tables have no pointer fields. Check each public and the loaded bytes.
     from match_objects import read_object
     from omf_fixups import read_fixups
@@ -96,10 +108,6 @@ def verify(exe, directory, binaries):
          (('_graphics_crt_timing', 0),)),
         ('graphics adapter ROM signatures', 'gfxrom', 0x9d4fc, 0x1efc, 27,
          (('_graphics_rom_signatures', 0),)),
-        ('configuration menu captions', 'cfgmenu', 0x9c653, 0x1053, 713,
-         (('_configuration_menu_captions', 0),)),
-        ('main menu captions', 'capmain', 0x9c206, 0xc06, 222,
-         (('_main_menu_captions', 0),)),
         ('keyboard scan code to ASCII tables', 'keyascii', 0x9f304, 0x3d04, 256,
          (('_keyboard_ascii_tables', 0),)),
         ('runtime static stream defaults', 'strmdefs', 0xaf84e, 0x1424e, 527,
@@ -142,15 +150,12 @@ def verify(exe, directory, binaries):
     rows.extend(verify_runtime_defaults(exe, (directory/'rtdefs.obj').read_bytes()))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
-        ('save slot menu strings', 'save_slot_menu_strings.bin', 0x9c319, 0xd19, 107),
         ('game timer diagnostics', 'game_timer_messages.bin', 0x9bc1c, 0x61c, 184),
         ('game audio configuration and diagnostics', 'game_audio_strings.bin', 0x9bcd4, 0x6d4, 624),
         ('configuration digit and Boolean strings', 'configuration_strings.bin', 0x9bf44, 0x944, 28),
         ('video settings filename', 'video_settings_filename.bin', 0x9bfc1, 0x9c1, 10),
         ('video menu and command-line help', 'video_menu_strings.bin', 0x9c051, 0xa51, 303),
         ('CD audio status messages', 'cd_audio_messages.bin', 0x9c180, 0xb80, 58),
-        ('text archive filename and diagnostics', 'text_archive_strings.bin', 0x9c1bc, 0xbbc, 74),
-        ('game configuration filename', 'game_configuration_filename.bin', 0x9c2e4, 0xce4, 11),
         ('game tile archive and allocation diagnostic', 'game_subsystem_strings.bin', 0x9c91c, 0x131c, 42),
         ('crusher runtime diagnostics', 'crusher_runtime_strings.bin', 0x9ca5c, 0x145c, 564),
         ('crusher sprite diagnostics', 'crushed_sprite_strings.bin', 0x9cd10, 0x1710, 55),
@@ -229,15 +234,8 @@ def verify(exe, directory, binaries):
     # Verify repeated pointer fields and retain the surrounding scalar fields.
     for binary, ds, size, offsets, target_base in (
         ('crt_startup_defaults.bin', 0x14461, 151, (0, 68), (0x80000, 0x10000)),
-        ('difficulty_audio_control_menus.bin', 0x13a89, 287,
-         (*range(10, 199, 21), *range(218, 281, 21)), 0x80000),
         ('graphics_mode_device_map.bin', 0x141c4, 138, range(2, 134, 6), 0x80000),
         ('video_configuration_defaults.bin', 0x12cf4, 144, range(36, 84, 4), 0x80000),
-        ('main_menu_records.bin', 0x12e18, 828,
-         (*range(3, 465, 21), 507, 528, *range(719, 824, 21)), 0x80000),
-        ('options_menu_records.bin', 0x13863, 542,
-         (*range(3, 171, 21), *range(172, 277, 21), 319, 340, 361,
-          381, 385, 389, 393, 404, 408, 412, *range(419, 545, 21)), 0x80000),
     ):
         payload = (binaries/binary).read_bytes()
         address = 0x80000 + ds
@@ -373,7 +371,6 @@ def verify(exe, directory, binaries):
         (0x960, 97, ()),
         (0x9cb, 134, ()),
         (0xbba, 2, ()),
-        (0xcef, 42, ()),
         (0x1346, 2, ()),
         (0x1359, 259, ()),
         (0x1690, 128, ()),

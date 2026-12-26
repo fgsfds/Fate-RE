@@ -10,7 +10,7 @@ from restoration_registry import switch_groups
 from compare_exe import TARGET_SHA256
 from le_fixups import read_le_fixups
 from match_objects import read_object
-from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_GAME_HOOKS, DISABLED_MENU_HOOKS, DATA_OFFSETS,
+from verify_c_leaf import (LEAVES, CONTROL_LEAVES, EMPTY_LEVEL_SCRIPTS, DATA_OFFSETS,
                            GROUSCAN_SHADE_SHARED_LEAVES,
                            CLIPPOLY_OPPOSITE_SHARED_LEAVES,
                            CLIPPOLY_TOP_SHARED_LEAVES,
@@ -88,8 +88,6 @@ PALETTE_FADE = (
     'adjust_palette_blue_', 'update_palette_fade_', 'reset_palette_color_scales_',
 )
 FRAME_TIMING = ('reset_frame_timing_', 'print_frame_rate_')
-HELP_PAGES = ('run_help_page_menu_', 'run_first_help_pages_', 'run_second_help_pages_',
-              'run_help_submenu_')
 RASTER_SETUP = (
     'setuptvlineasm_',
     'setupvlineasm_',
@@ -129,18 +127,18 @@ GRAPHICS_STATE = (
     'get_background_color_',
 )
 MENU_STATE = ('video_mode_name_',)
-MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initialize_audio_menu_',
-                'initialize_control_limits_menu_', 'initialize_help_menus_',
-                'initialize_mouse_menus_')
+DEMO_MENU = ('initialize_demo_menu_', 'new_game_disabled_')
+MOUSE_MENU = ('empty_menu_hook_', 'disabled_menu_hook_', 'initialize_mouse_menus_', 'scale_mouse_',
+              'apply_mouse_button_binding_', 'run_mouse_sensitivity_menu_', 'run_mouse_button_menu_',
+              'run_mouse_settings_')
+LIMITS_MENU = ('initialize_control_limits_menu_', 'run_control_limits_menu_')
 KEY_BINDINGS = ('initialize_key_menu_', 'validate_key_binding_', 'reset_key_bindings_',
                 'confirm_reset_key_bindings_', 'run_key_binding_menu_', 'run_keyboard_settings_')
 OBJECT_NAMES.update({symbol: 'palfade' for symbol in PALETTE_FADE})
 OBJECT_NAMES['tolower_'] = 'asciilow'
 OBJECT_NAMES.update({'float_positive_zero_': 'fltedge', 'float_largest_finite_': 'fltedge'})
 OBJECT_NAMES.update({symbol: 'frmtime' for symbol in FRAME_TIMING})
-OBJECT_NAMES.update({symbol: 'helppage' for symbol in HELP_PAGES})
-OBJECT_NAMES.update({symbol: 'lvlstub' for symbol in EMPTY_GAME_HOOKS})
-OBJECT_NAMES.update({symbol: 'menuhook' for symbol in DISABLED_MENU_HOOKS})
+OBJECT_NAMES.update({symbol: 'lvlstub' for symbol in EMPTY_LEVEL_SCRIPTS})
 OBJECT_NAMES.update({symbol: 'raspatch' for symbol in RASTER_SETUP})
 OBJECT_NAMES['krecip_'] = 'krecip'
 SPRITE_LISTS = ('initspritelists_', 'insertsprite_', 'insertspritesect_', 'insertspritestat_',
@@ -319,7 +317,9 @@ OBJECT_NAMES.update({'setsprite_': 'sprpos',
                      'report_game_error_': 'gamerr'})
 OBJECT_NAMES['register_exit_callback_'] = 'exitreg'
 OBJECT_NAMES.update({symbol: 'state' for symbol in MENU_STATE})
-OBJECT_NAMES.update({symbol: 'menuinit' for symbol in MENU_ENTRIES})
+OBJECT_NAMES.update({symbol: 'demomenu' for symbol in DEMO_MENU})
+OBJECT_NAMES.update({symbol: 'mouseui' for symbol in MOUSE_MENU})
+OBJECT_NAMES.update({symbol: 'ctlmenu' for symbol in LIMITS_MENU})
 OBJECT_NAMES['initialize_board_sprite_state_'] = 'boardvp'
 OBJECT_NAMES['initialize_game_subsystems_'] = 'gameinit'
 OBJECT_NAMES['initialize_ripple_tables_'] = 'ripinit'
@@ -327,9 +327,6 @@ OBJECT_NAMES['adjust_status_value_'] = 'statadj'
 OBJECT_NAMES['adjust_player_status_'] = 'adjpstat'
 VIDEO_SETTINGS = ('load_video_settings_', 'save_video_settings_')
 OBJECT_NAMES.update(dict.fromkeys(VIDEO_SETTINGS, 'vidcfg'))
-OBJECT_NAMES['run_mouse_sensitivity_menu_'] = 'mousesen'
-OBJECT_NAMES['run_mouse_button_menu_'] = 'mousebtn'
-OBJECT_NAMES['run_control_limits_menu_'] = 'ctlmenu'
 OBJECT_NAMES['dispatch_hit_event_'] = 'hitdisp'
 OBJECT_NAMES['draw_weapon_overlay_'] = 'weapover'
 OBJECT_NAMES['teleport_sprite_'] = 'telepspr'
@@ -346,7 +343,6 @@ OBJECT_NAMES['sectors_share_portal_'] = 'gamekeys'
 OBJECT_NAMES['draw_status_banner_'] = 'menuunit'
 OBJECT_NAMES['draw_small_tile_text_'] = 'menuunit'
 OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
-OBJECT_NAMES['run_mouse_settings_'] = 'mouseset'
 OBJECT_NAMES['initialize_game_menus_'] = 'menuunit'
 CONFIG_READERS = ('read_configuration_boolean_', 'read_configuration_integer_',
                   'read_configuration_string_')
@@ -389,7 +385,6 @@ OBJECT_NAMES['viewport_bitmap_size_'] = 'vpbits'
 
 OBJECT_NAMES.update({'get_errno_address_': 'erraddr', 'get_dos_error_address_': 'erraddr'})
 
-OBJECT_NAMES['scale_mouse_'] = 'mouscale'
 
 OBJECT_NAMES.update(dict.fromkeys(('bitmap_row_bytes_', 'bitmap_rectangle_size_'), 'bitrow'))
 GRAPHICS_TEXT_WINDOW = (
@@ -737,7 +732,6 @@ OBJECT_NAMES['dos_search_status_'] = 'dossstat'
 OBJECT_NAMES['copy_dta_to_caller_'] = 'dosdta'
 OBJECT_NAMES['copy_caller_to_dta_'] = 'dosdta'
 OBJECT_NAMES['parse_command_line_'] = 'crtparse'
-OBJECT_NAMES['apply_mouse_button_binding_'] = 'mouseact'
 OBJECT_NAMES.update(dict.fromkeys(('dosret0_', 'translate_exec_result_'), 'doserrno'))
 FLOAT_INTEGER_CONVERSIONS = (
     'float_to_i32_', 'float_to_u32_', 'float_to_i16_',
@@ -3889,7 +3883,6 @@ GROUPS = {
     'doserrno': (114, ('dosret0_', 'translate_exec_result_', 'set_dos_errno_')),
     'fltint': (60, FLOAT_INTEGER_CONVERSIONS),
     'crtparse': (233, ('parse_command_line_',)),
-    'mouseact': (255, ('apply_mouse_button_binding_',)),
     'restcur': (15, ('restore_cursor_if_enabled_',)),
     'oldpal': (37, ('find_legacy_palette_index_',)),
     'delimmap': (62, ('build_delimiter_map_',)),
@@ -4032,7 +4025,6 @@ GROUPS = {
     'stdrows': (2773, STANDARD_TEXT_ROWS),
     'coordun': (327, ('unmap_coordinate_pair_',)),
     'palrepl': (608, PALETTE_REPLACEMENT),
-    'mouscale': (61, ('scale_mouse_',)),
     'erraddr': (12, ('get_errno_address_', 'get_dos_error_address_')),
     'gfxavail': (72, GRAPHICS_AVAILABILITY),
     'vpbits': (64, ('viewport_bitmap_size_',)),
@@ -4040,7 +4032,6 @@ GROUPS = {
     'asciilow': (14, ('tolower_',)),
     'fltedge': (14, ('float_positive_zero_', 'float_largest_finite_')),
     'frmtime': (145, FRAME_TIMING),
-    'helppage': (344, HELP_PAGES),
     'raspatch': (504, RASTER_SETUP),
     'sprlists': (1152, SPRITE_LISTS),
     'krecip': (60, ('krecip_',)),
@@ -4160,16 +4151,15 @@ GROUPS = {
     'state': (8, MENU_STATE),
     'cfgunit': (2836, CONFIGURATION),
     'audset': (175, AUDIO_SETTINGS),
-    'menuinit': (336, MENU_ENTRIES),
+    'demomenu': (42, DEMO_MENU),
+    'mouseui': (1316, MOUSE_MENU),
+    'ctlmenu': (279, LIMITS_MENU),
     'keyunit': (889, KEY_BINDINGS),
     'boardvp': (209, ('initialize_board_sprite_state_',)),
     'gameinit': (219, ('initialize_game_subsystems_',)),
     'ripinit': (181, ('initialize_ripple_tables_',)),
     'statadj': (203, ('adjust_status_value_',)),
     'vidcfg': (376, VIDEO_SETTINGS),
-    'mousesen': (275, ('run_mouse_sensitivity_menu_',)),
-    'mousebtn': (550, ('run_mouse_button_menu_',)),
-    'ctlmenu': (240, ('run_control_limits_menu_',)),
     'hitdisp': (132, ('dispatch_hit_event_',)),
     'vesapage': (228, VESA_PAGE),
     'weapover': (169, ('draw_weapon_overlay_',)),
@@ -4183,7 +4173,6 @@ GROUPS = {
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
-    'mouseset': (98, ('run_mouse_settings_',)),
     'textvid': (29, TEXT_VIDEO),
     'vesares': (32, ('reset_vesa_state_',)),
     'gamecfg': (532, GAME_CONFIG),
@@ -4277,7 +4266,8 @@ def verify_compiler_groups(exe, directory, names=None):
             if name == 'presgrp' and LEAVES[symbol][0] != presentation_raw() + offset:
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
-            contiguous = name in HMI_GROUPS or name in ('cfgunit', 'sprlists', 'sprmake', 'keyunit')
+            contiguous = name in HMI_GROUPS or name in (
+                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'demomenu', 'mouseui', 'ctlmenu')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
@@ -4287,6 +4277,10 @@ def verify_compiler_groups(exe, directory, names=None):
             continue
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
+        if name == 'itemsel':
+            from verify_menu_records import text_archive
+            text_archive((directory/'itemsel.obj').read_bytes(), layout)
+            continue
         if name == 'keyunit':
             from verify_key_bindings import sections
             sections((directory/'keyunit.obj').read_bytes(), layout=layout)
@@ -4597,10 +4591,7 @@ def verify_compiler_groups(exe, directory, names=None):
     # original dispatch address, which has its own entry in the inventory.
     if selected('lvlstub'):
         verify_group_layout((directory/'lvlstub.obj').read_bytes(), 1,
-                            [(symbol, 0) for symbol in EMPTY_GAME_HOOKS])
-    if selected('menuhook'):
-        verify_group_layout((directory/'menuhook.obj').read_bytes(), 3,
-                            [(symbol, 0) for symbol in DISABLED_MENU_HOOKS])
+                            [(symbol, 0) for symbol in EMPTY_LEVEL_SCRIPTS])
     if selected('hmimark'):
         verify_group_layout((directory/'hmimark.obj').read_bytes(), 1,
                             [(symbol, 0) for symbol in HMIMARK_ROUTINES])

@@ -225,6 +225,28 @@ if ($Target -eq 'hmi') {
 }
 if ($Target -eq 'menus') {
     $sources = @{
+        'src/fate/text_selection.c' = 'itemsel.c'
+        'src/fate/game_config.c' = 'gamecfg.c'
+        'src/fate/gameset.h' = 'gameset.h'
+        'src/fate/menurows.h' = 'menurows.h'
+        'src/fate/main_menu_records.c' = 'capmain.c'
+        'src/fate/configuration_menu_records.c' = 'cfgmenu.c'
+        'src/fate/mouse_defaults.c' = 'mousedef.c'
+        'src/fate/control_menu_records.c' = 'dlgstate.c'
+        'src/fate/demo_menu.c' = 'demomenu.c'
+        'src/fate/help_menu.c' = 'helpmenu.c'
+        'src/fate/mouse_menu.c' = 'mouseui.c'
+        'src/fate/mouse_scale.c' = 'mouscale.c'
+        'src/fate/apply_mouse_button_binding.c' = 'mouseact.c'
+        'src/fate/run_mouse_sensitivity_menu.c' = 'mousesen.c'
+        'src/fate/run_mouse_button_menu.c' = 'mousebtn.c'
+        'src/fate/run_mouse_settings.c' = 'mouseset.c'
+        'src/fate/run_difficulty_menu.c' = 'diffmenu.c'
+        'src/fate/run_audio_menu.c' = 'audmenu.c'
+        'src/fate/run_control_limits_menu.c' = 'ctlmenu.c'
+        'src/fate/audio_settings.c' = 'audset.c'
+        'src/fate/audio_flags.c' = 'audflags.c'
+        'src/fate/audio_levels.c' = 'audlevel.c'
         'src/fate/menus.c' = 'menuunit.c'
         'src/fate/trim_and_uppercase.c' = 'trimtext.c'
         'src/fate/game_menus.c' = 'gamemenu.c'
@@ -828,8 +850,8 @@ if ($isolated) {
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'menus') {
-            $members += 'menuhost'
-            $objects += 'menuhost.obj'
+            $members += 'itemsel', 'gamecfg', 'capmain', 'cfgmenu', 'dlgstate', 'audset', 'menuhost'
+            $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
         if ($Target -eq 'frontend') {

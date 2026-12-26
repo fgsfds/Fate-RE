@@ -11,6 +11,7 @@ from capstone import (CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP,
 from capstone.x86_const import (X86_INS_JMP, X86_OP_IMM, X86_OP_MEM, X86_REG_CS,
                                 X86_REG_DS, X86_REG_EBP, X86_REG_ES)
 
+from bind_initialized_data import LOCAL_STRINGS, local_string
 from leaf_batch import actor_slice_binder
 from match_objects import read_object
 from omf_fixups import read_externals, read_fixups
@@ -338,8 +339,17 @@ def decode(blob, symbol, marked, tables=()):
         # A shared epilogue outside the unit can also precede padding.
         # Require its operand to be a complete external FIXUPP below.
         external_tail = bool(raw and end == -1 and bytes(raw[-1].bytes) == b'\xe9' + bytes(4))
+        # A final loop edge can also skip the padding. Its literal target
+        # must start an earlier instruction of this public. The comparison
+        # below still checks the target index across both compilations.
+        loop_edge = (len(raw) >= 2 and end == -1 and raw[-1].bytes[0] in (0xeb, 0xe9)
+                     and direct_branch(raw[-1])
+                     and any(ins.address == raw[-1].operands[0].imm for ins in raw[:-1])
+                     and not any(f.segment == segment and f.offset < table_stop - padding
+                                 and f.offset + f.width > start + raw[-1].address for f in fixups))
         if (len(raw) < -end or padding > 3 or
-                (raw[end].mnemonic not in ('ret', 'retf') and not shared and not external_tail)):
+                (raw[end].mnemonic not in ('ret', 'retf') and not shared
+                 and not external_tail and not loop_edge)):
             raise ValueError('Unexpected alignment before a switch table')
         stop = table_stop - padding
         if padding and any(fix.segment == segment and fix.offset < table_stop and fix.offset + fix.width > stop
@@ -397,10 +407,7 @@ def decode(blob, symbol, marked, tables=()):
             raise ValueError('Fixup spans opcode or marker boundary')
         if item.target[0] == 2:
             target = externals[item.target[1]]
-        elif item.target[0] == 0 and symbol in (
-                'run_key_binding_menu_', 'open_audio_detector_', 'load_audio_driver_image_'):
-            from hashlib import sha256
-            from bind_initialized_data import local_string
+        elif item.target[0] == 0 and symbol in LOCAL_STRINGS:
             if site != insn.address + 1:
                 raise ValueError('Unexpected local string argument')
             name = local_string(symbol, segments, item, insn.bytes)

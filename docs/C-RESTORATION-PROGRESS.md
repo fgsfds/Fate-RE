@@ -171,16 +171,22 @@ including the renderer context. The six existing renderer passes still
 supply its linked instructions. The last 4,745 bytes have three jump
 tables, 278 DATA fields, 22 CODE fields and 102 relative references.
 The [WLINK trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
-independently verifies 7,288 demo bytes and 429 LE sites in three public
-ranges. The intervening renderer and its preceding public are excluded.
+independently verifies 10,855 demo bytes and 649 LE sites, excluding
+the intervening renderer and its preceding public. The text selection and
+configuration modules precede the menu archive. Six more complete objects
+follow the keyboard module in demo order. The compiler now supplies the
+three single-byte alignment gaps before switch tables.
 
 The [keyboard module](../src/fate/key_bindings.c) compiles six consecutive
-functions, the 719-byte string pool and 1,807 bytes of initialized records
-together. Its 889 CODE bytes already matched separately. The shared source
-replaces five assembled data blocks and lets WLINK resolve 306 symbolic
-pointers. The [fixture](../tools/check_run_key_binding_menu.py) initializes
-the real menu records, restores defaults and checks every scan code against
-all 25 slots. The two input profiles preserve the same CODE and DATA fields.
+functions, an 852-byte string pool and 1,912 bytes of initialized records.
+The [fixture](../tools/check_run_key_binding_menu.py) initializes the real
+menu records, restores defaults and checks every scan code against all 25
+slots. Both compilers preserve the 889 CODE bytes and the shared editable
+rows. WLINK resolves 311 pointers in this module and another 65 in the
+[main](../src/fate/main_menu_records.c), [configuration](../src/fate/configuration_menu_records.c)
+and [control](../src/fate/control_menu_records.c) tables. Together with the
+text archive constants, these changes move 1,891 more initialized bytes
+from assembly into C. No DATA pointers count toward CODE coverage.
 
 The [text fixture](../tools/check_menu_text.py) checks the direct and
 chained returns in 21 banner and intro cases. It also rejects changes to
@@ -1656,14 +1662,14 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
 | Compiler-generated instructions | 373,742 | 90.137% |
-| Compiler tables and alignment | 5,323 | 1.284% |
+| Compiler tables and alignment | 5,326 | 1.284% |
 | Inline assembly in C objects | 15,132 | 3.649% |
-| Standalone assembly, tables and alignment | 11,358 | 2.739% |
+| Standalone assembly, tables and alignment | 11,355 | 2.739% |
 | Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 26,490 bytes (6.389% of CODE).**
+**Remaining assembly is 26,487 bytes (6.388% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

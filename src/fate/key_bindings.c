@@ -1,5 +1,6 @@
 #include "keydata.h"
 #include "menuinit.h"
+#include "menurows.h"
 
 /* Set 1 scan codes. The interrupt handler folds an E0 prefix into bit 7. */
 const char *key_scan_names[256] = {
@@ -65,9 +66,9 @@ const char *key_scan_names[256] = {
     A(23, "INV DISASMBLE", 0x20) \
     A(24, "MOUSE LK UPDN", 0xd3)
 
-#define ACTION(index, label, scan) { index, label },
+#define KEY_DECL(index, label, scan) { index, label },
 KeyAction key_actions[KEY_ACTION_COUNT] = {
-    BINDINGS(ACTION)
+    BINDINGS(KEY_DECL)
 };
 
 /* The initialized bindings follow eight zero bytes. */
@@ -86,11 +87,18 @@ MenuRecord key_records[KEY_ACTION_COUNT] = {
 };
 #undef ROW
 #undef SCAN
-#undef ACTION
+#undef KEY_DECL
 #undef BINDINGS
 
 extern MenuRecord *key_action_entries[], *key_confirm_entries[];
-extern MenuRecord key_action_records[], key_confirm_records[];
+
+#define KEY_DEFAULTS_TITLE "KEYBOARD DEFAULTS"
+MenuRecord key_confirm_records[2] = {
+    ACTION("RESET TO DEFAULTS"), ACTION("PREVIOUS MENU")
+};
+MenuRecord key_action_records[3] = {
+    ACTION("KEYBOARD CONFIGURE"), ACTION(KEY_DEFAULTS_TITLE), ACTION("PREVIOUS MENU")
+};
 
 void initialize_key_menu(void)
 {

@@ -1,7 +1,6 @@
 #include "menucall.h"
 
 extern MenuRecord *mouse_entries[];
-extern unsigned mouse_settings_selection;
 extern const char mouse_settings_title[];
 
 extern int run_mouse_button_menu(void);
@@ -16,13 +15,13 @@ int run_mouse_settings(void)
     int running = keep_menu_running(1);
 
     while (running) {
-        short tile = keep_menu_tile(0x820);
+        short tile = menu_background(0x820);
         if (!(running = keep_menu_running(run_menu_loop(
-                &mouse_settings_selection, 3,
-                keep_menu_tile_after_arguments(tile, &mouse_settings_selection, 3, mouse_settings_title),
+                &mouse_menu_selection, 3,
+                keep_menu_tile_after_arguments(tile, &mouse_menu_selection, 3, mouse_settings_title),
                 mouse_settings_title, mouse_entries))))
             continue;
-        switch (mouse_settings_selection) {
+        switch (mouse_menu_selection) {
         case 0:
             run_mouse_sensitivity_menu();
             break;

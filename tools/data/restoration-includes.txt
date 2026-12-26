@@ -3,6 +3,12 @@ fate/validate_key_binding keyvalid
 fate/confirm_reset_key_bindings cfmreset
 fate/run_key_binding_menu keybind
 fate/run_keyboard_settings keyset
+fate/mouse_scale mouscale
+fate/mouse_defaults mousedef
+fate/apply_mouse_button_binding mouseact
+fate/run_mouse_sensitivity_menu mousesen
+fate/run_mouse_button_menu mousebtn
+fate/run_mouse_settings mouseset
 fate/append_sprite_event event
 fate/record_lookups reclook
 fate/lookup_type_index type

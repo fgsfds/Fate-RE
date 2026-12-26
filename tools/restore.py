@@ -421,12 +421,15 @@ def targeted(args, names):
             assert_fresh(args.build, {name})
             data[name] = SCALAR_OBJECTS[name](exe, (args.build / (name + '.obj')).read_bytes())
         import verify_hmi_state
-        for name in sorted(set(verify_hmi_state.UNITS).intersection(names)):
-            assert_fresh(args.build, {name})
-            parts = verify_hmi_state.verify(name, exe, (args.build / (name + '.obj')).read_bytes())
-            data[name] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
-        # The two HMI loaders also provide CODE alongside their file names.
-        code = set(names) - (data.keys() - verify_hmi_state.LOADERS.keys())
+        import verify_menu_records
+        for verifier in (verify_hmi_state, verify_menu_records):
+            for name in sorted(set(verifier.UNITS).intersection(names)):
+                assert_fresh(args.build, {name})
+                parts = verifier.verify(name, exe, (args.build / (name + '.obj')).read_bytes())
+                data[name] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
+        # These objects also contain the code that consumes the strings.
+        mixed = verify_hmi_state.LOADERS.keys() | verify_menu_records.WITH_CODE.keys()
+        code = set(names) - (data.keys() - mixed)
         rows = verify_objects(args.reference, args.build, code) if code else []
         if 'keyunit' in code:
             # The same object supplies complete CODE, CONST and _DATA segments.

@@ -1,4 +1,5 @@
 #include "dosio.h"
+#include "gameset.h"
 
 extern long get_audio_level_a(void), get_audio_level_b(void);
 extern int get_audio_flag_a(void), get_audio_flag_b(void);
@@ -13,13 +14,8 @@ extern void set_audio_flag_a(unsigned long), set_audio_flag_b(unsigned long);
 #pragma aux set_audio_flag_a modify exact [eax];
 #pragma aux set_audio_flag_b modify exact [eax];
 
-typedef struct {
-    long level_a, level_b, flag_a, flag_b;
-} AudioSettings;
-
 extern const char game_configuration_filename[];
-extern unsigned char active_key_bindings[25], mouse_button_bindings[3];
-extern AudioSettings stored_audio_settings;
+extern unsigned char active_key_bindings[25];
 extern long mouse_scales[2], movement_limits[2];
 
 int load_game_configuration(int descriptor, long seek_status);

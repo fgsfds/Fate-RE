@@ -33,6 +33,22 @@ def bind_switch_group(blob, *, base, loaded, symbol, prefix_size, data_targets, 
                               external_code=external_code)
 
 
+def bind_menu_dispatch(blob, base, parts, data_targets, call_targets):
+    """Bind a menu initializer and its routines up to the final dense switch."""
+    alignment, table, dialog = parts[-3:]
+    if (alignment[2:4] != (None, 'compiler alignment') or alignment[1] != alignment[0] + 1
+            or alignment[1] != table[0] or table[1] != dialog[0]
+            or table[2:4] != (None, 'compiler-generated jump table')):
+        raise ValueError('Unexpected menu table layout')
+    entries = [(start, 0, end, name) for start, end, name, _, _ in parts[:-3]]
+    entries.append((table[0], dialog[0] - table[0], dialog[1], dialog[2]))
+    result = bind_switch_groups(blob, base=base, loaded=False, tables=entries,
+                                data_targets=data_targets, call_targets=call_targets)
+    if result[0][alignment[0]:alignment[1]] != b'\x90':
+        raise ValueError('Expected compiler NOP before the menu switch')
+    return result
+
+
 def bind_switch_groups(blob, *, base, loaded, tables, data_targets, call_targets, word_keys=None,
                        dense_counts=None, external_code=None):
     """Bind adjacent publics. Optional key or dense table counts use the prefix start."""

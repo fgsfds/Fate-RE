@@ -1,6 +1,15 @@
+#include "menuinit.h"
 #include "menucall.h"
 
+extern MenuRecord limits_records[];
 extern MenuRecord *limits_entries[];
+
+void initialize_control_limits_menu(void)
+{
+    int index;
+    INIT_ENTRIES(index, limits_entries, limits_records, 3);
+}
+
 extern unsigned control_limits_selection;
 extern const char control_limits_title[];
 extern volatile long strafe_limit;
@@ -25,7 +34,7 @@ int run_control_limits_menu(void)
     limits_entries[1]->detail.slider.limit = 16;
 
     while (running) {
-        short tile = keep_menu_tile(0x821);
+        short tile = menu_background(0x821);
         if (!(running = keep_control_running(run_menu_loop(
                 &control_limits_selection, 3,
                 keep_menu_tile_after_arguments(tile, &control_limits_selection, 3, control_limits_title),
@@ -38,7 +47,7 @@ int run_control_limits_menu(void)
         /* The original publishes the scaled limit before subtracting one. */
         strafe_limit = limits_entries[0]->detail.slider.value << 4;
         {
-            long limit = keep_strafe_limit(strafe_limit) - 1;
+            long limit = keep_strafe_limit(strafe_limit - 1);
             MenuRecord *item = limits_entries[1];
             strafe_limit = limit;
             strafe_step = item->detail.slider.value;

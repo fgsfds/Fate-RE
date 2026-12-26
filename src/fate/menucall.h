@@ -16,4 +16,11 @@ extern int keep_menu_running(int);
 extern short keep_menu_tile_after_arguments(short, unsigned *, int, const char *);
 #pragma aux keep_menu_tile_after_arguments = "" parm [bx] [eax] [edx] [ecx] value [bx] modify exact [];
 
+/* Schedule the stack argument before loading the title in ECX.
+ * The selected row stays in EAX while EDX gets the loop flag. */
+extern short menu_background(int);
+#pragma aux menu_background = "" parm [ebx] value [bx] modify exact [eax edx ecx];
+extern MenuRecord *second_slider(MenuRecord *);
+#pragma aux second_slider = "" parm [eax] value [eax] modify exact [];
+
 #endif

@@ -20,5 +20,3 @@ void empty_level_script_22(void) {}
 void empty_level_script_23(void) {}
 void empty_level_script_24(void) {}
 void empty_level_script_25(void) {}
-
-void empty_menu_hook(void) {}

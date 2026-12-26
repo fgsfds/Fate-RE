@@ -125,18 +125,6 @@ data_9cb:
 data_bba:
     times 2 db 0x00
 
-data_cef:
-    db 'ON '
-    db 0x00
-    db 'OFF'
-    db 0x00
-    db 'GAME OPTIONS'
-    db 0x00
-    db 'WUSSY JAMBOREE'
-    db 0x00
-    db '%-16s'
-    db 0x00
-
 data_1346:
     times 2 db 0x00
 

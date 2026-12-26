@@ -24,6 +24,25 @@ class InitializedDataBinding(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown DATA pointer'):
             self.bind([fix], {})
 
+    def test_menu_records_share_names_without_pointer_addends(self):
+        from verify_menu_records import bind_captions
+        def caption(index, label=1):
+            return Fixup(4, index, 4, 9, False, (1, 2), (2, label), 0)
+
+        def bind(values=bytes(12), labels=(1, 4), second=2):
+            return bind_captions(4, values, b'\0ON\0OFF\0', 0x100,
+                                 dict(zip(('_on', '_off'), labels)), [None, '_on', '_off'],
+                                 [caption(0), caption(4, second), caption(8)], 2)
+
+        self.assertEqual(bind()[1], {0: 0x101, 4: 0x104, 8: 0x101})
+        for offsets in ((0, 4), (1, 5), (1, 1), (1, 8)):
+            with self.subTest(offsets=offsets), self.assertRaises(ValueError):
+                bind(labels=offsets)
+        with self.assertRaisesRegex(ValueError, 'addend'):
+            bind(values=b'\1' + bytes(11))
+        with self.assertRaisesRegex(ValueError, 'Unreferenced'):
+            bind(second=1)
+
     def test_pooled_and_external_data_fields(self):
         fixes = [Fixup(4, 0, 4, 9, False, (1, 2), (0, 2), 0),
                  Fixup(4, 4, 4, 9, False, (1, 2), (2, 1), 0)]
@@ -39,18 +58,26 @@ class InitializedDataBinding(unittest.TestCase):
                 bind_data_fields(4, addend.to_bytes(4, 'little'), [None], [fix],
                                  {'_names': 8}, constants={2: ('_names', b'AB\0C\0')})
 
-    def test_key_menu_only_accepts_the_empty_label(self):
+    def test_key_menu_checks_label_opcodes_and_pool_boundaries(self):
         name = 'run_key_binding_menu_'
         fix = Fixup(1, 0, 4, 9, False, (1, 2), (0, 2), 0)
-        pool = dict(name='CONST', cls='DATA', data=bytes(719))
+        pool = dict(name='CONST', cls='DATA', data=bytes(852))
         push = b'\x68' + bytes(4)
         self.assertEqual(local_string(name, [None, None, pool], fix, push), '_key_blank_name')
         for bad in (dict(pool, name='_DATA'), dict(pool, cls='CODE'),
-                    dict(pool, data=b'x' + bytes(718)), dict(pool, data=bytes(718))):
+                    dict(pool, data=b'x' + bytes(851)), dict(pool, data=bytes(851))):
             with self.assertRaises(ValueError):
                 local_string(name, [None, None, bad], fix, push)
         with self.assertRaises(ValueError):
             local_string(name, [None, None, pool], fix, b'\x68\1\0\0\0')
+        pool['data'] = b'\0PRESS A KEY\0'.ljust(852, b'\0')
+        load = b'\xb9\1\0\0\0'
+        self.assertEqual(local_string(name, [None, None, pool], fix, load), '_key_blank_name')
+        for bad in [b'\x68' + load[1:], b'\xb9\2\0\0\0', b'\xb9' + bytes([255]) * 4, load[:-1]]:
+            with self.assertRaises(ValueError):
+                local_string(name, [None, None, pool], fix, bad)
+        with self.assertRaises(ValueError):
+            local_string('run_keyboard_settings_', [None, None, pool], fix, load)
 
     def test_filename_loads_belong_to_their_driver(self):
         fix = Fixup(1, 32, 4, 9, False, (1, 2), (0, 2), 0)

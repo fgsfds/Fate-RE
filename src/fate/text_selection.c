@@ -4,14 +4,19 @@ extern void report_game_error(const char *);
 #pragma aux report_game_error modify exact [eax];
 extern long dispatch_ticks(long);
 #pragma aux dispatch_ticks modify exact [eax];
-extern const char text_seek_error[], text_read_error[];
 extern int text_archive_open, text_archive_handle, text_archive_index, text_archive_records;
 extern unsigned char text_archive_record[46];
 extern unsigned char *active_text_message;
 extern volatile long totalclock;
 extern long text_message_timeout;
 
-extern const char text_archive_filename[];
+#pragma data_seg("CONST", "DATA")
+const char text_archive_filename[] = "text.dat";
+const char text_seek_error[] = "textprint: lseek text.dat failed";
+const char text_read_error[] = "textprint: read text.dat failed";
+static const char text_padding[2] = { 0 };
+#pragma data_seg()
+
 extern int open_archive_file(const char *, int, ...);
 #pragma aux open_archive_file "open_" parm caller [] modify exact [eax];
 

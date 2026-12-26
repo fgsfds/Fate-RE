@@ -1,6 +1,6 @@
 /* Apply the configured mouse action and release the previous synthetic key. */
 extern int pending_mouse_action;
-extern unsigned char mouse_button_bindings[], mouse_action_keys[], mouse_key_state[];
+extern unsigned char mouse_key_state[];
 extern unsigned short previous_mouse_action, mouse_input_actions;
 
 extern void keep_unassigned_action(int);
@@ -11,8 +11,8 @@ extern int unassigned_action(void);
 #pragma aux unassigned_action = value [ecx] modify exact [];
 extern unsigned char released_key(void);
 #pragma aux released_key = value [dl] modify exact [];
-extern unsigned short mouse_buttons(void);
-#pragma aux mouse_buttons = value [bx] modify exact [];
+extern unsigned short buttons_in_bx(void);
+#pragma aux buttons_in_bx = value [bx] modify exact [];
 /* Empty auxiliaries expose register slices; all mask/extension instructions
  * below are emitted from C rather than inline instruction strings. */
 extern unsigned binding_eax(void);
@@ -72,7 +72,7 @@ void apply_mouse_button_binding(unsigned buttons)
     start_key_index(pending_mouse_action);
     pending = key_index_in_edx();
     if (pending != -1) {
-        keep_binding_al(mouse_action_keys[key_index_in_edx()]);
+        keep_binding_al(active_key_bindings[key_index_in_edx()]);
         keep_unassigned_action(-1);
         keep_binding_eax(binding_eax() & 255UL);
         keep_released_key(0);
@@ -80,7 +80,7 @@ void apply_mouse_button_binding(unsigned buttons)
         pending_mouse_action = unassigned_action();
         mouse_key_state[code] = released_key();
     }
-    if (!mouse_buttons())
+    if (!buttons_in_bx())
         goto done;
 
     keep_binding_eax(binding_ebx());
@@ -92,7 +92,7 @@ void apply_mouse_button_binding(unsigned buttons)
     else {
         keep_binding_bh(0);
         set_pressed_value(pressed_value() & 2);
-        keep_binding_eax((short)mouse_buttons());
+        keep_binding_eax((short)buttons_in_bx());
         if (binding_eax())
             set_button_index(2);
         else
@@ -101,7 +101,7 @@ void apply_mouse_button_binding(unsigned buttons)
 
     set_action_index(0);
     do {
-        start_key_index((short)mouse_buttons());
+        start_key_index((short)buttons_in_bx());
         set_key_index_low(mouse_button_bindings[key_index_in_edx()]);
         start_key_index(key_index_in_edx() & 255UL);
         if (key_index_in_edx() != current_action())
@@ -109,7 +109,7 @@ void apply_mouse_button_binding(unsigned buttons)
 
         /* Equal indices cancel, leaving the mapped key in a zero-extended register. */
         start_key_index(key_index_in_edx() ^ current_action());
-        set_key_index_low(mouse_action_keys[current_action()]);
+        set_key_index_low(active_key_bindings[current_action()]);
         key = key_index_in_edx();
         if (key == 6 || key == 18)
             goto keypress;
@@ -132,19 +132,19 @@ void apply_mouse_button_binding(unsigned buttons)
         keep_binding_eax(key_index_in_edx());
         keep_binding_al(binding_al() ^ released_key());
         keep_binding_ah(binding_ah() & 8);
-        previous_mouse_action = mouse_buttons();
+        previous_mouse_action = buttons_in_bx();
         keep_binding_eax(binding_ax());
         handled = binding_eax();
         mouse_input_actions = resulting_action_bits();
         if (handled <= 0)
             goto done;
         set_pressed_value(pressed_value() & 0xfe);
-        previous_mouse_action = mouse_buttons();
+        previous_mouse_action = buttons_in_bx();
         return;
 
 keypress:
         start_key_index(0);
-        set_key_index_low(mouse_action_keys[current_action()]);
+        set_key_index_low(active_key_bindings[current_action()]);
         code = key_index_in_edx();
         set_pressed_value(1);
         pending_mouse_action = current_action();

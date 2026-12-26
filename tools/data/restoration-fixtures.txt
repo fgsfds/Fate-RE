@@ -120,9 +120,9 @@ check_configure_fpu {exe} {build}/fpu.obj | fpu
 check_mono_pixel_address {exe} {build}/vgapix.obj | vgapix
 check_float_integer_conversions {exe} | fltint u32float i32float flttrunc fltwiden
 check_spawn_fpu_callbacks {exe} | spnfpu
-check_mouse_binding {exe} | mouseact
-check_mouse_scale {exe} {build}/mouscale.obj | mouscale
-check_mouse_button_menu {exe} {build}/mousebtn.obj | mousebtn
+check_mouse_binding {exe} | mouseui
+check_mouse_scale {exe} {build}/mouseui.obj | mouseui
+check_mouse_button_menu {exe} {build}/mouseui.obj | mouseui
 check_crt_tables {exe} {build} | crtinit crtfinal
 check_string_search {exe} {build}/strfind.obj | strfind rtstrchr
 check_board_5_script {exe} {build}/board5.obj | board5
