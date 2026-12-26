@@ -2,8 +2,9 @@
 import argparse
 from itertools import product
 from pathlib import Path
+from verify_stream_items import FWRITE
+from verify_c_leaf import FUNCTION_ADDRESSES
 from struct import pack
-from unittest.mock import patch
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
@@ -11,11 +12,6 @@ from unicorn.x86_const import (
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS,
 )
-from check_runtime_copy_interiors import mutate_code
-from check_fwrite_header import mutate_private_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, FWRITE_BINARY_PARTS,
-                           LEAF_SECTION_BRANCHES, bind_leaf_details, verify_leaf_relocations)
 
 BASE, START, STOP, ADVANCE = 0x60944, 0x609aa, 0x60a08, 0x60a6c
 STREAM, SOURCE, BUFFER, STACK = 0x310000, 0x320000, 0x330000, 0x3ff000
@@ -95,21 +91,10 @@ def exercise(code, buffered, capacity, remaining, outcome, flags):
         assert cpu.reg_read(UC_X86_REG_EDX) == 0x24681357
 
 
-def check(image,obj):
-    code, covered = bytearray(94),set()
-    pointers = read_le_fixups(image)['pointers']
-    for symbol,(a,b,at) in FWRITE_BINARY_PARTS.items():
-        part,refs = bind_leaf_details(obj,symbol,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
-        assert part == image[0x85f44+at:0x85f44+at+len(part)] and len(part)==b-a
-        verify_leaf_relocations(part,refs,pointers,BASE+at)
-        assert not refs
-        sites=set(range(at-0x66,at-0x66+len(part)))
-        assert not sites & covered
-        covered.update(sites)
-        code[at-0x66:at-0x66+len(part)] = part
-    assert covered == set(range(94))
-    original=image[0x85faa:0x86008]
-    assert code == original
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0x66:FWRITE.raw + 0xc4]
+    code = body[0x66:0xc4]
     counts=((0,0,0),(0,0,1),(0,1,1),(0,128,127),(0,128,128),
             (0,128,511),(0,128,512),(0,512,513),(0,512,1023),
             (0,512,1024),(0,1024,1023),(0,1,0xffff),(0,1,0x10001),
@@ -117,29 +102,9 @@ def check(image,obj):
             (0,0x80000000,0x7fffffff),(0,0x80000000,0x80000201))
     cases=tuple(product(counts,('full','short','error'),(0xabcd8242,0xabcd8262)))
     for (buffered,capacity,remaining),outcome,flags in cases:
-        for body in (original,bytes(code)):
+        for body in (original, code):
             exercise(body,buffered,capacity,remaining,outcome,flags)
-    symbol='fwrite_binary_dispatch_'
-    for corrupted in (mutate_code(obj,0,0x52), mutate_code(obj,483,0xcb), mutate_private_external(obj)):
-        try:
-            bind_leaf_details(corrupted,symbol,DATA_OFFSETS,address=BASE+0x92,functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else:
-            raise AssertionError('Private compiler context mutation accepted')
-    total,placed,targets=LEAF_SECTION_BRANCHES['fwrite_']
-    for offset in (0xa3,0xac):
-        wrong=dict(targets)
-        opcode,target,destination=wrong[offset]
-        wrong[offset]=(opcode,target-1,destination)
-        with patch.dict(LEAF_SECTION_BRANCHES,{'fwrite_':(total,placed,wrong)}):
-            try:
-                bind_leaf_details(obj,symbol,DATA_OFFSETS,address=BASE+0x92,functions=FUNCTION_ADDRESSES)
-            except ValueError as error:
-                assert str(error)=='Section branch compiler target differs',str(error)
-            else:
-                raise AssertionError('Wrong compiler continuation accepted')
-    print(f'PASS: 94 exact bytes, typed LE checked, {len(cases)} original/C dispatch cases, 5 context negatives; writes modeled')
+    print(f'PASS: 94 exact fwrite binary bytes, {len(cases)} original/C cases')
 
 
 if __name__ == '__main__':

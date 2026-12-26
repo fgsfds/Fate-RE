@@ -548,14 +548,15 @@ check_board_actor_word_immediates --exe {exe} --build {build} --output {build}/b
 check_board_actor_tile_immediates --exe {exe} --build {build} --output {build}/board-actor-tile-immediates.json | actinit actorcfg actsetup actdest actvalue actdisab actclob actoff acteax actbytes acttail actpair actconst actwseq awi000 awi001 awi002 awi003 awi004 awi005 awi006 awi007 awi008 awi009 awi010 awi011 awi012 awi013 awi014 awi015 awi016 awi017 awi018 awi019 awi020 ati000 ati001 ati002 ati003 ati004 ati005 ati006 ati007 ati008 ati009 ati010 ati011 ati012 ati013 ati014 ati015 ati016 ati017 ati018 ati019 ati020 ati021 ati022 ati023 ati024 ati025 ati026 actlit actreg aidx0 aidx1 aidx2 aidx3 aidx4 actdir
 check_setbrightness {exe} {build}/setbrigh.obj | setbrigh
 check_runtime_copy_interiors {exe} {build}/rtmemcpy.obj | rtmemcpy
+check_fwrite_items {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_header {exe} {build}/rtfwrite.obj | rtfwrite
-check_fwrite_postcopy {exe} {build}/rtfpost.obj | rtfpost
+check_fwrite_postcopy {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_binary {exe} {build}/rtfwrite.obj | rtfwrite
-check_fwrite_advance {exe} {build}/rtfwadv.obj --dispatch-object {build}/rtfwtlp.obj | rtfwadv rtfwtlp
-check_fwrite_buffer {exe} {build}/rtfwbuf.obj | rtfwbuf
-check_fwrite_text {exe} {build}/rtfwtxt.obj | rtfwtxt
-check_fwrite_return {exe} {build}/rtfwret.obj | rtfwret
-check_fwrite_text_loop {exe} {build}/rtfwtlp.obj | rtfwtlp
+check_fwrite_advance {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_buffer {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_text {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_return {exe} {build}/rtfwrite.obj | rtfwrite
+check_fwrite_text_loop {exe} {build}/rtfwrite.obj | rtfwrite
 check_player_status_native {exe} {build}/adjpstat.obj | adjpstat
 check_fread_header {exe} {build}/rtfread.obj | rtfread
 check_fread_buffer {exe} {build}/rtfread.obj | rtfread

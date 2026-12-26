@@ -90,10 +90,28 @@ The bundled compiler now emits three complete stream input objects.
 adapted the earlier Fate source. Its register staging for the intrinsic
 copy helped replace Fate's 42 placed ranges with one compiler segment.
 Fate keeps the stream cursor across direct reads and rounds the request
-down to a 512-byte boundary. The [object check](../tools/check_fread_header.py)
+down to a 512-byte boundary. The [object check](../tools/verify_stream_items.py)
 requires six relative calls. The [behavior tests](../tools/check_fread_buffer.py)
 cover text and binary input, partial items, allocation, short reads and
 segmented copies. These changes consolidate existing C coverage.
+
+## Stream output
+
+[rtfwrite](../src/runtime/stdio_write_items.c) supplies the entire 487-byte
+`fwrite` function in one WCC386 10.5 object. The seven previous compiler
+contexts supplied 30 placements, including the intrinsic copy taken
+from a separate wrapper. The complete object uses the same flags as
+`rtfread`. Watcom generates the copy, all branches and seven relative
+calls. The exact build still reuses six epilogue bytes for the DOS
+`read` function. The [WLINK trial](../experiments/conventional/README.md#linked-stream-and-dos-file-services)
+places the whole `fwrite` object once.
+
+[Deer-RE's fwrite](https://github.com/fgsfds/Deer-RE/blob/7585db3094602d35707dffa28e2bdd17542e5da0/src/runtime/fwrite.c)
+helped recover the register order for saving and clearing stream status.
+In Fate a positive short write or a zero result calls `set_errno(12)`.
+Both paths discard the item count, even after earlier successful writes.
+A return of -1 preserves the descriptor error. The [whole-call tests](../tools/check_fwrite_items.py)
+model these outcomes along with text mode, allocation and buffer flushing.
 
 ## Choosing a compiler for a trial
 

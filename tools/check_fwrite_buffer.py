@@ -1,8 +1,8 @@
-"""Check fwrite's buffer limit, register handoff and retained intrinsic copy."""
+"""Check fwrite's buffer limit, register handoff and intrinsic copy."""
 import argparse
 from pathlib import Path
+from verify_stream_items import FWRITE
 from struct import pack
-from unittest.mock import patch
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_MEM_WRITE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
@@ -11,11 +11,6 @@ from unicorn.x86_const import (
     UC_X86_REG_SS, UC_X86_REG_GDTR,
 )
 from check_fwrite_advance import subtraction_flags
-from check_runtime_copy_interiors import mutate_code
-from check_fwrite_header import mutate_private_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, FWRITE_BUFFER_PARTS,
-                           LEAF_SECTION_BRANCHES, bind_leaf_details, verify_leaf_relocations)
 
 BASE, START, STOP, COPY_END = 0x60944, 0x60a08, 0x60a23, 0x60a39
 STACK, STREAM, SOURCE, BUFFER = 0x3ff000, 0x310000, 0x320010, 0x330010
@@ -72,22 +67,12 @@ def exercise(body, copy, buffered, capacity, remaining):
     assert cpu.mem_read(STACK+24,40)==b'\x93'*40
 
 
-def check(image,obj):
-    code,covered=bytearray(27),set()
-    pointers=read_le_fixups(image)['pointers']
-    for symbol,(a,b,at) in FWRITE_BUFFER_PARTS.items():
-        part,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
-        assert len(part)==b-a and part==image[0x85f44+at:0x85f44+at+len(part)] and not refs
-        verify_leaf_relocations(part,refs,pointers,BASE+at)
-        sites=set(range(at-0xc4,at-0xc4+len(part)))
-        assert not sites&covered
-        covered.update(sites)
-        code[at-0xc4:at-0xc4+len(part)]=part
-    assert covered==set(range(27))
-    original=image[0x86008:0x86023]
-    copy=image[0x86023:0x86039]
-    assert code==original and len(copy)==22
-    # The final cases exercise unsigned compare/underflow machine boundaries.
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0xc4:FWRITE.raw + 0xdf]
+    code = body[0xc4:0xdf]
+    copies, mutants = FWRITE.check_copy(image, obj, body)
+    copy = body[0xdf:0xf5]
     counts=((0,0,0),(0,1,0),(0,1,1),(0,1,2),(5,8,1),(5,8,3),(5,8,4),
             (17,128,0),(17,128,1),(17,128,3),(17,128,4),(17,128,110),
             (17,128,111),(17,128,112),(0,511,512),(0,512,511),(0,512,512),
@@ -95,28 +80,9 @@ def check(image,obj):
             (0,0x80000000,0x7fffffff),(0,0x7fffffff,0x80000000),
             (0xffffffff,0,3),(0x80000000,0,17),(2,1,4))
     for case in counts:
-        for body in (original,bytes(code)):
-            exercise(body,copy,*case)
-    symbol='fwrite_buffer_limit_'
-    for corrupt in (mutate_code(obj,0,0x52),mutate_code(obj,475,0xcb),mutate_private_external(obj)):
-        try:
-            bind_leaf_details(corrupt,symbol,DATA_OFFSETS,address=START,functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else:
-            raise AssertionError('Private context mutation accepted')
-    total,placed,targets=LEAF_SECTION_BRANCHES['fwrite_buffer_context_']
-    wrong=dict(targets)
-    op,target,destination=wrong[0xd7]
-    wrong[0xd7]=(op,target-1,destination)
-    with patch.dict(LEAF_SECTION_BRANCHES,{'fwrite_buffer_context_':(total,placed,wrong)}):
-        try:
-            bind_leaf_details(obj,symbol,DATA_OFFSETS,address=START,functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error)=='Section branch compiler target differs',str(error)
-        else:
-            raise AssertionError('Wrong compiler branch accepted')
-    print(f'PASS:27 exact bytes, typed LE checked, {len(counts)} original/C limit/handoff cases, retained copy,4 context negatives')
+        exercise(original, image[FWRITE.raw + 0xdf:FWRITE.raw + 0xf5], *case)
+        exercise(code, copy, *case)
+    print(f'PASS: 27 exact fwrite buffer bytes, {len(counts)} original/C cases, {copies} segmented copies, {mutants} mutations rejected')
 
 
 if __name__=='__main__':

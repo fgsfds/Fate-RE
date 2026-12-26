@@ -3251,10 +3251,9 @@ def bind_section_branches(code, public, address, functions, fields, kept_start, 
                 raise ValueError('Placed section branch exceeds original width') from error
 
 
-# The native intrinsic copy body is also used in two retained runtime frames.
+# The native intrinsic copy body is also used in the retained argument parser.
 # Its complete wrapper remains guarded even where only [9,31) is linked.
 RUNTIME_MEMCPY_REUSED_LEAVES = {
-    'fwrite_buffer_copy_': 0x86023,
     'arguments_buffer_copy_': 0x88a63,
 }
 LEAF_CONTEXT_BYTES['memcpy_'] = bytes.fromhex(
@@ -3263,144 +3262,6 @@ LEAF_CONTEXT_RECORDS['memcpy_'] = {'fixups': [], 'flat_groups': []}
 for _symbol, _raw in RUNTIME_MEMCPY_REUSED_LEAVES.items():
     LEAVES[_symbol] = (_raw, 22)
     LEAF_CODE_SLICES[_symbol] = ('memcpy_', 9, 31, 37)
-
-
-# Natural stdio C entry, retaining the original caller frame and shared return.
-# AND DL and the nonvolatile local zero store are independent. Keep both
-# original placements; the other status stores and the TEST remain ordered.
-FWRITE_ENTRY_PARTS = {
-    'fwrite_header_': (0, 75, 0),
-    'fwrite_status_mask_': (0x4f, 0x52, 0x4b),
-    'fwrite_written_zero_': (0x4b, 0x4f, 0x4e),
-    'fwrite_mode_setup_': (0x52, 0x66, 0x52),
-}
-for _symbol, (_a, _b, _at) in FWRITE_ENTRY_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_', _a, _b, 484)
-LEAF_CONTEXT_SHA256['fwrite_'] = 'e0f1d6f7e49ee445daf24e7adedb88b8318a2207b0b0d666611b92ed59032556'
-LEAF_SECTION_BRANCHES['fwrite_'] = (484, 487, {
-    0x20: (b'\xe9', 0x1dd, 0x1e0), 0x2e: (b'\xe9', 0x1dd, 0x1e0),
-    0x5c: (b'\x0f\x84', 0x15d, 0x15c),
-})
-LEAF_CONTEXT_RECORDS['fwrite_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
-            [1, 60, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'],
-            [1, 150, 4, 9, True, [5, None], [2, 3], 0, 'write_'],
-            [1, 184, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
-            [1, 293, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'],
-            [1, 400, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'],
-            [1, 440, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']],
- 'flat_groups': []}
-
-
-# The second context preserves the same six-word local/input frame.
-# Its dirty-bit OR commutes with the nonvolatile buffered-count store.
-FWRITE_POST_PARTS = {
-    'fwrite_postload_': (0x106, 0x11d, 0xf5),
-    'fwrite_store_count_': (0x120, 0x123, 0x10c),
-    'fwrite_set_dirty_': (0x11d, 0x120, 0x10f),
-    'fwrite_flush_dispatch_': (0x123, 0x139, 0x112),
-}
-for _symbol, (_a, _b, _at) in FWRITE_POST_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_post_context_', _a, _b, 484)
-LEAF_CONTEXT_SHA256['fwrite_post_context_'] = 'e077b25de9eb70cc903f3f18aa80e723e47bd68d80ecf48e2557a8a4bd7ccbde'
-FUNCTION_ADDRESSES['fwrite_post_context_'] = 0x60944
-LEAF_SECTION_BRANCHES['fwrite_post_context_'] = (484, 487, {
-    0x12b: (b'\x74', 0x132, 0x121), 0x130: (b'\x74', 0x139, 0x128),
-})
-LEAF_CONTEXT_RECORDS['fwrite_post_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
-            [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'],
-            [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'],
-            [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'],
-            [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'],
-            [1, 402, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'],
-            [1, 445, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']],
- 'flat_groups': []}
-
-
-# AL/AH edits and the two ordinary argument loads commute; the following TEST
-# defines flags, and both arguments are loaded before the descriptor call.
-FWRITE_BINARY_PARTS = {'fwrite_binary_checks_': (102, 117, 102), 'fwrite_round_high_': (119, 122, 117), 'fwrite_clear_low_': (117, 119, 120), 'fwrite_chunk_ready_': (122, 138, 122), 'fwrite_source_arg_': (142, 146, 138), 'fwrite_count_arg_': (138, 142, 142), 'fwrite_binary_dispatch_': (146, 196, 146)}
-for _symbol, (_a, _b, _at) in FWRITE_BINARY_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_', _a, _b, 484)
-LEAF_SECTION_BRANCHES['fwrite_'][2].update({
-    0xa3: (b'\xe9', 0x129, 0x128),
-    0xac: (b'\x0f\x84', 0x129, 0x128),
-})
-
-# Stop before the compiler's extra TEST: retained JE consumes the SUB flags.
-LEAVES['fwrite_binary_advance_'] = (0x8606c, 34)
-LEAF_CODE_SLICES['fwrite_binary_advance_'] = ('fwrite_advance_context_', 0x139, 0x15b, 490)
-LEAF_CONTEXT_SHA256['fwrite_advance_context_'] = '9c3007dd8dc52eb45f5628eb67aa05aa821469dce1ee2cf774b715871fc68a7c'
-FUNCTION_ADDRESSES['fwrite_advance_context_'] = 0x60944
-LEAF_CONTEXT_RECORDS['fwrite_advance_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 409, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 446, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
-
-
-FWRITE_BUFFER_PARTS = {
-    'fwrite_buffer_limit_': (205, 221, 196),
-    'fwrite_buffer_source_': (225, 229, 212),
-    'fwrite_buffer_count_': (221, 225, 216),
-    'fwrite_buffer_target_': (229, 232, 220),
-}
-for _symbol, (_a, _b, _at) in FWRITE_BUFFER_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_buffer_context_', _a, _b, 476)
-LEAF_CONTEXT_SHA256['fwrite_buffer_context_'] = '914ca2e92f2714860afa6862638fe283040cabb8cec57f74c5ff3f5a27819584'
-FUNCTION_ADDRESSES['fwrite_buffer_context_'] = 0x60944
-LEAF_CONTEXT_RECORDS['fwrite_buffer_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 301, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 394, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 437, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
-LEAF_SECTION_BRANCHES['fwrite_buffer_context_'] = (476, 487, {0xd7: (b'\x76', 0xdd, 0xd4)})
-
-
-FWRITE_TEXT_PARTS = {
-    'fwrite_text_mode_': (361, 391, 348),
-}
-for _symbol, (_a, _b, _at) in FWRITE_TEXT_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_text_context_', _a, _b, 488)
-LEAF_CONTEXT_SHA256['fwrite_text_context_'] = 'c8b526d31e1c4a4cc2df19472a2fe4bb6bf8c56779f9ffce13cf36b7cb4cd021'
-FUNCTION_ADDRESSES['fwrite_text_context_'] = 0x60944
-LEAF_CONTEXT_RECORDS['fwrite_text_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 60, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 157, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 191, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 307, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 409, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 449, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
-
-
-FWRITE_RETURN_PARTS = {
-    'fwrite_result_status_': (449, 471, 445),
-    'fwrite_result_high_': (473, 475, 467),
-    'fwrite_result_merge_': (471, 473, 469),
-    'fwrite_result_count_': (478, 482, 471),
-    'fwrite_result_store_': (475, 478, 475),
-    'fwrite_result_return_': (482, 491, 478),
-}
-for _symbol, (_a, _b, _at) in FWRITE_RETURN_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_return_context_', _a, _b, 491)
-LEAF_CONTEXT_SHA256['fwrite_return_context_'] = '1deb6d27f6da48f3790837268c74a10d92433c9079a8a190113c2477caa6524a'
-FUNCTION_ADDRESSES['fwrite_return_context_'] = 0x60944
-LEAF_CONTEXT_RECORDS['fwrite_return_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 62, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 159, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 193, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 309, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 402, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 445, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
-
-
-
-# The whole text loop includes cursor advancement, status/count, backedge and
-# ordered mode restoration.
-FWRITE_TEXT_LOOP_PARTS = {'fwrite_text_loop_': (0x18b, 0x1ce, 0x17a)}
-for _symbol, (_a, _b, _at) in FWRITE_TEXT_LOOP_PARTS.items():
-    LEAVES[_symbol] = (0x85f44 + _at, _b - _a)
-    LEAF_CODE_SLICES[_symbol] = ('fwrite_text_loop_context_', _a, _b, 497)
-LEAF_CONTEXT_SHA256['fwrite_text_loop_context_'] = 'f8809791b173e479d4a98dfd58932f250ba6e468f2cd5c7ef1b6cc4e027f123c'
-FUNCTION_ADDRESSES['fwrite_text_loop_context_'] = 0x60944
-LEAF_CONTEXT_RECORDS['fwrite_text_loop_context_'] = {'fixups': [[1, 22, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 60, 4, 9, True, [5, None], [2, 2], 0, 'allocate_stream_buffer_'], [1, 157, 4, 9, True, [5, None], [2, 3], 0, 'write_'], [1, 191, 4, 9, True, [5, None], [2, 1], 0, 'set_errno_'], [1, 307, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_'], [1, 411, 4, 9, True, [5, None], [2, 5], 0, 'fputc_'], [1, 458, 4, 9, True, [5, None], [2, 4], 0, 'flush_stream_']], 'flat_groups': []}
-
-
-# The accepted advancement SUB supplies ZF == (remaining == 0); its MOV preserves
-# flags. Omit the redundant private TEST at +0x159. The first JE consumes only ZF,
-# and the following TEST or either destination defines flags before further use.
-LEAVES['fwrite_binary_loop_dispatch_'] = (0x8608e, 18)
-LEAF_CODE_SLICES['fwrite_binary_loop_dispatch_'] = ('fwrite_text_loop_context_', 0x15b, 0x16d, 497)
-LEAF_SECTION_BRANCHES['fwrite_text_loop_context_'] = (497, 487, {
-    0x15b: (b'\x0f\x84', 0x1ce, 0x1bd),
-    0x165: (b'\x0f\x84', 0x66, 0x66),
-    0x16b: (b'\xeb', 0x1ce, 0x1bd),
-})
 
 
 FUNCTION_ADDRESSES['adjust_player_status_'] = 0x29317
@@ -19692,6 +19553,7 @@ LEAVES.update({'player_entry_0_': (330221, 9), 'player_entry_2a_': (330263, 3), 
 LEAF_CODE_SLICES.update({'player_entry_0_': ('player_motion_entry_', 0, 9, 1082), 'player_entry_2a_': ('player_motion_entry_', 60, 63, 1082), 'player_entry_79_': ('player_motion_entry_', 136, 141, 1082), 'player_entry_8c_': ('player_motion_entry_', 159, 192, 1082), 'player_entry_33_': ('player_motion_entry_', 69, 71, 1082), 'player_entry_35_': ('player_motion_entry_', 77, 82, 1082), 'player_entry_3a_': ('player_motion_entry_', 93, 98, 1082), 'player_entry_41_': ('player_motion_entry_', 88, 93, 1082), 'player_entry_49_': ('player_motion_entry_', 102, 107, 1082), 'player_entry_69_': ('player_motion_entry_', 117, 122, 1082), 'player_entry_174_': ('player_motion_entry_', 419, 426, 1082), 'player_strafe_test_': ('player_strafe_present_', 0, 2, 11)})
 
 LEAVES['fread_'] = (0x85c38, 458)
+LEAVES['fwrite_'] = (0x85f44, 487)
 
 # Globals shared by the startup and destination loaders.
 DATA_OFFSETS.update({
@@ -23154,7 +23016,7 @@ LEAF_CODE_SLICES['sopen_mode_cursor_'] = ('open_', 6, 12, 36)
 LEAVES['sopen_register_restore_'] = (0x86b4b, 5)
 LEAF_CODE_SLICES['sopen_register_restore_'] = ('sbrk_', 198, 203, 204)
 LEAVES['read_register_restore_'] = (0x86d02, 6)
-LEAF_CODE_SLICES['read_register_restore_'] = ('fwrite_return_context_', 484, 490, 491)
+LEAF_CODE_SLICES['read_register_restore_'] = ('fwrite_', 480, 486, 487)
 
 # The signed integer expansion uses the compiler's EBX save and restore.
 LEAVES['extend_integer_save_'] = (0x8f192, 1)

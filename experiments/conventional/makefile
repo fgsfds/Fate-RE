@@ -5,6 +5,7 @@ AR = wlib
 LD = wlink
 CFLAGS = /4r /s /or /bt=dos
 HOSTFLAGS = /4r /s /os /bt=dos
+ITEMFLAGS = /4r /s /or /ms /r /bt=dos
 GAME = interp.obj intdraw.obj
 BUILD = ksqrt.obj krand.obj slphgt.obj
 SUPPORT = host.obj state.obj returns.obj
@@ -124,10 +125,12 @@ openflag.obj : openflag.c
 rtdoopen.obj : rtdoopen.c rtstream.h
 rtclose.obj : rtclose.c rtstream.h
 rtfread.obj : rtfread.c rtstream.h
-    $(CC) rtfread.c /4r /s /or /ms /r /bt=dos /fo=$@
+    $(CC) rtfread.c $(ITEMFLAGS) /fo=$@
 rtfclose.obj : rtfclose.c rtstream.h
 rttmp.obj : rttmp.c
 rtdocls.obj : rtdocls.c rtstream.h
+rtfwrite.obj : rtfwrite.c rtstream.h
+    $(CC) rtfwrite.c $(ITEMFLAGS) /fo=$@
 rtlseek.obj : rtlseek.c
     $(CC) rtlseek.c /4r /s /bt=dos /fo=$@
 clthunk.obj : clthunk.c
@@ -164,7 +167,7 @@ dosunlnk.obj : dosunlnk.c
 dosdesc.obj : dosdesc.c dosmode.h
     $(CC) dosdesc.c /4r /s /or /os /bt=dos /fo=$@
 
-streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj &
+streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj rtfwrite.obj &
               rtlseek.obj clthunk.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
               asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj &
               rtfgetc.obj pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj &

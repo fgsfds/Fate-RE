@@ -3,8 +3,9 @@ import argparse
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
+from verify_stream_items import FWRITE
+from verify_c_leaf import FUNCTION_ADDRESSES
 from struct import pack
-from unittest.mock import patch
 
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
@@ -13,11 +14,6 @@ from unicorn.x86_const import (
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS, UC_X86_REG_DS, UC_X86_REG_ES,
     UC_X86_REG_SS, UC_X86_REG_GDTR,
 )
-from check_runtime_copy_interiors import mutate_code
-from check_fwrite_header import mutate_private_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, FWRITE_POST_PARTS,
-                           LEAF_SECTION_BRANCHES, bind_leaf_details, verify_leaf_relocations)
 
 BASE, START, END, SIZE = 0x60944, 0x60a39, 0x60a6c, 51
 STREAM, BUFFER, SOURCE, STACK = 0x380000, 0x330010, 0x350010, 0x3ff000
@@ -109,55 +105,19 @@ def exercise(code, case):
     assert cpu.mem_read(STACK + 24, 24) == b'\x93' * 24
 
 
-def check(executable, obj):
-    code, covered = bytearray(SIZE), set()
-    pointers = read_le_fixups(executable)['pointers']
-    for symbol, (a, b, at) in FWRITE_POST_PARTS.items():
-        part, refs = bind_leaf_details(obj, symbol, DATA_OFFSETS,
-                                      address=BASE + at, functions=FUNCTION_ADDRESSES)
-        assert len(part) == b - a and part == executable[0x85f44 + at:0x85f44 + at + len(part)]
-        verify_leaf_relocations(part, refs, pointers, BASE + at)
-        assert not refs
-        sites = set(range(at - 0xf5, at - 0xf5 + len(part)))
-        assert not sites & covered
-        covered.update(sites)
-        code[at - 0xf5:at - 0xf5 + len(part)] = part
-    assert covered == set(range(SIZE))
-    original = executable[START + 0x25600:END + 0x25600]
-    assert code == original
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0xf5:FWRITE.raw + 0x128]
+    code = body[0xf5:0x128]
     counts = ((0,0,128), (0,1,128), (5,3,8), (5,3,9), (17,7,24),
               (17,7,128), (128,0,128), (0xfffffffe,4,2), (0x7ffffff0,16,0x80000000))
     cases = [Case(*counts, mode, result, alignment)
              for counts, mode, result, alignment in product(counts, (0,1,4,0x10,0x81,0xf5),
                                                             (0,-1), (0,3))]
     for case in cases:
-        for body in (original, bytes(code)):
+        for body in (original, code):
             exercise(body, case)
-    symbol = 'fwrite_postload_'
-    for offset, replacement in ((0,0x52), (483,0xcb)):
-        try:
-            bind_leaf_details(mutate_code(obj, offset, replacement), symbol, DATA_OFFSETS,
-                              address=START, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) == 'Compiler private context digest differs', str(error)
-        else: raise AssertionError('Excluded compiler CODE mutation accepted')
-    try:
-        bind_leaf_details(mutate_private_external(obj), symbol, DATA_OFFSETS,
-                          address=START, functions=FUNCTION_ADDRESSES)
-    except ValueError as error:
-        assert str(error) == 'Compiler context fixup records differ', str(error)
-    else: raise AssertionError('Excluded compiler call mutation accepted')
-    compiler_size, placed_size, targets = LEAF_SECTION_BRANCHES['fwrite_post_context_']
-    wrong = dict(targets)
-    opcode, target, placed = wrong[0x12b]
-    wrong[0x12b] = (opcode, target - 1, placed)
-    with patch.dict(LEAF_SECTION_BRANCHES, {'fwrite_post_context_':(compiler_size, placed_size, wrong)}):
-        try:
-            bind_leaf_details(obj, symbol, DATA_OFFSETS, address=START, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) == 'Section branch compiler target differs', str(error)
-        else: raise AssertionError('Wrong compiler continuation accepted')
-    print(f'PASS: {SIZE} exact bytes, typed LE checked, {len(cases)} original/C post-copy cases, 4 context negatives; flush modeled')
+    print(f'PASS: 51 exact fwrite postcopy bytes, {len(cases)} original/C cases')
 
 
 if __name__ == '__main__':

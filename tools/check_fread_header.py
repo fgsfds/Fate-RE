@@ -9,13 +9,11 @@ from unicorn.x86_const import (
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS,
 )
-from le_fixups import read_le_fixups
-from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, parsed_leaf_object, verify_leaf_relocations,
-)
-from verify_c_suite import verify_group_layout
+from verify_c_leaf import FUNCTION_ADDRESSES
+from verify_stream_items import FREAD
 
-BASE,RAW,END,EPILOGUE=0x60638,0x85c38,0x60670,0x607fb
+BASE, RAW = FREAD.base, FREAD.raw
+END, EPILOGUE = 0x60670, 0x607fb
 STACK,STREAM,SOURCE,BUFFER,RETURN=0x3ff000,0x380000,0x320010,0x330010,0x2000
 ERRNO=FUNCTION_ADDRESSES['set_errno_']
 MASK=0xffffffff
@@ -80,35 +78,8 @@ def exercise(code,epilogue,size,count,low,buffer):
         assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==0  # ADD ESP,16; low result byte F4 has odd parity.
 
 
-SIZE = 458
-CALLS = (
-    (22, 'set_errno_'), (65, 'allocate_stream_buffer_'), (238, 'read_descriptor_raw_'),
-    (307, 'fill_buffer_'), (339, 'fill_buffer_'), (384, 'fill_buffer_'),
-)
-
-
-def bind_fread(image, obj):
-    """Check one complete compiler segment, including every direct call."""
-    verify_group_layout(obj, SIZE, [('fread_', 0)])
-    segments, _, externals, groups, fixups = parsed_leaf_object(obj)
-    if groups or any(f.segment != 1 or f.width != 4 or f.location != 9 or
-                     not f.relative or f.frame != (5, None) or f.target[0] != 2 or
-                     not 0 < f.target[1] < len(externals) or f.displacement for f in fixups):
-        raise ValueError('Unexpected fread fixup kind')
-    if tuple((f.offset, externals[f.target[1]]) for f in fixups) != CALLS:
-        raise ValueError('Changed fread call sites')
-    if any(segments[1]['data'][site:site+4] != bytes(4) for site, _ in CALLS):
-        raise ValueError('Changed fread code')
-    code, refs = bind_leaf_details(obj, 'fread_', DATA_OFFSETS, address=BASE,
-                                   functions=FUNCTION_ADDRESSES)
-    if refs or len(code) != SIZE or code != image[RAW:RAW+SIZE]:
-        raise ValueError('Changed fread code')
-    verify_leaf_relocations(code, refs, read_le_fixups(image)['pointers'], BASE)
-    return code
-
-
 def check(image,obj):
-    body = bind_fread(image, obj)
+    body = FREAD.bind(image, obj)
     code = body[:56]
     original = image[RAW:RAW+56]
     epilogue = body[EPILOGUE-BASE:]

@@ -502,7 +502,7 @@ if ($Target -in 'slopes', 'geometry') {
     }
 }
 if ($Target -eq 'streams') {
-    $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls',
+    $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls', 'rtfwrite',
                     'rtlseek', 'clthunk', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
                     'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread',
                     'rtfgetc', 'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode',
@@ -516,6 +516,7 @@ if ($Target -eq 'streams') {
         'src/runtime/stdio_close.c' = 'rtfclose.c'
         'src/runtime/make_temporary_filename.c' = 'rttmp.c'
         'src/runtime/close_stream_resources.c' = 'rtdocls.c'
+        'src/runtime/stdio_write_items.c' = 'rtfwrite.c'
         'src/runtime/seek_dos_descriptor.c' = 'rtlseek.c'
         'src/runtime/close_handle.c' = 'clthunk.c'
         'src/runtime/ascii_uppercase.c' = 'asciiup.c'

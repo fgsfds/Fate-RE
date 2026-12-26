@@ -2,7 +2,7 @@ system dos4g
 name streams.exe
 option verbose
 option map=streams.map
-file openflag.obj,rtdoopen.obj,rtclose.obj,rtfread.obj,rtfclose.obj,rttmp.obj,rtdocls.obj
+file openflag.obj,rtdoopen.obj,rtclose.obj,rtfread.obj,rtfclose.obj,rttmp.obj,rtdocls.obj,rtfwrite.obj
 file rtlseek.obj,clthunk.obj,asciiup.obj,stdwrap.obj,rtgetch.obj,rtflen.obj
 file asciilow.obj,errno.obj,alstream.obj,rtrecycl.obj,rtfseek.obj,strmbuf.obj,rawread.obj
 file rtfgetc.obj,pspsel.obj,rtflush.obj,cldesc.obj,rtfputc.obj,isatty.obj,doserrno.obj,iomode.obj

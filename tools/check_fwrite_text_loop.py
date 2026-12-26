@@ -2,16 +2,14 @@
 import argparse
 from itertools import product
 from pathlib import Path
+from verify_stream_items import FWRITE
+from verify_c_leaf import FUNCTION_ADDRESSES
 from struct import pack, unpack
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
     UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP, UC_X86_REG_EFLAGS,
 )
-from check_runtime_copy_interiors import mutate_code
-from check_fwrite_header import mutate_private_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
 
 ORIGIN, RAW = 0x60944, 0x85f44
 START, STOP = ORIGIN + 0x15c, ORIGIN + 0x1bd
@@ -122,28 +120,18 @@ def exercise(code, mode, statuses, payload, mode_update):
     )
 
 
-def check(image,obj):
-    address=ORIGIN+0x17a
-    code,refs=bind_leaf_details(obj,'fwrite_text_loop_',DATA_OFFSETS,address=address,functions=FUNCTION_ADDRESSES)
-    assert len(code)==67 and code==image[RAW+0x17a:RAW+0x1bd] and not refs
-    verify_leaf_relocations(code,refs,read_le_fixups(image)['pointers'],address)
-    original=image[RAW+0x15c:RAW+0x1bd]
-    hybrid=original[:30]+code
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0x15c:FWRITE.raw + 0x1bd]
+    code = body[0x15c:0x1bd]
     status_cases=((0,),(0x10,),(0x20,),(0x30,),(0,0,0,0),
                   (0,0x10,0,0),(0,0x20,0,0),(0,0,0x30,0))
     cases=tuple(product(MODES,status_cases,(None,0x51,0xb6)))
     for mode,statuses,mode_update in cases:
         payload=bytes((0,1,0x80,0xff)[:len(statuses)])
-        for body in (original,hybrid):
+        for body in (original, code):
             exercise(body,mode,statuses,payload,mode_update)
-    for corrupt in (mutate_code(obj,0,0x52),mutate_code(obj,496,0xcb),mutate_private_external(obj)):
-        try:
-            bind_leaf_details(corrupt,'fwrite_text_loop_',DATA_OFFSETS,address=address,functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else:
-            raise AssertionError('Private context mutation accepted')
-    print(f'PASS:67 exact bytes, typed LE checked,{len(cases)} original/C complete text loops,3 context negatives;I/O modeled')
+    print(f'PASS: 97 exact fwrite text loop bytes, {len(cases)} original/C cases')
 
 
 if __name__=='__main__':

@@ -1,18 +1,14 @@
 """Check fwrite state updates and the C branches consuming SUB flags."""
 import argparse
-from unittest.mock import patch
 from itertools import product
 from pathlib import Path
+from verify_stream_items import FWRITE
 from struct import pack
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ, UC_MODE_32
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBP, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDI,
     UC_X86_REG_EDX, UC_X86_REG_EFLAGS, UC_X86_REG_EIP, UC_X86_REG_ESI, UC_X86_REG_ESP,
 )
-from check_runtime_copy_interiors import mutate_code
-from check_fwrite_header import mutate_private_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations, LEAF_SECTION_BRANCHES, parsed_leaf_object
 
 ORIGIN, RAW = 0x60944, 0x85f44
 START, STOP = ORIGIN + 0x128, ORIGIN + 0x14A
@@ -87,24 +83,15 @@ def exercise(update, dispatch, chunk, written, remaining, error, invert_zf=False
     )
 
 
-def check(image, obj, dispatch_obj):
-    code, refs = bind_leaf_details(obj, 'fwrite_binary_advance_', DATA_OFFSETS,
-                                  address=START, functions=FUNCTION_ADDRESSES)
-    original = image[RAW + 0x128:RAW + 0x14a]
-    assert code == original and len(code) == 34 and not refs
-    verify_leaf_relocations(code, refs, read_le_fixups(image)['pointers'], START)
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0x128:FWRITE.raw + 0x14a]
+    code = body[0x128:0x14a]
     dispatch = image[RAW + 0x14a:RAW + 0x15c]
-    assert dispatch[:2] == b'\x0f\x84'
-    dispatch_symbol = 'fwrite_binary_loop_dispatch_'
-    compiled_dispatch, refs = bind_leaf_details(dispatch_obj, dispatch_symbol, DATA_OFFSETS,
-                                               address=STOP, functions=FUNCTION_ADDRESSES)
-    assert compiled_dispatch == dispatch and len(compiled_dispatch) == 18 and not refs
-    verify_leaf_relocations(compiled_dispatch, refs, read_le_fixups(image)['pointers'], STOP)
-    # Guard the skipped TEST as well as the actual SUB/MOV predecessor.
-    segments, *_ = parsed_leaf_object(dispatch_obj)
-    assert bytes(segments[1]['data'])[0x159:0x15b] == b'\x85\xd2'
+    compiled_dispatch = body[0x14a:0x15c]
+    # SUB sets ZF for the following JE. The intervening store preserves flags.
     assert code[-6:] == bytes.fromhex('29c289542410')
-    # Include machine-state wrap/flag boundaries, beyond ordinary valid C counts.
+    assert compiled_dispatch[:2] == bytes.fromhex('0f84')
     cases = tuple(product(((1,0,1), (5,3,8), (512,1024,512), (512,1024,900),
                            (0,17,0), (0,17,24), (4096,1,1<<31),
                            (256,0xfffffffe,256), (0x80000001,0,1), (2,0,1)),
@@ -112,56 +99,18 @@ def check(image, obj, dispatch_obj):
     for (chunk, written, remaining), error in cases:
         for body, branches in ((original, dispatch), (code, compiled_dispatch)):
             exercise(body, branches, chunk, written, remaining, error)
-    for corrupted in (mutate_code(obj, 0, 0x52), mutate_code(obj, 489, 0xcb),
-                      mutate_private_external(obj)):
-        try:
-            bind_leaf_details(corrupted, 'fwrite_binary_advance_', DATA_OFFSETS,
-                              address=START, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs',
-                                  'Compiler context fixup records differ'), str(error)
-        else:
-            raise AssertionError('Private context mutation accepted')
     try:
         exercise(code, compiled_dispatch, 5, 3, 8, False, invert_zf=True)
     except AssertionError:
         pass
     else:
         raise AssertionError('Incorrect predecessor ZF escaped the oracle')
-    total, placed, targets = LEAF_SECTION_BRANCHES['fwrite_text_loop_context_']
-    for site in targets:
-        for field in (1, 2):
-            wrong = dict(targets)
-            entry = list(wrong[site])
-            entry[field] += 1
-            wrong[site] = tuple(entry)
-            with patch.dict(LEAF_SECTION_BRANCHES, {'fwrite_text_loop_context_': (total, placed, wrong)}):
-                try:
-                    actual, _ = bind_leaf_details(dispatch_obj, dispatch_symbol, DATA_OFFSETS,
-                                                  address=STOP, functions=FUNCTION_ADDRESSES)
-                    assert actual == dispatch, 'Placed branch target differs'
-                except (AssertionError, ValueError) as error:
-                    expected = 'Section branch compiler target differs' if field == 1 else 'Placed branch target differs'
-                    assert str(error) == expected, str(error)
-                else:
-                    raise AssertionError('Incorrect branch metadata escaped verification')
-    for corrupted in (mutate_code(dispatch_obj, 0, 0x52), mutate_code(dispatch_obj, 496, 0xcb),
-                      mutate_private_external(dispatch_obj)):
-        try:
-            bind_leaf_details(corrupted, dispatch_symbol, DATA_OFFSETS,
-                              address=STOP, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs',
-                                  'Compiler context fixup records differ'), str(error)
-        else:
-            raise AssertionError('Private dispatch context mutation accepted')
-    print(f'PASS: 52 exact C bytes, typed LE checked, {len(cases)} original/C updates and dispatches; 6 context, 6 branch and 1 incoming-ZF negatives')
+    print(f'PASS: 52 exact fwrite advance bytes, {len(cases)} original/C cases, inverted ZF rejected')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
     parser.add_argument('object', type=Path)
-    parser.add_argument('--dispatch-object', type=Path, required=True)
     args = parser.parse_args()
-    check(args.executable.read_bytes(), args.object.read_bytes(), args.dispatch_object.read_bytes())
+    check(args.executable.read_bytes(), args.object.read_bytes())

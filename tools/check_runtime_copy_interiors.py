@@ -21,8 +21,7 @@ from verify_c_leaf import (
 SOURCE, DEST, STACK = 0x200010, 0x210010, 0x3ff000
 BUFFER = 1024
 PAYLOAD = bytes((i * 73 + 19) & 255 for i in range(BUFFER))
-OWNERS = {'fwrite_buffer_copy_': (0x60944, 487),
-          'arguments_buffer_copy_': (0x63415, 189)}
+OWNERS = {'arguments_buffer_copy_': (0x63415, 189)}
 KEEP = (UC_X86_REG_EBX, UC_X86_REG_EDX, UC_X86_REG_EBP)
 COUNTS = (0, 1, 2, 3, 4, 7, 16, 255, 256, 513)
 
@@ -155,7 +154,7 @@ def check(executable, obj):
             assert str(error) == 'Compiler context fixup records differ', str(error)
         else:
             raise AssertionError('Excluded compiler relocation mutation accepted')
-    print(f'PASS: 2 native copy interiors, 44 exact bytes, no LE pointers, {len(cases)} segmented original/restored cases per owner, 8 private-context mutation rejections')
+    print(f'PASS: 1 native copy interior, 22 exact bytes, no LE pointers, {len(cases)} segmented original/restored cases per owner, 4 private-context mutation rejections')
 
 
 if __name__ == '__main__':

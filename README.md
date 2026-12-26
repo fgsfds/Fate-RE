@@ -40,8 +40,8 @@ supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 307,873 distinct CODE bytes (74.251%).
-WLINK placed 307,873 of those bytes (74.251% of demo CODE)
+WMAKE built 308,360 distinct CODE bytes (74.368%).
+WLINK placed 308,360 of those bytes (74.368% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
@@ -75,7 +75,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 | Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |
 | Level scripts and gameplay | WLINK | 7,441 | 532 |
-| Stream and DOS file services | WLINK | 3,690 | 34 |
+| Stream and DOS file services | WLINK | 4,177 | 34 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -104,7 +104,7 @@ The script trial keeps 21 empty board hooks distinct. Gameplay dispatch,
 projectiles, floating sprites, teleporters, board save and restore, loading
 and status use shared game state. Temporary callbacks for boards 3 and 4
 are excluded.
-The stream trial links 55 entries, the DOS error table and the descriptor
+The stream trial links 56 entries, the DOS error table and the descriptor
 defaults. WLINK resolves the pointer into the descriptor table. Support
 code from CLIB3R and the test harness are excluded from this total.
 The network trial includes

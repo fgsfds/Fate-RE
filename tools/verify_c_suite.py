@@ -3807,20 +3807,6 @@ OBJECT_NAMES.update({
 })
 from verify_c_leaf import RUNTIME_MEMCPY_REUSED_LEAVES
 OBJECT_NAMES.update(dict.fromkeys(RUNTIME_MEMCPY_REUSED_LEAVES, 'rtmemcpy'))
-from verify_c_leaf import FWRITE_ENTRY_PARTS
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_ENTRY_PARTS, 'rtfwrite'))
-from verify_c_leaf import FWRITE_BINARY_PARTS
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_BINARY_PARTS, 'rtfwrite'))
-OBJECT_NAMES['fwrite_binary_advance_'] = 'rtfwadv'
-from verify_c_leaf import FWRITE_BUFFER_PARTS, FWRITE_TEXT_PARTS, FWRITE_RETURN_PARTS
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_BUFFER_PARTS, 'rtfwbuf'))
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_PARTS, 'rtfwtxt'))
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_RETURN_PARTS, 'rtfwret'))
-from verify_c_leaf import FWRITE_TEXT_LOOP_PARTS
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_LOOP_PARTS, 'rtfwtlp'))
-OBJECT_NAMES['fwrite_binary_loop_dispatch_'] = 'rtfwtlp'
-from verify_c_leaf import FWRITE_POST_PARTS
-OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
 
 COMPILER_GROUP_PUBLIC_LAYOUTS = {
@@ -3966,6 +3952,7 @@ GROUPS = {
     'rtdbg': (38, ('notify_debugger_',)),
     'strmbuf': (168, ('detect_terminal_', 'allocate_stream_buffer_')),
     'rtfread': (458, ('fread_',)),
+    'rtfwrite': (487, ('fwrite_',)),
     'rtfgetc': (355, ('fgetc_', 'refill_and_get_character_', 'fill_buffer_')),
     'rtinitst': (120, ('initialize_standard_streams_',)),
     'rtflush': (239, ('flush_stream_', 'ftell_')),
@@ -4156,6 +4143,7 @@ GROUPS = {
 
 
 OBJECT_NAMES['fread_'] = 'rtfread'
+OBJECT_NAMES['fwrite_'] = 'rtfwrite'
 OBJECT_NAMES['interact_with_sector_sprites_'] = 'pickup'
 
 
@@ -4260,7 +4248,7 @@ def verify_compiler_groups(exe, directory, names=None):
             sections(name, (directory / (name + '.obj')).read_bytes(), layout=layout)
             continue
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
-    for name,size,public in (('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_')):
+    for name,size,public in (('tvmodes',43,'tile_modes_context_'),('adjpstat',308,'adjust_player_status_')):
         if selected(name):
             verify_group_layout((directory/(name+'.obj')).read_bytes(),size,[(public,0)])
     # The local insertion candidates are only present to preserve Watcom's shared tail.
@@ -5579,7 +5567,7 @@ OBJECT_NAMES['extend_double_exponent_limit_'] = 'pkdbl'
 OBJECT_NAMES['sopen_register_saves_'] = 'alstream'
 OBJECT_NAMES['sopen_mode_cursor_'] = 'rtopen'
 OBJECT_NAMES['sopen_register_restore_'] = 'adjbrk'
-OBJECT_NAMES['read_register_restore_'] = 'rtfwret'
+OBJECT_NAMES['read_register_restore_'] = 'rtfwrite'
 OBJECT_NAMES['extend_integer_save_'] = 'extint'
 for _raw in (0x8f1a2, 0x8f1a3, 0x8f1ab, 0x8f1d5):
     OBJECT_NAMES[f'extend_integer_frame_{_raw:x}_'] = 'extint'

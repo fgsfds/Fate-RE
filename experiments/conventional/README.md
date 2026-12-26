@@ -925,18 +925,18 @@ verification inputs.
 
 ## Linked stream and DOS file services
 
-`streams` links 33 restored CODE objects in [demo order](streams.rsp).
+`streams` links 34 restored CODE objects in [demo order](streams.rsp).
 The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
 call the same descriptor and buffer services as the other entries.
-The first seven objects reproduce 1,337 consecutive bytes starting at
+The first eight objects reproduce 1,824 consecutive bytes starting at
 `0x6040b`. The block from `tolower` through `fputc` covers 1,664 bytes
 at `0x6467b`. Several of these objects also supply small pieces of other
 routines in the exact build. Only complete source objects count here.
 
 The [link harness](iohost.c) supplies an empty main and temporary
-runtime state. Of the 89 calls and tail jumps, 82 resolve inside the
-restored objects. The other seven go to `sopen`, `malloc`, `free` and
-`memset` in CLIB3R. Both linkers select the same 34 library members.
+runtime state. Of the 96 calls and tail jumps, 88 resolve inside the
+restored objects. The other eight go to `sopen`, `malloc`, `free`, `memset`
+and `write` in CLIB3R. Both linkers select the same 36 library members.
 They can contain extra copies of some helpers and tables. The checker
 uses map-confirmed locations to distinguish the source contributions.
 
@@ -957,10 +957,12 @@ python experiments/conventional/check_streams.py $a $rekit --repeat $b --referen
 ```
 
 Add `-Watcom100a $kit` to both builds to compare historical links.
-Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 36
-objects and each executable. WLINK 10.5 emitted 187 unique LE sites
-and WLINK 10.0 emitted 186. The [post-link checks](check_streams.py)
-verify 3,690 CODE bytes, 55 public entries, 34 absolute references in
+Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 37
+objects and each executable. Each linker emits 192 LE records. WLINK
+10.5 has 192 distinct sites. WLINK 10.0 has 191 because the four-byte
+field at `0x11ffe` spans pages 1 and 2. Its two records use offsets 4094
+and -2 and both point to DATA+0x354. The [post-link checks](check_streams.py)
+verify 4,177 CODE bytes, 56 public entries, 34 absolute references in
 CODE and one pointer in 108 bytes of initialized DATA. The five-byte
 `close` transfer has multiple literal matches. Its destination identifies
 the jump to the restored descriptor close routine. The trial excludes

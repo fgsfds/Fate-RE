@@ -612,7 +612,6 @@ ROUTINES = [
     ('install_timer_vector', 'runtime/timer_hardware.asm', 'timer_hardware.bin', 0x64db5, 187, {0x11: 0x94508, 0x18: 0x9450c, 0x1f: 0x94512, 0x25: 0x96528, 0x3a: 0x9652c, 0x4f: 0x944fc, 0x56: 0x94500, 0x61: 0x64cfd, 0x77: 0x944fc, 0x7e: 0x94500, 0x8d: 0x64cfd}),
     ('restore_timer_vector', 'runtime/timer_hardware.asm', 'timer_hardware.bin', 0x64ec8, 124, {0xe: 0x96528, 0x23: 0x9652c, 0x37: 0x94500, 0x3d: 0x944fc, 0x50: 0x94500, 0x56: 0x944fc}),
     ('chain_original_timer', 'runtime/timer_hardware.asm', 'timer_hardware.bin', 0x64f44, 89, {0x2: 0x96528, 0x10: 0x96526, 0x18: 0x9651e, 0x25: 0x94516, 0x2a: 0x96522, 0x31: 0x9651e, 0x38: 0x944fc, 0x40: 0x94500, 0x49: 0x96522, 0x50: 0x9651e}),
-    ('fwrite_', 'runtime/stdio_write.asm', 'stdio_write.bin', 0x60944, 487, {}),
     ('strcpy_', 'runtime/dos_helpers.asm', 'dos_helpers.bin', 0x60333, 31, {}),
     ('_cstart_', 'runtime/cstart.asm', 'cstart.bin', 0x5ff08, 716, CSTART_POINTERS),
     ('draw_sprite_horizontal_unrolled_', 'engine/draw_sprite_horizontal_unrolled.asm', 'draw_sprite_horizontal_unrolled.bin', 0x75120, 271,
@@ -1492,115 +1491,29 @@ for _a, _b in ((0, 0x2d), (0x8a, 0x90), (0xb6, 0xbb), (0xda, 0xdc), (0x143, 0x14
     GROUP_SLICES[_symbol] = (_offset + _a, _group)
     DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
-# Keep each original caller frame around the reused native memcpy interior.
+# Keep the argument parser frame around its native memcpy interior.
 from verify_c_leaf import LEAVES as _copy_leaves
-for _owner, _copy in (('fwrite_', 'fwrite_buffer_copy_'),
-                      ('initialize_arguments', 'arguments_buffer_copy_')):
-    _original = next(row for row in ROUTINES if row[0] == _owner)
-    ROUTINES.remove(_original)
-    _name, _source, _file, _base, _size, _fields = _original
-    _offset, _group = GROUP_SLICES.pop(_name, (0, _size))
-    _data = DATA_POINTER_SITES.pop(_name, ())
-    _raw, _length = _copy_leaves[_copy]
-    _begin = _raw - 0x25600 - _base
-    _end = _begin + _length
-    if not 0 < _begin < _end < _size:
-        raise ValueError('Runtime copy partition outside owner')
-    if any(site < bound < site + 4 for site in _fields for bound in (_begin, _end)):
-        raise ValueError('Runtime copy partition splits a pointer')
-    if any(_begin <= site < _end for site in _fields):
-        raise ValueError('Native runtime copy unexpectedly owns a pointer')
-    for _a, _b in ((0, _begin), (_end, _size)):
-        _symbol = _name.rstrip('_') + '_retained_' + format(_a, 'x')
-        _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
-        ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
-        GROUP_SLICES[_symbol] = (_offset + _a, _group)
-        DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
-
-
-# The C entry owns the original prologue, error exits and request setup.
-_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_0')
+_owner, _copy = 'initialize_arguments', 'arguments_buffer_copy_'
+_original = next(row for row in ROUTINES if row[0] == _owner)
 ROUTINES.remove(_original)
 _name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name)
+_offset, _group = GROUP_SLICES.pop(_name, (0, _size))
 _data = DATA_POINTER_SITES.pop(_name, ())
-if _base != 0x60944 or _size != 0xdf or _fields or _data:
-    raise ValueError('Unexpected fwrite entry partition')
-ROUTINES.append(('fwrite_retained_66', _source, _file, _base + 102, _size - 102, {}))
-GROUP_SLICES['fwrite_retained_66'] = (_offset + 102, _group)
-DATA_POINTER_SITES['fwrite_retained_66'] = ()
-
-
-# Post-copy C updates the cursor/count/dirty flag and reaches original loop code.
-_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_f5')
-ROUTINES.remove(_original)
-_name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name)
-_data = DATA_POINTER_SITES.pop(_name, ())
-if _base != 0x60a39 or _size != 487 - 0xf5 or _fields or _data:
-    raise ValueError('Unexpected fwrite post-copy partition')
-ROUTINES.append(('fwrite_retained_128', _source, _file, _base + 51, _size - 51, {}))
-GROUP_SLICES['fwrite_retained_128'] = (_offset + 51, _group)
-DATA_POINTER_SITES['fwrite_retained_128'] = ()
-
-
-# Native direct-write dispatch and loop bookkeeping replace the next retained spans.
-for _old, _new, _expected_base, _consumed in (
-    ('fwrite_retained_66', 'fwrite_retained_c4', 0x609aa, 94),
-    ('fwrite_retained_128', 'fwrite_retained_14a', 0x60a6c, 34),
-):
-    _original = next(row for row in ROUTINES if row[0] == _old)
-    ROUTINES.remove(_original)
-    _name, _source, _file, _base, _size, _fields = _original
-    _offset, _group = GROUP_SLICES.pop(_name)
-    _data = DATA_POINTER_SITES.pop(_name, ())
-    if _base != _expected_base or _size <= _consumed or _fields or _data:
-        raise ValueError('Unexpected fwrite binary partition')
-    ROUTINES.append((_new, _source, _file, _base + _consumed, _size - _consumed, {}))
-    GROUP_SLICES[_new] = (_offset + _consumed, _group)
-    DATA_POINTER_SITES[_new] = ()
-
-
-# Buffered setup is entirely C; retain only loop dispatch and the text loop/restore.
-_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_c4')
-ROUTINES.remove(_original)
-if _original[3:] != (0x60a08, 27, {}):
-    raise ValueError('Unexpected fwrite buffer partition')
-GROUP_SLICES.pop(_original[0])
-if DATA_POINTER_SITES.pop(_original[0], ()):
-    raise ValueError('Unexpected fwrite buffer pointers')
-_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_14a')
-ROUTINES.remove(_original)
-_name, _source, _file, _base, _size, _fields = _original
-_offset, _group = GROUP_SLICES.pop(_name)
-_data = DATA_POINTER_SITES.pop(_name, ())
-if _base != 0x60a8e or _size != 157 or _fields or _data:
-    raise ValueError('Unexpected fwrite text partition')
-for _a, _b in ((0, 18), (48, 115)):
-    _name = 'fwrite_retained_' + format(0x14a + _a, 'x')
-    ROUTINES.append((_name, _source, _file, _base + _a, _b - _a, {}))
-    GROUP_SLICES[_name] = (_offset + _a, _group)
-    DATA_POINTER_SITES[_name] = ()
-
-
-# The complete text loop and mode restoration are now C.
-_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_17a')
-ROUTINES.remove(_original)
-if _original[3:] != (0x60abe, 67, {}):
-    raise ValueError('Unexpected fwrite text loop partition')
-GROUP_SLICES.pop(_original[0])
-if DATA_POINTER_SITES.pop(_original[0], ()):
-    raise ValueError('Unexpected fwrite text loop pointers')
-
-
-# Compiler branches consume the accepted C advancement's live zero flag.
-_original = next(row for row in ROUTINES if row[0] == 'fwrite_retained_14a')
-ROUTINES.remove(_original)
-if _original[3:] != (0x60a8e, 18, {}):
-    raise ValueError('Unexpected fwrite dispatch partition')
-GROUP_SLICES.pop(_original[0])
-if DATA_POINTER_SITES.pop(_original[0], ()):
-    raise ValueError('Unexpected fwrite dispatch pointers')
+_raw, _length = _copy_leaves[_copy]
+_begin = _raw - 0x25600 - _base
+_end = _begin + _length
+if not 0 < _begin < _end < _size:
+    raise ValueError('Runtime copy partition outside owner')
+if any(site < bound < site + 4 for site in _fields for bound in (_begin, _end)):
+    raise ValueError('Runtime copy partition splits a pointer')
+if any(_begin <= site < _end for site in _fields):
+    raise ValueError('Native runtime copy unexpectedly owns a pointer')
+for _a, _b in ((0, _begin), (_end, _size)):
+    _symbol = _name.rstrip('_') + '_retained_' + format(_a, 'x')
+    _pointers = {site - _a: target for site, target in _fields.items() if _a <= site < _b}
+    ROUTINES.append((_symbol, _source, _file, _base + _a, _b - _a, _pointers))
+    GROUP_SLICES[_symbol] = (_offset + _a, _group)
+    DATA_POINTER_SITES[_symbol] = tuple(site - _a for site in _data if _a <= site < _b)
 
 
 _original=next(row for row in ROUTINES if row[0]=='spritevline_')

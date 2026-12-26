@@ -3,8 +3,6 @@ import argparse
 from itertools import product
 from pathlib import Path
 from struct import pack, unpack
-from capstone import Cs, CS_ARCH_X86, CS_MODE_32, CS_GRP_CALL, CS_GRP_JUMP
-from capstone.x86 import X86_OP_IMM
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
 from unicorn.x86_const import (
     UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
@@ -12,60 +10,13 @@ from unicorn.x86_const import (
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS, UC_X86_REG_DS, UC_X86_REG_ES,
     UC_X86_REG_SS, UC_X86_REG_GDTR,
 )
-from verify_c_leaf import parsed_leaf_object
-from check_fread_header import BASE, RAW, SIZE, bind_fread
-from check_runtime_copy_interiors import (
-    COUNTS, add_prefix_fixup, exercise as exercise_copy, mutate_code, mutate_external,
-)
+from verify_stream_items import FREAD
 
+BASE, RAW, SIZE = FREAD.base, FREAD.raw, FREAD.size
 STACK, STREAM, DEST, BUFFER, STOP = 0x3ff000, 0x380000, 0x320010, 0x330010, 0x2000
 ERRNO, ALLOCATE, READ, FILL = 0x6468e, 0x64932, 0x649a9, 0x64a80
 SAVED = (UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 POISON = (0xaabb1122, 0xaabb2233, 0xaabb3344)
-
-
-def check_object(image, obj, body):
-    """Exercise the inlined copy and reject edits to the unsliced compiler object."""
-    dis = Cs(CS_ARCH_X86, CS_MODE_32)
-    dis.detail = True
-    insns = list(dis.disasm(body, BASE))
-    start, end = BASE + 0x79, BASE + 0x8f
-    boundaries = {ins.address for ins in insns}
-    assert sum(ins.size for ins in insns) == SIZE and {start, end} <= boundaries
-    # Include both edges of the frame, the copy and the text EOF comparison.
-    sites = {0, 0x58, 0x79, 0x8e, 0x19f, 0x1a1, SIZE - 1}
-    for ins in insns:
-        if ins.group(CS_GRP_JUMP) or ins.group(CS_GRP_CALL):
-            assert ins.operands[0].type == X86_OP_IMM
-            target = ins.operands[0].imm
-            assert not start < target < end
-            if ins.group(CS_GRP_JUMP):
-                assert target in boundaries
-            sites.add(ins.address - BASE + ins.imm_offset)
-    raw = parsed_leaf_object(obj)[0][1]['data']
-    for offset in sorted(sites):
-        # The object still contains unlinked call displacements.
-        corrupt = mutate_code(obj, offset, raw[offset] ^ 1)
-        try:
-            bind_fread(image, corrupt)
-        except ValueError as error:
-            assert str(error) == 'Changed fread code', str(error)
-        else:
-            raise AssertionError(f'Accepted an edit at fread+{offset:#x}')
-    for corrupt, expected in (
-            (mutate_external(obj, b'fill_buffer_', b'kill_buffer_'), 'Changed fread call sites'),
-            (add_prefix_fixup(obj), 'Unexpected fread fixup kind')):
-        try:
-            bind_fread(image, corrupt)
-        except ValueError as error:
-            assert str(error) == expected, str(error)
-        else:
-            raise AssertionError('Accepted a changed fread dependency')
-    cases = list(product(COUNTS, range(4), range(4)))
-    for code in (image[RAW:RAW+SIZE], body):
-        for case in cases:
-            exercise_copy(code[0x79:0x8f], start, *case)
-    return len(cases), len(sites) + 2
 
 
 class Reader:
@@ -219,7 +170,7 @@ def exercise(body, case):
 
 
 def check(image, obj):
-    body = bind_fread(image, obj)
+    body = FREAD.bind(image, obj)
     binary_payload = bytes((i*73+19)&255 for i in range(3000))
     cases = []
     for size,count,buffered,capacity in ((1,3,5,128),(2,3,2,128),(3,43,0,128),
@@ -232,7 +183,7 @@ def check(image, obj):
             cases.append((payload,buffered,3,line,fault,False,2,4,has_buffer))
     for case in cases:
         for code in (image[RAW:RAW+SIZE],body): exercise(code,case)
-    copies, mutants = check_object(image, obj, body)
+    copies, mutants = FREAD.check_copy(image, obj, body)
     # Catch accidental use of the old private EDI cache in the request store.
     mutant=bytearray(body);assert mutant[0x57:0x5b]==bytes.fromhex('895c2408')
     mutant[0x58]=0x7c

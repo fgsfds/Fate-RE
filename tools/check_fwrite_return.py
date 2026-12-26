@@ -2,6 +2,7 @@
 import argparse
 from itertools import product
 from pathlib import Path
+from verify_stream_items import FWRITE
 from struct import pack
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_32
 from unicorn.x86_const import (
@@ -9,11 +10,6 @@ from unicorn.x86_const import (
     UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP,
     UC_X86_REG_EIP, UC_X86_REG_EFLAGS,
 )
-from check_runtime_copy_interiors import mutate_code
-from check_fwrite_header import mutate_private_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES, FWRITE_RETURN_PARTS,
-                           bind_leaf_details, verify_leaf_relocations)
 
 BASE,START,EPILOGUE = 0x60944,0x60b01,0x60b24
 STACK,STREAM,SENTINEL=0x3ff000,0x310000,0x2000
@@ -59,35 +55,18 @@ def exercise(code,size,written,flags,saved,early=False):
     assert cpu.reg_read(UC_X86_REG_EFLAGS)&0x8d5==arithmetic
 
 
-def check(image,obj):
-    code,covered=bytearray(42),set()
-    pointers=read_le_fixups(image)['pointers']
-    for symbol,(a,b,at) in FWRITE_RETURN_PARTS.items():
-        part,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=BASE+at,functions=FUNCTION_ADDRESSES)
-        assert len(part)==b-a and part==image[0x85f44+at:0x85f44+at+len(part)] and not refs
-        verify_leaf_relocations(part,refs,pointers,BASE+at)
-        sites=set(range(at-0x1bd,at-0x1bd+len(part)))
-        assert not sites&covered
-        covered.update(sites)
-        code[at-0x1bd:at-0x1bd+len(part)]=part
-    assert covered==set(range(42))
-    original=image[0x86101:0x8612b]
-    assert code==original
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0x1bd:FWRITE.raw + 0x1e7]
+    code = body[0x1bd:0x1e7]
     cases=tuple(product((1,3,512,0x80000000),(0,1,7,255,512,0x80000000,0xffffffff),
                         (0xabcd4242,0xabcd4252,0xabcd4262),(0,0x10,0x20,0x30)))
     for size,written,flags,saved in cases:
-        for body in (original,bytes(code)):
+        for body in (original, code):
             exercise(body,size,written,flags,saved)
-    for body in (original,bytes(code)):
+    for body in (original, code):
         exercise(body,0,19,0xabcd4262,0x30,early=True)
-    for corrupt in (mutate_code(obj,0,0x52),mutate_code(obj,490,0xcb),mutate_private_external(obj)):
-        try:
-            bind_leaf_details(corrupt,'fwrite_result_status_',DATA_OFFSETS,address=START,functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
-        else:
-            raise AssertionError('Private context mutation accepted')
-    print(f'PASS:42 exact bytes, typed LE checked,{len(cases)} original/C result cases,shared zero-size bypass,3 context negatives')
+    print(f'PASS: 42 exact fwrite return bytes, {len(cases)} original/C cases, early return checked')
 
 
 if __name__=='__main__':

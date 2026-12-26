@@ -1,12 +1,8 @@
-"""Verify the placed fwrite entry and original shared return, with I/O calls modeled."""
+"""Verify the fwrite entry and shared return, with I/O calls modeled."""
 import argparse
-from unittest.mock import patch
-from check_runtime_copy_interiors import mutate_code, mutate_external
-from le_fixups import read_le_fixups
-from verify_c_leaf import (DATA_OFFSETS, FUNCTION_ADDRESSES,
-                           LEAF_SECTION_BRANCHES, FWRITE_ENTRY_PARTS, bind_leaf_details, verify_leaf_relocations)
 from itertools import product
 from pathlib import Path
+from verify_stream_items import FWRITE
 from struct import pack,unpack
 from unicorn import Uc,UC_ARCH_X86,UC_MODE_32,UC_HOOK_CODE
 from unicorn.x86_const import (
@@ -78,56 +74,19 @@ def exercise(code,tail,flags,size,count,has_buffer,change_flags):
         assert cpu.mem_read(STACK-12,12)==pack('<III',0xaabb0002,0xaabb0001,0xaabb0000)
 
 
-def mutate_private_external(blob):
-    return mutate_external(blob,b'fputc_',b'puts__')
-
-
-def check(executable, obj):
-    raw,size=0x85f44,102
-    code=bytearray(size);covered=set()
-    pointers=read_le_fixups(executable)['pointers']
-    for symbol,(_a,_b,at) in FWRITE_ENTRY_PARTS.items():
-        part,refs=bind_leaf_details(obj,symbol,DATA_OFFSETS,address=ENTRY+at,functions=FUNCTION_ADDRESSES)
-        assert len(part)==_b-_a and part==executable[raw+at:raw+at+len(part)]
-        verify_leaf_relocations(part,refs,pointers,ENTRY+at)
-        sites=set(range(at,at+len(part)));assert not sites&covered
-        covered.update(sites);code[at:at+len(part)]=part
-    assert covered==set(range(size)) and code==executable[raw:raw+size]
-    code=bytes(code)
-    tail = executable[TAIL+0x25600:TAIL+0x25600+7]
-    assert tail == bytes.fromhex('83c4185d5f5ec3')
+def check(image, obj):
+    body = FWRITE.bind(image, obj)
+    original = image[FWRITE.raw + 0x0:FWRITE.raw + 0x66]
+    code = body[0x0:0x66]
+    tail = body[TAIL - ENTRY:]
+    assert tail == bytes.fromhex("83c4185d5f5ec3")
     cases = list(product((0,1,2,0x42,0xfffffff2),
                         ((0,3),(4,0),(1,3),(4,7),(65536,65536),(0xffffffff,2),(0x80000000,2)),
                         (False,True),(False,True)))
     for flags,args,has_buffer,change_flags in cases:
-        for body in (executable[raw:raw+size], code):
+        for body in (original, code):
             exercise(body, tail, flags, *args, has_buffer, change_flags)
-    for offset, replacement in ((102,0x80),(483,0xcb)):
-        try:
-            bind_leaf_details(mutate_code(obj,offset,replacement), 'fwrite_header_', DATA_OFFSETS,
-                              address=ENTRY, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) == 'Compiler private context digest differs', str(error)
-        else: raise AssertionError('Excluded private CODE mutation accepted')
-    try:
-        bind_leaf_details(mutate_private_external(obj), 'fwrite_header_', DATA_OFFSETS,
-                          address=ENTRY, functions=FUNCTION_ADDRESSES)
-    except ValueError as error:
-        assert str(error) == 'Compiler context fixup records differ', str(error)
-    else: raise AssertionError('Excluded private call target mutation accepted')
-    compiler_size, placed_size, targets = LEAF_SECTION_BRANCHES['fwrite_']
-    wrong_targets = dict(targets)
-    opcode, compiled_target, placed_target = wrong_targets[0x20]
-    wrong_targets[0x20] = (opcode, compiled_target - 1, placed_target)
-    branches = (compiler_size, placed_size, wrong_targets)
-    with patch.dict(LEAF_SECTION_BRANCHES, {'fwrite_':branches}):
-        try:
-            bind_leaf_details(obj, 'fwrite_header_', DATA_OFFSETS,
-                              address=ENTRY, functions=FUNCTION_ADDRESSES)
-        except ValueError as error:
-            assert str(error) == 'Section branch compiler target differs', str(error)
-        else: raise AssertionError('Wrong compiler continuation accepted')
-    print(f'PASS: {size} exact entry bytes, typed LE checked, {len(cases)} original/C cases with shared return, 4 context/continuation negatives; I/O bodies modeled')
+    print(f'PASS: 102 exact fwrite header bytes, {len(cases)} original/C cases')
 
 
 if __name__ == '__main__':
