@@ -113,9 +113,9 @@ class D9Segments(unittest.TestCase):
 
     def verify(self):
         from verify_c_leaf import X87_D9_HANDLERS
-        from verify_c_suite import verify_x87_segments
+        from verify_c_suite import verify_handler_segments
         with patch('verify_c_suite.read_object', return_value=(self.segments, self.publics)):
-            verify_x87_segments(b'fixture', X87_D9_HANDLERS, 'D9')
+            verify_handler_segments(b'fixture', X87_D9_HANDLERS, 'D9')
 
     def test_whole_segments_only(self):
         self.verify()
@@ -144,14 +144,14 @@ class D9Segments(unittest.TestCase):
 class ExtendedSegments(unittest.TestCase):
     def test_identical_compare_bodies_must_have_distinct_segments(self):
         from verify_c_leaf import X87_EXTENDED_HANDLERS as handlers
-        from verify_c_suite import verify_x87_segments
+        from verify_c_suite import verify_handler_segments
         segments = [None] + [{'cls': 'CODE', 'data': bytes(size)} for _, size in handlers.values()]
         publics = [(index, 0, name) for index, name in enumerate(handlers, 1)]
         with patch('verify_c_suite.read_object', return_value=(segments, publics)):
-            verify_x87_segments(b'fixture', handlers, 'transfer')
+            verify_handler_segments(b'fixture', handlers, 'transfer')
             publics[-1] = (publics[-2][0], 0, publics[-1][2])
             with self.assertRaisesRegex(ValueError, 'Invalid transfer segment'):
-                verify_x87_segments(b'fixture', handlers, 'transfer')
+                verify_handler_segments(b'fixture', handlers, 'transfer')
 
     def test_new_register_groups_are_contiguous_and_disjoint(self):
         from verify_c_leaf import X87_REGISTER_GROUPS

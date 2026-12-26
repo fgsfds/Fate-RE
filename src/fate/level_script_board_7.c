@@ -5,11 +5,8 @@ typedef struct {
 } SpriteEvent;
 extern SpriteEvent sprite_events[];
 extern short sprite_event_count;
-extern unsigned char board7_sprite_tile[];
 extern long board7_key_consumed;
 extern unsigned char board7_level_flags;
-extern void play_sound(int sound, int x, int y, int repeat);
-#pragma aux play_sound parm [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx esi];
 extern void activate_sector(int);
 #pragma aux activate_sector parm [eax] modify exact [eax];
 extern void sequence_remove_sprite(int);
@@ -88,7 +85,7 @@ extern void update_board_7_script(void);
 void update_board_7_script(void)
 {
     short previous, absent;
-    int sprite, sector, tag_offset, consumed;
+    int slot, sector, tag_offset, consumed;
     int event, sprite_offset, event_tile;
     unsigned event_sector;
     short target;
@@ -120,11 +117,11 @@ sprites:
     board7_present = absent;
     goto check_sprite;
 visit:
-    sprite = sprite_in_eax(sprite_index_in_dx());
+    slot = sprite_in_eax(sprite_index_in_dx());
     board7_present = present_in_di();
     /* Store presence before loading the next linked sprite. */
-    finish_sprite_presence(sprite);
-    set_sprite_in_dx(nextspritesect[sprite]);
+    finish_sprite_presence(slot);
+    set_sprite_in_dx(nextspritesect[slot]);
 check_sprite:
     if (sprite_index_in_dx() >= 0)
         goto visit;
@@ -174,9 +171,9 @@ scan_trigger:
     event_sector = (unsigned)sprite_in_eax((unsigned short)(trigger_index_in_eax() - 0x4000U));
     if (event_sector != 0x5d)
         goto next;
-    sprite = sprite_in_eax(event_sprite_in_cx());
-    sprite_offset = tag_index_in_ebx(sprite * 44);
-    event_tile = tag_index_in_ebx(*(short *)(board7_sprite_tile + sprite_offset));
+    slot = sprite_in_eax(event_sprite_in_cx());
+    sprite_offset = tag_index_in_ebx(slot * (int)sizeof(spritetype));
+    event_tile = tag_index_in_ebx(BOARD_SPRITE(sprite_offset).picnum);
     if (event_tile != 0x20f)
         goto next;
     sequence_remove_sprite(trigger_index_in_eax());

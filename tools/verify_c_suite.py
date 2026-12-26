@@ -135,7 +135,9 @@ OBJECT_NAMES.update({symbol: 'palfade' for symbol in PALETTE_FADE})
 OBJECT_NAMES['tolower_'] = 'asciilow'
 OBJECT_NAMES.update({'float_positive_zero_': 'fltedge', 'float_largest_finite_': 'fltedge'})
 OBJECT_NAMES.update({symbol: 'frmtime' for symbol in FRAME_TIMING})
-OBJECT_NAMES.update({symbol: 'lvlstub' for symbol in EMPTY_LEVEL_SCRIPTS})
+SCRIPT_UNITS = {'lvlstub': (1, 2), 'boards': tuple(range(5, 26))}
+for _unit, _numbers in SCRIPT_UNITS.items():
+    OBJECT_NAMES.update({f'update_board_{n}_script_': _unit for n in _numbers})
 OBJECT_NAMES.update({symbol: 'raspatch' for symbol in RASTER_SETUP})
 OBJECT_NAMES['krecip_'] = 'krecip'
 SPRITE_LISTS = ('initspritelists_', 'insertsprite_', 'insertspritesect_', 'insertspritestat_',
@@ -207,8 +209,6 @@ OBJECT_NAMES['update_proximity_sprites_'] = 'proxupd'
 OBJECT_NAMES['update_sprite_sequence_state_'] = 'sprseq'
 OBJECT_NAMES['spawn_counted_player_effect_'] = 'peffspn'
 OBJECT_NAMES['check_teleport_terminals_'] = 'telterm'
-OBJECT_NAMES['update_board_7_script_'] = 'board7'
-OBJECT_NAMES['update_board_5_script_'] = 'board5'
 OBJECT_NAMES['save_build_map_'] = 'savemap'
 OBJECT_NAMES['load_build_map_'] = 'loadmap'
 OBJECT_NAMES['getceilzofslope_'] = 'slphgt'
@@ -4040,8 +4040,6 @@ GROUPS = {
     'sprseq': (477, ('update_sprite_sequence_state_',)),
     'peffspn': (374, ('spawn_counted_player_effect_',)),
     'telterm': (334, ('check_teleport_terminals_',)),
-    'board7': (361, ('update_board_7_script_',)),
-    'board5': (435, ('update_board_5_script_',)),
     'savemap': (378, ('save_build_map_',)),
     'loadmap': (401, ('load_build_map_',)),
     'slphgt': (823, ('getceilzofslope_', 'getflorzofslope_', 'getzsofslope_')),
@@ -4170,19 +4168,33 @@ def verify_group_layout(blob, size, layout):
         raise ValueError('Group must keep non-code data external')
 
 
-def verify_x87_segments(blob, handlers, group):
+def verify_handler_segments(blob, handlers, group):
     """Require one complete segment per handler and no unowned data."""
     segments, publics = read_object(blob)
     if tuple(name for _, _, name in publics) != tuple(handlers):
         raise ValueError(f'{group} public order differs')
     seen = set()
     for seg, start, name in publics:
-        if (seg in seen or start or segments[seg]['cls'] != 'CODE'
+        if (seg in seen or start or not 0 < seg < len(segments) or segments[seg]['cls'] != 'CODE'
                 or len(segments[seg]['data']) != handlers[name][1]):
             raise ValueError(f'Invalid {group} segment for ' + name)
         seen.add(seg)
     if any(s and s['data'] and i not in seen for i, s in enumerate(segments)):
         raise ValueError(f'{group} handler object has unowned bytes')
+    return segments, publics
+
+
+def verify_board_segments(blob, numbers):
+    """WLINK consumes /zm sections in physical order, opposite the PUBDEFs."""
+    expected = [f'update_board_{n}_script_' for n in numbers]
+    handlers = {name: LEAVES[name] for name in reversed(expected)}
+    segments, publics = verify_handler_segments(blob, handlers, 'Level script')
+    ordered = sorted(publics)
+    if [name for _, _, name in ordered] != expected:
+        raise ValueError('Level script segment order differs')
+    for seg, _, name in ordered:
+        if name in EMPTY_LEVEL_SCRIPTS and bytes(segments[seg]['data']) != b'\xc3':
+            raise ValueError('Empty script must return independently')
 
 
 def presentation_raw():
@@ -4193,11 +4205,11 @@ def verify_compiler_groups(exe, directory, names=None):
     from verify_menu_records import WITH_CODE, code_constants
     selected = lambda name: names is None or name in names
     if selected('fpud9reg'):
-        verify_x87_segments((directory / 'fpud9reg.obj').read_bytes(), X87_D9_HANDLERS, 'D9')
+        verify_handler_segments((directory / 'fpud9reg.obj').read_bytes(), X87_D9_HANDLERS, 'D9')
     if selected('fpuxfer'):
-        verify_x87_segments((directory / 'fpuxfer.obj').read_bytes(), X87_EXTENDED_HANDLERS, 'transfer')
+        verify_handler_segments((directory / 'fpuxfer.obj').read_bytes(), X87_EXTENDED_HANDLERS, 'transfer')
     if selected('fpurstat'):
-        verify_x87_segments((directory / 'fpurstat.obj').read_bytes(), X87_STATE_HANDLERS, 'state')
+        verify_handler_segments((directory / 'fpurstat.obj').read_bytes(), X87_STATE_HANDLERS, 'state')
     for name, (size, symbols) in GROUPS.items():
         if not selected(name):
             continue
@@ -4485,11 +4497,9 @@ def verify_compiler_groups(exe, directory, names=None):
         verify_group_layout((directory/'netinitc.obj').read_bytes(), 4727, list(NETWORK_PACKET_GROUP))
     if selected('recvpkt'):
         verify_group_layout((directory/'recvpkt.obj').read_bytes(), 916, [('receive_packets_', 0)])
-    # Watcom merges identical empty functions. The linker places each at its
-    # original dispatch address, which has its own entry in the inventory.
-    if selected('lvlstub'):
-        verify_group_layout((directory/'lvlstub.obj').read_bytes(), 1,
-                            [(symbol, 0) for symbol in EMPTY_LEVEL_SCRIPTS])
+    for unit, numbers in SCRIPT_UNITS.items():
+        if selected(unit):
+            verify_board_segments((directory / (unit + '.obj')).read_bytes(), numbers)
     if selected('hmimark'):
         verify_group_layout((directory/'hmimark.obj').read_bytes(), 1,
                             [(symbol, 0) for symbol in HMIMARK_ROUTINES])

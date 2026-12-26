@@ -117,6 +117,20 @@ defaults.lib : actinit.obj initseq.obj crushers.obj flatsp.obj crushvw.obj &
 defaults.exe : defaults.lib interp.obj statadj.obj inithost.obj defaults.rsp
     $(LD) @defaults.rsp
 
+# Level hooks have distinct entry points even when they share a body.
+scripts : scripts.exe .SYMBOLIC
+
+lvlstub.obj : lvlstub.c
+    $(CC) lvlstub.c $(CFLAGS) /zm /fo=$@
+boards.obj : boards.c board5.c board7.c bsprite.h
+    $(CC) boards.c $(CFLAGS) /zm /dFATE_DOS_SHORT_NAMES /fo=$@
+brdsp.obj : brdsp.c
+scrhost.obj : scrhost.c bsprite.h
+    $(CC) scrhost.c $(HOSTFLAGS) /fo=$@
+
+scripts.exe : lvlstub.obj boards.obj brdsp.obj scrhost.obj scripts.rsp
+    $(LD) @scripts.rsp
+
 # Board updates, input and slot transfers. Both directions use the same
 # record declarations and the same storage for the initialized fields.
 updates : updates.exe .SYMBOLIC

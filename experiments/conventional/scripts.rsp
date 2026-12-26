@@ -1,0 +1,6 @@
+system dos4g
+name scripts.exe
+option verbose
+option map=scripts.map
+file lvlstub.obj,boards.obj,brdsp.obj
+file scrhost.obj

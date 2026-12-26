@@ -76,6 +76,22 @@ calls at two addresses. It checks the private returns and the two
 jump exits, maps the deferred spill back to the game frame and compares
 the resulting state and callbacks with the original prefix.
 
+## Choosing a compiler for a trial
+
+Use the compiler and flags already measured for the unit. Most probes
+need only one version. Check another version if an instruction sequence
+or a function boundary warrants it. Verify affected alternatives before
+acceptance and keep both supported profiles in the final checks when
+the historical kit is available.
+
+The [runtime and linker evidence](HISTORICAL-LINKING.md#dos4g-controls-with-watcom-100a)
+favors the 10.0a libraries and WLINK 10.0. It cannot identify one C compiler
+for the whole game. For example, 10.5 matches the 1,886-byte actor dispatcher.
+The same source under 10.0a is ten bytes shorter. The complete input
+function below shows why the older compiler remains useful. The
+[Watcom 11 trials](WATCOM-105-RECOVERY.md#watcom-110c-comparison) are
+separate comparisons and do not run during ordinary development.
+
 ## Optional Watcom 10.0a modules
 
 To build a second exact executable, supply a local copy of the DOS Watcom

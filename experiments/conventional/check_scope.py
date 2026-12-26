@@ -16,6 +16,7 @@ from check_geometry import BLOCK, GEOMETRY
 from check_palette import PALETTE
 from check_pcm import PCM
 import check_render
+import check_scripts
 import check_syncplay
 from check_slopes import SLOPES
 from check_unit import EDITOR, MOVEMENT
@@ -76,6 +77,7 @@ def trials():
     # Keep the four previously checked helpers here to reject partial overlaps.
     yield units(check_updates.PLAYBACK) + units({name: check_updates.DIRECT[name]
                                                 for name in ('inpsnap', 'frmtime', 'inside', 'updsect', 'randcrt')})
+    yield check_scripts.RANGES
 
 
 def verify(image):

@@ -390,6 +390,12 @@ at the original entry 0x5ff08. The tested GA and 10.5 members fail this
 complete segment comparison. Select _TEXT explicitly since the startup
 object also contains BEGTEXT. The startup trial verifies the 16-byte
 BEGTEXT segment separately. Both kits reproduce it at the start of CODE.
+The [runtime comparison](../experiments/conventional/check_runtime_text.py)
+confirms 12,821 bytes from 65 complete 10.0a CRT text segments across the
+demo and startup trial. The 10.5 control confirms 3,315 bytes in 26 segments.
+For the 63 older members with full public map evidence, 62 change rank
+between images. The original runtime order remains open.
+
 The matching 10.0a startup body is stronger evidence for the library version.
 It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client

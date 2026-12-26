@@ -226,7 +226,7 @@ fate/crush_view crushvw
 fate/dispatch_hit_event hitdisp
 fate/palette_fade palfade /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 engine/frame_timing frmtime
-fate/empty_game_hooks lvlstub
+fate/empty_game_hooks lvlstub /4r /s /or /zm /bt=dos
 fate/pan_sector_registration panreg
 fate/faketimerhandler faketick
 fate/input_snapshot inpsnap
@@ -317,8 +317,7 @@ fate/proximity_sprites proxupd /3r /s /or /bt=dos
 fate/sprite_sequence_state sprseq /3r /s /or /bt=dos
 fate/spawn_counted_player_effect peffspn /3r /s /or /oa /bt=dos
 fate/teleport_terminals telterm
-fate/level_script_board_7 board7
-fate/level_script_board_5 board5 /4r /s /or /oa /bt=dos
+fate/level_scripts boards /4r /s /or /zm /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/save_build_map savemap
 fate/load_build_map loadmap
 fate/level_script_dispatch brdsp

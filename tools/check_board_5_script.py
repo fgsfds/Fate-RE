@@ -16,6 +16,7 @@ ENTRY, SIZE, DATA_BASE = 0x1e41d, 435, 0x80000
 SOUND, SEQUENCE, UPDATE_SECTOR, MOVE = 0x34f79, 0x11fdd, 0x542c4, 0x196b2
 STACK, STOP = 0x3f0000, 0x3ff000
 OFFSETS = {
+    '_sprite': 0x2040a0,
     '_board5_actor_steps': 0x851b0, '_board5_actors': 0x12818, '_board5_script_sprites': 0x7494e,
     '_player_sector': 0x5acfc, '_advance_clock': 0x229b, '_sequence_actor_sector': 0x7d2e4,
     '_sequence_actor_sprite': 0x7dab8, '_hit_sprite_lotag': 0x2040c6, '_sequence_sprite_tile': 0x2040ae,

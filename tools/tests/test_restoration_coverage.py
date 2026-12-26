@@ -100,8 +100,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
         self.assertIn('7,000 bytes', labels)
-        self.assertIn('17,278 / 22,549', labels)
-        self.assertIn('76.624%', labels)
+        self.assertIn('17,367 / 22,549', labels)
+        self.assertIn('77.019%', labels)
         self.assertNotIn('Unclassified', labels)
         with self.assertRaises(ValueError):
             progress_svg(audit, [('Oversized', 28001)])
@@ -239,14 +239,15 @@ class CoverageRendering(unittest.TestCase):
         slots = (0x31ec4 - 0x2f46b) + (0x2e350 - 0x2e133) + (0x4caaa - 0x4ca6e)
         hmi = 1858 + 195 + 2415 + 650 + 1646 + 1806 + 722 + 276 + 175 + 3193 + 84 + 1168
         playback = (0x2eeae - 0x2e350) + (0x60304 - 0x602ca)
-        self.assertEqual(linked, playback + other_links + collision - 823 + 13259 + 1886 + geometry + renderer +
+        scripts = (0x1e91a - 0x1e41d) + 2
+        self.assertEqual(linked, scripts + playback + other_links + collision - 823 + 13259 + 1886 + geometry + renderer +
                          startup + frontend + menus + network + 5055 + drawing + updates + slots + hmi + multiplayer)
         self.assertEqual(compiled, linked)
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('71.566%).\nWLINK placed', details)
-        self.assertIn('71.566% of demo CODE', details)
+        self.assertIn('71.875%).\nWLINK placed', details)
+        self.assertIn('71.875% of demo CODE', details)
         self.assertIn('| Map editor | WLINK | 6,596 | 124 |', details)
         self.assertIn('| Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 18,543 | 324 |', details)
@@ -257,9 +258,10 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('| Slot transfers and board entry | WLINK | 11,382 | 538 |', details)
         self.assertIn('| HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |', details)
         self.assertIn('| Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |', details)
+        self.assertIn('| Level scripts and dispatcher | WLINK | 1,279 | 89 |', details)
         self.assertIn('| Multiplayer gameplay and input | WLINK | 14,211 | 836 |', details)
-        self.assertIn('17,278 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (76.624%)', details)
+        self.assertIn('17,367 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (77.019%)', details)
         self.assertIn('| Cache, networking and DPMI | WLINK | 11,891 | 709 |', details)
         self.assertIn('| Presentation, sound and settings | WLINK | 12,888 | 576 |', details)
         self.assertIn('| Startup and gameplay | WLINK | 4,497 | 274 |', details)

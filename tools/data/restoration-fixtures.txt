@@ -126,8 +126,8 @@ check_mouse_scale {exe} {build}/mouseui.obj | mouseui
 check_mouse_button_menu {exe} {build}/mouseui.obj | mouseui
 check_crt_tables {exe} {build} | crtinit crtfinal
 check_string_search {exe} {build}/strfind.obj | strfind rtstrchr
-check_board_5_script {exe} {build}/board5.obj | board5
-check_board_7_script {exe} {build}/board7.obj | board7
+check_board_5_script {exe} {build}/boards.obj | boards
+check_board_7_script {exe} {build}/boards.obj | boards
 check_level_script_dispatch {exe} {build}/brdsp.obj | brdsp
 check_sprite_path_initializers {exe} {build} | path01 path02 path03 path04 path05 path06 path07 path08 path09 path10 path11 path12 path13 path14 path15 path16 path17 path18 path19 path20 path21 path22 path23 path24 path25
 check_sprite_route_dispatch {exe} {build}/routesec.obj | routesec

@@ -597,6 +597,34 @@ The segment matches once in the demo and once in each linked image.
 The WLINK map confirms its placement. The source total excludes this
 prefix. The exact build still uses the NASM trap.
 
+The [CRT text check](check_runtime_text.py) requires matching-decomp
+2.5.226 or newer. It uses `omf-candidates --members` on the pinned
+CLIB3R library after linking. Each listed member must place its complete
+`_TEXT` once in each image, resolve the same external name groups and
+pass the WLINK map check. Each digest covers ordered addresses, sizes
+and member names. Rank refers to order within the selected subset.
+
+| CLIB3R | Members checked by publics | Bytes | Absolute fields | Relative fields | External names | Changed ranks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10.0a | 63 of 394 | 12,076 | 194 | 204 | 119 | 62 |
+| 10.5 | 26 of 544 | 3,315 | 57 | 29 | 39 | 24 |
+
+Two additional 10.0a members require different evidence. The linker
+omits `_edata` and `_end` from its public list. The 727-byte `cstrt386`
+matches at each LE entry, with all 34 fields checked. Its four boundary
+references agree with the trial map's BSS and the demo's known bounds.
+Each stack starts on the next 16-byte boundary and spans 4 KiB.
+
+The 18-byte `noefgfmt` error handler has no CODE public. Member 201
+(`nomem`) gives the same apparent match as member 170 (`noefgfmt`).
+Only the latter matches its complete 36-byte CONST message at the
+referenced location in both images. The detailed map confirms both
+segment positions. The 65 members together account for 12,821 vendor
+CODE bytes and 128 external names in 126 groups. This figure describes
+common code across the trial and demo. It includes ranges already
+restored from source. Keep these measurements separate from both source
+coverage and the libraries actually consumed by the exact build.
+
 The [sprite object](../../src/fate/sprite_creation.c) contains five consecutive
 functions in 595 bytes. It replaces three archive members. The record
 lookups share the [31-byte template](../../src/fate/sprtmpl.h) with creation.
@@ -822,6 +850,44 @@ archives differed only in the five member timestamps.
 | 10.5 | 6,383 | 6,380 | `335d2f705ade16561c877308e0cb3254150cb738786f894a31b1e67f8e96ebc1` |
 | 10.0a | 6,387 | 6,384 | `1e56cdaa6ce6875633dfb59a2f5cdf98ac9b1d06ed5cc5b213e25b734bfdffa3` |
 
+## Linked level scripts
+
+The `scripts` target links [two empty hooks](../../src/fate/empty_game_hooks.c),
+[boards 5 through 25](../../src/fate/level_scripts.c) and the
+[dispatcher](../../src/fate/level_script_dispatch.c) in that
+[order](scripts.rsp). WCC386 normally folds identical empty functions.
+With `/zm`, it emits individual CODE segments in reverse source order.
+Both compilers keep all 21 empty returns distinct. Board 5 and board 7
+share the Build sprite layout and a single sound service declaration.
+
+The [harness](scrhost.c) supplies separate callbacks for boards 3 and 4
+and the missing game services. Its storage and code are excluded. This
+leaves two bytes at `0x1dae8` and 1,277 consecutive bytes at `0x1e41d` in
+the demo. The latter end immediately before actor initialization. WLINK
+places these contributions next to each other in the trial. No padding
+or replacement returns are spliced in.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target scripts
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target scripts
+python experiments/conventional/check_scripts.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
+```
+
+To check the historical kit, add `-Watcom100a $kit` to both build commands.
+Each pair of fresh stages reproduced all four objects and the linked image.
+The 10.5 and 10.0a compilers produced the same script segments and fixups
+as the bundled exact build. The two linker and runtime combinations give
+different [pinned executable hashes](check_scripts.py). Both images have
+148 LE sites. The three script objects contribute 89 absolute references
+and 33 relative calls. The remaining sites belong to the runtime and harness.
+
+The [checker](check_scripts.py) uses the matching-decomp plugin after
+linking. For each one-byte return it requires the right position in its
+object, its own WLINK public and the corresponding dispatcher call. It
+also checks all 25 switch destinations, the table reference, actor call
+and script operands. The reference image and exact objects are optional
+verification inputs.
+
 ## Linked board paths
 
 The `paths` target compiles all 25 board initializers in
@@ -847,8 +913,8 @@ The reference and exact build objects are optional inputs to the checker.
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths
 $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths
 python experiments/conventional/check_paths.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
-$c = .experimentsconventionaluild.ps1 -Watcom $watcom -Target paths -Watcom100a $kit
-$d = .experimentsconventionaluild.ps1 -Watcom $watcom -Target paths -Watcom100a $kit
+$c = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths -Watcom100a $kit
+$d = .\experiments\conventional\build.ps1 -Watcom $watcom -Target paths -Watcom100a $kit
 python experiments/conventional/check_paths.py $c $rekit --repeat $d --reference work/reference.exe --controls work/exact
 ```
 

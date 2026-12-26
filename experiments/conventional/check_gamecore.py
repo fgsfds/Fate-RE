@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 from check_library import CLIB105, LEGACY, batch_scopes, compare_archive
+from check_runtime_text import check_runtime_text
 from check_storage import check_data, data_scopes
 from verify import DEMO, report, require
 
@@ -144,6 +145,7 @@ def check_startup(stage, rekit, layouts, demo_layout, comparison, reference, dem
                 'Unexpected Build or link-only support placement')
     return dict(sha256=digest, records=records, runtime_members=count, aliases=len(aliases),
                 vendor_prefix=check_trap(rekit, clib, image, demo, link_map),
+                vendor_text=check_runtime_text(rekit, clib, library, image, demo, link_map),
                 initialized_bytes=4112, initialized_fields=27,
                 external_names=comparison['external_names'], providers=comparison['providers'])
 

@@ -34,6 +34,7 @@ LINKED = (
     ('HMI drivers, timers and sampled audio', 13020 + 1168, 433 + 43),
     ('Multiplayer gameplay and input', 493 + 3958 + 9760, 836),
     ('Playback, spawn, teleport, ripples and RNG', 2910 + 58, 136 + 1),
+    ('Level scripts and dispatcher', 2 + 815 + 462, 55 + 34),
 )
 ARCHIVED = ()
 
@@ -178,6 +179,9 @@ def trial_details(total):
         'The HMI trial links 11 driver, timer and sample modules to the mixer',
         'service and both PCM dispatch tables. It emits 30 DATA pointers for',
         'the timer stack, driver services and error messages.',
+        'The script trial keeps 21 empty board hooks distinct. Two active scripts',
+        'and the dispatcher share their original order. The count excludes the',
+        'temporary callbacks for boards 3 and 4.',
         'The network trial includes',
         'the two engine heap wrappers and all 15 packet exits. The multiplayer',
         'trial links that same library to input, frame processing, packet reception,',

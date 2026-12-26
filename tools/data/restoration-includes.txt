@@ -1,4 +1,6 @@
 # Source stem and short DOS name for C files included by other units.
+fate/level_script_board_5 board5
+fate/level_script_board_7 board7
 fate/validate_key_binding keyvalid
 fate/confirm_reset_key_bindings cfmreset
 fate/run_key_binding_menu keybind

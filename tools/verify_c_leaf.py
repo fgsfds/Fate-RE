@@ -1545,7 +1545,7 @@ LEAVES.update({
     'apply_crush_view_kick_': (0x66149, 56),
 })
 EMPTY_LEVEL_SCRIPTS = {
-    f'empty_level_script_{board + index:02}_': (raw + index, 1)
+    f'update_board_{board + index}_script_': (raw + index, 1)
     for board, raw, count in ((1, 0x430e8, 2), (6, 0x43bd0, 1), (8, 0x43d3a, 18))
     for index in range(count)
 }
