@@ -1,28 +1,9 @@
-#pragma pack(push, 1)
-typedef struct {
-    long x, y, z;
-    char unknown[2];
-    short tile;
-    char unknown2[5];
-    unsigned char yrepeat;
-    char unknown3[14];
-    short z_velocity;
-    char unknown4[6];
-} FloatingSprite;
-typedef struct {
-    char unknown[8];
-    long floor_z;
-    char unknown2[28];
-} FloatingSector;
 typedef struct { long x, y, z; } Position;
-#pragma pack(pop)
-extern FloatingSprite sprite[];
-extern FloatingSector sector[];
-extern short float_sprite_list[], float_sprite_count, tilesizy[];
+extern short tilesizy[];
 extern char error_buffer[];
 extern char float_sprite_overflow[];
-extern int random_value(void);
-#pragma aux random_value modify exact [eax];
+extern int rand(void);
+#pragma aux rand modify exact [eax];
 extern void updatesector(long, long, short *);
 #pragma aux updatesector modify exact [eax ebx edx];
 extern short spawn_sprite_at_position(short, Position *, short);
@@ -39,15 +20,15 @@ void spawn_float_sprite(short type, short shift_x, short shift_y, const Position
     Position point;
     short where, slot;
     long count;
-    point.x = origin->x + ((short)(random_value() * 2) >> shift_x);
-    point.y = origin->y + ((short)(random_value() * 2) >> shift_y);
+    point.x = origin->x + ((short)(rand() * 2) >> shift_x);
+    point.y = origin->y + ((short)(rand() * 2) >> shift_y);
     updatesector(point.x, point.y, &where);
     if (where < 0)
         return;
-    point.z = sector[where].floor_z - 1000;
+    point.z = sector[where].floorz - 1000;
     slot = spawn_sprite_at_position(type, &point, where);
-    sprite[slot].z = sector[where].floor_z - (tilesizy[sprite[slot].tile] * sprite[slot].yrepeat) * 2 - 1000;
-    sprite[slot].z_velocity = velocity;
+    sprite[slot].z = sector[where].floorz - (tilesizy[sprite[slot].picnum] * sprite[slot].yrepeat) * 2 - 1000;
+    sprite[slot].zvel = velocity;
     count = ++float_sprite_count;
     if (count > 511) {
         format_game_error(error_buffer, float_sprite_overflow);

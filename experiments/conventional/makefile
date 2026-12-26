@@ -129,11 +129,24 @@ boardact.obj : boardact.c gamerr.c boardids.h boardini.h bgeom.h bsprite.h actte
     $(CC) boardact.c /4r /s /bt=dos /dFATE_DOS_SHORT_NAMES /fo=$@
 numboard.obj : numboard.c boardids.h boardini.h bgeom.h bsprite.h
 adjpstat.obj : adjpstat.c bsprite.h
+prjhit.obj : prjhit.c projup.c bsprite.h bgeom.h boardids.h boardini.h
+    $(CC) prjhit.c /3r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES /fo=$@
+floupd.obj : floupd.c floatnew.c bsprite.h bgeom.h
+    $(CC) floupd.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+telterm.obj : telterm.c terminal.h
+savboard.obj : savboard.c disboard.c bsprite.h boardids.h boardini.h
+    $(CC) savboard.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+gamup.obj : gamup.c bsprite.h bgeom.h boardids.h boardini.h
+actdisp.obj : actdisp.c bsprite.h boardids.h boardini.h
+    $(CC) actdisp.c /4r /s /bt=dos /fo=$@
+termdata.obj : termdata.c terminal.h
 scrhost.obj : scrhost.c boardids.h boardini.h bgeom.h bsprite.h
     $(CC) scrhost.c $(HOSTFLAGS) /fo=$@
 
 scripts.exe : lvlstub.obj boards.obj brdsp.obj boardact.obj numboard.obj adjpstat.obj &
-              inside.obj updsect.obj krand.obj actstate.obj scrhost.obj scripts.rsp
+              prjhit.obj floupd.obj telterm.obj savboard.obj gamup.obj actdisp.obj &
+              inside.obj updsect.obj krand.obj ksqrt.obj statadj.obj randcrt.obj &
+              actstate.obj termdata.obj scrhost.obj scripts.rsp
     $(LD) @scripts.rsp
 
 # Board updates, input and slot transfers. Both directions use the same

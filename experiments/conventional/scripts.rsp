@@ -4,5 +4,7 @@ option verbose
 option map=scripts.map
 file lvlstub.obj,boards.obj,brdsp.obj
 file boardact.obj,numboard.obj,adjpstat.obj
-file inside.obj,updsect.obj,krand.obj
-file actstate.obj,scrhost.obj
+file prjhit.obj,floupd.obj,telterm.obj,savboard.obj,gamup.obj,actdisp.obj
+file inside.obj,updsect.obj,krand.obj,ksqrt.obj
+file statadj.obj,randcrt.obj
+file actstate.obj,termdata.obj,scrhost.obj

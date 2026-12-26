@@ -32,6 +32,17 @@ OFFSETS = {
     '_projectile_close_hit_tile': 0x2be6, '_projectile_player_mode': 0x62f1c, '_projectile_extra_high': 0x2040cb,
 }
 DATA = {name: BASE + offset for name, offset in OFFSETS.items()}
+# Address the fixture by individual fields and bind the actual object by
+# its shared table names. Sprite field offsets must come from the compiler.
+SYMBOLS = {
+    '_sprite': OFFSETS['_projectile_x'], '_ticks_per_step': OFFSETS['_projectile_ticks'],
+    '_projectile_count': OFFSETS['_projectile_count'], '_projectile_list': OFFSETS['_projectile_list'],
+    '_displayed_weapon': OFFSETS['_projectile_selected_weapon'],
+    '_close_hit_tile': OFFSETS['_projectile_close_hit_tile'],
+}
+for field in ('sprite', 'x', 'y', 'z', 'hit_timer', 'hit_x', 'hit_y', 'mode'):
+    SYMBOLS['_player_' + field] = OFFSETS['_projectile_player_' + field]
+LOADED = {name: BASE + offset for name, offset in SYMBOLS.items()}
 CALLBACKS = {
     'move_sprite_': 0x339b9, 'ksqrt_': 0x4ca38, 'adjust_status_value_': 0x1092e,
     'changespritesect_': 0x50bc3, 'dispatch_hit_event_': 0x2b369, 'apply_projectile_hit_': 0x13115,
@@ -134,13 +145,13 @@ def exercise(body, active, owner, collision, *, mode=0, weapon=1,
 
 
 def check(executable, obj):
-    code, refs = bind_leaf_details(obj, SYMBOL, OFFSETS, address=ENTRY, functions=CALLBACKS)
+    code, refs = bind_leaf_details(obj, SYMBOL, SYMBOLS, address=ENTRY, functions=CALLBACKS)
     raw = ENTRY + 0x25600
     assert len(refs) == 42 and len(code) == SIZE and code == executable[raw:raw + SIZE]
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    relocated, _ = bind_leaf_details(obj, SYMBOL, DATA, address=ENTRY, functions=CALLBACKS)
+    relocated, _ = bind_leaf_details(obj, SYMBOL, LOADED, address=ENTRY, functions=CALLBACKS)
     alternate = 0x70000
-    moved, _ = bind_leaf_details(obj, SYMBOL, DATA, address=alternate, functions=CALLBACKS)
+    moved, _ = bind_leaf_details(obj, SYMBOL, LOADED, address=alternate, functions=CALLBACKS)
     original = bytes(image(executable)[ENTRY:ENTRY + SIZE])
     assert original == relocated and moved != relocated
     sector = ('sector', SPRITE, OLD_SECTOR)

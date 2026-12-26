@@ -20,7 +20,7 @@ CONSUMERS = {
     'playproj': ('_player_projectile_overflow',),
     'actshot': ('_actor_projectile_overflow',),
     'add': ('_listed_sprite_overflow_text',),
-    'floatnew': ('_float_sprite_overflow',),
+    'floupd': ('_float_sprite_overflow',),
     'telterm': ('_terminal_table_error',),
 }
 PUBLICS = [(name, DATA_OFFSETS[name] - DS) for names in CONSUMERS.values() for name in names]

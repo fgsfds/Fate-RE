@@ -1,24 +1,10 @@
 /* Move each active projectile and process its collision result. */
-extern short projectile_count, projectile_list[], projectile_player_sprite;
-extern long projectile_player_x, projectile_player_y, projectile_player_z;
-extern long projectile_player_hit_x, projectile_player_hit_y;
-extern short projectile_player_hit_timer, projectile_selected_weapon, projectile_close_hit_tile;
-extern unsigned char projectile_player_mode;
-extern long projectile_ticks;
-
-#pragma pack(1)
-typedef struct {
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sector, status, angle, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} Shot;
-#pragma pack()
-typedef char ShotMustBe44Bytes[sizeof(Shot) == 44 ? 1 : -1];
-extern Shot projectile_x[];
-#define SHOT_AT(offset) (*(Shot *)((char *)projectile_x + (offset)))
+extern short projectile_count, projectile_list[];
+extern long player_x, player_y, player_z;
+extern long player_hit_x, player_hit_y;
+extern short player_hit_timer, displayed_weapon, close_hit_tile;
+extern unsigned char player_mode;
+extern long ticks_per_step;
 
 /* prepare_clip supplies the other three arguments on the stack. The
  * caller scales the velocities before the call. move_sprite_ pops all
@@ -27,16 +13,10 @@ extern int move_updated_projectile(int, long, long, long);
 #pragma aux move_updated_projectile "move_sprite_" parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ecx edx];
 extern long ksqrt(long);
 #pragma aux ksqrt parm [eax] modify exact [eax];
-extern void adjust_status_value(int);
-#pragma aux adjust_status_value parm [eax] modify exact [eax];
 extern void change_projectile_sector(int, int);
 #pragma aux change_projectile_sector "changespritesect_" parm [eax] [edx] modify exact [eax edx];
 extern void dispatch_hit_event(int);
 #pragma aux dispatch_hit_event parm [eax] modify exact [eax];
-extern void apply_projectile_hit(int, int, int);
-#pragma aux apply_projectile_hit parm [eax] [edx] [ecx] modify exact [eax edx];
-extern void start_sequence(int);
-#pragma aux start_sequence parm [eax] modify exact [eax];
 extern void remove_updated_projectile(int);
 #pragma aux remove_updated_projectile "sequence_remove_sprite_" parm [eax] modify exact [eax];
 
@@ -125,36 +105,36 @@ void update_projectiles(void)
     goto check_count;
 step:
     in_di(projectile_list[in_edi(ax_value())]);
-    in_esi(in_eax(di_value()) * sizeof(Shot));
-    old.x = in_edx(SHOT_AT(esi_value()).x);
-    old.y = in_edx(SHOT_AT(esi_value()).y);
-    in_dx(SHOT_AT(esi_value()).sector);
-    in_ebx(projectile_ticks);
+    in_esi(in_eax(di_value()) * sizeof(spritetype));
+    old.x = in_edx(SPRITE_AT(esi_value()).x);
+    old.y = in_edx(SPRITE_AT(esi_value()).y);
+    in_dx(SPRITE_AT(esi_value()).sectnum);
+    in_ebx(ticks_per_step);
     old.sector.value = edx_value();
-    in_edx((unsigned long)in_edx(SHOT_AT(esi_value()).xvel) * ebx_value());
-    in_ecx(projectile_ticks);
-    in_ebx((unsigned long)in_ebx(SHOT_AT(esi_value()).yvel) * ecx_value());
-    in_ecx((unsigned long)in_ecx(SHOT_AT(esi_value()).zvel) * projectile_ticks);
+    in_edx((unsigned long)in_edx(SPRITE_AT(esi_value()).xvel) * ebx_value());
+    in_ecx(ticks_per_step);
+    in_ebx((unsigned long)in_ebx(SPRITE_AT(esi_value()).yvel) * ecx_value());
+    in_ecx((unsigned long)in_ecx(SPRITE_AT(esi_value()).zvel) * ticks_per_step);
     prepare_clip(edx_value(), ebx_value(), ecx_value(), 16, 16, 1);
     in_edx((unsigned long)edx_value() * 4096);
     in_ebx((unsigned long)ebx_value() * 4096);
     in_ecx(ecx_value() >> 2);
-    z = SHOT_AT(esi_value()).z;
+    z = SPRITE_AT(esi_value()).z;
     in_ecx(move_updated_projectile(eax_value(), edx_value(), ebx_value(), ecx_value()));
     if (!ax_value())
         goto advance;
-    if (in_edx(in_dx(SHOT_AT(esi_value()).owner)) != 1)
+    if (in_edx(in_dx(SPRITE_AT(esi_value()).owner)) != 1)
         goto remove_from_list;
     in_eax(eax_value() & 0xffffL);
-    in_edx(projectile_player_sprite);
+    in_edx(player_sprite);
     if (in_eax(eax_value() - 0xc000L) == edx_value())
         goto advance;
 
     /* The player-owned projectile can cause a close-range recoil effect. */
-    in_eax(SHOT_AT(esi_value()).x - in_edx(projectile_player_x));
-    in_ebx(projectile_player_y);
+    in_eax(SPRITE_AT(esi_value()).x - in_edx(player_x));
+    in_ebx(player_y);
     dx = in_edx(eax_value());
-    in_eax(SHOT_AT(esi_value()).y - ebx_value());
+    in_eax(SPRITE_AT(esi_value()).y - ebx_value());
     dy = in_ebx(eax_value());
     old.x_square = in_eax((unsigned long)in_eax(dx) * dx);
     squared = in_eax((unsigned long)in_eax(dy) * dy) + old.x_square;
@@ -167,24 +147,24 @@ step:
     in_ebx(0UL - ebx_value());
     in_edx((unsigned long)edx_value() * 16384);
     in_ebx((unsigned long)ebx_value() * 16384);
-    projectile_player_hit_timer = si_value();
-    projectile_player_hit_x = edx_value();
-    projectile_player_hit_y = ebx_value();
+    player_hit_timer = si_value();
+    player_hit_x = edx_value();
+    player_hit_y = ebx_value();
     adjust_status_value(eax_value());
     in_eax(0);
-    in_al(projectile_player_mode);
+    in_al(player_mode);
     if (eax_value() == 2)
         goto remove_from_list;
-    if (in_eax(projectile_selected_weapon) == 1) {
-        projectile_close_hit_tile = 0x323;
+    if (in_eax(displayed_weapon) == 1) {
+        close_hit_tile = 0x323;
         goto remove_from_list;
     }
     if (eax_value() == 2 || eax_value() == 3)
-        projectile_close_hit_tile = 0x327;
+        close_hit_tile = 0x327;
 
 remove_from_list:
     /* Fill the vacated list slot with the last active projectile. */
-    in_ebx(in_esi(di_value()) * sizeof(Shot));
+    in_ebx(in_esi(di_value()) * sizeof(spritetype));
     in_eax(projectile_count);
     in_edx(old.slot.low);
     in_ax(projectile_list[eax_value()]);
@@ -194,18 +174,18 @@ remove_from_list:
 
     /* Resolve a hit halfway between the previous and current sprite positions. */
     in_eax(old.x);
-    in_edx(SHOT_AT(ebx_value()).x - eax_value());
-    SHOT_AT(ebx_value()).x -= in_eax(edx_value() / 2);
+    in_edx(SPRITE_AT(ebx_value()).x - eax_value());
+    SPRITE_AT(ebx_value()).x -= in_eax(edx_value() / 2);
     in_eax(old.y);
-    in_edx(SHOT_AT(ebx_value()).y - eax_value());
-    SHOT_AT(ebx_value()).y -= in_eax(edx_value() / 2);
-    in_edx(SHOT_AT(ebx_value()).z - z);
+    in_edx(SPRITE_AT(ebx_value()).y - eax_value());
+    SPRITE_AT(ebx_value()).y -= in_eax(edx_value() / 2);
+    in_edx(SPRITE_AT(ebx_value()).z - z);
     distance = in_eax(edx_value() / 2);
-    z = SHOT_AT(ebx_value()).z;
+    z = SPRITE_AT(ebx_value()).z;
     in_edx(old.sector.low);
     z -= distance;
     in_eax(esi_value());
-    SHOT_AT(ebx_value()).z = z;
+    SPRITE_AT(ebx_value()).z = z;
     change_projectile_sector(eax_value(), edx_value());
 
     /* The low 16 bits of the collision result encode the hit type and index. */
@@ -213,20 +193,20 @@ remove_from_list:
     in_ax(cx_value());
     if ((unsigned long)eax_value() >= 0xc000UL) {
         in_ebx((unsigned long)target_bits(ecx_value()) - 0xc000UL);
-        in_eax(in_eax(bx_value()) * sizeof(Shot));
-        if (in_edx((short)(in_dx(SHOT_AT(eax_value()).lotag) & 255)) == 4) {
-            dispatch_hit_event((short)(in_ax(SHOT_AT(eax_value()).hitag) & 255));
+        in_eax(in_eax(bx_value()) * sizeof(spritetype));
+        if (in_edx((short)(in_dx(SPRITE_AT(eax_value()).lotag) & 255)) == 4) {
+            dispatch_hit_event((short)(in_ax(SPRITE_AT(eax_value()).hitag) & 255));
         }
         apply_projectile_hit(bx_value(), di_value(), ecx_value());
         goto finish;
     }
     if ((unsigned long)eax_value() >= 0x8000UL)
         goto finish;
-    if (in_edx(projectile_player_z) < SHOT_AT(ebx_value()).z)
-        SHOT_AT(ebx_value()).extra |= 0x2000;
+    if (in_edx(player_z) < SPRITE_AT(ebx_value()).z)
+        SPRITE_AT(ebx_value()).extra |= 0x2000;
 
 finish:
-    if (projectile_close_hit_tile == 0) {
+    if (close_hit_tile == 0) {
         start_sequence(in_eax(di_value()));
         goto advance;
     }

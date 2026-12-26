@@ -50,8 +50,7 @@ fate/setup_data setupdat
 fate/cd_audio cdaudio
 fate/serial_shutdown serstop
 fate/network_join_request joinnet
-fate/discard_board_sprites disboard
-fate/save_board_sprites savboard
+fate/save_board_sprites savboard /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/restore_level_modifications levrest
 fate/save_level_modifications levsave
 fate/network_socket ipxsock
@@ -62,9 +61,8 @@ fate/dpmi_real_mode_interrupt dpmirm
 fate/dpmi_real_mode_far_call dpmifar
 fate/vesa_bios vesabios
 fate/reset_vesa_state vesares
-fate/float_sprite_spawn floatnew
 fate/sprite_collision_move mvspr
-fate/float_sprite_update floupd
+fate/float_sprite_update floupd /4r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 runtime/library_helpers rtleaf
 runtime/random randcrt
 runtime/crt_argument_noop crtnop
@@ -302,8 +300,7 @@ engine/set_vga_vertical_timing vgavtime
 engine/setviewback viewback
 engine/setviewtotile viewtile
 engine/setbrightness setbrigh
-fate/projectile_hit prjhit /3r /s /or /bt=dos
-fate/projectile_update projup /3r /s /or /bt=dos
+fate/projectile_hit prjhit /3r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES
 fate/actor_movement actmove
 runtime/environment_copy envcopy
 fate/sprite_route_dispatch routedsp

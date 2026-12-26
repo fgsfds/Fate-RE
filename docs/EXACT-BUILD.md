@@ -87,7 +87,9 @@ the historical kit is available.
 The [runtime and linker evidence](HISTORICAL-LINKING.md#dos4g-controls-with-watcom-100a)
 favors the 10.0a libraries and WLINK 10.0. It cannot identify one C compiler
 for the whole game. For example, 10.5 matches the 1,886-byte actor dispatcher.
-The same source under 10.0a is ten bytes shorter. The complete input
+The same source under 10.0a is ten bytes shorter. In the
+[projectile pair](HISTORICAL-LINKING.md#projectile-compiler-control),
+only the first function differs between versions. The complete input
 function below shows why the older compiler remains useful. The
 [Watcom 11 trials](WATCOM-105-RECOVERY.md#watcom-110c-comparison) are
 separate comparisons and do not run during ordinary development.

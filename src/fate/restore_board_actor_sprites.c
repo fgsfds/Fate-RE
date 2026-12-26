@@ -29,9 +29,6 @@ typedef struct {
 typedef char restore_frame_size[(sizeof(RestoreFrame) == 24) ? 1 : -1];
 
 extern short tilesizy[], inactive_actor_tiles[];
-/* GAMEDATA holds nine tile words per actor followed by one health word
- * per actor. Raw byte modes can index into the following health array. */
-extern short restored_actor_tile_health_words[ACTOR_SLOTS * 10];
 extern long sprite_old_positions[];
 extern unsigned char show2dsprite[];
 extern char error_buffer[];
@@ -90,7 +87,7 @@ extern short in_dx(short);
 extern short in_di(short);
 #pragma aux in_di = parm [di] value [di] modify exact [];
 #define load_active_restore_tile(byte_offset, mode) \
-    in_di(((volatile short *)((unsigned char *)&restored_actor_tile_health_words \
+    in_di(((volatile short *)((unsigned char *)actor_tiles.words \
         + (byte_offset)))[(mode)])
 extern unsigned char in_dl(unsigned char);
 #pragma aux in_dl = parm [dl] value [dl] modify exact [];

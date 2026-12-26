@@ -22,7 +22,7 @@ SOURCE = ROOT / 'src/fate/gameplay_update.c'
 ROW_START, ROW_END = 550, 568
 EXPECTED_LE_SITES = 113
 CALL_NAMES = (
-    'select_item', 'refresh_inventory', 'check_teleport_terminals', 'absolute_long',
+    'select_item', 'refresh_inventory', 'check_teleport_terminals', 'labs',
     'activate_sector', 'update_sector_events', 'update_periodic_sequences',
     'update_proximity_sprites', 'update_float_sprites', 'update_moving_sprite_physics',
     'update_projectiles', 'update_sector_panning', 'update_fall_triggers',
@@ -33,7 +33,7 @@ A = {
     'select_item': 0x380d8,
     'refresh_inventory': 0x2944b,
     'check_teleport_terminals': 0x13d9f,
-    'absolute_long': 0x602c3,
+    'labs': 0x602c3,
     'activate_sector': 0x28710,
     'update_sector_events': 0x29cd4,
     'update_periodic_sequences': 0x123d6,
@@ -100,6 +100,18 @@ A = {
     'destination_y': 0x7a99c,
 }
 DATA = {'_' + name: value for name, value in A.items() if name not in CALL_NAMES}
+DATA['_actor_enabled'] = DATA.pop('_actor_active')
+DATA['_actor_board'] = DATA.pop('_actor_level')
+DATA['_actor_sprite_index'] = DATA.pop('_actor_sprite')
+DATA['_sprite'] = DATA.pop('_sprite_x')
+DATA['_sector'] = 0x27c3a0
+DATA['_level_icons'] = DATA.pop('_level_left_icon')
+assert DATA['_level_icons'] + 2 == DATA['_level_middle_icon']
+assert DATA['_level_icons'] + 4 == DATA['_level_right_icon']
+del DATA['_level_middle_icon'], DATA['_level_right_icon']
+assert DATA['_sprite'] + 4 == DATA['_sprite_y']
+assert DATA['_sector'] + 36 == DATA['_sector_hitag']
+del DATA['_sprite_y'], DATA['_sector_hitag']
 FUNCTIONS = {name + '_': A[name] for name in CALL_NAMES}
 REGISTERS = dict(eax=0x12345678, ebx=0x21436587, ecx=0x32457698, edx=0x435687a9,
                  esi=0x546798ba, edi=0x6578a9cb, ebp=0x7689badc, eflags=0x202)
@@ -214,9 +226,9 @@ def exercise(body, case, *, initialize_ret4=True):
                 put(field, fmt, value, offset)
                 mutations.append((field, offset, before, get(field, fmt, offset)))
 
-            if name in ('select_item', 'absolute_long', 'activate_sector', 'update_level_effects'):
+            if name in ('select_item', 'labs', 'activate_sector', 'update_level_effects'):
                 args.append(machine.register('eax'))
-            if name == 'absolute_long':
+            if name == 'labs':
                 value = args[0]
                 signed = value - 0x100000000 if value & 0x80000000 else value
                 changed = {'eax': abs(signed)}
@@ -254,7 +266,7 @@ def exercise(body, case, *, initialize_ret4=True):
                 elif name == 'update_level_effects' and case['callback_destination'] is not None:
                     change('destination_level', 'B', case['callback_destination'])
             # Every non-mathematical callback leaves an observable order-sensitive mark.
-            if name != 'absolute_long':
+            if name != 'labs':
                 offset = 0x350000 + 4 * CALL_NAMES.index(name)
                 before = unpack('<I', machine.read(DS + offset, 4))[0]
                 after = (before + len(machine.calls) + 1) & 0xffffffff

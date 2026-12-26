@@ -15,7 +15,7 @@ from unicorn.x86_const import (
 
 PLAYER = (123, -456, 789, -12)
 STACK, STOP = 0x3f0000, 0x3ff000
-ENTRY, UPDATE = BASE + PREFIX, CALLS['update_actor_']
+ENTRY, UPDATE = BASE + PREFIX, CALLS['dispatch_actor_update_']
 LOADED = {name: 0x80000 + offset for name, offset in DATA.items()}
 SAVED = {
     register: 0xa9870000 + index

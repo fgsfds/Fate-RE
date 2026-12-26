@@ -1,40 +1,38 @@
+#include "boardids.h"
+#include "bsprite.h"
+#include "bgeom.h"
+
 /* Apply inventory overrides, advance gameplay, and carry out level transitions. */
 typedef unsigned long GameplayWord;
 #pragma pack(1)
 typedef struct { short value, active; } GameplaySectorWord;
-typedef struct { GameplayWord value, y; } GameplaySectorCoordinate;
-typedef struct { short value; unsigned char gap[38]; } GameplayHitag;
-typedef struct { GameplayWord value; unsigned char gap[40]; } GameplaySpriteCoordinate;
-typedef struct { short value; unsigned char gap[4]; } GameplayLevelIcon;
+typedef struct { GameplayWord x, y; } GameplaySectorCoordinate;
+typedef struct { short left, middle, right; } GameplayLevelIcons;
 #pragma pack()
 
 typedef char sector_word_size[sizeof(GameplaySectorWord) == 4 ? 1 : -1];
 typedef char coordinate_size[sizeof(GameplaySectorCoordinate) == 8 ? 1 : -1];
-typedef char sector_hitag_stride[sizeof(GameplayHitag) == 40 ? 1 : -1];
-typedef char sprite_stride[sizeof(GameplaySpriteCoordinate) == 44 ? 1 : -1];
-typedef char level_icon_stride[sizeof(GameplayLevelIcon) == 6 ? 1 : -1];
+typedef char level_icon_stride[sizeof(GameplayLevelIcons) == 6 ? 1 : -1];
 
 extern unsigned char inventory_override_request;
 extern short inventory_override, previous_override;
 extern GameplayWord status_right_tenths, saved_status_right;
 extern short item_enabled[], item_stock[], item_alternate_stock[];
 extern short saved_item_enabled[], saved_item_stock[], saved_item_alternate_stock[];
-extern short left_icon, middle_icon, right_icon, effect_count, status_flag;
+extern short left_icon, middle_icon, effect_count, status_flag;
 extern short saved_left_icon, saved_middle_icon, saved_right_icon;
 extern short saved_effect_count, saved_status_flag;
 extern volatile GameplayWord game_clock;
 extern GameplayWord last_step_clock, last_sequence_clock;
 extern short advance_clock;
-/* Separate aliases retain each interleaved field's original address and stride. */
-extern GameplaySectorWord level_sector_ids[][32], level_sector_active[][32];
-extern GameplaySectorCoordinate level_sector_x[][32], level_sector_y[][32];
-extern GameplayHitag sector_hitag[];
+/* Each trigger has a sector and an active flag, with coordinates in a parallel table. */
+extern GameplaySectorWord level_sector_ids[][32];
+extern GameplaySectorCoordinate level_sector_x[][32];
 extern GameplayWord player_x, player_y;
-extern signed char actor_active[], current_level, destination_level, loaded_level;
-extern unsigned char actor_level[], modified_levels[];
-extern short actor_sprite[], level_sector_count[], player_sector, special_sector;
-extern GameplaySpriteCoordinate sprite_x[], sprite_y[];
-extern GameplayLevelIcon level_left_icon[], level_middle_icon[], level_right_icon[];
+extern signed char destination_level, loaded_level;
+extern unsigned char modified_levels[];
+extern short level_sector_count[], player_sector, special_sector;
+extern GameplayLevelIcons level_icons[];
 extern const char mod_extension[];
 extern short destination_entry;
 extern GameplayWord destination_x, destination_y;
@@ -44,8 +42,8 @@ extern int select_item(int);
 extern void refresh_inventory(void), check_teleport_terminals(void);
 #pragma aux refresh_inventory modify exact [eax];
 #pragma aux check_teleport_terminals modify exact [eax];
-extern long absolute_long(long);
-#pragma aux absolute_long parm [eax] value [eax] modify exact [eax];
+extern long labs(long);
+#pragma aux labs parm [eax] value [eax] modify exact [eax];
 extern void activate_sector(int), update_sector_events(void), update_periodic_sequences(void);
 #pragma aux activate_sector parm [eax] modify exact [eax];
 #pragma aux update_sector_events modify exact [eax];
@@ -92,7 +90,7 @@ void update_gameplay(void)
     short index;
     unsigned actor, stock, new_level;
     int level, slot, actor_index, column;
-    short sector, sprite_index;
+    short sector_id, sprite_index;
     short tag;
     short nearby;
     GameplayWord trigger_x, trigger_y;
@@ -173,37 +171,37 @@ void update_gameplay(void)
     goto check_sector_count;
 check_sector_trigger:
     column = gameplay_ecx(index);
-    sector = level_sector_ids[stock][sector_column(column)].value;
-    trigger_y = (GameplayWord)(long)sector;
-    tag = sector_hitag[(long)trigger_y].value;
+    sector_id = level_sector_ids[stock][sector_column(column)].value;
+    trigger_y = (GameplayWord)(long)sector_id;
+    tag = sector[(long)trigger_y].hitag;
     tag &= 255;
     if (gameplay_eax(tag) != 1)
         goto advance_sector;
-    trigger_x = level_sector_x[stock][column].value;
+    trigger_x = level_sector_x[stock][column].x;
     trigger_y = level_sector_x[stock][column].y;
     nearby = 0;
-    if (absolute_long((long)(trigger_x - player_x)) < 1500 &&
-        absolute_long((long)(trigger_y - player_y)) < 1500)
+    if (labs((long)(trigger_x - player_x)) < 1500 &&
+        labs((long)(trigger_y - player_y)) < 1500)
         nearby = 1;
     actor = 0;
     goto check_actor_count;
 check_actor_distance:
-    if (actor_active[actor_index] != -1 &&
-        (column = (int)actor_level[actor_index]) == (int)current_level) {
-        sprite_index = actor_sprite[actor_index];
-        if (absolute_long((long)(trigger_x - sprite_x[sprite_index].value)) < 1500 &&
-            absolute_long((long)(trigger_y - sprite_y[sprite_index].value)) < 1500)
+    if (actor_enabled[actor_index] != ACTOR_DISABLED &&
+        (column = (int)actor_board[actor_index]) == (int)current_level) {
+        sprite_index = actor_sprite_index[actor_index];
+        if (labs((long)(trigger_x - sprite[sprite_index].x)) < 1500 &&
+            labs((long)(trigger_y - sprite[sprite_index].y)) < 1500)
             nearby = 1;
     }
     ++actor;
 check_actor_count:
-    if ((actor_index = gameplay_eax((short)actor)) <= 500) goto check_actor_distance;
+    if ((actor_index = gameplay_eax((short)actor)) <= ACTOR_SLOTS - 1) goto check_actor_distance;
     if (gameplay_eax(nearby) == 1) {
         if (level_sector_ids[current_level][(short)index].active == 0)
-            activate_sector(sector);
+            activate_sector(sector_id);
     } else {
         if (gameplay_eax(level_sector_ids[(int)gameplay_edx((unsigned)(int)current_level)][gameplay_eax((short)index)].active) == 1)
-            activate_sector(sector);
+            activate_sector(sector_id);
     }
 advance_sector:
     ++index;
@@ -211,7 +209,7 @@ check_sector_count:
     stock = (unsigned)(int)current_level;
     if ((short)index <= level_sector_count[stock]) goto check_sector_trigger;
     update_sector_events();
-    tag = sector_hitag[player_sector].value;
+    tag = sector[player_sector].hitag;
     tag &= 0x400;
     if (gameplay_eax(tag) != 0)
         special_sector = player_sector;
@@ -232,17 +230,17 @@ check_sector_count:
         destination_level = -1;
         if (current_level != loaded_level) {
             column = loaded_level;
-            level_left_icon[column].value = left_icon;
-            level_middle_icon[column].value = middle_icon;
-            level_right_icon[column].value = right_icon;
+            level_icons[column].left = left_icon;
+            level_icons[column].middle = middle_icon;
+            level_icons[column].right = right_icon;
             modified_levels[column] = 1;
             save_level_and_load_board(column, mod_extension);
             initialize_destination(-1, destination_x, destination_y,
                                    destination_entry, modified_levels[current_level]);
             new_level = (unsigned)(int)current_level;
-            left_icon = level_left_icon[new_level].value;
-            middle_icon = level_middle_icon[new_level].value;
-            right_icon = level_right_icon[new_level].value;
+            left_icon = level_icons[new_level].left;
+            middle_icon = level_icons[new_level].middle;
+            right_icon = level_icons[new_level].right;
             loaded_level = current_level;
         }
     }

@@ -877,12 +877,20 @@ The loader writes the [script sprite table](../../src/fate/boardids.h)
 that board 5 reads. The harness no longer needs separate definitions for
 those views.
 
-WLINK also resolves the real Build `inside`, `updatesector` and `krand`
-implementations and 2,431 bytes of [actor data](../../src/fate/actor_initial_state.c).
-The checker follows three calls to the sector lookup and its three calls to
-`inside`. It verifies 16 references to the actor templates and the clock
-read from the same initialized object. Earlier trials already cover the
-three Build functions. The CODE total excludes the data object.
+The next six objects connect the [game loop](../../src/fate/gameplay_update.c)
+to actor dispatch and board scripts. They add 4,182 bytes and 293 absolute
+sites. Three pairs now compile as complete units. Projectile hits precede
+projectile updates, floating sprite updates precede spawning, and board
+saving precedes sprite removal. The other three objects provide terminal
+checks, the game loop and actor dispatch. The dispatcher now resolves to
+the real actor routine. All consumers use the same actor tile rows, health
+array at byte 9,018, inventory icons and held sprite state.
+
+WLINK also resolves `inside`, `updatesector`, `krand`, `ksqrt`, status
+adjustment and the runtime random generator. Earlier trials cover those
+six functions. The checker verifies the 2,431-byte [actor state](../../src/fate/actor_initial_state.c)
+and 3,864 bytes of terminal data, including field offsets used by the
+code. Neither the data nor the repeated functions add to CODE coverage.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target scripts
@@ -890,17 +898,17 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target scripts
 python experiments/conventional/check_scripts.py $a $rekit --repeat $b --reference work/reference.exe --controls work/exact
 ```
 
-To check the historical kit, add `-Watcom100a $kit` to both build commands.
-Each pair of fresh stages reproduced all 11 objects and the linked image.
-The 10.5 and 10.0a compilers produced the same game and engine segments
-and fixups as the bundled exact build. The six game objects contribute
-3,259 bytes, 239 absolute references and 60 relative calls. WLINK selects
-the same 57 CLIB3R members by name and order in both trials.
+To check the historical link, add `-Watcom100a $kit` to both commands.
+Both paths use WCC386 10.5. The [projectile comparison](../../docs/HISTORICAL-LINKING.md#projectile-compiler-control)
+explains why. Each pair of fresh stages reproduced all 21 objects and
+the linked image. The 12 game objects contribute 7,441 bytes, 532 absolute
+references and 139 relative calls. WLINK selects the same 58 CLIB3R
+members by name and order in both trials.
 
-| Kit | LE records | Unique sites | Cross-page sites |
+| Linker and runtime | LE records | Unique sites | Cross-page sites |
 | --- | ---: | ---: | ---: |
-| 10.0a with WLINK 10.0 | 430 | 429 | 1 |
-| 10.5 | 431 | 430 | 1 |
+| WLINK 10.0 and CLIB3R 10.0a | 768 | 767 | 1 |
+| WLINK 10.5 and CLIB3R 10.5 | 769 | 768 | 1 |
 
 The [runtime comparison](../../docs/HISTORICAL-LINKING.md#runtime-members-in-the-board-link)
 traces the difference in site counts to two library members.

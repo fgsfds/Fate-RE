@@ -2,8 +2,10 @@
 
 extern short player_sector;
 extern long player_x, player_y, player_z;
+/* The caller already has a full-width actor index in EAX. The callee
+ * takes the signed low words of actor, flags and sector. */
 extern void update_actor(int actor, int flags, long x, long y, long z, int sector);
-#pragma aux update_actor parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+#pragma aux update_actor "dispatch_actor_update_" parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 
 extern short index_in_si(short);
 #pragma aux index_in_si = "" parm [si] value [si] modify exact [];

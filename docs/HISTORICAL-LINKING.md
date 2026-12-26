@@ -401,11 +401,30 @@ It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client
 object flags include 0x40, absent from Fate, and the data base differs.
 
+### Projectile compiler control
+
+With the [scripts trial](../experiments/conventional/README.md#linked-level-scripts)
+staged, compile its `prjhit.c` with each WCC386 using
+`/3r /s /or /bt=dos /dFATE_DOS_SHORT_NAMES` and separate object paths.
+Compare the two public offsets and the fixups relative to each function
+before linking.
+
+| WCC386 | `apply_projectile_hit_` | `update_projectiles_` |
+| --- | ---: | ---: |
+| 10.5 | 290 bytes, matches | 651 bytes at offset 290 |
+| 10.0a | 301 bytes | 651 bytes at offset 301 |
+
+10.0a widens the hit routine's tag comparisons. The following update
+has identical bytes and all 50 fixups agree after subtracting each
+start offset. A change in object size alone would obscure that match.
+This result selects 10.5 for this source and flag set. It does not
+identify the compiler used to build every original module.
+
 ### Runtime members in the board link
 
 The [scripts trial](../experiments/conventional/README.md#linked-level-scripts)
-holds the 3,259 game bytes and their symbolic references constant across
-kits. The two WLINK maps select the same 57 runtime member names in the
+holds the 7,441 game bytes and their symbolic references constant across
+kits. The two WLINK maps select the same 58 runtime member names in the
 same order. The [post-link check](../experiments/conventional/check_scripts.py)
 compares three complete CLIB3R text segments in each image with the demo.
 
@@ -418,7 +437,7 @@ compares three complete CLIB3R text segments in each image with the demo.
 The shorter `seterrno` ends before an indirect call and return present in
 both the demo and 10.0a. Those seven bytes account for one absolute field.
 The 10.5 `nfree` adds two fields. Together they explain the increase from
-429 to 430 unique LE sites. The examples overlap the startup comparison
+767 to 768 unique LE sites. The examples overlap the startup comparison
 above and provide no additional source credit. They distinguish the runtime
 libraries even where both compilers produce identical game code.
 

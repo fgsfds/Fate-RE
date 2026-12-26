@@ -21,8 +21,17 @@ OFFSET = {
     '_hit_sprite_cstat': 0x2040ac, '_hit_sprite_owner': 0x2040be,
     '_player_sprite': 0x62f2c, '_held_item': 0x2bf6, '_holding_sprite': 0x2bfa,
     '_hit_sprite_tile': 0x2040ae, '_hit_sprite_z': 0x2040a8, '_sector_floor_z': 0x27c3a8,
-    '_hit_sprite_xrepeat': 0x2040b2, '_actor_kind': 0x7f0a0,
+    '_hit_sprite_clipdist': 0x2040b2, '_hit_sprite_xrepeat': 0x2040b4, '_actor_kind': 0x7f0a0,
 }
+# The fixture addresses fields directly. The object must use the structure
+# base and compiler addends for the same reads and writes.
+SYMBOLS = {
+    '_sprite': 0x2040a0, '_sector': 0x27c3a0, '_actor_kind': OFFSET['_actor_kind'],
+    '_sprite_actor_index': OFFSET['_hit_actor_index'], '_actor_tiles': 0x7abc0,
+    '_player_sprite': OFFSET['_player_sprite'], '_held_sprite_type': OFFSET['_held_item'],
+    '_holding_sprite': OFFSET['_holding_sprite'],
+}
+assert SYMBOLS['_actor_tiles'] + 501 * 18 == OFFSET['_hit_actor_health']
 LOADED = {name: DATA_BASE + offset for name, offset in OFFSET.items()}
 FUNCTIONS = {'adjust_status_value_': ADJUST_STATUS, 'start_sequence_': START_SEQUENCE}
 VICTIM, PROJECTILE, ACTOR, SECTOR, TILE = 7, 8, 4, 3, 1942
@@ -66,7 +75,8 @@ def exercise(body, tag, owner, target, health, damage, held):
     write('_hit_sprite_z', '<i', -100, 44 * VICTIM)
     write('_sector_floor_z', '<i', 17777, 40 * SECTOR)
     write('_hit_sprite_cstat', '<H', 0xaa55, 44 * VICTIM)
-    write('_hit_sprite_xrepeat', '<B', 193, 44 * VICTIM)
+    write('_hit_sprite_clipdist', '<B', 193, 44 * VICTIM)
+    write('_hit_sprite_xrepeat', '<B', 57, 44 * VICTIM)
 
     saved = {
         UC_X86_REG_EBX: 0xabcd0001,
@@ -86,22 +96,24 @@ def exercise(body, tag, owner, target, health, damage, held):
     assert machine.reg_read(UC_X86_REG_ESP) == STACK + 4
     assert machine.mem_read(STACK + 4, 16) == b'\xa5' * 16
     assert all(machine.reg_read(register) == value for register, value in saved.items())
+    assert read('_hit_sprite_xrepeat', '<B', 44 * VICTIM) == 57
     return (
         read('_hit_actor_health', '<h', 2 * ACTOR), read('_actor_kind', '<B', ACTOR),
         read('_hit_sprite_z', '<i', 44 * VICTIM), read('_hit_sprite_cstat', '<H', 44 * VICTIM),
-        read('_hit_sprite_xrepeat', '<B', 44 * VICTIM), read('_held_item', '<h'),
+        read('_hit_sprite_clipdist', '<B', 44 * VICTIM), read('_held_item', '<h'),
         read('_holding_sprite', '<h'), calls,
     )
 
 
 def check(executable, obj):
-    code, refs = bind_leaf_details(obj, 'apply_projectile_hit_', OFFSET, address=ENTRY,
+    code, refs = bind_leaf_details(obj, 'apply_projectile_hit_', SYMBOLS, address=ENTRY,
                                    functions=FUNCTIONS)
     raw_offset = ENTRY + 0x25600
     assert len(code) == SIZE and code == executable[raw_offset:raw_offset + SIZE]
     assert len(refs) == 19
     verify_leaf_relocations(code, refs, read_le_fixups(executable)['pointers'], ENTRY)
-    code, _ = bind_leaf_details(obj, 'apply_projectile_hit_', LOADED, address=ENTRY,
+    loaded = {name: DATA_BASE + offset for name, offset in SYMBOLS.items()}
+    code, _ = bind_leaf_details(obj, 'apply_projectile_hit_', loaded, address=ENTRY,
                                 functions=FUNCTIONS)
     original = image(executable)[ENTRY:ENTRY + SIZE]
     sprite = (-100, 0xaa55, 193)

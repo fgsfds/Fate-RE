@@ -24,7 +24,7 @@ OFFSETS = {
     '_actor_mode': 0x7f67f, '_actor_enabled': 0x7ecb6, '_current_level': 0x7f87e,
     '_actor_sprite_index': 0x7dab8, '_sprite_actor_index': 0x709dc, '_saved_actor_lotag': 0x7d6ce,
     '_tilesizy': 0x1f4020, '_restored_actor_tiles': 0x7abc0, '_inactive_actor_tiles': 0x68080,
-    '_restored_actor_tile_health_words': 0x7abc0,
+    '_actor_tiles': 0x7abc0,
     '_startup_saved_actor_positions': 0x772c4, '_sector': 0x27c3a0,
     '_saved_actor_x': 0x772c4, '_saved_actor_y': 0x772c8, '_saved_actor_z': 0x772cc,
     '_actor_z_offset': 0x79214, '_restored_sector_floor': 0x27c3a8,
@@ -94,7 +94,7 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
         write('_restore_template_' + field, fmt, value, template * 29)
 
     # Observe the partial DI update independently of the later signed lookup.
-    backing_before=bytes(cpu.mem_read(DATA['_restored_actor_tile_health_words'],5010*2))
+    backing_before=bytes(cpu.mem_read(DATA['_actor_tiles'],5010*2))
     observed=[]
     watched_regs=(UC_X86_REG_EAX,UC_X86_REG_EBX,UC_X86_REG_ECX,UC_X86_REG_EDX,
                   UC_X86_REG_ESI,UC_X86_REG_EDI,UC_X86_REG_EBP,UC_X86_REG_ESP,UC_X86_REG_EFLAGS)
@@ -187,7 +187,7 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
                 value = 0
             assert sprite[offset:offset + len(pack(fmt, value))] == pack(fmt, value)
         assert bytes(cpu.mem_read(DATA['_sprite_old_positions'] + 12 * SPRITE, 12)) == sprite[:12]
-    assert bytes(cpu.mem_read(DATA['_restored_actor_tile_health_words'],5010*2))==backing_before
+    assert bytes(cpu.mem_read(DATA['_actor_tiles'],5010*2))==backing_before
     if observed:
         assert len(observed)==2 and observed[0][0]==0x26839 and observed[1][0]==0x26841
         before=observed[0][1];after=list(before)
@@ -217,7 +217,7 @@ def check(executable, obj):
     )
     # Two complete serialized fields, with no invented padding or tile resizing.
     assert OFFSETS['_restored_actor_tiles']+4509*2==0x7cefa
-    assert OFFSETS['_restored_actor_tile_health_words']+5010*2==0x7d2e4
+    assert OFFSETS['_actor_tiles']+5010*2==0x7d2e4
     assert max(9*actor+mode for actor in range(501) for mode in range(256))==4755<5010
     boundaries=[(actor,mode,tile) for actor in (0,500) for mode in (0,8,9,255)
                 for tile in (0,ACTOR_TILE,32767,-1,-32768)]

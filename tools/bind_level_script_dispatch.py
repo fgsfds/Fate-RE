@@ -14,7 +14,7 @@ BOARD_SCRIPTS = tuple(LEAVES[STARTS.get(n, f'update_board_{n}_script_')][0] - 0x
                       for n in range(1, 26))
 CALLS = {f'update_board_{board}_script_': address
          for board, address in enumerate(BOARD_SCRIPTS, start=1)}
-CALLS['update_actor_'] = 0x14610
+CALLS['dispatch_actor_update_'] = 0x14610
 
 
 def bind(blob, loaded=False):

@@ -4354,7 +4354,7 @@
     {
       "symbol": "apply_projectile_hit_",
       "object": "prjhit.obj",
-      "object_sha256": "b03a354ef7ff3cd76faeed1022f155789b5ca77b73c96358476873905e59c9c1",
+      "object_sha256": "2f2482326347a09f021e1ea468695ce859e72d5f6511eb0a0323c04b16ec30d7",
       "sha256": "39545ad75653e2dbc3814e9466772cf281c869a4f6d6e5fc33105bce1f71c93a",
       "raw_offset": "0x38715",
       "loaded_address": "0x13115",
@@ -4363,8 +4363,8 @@
     },
     {
       "symbol": "update_projectiles_",
-      "object": "projup.obj",
-      "object_sha256": "78371af3f2641a5389b7a36e1d319e1edf5bb2f6a731586276068ad361d8bbe8",
+      "object": "prjhit.obj",
+      "object_sha256": "2f2482326347a09f021e1ea468695ce859e72d5f6511eb0a0323c04b16ec30d7",
       "sha256": "85b9474df58abeec711fbb32df6b66c06065b7754af8057b89e3efe7b12b1e30",
       "raw_offset": "0x38837",
       "loaded_address": "0x13237",
@@ -4394,7 +4394,7 @@
     {
       "symbol": "update_float_sprites_",
       "object": "floupd.obj",
-      "object_sha256": "94f9cb3c9f0edcb0beec7537e7837138c46444d9ca7f8b43e8c3bf305109eb34",
+      "object_sha256": "a61e6d02eaef33848465c420eeb2e257a160b7ce9e3c98e92baf214be8156e9b",
       "sha256": "e581b7980148a3379ede7b7defe8e275da438c25293dc6e360365f22e587b4bf",
       "raw_offset": "0x38caf",
       "loaded_address": "0x136af",
@@ -4403,8 +4403,8 @@
     },
     {
       "symbol": "spawn_float_sprite_",
-      "object": "floatnew.obj",
-      "object_sha256": "b613e40e8b8d3e1c869766ea8dfe47c86c29b72dc46d451c8e4efbaddf37bfa1",
+      "object": "floupd.obj",
+      "object_sha256": "a61e6d02eaef33848465c420eeb2e257a160b7ce9e3c98e92baf214be8156e9b",
       "sha256": "90aef23ff95f9ec54e419d857461bd90df0c3ac55a38da6afd618626ebf6d679",
       "raw_offset": "0x38d52",
       "loaded_address": "0x13752",
@@ -5154,7 +5154,7 @@
     {
       "symbol": "save_level_and_load_board_",
       "object": "savboard.obj",
-      "object_sha256": "26d3fe2925ac7d0117f2f8be75804066c4d601e934d7cf65f56315b4fbbaacd9",
+      "object_sha256": "90c6892feea79c18db0367497d563a1c2a989f2c73c1401becdef1528a5baca1",
       "sha256": "d46aa709e3f3aa379b2a5cbed4c5e63b5c9d8e3a7ea8ec99d05a49d30c9b4b5f",
       "raw_offset": "0x394ed",
       "loaded_address": "0x13eed",
@@ -5163,8 +5163,8 @@
     },
     {
       "symbol": "discard_level_and_load_board_",
-      "object": "disboard.obj",
-      "object_sha256": "f4679755cd0e459df0c87e975fb88903b2f88ec9527fff340b99e00bdad52b5c",
+      "object": "savboard.obj",
+      "object_sha256": "90c6892feea79c18db0367497d563a1c2a989f2c73c1401becdef1528a5baca1",
       "sha256": "00bb0621e85415f929e787b7c2eb93f0cd3b4d8dc86a6620e2e3d3b06f68a3c5",
       "raw_offset": "0x3964a",
       "loaded_address": "0x1404a",

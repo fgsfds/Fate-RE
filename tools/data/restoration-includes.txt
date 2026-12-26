@@ -1,5 +1,8 @@
 # Source stem and short DOS name for C files included by other units.
 fate/game_error gamerr
+fate/discard_board_sprites disboard
+fate/float_sprite_spawn floatnew
+fate/projectile_update projup
 fate/level_script_board_5 board5
 fate/level_script_board_7 board7
 fate/validate_key_binding keyvalid

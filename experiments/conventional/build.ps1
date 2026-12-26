@@ -69,9 +69,10 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
         $bundled[$Matches[2]] = $Matches[1]
     }
 }
-# The routes and six HMI modules require WCC386 10.5. Keep their compiler
-# fixed in both trials so the comparison isolates the linker and runtime.
-$fixedCompiler = $Target -in 'paths', 'hmi'
+# The routes, six HMI modules and projectile hit test match with WCC386
+# 10.5. Keep compilation fixed to isolate the linker and runtime. The
+# 10.0a control widens the hit tag and moves the second public by 11 bytes.
+$fixedCompiler = $Target -in 'paths', 'hmi', 'scripts'
 if ($Watcom100a -and !$fixedCompiler) {
     $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
         ConvertFrom-Json
@@ -501,6 +502,10 @@ if ($Target -in 'slopes', 'geometry') {
     }
 }
 if ($Target -eq 'scripts') {
+    $scriptUnits = 'lvlstub', 'boards', 'brdsp', 'boardact', 'numboard', 'adjpstat',
+                   'prjhit', 'floupd', 'telterm', 'savboard', 'gamup', 'actdisp',
+                   'inside', 'updsect', 'krand', 'ksqrt', 'statadj', 'randcrt',
+                   'actstate', 'termdata', 'scrhost'
     $sources = @{
         'src/fate/empty_game_hooks.c' = 'lvlstub.c'
         'src/fate/level_scripts.c' = 'boards.c'
@@ -521,6 +526,20 @@ if ($Target -eq 'scripts') {
         'src/engine/krand.c' = 'krand.c'
         'src/engine/bgeom.h' = 'bgeom.h'
         'src/engine/bsprite.h' = 'bsprite.h'
+        'src/fate/projectile_hit.c' = 'prjhit.c'
+        'src/fate/projectile_update.c' = 'projup.c'
+        'src/fate/float_sprite_update.c' = 'floupd.c'
+        'src/fate/float_sprite_spawn.c' = 'floatnew.c'
+        'src/fate/teleport_terminals.c' = 'telterm.c'
+        'src/fate/save_board_sprites.c' = 'savboard.c'
+        'src/fate/discard_board_sprites.c' = 'disboard.c'
+        'src/fate/gameplay_update.c' = 'gamup.c'
+        'src/fate/actor_dispatch.c' = 'actdisp.c'
+        'src/fate/adjust_status_value.c' = 'statadj.c'
+        'src/engine/ksqrt.c' = 'ksqrt.c'
+        'src/runtime/random.c' = 'randcrt.c'
+        'src/fate/terminal_and_inventory_defaults.c' = 'termdata.c'
+        'src/fate/terminal.h' = 'terminal.h'
         'experiments/conventional/scrhost.c' = 'scrhost.c'
         'experiments/conventional/scripts.rsp' = 'scripts.rsp'
     }
@@ -900,7 +919,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'scripts') {
-        foreach ($object in 'lvlstub', 'boards', 'brdsp', 'boardact', 'numboard', 'adjpstat', 'inside', 'updsect', 'krand', 'actstate', 'scrhost') {
+        foreach ($object in $scriptUnits) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'paths') {
@@ -1096,7 +1115,10 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
-    'scripts' { 'scripts.exe', 'scripts.map', 'lvlstub.obj', 'boards.obj', 'brdsp.obj', 'boardact.obj', 'numboard.obj', 'adjpstat.obj', 'inside.obj', 'updsect.obj', 'krand.obj', 'actstate.obj', 'scrhost.obj' }
+    'scripts' {
+        'scripts.exe', 'scripts.map'
+        foreach ($unit in $scriptUnits) { "$unit.obj" }
+    }
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj',
                 'routes.exe', 'routes.map', 'routesec.obj', 'rtehost.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib'; $objects }

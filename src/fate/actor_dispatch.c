@@ -2,27 +2,15 @@
  * EAX actor, EDX flags, EBX/ECX target x/y, then stack z and sector. Actor,
  * flags and sector are consumed as signed low words. Dispatcher pops 8 bytes;
  * the mode-two callees pop three stack dwords. No inline instructions. */
-#pragma pack(1)
-typedef struct DispatchSprite {
-    long x, y, z;
-    short cstat, tile;
-    unsigned char bytes16_23[8];
-    short sector;
-    unsigned char bytes26_43[18];
-} DispatchSprite;
-#pragma pack()
+#include "bsprite.h"
+#include "boardids.h"
 
-typedef char check_sprite_stride[sizeof(DispatchSprite) == 44 ? 1 : -1];
-extern DispatchSprite sprite[];
-extern unsigned char actor_kind[], actor_mode[], previous_mode[];
+extern unsigned char previous_mode[];
 extern unsigned char actor_engaged[], actor_has_fired[];
-extern unsigned char actor_recovery_counter[], actor_profile[];
-extern unsigned char actor_sequence_initial[];
-extern short defer_mode_change, actor_sprite_index[];
+extern unsigned char actor_recovery_counter[];
+extern short defer_mode_change;
 extern long actor_x[], actor_y[];
 extern short actor_sector[];
-typedef short ModeTiles[9];
-extern ModeTiles actor_tiles[501];
 
 extern void update_actor_common(int);
 #pragma aux update_actor_common parm [eax] modify exact [eax];
@@ -80,7 +68,7 @@ extern void dispatch_stage_dl(unsigned char);
  * whose verified body preserves EDX. No result or clobber is invented. */
 extern int dispatch_offset_in_edx(int);
 #pragma aux dispatch_offset_in_edx = "" parm [edx] value [edx] modify exact [];
-#define DISPATCH_TILE(mode, offset) ((*(ModeTiles *)((unsigned char *)&actor_tiles + (offset)))[mode])
+#define DISPATCH_TILE(mode, offset) ((*(ModeTiles *)((unsigned char *)actor_tiles.fields.rows + (offset)))[mode])
 
 void dispatch_actor_update(short actor, short flags, long x, long y, long z, short sector);
 #pragma aux dispatch_actor_update parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
@@ -118,7 +106,7 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
                 actor_recovery_counter[index] = 0;
                 if (mode != 0) {
                     position_x = sprite[slot].x;
-                    saved_sector = dispatch_sector_in_di(sprite[slot].sector);
+                    saved_sector = dispatch_sector_in_di(sprite[slot].sectnum);
                     actor_x[index] = position_x;
                     actor_sector[index] = saved_sector;
                     position_y = sprite[slot].y;
@@ -132,7 +120,7 @@ void dispatch_actor_update(short actor, short flags, long x, long y, long z, sho
                     dispatch_stage_edx(0);
                     tile_row = dispatch_row_in_edi(tile_row * 2);
                     dispatch_stage_dl(mode);
-                    sprite[slot].tile = *(short *)((unsigned char *)&actor_tiles +
+                    sprite[slot].picnum = *(short *)((unsigned char *)actor_tiles.fields.rows +
                         tile_row + (unsigned)dispatch_raw_edx() * 2U);
                 }
             } else {

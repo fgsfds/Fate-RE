@@ -9,7 +9,7 @@ typedef struct { BoardWord x, y, z; } BoardPosition;
 extern const char numbered_extension[], custom_start_missing_numbered_board[];
 extern const char default_start_missing_numbered_board[], level_names[][20];
 extern char board_filename[];
-extern short trigger_count, map_mode, button_latch_disabled, held_sprite;
+extern short trigger_count;
 extern short map_x, map_scale_or_y, player_sector, player_angle;
 extern BoardWord player_x, player_y, player_z;
 
@@ -126,8 +126,8 @@ sprite_check:
     if (index < 4096) goto sprite_clear;
     restore_board_actor_sprites();
 
-    if (map_mode != 0) {
-        sprite_id = (short)find_sprite_type(button_latch_disabled);
+    if (holding_sprite != 0) {
+        sprite_id = (short)find_sprite_type(held_sprite_type);
         position.x = player_x;
         position.y = player_y;
         position.z = player_z;

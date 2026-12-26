@@ -773,7 +773,6 @@ DATA_OFFSETS.update({
     '_restored_sprite_actor': 0x709dc,
     '_restored_tile_height': 0x1f4020,
     '_restored_actor_tiles': 0x7abc0,
-    '_restored_actor_tile_health_words': 0x7abc0,
     '_inactive_actor_tiles': 0x68080,
     '_saved_actor_x': 0x772c4,
     '_saved_actor_y': 0x772c8,
@@ -2110,7 +2109,6 @@ DATA_OFFSETS.update({
     '_hit_sprite_tile': 0x2040ae,
     '_hit_sprite_z': 0x2040a8,
     '_sector_floor_z': 0x27c3a8,
-    '_hit_sprite_xrepeat': 0x2040b2,
     '_held_sprite_type': 0x2bf6,
     '_holding_sprite': 0x2bfa,
     '_board_path_data': 0x4d1c,
@@ -20306,6 +20304,7 @@ DATA_OFFSETS.update({
     '_numbered_actor_sprite': 0x7dab8, '_numbered_sprite_actor': 0x709dc,
     '_board_state_7deca': 0x7deca, '_board_state_7494c': 0x7494c, '_board_state_1cf6c': 0x1cf6c,
 })
+DATA_OFFSETS['_level_icons'] = DATA_OFFSETS['_level_left_icon']
 DATA_OFFSETS['_board5_targets'] = DATA_OFFSETS['_board5_target_x']
 DATA_OFFSETS['_board_script_sprites'] = DATA_OFFSETS['_board_state_7494c']
 FUNCTION_ADDRESSES.update({
@@ -20319,7 +20318,7 @@ LEAF_CONTEXT_SHA256.update({
     'append_numbered_tag_': '6a0df57596fb866ccb82d25ba0b452ac8a944f96d89a469d648075808f52cc3c',
 })
 LEAF_CONTEXT_RECORD_SHA256.update({
-    'load_numbered_board_': '950d791de7d8bfd133949102721e894ffb9af273afcbcb16d391e01517fa9859',
+    'load_numbered_board_': '168fa93bd8e820ce9a9231d1566538ab9a778ba46405b672f8868519f9472da7',
     'numbered_slot_': '87cce33fb09f0146beee4bc3622876121ff7ebb404a31e7528ca617647f16654',
     'append_numbered_tag_': 'd10b7f2f272fa0931b3fa138f91545f705fb030e6ea4db57be8f984de1277348',
 })

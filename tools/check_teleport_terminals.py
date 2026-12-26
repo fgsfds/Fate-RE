@@ -16,13 +16,13 @@ STACK, STOP, PRIVATE = 0x3f0000, 0x3ff000, 0x360000
 OFFSETS = {
     '_current_level': 0x7f87e, '_teleport_terminals': 0x3e74,
     '_destination_level': 0x2040, '_destination_entry': 0x7deee, '_terminal_special_case': 0x6793d,
-    '_terminal_projectiles': 0x7053c, '_projectile_count': 0x2bee, '_moving_sprite_count': 0x2be8,
+    '_projectile_list': 0x7053c, '_projectile_count': 0x2bee, '_moving_sprite_count': 0x2be8,
     '_float_sprite_count': 0x2bec, '_active_sequence_count': 0x7dee0, '_player_x': 0x5ad9c,
     '_player_y': 0x5ad5c, '_destination_x': 0x7a998, '_destination_y': 0x7a99c,
     '_status_right_tenths': 0x6319c, '_terminal_special_counter': 0x77118, '_terminal_table_error': 0x268,
 }
 FUNCTIONS = {
-    'absolute_long_': ABSOLUTE, 'remove_engine_sprite_': DELETE,
+    'labs_': ABSOLUTE, 'deletesprite_': DELETE,
     'apply_terminal_special_case_': SPECIAL, 'report_game_error_': REPORT,
 }
 DATA = {name: DATA_BASE + offset for name, offset in OFFSETS.items()}
@@ -86,7 +86,7 @@ def exercise(body, level, terminals, projectiles, blockers, *, entry=ENTRY):
         write(field, '<h', value)
     write('_projectile_count', '<h', len(projectiles))
     for slot, sprite in enumerate(projectiles, start=1):
-        write('_terminal_projectiles', '<h', sprite, slot * 2)
+        write('_projectile_list', '<h', sprite, slot * 2)
     for slot in range(6):
         offset = 144 * level + 24 * slot
         record = terminals[slot] if slot < len(terminals) else (-1, 1, 0, 0, 0, 0)
@@ -144,7 +144,7 @@ def check(executable, obj):
     counts = dict.fromkeys(OFFSETS, 1)
     counts.update(_teleport_terminals=6, _current_level=2, _projectile_count=2)
     assert sum(counts.values()) == 24
-    calls = ['absolute_long_', 'absolute_long_', 'remove_engine_sprite_', 'apply_terminal_special_case_',
+    calls = ['labs_', 'labs_', 'deletesprite_', 'apply_terminal_special_case_',
              'report_game_error_']
     bodies = verify_standalone(executable, obj, name, ENTRY, SIZE, offsets=OFFSETS, counts=counts,
                                functions=FUNCTIONS, calls=calls, private=PRIVATE)

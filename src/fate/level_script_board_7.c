@@ -8,7 +8,8 @@ typedef struct {
 extern SpriteEvent sprite_events[];
 extern short trigger_count;
 extern long board7_key_consumed;
-extern unsigned char board7_level_flags;
+/* Board 7 consumes key bits in the low byte of the right inventory icon. */
+#define BOARD7_FLAGS (*(unsigned char *)&right_icon)
 extern void activate_sector(int);
 #pragma aux activate_sector parm [eax] modify exact [eax];
 extern void sequence_remove_sprite(int);
@@ -179,11 +180,11 @@ scan_trigger:
         goto next;
     sequence_remove_sprite(trigger_index_in_eax());
     consumed = key_in_ebx(1);
-    flags = key_flags_in_ah(board7_level_flags);
+    flags = key_flags_in_ah(BOARD7_FLAGS);
     board7_key_consumed = consumed;
     flags = key_flags_in_ah(flags | 1);
     tile = (short)key_in_ebx(0x689);
-    board7_level_flags = flags;
+    BOARD7_FLAGS = flags;
     wall[761].picnum = tile;
 next:
     set_index_in_edx(wide_index_in_edx() + 1);

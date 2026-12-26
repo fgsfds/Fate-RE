@@ -295,7 +295,7 @@ OBJECT_NAMES.update(dict.fromkeys(CD_AUDIO, 'cdaudio'))
 OBJECT_NAMES['dpmi_real_mode_interrupt_'] = 'dpmirm'
 OBJECT_NAMES['dpmi_real_mode_far_call_'] = 'dpmifar'
 OBJECT_NAMES.update({'run_exit_callbacks_': 'exitcb',
-                     'spawn_float_sprite_': 'floatnew'})
+                     'spawn_float_sprite_': 'floupd'})
 OBJECT_NAMES['move_sprite_'] = 'mvspr'
 OBJECT_NAMES['update_float_sprites_'] = 'floupd'
 OBJECT_NAMES.update({symbol: 'vesabios' for symbol in VESA_BIOS})
@@ -324,7 +324,7 @@ OBJECT_NAMES['dispatch_hit_event_'] = 'hitdisp'
 OBJECT_NAMES['draw_weapon_overlay_'] = 'weapover'
 OBJECT_NAMES['teleport_sprite_'] = 'telepspr'
 OBJECT_NAMES['restore_board_actor_sprites_'] = 'boardact'
-OBJECT_NAMES['update_projectiles_'] = 'projup'
+OBJECT_NAMES['update_projectiles_'] = 'prjhit'
 OBJECT_NAMES['apply_sprite_blast_'] = 'blast'
 OBJECT_NAMES['run_recorded_session_'] = 'playrec'
 OBJECT_NAMES['synchronize_network_players_'] = 'netrsync'
@@ -543,7 +543,7 @@ OBJECT_NAMES.update(dict.fromkeys(UPPERCASE_STRINGS, 'rtstr'))
 OBJECT_NAMES['shutdown_serial_network_'] = 'serstop'
 OBJECT_NAMES['send_network_join_request_'] = 'joinnet'
 OBJECT_NAMES['set_network_socket_'] = 'ipxsock'
-OBJECT_NAMES['discard_level_and_load_board_'] = 'disboard'
+OBJECT_NAMES['discard_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES['save_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES.update({'restore_level_modifications_': 'levrest', 'save_level_modifications_': 'levsave'})
 
@@ -3922,8 +3922,7 @@ GROUPS = {
     'serstop': (123, ('shutdown_serial_network_',)),
     'joinnet': (236, ('send_network_join_request_',)),
     'ipxsock': (214, ('set_network_socket_',)),
-    'disboard': (233, ('discard_level_and_load_board_',)),
-    'savboard': (349, ('save_level_and_load_board_',)),
+    'savboard': (582, ('save_level_and_load_board_', 'discard_level_and_load_board_')),
     'levrest': (220, ('restore_level_modifications_',)),
     'levsave': (206, ('save_level_modifications_',)),
     'rtstr': (55, UPPERCASE_STRINGS),
@@ -4032,7 +4031,7 @@ GROUPS = {
     'viewtile': (377, ('setviewtotile_',)),
     'viewback': (309, ('setviewback_',)),
     'setbrigh': (318, ('setbrightness_',)),
-    'prjhit': (290, ('apply_projectile_hit_',)),
+    'prjhit': (941, ('apply_projectile_hit_', 'update_projectiles_')),
     'actmove': (326, ('move_actor_',)),
     'proxupd': (361, ('update_proximity_sprites_',)),
     'sprseq': (477, ('update_sprite_sequence_state_',)),
@@ -4082,9 +4081,8 @@ GROUPS = {
     'dpmirm': (239, ('dpmi_real_mode_interrupt_',)),
     'dpmifar': (292, ('dpmi_real_mode_far_call_',)),
     'vesabios': (751, VESA_BIOS),
-    'floatnew': (270, ('spawn_float_sprite_',)),
     'mvspr': (311, ('move_sprite_',)),
-    'floupd': (163, ('update_float_sprites_',)),
+    'floupd': (433, ('update_float_sprites_', 'spawn_float_sprite_')),
     'rtleaf': (37, RUNTIME_HELPERS),
     'randcrt': (58, RANDOM_NUMBER),
     'errno': (52, ERROR_SETTERS),
@@ -4112,7 +4110,6 @@ GROUPS = {
     'weapover': (169, ('draw_weapon_overlay_',)),
     'telepspr': (182, ('teleport_sprite_',)),
     'boardact': (737, ('restore_board_actor_sprites_', 'report_game_error_')),
-    'projup': (651, ('update_projectiles_',)),
     'blast': (532, ('apply_sprite_blast_',)),
     'playrec': (475, ('run_recorded_session_',)),
     'netrsync': (335, ('synchronize_network_players_',)),

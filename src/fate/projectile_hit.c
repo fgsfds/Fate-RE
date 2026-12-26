@@ -1,11 +1,11 @@
-extern short hit_actor_index[], hit_sprite_sector[];
-extern unsigned char hit_sprite_lotag[];
-extern short hit_actor_health[];
-extern short hit_sprite_cstat[], player_sprite, held_item, holding_sprite;
-extern char hit_sprite_owner[];
-extern char hit_sprite_tile[];
-extern long hit_sprite_z[], sector_floor_z[];
-extern unsigned char hit_sprite_xrepeat[], actor_kind[];
+#include "bsprite.h"
+#include "bgeom.h"
+#include "boardids.h"
+
+#define SPRITE_AT(offset) (*(spritetype *)((char *)sprite + (offset)))
+#define HIT_SECTOR(fifths) (*(sectortype *)((char *)sector + (fifths) * 8))
+
+extern short player_sprite;
 extern void adjust_status_value(int), start_sequence(int);
 #pragma aux adjust_status_value parm [eax] modify exact [eax];
 
@@ -47,10 +47,10 @@ extern short staged_collision(void);
 #pragma aux staged_collision = "" value [di] modify exact [];
 extern void hold_floor_before_clear(int);
 #pragma aux hold_floor_before_clear = "" parm [ebx] modify exact [edi];
-extern void repeat_to_bl(unsigned char);
-#pragma aux repeat_to_bl = "" parm [bl] modify exact [];
-extern unsigned char repeat_in_bl(void);
-#pragma aux repeat_in_bl = "" value [bl] modify exact [];
+extern void clip_distance_to_bl(unsigned char);
+#pragma aux clip_distance_to_bl = "" parm [bl] modify exact [];
+extern unsigned char clip_distance_in_bl(void);
+#pragma aux clip_distance_in_bl = "" value [bl] modify exact [];
 extern void finish_collision_store(void);
 #pragma aux finish_collision_store = "" modify exact [ebx];
 
@@ -86,14 +86,14 @@ void apply_projectile_hit(int target, int projectile, int damage)
     unsigned short tag;
     int sequence_sprite, sprite_offset;
     short held, empty;
-    int sector, floor_offset, floor;
-    unsigned char repeats, kind;
+    int sector_id, floor_offset, floor;
+    unsigned char clip_distance, kind;
     short found_actor;
 
     save_target_in_ebx(original_target());
     save_projectile_in_edi(original_projectile_wide());
-    sprite_offset = projectile_in_eax(projectile_in_eax(original_projectile()) * 44);
-    tag = (unsigned short)projectile_in_ax(*(short *)(hit_sprite_lotag + sprite_offset));
+    sprite_offset = projectile_in_eax(projectile_in_eax(original_projectile()) * (int)sizeof(spritetype));
+    tag = (unsigned short)projectile_in_ax(SPRITE_AT(sprite_offset).lotag);
     if (tag < 0xa00)
         goto check_light;
     if (tag <= 0xa00)
@@ -121,33 +121,34 @@ fourth:
     set_damage_for_tag(tag, -25);
 actor:
     save_hit_target(target_in_bx());
-    found_actor = projectile_in_ax(hit_actor_index[saved_hit_target()]);
+    found_actor = projectile_in_ax(sprite_actor_index[saved_hit_target()]);
     save_hit_actor(found_actor);
-    save_hit_offset(saved_hit_target() * 44);
+    save_hit_offset(saved_hit_target() * (int)sizeof(spritetype));
     if (hit_actor_offset() == -1)
         goto non_actor;
-    hit_actor_health[hit_actor_offset()] += projectile_damage();
-    if (hit_actor_health[hit_actor_offset()] > 0)
+    actor_tiles.fields.health[hit_actor_offset()] += projectile_damage();
+    if (actor_tiles.fields.health[hit_actor_offset()] > 0)
         goto survive;
-    /* Drop the sprite to the floor, disable collision and widen it for the death sequence. */
-    sector = projectile_in_ecx(*(short *)((char *)hit_sprite_sector + projectile_offset_in_eax()));
-    floor_offset = projectile_in_ebx(sector * 5);
-    floor = projectile_in_ebx(sector_floor_z[floor_offset * 2]);
-    *(long *)((char *)hit_sprite_z + projectile_offset_in_eax()) = floor;
+    /* Drop the sprite and clear its flags. The byte doubled for the
+     * death sequence is clipdist at +18. The scale at +20 stays intact. */
+    sector_id = projectile_in_ecx(SPRITE_AT(projectile_offset_in_eax()).sectnum);
+    floor_offset = projectile_in_ebx(sector_id * 5);
+    floor = projectile_in_ebx(HIT_SECTOR(floor_offset).floorz);
+    SPRITE_AT(projectile_offset_in_eax()).z = floor;
     hold_floor_before_clear(floor);
     stage_zero_collision(0);
-    repeat_to_bl(hit_sprite_xrepeat[projectile_offset_in_eax()]);
-    *(short *)((char *)hit_sprite_cstat + projectile_offset_in_eax()) = staged_collision();
+    clip_distance_to_bl(SPRITE_AT(projectile_offset_in_eax()).clipdist);
+    SPRITE_AT(projectile_offset_in_eax()).cstat = staged_collision();
     finish_collision_store();
-    repeats = projectile_in_bl(repeat_in_bl() * 2);
-    hit_sprite_xrepeat[projectile_offset_in_eax()] = repeats;
+    clip_distance = projectile_in_bl(clip_distance_in_bl() * 2);
+    SPRITE_AT(projectile_offset_in_eax()).clipdist = clip_distance;
     kind = projectile_in_bh(3);
     sequence_sprite = projectile_in_eax(saved_hit_target());
     actor_kind[hit_actor_offset()] = kind;
     goto play;
 survive:
-    sprite_offset = projectile_in_eax(projectile_in_eax(projectile_index_in_di()) * 44);
-    if (projectile_in_eax(*(short *)(hit_sprite_owner + sprite_offset)) != 1)
+    sprite_offset = projectile_in_eax(projectile_in_eax(projectile_index_in_di()) * (int)sizeof(spritetype));
+    if (projectile_in_eax(SPRITE_AT(sprite_offset).owner) != 1)
         goto normal;
     actor_kind[hit_actor_offset()] = 5;
     return;
@@ -160,11 +161,11 @@ non_actor:
         adjust_status_value(projectile_in_eax(projectile_damage()));
         goto start;
     }
-    held = held_item_in_cx(held_item);
+    held = held_item_in_cx(held_sprite_type);
     /* Release the held item when the hit sprite uses its tile. */
-    if (held == *(short *)(hit_sprite_tile + projectile_offset_in_eax())) {
+    if (held == SPRITE_AT(projectile_offset_in_eax()).picnum) {
         empty = (short)clear_item_in_esi(0);
-        held_item = empty;
+        held_sprite_type = empty;
         holding_sprite = empty;
     }
 start:
@@ -172,3 +173,9 @@ start:
 play:
     start_sequence(sequence_sprite);
 }
+
+#ifdef FATE_DOS_SHORT_NAMES
+#include "projup.c"
+#else
+#include "projectile_update.c"
+#endif
