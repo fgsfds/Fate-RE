@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 from struct import pack, unpack
 
-import bind_apply_video as video
+import bind_video_setup as video
 from check_runtime_copy_interiors import mutate_code
 from check_start_hook import image, DS
 from differential import Contract, Machine, Region
@@ -46,7 +46,7 @@ def address(name):
 
 
 def run(memory, base, group, args, initial):
-    flag = address('force_video_setup')
+    flag = address('video_setup_pending')
     contract = Contract(base + video.PARSER, STOP, STACK, cleanup=4, preserved=PRESERVE,
                         stack_scratch=64, instruction_limit=4000)
     machine = Machine(contract, group[video.PARSER:],
@@ -107,7 +107,7 @@ def run(memory, base, group, args, initial):
         return {'eax': result}
 
     for name in ('stricmp_', 'strcpy_', 'strupr_', 'strstr_', 'strtok_', 'print_video_text_', 'exit_'):
-        machine.stub(FUNCTION_ADDRESSES[name], lambda m, n=name: callback(m, n))
+        machine.stub(video.relocated(FUNCTION_ADDRESSES[name], base), lambda m, n=name: callback(m, n))
     return machine.run(dict(eax=BUFFER, **{reg: 0x51a0f00d + i for i, reg in enumerate(PRESERVE)}))
 
 
@@ -146,9 +146,9 @@ def check(reference, blob):
 
     # A valid OMF checksum must not mask a wrong dispatch guard or tail jump.
     raw = read_object(blob)[0][1]['data']
-    first = next(site for site in sorted(refs) if site >= video.PREFIX)
+    first = next(site for site in sorted(refs) if site >= video.APPLY)
     assert code[first - 13:first - 10] == bytes.fromhex('83 f8 05')
-    changes = ((0, 1, 'not an instruction entry'),
+    changes = ((video.MENU, 1, 'not an instruction entry'),
                (first - 1, 8, 'switch address form'),
                (first - 11, 1, 'bounds guard'),
                (video.SIZE - 4, 1, 'share the menu register restore'))
@@ -160,8 +160,9 @@ def check(reference, blob):
             continue
         raise AssertionError(f'Accepted changed video group at {site:#x}')
     # A different, valid case label also needs to match the original LE target.
-    assert raw[1:4] == raw[5:8] and raw[0] != raw[4]
-    wrong, d, r, _ = video.bind(mutate_code(blob, 0, raw[4]))
+    first = video.MENU
+    assert raw[first+1:first+4] == raw[first+5:first+8] and raw[first] != raw[first+4]
+    wrong, d, r, _ = video.bind(mutate_code(blob, first, raw[first + 4]))
     try:
         verify_leaf_relocations(wrong, d | r, pointers,
                                 video.BASE, code_bindings=r)

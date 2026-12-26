@@ -329,8 +329,12 @@ that the ranges cover the function exactly once. `CONTROL_LEAVES` keeps
 displaced fragments under the same byte and relocation checks without
 adding them to the image or the coverage totals.
 
-After registration/inventory/coverage changes, compile current objects, then
-refresh before the production gate; await each successful result:
+Compile current objects after changing registration, inventories or coverage.
+When a change also moves initialized DATA between providers, append
+`--initialized` to the refresh command. The verifier checks the new objects
+and rejects changes in file ranges or relocation count. An exact-link failure
+restores the previous inventories. Run each command only after its predecessor
+succeeds.
 
 ```powershell
 python tools/restoration_build.py work/<batch> --incremental

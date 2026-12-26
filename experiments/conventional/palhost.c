@@ -5,7 +5,10 @@
 unsigned char saved_palette[PALETTE_BYTES], brightness_palette[PALETTE_BYTES];
 unsigned char palette_red_fade[4 * PALETTE_BYTES], palette_green_fade[4 * PALETTE_BYTES];
 unsigned char palette_blue_fade[4 * PALETTE_BYTES];
-long fade_level, fade_in_active, fade_out_active, fade_speed;
+#ifndef FATE_FRONTEND
+long fade_level;
+#endif
+long fade_in_active, fade_out_active, fade_speed;
 long palette_red_ticks, palette_green_ticks, palette_blue_ticks;
 volatile unsigned long totalclock;
 unsigned long fade_last_tick;

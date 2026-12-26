@@ -150,12 +150,6 @@ def verify(exe, directory, binaries):
     rows.extend(verify_runtime_defaults(exe, (directory/'rtdefs.obj').read_bytes()))
     for kind, binary, raw, ds, size in (
         ('level modification and status strings', 'level_modification_strings.bin', 0x9b658, 0x58, 160),
-        ('game timer diagnostics', 'game_timer_messages.bin', 0x9bc1c, 0x61c, 184),
-        ('game audio configuration and diagnostics', 'game_audio_strings.bin', 0x9bcd4, 0x6d4, 624),
-        ('configuration digit and Boolean strings', 'configuration_strings.bin', 0x9bf44, 0x944, 28),
-        ('video settings filename', 'video_settings_filename.bin', 0x9bfc1, 0x9c1, 10),
-        ('video menu and command-line help', 'video_menu_strings.bin', 0x9c051, 0xa51, 303),
-        ('CD audio status messages', 'cd_audio_messages.bin', 0x9c180, 0xb80, 58),
         ('game tile archive and allocation diagnostic', 'game_subsystem_strings.bin', 0x9c91c, 0x131c, 42),
         ('crusher runtime diagnostics', 'crusher_runtime_strings.bin', 0x9ca5c, 0x145c, 564),
         ('crusher sprite diagnostics', 'crushed_sprite_strings.bin', 0x9cd10, 0x1710, 55),
@@ -215,8 +209,6 @@ def verify(exe, directory, binaries):
         ('graphics bank selectors', 'graphics_bank_selectors.bin', 0xb27cc, 0x171cc,
          0x10000, (0x7286a, 0x72897, 0x72912, 0x72936, 0x72963, 0x72986, 0x729a9, 0x729cc,
           0x729f2, 0x72a20, 0x72a4d, 0x72912)),
-        ('configuration digit string pointer', 'configuration_hex_pointer.bin', 0xae2f0, 0x12cf0,
-         0x80000, (0x80944,)),
     ):
         payload = (binaries/binary).read_bytes()
         size = 4 * len(targets)
@@ -235,7 +227,6 @@ def verify(exe, directory, binaries):
     for binary, ds, size, offsets, target_base in (
         ('crt_startup_defaults.bin', 0x14461, 151, (0, 68), (0x80000, 0x10000)),
         ('graphics_mode_device_map.bin', 0x141c4, 138, range(2, 134, 6), 0x80000),
-        ('video_configuration_defaults.bin', 0x12cf4, 144, range(36, 84, 4), 0x80000),
     ):
         payload = (binaries/binary).read_bytes()
         address = 0x80000 + ds
@@ -368,9 +359,6 @@ def verify(exe, directory, binaries):
         (0x501, 29, ()),
         (0x536, 166, ()),
         (0x61b, 1, ()),
-        (0x960, 97, ()),
-        (0x9cb, 134, ()),
-        (0xbba, 2, ()),
         (0x1346, 2, ()),
         (0x1359, 259, ()),
         (0x1690, 128, ()),

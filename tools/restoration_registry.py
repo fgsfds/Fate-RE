@@ -49,11 +49,7 @@ def switch_groups():
     """One binder registration shared by validation, linking, and targeted probes."""
     table = 'compiler-generated jump table'
     specs = (
-        ('applyvid', 'bind_apply_video', [
-            (0, 24, None, table, 6), (24, 48, None, table, 6), (48, 72, None, table, 6),
-            (72, 970, 'apply_video_mode_', None, 49),
-            (970, 1078, 'print_command_line_help_', None, 7),
-            (1078, None, 'parse_startup_arguments_', None, 6)], (59, 21, 33)),
+        ('vidsetup', 'bind_video_setup', None, (113, 38, 80)),
         ('mnswitch', 'menu_renderer', [(0, 28, None, table, 7)], (0, 7, 0)),
         ('sectpan', 'sector_panning_layout', [(0, 48, None, table, 12)], (0, 12, 0)),
         ('frviews', 'frame_layout', [(0, 80, None, table, 20)], (0, 20, 0)),
@@ -83,10 +79,6 @@ def switch_groups():
         ('routesec', 'bind_sprite_routes', [(0, 100, None, table, 25),
                                              (100, None, 'route_actor_toward_target_', None, 151)],
          (150, 26, 34)),
-        ('vidprmpt', 'bind_video_prompt', [(0, 24, None, table, 6),
-                                            (24, None, 'prompt_video_mode_', None, 29)], (25, 10, 13)),
-        ('vidparse', 'bind_video_mode_parser', [(0, 24, None, table, 6),
-                                               (24, None, 'parse_video_mode_', None, 8)], (7, 7, 1)),
         ('drawact', 'bind_drawing_action', [(0, 16, None, table, 4),
                                            (16, None, 'get_drawing_action_', None, 2)], (1, 5, 0)),
         ('brdsp', 'bind_level_script_dispatch', [(0, 100, None, table, 25),

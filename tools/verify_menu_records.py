@@ -1,4 +1,4 @@
-"""Verify whole menu tables and their named captions against the original DATA image."""
+"""Verify configuration and menu records with their strings against the original DATA image."""
 from bind_initialized_data import bind_data_fields, verify_data_span
 from match_objects import read_object
 from omf_fixups import read_externals, read_fixups
@@ -6,6 +6,7 @@ from verify_c_leaf import DATA_OFFSETS, flat_frame_groups
 
 # Pool and table extents, OMF fields, distinct captions used by records and public count.
 RECORDS = {
+    'setupdat': ('sound, video and launch options', 0x61c, 1380, 0x12cf0, 148, 13, 12, 85),
     'capmain': ('main menu', 0xc08, 380, 0x12e18, 828, 29, 20, 43),
     'cfgmenu': ('configuration menu', 0x10d8, 404, 0x138cc, 452, 24, 21, 45),
     'dlgstate': ('difficulty, audio and control menus', 0x126c, 176, 0x13a90, 280, 12, 12, 21),
@@ -30,25 +31,32 @@ def bind_captions(table, data, pool, base, captions, externals, fixes, count):
     return payload, targets
 
 
-def text_archive(blob, layout=None):
-    """Check the file name and diagnostics in the text selection module."""
+# Unit, CODE size, CONST size and the ordered public names of all messages.
+WITH_CODE = {
+    'itemsel': ('text archive filename and diagnostics', 334, 76,
+                ('_text_archive_filename', '_text_seek_error', '_text_read_error')),
+    'cdaudio': ('CD audio status messages', 2295, 60,
+                ('_cd_paused_message', '_cd_resumed_message', '_cd_stopped_message', '_cd_reset_message')),
+}
+
+
+def code_constants(name, blob, layout=None):
+    kind, size, length, names = WITH_CODE[name]
     segments, publics = read_object(blob)
     parts = [(i, s['name'], s['cls'], len(s['data'])) for i, s in enumerate(segments) if s and s['data']]
-    if [p[1:] for p in parts] != [('_TEXT', 'CODE', 334), ('CONST', 'DATA', 76)]:
-        raise ValueError('Unexpected text archive segments')
+    if [p[1:] for p in parts] != [('_TEXT', 'CODE', size), ('CONST', 'DATA', length)]:
+        raise ValueError(f'Unexpected {name} segments')
     code, pool = (p[0] for p in parts)
     if layout is not None and [(key, off) for seg, off, key in publics if seg == code] != layout:
-        raise ValueError('Unexpected text archive CODE layout')
-    anchor = DATA_OFFSETS['_text_archive_filename']
-    names = ('_text_archive_filename', '_text_seek_error', '_text_read_error')
+        raise ValueError(f'Unexpected {name} CODE layout')
+    anchor = DATA_OFFSETS[names[0]]
     if ([(seg, off, key) for seg, off, key in publics if seg != code]
             != [(pool, DATA_OFFSETS[key] - anchor, key) for key in names]
             or any(f.segment != code for f in read_fixups(blob))):
-        raise ValueError('Unexpected text archive constants')
-    return {'CONST': ('text archive filename and diagnostics', anchor, bytes(segments[pool]['data']), {}, set())}
+        raise ValueError(f'Unexpected {name} constants')
+    return {'CONST': (kind, anchor, bytes(segments[pool]['data']), {}, set())}
 
 
-WITH_CODE = {'itemsel': text_archive}
 UNITS = (*WITH_CODE, *RECORDS)
 
 
@@ -58,9 +66,10 @@ def sections(name, blob):
     from bind_help_menu_group import DATA as help_menu
     from bind_main_menu import DATA as main
     from bind_menus import SETTINGS
+    from bind_video_setup import DATA as video
 
     if name in WITH_CODE:
-        return WITH_CODE[name](blob)
+        return code_constants(name, blob)
     kind, base, size, start, length, sites, labels, total = RECORDS[name]
     segments, publics = read_object(blob)
     parts = [(i, s['name'], s['cls'], len(s['data'])) for i, s in enumerate(segments) if s and s['data']]
@@ -70,7 +79,7 @@ def sections(name, blob):
     table, strings = (part[0] for part in parts)
     pool = bytes(segments[strings]['data'])
     data = segments[table]['data']
-    offsets = DATA_OFFSETS | SETTINGS | main | audio | difficulty | help_menu
+    offsets = DATA_OFFSETS | SETTINGS | main | audio | difficulty | help_menu | video
     offsets['_mouse_button_captions'] = 0x139e0
     if len(publics) != total or len({key for _, _, key in publics}) != total:
         raise ValueError(f'Unexpected {name} menu publics')

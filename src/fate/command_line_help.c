@@ -1,7 +1,5 @@
-extern const char video_newline[], command_line_title[], command_line_format[];
+extern const char command_line_title[], command_line_format[];
 extern const char *command_line_switches[], *command_line_descriptions[];
-extern void print_video_text(const char *, ...);
-#pragma aux print_video_text parm caller [] modify exact [eax];
 extern void exit_runtime(int);
 #pragma aux exit_runtime "exit_" modify exact [eax];
 

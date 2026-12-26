@@ -41,16 +41,16 @@ from reconstructed operands.
 
 <!-- restoration-coverage:start -->
 - [C CODE inventory](../tools/data/matching-routines.json) covers 8,474 routines
-  and compiler-generated tables, totaling 394,200 bytes (95.07% of CODE).
+  and compiler-generated tables, totaling 394,205 bytes (95.07% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.
-  The default build uses 11,355 bytes (2.739% of CODE)
+  The default build uses 11,350 bytes (2.737% of CODE)
   from standalone assembly, including its tables and alignment.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 87,942 bytes
-  and assembled blocks supply 7,583 bytes.
+  95,525 stored bytes. C objects supply 89,530 bytes
+  and assembled blocks supply 5,995 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->

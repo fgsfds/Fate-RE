@@ -1,3 +1,10 @@
+extern void restore_engine_video_mode(int mode, int width, int height);
+
+void restore_text_video_mode(void)
+{
+    restore_engine_video_mode((unsigned char)text_mode, text_width, text_height);
+}
+
 /* In the DOS Watcom stack ABI, the variable arguments follow the format slot. */
 typedef char *ArgumentList;
 
@@ -39,9 +46,9 @@ void print_video_text_at(short column, short row, const char *format, ...)
 extern const char demo_version[], demo_name[], demo_title_format[];
 extern void set_video_mode(short);
 #pragma aux set_video_mode modify exact [eax];
-extern void set_background_color(long);
+extern long set_background_color(long);
 #pragma aux set_background_color modify exact [eax];
-extern void set_text_color(short);
+extern short set_text_color(short);
 #pragma aux set_text_color modify exact [eax];
 extern void set_text_window(short, short, short, short);
 #pragma aux set_text_window modify exact [eax edx ebx ecx];
@@ -58,4 +65,9 @@ void initialize_video_console(void)
     set_background_color(0);
     set_text_window(2, 1, 25, 80);
     clear_screen(2);
+}
+
+const char *video_mode_name(int mode)
+{
+    return video_mode_names[mode];
 }

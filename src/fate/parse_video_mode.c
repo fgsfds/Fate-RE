@@ -1,7 +1,3 @@
-extern const char *video_mode_names[];
-extern short chain_mode_widths[], chain_mode_heights[];
-extern short vesa_mode_widths[], vesa_mode_heights[];
-
 extern int compare_video_mode(const char *, const char *);
 #pragma aux compare_video_mode "stricmp_" modify exact [eax edx];
 

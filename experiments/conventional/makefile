@@ -205,16 +205,23 @@ cfgunit.obj : cfgunit.c cfgins.c cfgapnd.c cfgapval.c cfgabi.h cfgbool.c &
 vidcfg.obj : vidcfg.c viddefs.h vidload.c vidset.c dosio.h
     $(CC) vidcfg.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
 
+vidsetup.obj : vidsetup.c viddefs.h vidtext.c vidparse.c vidprmpt.c applyvid.c cmdhelp.c launch.c
+    $(CC) vidsetup.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
+setupdat.obj : setupdat.c viddefs.h
+cdaudio.obj : cdaudio.c dosio.h dpmiregs.h
+weapover.obj : weapover.c
+
 fronthst.obj : fronthst.c palhost.c palfade.h sndslot.h bsprite.h
     $(CC) fronthst.c /4r /s /od /bt=dos /fo=$@
 
 front.lib : interp.obj intdraw.obj sttext.obj viewbdf.obj presgrp.obj &
            dispatch.obj audset.obj cfgunit.obj presinp.obj palfade.obj &
-           vidcfg.obj front.lst
+           vidcfg.obj vidsetup.obj cdaudio.obj prestep.obj weapover.obj front.lst
     $(AR) front.lib /n /b @front.lst
 
-front.exe : front.lib ksqrt.obj getangle.obj mouse.obj vgapal.obj &
-           fronthst.obj front.rsp
+front.exe : setupdat.obj front.lib animdefs.obj ksqrt.obj getangle.obj mouse.obj &
+           vgapal.obj fronthst.obj front.rsp
     $(LD) @front.rsp
 
 # Preserve the cross-function epilogues and switch table alignment.

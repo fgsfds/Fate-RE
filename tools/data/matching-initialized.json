@@ -131,9 +131,9 @@
       "object": "navdata.obj",
       "object_sha256": "5cf43f54aee178134b0b9df3adc12d5be37971b23440f7ae033a24d99b737f25",
       "bytes": 56008,
-      "payload_sha256": "654d7d15f61ca3004d6c5867ab7ee43a48fb0390e2e5638151681a9192916888",
       "raw_offset": "0xa031c",
       "ds_offset": "0x4d1c",
+      "payload_sha256": "654d7d15f61ca3004d6c5867ab7ee43a48fb0390e2e5638151681a9192916888",
       "object_content_sha256": "ea44517ec6745c22017d121d2e1d986cd8abf21a45aa2f7abb605c6088f4314f"
     },
     {
@@ -141,9 +141,9 @@
       "object": "framedat.obj",
       "object_sha256": "0fecfa4ada8d128439de1080f60d9543a80af079ea8c84d18a4ecfaf62f7ce7d",
       "bytes": 1076,
-      "payload_sha256": "c57a6f11c7213c08d61289df01f01b474aedb75fefcd21e53bc8b0c63bf04b67",
       "raw_offset": "0xaddf4",
       "ds_offset": "0x127f4",
+      "payload_sha256": "c57a6f11c7213c08d61289df01f01b474aedb75fefcd21e53bc8b0c63bf04b67",
       "object_content_sha256": "fff60354ca5446dc1cf1567343d3c06a1fbbcb9959f7fcd4859f24d60708381a"
     },
     {
@@ -241,6 +241,42 @@
       "le_targets": 0,
       "object_segment": "CONST",
       "object_content_sha256": "31da2aed8a7f91abbdbe54af8d2e04eb8e8471e3db7ecc2bf4b1e52241d0b562"
+    },
+    {
+      "kind": "CD audio status messages",
+      "object": "cdaudio.obj",
+      "bytes": 60,
+      "object_sha256": "0cf7f532c44666fd0b6f04aff01b6a6b90eda8edfaa5c17035a388c2d5ce36d0",
+      "payload_sha256": "825de26b503ffdad548c02c56fe2b9e2d345b3eac1235f48885df78e85307542",
+      "raw_offset": "0x9c180",
+      "ds_offset": "0xb80",
+      "le_targets": 0,
+      "object_segment": "CONST",
+      "object_content_sha256": "12de8272038253cec6615807370fb118f0022a89f2514b4cb6b5a8196ec9d956"
+    },
+    {
+      "kind": "sound, video and launch options captions",
+      "object": "setupdat.obj",
+      "bytes": 1380,
+      "object_sha256": "be9e57fb93f58284cb044509d929c0abf396f86435d6df8357af12d8ce81886e",
+      "payload_sha256": "4c35dfdf5c5209788edc2a61ecc3ca0cab626e8afcb233ebdf5c47e077813605",
+      "raw_offset": "0x9bc1c",
+      "ds_offset": "0x61c",
+      "le_targets": 0,
+      "object_segment": "CONST",
+      "object_content_sha256": "9ae89dc34ec22fb6354b874fd4b6dd8067394ab225a98671d9537f71e9dd8257"
+    },
+    {
+      "kind": "sound, video and launch options records",
+      "object": "setupdat.obj",
+      "bytes": 148,
+      "object_sha256": "be9e57fb93f58284cb044509d929c0abf396f86435d6df8357af12d8ce81886e",
+      "payload_sha256": "63797b3651db7217736531ba93c7ec2a3723773f007a99f319066931eefa842d",
+      "raw_offset": "0xae2f0",
+      "ds_offset": "0x12cf0",
+      "le_targets": 13,
+      "object_segment": "_DATA",
+      "object_content_sha256": "9ae89dc34ec22fb6354b874fd4b6dd8067394ab225a98671d9537f71e9dd8257"
     },
     {
       "kind": "main menu captions",
@@ -619,54 +655,6 @@
       "ds_offset": "0x58"
     },
     {
-      "kind": "game timer diagnostics",
-      "binary": "game_timer_messages.bin",
-      "bytes": 184,
-      "payload_sha256": "1ca88c309e3ecc34324e867164c114bf0d62329626ff8f50a07801b25b9eb18b",
-      "raw_offset": "0x9bc1c",
-      "ds_offset": "0x61c"
-    },
-    {
-      "kind": "game audio configuration and diagnostics",
-      "binary": "game_audio_strings.bin",
-      "bytes": 624,
-      "payload_sha256": "2ac470d4ef80493ab439e479a17462be2e9762512b6ee6b16573b0460ec77579",
-      "raw_offset": "0x9bcd4",
-      "ds_offset": "0x6d4"
-    },
-    {
-      "kind": "configuration digit and Boolean strings",
-      "binary": "configuration_strings.bin",
-      "bytes": 28,
-      "payload_sha256": "d4ec9b838b27e5272feeea1a71ad5bc5989b5129cf6aeff4b53fed16268bd260",
-      "raw_offset": "0x9bf44",
-      "ds_offset": "0x944"
-    },
-    {
-      "kind": "video settings filename",
-      "binary": "video_settings_filename.bin",
-      "bytes": 10,
-      "payload_sha256": "598b557e1aa3e241fd7a35195891f3c120e11fc37fe552814c6617c3c52a2b5e",
-      "raw_offset": "0x9bfc1",
-      "ds_offset": "0x9c1"
-    },
-    {
-      "kind": "video menu and command-line help",
-      "binary": "video_menu_strings.bin",
-      "bytes": 303,
-      "payload_sha256": "782cb127c1e6b33124729f4c33da52a779c9f3873ac254dcd67e667520a3431e",
-      "raw_offset": "0x9c051",
-      "ds_offset": "0xa51"
-    },
-    {
-      "kind": "CD audio status messages",
-      "binary": "cd_audio_messages.bin",
-      "bytes": 58,
-      "payload_sha256": "bae82aec3216a223999f17b56af3e2ef76d4b2d9374b8b44b480619a3be32240",
-      "raw_offset": "0x9c180",
-      "ds_offset": "0xb80"
-    },
-    {
       "kind": "game tile archive and allocation diagnostic",
       "binary": "game_subsystem_strings.bin",
       "bytes": 42,
@@ -941,15 +929,6 @@
       "le_targets": 12
     },
     {
-      "kind": "configuration digit string pointer",
-      "binary": "configuration_hex_pointer.bin",
-      "bytes": 4,
-      "payload_sha256": "a1d1a3e07358f7ed1f0652417868c38ca0e6f12c0cccc1789270746fb41d934f",
-      "raw_offset": "0xae2f0",
-      "ds_offset": "0x12cf0",
-      "le_targets": 1
-    },
-    {
       "kind": "crt startup defaults",
       "binary": "crt_startup_defaults.bin",
       "bytes": 151,
@@ -966,15 +945,6 @@
       "raw_offset": "0xaf7c4",
       "ds_offset": "0x141c4",
       "le_targets": 22
-    },
-    {
-      "kind": "video configuration defaults",
-      "binary": "video_configuration_defaults.bin",
-      "bytes": 144,
-      "payload_sha256": "62613c464869e3bf64f414a2570a8d9f72167bca0e1c6c6abfcbb887d451609a",
-      "raw_offset": "0xae2f4",
-      "ds_offset": "0x12cf4",
-      "le_targets": 12
     },
     {
       "kind": "runtime DOS descriptor defaults",
@@ -1160,36 +1130,6 @@
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
       "binary_offset": 216,
-      "bytes": 97,
-      "payload_sha256": "a16bd42e609ba178531b29fd8f0b451392e6f6352ae933352975331746af53dc",
-      "raw_offset": "0x9bf60",
-      "ds_offset": "0x960",
-      "le_targets": 0
-    },
-    {
-      "kind": "initialized fields, strings or padding",
-      "binary": "remaining_initialized_data.bin",
-      "binary_offset": 313,
-      "bytes": 134,
-      "payload_sha256": "5551aba78c30bd5501a9e643a7e1f4fbe9dd3e3f5d51fa89c3df607004a95e81",
-      "raw_offset": "0x9bfcb",
-      "ds_offset": "0x9cb",
-      "le_targets": 0
-    },
-    {
-      "kind": "initialized fields, strings or padding",
-      "binary": "remaining_initialized_data.bin",
-      "binary_offset": 447,
-      "bytes": 2,
-      "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
-      "raw_offset": "0x9c1ba",
-      "ds_offset": "0xbba",
-      "le_targets": 0
-    },
-    {
-      "kind": "initialized fields, strings or padding",
-      "binary": "remaining_initialized_data.bin",
-      "binary_offset": 449,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0x9c946",
@@ -1199,7 +1139,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 451,
+      "binary_offset": 218,
       "bytes": 259,
       "payload_sha256": "d3bc5462d66fc7cfb522c6c28def33994888085a40ecd693e902c9b84904ade0",
       "raw_offset": "0x9c959",
@@ -1209,7 +1149,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 710,
+      "binary_offset": 477,
       "bytes": 128,
       "payload_sha256": "66ca6beb5238a09ecdf261f507b603ab7e924ad7132670a7bbe78c9df745f542",
       "raw_offset": "0x9cc90",
@@ -1219,7 +1159,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 838,
+      "binary_offset": 605,
       "bytes": 1,
       "payload_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
       "raw_offset": "0x9cd47",
@@ -1229,7 +1169,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 839,
+      "binary_offset": 606,
       "bytes": 1,
       "payload_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
       "raw_offset": "0x9cecb",
@@ -1239,7 +1179,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 840,
+      "binary_offset": 607,
       "bytes": 39,
       "payload_sha256": "fc01b4c88db3636e6fbb53ca46c70e67a2bdcbd30fc57d5063baf2001d6bb05a",
       "raw_offset": "0x9cf1d",
@@ -1249,7 +1189,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 879,
+      "binary_offset": 646,
       "bytes": 10,
       "payload_sha256": "f307a6e46f4353234962856d22a12cec9c8be8241fca665b8ffc2752671f7b4f",
       "raw_offset": "0x9d1d5",
@@ -1259,7 +1199,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 889,
+      "binary_offset": 656,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0x9d24a",
@@ -1269,7 +1209,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 891,
+      "binary_offset": 658,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0x9d47e",
@@ -1279,7 +1219,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 893,
+      "binary_offset": 660,
       "bytes": 1,
       "payload_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
       "raw_offset": "0x9d48b",
@@ -1289,7 +1229,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 894,
+      "binary_offset": 661,
       "bytes": 48,
       "payload_sha256": "51911dce55bbbd16814ba2856a5057c2c4f5d184d9ed214418fd1e08d08e9ab1",
       "raw_offset": "0x9d4c0",
@@ -1299,7 +1239,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 942,
+      "binary_offset": 709,
       "bytes": 1,
       "payload_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
       "raw_offset": "0x9d4fb",
@@ -1309,7 +1249,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 943,
+      "binary_offset": 710,
       "bytes": 1,
       "payload_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
       "raw_offset": "0x9d517",
@@ -1319,7 +1259,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 944,
+      "binary_offset": 711,
       "bytes": 263,
       "payload_sha256": "923992461ae4ffe1787c0c62b708eb8f8980bf480c96239c59a78137ed61dbe8",
       "raw_offset": "0x9d51d",
@@ -1329,7 +1269,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1207,
+      "binary_offset": 974,
       "bytes": 135,
       "payload_sha256": "3d8fa9c6c753055c7c429a012104c9912275f46e5285b8200236f222247d51a7",
       "raw_offset": "0xae391",
@@ -1339,7 +1279,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1342,
+      "binary_offset": 1109,
       "bytes": 16,
       "payload_sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
       "raw_offset": "0xaf1b0",
@@ -1349,7 +1289,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1358,
+      "binary_offset": 1125,
       "bytes": 3,
       "payload_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
       "raw_offset": "0xaf2d9",
@@ -1359,7 +1299,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1361,
+      "binary_offset": 1128,
       "bytes": 4,
       "payload_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "raw_offset": "0xaf7a8",
@@ -1369,7 +1309,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1365,
+      "binary_offset": 1132,
       "bytes": 12,
       "payload_sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
       "raw_offset": "0xaf7b8",
@@ -1379,7 +1319,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1377,
+      "binary_offset": 1144,
       "bytes": 4,
       "payload_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
       "raw_offset": "0xb20b0",
@@ -1389,7 +1329,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1381,
+      "binary_offset": 1148,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0xb2206",
@@ -1399,7 +1339,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1383,
+      "binary_offset": 1150,
       "bytes": 32,
       "payload_sha256": "8b428cdb1dea0c5aceb3a02f24ce2720630b43a80d4bc2066fd81e911348932d",
       "raw_offset": "0xb2264",
@@ -1409,7 +1349,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1415,
+      "binary_offset": 1182,
       "bytes": 62,
       "payload_sha256": "4587cf32fee00eb26a6e36eeb01dd4949b9dfbb9dcb26bf3af82d30f132b3684",
       "raw_offset": "0xb2297",
@@ -1419,7 +1359,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1477,
+      "binary_offset": 1244,
       "bytes": 37,
       "payload_sha256": "156861ad87b5c471f2e32cae13f0cc74bdc89a6285577ccc67f174497495db70",
       "raw_offset": "0xb22f7",
@@ -1429,7 +1369,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1514,
+      "binary_offset": 1281,
       "bytes": 48,
       "payload_sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
       "raw_offset": "0xb29d8",
@@ -1439,7 +1379,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1562,
+      "binary_offset": 1329,
       "bytes": 2,
       "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
       "raw_offset": "0xb34c2",
@@ -1449,7 +1389,7 @@
     {
       "kind": "initialized fields, strings or padding",
       "binary": "remaining_initialized_data.bin",
-      "binary_offset": 1564,
+      "binary_offset": 1331,
       "bytes": 8,
       "payload_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
       "raw_offset": "0xb4fa4",

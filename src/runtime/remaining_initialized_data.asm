@@ -67,64 +67,6 @@ data_536:
 data_61b:
     db 0x00
 
-data_960:
-    db 'VIDMODE'
-    db 0x00
-    db 0x3f
-    db 0x00
-    db 'HELP'
-    db 0x00
-    db 'configure video mode'
-    db 0x00
-    db 'help screen'
-    db 0x00
-    db 'CHAIN'
-    db 0x00
-    db 'VESA'
-    db 0x00
-    db 'SCREENBUFFER'
-    db 0x00
-    db 'TSENG'
-    db 0x00
-    db 'PARADISE'
-    db 0x00
-    db 'S3CHIPSET'
-    db 0x00
-
-data_9cb:
-    db '0.90a'
-    db 0x00
-    db 'FATE DEMO'
-    db 0x00
-    db '%s V%s'
-    db 0x0a
-    db 0x00
-    db ' %-15s '
-    db 0x00
-    db 0xb1
-    times 15 db ' '
-    db 0xb1
-    db 0x00
-    db 0xb1
-    db '  %4d x %4d  '
-    db 0xb1
-    db 0x00
-    times 17 db 0xb1
-    db 0x00
-    times 18 db 0xb1
-    db 0x00
-    db 0xb1
-    db '  %-12s  '
-    db 0xb1
-    db 0x00
-    db 0xb1
-    times 16 db ' '
-    db 0xb1
-    db 0x00
-
-data_bba:
-    times 2 db 0x00
-
 data_1346:
     times 2 db 0x00
 

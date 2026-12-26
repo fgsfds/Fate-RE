@@ -9,11 +9,26 @@ def signature(scopes):
     return sha256(json.dumps(scopes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def data_scopes(stage, rekit, controls, objects_by_name, expected, *, segment='_DATA'):
+def local_fields(positions, origins):
+    """Identify the same internal fields after moving whole groups together."""
+    fields = {}
+    for name, pos in positions.items():
+        for field in pos['bindings']:
+            for kind, (obj, base, size) in origins.items():
+                distance = field['offset'] - base
+                if field['object'] == obj and 0 <= distance < size:
+                    key = name, field['site'], field['relative']
+                    require(key not in fields, f'Duplicate {name} relocation or call')
+                    fields[key] = kind, distance
+    return fields
+
+
+def data_scopes(stage, rekit, controls, objects_by_name, expected, *, segment='_DATA', unique_nonempty=False):
     objects = [stage / (name + '.obj') for name in objects_by_name]
     if controls:
         objects.extend(controls / (name + '.obj') for name in objects_by_name)
-    inputs = report(rekit, 'omf-layouts', *objects, '--segment', segment)['inputs']
+    options = ['--unique-nonempty'] if unique_nonempty else []
+    inputs = report(rekit, 'omf-layouts', *objects, '--segment', segment, *options)['inputs']
     scopes = []
     for obj in inputs:
         module, = obj['modules']

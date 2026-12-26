@@ -37,7 +37,7 @@ on `sprite` and `route_records`. The [native link](../experiments/conventional/R
 verifies the full dispatcher and all 25 initializers against the demo.
 
 Watcom now emits the two-byte addition of the partial second in
-[CD playback](../src/fate/cd_track_play.c). The empty register constraints
+[CD playback](../src/fate/cd_audio.c). The empty register constraints
 preserve the two operands and the original order of the packet stores.
 The 435-byte object retains its instructions and 23 OMF fields.
 
@@ -193,6 +193,16 @@ chained returns in 21 banner and intro cases. It also rejects changes to
 the unplaced table, row renderer, cached tile branch and shared targets.
 The [main menu fixture](../tools/check_main_menu.py) covers 1,442 cases,
 including the dispatcher's return through the selection epilogue.
+
+[Video setup](../src/fate/video_setup.c) now compiles its 12 routines,
+five switch tables and five alignment bytes in one 2,855-byte object.
+[CD control](../src/fate/cd_audio.c) combines the real-mode interrupt,
+request packets and playback routines in 2,295 bytes with 20 publics.
+The 19 former units retain all their functions across these two objects.
+The [setup data](../src/fate/setup_data.c) and CD strings move 1,588 more
+initialized bytes from assembly to C. Both Watcom kits place the strings,
+video tables and all 15,194 front-end CODE bytes in their original order.
+See the [native link results](../experiments/conventional/README.md#linked-presentation-sound-and-settings).
 
 The [configuration reader and writer](../src/fate/configuration.c) now
 compile together in 2,836 bytes with 20 public functions. Sharing the
@@ -1140,8 +1150,8 @@ verified DATA bytes, including a self-reference resolved from the compiler's OMF
 [Keyboard translation tables](../src/fate/keyboard_ascii_tables.c) supply 256
 verified DATA bytes for the shifted and unshifted scan-code mappings.
 
-[Menu captions](../src/fate/configuration_menu_captions.c) and
-[main menu captions](../src/fate/main_menu_captions.c) supply 935 DATA bytes.
+[Menu captions](../src/fate/configuration_menu_records.c) and
+[main menu captions](../src/fate/main_menu_records.c) supply 935 DATA bytes.
 [Graphics mode and timing tables](../src/runtime/graphics_vendor_modes.c) and
 their companion tables supply another 179 DATA bytes.
 
@@ -1662,14 +1672,14 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
 | Compiler-generated instructions | 373,742 | 90.137% |
-| Compiler tables and alignment | 5,326 | 1.284% |
+| Compiler tables and alignment | 5,331 | 1.286% |
 | Inline assembly in C objects | 15,132 | 3.649% |
-| Standalone assembly, tables and alignment | 11,355 | 2.739% |
+| Standalone assembly, tables and alignment | 11,350 | 2.737% |
 | Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 26,487 bytes (6.388% of CODE).**
+**Remaining assembly is 26,482 bytes (6.387% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.
@@ -2205,7 +2215,7 @@ The [sprite effect](../src/fate/sprite_blast.c) now matches all 532 bytes from o
 
 The [resolution prompt](../src/fate/prompt_video_mode.c) matches all 617 instruction bytes and its 24-byte switch table. It retains the 388 compiler bytes previously spread across 17 placements. C replaces 229 standalone instruction bytes and all six table entries. The [prompt checks](../tools/check_prompt_video_mode.py) cover 108 cases at three placements, both directly and through the compiled settings screen. The external default record stays fixed when the code and switch table move.
 
-The [video menu](../src/fate/apply_video_mode.c), [command-line help](../src/fate/command_line_help.c) and [startup parser](../src/fate/parse_startup_arguments.c) compile together into 1,275 exact bytes. Watcom generates three six-entry tables and shares the last seven bytes of the menu with the parser. All 903 previous compiler instruction bytes remain covered. C replaces 233 standalone instruction bytes, 67 inline bytes and 72 table bytes. The adjacent [video settings help](../src/fate/video_settings_help.c) still matches all 109 bytes as a separate object.
+The [video menu](../src/fate/apply_video_mode.c), [command-line help](../src/fate/command_line_help.c) and [startup parser](../src/fate/parse_startup_arguments.c) compile together into 1,275 exact bytes. Watcom generates three six-entry tables and shares the last seven bytes of the menu with the parser. All 903 previous compiler instruction bytes remain covered. C replaces 233 standalone instruction bytes, 67 inline bytes and 72 table bytes. The adjacent [video settings help](../src/fate/prompt_video_mode.c) retains its 109 bytes in the combined [video setup object](../src/fate/video_setup.c).
 
 The [menu replay](../tools/check_apply_video.py) exercises all 18 table slots across 94 cases. The [argument replay](../tools/check_startup_arguments.py) checks 30 cases including option order, map names, help output and register restoration. Both check original, compiled and relocated code. The tests model external calls and deliberately let the exit stub return to exercise cleanup.
 

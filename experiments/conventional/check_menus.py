@@ -6,7 +6,7 @@ import json
 from pathlib import Path, PureWindowsPath
 
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
-from check_storage import data_scopes
+from check_storage import data_scopes, local_fields
 from verify import DEMO, report, require
 
 
@@ -130,20 +130,6 @@ def check_demo(rekit, lib, reference, image, digest, linked):
     return positions, len(fields)
 
 
-def local_fields(positions, origins):
-    """Normalize the complete menu CODE, two DATA spans and audio settings."""
-    fields = {}
-    for name, pos in positions.items():
-        for field in pos['bindings']:
-            for kind, (obj, base, size) in origins.items():
-                distance = field['offset'] - base
-                if field['object'] == obj and 0 <= distance < size:
-                    key = name, field['site'], field['relative']
-                    require(key not in fields, f'Duplicate {name} relocation or call')
-                    fields[key] = kind, distance
-    return fields
-
-
 def initialized_data(stage, rekit, controls):
     lib, obj = stage / 'menus.lib', stage / 'keyunit.obj'
     for section in ('CONST', '_DATA'):
@@ -154,12 +140,9 @@ def initialized_data(stage, rekit, controls):
                          '65b2bcf2c5c34f84e6ea0aa4e59cd749af49a2c574799163d3d59d072fbae200')
     require([(t['layout']['size'], t['relocations']) for t in tables] == [TABLES[n] for n in order],
             'Changed dialog tables or pointer counts')
-    # Watcom creates an empty CONST before the named segment for explicit
-    # arrays. Refer to that segment by index to distinguish it from literals.
-    data_scopes(stage, rekit, controls, ('itemsel', 'capmain', 'cfgmenu', 'dlgstate'),
-                '71b9732b35a72b4a72fcea0d15b61ecc5156d8d4a8df4add2d0fca07e9cd0bba', segment='6')
-    data_scopes(stage, rekit, controls, ('keyunit',),
-                '3855d7ebe16c4290ded5613d8d8ef5d3f7c3ae753086be1dd3f587618e228c91', segment='2')
+    data_scopes(stage, rekit, controls, tuple(STRINGS),
+                'e28f926f8f7e440f41cafb95e1ac01215f38713e43c34f1b7ded7a8de6f2979c',
+                segment='CONST', unique_nonempty=True)
 
 
 def dialogs(stage, rekit, image, reference, digest):

@@ -13,7 +13,7 @@ from unicorn.x86_const import (
 import argparse
 from hashlib import sha256
 from verify_c_leaf import verify_leaf_relocations, TARGET_SHA256
-import bind_apply_video as video
+import bind_video_setup as video
 from le_fixups import read_le_fixups, pointer_range
 from verify_assembly_suite import verify_pointer_operands
 ENTRY, END, RAW_BIAS = 0x37136, 0x374b8, 0x25600
@@ -159,7 +159,8 @@ def execute(memory, code, case, table_reads=None, entry=ENTRY):
     uc.mem_map(0, len(memory))
     uc.mem_write(0, memory)
     uc.mem_write(entry, code)
-    for address in EVENTS:
+    events = {video.relocated(address, entry - video.APPLY): event for address, event in EVENTS.items()}
+    for address in events:
         uc.mem_write(address, b'\xc3')
     uc.mem_write(STACK, pack('<I', STOP) + PATTERN)
     uc.mem_write(STACK - 128, PATTERN)
@@ -194,7 +195,7 @@ def execute(memory, code, case, table_reads=None, entry=ENTRY):
     owner_trace = []
 
     def called(emulator, address, _size, _user):
-        name = EVENTS.get(address)
+        name = events.get(address)
         if name is None:
             assert entry <= address < entry + len(code), hex(address)
             owner_trace.append(address)
@@ -248,7 +249,7 @@ def execute(memory, code, case, table_reads=None, entry=ENTRY):
             assert STACK - 64 <= address < address + size <= STACK, (hex(address), size)
 
     def read_table(_emulator, _access, address, size, _value, _user):
-        base=entry-video.PREFIX
+        base = entry - (video.APPLY - video.MENU)
         if base<=address<entry:
             assert size==4 and (address-base)%4==0
             if table_reads is not None:table_reads.add(address-base)
@@ -301,20 +302,20 @@ def streams(reference, build):
     original = reference[ENTRY+RAW_BIAS:END+RAW_BIAS]
     pointers = read_le_fixups(reference)['pointers']
     owner = pointer_range(pointers, ENTRY, END-ENTRY)
-    blob = (build / 'applyvid.obj').read_bytes()
+    blob = (build / 'vidsetup.obj').read_bytes()
     code, data, refs, calls = video.bind(blob)
     offset = video.BASE + RAW_BIAS
     assert code == reference[offset:offset + video.SIZE]
     verify_leaf_relocations(code, data | refs, pointers, video.BASE, code_bindings=refs)
-    assert ENTRY == video.BASE + video.PREFIX and END == video.BASE + video.HELP
-    data_sites = {site - video.PREFIX for site in data if video.PREFIX <= site < video.HELP}
-    code_sites = {site - video.PREFIX for site in refs if video.PREFIX <= site < video.HELP}
+    assert ENTRY == video.BASE + video.APPLY and END == video.BASE + video.HELP
+    data_sites = {site - video.APPLY for site in data if video.APPLY <= site < video.HELP}
+    code_sites = {site - video.APPLY for site in refs if video.APPLY <= site < video.HELP}
     assert (len(data_sites), len(code_sites)) == (46, 3)
-    assert sum(video.PREFIX <= site < video.HELP for site in calls) == 21
+    assert sum(video.APPLY <= site < video.HELP for site in calls) == 21
     assert owner.keys() == data_sites | code_sites
     verify_pointer_operands(original, owner, data_sites)
     table_targets = []
-    for at in range(video.BASE, ENTRY, 24):
+    for at in range(video.BASE + video.MENU, ENTRY, 24):
         raw = reference[at + RAW_BIAS:at + RAW_BIAS + 24]
         sites = pointer_range(pointers, at, 24)
         assert set(sites) == set(range(0, 24, 4))
@@ -330,7 +331,7 @@ def streams(reference, build):
         placed = bytearray(memory)
         placed[video.BASE:video.BASE + video.SIZE] = b'\xcc' * video.SIZE
         placed[base:base + video.SIZE] = group
-        variants.append((name, group[video.PREFIX:video.HELP], bytes(placed), base + video.PREFIX))
+        variants.append((name, group[video.APPLY:video.HELP], bytes(placed), base + video.APPLY))
     return variants, table_targets
 
 
@@ -349,7 +350,7 @@ def main(exe, build):
             except AssertionError as error:
                 raise AssertionError(f'{case.name} {name}: {error}') from error
         tested.append(case.name)
-    expected_slots=set(range(0,video.PREFIX,4))
+    expected_slots = set(range(0, video.APPLY - video.MENU, 4))
     assert all(slots==expected_slots for slots in coverage.values()),coverage
     mutations = []
     for name,code,stream_memory,entry in variants:
@@ -362,7 +363,7 @@ def main(exe, build):
     table_mutations=[]
     case=Case('wrong-mode-table-slot',0,833,611,0,(0,0x4d,0,0x50,13),scrambled=True)
     for name,code,stream_memory,entry in variants:
-        base = entry - video.PREFIX
+        base = entry - (video.APPLY - video.MENU)
         wrong=bytearray(stream_memory)
         wrong[base:base+4]=wrong[base+4:base+8]
         assert execute(bytes(wrong),code,case,entry=entry)!=prediction(case)

@@ -58,7 +58,7 @@ def batch_scopes(rekit, lib, units, controls=None, *, direct=(), segment='_TEXT'
 
 
 def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_bindings=None,
-                scopes=None, compare_providers=None, peer_code=None):
+                scopes=None, compare_providers=None, peer_code=None, data_inputs=None):
     lib = stage / (trial.name + '.lib')
     if scopes is None:
         members = report(rekit, 'relocs', lib, '--members')
@@ -85,12 +85,25 @@ def check_units(trial, rekit, stage, image, controls=None, *, demo=False, check_
     if peer_code:
         minimum, check_evidence = peer_code
         options.extend(['--peer-code', '--min-literal-bytes', str(minimum)])
+    if data_inputs:
+        names, check_data = data_inputs
+        require(names and len(set(names)) == len(names), 'Expected distinct DATA objects')
+        options.append('--peer-companions')
+        for name in names:
+            options.extend(['--with-data', '2', stage / (name + '.obj')])
     info = report(rekit, 'omf-candidates', image, lib, *options, '--segment', '_TEXT')
     if peer_code:
         check_evidence(info, demo)
     if compare_providers:
         compare_providers(info['provider_comparison'])
     archive, *others = info['inputs']
+    if data_inputs:
+        # --with-data contributions follow the archive and all loose CODE.
+        data = others[-len(names):]
+        require([PureWindowsPath(o['path']).stem.lower() for o in data] == list(names),
+                'Missing or reordered DATA objects')
+        check_data(info, demo)
+        del others[-len(names):]
     loose, support = others[:len(trial.direct)], others[len(trial.direct):]
     if not demo:
         proof = info['wlink_map']

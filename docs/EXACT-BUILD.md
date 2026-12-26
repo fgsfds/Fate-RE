@@ -302,7 +302,7 @@ to the six-byte return in `wallscan_`. The [controller tests](../tools/check_dra
 run 44 cases each at 0x55e2c and 0x330000. They check both font sizes,
 all eight horizontal alignments, transparent and opaque backgrounds,
 port events, latch reads, video writes, saved registers and stack cleanup.
-The bundled [compiler-specific version](../src/engine/draw_ega_text.c)
+The bundled [compiler-specific version](../src/engine/print_text_16.c)
 remains in the default build. Its split-row entry and loop test are
 local labels. Watcom resolves both branches within the object. The
 fixture checks the four OMF fields, pinned bytes and LE relocations

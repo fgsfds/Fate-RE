@@ -102,8 +102,6 @@ RASTER_SETUP = (
     'setup_sprite_horizontal_unrolled_',
 )
 SOUND_STOP = ('stop_sound_', 'stop_sprite_sound_')
-VIDEO_SETTINGS_HELP = ('print_video_settings_help_',)
-VIDEO_TEXT = ('print_video_text_', 'print_video_text_at_', 'initialize_video_console_')
 PLAYER_DISTANCE = ('player_within_512_xy_', 'player_within_4096_xy_')
 TEXT_ARCHIVE = ('open_text_archive_', 'close_text_archive_', 'select_item_')
 CONFIG_REMOVERS = ('remove_configuration_key_', 'remove_configuration_section_')
@@ -126,7 +124,6 @@ GRAPHICS_STATE = (
     'replace_drawing_color_',
     'get_background_color_',
 )
-MENU_STATE = ('video_mode_name_',)
 DEMO_MENU = ('initialize_demo_menu_', 'new_game_disabled_')
 MOUSE_MENU = ('empty_menu_hook_', 'disabled_menu_hook_', 'initialize_mouse_menus_', 'scale_mouse_',
               'apply_mouse_button_binding_', 'run_mouse_sensitivity_menu_', 'run_mouse_button_menu_',
@@ -283,26 +280,24 @@ OBJECT_NAMES.update({'menu_glyph_tile_': 'menuunit',
                      'faketimerhandler_': 'faketick',
                      'snapshot_input_': 'inpsnap', 'getoutputcirclesize_': 'outqueue',
                      'broadcast_network_ready_': 'netready'})
-OBJECT_NAMES.update({symbol: 'vidtext' for symbol in VIDEO_TEXT})
-OBJECT_NAMES['prompt_video_settings_'] = 'prvset'
 OBJECT_NAMES.update({symbol: 'itemsel' for symbol in TEXT_ARCHIVE})
 OBJECT_NAMES.update({symbol: 'plyrdist' for symbol in PLAYER_DISTANCE})
-CD_REQUESTS = ('prepare_cd_request_buffers_', 'send_cd_driver_request_', 'request_cd_device_status_',
-               'request_cd_device_control_', 'request_cd_disk_info_', 'read_cd_track_start_')
-CD_PLAYBACK = ('stop_cd_driver_playback_', 'resume_cd_driver_playback_')
-CD_TRACK_NAVIGATION = ('next_cd_track_', 'previous_cd_track_')
-OBJECT_NAMES.update({symbol: 'cdcmds' for symbol in CD_REQUESTS})
-OBJECT_NAMES.update({symbol: 'cdplay' for symbol in CD_PLAYBACK})
-OBJECT_NAMES.update({symbol: 'cdskip' for symbol in CD_TRACK_NAVIGATION})
-OBJECT_NAMES['read_cd_track_info_'] = 'cdinfo'
-OBJECT_NAMES.update({'simulate_real_mode_interrupt_': 'rmsim', 'initialize_cd_audio_': 'cdinit'})
+CD_AUDIO = (
+    'simulate_real_mode_interrupt_', 'allocate_dos_memory_', 'detect_cd_drives_',
+    'prepare_cd_request_buffers_', 'send_cd_driver_request_', 'request_cd_device_status_',
+    'request_cd_device_control_', 'request_cd_disk_info_', 'read_cd_track_info_',
+    'read_cd_track_start_', 'initialize_cd_audio_', 'shutdown_cd_audio_',
+    'stop_cd_driver_playback_', 'play_cd_track_', 'resume_cd_driver_playback_',
+    'toggle_cd_pause_', 'stop_cd_music_', 'next_cd_track_', 'previous_cd_track_',
+    'reset_cd_disc_state_',
+)
+OBJECT_NAMES.update(dict.fromkeys(CD_AUDIO, 'cdaudio'))
 OBJECT_NAMES['dpmi_real_mode_interrupt_'] = 'dpmirm'
 OBJECT_NAMES['dpmi_real_mode_far_call_'] = 'dpmifar'
-OBJECT_NAMES.update({'detect_cd_drives_': 'cddetect', 'run_exit_callbacks_': 'exitcb',
+OBJECT_NAMES.update({'run_exit_callbacks_': 'exitcb',
                      'spawn_float_sprite_': 'floatnew'})
 OBJECT_NAMES['move_sprite_'] = 'mvspr'
 OBJECT_NAMES['update_float_sprites_'] = 'floupd'
-OBJECT_NAMES['allocate_dos_memory_'] = 'dosmem'
 OBJECT_NAMES.update({symbol: 'vesabios' for symbol in VESA_BIOS})
 OBJECT_NAMES.update({symbol: 'vesapage' for symbol in VESA_PAGE})
 OBJECT_NAMES.update({symbol: 'rtleaf' for symbol in RUNTIME_HELPERS})
@@ -312,11 +307,9 @@ OBJECT_NAMES.update({symbol: 'gfxstate' for symbol in GRAPHICS_STATE})
 OBJECT_NAMES.update({symbol: 'gfxdev' for symbol in GRAPHICS_DEVICE})
 OBJECT_NAMES.update({'print_runtime_message_': 'rtprint', 'flatten_sprite_': 'flatsp',
                      'crush_sprite_': 'flatsp'})
-OBJECT_NAMES.update({symbol: 'vidhelp' for symbol in VIDEO_SETTINGS_HELP})
 OBJECT_NAMES.update({'setsprite_': 'sprpos',
                      'report_game_error_': 'gamerr'})
 OBJECT_NAMES['register_exit_callback_'] = 'exitreg'
-OBJECT_NAMES.update({symbol: 'state' for symbol in MENU_STATE})
 OBJECT_NAMES.update({symbol: 'demomenu' for symbol in DEMO_MENU})
 OBJECT_NAMES.update({symbol: 'mouseui' for symbol in MOUSE_MENU})
 OBJECT_NAMES.update({symbol: 'ctlmenu' for symbol in LIMITS_MENU})
@@ -356,13 +349,9 @@ CONFIGURATION = (
 )
 OBJECT_NAMES.update(dict.fromkeys(CONFIGURATION, 'cfgunit'))
 OBJECT_NAMES['trim_and_uppercase_'] = 'menuunit'
-TEXT_VIDEO = ('restore_text_video_mode_',)
 OBJECT_NAMES['reset_vesa_state_'] = 'vesares'
-OBJECT_NAMES.update({symbol: 'textvid' for symbol in TEXT_VIDEO})
 GAME_CONFIG = ('load_game_configuration_', 'save_game_configuration_')
 OBJECT_NAMES.update({symbol: 'gamecfg' for symbol in GAME_CONFIG})
-DEVICE_STATE = ('stop_cd_music_', 'shutdown_cd_audio_', 'reset_cd_disc_state_')
-OBJECT_NAMES.update({symbol: 'devices' for symbol in DEVICE_STATE})
 GAME_TIMER = ('initialize_game_timer_', 'shutdown_game_timer_')
 ENGINE_HEAP = ('engine_malloc_', 'engine_free_')
 CRUSH_VIEW = ('schedule_crush_view_kick_', 'apply_crush_view_kick_')
@@ -551,14 +540,12 @@ UPPERCASE_STRINGS = ('uppercase_output_', 'strupr_')
 OBJECT_NAMES.update(dict.fromkeys(UPPERCASE_STRINGS, 'rtstr'))
 
 
-OBJECT_NAMES['toggle_cd_pause_'] = 'togglect'
 OBJECT_NAMES['shutdown_serial_network_'] = 'serstop'
 OBJECT_NAMES['send_network_join_request_'] = 'joinnet'
 OBJECT_NAMES['set_network_socket_'] = 'ipxsock'
 OBJECT_NAMES['discard_level_and_load_board_'] = 'disboard'
 OBJECT_NAMES['save_level_and_load_board_'] = 'savboard'
 OBJECT_NAMES.update({'restore_level_modifications_': 'levrest', 'save_level_modifications_': 'levsave'})
-OBJECT_NAMES['play_cd_track_'] = 'cdlaunch'
 
 STRING_FORMAT_HELPERS = ('strncpy_', 'format_integer_', 'strncmp_', 'strcat_prologue_', 'strcat_scan_copy_', 'strcat_copy_pair_', 'strcat_restore_dest_', 'strcat_epilogue_', 'copy_string_pair_')
 OBJECT_NAMES.update(dict.fromkeys(STRING_FORMAT_HELPERS, 'strmore'))
@@ -3956,7 +3943,6 @@ GROUPS = {
     'heaprnd': (122, HEAP_REQUEST_ROUTINES),
     'rtshell': (38, ('select_shell_switch_',)),
     'strmore': (183, STRING_FORMAT_HELPERS),
-    'togglect': (140, ('toggle_cd_pause_',)),
     'serstop': (123, ('shutdown_serial_network_',)),
     'joinnet': (236, ('send_network_join_request_',)),
     'ipxsock': (214, ('set_network_socket_',)),
@@ -3964,7 +3950,6 @@ GROUPS = {
     'savboard': (349, ('save_level_and_load_board_',)),
     'levrest': (220, ('restore_level_modifications_',)),
     'levsave': (206, ('save_level_modifications_',)),
-    'cdlaunch': (435, ('play_cd_track_',)),
     'rtstr': (55, UPPERCASE_STRINGS),
     'intabs': (7, ('abs_',)),
     'absaddr': (6, ('fpu_address_absolute_context_',)),
@@ -4112,26 +4097,16 @@ GROUPS = {
     'transmod': (254, TRANSLUCENCY_MODES),
     'panreg': (73, ('register_pan_sector_',)),
     'pickup': (2185, ('refresh_inventory_', 'interact_with_sector_sprites_')),
-    'vidhelp': (109, VIDEO_SETTINGS_HELP),
     'loadpal': (281, ('load_palette_tables_',)),
     'mouse': (90, ('initialize_mouse_', 'getmousevalues_')),
-    'vidtext': (277, VIDEO_TEXT),
-    'prvset': (268, ('prompt_video_settings_',)),
     'faketick': (1347, ('faketimerhandler_',)),
     'inpsnap': (129, ('snapshot_input_',)),
     'outqueue': (58, ('getoutputcirclesize_',)),
     'netready': (126, ('broadcast_network_ready_',)),
     'itemsel': (334, TEXT_ARCHIVE),
-    'cddetect': (95, ('detect_cd_drives_',)),
-    'cdcmds': (459, CD_REQUESTS),
-    'cdplay': (298, CD_PLAYBACK),
-    'cdinfo': (107, ('read_cd_track_info_',)),
-    'rmsim': (112, ('simulate_real_mode_interrupt_',)),
+    'cdaudio': (2295, CD_AUDIO),
     'dpmirm': (239, ('dpmi_real_mode_interrupt_',)),
     'dpmifar': (292, ('dpmi_real_mode_far_call_',)),
-    'cdinit': (280, ('initialize_cd_audio_',)),
-    'cdskip': (106, CD_TRACK_NAVIGATION),
-    'dosmem': (98, ('allocate_dos_memory_',)),
     'vesabios': (751, VESA_BIOS),
     'floatnew': (270, ('spawn_float_sprite_',)),
     'mvspr': (311, ('move_sprite_',)),
@@ -4148,7 +4123,6 @@ GROUPS = {
     'plyrdist': (106, PLAYER_DISTANCE),
     'sprpos': (98, ('setsprite_',)),
     'gamerr': (39, ('report_game_error_',)),
-    'state': (8, MENU_STATE),
     'cfgunit': (2836, CONFIGURATION),
     'audset': (175, AUDIO_SETTINGS),
     'demomenu': (42, DEMO_MENU),
@@ -4173,10 +4147,8 @@ GROUPS = {
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
-    'textvid': (29, TEXT_VIDEO),
     'vesares': (32, ('reset_vesa_state_',)),
     'gamecfg': (532, GAME_CONFIG),
-    'devices': (165, DEVICE_STATE),
     'engheap': (10, ENGINE_HEAP),
     'crushvw': (109, CRUSH_VIEW),
     'presinp': (191, ('presentation_reset_', 'presentation_input_')),
@@ -4241,6 +4213,7 @@ def presentation_raw():
 
 
 def verify_compiler_groups(exe, directory, names=None):
+    from verify_menu_records import WITH_CODE, code_constants
     selected = lambda name: names is None or name in names
     if selected('fpud9reg'):
         verify_x87_segments((directory / 'fpud9reg.obj').read_bytes(), X87_D9_HANDLERS, 'D9')
@@ -4267,7 +4240,8 @@ def verify_compiler_groups(exe, directory, names=None):
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
             contiguous = name in HMI_GROUPS or name in (
-                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'demomenu', 'mouseui', 'ctlmenu')
+                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio',
+                'demomenu', 'mouseui', 'ctlmenu')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
@@ -4277,9 +4251,8 @@ def verify_compiler_groups(exe, directory, names=None):
             continue
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
-        if name == 'itemsel':
-            from verify_menu_records import text_archive
-            text_archive((directory/'itemsel.obj').read_bytes(), layout)
+        if name in WITH_CODE:
+            code_constants(name, (directory / (name + '.obj')).read_bytes(), layout)
             continue
         if name == 'keyunit':
             from verify_key_bindings import sections

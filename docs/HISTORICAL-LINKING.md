@@ -753,8 +753,12 @@ load and save routines. The three publics have offsets 0, 8 and 204 in the
 376-byte object. Explicit `#pragma data_seg("_TEXT", "CODE")` instead gave
 the record a separate segment with DWORD alignment in both probes.
 
-After the change all eleven members of `front.lib` link in demo order with
-the same spacing on both kits. WLINK generates the cross-page fixup pair.
+The first eleven members of `front.lib` now link in demo order. Four more
+members extend the range through video setup, CD control and two weapon
+routines. Both kits reproduce the same spacing across all 15 members.
+WLINK generates the cross-page fixup pair and resolves the video tables.
+Pulling in the real GRAPH text services also fixes the library selection
+order for this trial. The 10.0a kit needs its own `LIB386/DOS/GRAPH.LIB`.
 The remaining host storage has no claim to the final DATA or BSS layout.
 Replace individual host definitions as their producers become linkable.
 

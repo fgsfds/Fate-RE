@@ -714,12 +714,6 @@ NON_ROUTINE_UNITS = [
     ('raster_alignment_752a4', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x752a4, 12, {}),
     ('raster_alignment_75307', 'engine/sprite_raster_alignment.asm', 'sprite_raster_alignment.bin', 0x75307, 9, {}),
     ('retrace_alignment', 'fate/wait_vertical_retrace.asm', 'wait_vertical_retrace.bin', 0x40b81, 1, {}),
-    ('apply_video_mode_alignment', 'fate/apply_video_mode.asm', 'apply_video_mode.bin', 0x370ec, 2,
-     {}),
-    ('parse_video_mode_alignment', 'fate/parse_video_mode.asm', 'parse_video_mode.bin', 0x36bfc, 2,
-     {}),
-    ('prompt_video_mode_alignment', 'fate/prompt_video_mode.asm', 'prompt_video_mode.bin', 0x36cf1, 1,
-     {}),
     ('banked_layout_table', 'runtime/graphics_banked_mode.asm', 'graphics_banked_mode.bin', 0x70b06, 24,
      {0: 0x70ba0, 4: 0x70be4, 8: 0x70c28, 12: 0x70c6c, 16: 0x70c91, 20: 0x70cb6}),
     ('extended_mode_table', 'runtime/graphics_extended_mode.asm', 'graphics_extended_mode.bin', 0x70744, 48,
@@ -790,7 +784,6 @@ PUBLIC_ENTRIES = {
     'step_cga_up': 0x71e08,
     'step_cga_up_alternate': 0x71e28,
 }
-NON_ROUTINE_KINDS['apply_video_mode_alignment'] = 'alignment before dispatch table'
 NON_ROUTINE_KINDS['retrace_alignment'] = 'alignment before retrace routine'
 NON_ROUTINE_KINDS['raster_alignment_75075'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_75112'] = 'alignment between raster routines'
@@ -799,8 +792,6 @@ NON_ROUTINE_KINDS['raster_alignment_7524e'] = 'alignment between raster routines
 NON_ROUTINE_KINDS['raster_alignment_752a4'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['raster_alignment_75307'] = 'alignment between raster routines'
 NON_ROUTINE_KINDS['interrupt_vector_thunks'] = 'indexed interrupt instruction thunks'
-NON_ROUTINE_KINDS['parse_video_mode_alignment'] = 'alignment before dispatch table'
-NON_ROUTINE_KINDS['prompt_video_mode_alignment'] = 'alignment before dispatch table'
 
 NON_ROUTINE_KINDS.update({
     symbol: 'inter-routine alignment or zero fill'

@@ -111,6 +111,13 @@ if ($legacyLink) {
         Copy-PinnedInput (Join-Path $inputs "watcom/$path") $path $bundled["watcom/$path"]
     }
 }
+if ($Target -eq 'frontend') {
+    if ($legacyLink) {
+        Copy-PinnedInput (Join-Path $Watcom100a 'lib386/dos/graph.lib') 'lib386/dos/graph.lib' '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e'
+    } else {
+        Copy-PinnedInput (Join-Path $inputs 'watcom/lib386/dos/graph.lib') 'lib386/dos/graph.lib' '95a4c2dd3b078e65f3793e0451b654abadf63ce0d73a5a5c53b9a9f78f087c04'
+    }
+}
 if ($Target -eq 'startup') {
     # blast.c uses /fpi87. Both verified kits ship the same NOEMU387.
     $fpRoot = if ($legacyLink) { $Watcom100a } else { $Watcom }
@@ -316,6 +323,19 @@ if ($Target -eq 'frontend') {
         'src/engine/bsprite.h' = 'bsprite.h'
         'src/engine/getangle.c' = 'getangle.c'
         'src/engine/ksqrt.c' = 'ksqrt.c'
+        'src/fate/animation_defaults.c' = 'animdefs.c'
+        'src/fate/animation_prestep.c' = 'prestep.c'
+        'src/fate/apply_video_mode.c' = 'applyvid.c'
+        'src/fate/cd_audio.c' = 'cdaudio.c'
+        'src/fate/command_line_help.c' = 'cmdhelp.c'
+        'src/fate/dpmiregs.h' = 'dpmiregs.h'
+        'src/fate/draw_weapon_overlay.c' = 'weapover.c'
+        'src/fate/parse_startup_arguments.c' = 'launch.c'
+        'src/fate/parse_video_mode.c' = 'vidparse.c'
+        'src/fate/prompt_video_mode.c' = 'vidprmpt.c'
+        'src/fate/setup_data.c' = 'setupdat.c'
+        'src/fate/video_setup.c' = 'vidsetup.c'
+        'src/fate/video_text.c' = 'vidtext.c'
         'src/fate/append_configuration_integer.c' = 'cfgins.c'
         'src/fate/append_configuration_section.c' = 'cfgapnd.c'
         'src/fate/append_configuration_value.c' = 'cfgapval.c'
@@ -855,7 +875,7 @@ if ($isolated) {
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
         if ($Target -eq 'frontend') {
-            $members += 'ksqrt', 'getangle', 'mouse', 'vgapal', 'fronthst'
+            $members += 'setupdat', 'animdefs', 'ksqrt', 'getangle', 'mouse', 'vgapal', 'fronthst'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         foreach ($object in $members) {

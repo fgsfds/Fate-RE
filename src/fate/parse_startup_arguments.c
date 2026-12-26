@@ -2,8 +2,7 @@
 extern int argument_count;
 extern char **argument_vector;
 extern const char map_extension[], extension_separator[];
-extern const char *command_line_options[];
-extern int force_video_setup;
+extern long video_setup_pending;
 
 extern void startup_copy_name(char *, const char *);
 #pragma aux startup_copy_name "strcpy_" parm [eax] [edx] modify exact [eax];
@@ -39,10 +38,10 @@ void parse_startup_arguments(char *map_name)
                         if (startup_find(map_name, map_extension))
                             map_name = startup_strip(map_name, extension_separator);
                     }
-                } else if (!startup_option_matches(argv[i] + 1, command_line_options[option])) {
+                } else if (!startup_option_matches(argv[i] + 1, command_line_switches[option])) {
                     switch (option) {
                     case 0:
-                        force_video_setup = 1;
+                        video_setup_pending = 1;
                         break;
                     case 1:
                     case 2:

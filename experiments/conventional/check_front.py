@@ -2,9 +2,11 @@
 import argparse
 from hashlib import sha256
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import re
 
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
+from check_storage import data_scopes, local_fields
 from verify import DEMO, report, require
 
 
@@ -21,6 +23,10 @@ UNITS = {
     'presinp': (191, 2, 14, 3, 0x36246),
     'palfade': (1605, 15, 91, 17, 0x36305),
     'vidcfg': (376, 3, 20, 14, 0x3694a),
+    'vidsetup': (2855, 12, 151, 80, 0x36ac2),
+    'cdaudio': (2295, 20, 153, 46, 0x375e9),
+    'prestep': (181, 1, 17, 0, 0x37ee0),
+    'weapover': (169, 1, 11, 1, 0x37f95),
 }
 DIRECT = {
     'ksqrt': (54, 1, 2, 0, 0x4ca38),
@@ -28,22 +34,100 @@ DIRECT = {
     'mouse': (90, 2, 2, 0, 0x5440e),
     'vgapal': (50, 2, 0, 0, 0x40b82),
 }
-CRT = ('outp', 'nmalloc', 'set386', 'open', 'lseek', 'read', 'nfree', 'close', 'sprintf',
-       'labs', 'strcpy', 'write', 'atoi', 'ltoa', 'strlen', 'memmove', 'stricmp', 'toupper',
-       '__stos', 'flushall', 'cstrt386', 'memalloc', 'grownear', 'nmemneed', 'heapmod',
-       'isatt', 'seterrno', 'dosret', 'umaskval', 'iomode', 'iob', '_clse', 'prtf',
-       'stack386', 'stk386', 'istable', 'stinit', 'flush', 'cmain386', 'inirt386', 'seg386',
-       'crwd386', 'minreal', 'heapen', 'sbrk386', 'amblksiz', 'errno', 'itoa', 'noefgfmt',
-       'xmsg', 'initfile', 'ioexit', 'qwrit', 'cinit', '___argc', 'exit', 'enterdb',
-       'allocfp', 'fclose', 'gtpid', 'ftell', 'remove', 'tell', 'unlnk')
+CRT = tuple("""vsprintf fmemmove argcv386 outp nmalloc set386 open lseek read nfree close sprintf labs strcpy
+write atoi ltoa strlen memmove stricmp toupper __stos flushall getch exit strupr strstr strtok
+segread intx386 int386 cstrt386 prtf initargv memalloc grownear nmemneed heapmod isatt seterrno
+dosret umaskval iomode iob _clse stack386 stk386 istable stinit flush crwd386 bits intxa386
+cmain386 inirt386 seg386 itoa noefgfmt ___argc minreal heapen sbrk386 amblksiz errno xmsg
+initfile ioexit qwrit cinit enterdb allocfp fclose gtpid ftell remove tell unlnk""".split())
+GRAPH = tuple("""outtextr textposr setvideor bkcolorr textcolr textwindr clearscrr dispcursr globalr scrollwr
+putcharr getconfr cursorr devutilsr grcgar grhgcr gregar grvgar grsvgar setrowsr sysmtyper
+setchsizr settxtorr settxpthr setchspcr settxtalr clipr remappalr cnvcolorr plotactnr fillmaskr
+colorr l1blockr std imagesizr gstklowr font8x8 hercfont seginitr l1liner cgautils setmoder
+hgcutils egautils vgautils svgautil fast256r svgainfor windfuncr l1fillr l1clipr l0drwlinr bit
+fdfs386 grmath fsi386 ifs386 fsfd386 dummyr""".split())
 IMAGES = {
-    LEGACY: (10832, 575, 'abc18fb55b7158eed3a8765d36a41e2b9a2eb5b27a21f4a23058074f0a322bfa'),
-    CLIB105: (11392, 576, '6149506d91d5740e85d68328f8ccbaf96a2c56b2d093302eac7aec393564b11b'),
+    LEGACY: (10832, 2188, 'f00a0eee5e286526fab9616664f0b22c544f1939d5b87150d1befa7499705cf9',
+             '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e', 0x720),
+    CLIB105: (11392, 2211, '6e634a2caaf8e57880e2e762816e1c44f2ebaa80456d77dca4fe56451dfd80fb',
+              '95a4c2dd3b078e65f3793e0451b654abadf63ce0d73a5a5c53b9a9f78f087c04', 0x730),
 }
-SIGNATURE = 'ffe91ccefcce81bf7c1cb2a22db8817b9a625c4a101073f2b6d00b81ffb08417'
-ALIASES = {'report_audio_config_error_': 'report_game_error_', 'report_timer_error_': 'report_game_error_'}
-FRONT = Archive('front', UNITS, CRT, {'fronthst.obj': (491, 0x1279c)}, (16, 106, 190),
+SIGNATURE = 'af984bf764e928327675e97180e04413d2f0fc8f993c4353668147e067cb3450'
+DATA = ('setupdat', 'animdefs')
+ANIMATION = {
+    '_weapon_bob_angle': '_prestep_value',
+    '_weapon_bob_scale': '_prestep_direction',
+    '_weapon_bob_limit': '_prestep_speed',
+    '_weapon_idle': '_prestep_hold',
+}
+ALIASES = {
+    **ANIMATION,
+    'report_timer_error_': 'report_game_error_',
+    'report_audio_config_error_': 'report_game_error_',
+    'video_vformat_': 'vsprintf_',
+    'far_memmove_': '_fmemmove_',
+    '_argument_count': '__argc',
+    '_argument_vector': '__argv',
+    'output_video_string_': '_outtext_',
+    'set_text_position_': '_settextposition_',
+    'set_video_mode_': '_setvideomode_',
+    'set_background_color_': '_setbkcolor_',
+    'set_text_color_': '_settextcolor_',
+    'get_text_color_': '_gettextcolor_',
+    'set_text_window_': '_settextwindow_',
+    'clear_screen_': '_clearscreen_',
+    'set_cursor_enabled_': '_displaycursor_',
+}
+FRONT = Archive('front', UNITS, CRT, {'fronthst.obj': (491, 0x13d18)}, (22, 335, 316),
                 direct=DIRECT, aliases=ALIASES)
+
+
+def initialized_data(stage, rekit, controls):
+    tables = data_scopes(stage, rekit, controls, DATA,
+                         '4597de803d962307d5c1e07ef54b5e5c091b03bd53daecbccb354e1bfab3d81c')
+    require([(t['layout']['size'], t['relocations']) for t in tables] == [(148, 13), (13, 0)],
+            'Changed configuration and animation data')
+    _, messages = data_scopes(stage, rekit, controls, ('setupdat', 'cdaudio'),
+                              '16d5bbaf9cbc096879a069db7db5b528ac4d46305eaae983e9e0a86b4691431b',
+                              segment='CONST', unique_nonempty=True)
+    diff = report(rekit, 'diff', stage / 'cdaudio.obj', stage / 'front.lib', '--segment',
+                  str(messages['segment']['segment']), '--actual-member', str(tuple(UNITS).index('cdaudio') + 1))
+    require(diff['bytes_equal'] and diff['relocations_equal'], 'Changed archived CD messages')
+
+
+def internal_fields(info, demo, data_base):
+    links = info['correlations']
+    require(not links['conflicts'] and not links['competing_starts'] and len(links['data_links']) == 77,
+            'Changed configuration or animation consumers')
+    require({x['symbol']: (x['provider']['spelling'], x['delta']) for x in links['data_aliases']} ==
+            {name: (target, 0) for name, target in ANIMATION.items()}, 'Changed weapon animation aliases')
+    positions = {}
+    for source in info['inputs']:
+        for match in source['matches']:
+            member = match['member']
+            name = PureWindowsPath(member['name'] if member else source['path']).stem.lower()
+            if name == 'fronthst':
+                continue
+            pos, = match['placements']
+            require(name not in positions, f'Duplicate {name} placement')
+            expected = ('data_object', 2) if name in DATA else ('code_object', 1)
+            require(source.get(expected[0]) == expected[1], f'Wrong LE object for {name}')
+            positions[name] = pos
+    require(set(positions) == {*UNITS, *DIRECT, *DATA}, 'Incomplete front-end module placements')
+
+    # The two string pools and the initialized tables are independently
+    # contiguous. The CRT changes the separation between the two ranges.
+    pool, data = (0x61c, 0x12cf0) if demo else (4, data_base)
+    for name, delta, size in (('setupdat', 0, 1380), ('cdaudio', 1380, 60)):
+        part, = [p for p in positions[name]['companions'] if p['segment']['name'] == 'CONST']
+        require((part['status'], part['object'], part['offset'], part['segment']['size']) ==
+                ('bytes_equal', 2, pool + delta, size), f'{name} string layout')
+    for name, delta, count in (('setupdat', 0, 13), ('animdefs', 148, 0)):
+        pos = positions[name]
+        require(pos['offset'] == data + delta and len(pos['bindings']) == count,
+                f'{name} DATA layout')
+    return local_fields(positions, dict(code=(1, positions['interp']['offset'], 15194),
+                                        data=(2, data, 161), pool=(2, pool, 1440)))
 
 
 def verify(stage, rekit, reference, controls=None):
@@ -51,11 +135,15 @@ def verify(stage, rekit, reference, controls=None):
     image = stage / 'front.exe'
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(key in IMAGES, 'Unknown CLIB3R')
-    header, records, digest = IMAGES[key]
+    header, records, digest, graph, data_base = IMAGES[key]
+    require(sha256((stage / 'lib386/dos/graph.lib').read_bytes()).hexdigest() == graph, 'Unknown GRAPH')
+    selected = re.findall(r'^Module: .*?graph\.lib\(([^)]+)\)', (stage / 'front.map').read_text('ascii'),
+                          re.I | re.M)
+    require(tuple(selected) == GRAPH, 'Unexpected graphics providers')
     le = report(rekit, 'le-summary', image)
     require(not le['issues'] and le['sha256'] == digest and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (header, 2, 7, records, records - 1, 1),
+             le['cross_page_sites']) == (header, 2, 17, records, records - 1, 1),
             'Unexpected front-end image or LE layout')
     if key == LEGACY:
         require(reference.read_bytes()[:header] == image.read_bytes()[:header], 'DOS stub or alignment changed')
@@ -63,37 +151,34 @@ def verify(stage, rekit, reference, controls=None):
     signature = sha256(json.dumps(list(scopes.values()), sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     require(signature == SIGNATURE, 'Changed front-end CODE, symbols or ordered OMF fields')
 
+    initialized_data(stage, rekit, controls)
+    targets = {}
+
     def providers(comparison):
         require(comparison['equal'] and comparison['control_sha256'] == digest and
-                (comparison['external_names'], comparison['providers']) == (189, 187),
+                (comparison['external_names'], comparison['providers']) == (315, 309),
                 'Changed provider identities or target objects')
-        shared, = comparison['shared']
-        require(shared['object'] == 1 and set(shared['references']) == {*ALIASES, *ALIASES.values()},
-                'Unexpected error aliases')
+        shared = {(s['object'], frozenset(s['references'])) for s in comparison['shared']}
+        errors = frozenset(('report_audio_config_error_', 'report_timer_error_', 'report_game_error_'))
+        expected = {(2, frozenset(pair)) for pair in ANIMATION.items()} | {(1, errors)}
+        require(shared == expected, 'Unexpected shared front-end targets')
 
-    def bindings(unit, pos, demo):
-        if unit not in UNITS:
-            return
-        base = 0x344e4 if demo else 0x10010
-        for field in pos['bindings']:
-            if field['object'] != 1:
-                continue
-            dest = field['offset'] + 0x10000 - base
-            if 0 <= dest < 9694:
-                targets[demo].append((unit, field['site'], field['relative'], dest))
+    def collect(info, demo):
+        targets[demo] = internal_fields(info, demo, data_base)
 
-    targets = {True: [], False: []}
     original = check_units(FRONT, rekit, stage, reference, demo=True, scopes=scopes,
-                           check_bindings=bindings, compare_providers=providers)
-    linked = check_units(FRONT, rekit, stage, image, scopes=scopes, check_bindings=bindings)
+                           data_inputs=(DATA, collect), compare_providers=providers)
+    linked = check_units(FRONT, rekit, stage, image, scopes=scopes, data_inputs=(DATA, collect))
     for name in UNITS:
         require(linked[name] - 0x10010 == original[name] - 0x344e4, f'{name} relative placement changed')
-    require(targets[True] == targets[False] and len(targets[True]) == 64
-            and sum(row[2] for row in targets[True]) == 58, 'Internal calls or callback targets changed')
+    fields = targets[True]
+    require(fields == targets[False] and len(fields) == 359 and sum(k[2] for k in fields) == 115 and
+            sum(v[0] == 'code' for v in fields.values()) == 159, 'Changed internal calls or data targets')
     return dict(sha256=digest, records=records, unique_sites=records - 1, signature=signature,
                 code=sum(x[0] for x in UNITS.values()), publics=sum(x[1] for x in UNITS.values()),
                 absolute=sum(x[2] for x in UNITS.values()), relative=sum(x[3] for x in UNITS.values()),
-                runtime_members=len(CRT), linked=linked, demo=original)
+                runtime_members=len(CRT), graphics_members=len(GRAPH), internal=len(fields),
+                linked=linked, demo=original)
 
 
 if __name__ == '__main__':
@@ -101,13 +186,13 @@ if __name__ == '__main__':
     parser.add_argument('stage', type=Path)
     parser.add_argument('rekit', type=Path)
     parser.add_argument('--reference', type=Path, required=True)
-    parser.add_argument('--controls', type=Path, help='Exact build directory with the 15 loose objects')
+    parser.add_argument('--controls', type=Path, help='Exact build directory with the 21 loose objects')
     parser.add_argument('--repeat', type=Path, help='A second clean stage made with the same compiler')
     args = parser.parse_args()
     results = verify(args.stage, args.rekit, args.reference, args.controls)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
-        for unit in (*UNITS, *DIRECT, 'fronthst'):
+        for unit in (*UNITS, *DIRECT, *DATA, 'fronthst'):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed front-end build')

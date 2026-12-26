@@ -981,17 +981,19 @@ WLINK selects the same 70 runtime modules, with `write` appearing before
 
 ## Linked presentation, sound and settings
 
-The `frontend` target builds eleven complete objects from C. WLIB reads
-[front.lst](front.lst) in reverse placement order because it prepends each
-member. WLINK reads the archive as a file and places the members in physical
-order. [front.rsp](front.rsp) also names four loose objects for square root,
-angle, mouse and VGA services. [fronthst.c](fronthst.c) supplies link-only
-storage and entry points. **Never run this image.**
+The `frontend` target builds 15 complete CODE objects for [front.lib](front.lst).
+WLIB reads the list in reverse order because it prepends each member.
+[WLINK](front.rsp) loads them in physical order. Four loose objects supply
+square root, angle, mouse and VGA services. Two more supply the
+[setup records](../../src/fate/setup_data.c) and weapon animation data.
+[fronthst.c](fronthst.c) provides link-only storage and entry points.
+**Never run this image.**
 
-With matching-decomp 2.5.206 or newer, repeat the following for each kit.
-Add `-Watcom100a work/historical-kit` to both stage commands to use the
-older compiler, linker and CRT. The control directory holds completed
-exact-build objects. Only the verifier reads those objects and the demo.
+Use matching-decomp 2.5.223 or newer. Repeat both stages for the older
+compiler, linker and CRT with `-Watcom100a work/historical-kit`. Include
+the kit's `LIB386/DOS/GRAPH.LIB` alongside `CLIB3R.LIB`. The
+[staging script](build.ps1) checks the graphics library hash for each kit.
+Only the verifier reads the demo and 21 exact-build control objects.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
@@ -999,25 +1001,33 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
 python experiments/conventional/check_front.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
 ```
 
-The demo interval `[0x344e4, 0x36ac2)` moves to `[0x10010, 0x125ee)`.
-All 9,694 bytes retain their relative positions. The archive contains 80
-publics, 396 absolute fields and 180 relative fields. The
-[check](check_front.py) compares all 58 internal calls and six internal
-pointer targets. Both names for timer and audio configuration errors resolve
-to `report_game_error_`. The source objects reference 189 names with 187
-distinct providers in both layouts. Each map selects 64 CLIB3R members.
+The demo interval `[0x344e4, 0x3803e)` moves to `[0x10010, 0x13b6a)`.
+All 15,194 bytes retain their relative positions. The archive contains 114
+publics, 728 absolute fields and 307 relative fields. The
+[check](check_front.py) compares 359 internal targets across the two
+images. These comprise 115 calls, 44 CODE pointers, 120 table references
+and 80 string references. The timer, audio and game error names resolve to
+one function. Four animation names share storage with their respective
+providers. The 315 external names have 309 distinct providers in both
+layouts. Each map selects the same 77 CLIB3R and 59 GRAPH members.
+
+WLINK places the 1,440 bytes of setup and CD strings together at DATA
+offset 4 (demo `0x61c`). The 148 bytes of video defaults and tables precede
+13 weapon animation bytes at `0x730` on 10.5 and `0x720` on the older kit
+(demo `0x12cf0` for the start of the pair). The CRT changes the distance
+between those two ranges. WLINK generates all 13 table pointers.
 
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 576 | 575 | `6149506d91d5740e85d68328f8ccbaf96a2c56b2d093302eac7aec393564b11b` |
-| 10.0a and 10.0 | 575 | 574 | `abc18fb55b7158eed3a8765d36a41e2b9a2eb5b27a21f4a23058074f0a322bfa` |
+| 10.5 | 2,211 | 2,210 | `6e634a2caaf8e57880e2e762816e1c44f2ebaa80456d77dca4fe56451dfd80fb` |
+| 10.0a and 10.0 | 2,188 | 2,187 | `f00a0eee5e286526fab9616664f0b22c544f1939d5b87150d1befa7499705cf9` |
 
-One field crosses a page boundary in each image. Each pair of clean builds
-reproduced every object and the executable. The strict library comparison
-reported eleven different WLIB timestamps and no other differences.
-The historical image also reproduces the demo's 10,832-byte DOS prefix.
-Interpolation, input, palette and all four loose objects were covered by
-earlier trials, leaving 7,569 new CODE bytes and 261 new LE sites.
+One field crosses a page boundary in each 17-page image. Each pair of
+clean builds reproduced the objects and executable. The WLIB members
+differ only in their timestamps. The historical image also reproduces the
+demo's 10,832-byte DOS prefix. Interpolation, input, palette, the weapon
+update and the four loose CODE objects were covered by other trials,
+leaving 12,888 distinct CODE bytes and 576 distinct LE sites here.
 
 ## Linked menus and save slots
 
@@ -1030,7 +1040,7 @@ front end. Each map selects 67 CLIB3R members, the two MATH387R members
 `fchop` and `dosinite`, and EMU387. The [harness](menuhost.c) supplies
 storage and external callbacks. **Never run this image.**
 
-Use matching-decomp 2.5.222 or newer and a Python environment with
+Use matching-decomp 2.5.223 or newer and a Python environment with
 Capstone for verification. Add `-Watcom100a work/historical-kit` to
 both builds for the older compiler, linker and CRT. Only the verifier
 uses the demo and the loose exact-build objects.

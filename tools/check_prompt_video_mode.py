@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 from struct import pack, unpack
 
-import bind_video_prompt as video
+import bind_video_setup as video
 from check_apply_video import (COUNT, HEIGHT, MODE, NAMES, SCRAMBLED, SCRAMBLED_TABLES,
                                SELECTED, STOCK, WIDTH, signed)
 from check_runtime_copy_interiors import mutate_code
@@ -11,7 +11,7 @@ from check_start_hook import DS, image
 from differential import Contract, Machine, Region
 from le_fixups import read_le_fixups
 from match_objects import read_object
-from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, bind_leaf_details, verify_leaf_relocations
+from verify_c_leaf import FUNCTION_ADDRESSES, verify_leaf_relocations
 
 DEFAULT = video.DEFAULT + 0x10000
 SETTINGS = FUNCTION_ADDRESSES['prompt_video_settings_']
@@ -19,14 +19,6 @@ BLANK = b'\xb1' + b' ' * 15 + b'\xb1'
 BORDER = b'\xb1' * 18
 DISPLAY = tuple(name.encode('ascii') for name in NAMES)
 CALLS = ('set_background_color_', 'set_text_color_', 'get_text_color_', 'print_video_text_at_')
-
-
-def settings(blob, base):
-    # The two objects are contiguous. Rebind the settings call when moving both.
-    return bind_leaf_details(blob, 'prompt_video_settings_', DATA_OFFSETS,
-                             address=base + video.SIZE,
-                             functions={**FUNCTION_ADDRESSES,
-                                        'prompt_video_mode_': base + video.PREFIX})
 
 
 def cases():
@@ -89,17 +81,17 @@ def predict(case, via_settings):
     return tuple(events), pack('<hh', selected, len(rows))
 
 
-def exercise(memory, base, group, caller, case, via_settings):
+def exercise(memory, base, group, case, via_settings):
     mode, bright, selected, (width, height), scrambled = case
-    entry = base + (video.SIZE if via_settings else video.PREFIX)
+    entry = base + (video.SETTINGS if via_settings else video.PROMPT)
     saved = ('ebx', 'ecx', 'esi', 'edi', 'ebp') + (('edx',) if via_settings else ())
     machine = Machine(Contract(entry, 0x3fff00, 0x3ff000, 4, preserved=saved,
                                stack_scratch=112, instruction_limit=5000),
-                      group[video.PREFIX:], [Region('selection', SELECTED, 4)],
-                      code_address=base + video.PREFIX)
-    machine.write(base, group[:video.PREFIX])
+                      group[video.PROMPT:video.SETTINGS], [Region('selection', SELECTED, 4)],
+                      code_address=base + video.PROMPT)
+    machine.write(base + video.PROMPT_TABLE, group[video.PROMPT_TABLE:video.PROMPT])
     if via_settings:
-        machine.add_code(base + video.SIZE, caller)
+        machine.add_code(base + video.SETTINGS, group[video.SETTINGS:video.HELP_TEXT])
     machine.write(DS, memory[DS:DS + 0x13000])
     machine.write(DEFAULT, memory[DEFAULT:DEFAULT + 8])
     machine.write(MODE, pack('<iii', mode if via_settings else (mode + 1) % 6, width, height))
@@ -139,7 +131,7 @@ def exercise(memory, base, group, caller, case, via_settings):
         return {'eax': result}
 
     for name in CALLS:
-        machine.stub(FUNCTION_ADDRESSES[name], lambda m, n=name: invoke(m, n))
+        machine.stub(video.relocated(FUNCTION_ADDRESSES[name], base), lambda m, n=name: invoke(m, n))
     registers = dict(ebx=0x73d5b837, ecx=0x23617712, edi=0xf00df055,
                      esi=0xcafebabe, ebp=0x3b420069, edx=0xffe10000 | (bright & 0xffff),
                      eax=0x803d0000 | (int(not bright) if via_settings else mode))
@@ -147,36 +139,30 @@ def exercise(memory, base, group, caller, case, via_settings):
     return result.calls, result.memory['selection']
 
 
-def check(reference, blob, settings_blob):
+def check(reference, blob):
     if not __debug__:
         raise RuntimeError('Assertions must remain enabled')
     memory = image(reference)
     pointers = read_le_fixups(reference)['pointers']
     code, data, refs, _ = video.bind(blob)
     verify_leaf_relocations(code, data | refs, pointers, video.BASE, code_bindings=refs)
-    assert SETTINGS == video.BASE + video.SIZE and WIDTH == MODE + 4 and HEIGHT == MODE + 8
+    assert SETTINGS == video.BASE + video.SETTINGS and WIDTH == MODE + 4 and HEIGHT == MODE + 8
     assert COUNT == SELECTED + 2
-    raw, sites = settings(settings_blob, video.BASE)
-    verify_leaf_relocations(raw, sites, pointers, SETTINGS)
-    variants = [(video.BASE, memory[video.BASE:SETTINGS], memory[SETTINGS:SETTINGS + len(raw)])]
+    variants = [(video.BASE, memory[video.BASE:video.BASE + video.SIZE])]
     for base in (video.BASE, 0x340000):
         group, _, code_refs, _ = video.bind(blob, loaded=True, base=base)
         assert sorted(v for v in code_refs.values() if DEFAULT <= v < DEFAULT + 8) == [
             DEFAULT, DEFAULT + 4, DEFAULT + 6]
-        assert all(base + video.PREFIX <= code_refs[i] < base + video.SIZE
-                   for i in range(0, video.PREFIX, 4))
-        body, sites = settings(settings_blob, base)
-        caller = bytearray(body)
-        for site, target in sites.items():
-            caller[site:site + 4] = pack('<I', target + DS)
-        variants.append((base, group, bytes(caller)))
+        assert all(base + video.PROMPT <= code_refs[i] < base + video.SETTINGS
+                   for i in range(video.PROMPT_TABLE, video.PROMPT, 4))
+        variants.append((base, group))
     assert variants[0] == variants[1]
     tested = 0
     for case in cases():
         for nested in (False, True):
             expected = predict(case, nested)
-            for base, group, caller in variants:
-                actual = exercise(memory, base, group, caller, case, nested)
+            for base, group in variants:
+                actual = exercise(memory, base, group, case, nested)
                 if actual != expected:
                     raise AssertionError((case, nested, base, actual, expected))
             tested += 1
@@ -199,5 +185,4 @@ if __name__ == '__main__':
     parser.add_argument('exe', type=Path)
     parser.add_argument('build', type=Path)
     args = parser.parse_args()
-    check(args.exe.read_bytes(), (args.build / 'vidprmpt.obj').read_bytes(),
-          (args.build / 'prvset.obj').read_bytes())
+    check(args.exe.read_bytes(), (args.build / 'vidsetup.obj').read_bytes())

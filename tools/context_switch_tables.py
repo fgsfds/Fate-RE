@@ -86,10 +86,10 @@ def dispatches(raw, decoded, prefix, tables, internal):
                 raise ValueError('Context branch bypasses switch bounds guard')
         elif ins.address not in result:
             raise ValueError('Context has an untyped indirect transfer')
-    if any(lo<=internal[site]<hi for site in range(0,prefix,4) for lo,hi in protected):
-        raise ValueError('Context slot bypasses switch bounds guard')
     for table,(size,_) in tables.items():
         for site in range(table,table+size,4):
+            if any(lo<=internal[site]<hi for lo,hi in protected):
+                raise ValueError('Context slot bypasses switch bounds guard')
             if internal[site] not in decoded or raw[internal[site]:internal[site]+1]==b'\xc3':
                 raise ValueError('Context table target is not an instruction entry')
     return result
