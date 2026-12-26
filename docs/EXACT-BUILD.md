@@ -220,12 +220,21 @@ separate comparisons and do not run during ordinary development.
 
 After the default build, use the same C and NASM outputs to make an
 independent comparison with **0% precompiled CODE**. No 10.0a kit is
-required. Write the result separately to preserve the default receipt.
+required. Use the pinned Capstone path from the completed build and
+write the result separately to preserve its default receipt.
 
 ```powershell
 $b = "work/ci-build"
-python tools/build_fate_exe.py $b "$b/asm" tools/inputs/demo/dos-stub.bin work/FATE-SOURCE.EXE --no-precompiled-code
-python tools/compare_exe.py "$b/FATE.EXE" work/FATE-SOURCE.EXE
+$saved = $env:PYTHONPATH
+try {
+    $env:PYTHONPATH = (Get-Content "$b/validation.json" -Raw | ConvertFrom-Json).dependencies
+    python tools/build_fate_exe.py $b "$b/asm" tools/inputs/demo/dos-stub.bin work/FATE-SOURCE.EXE --no-precompiled-code
+    if ($LASTEXITCODE) { throw "Source build failed" }
+    python tools/compare_exe.py "$b/FATE.EXE" work/FATE-SOURCE.EXE
+    if ($LASTEXITCODE) { throw "Source comparison failed" }
+} finally {
+    $env:PYTHONPATH = $saved
+}
 ```
 
 This option also works with `tools/build_object_images.py`. It keeps

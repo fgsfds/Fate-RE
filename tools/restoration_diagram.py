@@ -70,7 +70,7 @@ def progress_table(audit, libraries):
         return fill.ljust(24, '░')
 
     rows = ['| Measure | Share of CODE | Progress |', '| --- | ---: | --- |']
-    for name, count in (('C', compiler), ('ASM to reconstruct', assembly - keep),
+    for name, count in (('Restored C', compiler), ('ASM to reconstruct', assembly - keep),
                         ('ASM to keep', keep), ('WMAKE / WLINK', linked),
                         ('Precompiled libraries', vendor)):
         rows.append(f'| {name} | **{100 * count / total:.3f}%** | `{bar(count)}` |')

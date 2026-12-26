@@ -1,4 +1,5 @@
 """Report the active CODE providers while keeping raw assembler placements intact."""
+from bisect import bisect_right
 from collections import Counter
 import json
 
@@ -57,14 +58,22 @@ LIBRARIES = (
 )
 
 
-def library_code_bytes(rows, assembly):
-    """Count disjoint historical selections covered by standalone assembly."""
+def library_code_bytes(rows, assembly, compiled=()):
+    """A selected library range needs an assembly fallback and no C object owner."""
     spans = sorted((int(r['raw_offset'], 16), r['bytes']) for r in assembly)
     selected = sorted((r['address'] + 0x25600 + start, size)
                       for r in rows for start, size in r.get('slices', [[0, r['size']]]))
     if any(size <= 0 for _, size in selected) or any(
             a + n > b for (a, n), (b, _) in zip(selected, selected[1:])):
         raise ValueError('Overlapping historical CODE selections')
+    # Only selected slices are precompiled. A matching member may also contain
+    # parts rebuilt from source. Compare half-open file ranges, including tables.
+    ends = [start + size for start, size in selected]
+    for row in compiled:
+        start = int(row['raw_offset'], 16)
+        index = bisect_right(ends, start)
+        if index < len(selected) and selected[index][0] < start + row['bytes']:
+            raise ValueError(f'Precompiled CODE overlaps a C object at {max(start, selected[index][0]):#x}')
     for start, size in selected:
         covered = sum(max(0, min(start + size, a + n) - max(start, a)) for a, n in spans)
         if covered != size:
@@ -78,6 +87,7 @@ def default_library_counts(directory):
     rows = [(label, json.loads((directory / (name + '.json')).read_text(encoding='utf-8')))
             for label, name in LIBRARIES]
     complete = [row for _, members in rows for row in members]
-    library_code_bytes(complete, spans)
+    compiled = json.loads((directory / 'matching-routines.json').read_bytes())
+    library_code_bytes(complete, spans, compiled['spans'] + compiled.get('non_routine_code_spans', []))
     selected = [(label, library_code_bytes(members, spans)) for label, members in rows]
     return selected, sum(row['size'] for row in complete)

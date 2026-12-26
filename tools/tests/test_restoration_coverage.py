@@ -110,6 +110,8 @@ class CoverageRendering(unittest.TestCase):
             text = restoration_coverage.readme_attribution_text(
                 20000, [('First', 200), ('Second', 800)], 500, 2200, (14000, 1300))
         self.assertIn('391,239 instruction bytes', text)
+        self.assertIn(f'| Restored C | **{100*391239/414639:.3f}%** |', text)
+        self.assertIn('excludes precompiled libraries', text)
         self.assertIn('19,000 standalone', text)
         self.assertIn('(21,000 bytes)', text)
         self.assertIn('| Precompiled libraries | **0.241%** |', text)
@@ -149,8 +151,10 @@ class CoverageRendering(unittest.TestCase):
                         inline_assembly=45, watcom100a_inline_delta=-2), \
              patch.object(checkpoint_report, 'default_library_counts', return_value=([('Library', 7)], 7)):
             for historical, counts in [(False, (93, 45, 138, 7)), (True, (100, 43, 143, 0))]:
-                keys = ('standalone', 'inline', 'combined', 'precompiled')
-                profile = {key: dict(bytes=n) for key, n in zip(keys, counts)}
+                keys = ('standalone', 'inline', 'combined', 'precompiled', 'tables', 'compiler')
+                tables = restoration_coverage.COMPILER_TABLE_BYTES
+                compiler = 414639 - counts[2] - counts[3] - tables
+                profile = {key: dict(bytes=n) for key, n in zip(keys, (*counts, tables, compiler))}
                 checkpoint_report.check_profile(profile, historical)
                 for key in keys:
                     with self.subTest(historical=historical, category=key), self.assertRaisesRegex(
@@ -177,7 +181,7 @@ class CoverageRendering(unittest.TestCase):
             labels.append((name, pct))
             self.assertRegex(bar, r'^`[█▏▎▍▌▋▊▉░]{24}`$')
         self.assertEqual(labels, [
-            ('C', '**75.000%**'), ('ASM to reconstruct', '**5.800%**'),
+            ('Restored C', '**75.000%**'), ('ASM to reconstruct', '**5.800%**'),
             ('ASM to keep', '**15.800%**'), ('WMAKE / WLINK', f'**{scope_bytes()[1] / 5000:.3f}%**'),
             ('Precompiled libraries', '**1.400%**')])
         self.assertIn('`' + '█' * 18 + '░' * 6 + '`', rows[0])
@@ -379,6 +383,27 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('| TASM rasterizer | WLINK | 5,055 | 367 |', details)
         self.assertNotIn('| Color lookup | WLIB |', details)
 
+    def test_selected_library_bytes_never_count_as_restored_c(self):
+        counts = dict(standalone=80, inline=20, combined=100, precompiled=35)
+        with patch.object(restoration_coverage, 'COMPILER_TABLE_BYTES', 15):
+            self.assertEqual(restoration_coverage.restored_c_bytes(1000, counts, 10), 840)
+            with self.assertRaises(ValueError):
+                restoration_coverage.restored_c_bytes(159, counts, 10)
+
+    def test_library_selection_cannot_overlap_a_compiled_instruction_or_table(self):
+        rows = [dict(address=0, size=20, slices=[[2, 5], [8, 4]])]
+        assembly = [dict(raw_offset='0x25600', bytes=20)]
+
+        def span(start, size):
+            return dict(raw_offset=hex(0x25600 + start), bytes=size)
+
+        # C can supply the rest of a matching library member, up to either boundary.
+        neighbors = [span(0, 2), span(7, 1), span(12, 8)]
+        self.assertEqual(library_code_bytes(rows, assembly, neighbors), 9)
+        for start, size in [(0, 3), (2, 5), (6, 2), (7, 2), (11, 1), (0, 20)]:
+            with self.subTest(start=start, size=size), self.assertRaisesRegex(ValueError, 'overlaps a C object'):
+                library_code_bytes(rows, assembly, [span(start, size)])
+
     def test_library_selections_require_disjoint_assembly_ownership(self):
         assembly = [dict(raw_offset='0x25600', bytes=8), dict(raw_offset='0x25608', bytes=8)]
         rows = [dict(address=0, size=16, slices=[[2, 5], [8, 4]])]
@@ -432,6 +457,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertTrue(text.endswith(END))
         split = coverage_text(self.directory, libraries=[('Runtime', 1000)])
         self.assertIn('313,639 bytes', split)
+        self.assertEqual(text.splitlines()[1], split.splitlines()[1])
+        self.assertIn('Restored C', split.splitlines()[1])
         self.assertIn('1,000 bytes (0.241% of CODE)', split)
 
     def test_source_data_has_one_owner_and_reconciles(self):

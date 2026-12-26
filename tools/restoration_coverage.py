@@ -469,15 +469,23 @@ UNATTRIBUTED_BYTES = AUDIT['unattributed']
 COMPILER_TABLE_BYTES = AUDIT['compiler_tables_and_alignment']
 
 
+def restored_c_bytes(total, counts, unknown):
+    """Count instructions emitted from C after separating every other CODE provider."""
+    result = total - counts['precompiled'] - counts['combined'] - COMPILER_TABLE_BYTES - unknown
+    if result < 0 or unknown < 0:
+        raise ValueError('Invalid CODE attribution')
+    return result
+
+
 def attribution_text(c_bytes, asm_bytes, inline=INLINE_BYTES, unknown=UNATTRIBUTED_BYTES,
                      libraries=None):
     total = c_bytes + asm_bytes
-    compiler = c_bytes - inline - unknown - COMPILER_TABLE_BYTES
-    if total != 414639 or min(compiler, inline, unknown, asm_bytes) < 0:
+    if total != 414639:
         raise ValueError('Invalid CODE attribution')
     if libraries is None:
         libraries, _ = default_library_counts(ROOT / 'tools/data')
     counts = assembly_bytes(asm_bytes, inline, sum(n for _, n in libraries))
+    compiler = restored_c_bytes(total, counts, unknown)
     rows = (
         ('Compiler-generated instructions', compiler),
         ('Compiler tables and alignment', COMPILER_TABLE_BYTES),
@@ -533,9 +541,9 @@ def historical_assembly(standalone, inline):
 def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initialized):
     c_data, asm_data = initialized
     total = AUDIT['code_bytes']
-    compiler = total - asm_bytes - INLINE_BYTES - UNATTRIBUTED_BYTES - COMPILER_TABLE_BYTES
     reused = sum(n for _, n in libraries)
     counts = assembly_bytes(asm_bytes, INLINE_BYTES, reused)
+    compiler = restored_c_bytes(total, counts, UNATTRIBUTED_BYTES)
     standalone, known = counts['standalone'], counts['combined']
     historical = historical_assembly(asm_bytes, INLINE_BYTES)
     delta = historical["inline"] - INLINE_BYTES
@@ -566,14 +574,14 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
         'WMAKE / WLINK measures the share compiled and linked in subsystem trials.',
         'It overlaps the source rows.',
         '',
-        f'C generated **{compiler:,} instruction bytes ({100*compiler/total:.3f}%)**.',
+        f'**Restored C** counts {compiler:,} instruction bytes ({100*compiler/total:.3f}%).',
+        'It excludes precompiled libraries, inline and standalone assembly, tables and alignment.',
         f'Compiler tables and alignment account for {COMPILER_TABLE_BYTES:,} more bytes.',
         (f'Unattributed code accounts for {UNATTRIBUTED_BYTES:,} bytes ({100*UNATTRIBUTED_BYTES/total:.3f}%).'
          if UNATTRIBUTED_BYTES else 'All CODE bytes are now accounted for.'),
         '',
         f'Precompiled libraries supply **{reused:,} CODE bytes** ({100*reused/total:.3f}%).',
         f'The selected members come from {members}.' if reused else 'All CODE comes from source.',
-        'These bytes count separately from both assembly and restored C.',
         f'The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match {matched:,} CODE bytes.',
         f'Our source supplies the other {matched-reused:,} bytes of those members.',
         '',
@@ -625,13 +633,16 @@ def coverage_text(directory=ROOT / 'tools/data', *, libraries=None):
     c_data, asm_data = initialized_bytes(data)
     if libraries is None:
         libraries, _ = default_library_counts(directory)
-    counts = assembly_bytes(asm['unique_code_bytes'], 0, sum(n for _, n in libraries))
+    counts = assembly_bytes(asm['unique_code_bytes'], INLINE_BYTES, sum(n for _, n in libraries))
+    compiler = restored_c_bytes(total, counts, UNATTRIBUTED_BYTES)
     return '\n'.join((
         START,
-        f'- [C CODE inventory](../tools/data/matching-routines.json) covers {c["routines"]:,} routines',
-        f'  and compiler-generated tables, totaling {c["unique_code_bytes"]:,} bytes '
-        f'({100*c["unique_code_bytes"]/total:.2f}% of CODE).',
-        '  This includes mixed C/inline-assembly objects, not just assembly-free C.',
+        f'- **Restored C** accounts for {compiler:,} instruction bytes ({100*compiler/total:.3f}% of CODE).',
+        '  It excludes precompiled libraries, assembly, tables and alignment.',
+        f'- The [Watcom object inventory](../tools/data/matching-routines.json) covers {c["routines"]:,} routines',
+        f'  and tables totaling {c["unique_code_bytes"]:,} bytes ({100*c["unique_code_bytes"]/total:.2f}% of CODE).',
+        f'  These mixed C/inline-assembly objects include {INLINE_BYTES:,} inline bytes',
+        f'  and {COMPILER_TABLE_BYTES:,} bytes of compiler tables and alignment.',
         '- [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.',
         f'  The default build uses {counts["standalone"]:,} bytes ({100*counts["standalone"]/total:.3f}% of CODE)',
         '  from standalone assembly, including its tables and alignment.',

@@ -15,7 +15,7 @@ The source figures use the **Default (10.5)** build.
 
 | Measure | Share of CODE | Progress |
 | --- | ---: | --- |
-| C | **90.258%** | `█████████████████████▋░░` |
+| Restored C | **90.258%** | `█████████████████████▋░░` |
 | ASM to reconstruct | **2.075%** | `▌░░░░░░░░░░░░░░░░░░░░░░░` |
 | ASM to keep | **4.190%** | `█░░░░░░░░░░░░░░░░░░░░░░░` |
 | WMAKE / WLINK | **74.774%** | `██████████████████░░░░░░` |
@@ -37,13 +37,13 @@ including runtime code still under review for a verified library match.
 WMAKE / WLINK measures the share compiled and linked in subsystem trials.
 It overlaps the source rows.
 
-C generated **374,246 instruction bytes (90.258%)**.
+**Restored C** counts 374,246 instruction bytes (90.258%).
+It excludes precompiled libraries, inline and standalone assembly, tables and alignment.
 Compiler tables and alignment account for 5,331 more bytes.
 All CODE bytes are now accounted for.
 
 Precompiled libraries supply **9,084 CODE bytes** (2.191%).
 The selected members come from Watcom GRAPH.LIB (3,035), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,877).
-These bytes count separately from both assembly and restored C.
 The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match 18,942 CODE bytes.
 Our source supplies the other 9,858 bytes of those members.
 

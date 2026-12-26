@@ -47,7 +47,7 @@ def bundled_precompiled(build, validation):
     # Exact-only checks pin the inputs without producing a component inventory.
     data = Path(__file__).resolve().parent / 'data'
     pins = validation.get('validation_inputs', {})
-    for name in ('matching-assembly', *(name for _, name in LIBRARIES)):
+    for name in ('matching-assembly', 'matching-routines', *(name for _, name in LIBRARIES)):
         path = data / (name + '.json')
         if pins.get('tools/data/' + path.name) != _digest(path.read_bytes()):
             raise ValueError('Cannot verify saved library selection for ' + path.name)

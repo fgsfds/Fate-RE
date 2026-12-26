@@ -7,7 +7,7 @@ from code_attribution import assembly_bytes, assembly_plan, default_library_coun
 from compare_exe import TARGET_SHA256
 from component_inventory import CODE, CODE_END, inventory
 from restoration_build import digest, write_json
-from restoration_coverage import AUDIT, ROOT, historical_assembly, initialized_bytes
+from restoration_coverage import AUDIT, ROOT, historical_assembly, initialized_bytes, restored_c_bytes
 from restoration_diagram import scope_bytes, linked_sites, DEMO_CODE_SITES
 from validation_workflow import validation_inputs
 
@@ -25,16 +25,18 @@ def breakdown(counts, precompiled=0):
 
 
 def check_profile(profile, historical):
-    """Check the README's assembly and library counts against measured ownership."""
+    """Check reported C, assembly and library shares against actual byte ownership."""
     standalone, inline = AUDIT['standalone_assembly'], AUDIT['inline_assembly']
     if historical:
         expected = historical_assembly(standalone, inline)
     else:
         selected, _ = default_library_counts(ROOT / 'tools/data')
         expected = assembly_bytes(standalone, inline, sum(n for _, n in selected))
+    expected['compiler'] = restored_c_bytes(AUDIT['code_bytes'], expected, AUDIT['unattributed'])
+    expected['tables'] = AUDIT['compiler_tables_and_alignment']
     if any(profile[key]['bytes'] != count for key, count in expected.items()):
         label = 'historical' if historical else 'bundled'
-        raise ValueError(f'Check {label} assembly and library counts in the attribution audit')
+        raise ValueError(f'Check {label} C, assembly and library counts in the attribution audit')
 
 
 def checkpoint(build, markers):
