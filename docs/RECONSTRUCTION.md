@@ -49,8 +49,8 @@ from reconstructed operands.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.
 - [Source DATA inventory](../tools/data/matching-initialized.json) covers
-  95,525 stored bytes. C objects supply 72,983 bytes
-  and assembled blocks supply 22,542 bytes.
+  95,525 stored bytes. C objects supply 75,509 bytes
+  and assembled blocks supply 20,016 bytes.
 - [Watcom font dependency](../tools/data/matching-graphics-font-dependency.json) supplies
   9,406 stored bytes from the pinned `GRAPH.LIB`.
 <!-- restoration-coverage:end -->

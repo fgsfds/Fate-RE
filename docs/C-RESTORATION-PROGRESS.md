@@ -146,8 +146,16 @@ including the renderer context. The six existing renderer passes still
 supply its linked instructions. The last 4,745 bytes have three jump
 tables, 278 DATA fields, 22 CODE fields and 102 relative references.
 The [WLINK trial](../experiments/conventional/README.md#linked-menus-and-save-slots)
-independently verifies 6,399 demo bytes and 373 LE sites in two public
+independently verifies 7,288 demo bytes and 429 LE sites in three public
 ranges. The intervening renderer and its preceding public are excluded.
+
+The [keyboard module](../src/fate/key_bindings.c) compiles six consecutive
+functions, the 719-byte string pool and 1,807 bytes of initialized records
+together. Its 889 CODE bytes already matched separately. The shared source
+replaces five assembled data blocks and lets WLINK resolve 306 symbolic
+pointers. The [fixture](../tools/check_run_key_binding_menu.py) initializes
+the real menu records, restores defaults and checks every scan code against
+all 25 slots. The two input profiles preserve the same CODE and DATA fields.
 
 The [text fixture](../tools/check_menu_text.py) checks the direct and
 chained returns in 21 banner and intro cases. It also rejects changes to

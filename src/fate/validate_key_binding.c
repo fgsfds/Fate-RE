@@ -1,11 +1,7 @@
-#include "bindmenu.h"
+#include "keydata.h"
 
-extern const char *key_scan_names[];
-extern MenuRecord *key_entries[];
 int validate_key_binding(int scan, int slot)
 {
-    int key = scan;
-    int active_slot = slot;
     int binding;
     int status;
     if (scan == 1)
@@ -16,7 +12,7 @@ int validate_key_binding(int scan, int slot)
     do {
         if (key_entries[binding]->detail.binding == scan && binding != slot)
             return -2;
-    } while (++binding < 25);
+    } while (++binding < KEY_ACTION_COUNT);
     status = 1;
     if (scan >= 2 && scan <= 11)
         status = -4;

@@ -139,7 +139,7 @@ check_crusher_sound {exe} {build}/crushers.obj | crushers
 check_edit_save_slot_name {exe} {build}/menuunit.obj | menuunit
 check_run_save_game_menu {exe} {build}/menuunit.obj | menuunit
 check_run_load_game_menu {exe} {build}/menuunit.obj | menuunit
-check_run_key_binding_menu {exe} {build}/keybind.obj | keybind
+check_run_key_binding_menu {exe} {build}/keyunit.obj | keyunit
 check_run_menu_loop {exe} {build}/menuunit.obj | menuunit
 check_save_build_map {exe} {build}/savemap.obj | savemap
 check_load_build_map {exe} {build}/loadmap.obj | loadmap

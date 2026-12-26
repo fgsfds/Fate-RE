@@ -1,4 +1,5 @@
 #include "menucall.h"
+#include "keydata.h"
 
 extern MenuRecord *key_action_entries[];
 extern unsigned key_settings_selection;
@@ -20,7 +21,7 @@ int run_keyboard_settings(void)
         if (!(running = keep_menu_running(run_menu_loop(
                 &key_settings_selection, 3,
                 keep_menu_tile_after_arguments(tile, &key_settings_selection, 3, key_settings_title),
-                key_settings_title, key_action_entries))))
+                key_menu_caption(key_settings_title), key_action_entries))))
             continue;
         switch (key_settings_selection) {
         case 0:

@@ -172,6 +172,12 @@ def data_images(objects, binaries, library):
                 payload, targets = bind_descriptor_defaults(blob)
                 if len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']:
                     raise ValueError('Verified descriptor defaults changed')
+            elif name == 'keyunit.obj':
+                from verify_key_bindings import sections
+                anchor, payload, targets = sections(blob)[row['object_segment']]
+                if (DATA_OFFSETS[anchor] != int(row['ds_offset'], 16)
+                        or len(targets) != row['le_targets'] or digest(payload) != row['payload_sha256']):
+                    raise ValueError('Verified keyboard menu data changed')
             elif 'object_data_offset' in row:
                 segments, _ = read_object(blob)
                 data, = (bytes(s['data']) for s in segments[1:] if s['cls'] == 'DATA' and s['data'])

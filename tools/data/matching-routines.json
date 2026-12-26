@@ -26793,8 +26793,8 @@
     },
     {
       "symbol": "initialize_key_menu_",
-      "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object": "keyunit.obj",
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "sha256": "4586c0c4b28c7e89e9243ddaac7c955d99b08040ee39e74873333a8f1f670953",
       "raw_offset": "0x5f945",
       "loaded_address": "0x3a345",
@@ -26803,8 +26803,8 @@
     },
     {
       "symbol": "validate_key_binding_",
-      "object": "keyvalid.obj",
-      "object_sha256": "b2f397e01fb1d10bf592ec7287a525a57e997ef1ba7cdedc5b1df000ce2437de",
+      "object": "keyunit.obj",
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "sha256": "634c750c556e047f8ea635ac14e6e0a1aa2c916a355a3f9ae00b99a31c03f5e7",
       "raw_offset": "0x5f9b0",
       "loaded_address": "0x3a3b0",
@@ -26813,8 +26813,8 @@
     },
     {
       "symbol": "reset_key_bindings_",
-      "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object": "keyunit.obj",
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "sha256": "2db50bd1eb11c63085a1768b7cefea1761586c1ae7d8178e71dfc56db44b5f5b",
       "raw_offset": "0x5fa2c",
       "loaded_address": "0x3a42c",
@@ -26823,8 +26823,8 @@
     },
     {
       "symbol": "confirm_reset_key_bindings_",
-      "object": "cfmreset.obj",
-      "object_sha256": "f550946619a0a814255ee2336a3e0e2d5753a6b9a5c407ee50936610a2986af7",
+      "object": "keyunit.obj",
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "sha256": "9a93b69410dc2bc619f9330afa1597330bcbe42d09970cca806fd6e28c29760d",
       "raw_offset": "0x5fa43",
       "loaded_address": "0x3a443",
@@ -26833,8 +26833,8 @@
     },
     {
       "symbol": "run_key_binding_menu_",
-      "object": "keybind.obj",
-      "object_sha256": "2ba2083393ec71f1ce01bcc0494cb54c71a395f12f5d97b6d9afcd2cf9ff6685",
+      "object": "keyunit.obj",
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "sha256": "ecbf7fb68a5b7b03712a98ed0d1ce709d2d838d807851ee5a3c3845d19da25a8",
       "raw_offset": "0x5fa92",
       "loaded_address": "0x3a492",
@@ -26843,8 +26843,8 @@
     },
     {
       "symbol": "run_keyboard_settings_",
-      "object": "keyset.obj",
-      "object_sha256": "e5ead2a54bf444bed907e816a752ca4a6cf97e60307fb7894a7006b6ed02bda1",
+      "object": "keyunit.obj",
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "sha256": "4f86412c9fe3c966f02933c3c674ac0cb6aa7172fc9acea7768da8034cf9bbd5",
       "raw_offset": "0x5fc5c",
       "loaded_address": "0x3a65c",
@@ -26854,7 +26854,7 @@
     {
       "symbol": "initialize_demo_menu_",
       "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object_sha256": "f47f192aba66477fecb1919bac996a20f5a62f0f99a0af7b4eee3e6d999da993",
       "sha256": "85661708a9aa8ab0d4a95d5b698991be8971f2dbf28b26263526c243b7980349",
       "raw_offset": "0x5fcbe",
       "loaded_address": "0x3a6be",
@@ -26874,7 +26874,7 @@
     {
       "symbol": "initialize_help_menus_",
       "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object_sha256": "f47f192aba66477fecb1919bac996a20f5a62f0f99a0af7b4eee3e6d999da993",
       "sha256": "bab08c5949cc4598c150f62e3382ff0774fbc3c7cd3ef0f8574f22e99e80f12b",
       "raw_offset": "0x5fce8",
       "loaded_address": "0x3a6e8",
@@ -26954,7 +26954,7 @@
     {
       "symbol": "initialize_mouse_menus_",
       "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object_sha256": "f47f192aba66477fecb1919bac996a20f5a62f0f99a0af7b4eee3e6d999da993",
       "sha256": "41760cc5d82eab3b35ed1f51df6a2e56738fca4ee01f200d8e2dd3359fb36070",
       "raw_offset": "0x5ff24",
       "loaded_address": "0x3a924",
@@ -27014,7 +27014,7 @@
     {
       "symbol": "initialize_difficulty_menu_",
       "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object_sha256": "f47f192aba66477fecb1919bac996a20f5a62f0f99a0af7b4eee3e6d999da993",
       "sha256": "93f2d02ab591ba73a64e80a5ddf9a9aae5eadb3d0b5ad9f2dcaffe7ec1d48925",
       "raw_offset": "0x60444",
       "loaded_address": "0x3ae44",
@@ -27034,7 +27034,7 @@
     {
       "symbol": "initialize_audio_menu_",
       "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object_sha256": "f47f192aba66477fecb1919bac996a20f5a62f0f99a0af7b4eee3e6d999da993",
       "sha256": "228f59aab0a5baeca82c06d17fa8b27e4511b11c060178fede4bec981c8ff321",
       "raw_offset": "0x60504",
       "loaded_address": "0x3af04",
@@ -27054,7 +27054,7 @@
     {
       "symbol": "initialize_control_limits_menu_",
       "object": "menuinit.obj",
-      "object_sha256": "36b76eaf838acdecf9cc0b4c07cc9b5d4100e338227462d095a56092f41efa12",
+      "object_sha256": "f47f192aba66477fecb1919bac996a20f5a62f0f99a0af7b4eee3e6d999da993",
       "sha256": "5dd387466e3f476c33e9342a368cfd9e0bf86a7506972385eb0d9c66ec4084bf",
       "raw_offset": "0x60634",
       "loaded_address": "0x3b034",

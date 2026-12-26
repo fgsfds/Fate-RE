@@ -397,6 +397,14 @@ def decode(blob, symbol, marked, tables=()):
             raise ValueError('Fixup spans opcode or marker boundary')
         if item.target[0] == 2:
             target = externals[item.target[1]]
+        elif symbol == 'run_key_binding_menu_' and item.target[0] == 0:
+            from hashlib import sha256
+            from verify_key_bindings import pool_anchor
+            if insn.size != 5 or insn.bytes[0] != 0x68 or site != insn.address + 1:
+                raise ValueError('Unexpected menu string argument')
+            name = pool_anchor(segments, item, insn.bytes[1:])
+            digest = sha256(segments[item.target[1]]['data']).hexdigest()
+            target = f'CONST {name} {digest}'
         elif any(t.segment == segment and t.key_field == item.offset for t in tables):
             if insn.size != 5 or insn.bytes[0] != 0xbf or site != insn.address + 1:
                 raise ValueError('Switch key pointer is not a mov edi instruction')

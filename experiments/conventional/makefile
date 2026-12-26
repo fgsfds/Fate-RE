@@ -227,10 +227,14 @@ menuunit.obj : menuunit.c trimtext.c gamemenu.c menugly.c statusbn.c &
                mainmenu.c menurec.h menucall.h saverow.h dosio.h
     $(CC) menuunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
 
+keyunit.obj : keyunit.c keyvalid.c cfmreset.c keybind.c keyset.c keydata.h &
+              bindmenu.h menuinit.h menurec.h menucall.h
+    $(CC) keyunit.c $(CFLAGS) /dFATE_DOS_SHORT_NAMES /fo=$@
+
 menuhost.obj : menuhost.c saverow.h menurec.h
     $(CC) menuhost.c /4r /s /od /bt=dos /fo=$@
 
-menus.lib : menuunit.obj menus.lst
+menus.lib : menuunit.obj keyunit.obj menus.lst
     $(AR) menus.lib /n /b @menus.lst
 
 menus.exe : menus.lib menuhost.obj menus.rsp

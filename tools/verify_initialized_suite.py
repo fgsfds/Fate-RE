@@ -78,6 +78,8 @@ def verify(exe, directory, binaries):
     from check_start_hook import image
     loaded = image(exe)
     pointers = read_le_fixups(exe)['pointers']
+    from verify_key_bindings import verify as verify_keys
+    rows.extend(verify_keys(exe, (directory/'keyunit.obj').read_bytes(), loaded, pointers))
     # These C tables have no pointer fields. Check each public and the loaded bytes.
     from match_objects import read_object
     from omf_fixups import read_fixups
@@ -157,7 +159,6 @@ def verify(exe, directory, binaries):
         ('audio driver exchange and mixer state', 'audio_mixer_state.bin', 0xb210c, 0x16b0c, 324),
         ('real-mode IPX callback stored in DATA', 'ipx_receive_callback.bin', 0xaf466, 0x13e66, 384),
         ('Build video and capture defaults', 'video_state_defaults.bin', 0xaf5e6, 0x13fe6, 446),
-        ('keyboard binding defaults', 'key_binding_defaults.bin', 0xaec1c, 0x1361c, 58),
         ('input and audio pan defaults', 'audio_pan_defaults.bin', 0xae228, 0x12c28, 200),
         ('HMI status messages', 'hmi_status_messages.bin', 0x9d24a, 0x1c4a, 566),
         ('HMI driver modes and selectors', 'hmi_driver_tables.bin', 0xb2064, 0x16a64, 32),
@@ -174,7 +175,6 @@ def verify(exe, directory, binaries):
         ('actor restoration diagnostic', 'restore_actor_message.bin', 0x9b9e0, 0x3e0, 43),
         ('navigation and puzzle state defaults', 'navigation_puzzle_defaults.bin', 0xadde4, 0x127e4, 16),
         ('level transition defaults and board names', 'level_name_defaults.bin', 0x9d62c, 0x202c, 561),
-        ('key names and action captions', 'key_binding_captions.bin', 0x9c384, 0xd84, 719),
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),
         ('level board transition diagnostics', 'level_board_transition_messages.bin', 0x9b888, 0x288, 71),
@@ -242,9 +242,6 @@ def verify(exe, directory, binaries):
         ('difficulty_audio_control_menus.bin', 0x13a89, 287,
          (*range(10, 199, 21), *range(218, 281, 21)), 0x80000),
         ('graphics_mode_device_map.bin', 0x141c4, 138, range(2, 134, 6), 0x80000),
-        ('key_scan_name_pointers.bin', 0x13154, 1024, range(0, 1024, 4), 0x80000),
-        ('key_binding_action_table.bin', 0x13554, 200, range(4, 204, 8), 0x80000),
-        ('key_binding_menu_records.bin', 0x13656, 525, range(3, 528, 21), 0x80000),
         ('video_configuration_defaults.bin', 0x12cf4, 144, range(36, 84, 4), 0x80000),
         ('main_menu_records.bin', 0x12e18, 828,
          (*range(3, 465, 21), 507, 528, *range(719, 824, 21)), 0x80000),

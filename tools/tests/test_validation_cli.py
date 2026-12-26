@@ -107,6 +107,24 @@ class TargetedFixtureModes(unittest.TestCase):
                 restore.targeted(args, ['navdata'])
             self.assertEqual(json.loads((build / 'targeted-validation.json').read_bytes())['status'], 'pending')
 
+    def test_keyboard_checks_code_and_both_data_segments_without_fixtures(self):
+        with TemporaryDirectory() as directory, ExitStack() as stack, redirect_stdout(StringIO()):
+            build = Path(directory)
+            args = SimpleNamespace(build=build, reference=Path('original.exe'), command='batch',
+                                   fixtures=False, jobs=1)
+            (build / 'keyunit.obj').write_bytes(b'keyboard')
+            stack.enter_context(patch.object(restore, 'verified_reference', return_value=b'original'))
+            stack.enter_context(patch.object(restore, 'compile_units', return_value={}))
+            stack.enter_context(patch.object(restore, 'assert_fresh', return_value={'keyunit': {'key': 'fresh'}}))
+            stack.enter_context(patch('validation_workflow.validation_inputs', return_value={}))
+            code = stack.enter_context(patch.object(restore, 'verify_objects', return_value=[{'bytes': 889}]))
+            data = stack.enter_context(patch('verify_key_bindings.verify', return_value=[{'bytes': 719}, {'bytes': 1807}]))
+            report = restore.targeted(args, ['keyunit'])
+            code.assert_called_once_with(args.reference, build, {'keyunit'})
+            data.assert_called_once_with(b'original', b'keyboard')
+            self.assertEqual(report['initialized_data']['keyunit']['bytes'], 2526)
+            self.assertEqual(report['routines'], [{'bytes': 889}])
+
     def test_targeted_dependencies_and_fixtures_are_only_loaded_on_request(self):
         for requested in (False, True):
             with self.subTest(fixtures=requested), TemporaryDirectory() as directory, \

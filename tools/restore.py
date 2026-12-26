@@ -422,6 +422,11 @@ def targeted(args, names):
             data[name] = SCALAR_OBJECTS[name](exe, (args.build / (name + '.obj')).read_bytes())
         code = set(names) - data.keys()
         rows = verify_objects(args.reference, args.build, code) if code else []
+        if 'keyunit' in code:
+            # The same object supplies complete CODE, CONST and _DATA segments.
+            from verify_key_bindings import verify
+            parts = verify(exe, (args.build / 'keyunit.obj').read_bytes())
+            data['keyunit'] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
     # Byte/LE verification needs only stdlib; install/reuse emulator dependencies
     # only when fixtures are requested and this object has a registered fixture.
     checks = []

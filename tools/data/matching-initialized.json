@@ -445,14 +445,6 @@
       "ds_offset": "0x13fe6"
     },
     {
-      "kind": "keyboard binding defaults",
-      "binary": "key_binding_defaults.bin",
-      "bytes": 58,
-      "payload_sha256": "4c58f572aa188c05a537e2e2d98408b1f597cbfacc989745110042f7c9f84415",
-      "raw_offset": "0xaec1c",
-      "ds_offset": "0x1361c"
-    },
-    {
       "kind": "input and audio pan defaults",
       "binary": "audio_pan_defaults.bin",
       "bytes": 200,
@@ -611,12 +603,16 @@
       "object_content_sha256": "d738682ff9f7e1fae0450708d3f4c128701dbe09714729ce6966e3c569da2fb7"
     },
     {
-      "kind": "key names and action captions",
-      "binary": "key_binding_captions.bin",
+      "kind": "keyboard menu strings",
+      "object": "keyunit.obj",
+      "object_segment": "CONST",
       "bytes": 719,
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
       "payload_sha256": "fea625473aa529ccb41f9921a8306c894c24d67679484e3a2572871a52d7e7f6",
       "raw_offset": "0x9c384",
-      "ds_offset": "0xd84"
+      "ds_offset": "0xd84",
+      "le_targets": 0,
+      "object_content_sha256": "34f8fa847cec979c97ee050b51cb723b4c3e61695aa56ba30194f9b526edf10f"
     },
     {
       "kind": "main menu captions",
@@ -926,31 +922,16 @@
       "le_targets": 22
     },
     {
-      "kind": "key scan name pointers",
-      "binary": "key_scan_name_pointers.bin",
-      "bytes": 1024,
-      "payload_sha256": "88b0068c5a90f184b850cb30a8ebbe14c35422b339bf269345ec8a3ddbd4bcf6",
+      "kind": "keyboard menu tables",
+      "object": "keyunit.obj",
+      "object_segment": "_DATA",
+      "bytes": 1807,
+      "object_sha256": "9f192206d9def426cc8fa12710402fe0d58367263f748740c8499b4345fdb242",
+      "payload_sha256": "e65a4b1e9b18abe8d5a369152698f7ecd7675664d9ef0b3bbb2f028003300f16",
       "raw_offset": "0xae754",
       "ds_offset": "0x13154",
-      "le_targets": 256
-    },
-    {
-      "kind": "key binding action table",
-      "binary": "key_binding_action_table.bin",
-      "bytes": 200,
-      "payload_sha256": "b447a6e21443fc928fa2bfd2e2bd46a805d9a374bd72fd92b996c444c1bf75bb",
-      "raw_offset": "0xaeb54",
-      "ds_offset": "0x13554",
-      "le_targets": 25
-    },
-    {
-      "kind": "key binding menu records",
-      "binary": "key_binding_menu_records.bin",
-      "bytes": 525,
-      "payload_sha256": "023ac571e27e7a634b29787fcdad633bfba433b5b0227ecb72a5b0f46d35cc35",
-      "raw_offset": "0xaec56",
-      "ds_offset": "0x13656",
-      "le_targets": 25
+      "le_targets": 306,
+      "object_content_sha256": "34f8fa847cec979c97ee050b51cb723b4c3e61695aa56ba30194f9b526edf10f"
     },
     {
       "kind": "video configuration defaults",

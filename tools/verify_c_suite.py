@@ -131,7 +131,9 @@ GRAPHICS_STATE = (
 MENU_STATE = ('video_mode_name_',)
 MENU_ENTRIES = ('initialize_demo_menu_', 'initialize_difficulty_menu_', 'initialize_audio_menu_',
                 'initialize_control_limits_menu_', 'initialize_help_menus_',
-                'initialize_mouse_menus_', 'initialize_key_menu_', 'reset_key_bindings_')
+                'initialize_mouse_menus_')
+KEY_BINDINGS = ('initialize_key_menu_', 'validate_key_binding_', 'reset_key_bindings_',
+                'confirm_reset_key_bindings_', 'run_key_binding_menu_', 'run_keyboard_settings_')
 OBJECT_NAMES.update({symbol: 'palfade' for symbol in PALETTE_FADE})
 OBJECT_NAMES['tolower_'] = 'asciilow'
 OBJECT_NAMES.update({'float_positive_zero_': 'fltedge', 'float_largest_finite_': 'fltedge'})
@@ -158,7 +160,7 @@ OBJECT_NAMES['pushmove_'] = 'pushmove'
 OBJECT_NAMES['copytilepiece_'] = 'tilecopy'
 OBJECT_NAMES['preparemirror_'] = 'prepmir'
 OBJECT_NAMES['load_art_files_'] = 'loadart'
-OBJECT_NAMES['run_key_binding_menu_'] = 'keybind'
+OBJECT_NAMES.update(dict.fromkeys(KEY_BINDINGS, 'keyunit'))
 ENV_COPY_ENTRIES = (
     'env_scan_strings_',
     'env_allocate_and_copy_',
@@ -398,10 +400,7 @@ OBJECT_NAMES['sectors_share_portal_'] = 'gamekeys'
 OBJECT_NAMES['draw_status_banner_'] = 'menuunit'
 OBJECT_NAMES['draw_small_tile_text_'] = 'menuunit'
 OBJECT_NAMES['preload_game_tiles_'] = 'pretiles'
-OBJECT_NAMES['confirm_reset_key_bindings_'] = 'cfmreset'
 OBJECT_NAMES['run_mouse_settings_'] = 'mouseset'
-OBJECT_NAMES['run_keyboard_settings_'] = 'keyset'
-OBJECT_NAMES['validate_key_binding_'] = 'keyvalid'
 OBJECT_NAMES['initialize_game_menus_'] = 'menuunit'
 CONFIG_READERS = ('read_configuration_boolean_', 'read_configuration_integer_',
                   'read_configuration_string_')
@@ -4240,7 +4239,8 @@ GROUPS = {
     'state': (8, MENU_STATE),
     'cfgunit': (2836, CONFIGURATION),
     'audset': (175, AUDIO_SETTINGS),
-    'menuinit': (466, MENU_ENTRIES),
+    'menuinit': (336, MENU_ENTRIES),
+    'keyunit': (889, KEY_BINDINGS),
     'boardvp': (209, ('initialize_board_sprite_state_',)),
     'gameinit': (219, ('initialize_game_subsystems_',)),
     'ripinit': (181, ('initialize_ripple_tables_',)),
@@ -4262,10 +4262,7 @@ GROUPS = {
     'spawnpos': (507, ('find_spawn_position_',)),
     'telepdst': (501, ('resolve_teleport_destination_',)),
     'pretiles': (295, ('preload_game_tiles_',)),
-    'cfmreset': (79, ('confirm_reset_key_bindings_',)),
     'mouseset': (98, ('run_mouse_settings_',)),
-    'keyset': (98, ('run_keyboard_settings_',)),
-    'keyvalid': (124, ('validate_key_binding_',)),
     'textvid': (29, TEXT_VIDEO),
     'vesares': (32, ('reset_vesa_state_',)),
     'gamecfg': (532, GAME_CONFIG),
@@ -4359,7 +4356,7 @@ def verify_compiler_groups(exe, directory, names=None):
             if name == 'presgrp' and LEAVES[symbol][0] != presentation_raw() + offset:
                 raise ValueError('Presentation group must stay contiguous')
             # These complete objects retain Watcom's local jumps without rebinding.
-            if name in ('cfgunit', 'sprlists', 'sprmake') and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
+            if name in ('cfgunit', 'sprlists', 'sprmake', 'keyunit') and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
             offset += LEAVES[symbol][1]
@@ -4368,6 +4365,10 @@ def verify_compiler_groups(exe, directory, names=None):
             continue
         if offset != size:
             raise ValueError(f'Unexpected span sizes for {name}')
+        if name == 'keyunit':
+            from verify_key_bindings import sections
+            sections((directory/'keyunit.obj').read_bytes(), layout=layout)
+            continue
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
     for name,size,public in (('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_')):
         if selected(name):

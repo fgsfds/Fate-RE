@@ -2263,7 +2263,7 @@ DATA_OFFSETS.update({
     '_key_menu_title': 0x10a0,
     '_key_menu_prompt': 0x10b0,
     '_key_menu_rejected': 0x10bc,
-    '_key_action_labels': 0x13558,
+    '_key_actions': 0x13554,
     '_key_bindings_one_based': 0x1363c,
     '_key_forward': 0x1363d,
     '_key_entries_one_based': 0x1741f0,
@@ -3935,16 +3935,23 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             bindings[offset] = value
             generated_code_bindings[offset] = value
             continue
-        if fix.location != 9 or fix.target[0] != 2:
+        # WCC pools the empty label used by the menu and scan code zero.
+        # Use the original DATA anchor for this module's local CONST segment.
+        pooled = (public_name == 'run_key_binding_menu_' and fix.target[0] == 0)
+        if fix.location != 9 or (fix.target[0] != 2 and not pooled):
             raise ValueError('Unsupported leaf relocation')
         # Small-model Watcom emits frame-by-target near calls. Both addresses
         # are in the same CODE object, so their displacement needs no frame base.
         small_model_call = (fix.frame == (5, None) and fix.relative
                             and not fix.displacement and offset > 0
                             and code[offset-1:offset+4] == b'\xe8\x00\x00\x00\x00')
-        if not 0 < fix.target[1] < len(externals):
+        if pooled:
+            from verify_key_bindings import pool_anchor
+            name = pool_anchor(segments, fix, code[offset:offset+4])
+        elif not 0 < fix.target[1] < len(externals):
             raise ValueError('External index outside table')
-        name = externals[fix.target[1]]
+        else:
+            name = externals[fix.target[1]]
         is_code_pointer = not fix.relative and name in (absolute_code or {})
         data_name, opcode = SMALL_MODEL_DATA_REFERENCES.get(public_name, {}).get(offset, (None, b''))
         small_model_data = (fix.frame == (5, None) and not fix.relative

@@ -14,10 +14,10 @@ def fixture(second=4, size=8):
 
 
 class CompilerGroups(unittest.TestCase):
-    def test_whole_configuration_and_sprite_lists_require_contiguous_placement(self):
+    def test_whole_game_modules_require_contiguous_placement(self):
         from unittest.mock import patch
         from verify_c_suite import verify_compiler_groups
-        for unit, count in (('cfgunit', 20), ('sprlists', 9), ('sprmake', 5)):
+        for unit, count in (('cfgunit', 20), ('sprlists', 9), ('sprmake', 5), ('keyunit', 6)):
             size, symbols = GROUPS[unit]
             self.assertEqual(len(symbols), count)
             position = origin = LEAVES[symbols[0]][0]

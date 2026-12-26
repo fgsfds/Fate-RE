@@ -1,4 +1,8 @@
 # Source stem and short DOS name for C files included by other units.
+fate/validate_key_binding keyvalid
+fate/confirm_reset_key_bindings cfmreset
+fate/run_key_binding_menu keybind
+fate/run_keyboard_settings keyset
 fate/append_sprite_event event
 fate/record_lookups reclook
 fate/lookup_type_index type

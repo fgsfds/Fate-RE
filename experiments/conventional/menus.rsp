@@ -6,3 +6,4 @@ file menus.lib
 file menuhost.obj
 alias draw_menu_entries_=menu_shared_return_
 alias _status_character_width=_small_text_character_widths
+alias format_string_=sprintf_

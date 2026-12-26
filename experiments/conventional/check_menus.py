@@ -6,35 +6,37 @@ import json
 from pathlib import Path
 
 from check_library import Archive, CLIB105, LEGACY, batch_scopes, check_units, compare_archive
+from check_storage import data_scopes
 from verify import DEMO, report, require
 
 
 # Physical order, size, public count, absolute and relative fields, demo address.
-UNITS = {'menuunit': (8101, 29, 434, 162, 0x383a0)}
+UNITS = {'menuunit': (8101, 29, 434, 162, 0x383a0), 'keyunit': (889, 6, 56, 15, 0x3a345)}
 # show_intro shares its OMF public span with the following renderer table.
 # Exclude both that span and the private renderer from the independent totals.
 PROVEN = {'trim_and_uppercase_': (1654, 9, 73, 34, 0x383a0),
           'reset_menu_animation_clock_': (4745, 18, 300, 102, 0x390bc)}
 ENDS = {'trim_and_uppercase_': ('draw_animated_intro_', 51, 50),
         'reset_menu_animation_clock_': ('dispatch_main_menu_', 136, 136)}
-CRT = ('strlen', 'strupr', 'strcpy', 'set386', 'sprintf', 'toupper', 'open', 'lseek', 'write', 'close', 'read',
-       'accss', 'cstrt386', '__stos', 'prtf', 'isatt', 'seterrno', 'dosret', 'umaskval',
+CRT = ('sprintf', 'strlen', 'strupr', 'strcpy', 'set386', 'toupper', 'open', 'lseek', 'write', 'close', 'read',
+       'accss', 'cstrt386', 'prtf', '__stos', 'isatt', 'seterrno', 'dosret', 'umaskval',
        'iomode', 'iob', 'stack386', 'stk386', '_clse', 'cmain386', 'inirt386', 'seg386',
        'crwd386', 'itoa', 'noefgfmt', 'ltoa', 'errno', 'stinit', 'xmsg', 'cinit', '___argc',
        'exit', 'initfile', 'ioexit', 'enterdb', 'amblksiz', 'nmalloc', 'allocfp', 'fclose',
        'memalloc', 'grownear', 'nmemneed', 'heapmod', 'nfree', 'gtpid', 'flush', 'ftell',
        'remove', 'minreal', 'heapen', 'sbrk386', 'qwrit', 'tell', 'unlnk')
 IMAGES = {
-    LEGACY: (10832, 599, '4aa44ce9052ce2bb5ab56a2a3b63c7e82948a1af8f6db8b74de0c75861c209da'),
-    CLIB105: (11392, 600, '915fc8980b13465a7ba591f12f83de957070e3abac15db94b783f5377182825b'),
+    LEGACY: (10832, 961, 'c2a4177019d62c136457ad6bcba5a75d8844e57578f392225cd956a115ed4727'),
+    CLIB105: (11392, 962, '3c433b81ccf4585718935408062d5156b3f3f144ae98634fa81e43f53ab23b63'),
 }
 SIGNATURES = {
     LEGACY: 'deb9764ff3deae962026d7d28d6238712610f942cfc351caa51bea815fadaf1d',
     CLIB105: 'e15036e9c5bebe37f1d4f9bc1cf42eb1b3bd15f1ca694c52605b831ad22f514f',
 }
-MENUS = Archive('menus', UNITS, CRT, {'menuhost.obj': (768, 0x11fb5)}, (2, 65, 190),
+MENUS = Archive('menus', UNITS, CRT, {'menuhost.obj': (726, 0x1232e)}, (3, 69, 214),
                 aliases={'draw_menu_entries_': 'menu_shared_return_',
-                         '_status_character_width': '_small_text_character_widths'})
+                         '_status_character_width': '_small_text_character_widths',
+                         'format_string_': 'sprintf_'})
 
 
 def scope_digest(scopes):
@@ -109,6 +111,62 @@ def check_demo(rekit, lib, reference, image, digest, linked):
     return positions, len(fields)
 
 
+def keyboard(stage, rekit, reference, image, digest, controls):
+    """Prove the second archive member in the native link and at the original addresses."""
+    lib = stage / 'menus.lib'
+    obj = stage / 'keyunit.obj'
+    for section in ('CONST', '_DATA'):
+        result = report(rekit, 'diff', obj, lib, '--segment', section, '--actual-member', '2')
+        require(result['bytes_equal'] and result['relocations_equal'], f'Changed archived {section}')
+    scope, = data_scopes(stage, rekit, controls, ('keyunit',),
+                         'e7f84ec504f3912b784c118a8bc3d4e0d6afc48330278865d159a1003e7486ff')
+    require(scope['relocations'] == 306, 'Changed keyboard table fields')
+    for demo, exe, source in ((False, image, lib), (True, reference, obj)):
+        opts = (['--compare-providers', image] if demo else
+                ['--wlink-map', stage / 'menus.map', '--wlink-aliases', stage / 'menus.rsp', '--require-clean-map'])
+        result = report(rekit, 'omf-candidates', exe, source, '--segment', '_TEXT',
+                        '--with-data', '2', source, '--peer-companions', *opts)
+        if demo:
+            peers = result['provider_comparison']
+            require(peers['equal'] and peers['control_sha256'] == digest and
+                    (peers['external_names'], peers['providers']) == (29, 29), 'Keyboard providers')
+        else:
+            proof = result['wlink_map']
+            require((proof['supported_placements'], proof['public_names'], proof['referenced_names']) ==
+                    (3, 41, 214) and not proof['unsupported_inputs'], 'Keyboard map evidence')
+        code, data = result['inputs']
+        member = None if demo else 2
+        positions = []
+        for unit, size, offset, peer in ((code, 889, 0x2a345 if demo else 0x1fb5, 2),
+                                         (data, 1807, 0x13154 if demo else 0x328, 1)):
+            match, = [m for m in unit['matches'] if m['member'].get('ordinal') == member]
+            pos, = match['placements']
+            require((match['segment']['size'], pos['offset']) == (size, offset), 'Keyboard segment position')
+            pool, = [c for c in pos['companions'] if c['segment']['name'] == 'CONST']
+            require((pool['status'], pool['object'], pool['offset'], pool['segment']['size'], pool['sha256']) ==
+                    ('bytes_equal', 2, 0xd84 if demo else 4, 719,
+                     'fea625473aa529ccb41f9921a8306c894c24d67679484e3a2572871a52d7e7f6'),
+                    'Keyboard string pool')
+            require([c['input'] for c in pos['companions'] if c['status'] == 'matched_segment'] == [peer],
+                    'Missing independent keyboard segment match')
+            positions.append(pos)
+        text, table = positions
+        links = result['correlations']
+        require(not links['conflicts'] and not links['competing_starts'] and
+                {r['symbol'] for r in links['data_links']} ==
+                {'_active_key_bindings', '_default_key_bindings', '_key_actions', '_key_records', '_key_scan_names'},
+                'Changed keyboard data consumers')
+        require(len(text['bindings']) == 71 and len(table['bindings']) == 306 and
+                [b['addend'] for b in text['bindings'] if b['target'].get('external') == '_key_actions'] == [4]*4,
+                'Keyboard field counts or action labels')
+        menu_base = 0x283a0 if demo else 0x10
+        calls = Counter((b['target']['external'], b['offset'] - menu_base)
+                        for b in text['bindings'] if b['relative'] and menu_base <= b['offset'] < text['offset'])
+        require(calls == {('run_menu_loop_', 4763): 3, ('draw_menu_frame_', 4465): 2},
+                'Keyboard dialog calls')
+    return dict(code=889, constants=719, tables=1807, data_sites=306, providers=29)
+
+
 def verify(stage, rekit, reference, controls=None):
     demo = reference.read_bytes()
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
@@ -125,7 +183,9 @@ def verify(stage, rekit, reference, controls=None):
         require(demo[:header] == image.read_bytes()[:header], 'DOS stub or alignment changed')
     lib = stage / 'menus.lib'
     scopes = batch_scopes(rekit, lib, UNITS, controls if key == CLIB105 else None)
-    signature = scope_digest(scopes)
+    signature = scope_digest({'menuunit': scopes['menuunit']})
+    require(scope_digest({'keyunit': scopes['keyunit']}) ==
+            'a459b923396f133f26e7a9aff8ec9f6c77ff09109fb5e323d8dfaaffee6fb315', 'Keyboard CODE or fixups')
     require(signature == SIGNATURES[key], 'Changed menu CODE, symbols or ordered OMF fields')
     if controls and key == LEGACY:
         # The exact-build object uses 10.5. Only the uncounted renderer can
@@ -145,16 +205,22 @@ def verify(stage, rekit, reference, controls=None):
     fields = {}
 
     def bindings(unit, pos, original):
-        fields.update(internal(pos))
+        if unit == 'menuunit':
+            fields.update(internal(pos))
+            calls = [(r['site'], r['target']['external'], r['offset'] - 0x1fb5)
+                     for r in pos['bindings'] if r['relative'] and 0x1fb5 <= r['offset'] < 0x232e]
+            require(calls == [(204, 'initialize_key_menu_', 0), (5090, 'run_keyboard_settings_', 791)],
+                    'Missing keyboard menu providers')
 
     linked = check_units(MENUS, rekit, stage, image, scopes=scopes, check_bindings=bindings)
-    require(linked == {'menuunit': 0x10010}, 'Changed menu order or alignment')
+    require(linked == {'menuunit': 0x10010, 'keyunit': 0x11fb5}, 'Changed menu order or alignment')
     require(len(fields) == 69 and sum(k[1] for k in fields) == 39, 'Changed linked menu targets')
-    original, matched = check_demo(rekit, lib, reference, image, digest, fields)
+    original, matched = check_demo(rekit, stage / 'menuunit.obj', reference, image, digest, fields)
+    keys = keyboard(stage, rekit, reference, image, digest, controls)
     return dict(sha256=digest, records=records, signature=signature,
-                code=UNITS['menuunit'][0], publics=UNITS['menuunit'][1],
-                absolute=UNITS['menuunit'][2], relative=UNITS['menuunit'][3],
-                demo_code=sum(entry[0] for entry in PROVEN.values()), internal=matched,
+                code=sum(s[0] for s in UNITS.values()), publics=sum(s[1] for s in UNITS.values()),
+                absolute=sum(s[2] for s in UNITS.values()), relative=sum(s[3] for s in UNITS.values()),
+                demo_code=sum(entry[0] for entry in PROVEN.values()) + keys['code'], internal=matched, keyboard=keys,
                 shared_exits=shared_returns(rekit, lib), runtime_members=len(CRT),
                 linked=linked, demo=original)
 

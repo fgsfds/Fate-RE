@@ -1019,13 +1019,14 @@ earlier trials, leaving 7,569 new CODE bytes and 261 new LE sites.
 
 ## Linked menus and save slots
 
-WCC386 builds [the menu unit](../../src/fate/menus.c) in one pass with
-`/4r /s /or /bt=dos`. WLIB archives it with [menus.lst](menus.lst).
+WCC386 builds [the menus](../../src/fate/menus.c) and
+[keyboard settings](../../src/fate/key_bindings.c) with
+`/4r /s /or /bt=dos`. WLIB archives both with [menus.lst](menus.lst).
 WLINK reads [menus.rsp](menus.rsp) and selects 59 CLIB3R members. The
 [harness](menuhost.c) supplies storage and external callbacks.
 **Never run this image.**
 
-Use matching-decomp 2.5.213 or newer and a Python environment with
+Use matching-decomp 2.5.220 or newer and a Python environment with
 Capstone for verification. Add `-Watcom100a work/historical-kit` to
 both builds for the older compiler, linker and CRT. Only the verifier
 uses the demo and the loose exact-build object.
@@ -1036,19 +1037,30 @@ $b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target menus
 python experiments/conventional/check_menus.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
 ```
 
-Both links place 8,101 bytes at `[0x10010, 0x11fb5)` with 29 publics,
-434 absolute fields and 162 relative fields. The [verifier](check_menus.py)
-checks the complete object, 12 direct shared exits and two WLINK aliases.
+Both links place 8,990 bytes at `[0x10010, 0x1232e)` with 35 publics,
+490 absolute fields and 177 relative fields. The [verifier](check_menus.py)
+checks both objects, 12 direct shared exits and three WLINK aliases.
 The frame calls the row renderer in the archive. The status character
-width is the first element of the small-font width table.
+width is the first element of the small-font width table. The keyboard
+formatter and the save menu share the CRT `sprintf_` provider.
 
-The two independent demo matches preserve all 22 internal pointers and
-30 internal relative targets. They cover the following public ranges.
+The first member preserves 22 internal pointers and 30 internal relative
+targets in its two verified ranges. The second member begins immediately
+after the first in both the trial and demo. It supplies the keyboard
+initializer and settings dialog and calls the first member five times.
 
 | Demo CODE | Bytes | LE sites | External names | Providers |
 | --- | ---: | ---: | ---: | ---: |
 | `trim_and_uppercase_` through `draw_animated_intro_` | 1,654 | 73 | 51 | 50 |
 | `reset_menu_animation_clock_` through `dispatch_main_menu_` | 4,745 | 300 | 136 | 136 |
+| `initialize_key_menu_` through `run_keyboard_settings_` | 889 | 56 | 29 | 29 |
+
+WCC386 pools all key names and action captions in a 719-byte `CONST`
+segment. The same object defines 1,807 bytes of initialized tables.
+WLINK emits their 306 pointers, including 25 editable rows in the host's
+uninitialized storage. The verifier matches CODE and DATA independently,
+checks their shared providers and corroborates both references to the
+literal pool. These DATA sites are outside the CODE progress measure.
 
 The 1,702 intervening bytes receive no credit. The span of `show_intro_`
 includes the row jump table, and the two compilers emit distinct private
@@ -1057,11 +1069,11 @@ uses six passes for the row renderer.
 
 | Compiler and linker | Unique LE sites in trial image | Repeat executable SHA-256 |
 | --- | ---: | --- |
-| 10.5 | 600 | `915fc8980b13465a7ba591f12f83de957070e3abac15db94b783f5377182825b` |
-| 10.0a and 10.0 | 599 | `4aa44ce9052ce2bb5ab56a2a3b63c7e82948a1af8f6db8b74de0c75861c209da` |
+| 10.5 | 962 | `3c433b81ccf4585718935408062d5156b3f3f144ae98634fa81e43f53ab23b63` |
+| 10.0a and 10.0 | 961 | `c2a4177019d62c136457ad6bcba5a75d8844e57578f392225cd956a115ed4727` |
 
 No field crosses a page. Each pair of clean stages gave identical
-objects and executable bytes. Only the WLIB member timestamp changed.
+objects and executable bytes. Only the two WLIB member timestamps changed.
 The older link also matches the first 10,832 demo bytes.
 
 ## Linked cache, networking and DPMI

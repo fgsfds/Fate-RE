@@ -32,7 +32,7 @@ The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matc
 Our source supplies the other 9,858 bytes of those members.
 
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
-supply 72,983 and 22,542 bytes respectively. GRAPH.LIB supplies
+supply 75,509 and 20,016 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
 
 </details>
@@ -40,13 +40,13 @@ supply 72,983 and 22,542 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 247,632 distinct CODE bytes (59.722%).
-WLINK placed 247,632 of those bytes (59.722% of demo CODE)
+WMAKE built 248,521 distinct CODE bytes (59.937%).
+WLINK placed 248,521 of those bytes (59.937% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **14,782 of 22,549 unique LE relocation
-sites in demo CODE (65.555%)**. This measures the
+The linked ranges contain **14,838 of 22,549 unique LE relocation
+sites in demo CODE (65.803%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -68,7 +68,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | TASM rasterizer | WLINK | 5,055 | 367 |
 | Startup and gameplay | WLINK | 4,497 | 274 |
 | Presentation, sound and settings | WLINK | 7,569 | 261 |
-| Menus and save slots | WLINK | 6,399 | 373 |
+| Menus, keyboard and save slots | WLINK | 7,288 | 429 |
 | Board updates, hit dispatch and input | WLINK | 9,176 | 633 |
 | Slot transfers, board entry and reciprocal | WLINK | 11,442 | 543 |
 
@@ -83,8 +83,10 @@ The renderer reuses the cache, exit and DPMI routines, engine heap,
 geometry and slope modules, `inside` and `clipinsideboxline`. Its new library members
 are `getangle`, `updatesector` and `clipinsidebox`. The front-end trial reuses
 interpolation, input, palette and four loose objects. The menu trial
-preserves switch alignment and six shared exits. The menu cache uses
-a temporary target for the marker return. The network trial includes
+includes all six keyboard functions and retains six shared exits.
+WLINK also generates the 306 keyboard table fixups outside CODE.
+The menu cache uses a temporary target for the marker return.
+The network trial includes
 the two engine heap wrappers and all 15 packet exits. The counts
 exclude test callers, temporary return stubs and runtime
 libraries. See the [build experiments](experiments/conventional/README.md)

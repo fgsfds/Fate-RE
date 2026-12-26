@@ -34,7 +34,13 @@ MenuRecord main_menu_records[8], pause_records[8], options_records[6];
 MenuRecord confirm_records[2], controller_records[8];
 MenuRecord *difficulty_entries[8], *help_entries[8], *controller_entries[8];
 MenuRecord *mouse_entries[8], *mouse_button_entries[8], *audio_entries[8];
-MenuRecord *limits_entries[8], *help_extra_entries[8], *key_confirm_entries[8];
+MenuRecord *limits_entries[8], *help_extra_entries[8];
+MenuRecord *key_entries[25], *key_confirm_entries[2], *key_action_entries[3];
+MenuRecord key_confirm_records[2], key_action_records[3];
+unsigned key_confirm_selection, key_menu_selection, key_settings_selection;
+char key_menu_rows[25][30], key_menu_row_format[8];
+char key_confirm_title[18], key_settings_title[32], key_menu_title[16];
+char key_menu_prompt[12], key_menu_rejected[11];
 unsigned char *active_text_message, menu_redraw_pending;
 unsigned char menu_off_caption[8], menu_on_caption[8];
 volatile unsigned char character_types[256];
@@ -55,7 +61,6 @@ void initialize_control_limits_menu(void) {}
 void initialize_demo_menu(void) {}
 void initialize_difficulty_menu(void) {}
 void initialize_help_menus(void) {}
-void initialize_key_menu(void) {}
 void initialize_mouse_menus(void) {}
 void load_game_configuration(void) {}
 void clearview(void) {}
@@ -76,7 +81,6 @@ void run_audio_menu(void) {}
 void run_control_limits_menu(void) {}
 void run_difficulty_menu(void) {}
 void run_help_menu(void) {}
-void run_keyboard_settings(void) {}
 void run_mouse_settings(void) {}
 void save_game_configuration(void) {}
 void setviewback(void) {}

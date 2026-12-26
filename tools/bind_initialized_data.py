@@ -18,21 +18,34 @@ def bind_initialized_data(blob, public, size, symbols):
             or publics != [(populated[0][0], 0, public)]):
         raise ValueError('Unexpected initialized DATA layout')
     segment, data = populated[0]
-    payload = bytearray(data['data'])
-    externals = read_externals(blob)
+    return bind_data_fields(segment, data['data'], read_externals(blob),
+                            read_fixups(blob, allow_unfixed_lidata=True), symbols)
+
+
+def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=None):
+    """Resolve OMF fields of one DATA segment, including local string references."""
+    payload = bytearray(data)
+    size = len(payload)
     targets = {}
     occupied = set()
-    for fix in read_fixups(blob, allow_unfixed_lidata=True):
+    for fix in fixups:
         off = fix.offset
         if (fix.segment != segment or fix.width != 4 or fix.location != 9 or fix.relative
-                or fix.frame != (1, 2) or fix.target[0] != 2 or fix.displacement
-                or not 0 < fix.target[1] < len(externals) or off + 4 > size
+                or fix.frame != (1, 2) or fix.displacement or not 0 <= off <= size - 4
                 or occupied.intersection(range(off, off + 4))):
             raise ValueError(f'Unsupported DATA pointer at {off:#x}')
-        symbol = externals[fix.target[1]]
+        addend = struct.unpack_from('<I', payload, off)[0]
+        kind, index = fix.target
+        if kind == 2 and 0 < index < len(externals):
+            symbol = externals[index]
+        elif kind == 0 and constants and index in constants:
+            symbol, pool = constants[index]
+            if addend >= len(pool) or (addend and pool[addend-1]):
+                raise ValueError(f'Invalid string start at {off:#x}')
+        else:
+            raise ValueError(f'Unsupported DATA pointer at {off:#x}')
         if symbol not in symbols:
             raise ValueError(f'Unknown DATA pointer target {symbol}')
-        addend = struct.unpack_from('<I', payload, off)[0]
         target = symbols[symbol] + addend
         if not 0 <= target <= 0xffffffff:
             raise ValueError('DATA pointer overflow')
