@@ -308,7 +308,7 @@ OBJECT_NAMES.update({symbol: 'gfxdev' for symbol in GRAPHICS_DEVICE})
 OBJECT_NAMES.update({'print_runtime_message_': 'rtprint', 'flatten_sprite_': 'flatsp',
                      'crush_sprite_': 'flatsp'})
 OBJECT_NAMES.update({'setsprite_': 'sprpos',
-                     'report_game_error_': 'gamerr'})
+                     'report_game_error_': 'boardact'})
 OBJECT_NAMES['register_exit_callback_'] = 'exitreg'
 OBJECT_NAMES.update({symbol: 'demomenu' for symbol in DEMO_MENU})
 OBJECT_NAMES.update({symbol: 'mouseui' for symbol in MOUSE_MENU})
@@ -3808,8 +3808,6 @@ OBJECT_NAMES.update(dict.fromkeys(FWRITE_RETURN_PARTS, 'rtfwret'))
 from verify_c_leaf import FWRITE_TEXT_LOOP_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_TEXT_LOOP_PARTS, 'rtfwtlp'))
 OBJECT_NAMES['fwrite_binary_loop_dispatch_'] = 'rtfwtlp'
-from verify_c_leaf import PLAYER_STATUS_PARTS
-OBJECT_NAMES.update(dict.fromkeys(PLAYER_STATUS_PARTS, 'adjpstat'))
 from verify_c_leaf import FWRITE_POST_PARTS
 OBJECT_NAMES.update(dict.fromkeys(FWRITE_POST_PARTS, 'rtfpost'))
 
@@ -4098,7 +4096,6 @@ GROUPS = {
     'exitreg': (60, ('register_exit_callback_',)),
     'plyrdist': (106, PLAYER_DISTANCE),
     'sprpos': (98, ('setsprite_',)),
-    'gamerr': (39, ('report_game_error_',)),
     'cfgunit': (2836, CONFIGURATION),
     'audset': (175, AUDIO_SETTINGS),
     'demomenu': (42, DEMO_MENU),
@@ -4114,7 +4111,7 @@ GROUPS = {
     'vesapage': (228, VESA_PAGE),
     'weapover': (169, ('draw_weapon_overlay_',)),
     'telepspr': (182, ('teleport_sprite_',)),
-    'boardact': (698, ('restore_board_actor_sprites_',)),
+    'boardact': (737, ('restore_board_actor_sprites_', 'report_game_error_')),
     'projup': (651, ('update_projectiles_',)),
     'blast': (532, ('apply_sprite_blast_',)),
     'playrec': (475, ('run_recorded_session_',)),

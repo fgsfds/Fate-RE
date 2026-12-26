@@ -1,7 +1,9 @@
 /* Per-frame scripts for boards 5 through 25. Watcom /zm emits the CODE
  * segments in reverse declaration order. Keep empty hooks distinct so
  * each switch arm calls its own public, even when it just returns. */
+#include "boardids.h"
 #include "bsprite.h"
+#include "bgeom.h"
 
 #define BOARD_SPRITE(offset) (*(spritetype *)((char *)sprite + (offset)))
 

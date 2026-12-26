@@ -40,13 +40,13 @@ supply 90,994 and 4,531 bytes respectively. GRAPH.LIB supplies
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 298,021 distinct CODE bytes (71.875%).
-WLINK placed 298,021 of those bytes (71.875% of demo CODE)
+WMAKE built 300,001 distinct CODE bytes (72.352%).
+WLINK placed 300,001 of those bytes (72.352% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **17,367 of 22,549 unique LE relocation
-sites in demo CODE (77.019%)**. This measures the
+The linked ranges contain **17,517 of 22,549 unique LE relocation
+sites in demo CODE (77.684%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -74,7 +74,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 | Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |
-| Level scripts and dispatcher | WLINK | 1,279 | 89 |
+| Level scripts, loading and status | WLINK | 3,259 | 239 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -99,9 +99,9 @@ the verified ranges. The menu cache uses a temporary target for the marker retur
 The HMI trial links 11 driver, timer and sample modules to the mixer
 service and both PCM dispatch tables. It emits 30 DATA pointers for
 the timer stack, driver services and error messages.
-The script trial keeps 21 empty board hooks distinct. Two active scripts
-and the dispatcher share their original order. The count excludes the
-temporary callbacks for boards 3 and 4.
+The script trial keeps 21 empty board hooks distinct. The level scripts,
+loader, actor restoration and status display share the player and sprite
+tables. The count excludes temporary callbacks for boards 3 and 4.
 The network trial includes
 the two engine heap wrappers and all 15 packet exits. The multiplayer
 trial links that same library to input, frame processing, packet reception,

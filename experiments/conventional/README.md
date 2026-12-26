@@ -864,8 +864,25 @@ The [harness](scrhost.c) supplies separate callbacks for boards 3 and 4
 and the missing game services. Its storage and code are excluded. This
 leaves two bytes at `0x1dae8` and 1,277 consecutive bytes at `0x1e41d` in
 the demo. The latter end immediately before actor initialization. WLINK
-places these contributions next to each other in the trial. No padding
-or replacement returns are spliced in.
+places these contributions next to each other in the trial.
+
+Next come three complete compiler outputs. The [737-byte actor restore
+and error handler](../../src/fate/restore_board_actor_sprites.c) share
+one translation unit without `/or`. The [935-byte numbered board
+loader](../../src/fate/numbered_board_loader.c) calls both entries. The
+[308-byte status display](../../src/fate/adjust_player_status.c) compiles
+as one function in place of seven separately placed ranges. Its sprite
+and player references resolve to the same tables as the board code.
+The loader writes the [script sprite table](../../src/fate/boardids.h)
+that board 5 reads. The harness no longer needs separate definitions for
+those views.
+
+WLINK also resolves the real Build `inside`, `updatesector` and `krand`
+implementations and 2,431 bytes of [actor data](../../src/fate/actor_initial_state.c).
+The checker follows three calls to the sector lookup and its three calls to
+`inside`. It verifies 16 references to the actor templates and the clock
+read from the same initialized object. Earlier trials already cover the
+three Build functions. The CODE total excludes the data object.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target scripts
@@ -874,18 +891,26 @@ python experiments/conventional/check_scripts.py $a $rekit --repeat $b --referen
 ```
 
 To check the historical kit, add `-Watcom100a $kit` to both build commands.
-Each pair of fresh stages reproduced all four objects and the linked image.
-The 10.5 and 10.0a compilers produced the same script segments and fixups
-as the bundled exact build. The two linker and runtime combinations give
-different [pinned executable hashes](check_scripts.py). Both images have
-148 LE sites. The three script objects contribute 89 absolute references
-and 33 relative calls. The remaining sites belong to the runtime and harness.
+Each pair of fresh stages reproduced all 11 objects and the linked image.
+The 10.5 and 10.0a compilers produced the same game and engine segments
+and fixups as the bundled exact build. The six game objects contribute
+3,259 bytes, 239 absolute references and 60 relative calls. WLINK selects
+the same 57 CLIB3R members by name and order in both trials.
+
+| Kit | LE records | Unique sites | Cross-page sites |
+| --- | ---: | ---: | ---: |
+| 10.0a with WLINK 10.0 | 430 | 429 | 1 |
+| 10.5 | 431 | 430 | 1 |
+
+The [runtime comparison](../../docs/HISTORICAL-LINKING.md#runtime-members-in-the-board-link)
+traces the difference in site counts to two library members.
 
 The [checker](check_scripts.py) uses the matching-decomp plugin after
 linking. For each one-byte return it requires the right position in its
 object, its own WLINK public and the corresponding dispatcher call. It
 also checks all 25 switch destinations, the table reference, actor call
-and script operands. The reference image and exact objects are optional
+and script operands. A separate scan covers the larger functions across
+the whole image. The reference image and exact objects are optional
 verification inputs.
 
 ## Linked board paths

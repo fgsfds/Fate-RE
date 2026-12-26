@@ -122,13 +122,18 @@ scripts : scripts.exe .SYMBOLIC
 
 lvlstub.obj : lvlstub.c
     $(CC) lvlstub.c $(CFLAGS) /zm /fo=$@
-boards.obj : boards.c board5.c board7.c bsprite.h
+boards.obj : boards.c board5.c board7.c bsprite.h bgeom.h boardids.h boardini.h
     $(CC) boards.c $(CFLAGS) /zm /dFATE_DOS_SHORT_NAMES /fo=$@
-brdsp.obj : brdsp.c
-scrhost.obj : scrhost.c bsprite.h
+brdsp.obj : brdsp.c boardids.h boardini.h
+boardact.obj : boardact.c gamerr.c boardids.h boardini.h bgeom.h bsprite.h acttempl.h
+    $(CC) boardact.c /4r /s /bt=dos /dFATE_DOS_SHORT_NAMES /fo=$@
+numboard.obj : numboard.c boardids.h boardini.h bgeom.h bsprite.h
+adjpstat.obj : adjpstat.c bsprite.h
+scrhost.obj : scrhost.c boardids.h boardini.h bgeom.h bsprite.h
     $(CC) scrhost.c $(HOSTFLAGS) /fo=$@
 
-scripts.exe : lvlstub.obj boards.obj brdsp.obj scrhost.obj scripts.rsp
+scripts.exe : lvlstub.obj boards.obj brdsp.obj boardact.obj numboard.obj adjpstat.obj &
+              inside.obj updsect.obj krand.obj actstate.obj scrhost.obj scripts.rsp
     $(LD) @scripts.rsp
 
 # Board updates, input and slot transfers. Both directions use the same

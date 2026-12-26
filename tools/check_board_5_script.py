@@ -17,11 +17,12 @@ SOUND, SEQUENCE, UPDATE_SECTOR, MOVE = 0x34f79, 0x11fdd, 0x542c4, 0x196b2
 STACK, STOP = 0x3f0000, 0x3ff000
 OFFSETS = {
     '_sprite': 0x2040a0,
-    '_board5_actor_steps': 0x851b0, '_board5_actors': 0x12818, '_board5_script_sprites': 0x7494e,
-    '_player_sector': 0x5acfc, '_advance_clock': 0x229b, '_sequence_actor_sector': 0x7d2e4,
-    '_sequence_actor_sprite': 0x7dab8, '_hit_sprite_lotag': 0x2040c6, '_sequence_sprite_tile': 0x2040ae,
+    '_board5_actor_steps': 0x851b0, '_board5_actors': 0x12818, '_board_script_sprites': 0x7494c,
+    '_player_sector': 0x5acfc, '_advance_clock': 0x229b, '_actor_sector': 0x7d2e4,
+    '_actor_sprite_index': 0x7dab8, '_hit_sprite_lotag': 0x2040c6, '_sequence_sprite_tile': 0x2040ae,
+    '_board5_targets': 0x12820,
     '_board5_target_x': 0x12820, '_board5_target_y': 0x12824, '_player_x': 0x5ad9c, '_player_y': 0x5ad5c,
-    '_actor_kind': 0x7f0a0, '_sequence_actor_flag': 0x7f67f, '_saved_actor_lotag': 0x7d6ce,
+    '_actor_kind': 0x7f0a0, '_actor_mode': 0x7f67f, '_saved_actor_lotag': 0x7d6ce,
 }
 FUNCTIONS = {'play_sound_': SOUND, 'start_sequence_': SEQUENCE, 'updatesector_': UPDATE_SECTOR,
              'move_actor_': MOVE}
@@ -67,13 +68,13 @@ def exercise(body, sector, clock, steps, kinds, movement_results):
             assert read('_hit_sprite_lotag', '<H', 44 * eax) == 0x4400
             events.append(('sequence', eax))
         elif address == UPDATE_SECTOR:
-            actor = (ebx - DATA['_sequence_actor_sector']) // 2
+            actor = (ebx - DATA['_actor_sector']) // 2
             slot = ACTORS.index(actor)
             assert read('_sequence_sprite_tile', '<h', 44 * ACTOR_SPRITES[slot]) == 0x91b
             assert read('_hit_sprite_lotag', '<H', 44 * ACTOR_SPRITES[slot]) == OLD_TAG | 0x65
             assert read('_saved_actor_lotag', '<H', 2 * actor) == OLD_SAVED | 0x65
             events.append(('sector', actor, eax, edx))
-            write('_sequence_actor_sector', '<h', SECTORS[slot], 2 * actor)
+            write('_actor_sector', '<h', SECTORS[slot], 2 * actor)
         elif address == MOVE:
             outgoing = unpack('<ii', machine.mem_read(machine.reg_read(UC_X86_REG_ESP) + 4, 8))
             events.append(('move', eax, edx, ebx, ecx, *outgoing))
@@ -90,13 +91,13 @@ def exercise(body, sector, clock, steps, kinds, movement_results):
     for slot, actor in enumerate(ACTORS):
         write('_board5_actors', '<h', actor, 2 * slot)
         write('_board5_actor_steps', '<h', steps[slot], 2 * slot)
-        write('_board5_script_sprites', '<h', SEQUENCE_SPRITES[slot], 2 * slot)
+        write('_board_script_sprites', '<h', SEQUENCE_SPRITES[slot], 2 * (slot + 1))
         write('_board5_target_x', '<i', TARGETS[slot][0], 8 * slot)
         write('_board5_target_y', '<i', TARGETS[slot][1], 8 * slot)
-        write('_sequence_actor_sector', '<h', OLD_SECTOR, 2 * actor)
-        write('_sequence_actor_sprite', '<h', ACTOR_SPRITES[slot], 2 * actor)
+        write('_actor_sector', '<h', OLD_SECTOR, 2 * actor)
+        write('_actor_sprite_index', '<h', ACTOR_SPRITES[slot], 2 * actor)
         write('_actor_kind', '<B', kinds[slot], actor)
-        write('_sequence_actor_flag', '<B', OLD_MODE, actor)
+        write('_actor_mode', '<B', OLD_MODE, actor)
         write('_saved_actor_lotag', '<H', OLD_SAVED, 2 * actor)
         write('_hit_sprite_lotag', '<H', OLD_TAG, 44 * ACTOR_SPRITES[slot])
         write('_hit_sprite_lotag', '<H', OLD_TAG, 44 * SEQUENCE_SPRITES[slot])
@@ -111,8 +112,8 @@ def exercise(body, sector, clock, steps, kinds, movement_results):
     assert cpu.mem_read(STACK + 4, 16) == b'\xa5' * 16
     assert all(cpu.reg_read(register) == value for register, value in SAVED.items())
     return [
-        (read('_board5_actor_steps', '<h', 2 * slot), read('_sequence_actor_flag', '<B', actor),
-         read('_sequence_actor_sector', '<h', 2 * actor), read('_saved_actor_lotag', '<H', 2 * actor),
+        (read('_board5_actor_steps', '<h', 2 * slot), read('_actor_mode', '<B', actor),
+         read('_actor_sector', '<h', 2 * actor), read('_saved_actor_lotag', '<H', 2 * actor),
          read('_hit_sprite_lotag', '<H', 44 * ACTOR_SPRITES[slot]),
          read('_hit_sprite_lotag', '<H', 44 * SEQUENCE_SPRITES[slot]),
          read('_sequence_sprite_tile', '<h', 44 * ACTOR_SPRITES[slot]))

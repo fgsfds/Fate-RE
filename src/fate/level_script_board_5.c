@@ -1,8 +1,8 @@
-extern short board5_actor_steps[], board5_actors[], board5_script_sprites[], player_sector, advance_clock;
-extern short sequence_actor_sector[], sequence_actor_sprite[];
-extern long board5_target_x[], board5_target_y[], player_x, player_y;
-extern unsigned char actor_kind[], sequence_actor_flag[];
-extern short saved_actor_lotag[];
+extern short board5_actor_steps[], board5_actors[], player_sector, advance_clock;
+extern short actor_sector[];
+typedef struct { long x, y; } ScriptTarget;
+extern ScriptTarget board5_targets[4];
+extern long player_x, player_y;
 extern void start_sequence(int slot);
 #pragma aux start_sequence parm [eax] modify exact [eax];
 extern void updatesector(long x, long y, short *sector);
@@ -136,7 +136,7 @@ update_actor:
     step = board5_in_eax(*(short *)((char *)board5_actor_steps + saved_board5_edx()));
     if (step != 1)
         goto delay;
-    sprite_slot = board5_in_ax(*(short *)((char *)board5_script_sprites + saved_board5_edx()));
+    sprite_slot = board5_in_ax(*(short *)((char *)&board_script_sprites[1] + saved_board5_edx()));
     slot = board5_in_eax(sprite_slot);
     offset = board5_in_ebx(slot * (int)sizeof(spritetype));
     prepare_activation(2, 0x4400);
@@ -160,7 +160,7 @@ movement:
     /* Change the sprite tile and propagate its low lotag flags. */
     moved = board5_in_edi(saved_board5_bx());
     actor_offset = board5_in_ecx(moved * 2);
-    offset = board5_in_edx(*(short *)((char *)sequence_actor_sprite + actor_offset));
+    offset = board5_in_edx(*(short *)((char *)actor_sprite_index + actor_offset));
     offset = board5_in_edx(offset * (int)sizeof(spritetype));
     movement_tile = (short)board5_in_ebx(0x91b);
     stage_tile_lotag(*(unsigned char *)&BOARD_SPRITE(offset).lotag);
@@ -168,29 +168,29 @@ movement:
     /* Finish the tile store before updating the tag byte. */
     finish_tile_store();
     lowtag = board5_in_ah(staged_tile_lotag() | 0x65);
-    target_sector = board5_pointer_in_ebx(sequence_actor_sector);
+    target_sector = board5_pointer_in_ebx(actor_sector);
     *(unsigned char *)&BOARD_SPRITE(offset).lotag = lowtag;
     /* Resolve the destination sector for this actor's scripted coordinates. */
     lowtag = board5_in_dl(*((unsigned char *)saved_actor_lotag + saved_board5_ecx()));
     target_sector = board5_pointer_in_ebx((short *)((char *)saved_board5_pointer() + saved_board5_ecx()));
     lowtag = board5_in_dl(lowtag | 0x65);
-    stage_board5_target_x(board5_target_x[saved_board5_esi() * 2]);
+    stage_board5_target_x(board5_targets[saved_board5_esi()].x);
     *((unsigned char *)saved_actor_lotag + saved_board5_ecx()) = lowtag;
-    updatesector(saved_board5_eax(), board5_target_y[saved_board5_esi() * 2], target_sector);
+    updatesector(saved_board5_eax(), board5_targets[saved_board5_esi()].y, target_sector);
     turn_y = board5_in_edx(player_y);
     turn_x = board5_in_ebx(player_x);
     move_actor_id = board5_in_eax(moving_board5_actor_index());
     move_board5_native(move_actor_id,
-                       board5_target_y[saved_board5_esi() * 2],
-                       board5_target_x[saved_board5_esi() * 2],
+                       board5_targets[saved_board5_esi()].y,
+                       board5_targets[saved_board5_esi()].x,
                        saved_board5_ecx(),
-                       turn_x_after_sector(turn_x, *(short *)((char *)sequence_actor_sector + saved_board5_ecx())),
+                       turn_x_after_sector(turn_x, *(short *)((char *)actor_sector + saved_board5_ecx())),
                        turn_y);
     if (actor_kind[moving_board5_actor_index()] != 0)
         goto advance;
     mode = board5_in_bl(2);
     final_step = board5_in_ecx(9);
-    sequence_actor_flag[moving_board5_actor_index()] = mode;
+    actor_mode[moving_board5_actor_index()] = mode;
     *(short *)((char *)board5_actor_steps + movement_offset) = final_step;
 advance:
     ++actor.whole;

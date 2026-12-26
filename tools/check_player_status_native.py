@@ -1,4 +1,4 @@
-"""Check native player status handling; renderer and sound internals are modeled."""
+"""Check the complete status function with modeled renderer and sound callbacks."""
 import argparse
 from itertools import product
 from pathlib import Path
@@ -11,7 +11,7 @@ from unicorn.x86_const import (
 from check_runtime_copy_interiors import mutate_code, mutate_external
 from le_fixups import read_le_fixups
 from verify_c_leaf import (
-    DATA_OFFSETS, FUNCTION_ADDRESSES, PLAYER_STATUS_PARTS,
+    DATA_OFFSETS, FUNCTION_ADDRESSES, parsed_leaf_object,
     bind_leaf_details, verify_leaf_relocations,
 )
 
@@ -46,7 +46,7 @@ def exercise(code, current, change, viewed, min_width, label_length, mutate):
         cpu.mem_write(P[name], ret)
     player, sprite = 1, 7
     old_tile = 0x593
-    sprite_tile = D['_game_sprites'] + sprite * 44 + 14
+    sprite_tile = D['_sprite'] + sprite * 44 + 14
     status = D['_status_right_tenths'] + player * 4
     base_width, original_height = 641, 481
     write(cpu, STACK, END)
@@ -130,22 +130,26 @@ def exercise(code, current, change, viewed, min_width, label_length, mutate):
 
 
 
-def bind_status(image,obj,data):
-    result,covered,relocations=bytearray(SIZE),set(),{}
-    pointers=read_le_fixups(image)['pointers']
-    for symbol,(a,b,at) in PLAYER_STATUS_PARTS.items():
-        code,refs=bind_leaf_details(obj,symbol,data,address=ORIGIN+at,functions=P)
-        assert len(code)==b-a
-        verify_leaf_relocations(code,refs,pointers,ORIGIN+at)
-        assert code==image[RAW+at:RAW+at+len(code)]
-        positions=set(range(at,at+len(code)))
-        assert not positions&covered
-        covered.update(positions)
-        result[at:at+len(code)]=code
-        relocations.update((at+k,v) for k,v in refs.items())
-    assert covered==set(range(SIZE)) and len(relocations)==23
-    verify_leaf_relocations(result,relocations,pointers,ORIGIN)
-    return bytes(result)
+def bind_status(image, obj, data):
+    symbol = 'adjust_player_status_'
+    _, publics, names, _, fixups = parsed_leaf_object(obj)
+    if publics != ((1, 0, symbol),):
+        raise ValueError('Player status must be one whole function')
+    # The two label loads at 0xec and 0xf1 use the same buffer as sprintf.
+    labels = [f.offset for f in fixups if f.target[0] == 2 and
+              names[f.target[1]] == '_status_message_buffer']
+    calls = [(f.offset, names[f.target[1]]) for f in fixups if f.relative]
+    if labels != [202, 222, 237, 242] or calls != [
+            (100, 'krand_'), (124, 'play_positioned_sound_'), (207, 'sprintf_'),
+            (227, 'sprintf_'), (253, 'strlen_'), (280, 'draw_status_message_')]:
+        raise ValueError('Player status label or call bindings differ')
+    code, refs = bind_leaf_details(obj, symbol, data, address=ORIGIN, functions=P)
+    if len(code) != SIZE or len(refs) != 23:
+        raise ValueError('Player status extent or fixup count differs')
+    verify_leaf_relocations(code, refs, read_le_fixups(image)['pointers'], ORIGIN)
+    if code != image[RAW:RAW + SIZE]:
+        raise ValueError('Player status instructions differ')
+    return code
 
 
 def mutate_status_external(blob):
@@ -167,18 +171,18 @@ def check(image,obj):
         try:
             bind_status(image,corrupt,D)
         except ValueError as error:
-            assert str(error) in ('Compiler private context digest differs','Compiler context fixup records differ'),str(error)
+            assert str(error).startswith(('Player status', 'Unresolved')), str(error)
         else:
-            raise AssertionError('Private player-status context mutation accepted')
+            raise AssertionError('Player status mutation accepted')
     aliases=dict(D)
-    aliases['_status_render_buffer']+=4
+    aliases['_status_message_buffer']+=4
     try:
         bind_status(image,obj,aliases)
     except ValueError as error:
         assert str(error).startswith('Original LE relocation sites or targets differ from bound leaf:'),str(error)
     else:
-        raise AssertionError('Different label alias target accepted')
-    print(f'PASS:308 exact placed bytes,23 typed DATA sites,{len(cases)} original/C gameplay cases,4 negatives; renderer/audio modeled')
+        raise AssertionError('Different label buffer target accepted')
+    print(f'PASS: 308 exact bytes, 23 DATA sites, 6 calls, {len(cases)} original/C cases, 4 negatives')
 
 
 if __name__=='__main__':

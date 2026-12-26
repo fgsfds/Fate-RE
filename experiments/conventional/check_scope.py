@@ -77,7 +77,8 @@ def trials():
     # Keep the four previously checked helpers here to reject partial overlaps.
     yield units(check_updates.PLAYBACK) + units({name: check_updates.DIRECT[name]
                                                 for name in ('inpsnap', 'frmtime', 'inside', 'updsect', 'randcrt')})
-    yield check_scripts.RANGES
+    # The script harness consumes real point, sector and RNG helpers already counted above.
+    yield check_scripts.RANGES + [row[:3] for row in check_scripts.ENGINE.values()]
 
 
 def verify(image):

@@ -20,15 +20,16 @@ STACK, STOP = 0x3e0000, 0x3ff000
 REGISTERS = (UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX,
              UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 OFFSETS = {
-    '_restored_sprite': 0x2040a0, '_actor_kind': 0x7f0a0, '_saved_actor_board': 0x7eac1,
-    '_saved_actor_mode': 0x7f67f, '_saved_actor_active': 0x7ecb6, '_restored_current_board': 0x7f87e,
-    '_restored_actor_sprite': 0x7dab8, '_restored_sprite_actor': 0x709dc, '_saved_actor_lotag': 0x7d6ce,
-    '_restored_tile_height': 0x1f4020, '_restored_actor_tiles': 0x7abc0, '_inactive_actor_tiles': 0x68080,
+    '_sprite': 0x2040a0, '_actor_kind': 0x7f0a0, '_actor_board': 0x7eac1,
+    '_actor_mode': 0x7f67f, '_actor_enabled': 0x7ecb6, '_current_level': 0x7f87e,
+    '_actor_sprite_index': 0x7dab8, '_sprite_actor_index': 0x709dc, '_saved_actor_lotag': 0x7d6ce,
+    '_tilesizy': 0x1f4020, '_restored_actor_tiles': 0x7abc0, '_inactive_actor_tiles': 0x68080,
     '_restored_actor_tile_health_words': 0x7abc0,
+    '_startup_saved_actor_positions': 0x772c4, '_sector': 0x27c3a0,
     '_saved_actor_x': 0x772c4, '_saved_actor_y': 0x772c8, '_saved_actor_z': 0x772cc,
-    '_restored_actor_z_offset': 0x79214, '_restored_sector_floor': 0x27c3a8,
-    '_restored_sprite_position': 0x20a2c, '_restored_sprite_interpolated': 0x1ecfa0,
-    '_restore_actor_error_buffer': 0x67e3c, '_restore_actor_sector_error': 0x3e0,
+    '_actor_z_offset': 0x79214, '_restored_sector_floor': 0x27c3a8,
+    '_sprite_old_positions': 0x20a2c, '_show2dsprite': 0x1ecfa0,
+    '_error_buffer': 0x67e3c, '_restore_actor_sector_error': 0x3e0,
     '_actor_templates': 0x2a9d,
     '_restore_template_cstat': 0x2a9d, '_restore_template_angle': 0x2aa8,
     '_restore_template_status': 0x2ab2, '_restore_template_hitag': 0x2ab6,
@@ -64,8 +65,8 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
     cpu = Uc(UC_ARCH_X86, UC_MODE_32)
     cpu.mem_map(0x10000, 0x3f0000)
     cpu.mem_write(ENTRY, body)
-    cpu.mem_write(DATA['_saved_actor_active'], b'\xff' * 501)
-    cpu.mem_write(DATA['_restored_sprite'] + 44 * SPRITE, b'\xa5' * 44)
+    cpu.mem_write(DATA['_actor_enabled'], b'\xff' * 501)
+    cpu.mem_write(DATA['_sprite'] + 44 * SPRITE, b'\xa5' * 44)
 
     def write(field, fmt, value, offset=0):
         cpu.mem_write(DATA[field] + offset, pack(fmt, value))
@@ -73,19 +74,19 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
     def read(field, fmt, offset=0):
         return unpack(fmt, cpu.mem_read(DATA[field] + offset, len(pack(fmt, 0))))[0]
 
-    write('_restored_current_board', '<b', BOARD)
-    write('_restored_sprite_actor', '<h', -1, 2 * SPRITE)
-    write('_restored_actor_sprite', '<h', -1, 2 * actor)
-    write('_restored_sprite_interpolated', '<B', 0xff, SPRITE // 8)
-    write('_saved_actor_active', '<b', template, actor)
-    write('_saved_actor_board', '<B', actor_board, actor)
+    write('_current_level', '<b', BOARD)
+    write('_sprite_actor_index', '<h', -1, 2 * SPRITE)
+    write('_actor_sprite_index', '<h', -1, 2 * actor)
+    write('_show2dsprite', '<B', 0xff, SPRITE // 8)
+    write('_actor_enabled', '<b', template, actor)
+    write('_actor_board', '<B', actor_board, actor)
     write('_actor_kind', '<B', kind, actor)
-    write('_saved_actor_mode', '<B', mode, actor)
+    write('_actor_mode', '<B', mode, actor)
     write('_saved_actor_lotag', '<h', lotag, 2 * actor)
     write('_restored_actor_tiles', '<h', tile, 18 * actor + 2 * mode)
     write('_inactive_actor_tiles', '<h', INACTIVE_TILE, (lotag >> 8) * 120)
-    write('_restored_tile_height', '<h', 12, 2 * tile)
-    write('_restored_actor_z_offset', '<i', 190, 4 * actor)
+    write('_tilesizy', '<h', 12, 2 * tile)
+    write('_actor_z_offset', '<i', 190, 4 * actor)
     write('_restored_sector_floor', '<i', 10000, 40 * SECTOR)
     for axis, value in zip('xyz', ORIGIN):
         write('_saved_actor_' + axis, '<i', value, 12 * actor)
@@ -129,17 +130,17 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
                 machine.mem_write(ebx, pack('<h', sector))
         elif name == 'insertsprite_':
             calls.append(('insert', eax, edx))
-            write('_restored_sprite', '<h', eax, 44 * SPRITE + 24)
-            write('_restored_sprite', '<h', edx, 44 * SPRITE + 26)
+            write('_sprite', '<h', eax, 44 * SPRITE + 24)
+            write('_sprite', '<h', edx, 44 * SPRITE + 26)
             machine.reg_write(UC_X86_REG_EAX, SPRITE)
         elif name == 'sprintf_':
             stack = machine.reg_read(UC_X86_REG_ESP)
             assert stack == STACK - 72
             dest, fmt, index, x, y = unpack('<IIIii', machine.mem_read(stack + 4, 20))
-            assert dest == DATA['_restore_actor_error_buffer'] and fmt == DATA['_restore_actor_sector_error']
+            assert dest == DATA['_error_buffer'] and fmt == DATA['_restore_actor_sector_error']
             calls.append(('format', index, x, y))
         elif name == 'report_game_error_':
-            assert eax == DATA['_restore_actor_error_buffer']
+            assert eax == DATA['_error_buffer']
             calls.append(('report',))
             fatal = True
             machine.emu_stop()
@@ -167,9 +168,9 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
     formatted = any(call[0] == 'format' for call in calls)
     assert cleanup == ([(0x8e, -68, kind), (0x91, -48, kind)] if formatted else [])
     saved_z = read('_saved_actor_z', '<i', 12 * actor)
-    indices = read('_restored_actor_sprite', '<h', 2 * actor), read('_restored_sprite_actor', '<h', 2 * SPRITE)
-    interpolation = read('_restored_sprite_interpolated', '<B', SPRITE // 8)
-    sprite = bytes(cpu.mem_read(DATA['_restored_sprite'] + 44 * SPRITE, 44))
+    indices = read('_actor_sprite_index', '<h', 2 * actor), read('_sprite_actor_index', '<h', 2 * SPRITE)
+    interpolation = read('_show2dsprite', '<B', SPRITE // 8)
+    sprite = bytes(cpu.mem_read(DATA['_sprite'] + 44 * SPRITE, 44))
     if not any(call[0] == 'insert' for call in calls):
         assert indices == (-1, -1) and interpolation == 0xff and sprite == b'\xa5' * 44
         assert saved_z == ORIGIN[2]
@@ -185,7 +186,7 @@ def exercise(body, actor, kind, actor_board, sector, *, mode=2, tile=ACTOR_TILE,
             if inactive and field == 'cstat':
                 value = 0
             assert sprite[offset:offset + len(pack(fmt, value))] == pack(fmt, value)
-        assert bytes(cpu.mem_read(DATA['_restored_sprite_position'] + 12 * SPRITE, 12)) == sprite[:12]
+        assert bytes(cpu.mem_read(DATA['_sprite_old_positions'] + 12 * SPRITE, 12)) == sprite[:12]
     assert bytes(cpu.mem_read(DATA['_restored_actor_tile_health_words'],5010*2))==backing_before
     if observed:
         assert len(observed)==2 and observed[0][0]==0x26839 and observed[1][0]==0x26841

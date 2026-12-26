@@ -3,4 +3,6 @@ name scripts.exe
 option verbose
 option map=scripts.map
 file lvlstub.obj,boards.obj,brdsp.obj
-file scrhost.obj
+file boardact.obj,numboard.obj,adjpstat.obj
+file inside.obj,updsect.obj,krand.obj
+file actstate.obj,scrhost.obj

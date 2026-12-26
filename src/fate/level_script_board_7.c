@@ -1,10 +1,12 @@
 extern short board7_reset, board7_present, board7_previous_present, board7_trigger_sectors[];
-extern short board7_sector_head, nextspritesect[], board7_sector_lotag[], board7_key_wall_tile;
+extern short headspritesect[], nextspritesect[];
+/* Watcom computes the 40-byte sector stride as five times eight. */
+#define TRIGGER_SECTOR(fifths) (*(sectortype *)((char *)sector + (fifths) * 8))
 typedef struct {
     short sprite, target;
 } SpriteEvent;
 extern SpriteEvent sprite_events[];
-extern short sprite_event_count;
+extern short trigger_count;
 extern long board7_key_consumed;
 extern unsigned char board7_level_flags;
 extern void activate_sector(int);
@@ -85,7 +87,7 @@ extern void update_board_7_script(void);
 void update_board_7_script(void)
 {
     short previous, absent;
-    int slot, sector, tag_offset, consumed;
+    int slot, sector_id, tag_offset, consumed;
     int event, sprite_offset, event_tile;
     unsigned event_sector;
     short target;
@@ -97,14 +99,13 @@ void update_board_7_script(void)
         goto sprites;
     goto check_clear;
 clear:
-    /* Each sector record is 40 bytes, addressed from its lotag field. */
-    sector = tag_index_in_ebx(board7_trigger_sectors[trigger_index_in_eax()]);
-    tag_offset = sprite_in_eax(sector * 5);
+    sector_id = tag_index_in_ebx(board7_trigger_sectors[trigger_index_in_eax()]);
+    tag_offset = sprite_in_eax(sector_id * 5);
     tag = (short)tag_index_in_ebx(0);
     /* Keep the tag setup ahead of the loop index update. */
     finish_clear_tag();
     set_index_in_edx(wide_index_in_edx() + 1);
-    board7_sector_lotag[tag_offset * 4] = tag;
+    TRIGGER_SECTOR(tag_offset).lotag = tag;
 check_clear:
     if (sprite_in_eax(sprite_index_in_dx()) <= 15)
         goto clear;
@@ -113,7 +114,7 @@ sprites:
     /* The sector is occupied if its sprite list has at least one entry. */
     set_present_in_edi(1);
     absent = absent_in_cx(0);
-    set_sprite_in_dx(board7_sector_head);
+    set_sprite_in_dx(headspritesect[150]);
     board7_present = absent;
     goto check_sprite;
 visit:
@@ -138,18 +139,18 @@ check_sprite:
     goto check_activation;
 activate:
     /* Activate with lotag 6, then clear the tag after the callback. */
-    sector = sector_in_ecx(board7_trigger_sectors[value_in_ebx()]);
-    tag_offset = sprite_in_eax(sector * 5);
-    board7_sector_lotag[tag_offset * 4] = presence_in_si();
-    activate_sector(sector);
-    sector = tag_index_in_ebx(board7_trigger_sectors[value_in_ebx()]);
-    tag_offset = sprite_in_eax(sector * 5);
+    sector_id = sector_in_ecx(board7_trigger_sectors[value_in_ebx()]);
+    tag_offset = sprite_in_eax(sector_id * 5);
+    TRIGGER_SECTOR(tag_offset).lotag = presence_in_si();
+    activate_sector(sector_id);
+    sector_id = tag_index_in_ebx(board7_trigger_sectors[value_in_ebx()]);
+    tag_offset = sprite_in_eax(sector_id * 5);
     /* Finish locating the sector before zeroing the tag. */
     finish_activation_address(tag_offset);
     set_present_in_edi(0);
     finish_clear_tag();
     set_index_in_edx(wide_index_in_edx() + 1);
-    board7_sector_lotag[tag_offset * 4] = present_in_di();
+    TRIGGER_SECTOR(tag_offset).lotag = present_in_di();
 check_activation:
     if (tag_index_in_ebx(sprite_index_in_dx()) <= 15)
         goto activate;
@@ -183,11 +184,11 @@ scan_trigger:
     flags = key_flags_in_ah(flags | 1);
     tile = (short)key_in_ebx(0x689);
     board7_level_flags = flags;
-    board7_key_wall_tile = tile;
+    wall[761].picnum = tile;
 next:
     set_index_in_edx(wide_index_in_edx() + 1);
 check_trigger:
-    if (sprite_index_in_dx() <= sprite_event_count)
+    if (sprite_index_in_dx() <= trigger_count)
         goto scan_trigger;
 done:
     return;

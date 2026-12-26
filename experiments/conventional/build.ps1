@@ -507,6 +507,19 @@ if ($Target -eq 'scripts') {
         'src/fate/level_script_board_5.c' = 'board5.c'
         'src/fate/level_script_board_7.c' = 'board7.c'
         'src/fate/level_script_dispatch.c' = 'brdsp.c'
+        'src/fate/restore_board_actor_sprites.c' = 'boardact.c'
+        'src/fate/game_error.c' = 'gamerr.c'
+        'src/fate/numbered_board_loader.c' = 'numboard.c'
+        'src/fate/adjust_player_status.c' = 'adjpstat.c'
+        'src/fate/actor_initial_state.c' = 'actstate.c'
+        'src/fate/boardids.h' = 'boardids.h'
+        'src/fate/boardini.h' = 'boardini.h'
+        'src/fate/actstate.h' = 'actstate.h'
+        'src/fate/acttempl.h' = 'acttempl.h'
+        'src/engine/inside.c' = 'inside.c'
+        'src/engine/updatesector.c' = 'updsect.c'
+        'src/engine/krand.c' = 'krand.c'
+        'src/engine/bgeom.h' = 'bgeom.h'
         'src/engine/bsprite.h' = 'bsprite.h'
         'experiments/conventional/scrhost.c' = 'scrhost.c'
         'experiments/conventional/scripts.rsp' = 'scripts.rsp'
@@ -887,7 +900,7 @@ if ($isolated) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'scripts') {
-        foreach ($object in 'lvlstub', 'boards', 'brdsp', 'scrhost') {
+        foreach ($object in 'lvlstub', 'boards', 'brdsp', 'boardact', 'numboard', 'adjpstat', 'inside', 'updsect', 'krand', 'actstate', 'scrhost') {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
     } elseif ($Target -eq 'paths') {
@@ -1083,7 +1096,7 @@ $required = switch ($Target) {
     'editor'  { 'editor.exe', 'editor.map', 'editor.lib', 'edhost.obj', 'editunit.obj' }
     'native'  { 'native.lib', 'engunit.obj' }
     'walls'   { 'walls.lib', 'wallunit.obj' }
-    'scripts' { 'scripts.exe', 'scripts.map', 'lvlstub.obj', 'boards.obj', 'brdsp.obj', 'scrhost.obj' }
+    'scripts' { 'scripts.exe', 'scripts.map', 'lvlstub.obj', 'boards.obj', 'brdsp.obj', 'boardact.obj', 'numboard.obj', 'adjpstat.obj', 'inside.obj', 'updsect.obj', 'krand.obj', 'actstate.obj', 'scrhost.obj' }
     'paths'   { 'paths.exe', 'paths.map', 'paths.lib', 'pathhost.obj', 'brdpath.obj', 'navdata.obj',
                 'routes.exe', 'routes.map', 'routesec.obj', 'rtehost.obj' }
     'defaults' { 'defaults.exe', 'defaults.map', 'defaults.lib'; $objects }

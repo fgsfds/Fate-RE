@@ -55,10 +55,10 @@ def exercise(group, level, entries, board_change):
     for address in (*BOARD_SCRIPTS, UPDATE):
         cpu.hook_add(UC_HOOK_CODE, hook, begin=address, end=address)
 
-    cpu.mem_write(LOADED['_dispatch_actor_enabled'], b'\xff' * 501)
+    cpu.mem_write(LOADED['_actor_enabled'], b'\xff' * 501)
     for index, status, board in entries:
-        write('_dispatch_actor_enabled', '<b', status, index)
-        write('_dispatch_actor_board', '<B', board, index)
+        write('_actor_enabled', '<b', status, index)
+        write('_actor_board', '<B', board, index)
     write('_current_level', '<b', level)
     for field, fmt, value in zip(('_player_x', '_player_y', '_player_z', '_player_sector'),
                                  ('<i', '<i', '<i', '<h'), PLAYER):

@@ -1,14 +1,10 @@
+#include "boardids.h"
+#include "bgeom.h"
+#include "bsprite.h"
 #include "acttempl.h"
 
-/* Rebuild the current board's sprites from saved actors and sprite templates. */
-typedef struct {
-    long x, y, z;
-    short cstat, tile;
-    unsigned char shade, palette, clip_distance, unused, xrepeat, yrepeat, xoffset, yoffset;
-    short sector, status, angle, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} RestoredSprite;
-/* The routine owns six four-byte slots, with short and byte views where
- * the original loaded only the low bits. */
+/* Rebuild sprites from saved actors and sprite templates. The six stack
+ * slots retain short and byte views of the original four-byte values. */
 typedef union {
     long full;
     short low;
@@ -32,21 +28,18 @@ typedef struct {
 
 typedef char restore_frame_size[(sizeof(RestoreFrame) == 24) ? 1 : -1];
 
-extern RestoredSprite restored_sprite[];
-extern unsigned char actor_kind[], saved_actor_board[], saved_actor_mode[];
-extern signed char saved_actor_active[], restored_current_board;
-extern short restored_actor_sprite[], restored_sprite_actor[];
-extern short saved_actor_lotag[], restored_tile_height[], inactive_actor_tiles[];
-/* Two consecutive GAMEDATA fields: 4509 tile words followed by 501 health
- * words. Raw byte modes can read into health; retain the complete backing. */
-extern short restored_actor_tile_health_words[501 * 9 + 501];
-extern long saved_actor_x[], saved_actor_y[], saved_actor_z[], restored_actor_z_offset[], restored_sector_floor[];
-extern long restored_sprite_position[];
-extern unsigned char restored_sprite_interpolated[];
-extern char restore_actor_error_buffer[];
+extern short tilesizy[], inactive_actor_tiles[];
+/* GAMEDATA holds nine tile words per actor followed by one health word
+ * per actor. Raw byte modes can index into the following health array. */
+extern short restored_actor_tile_health_words[ACTOR_SLOTS * 10];
+extern long sprite_old_positions[];
+extern unsigned char show2dsprite[];
+extern char error_buffer[];
 extern const char restore_actor_sector_error[];
-/* The original uses a signed byte index and does not bounds-check it.
- * Use Watcom's flat address arithmetic for the packed record. */
+
+#define ACTOR_SPRITE (*(spritetype *)esi_value())
+#define SAVED_AT(offset) (*(SavedActorPosition *)((char *)startup_saved_actor_positions + (offset)))
+/* The template index is a signed byte in the original flat address space. */
 #define TEMPLATE_AT(offset) (*(const ActorTemplate *)((unsigned long)actor_templates + (unsigned long)(offset)))
 
 /* The sector search may keep the incoming low word on an early return.
@@ -148,30 +141,30 @@ void restore_board_actor_sprites(void)
     goto check_limit;
 next:
     /* Ignore empty actor slots and actors saved for a different board. */
-    frame.template_number = in_al(saved_actor_active[esi_value()]);
+    frame.template_number = in_al(actor_enabled[esi_value()]);
     if (in_eax(al_value()) == -1)
         goto advance;
     in_edx(0);
-    in_eax(restored_current_board);
-    in_dl(saved_actor_board[esi_value()]);
+    in_eax(current_level);
+    in_dl(actor_board[esi_value()]);
     if (edx_value() != eax_value())
         goto advance;
-    in_ecx(esi_value() * 12L);
+    in_ecx(esi_value() * (long)sizeof(SavedActorPosition));
     in_sector_ebx((long)&frame.sector_scratch.low);
-    in_edx(*(const long *)((const char *)saved_actor_y + ecx_value()));
-    in_eax(*(const long *)((const char *)saved_actor_x + ecx_value()));
+    in_edx(SAVED_AT(ecx_value()).y);
+    in_eax(SAVED_AT(ecx_value()).x);
     update_restored_actor_sector(eax_value(), edx_value(), (volatile short *)ebx_value());
     if (frame.sector_scratch.low < 0) {
-        format_actor_restore_error(restore_actor_error_buffer, restore_actor_sector_error,
+        format_actor_restore_error(error_buffer, restore_actor_sector_error,
                                    esi_value(),
-                                   *(const long *)((const char *)saved_actor_x + ecx_value()),
-                                   *(const long *)((const char *)saved_actor_y + ecx_value()));
+                                   SAVED_AT(ecx_value()).x,
+                                   SAVED_AT(ecx_value()).y);
         in_eax(0);
         in_al(actor_kind[esi_value()]);
         finish_invalid_actor_message(eax_value());
         if (eax_value() == 3)
             goto advance;
-        report_game_error(restore_actor_error_buffer);
+        report_game_error(error_buffer);
     }
 
     /* Inactive actors use their saved lotag tile and a zero cstat. */
@@ -195,7 +188,7 @@ next:
          * may reach the following actor or the adjacent health field.
          * Skip -1 above and preserve all other signed template indices. */
         in_ebx(ecx_value() * 9L);
-        in_edi(saved_actor_mode[ecx_value()]);
+        in_edi(actor_mode[ecx_value()]);
         in_ebx(ebx_value() * 2);
         template_index = in_edx(frame.template_number);
         load_active_restore_tile(ebx_value(), edi_value());
@@ -209,59 +202,59 @@ next:
         in_eax(0);
         in_al(TEMPLATE_AT(in_edx(template_index) + in_ebx(seven_times_index) * 4UL).yrepeat);
         in_edx(di_value());
-        in_edx(*(const short *)((unsigned long)restored_tile_height + edx_value() * 2UL));
+        in_edx(*(const short *)((unsigned long)tilesizy + edx_value() * 2UL));
         /* Multiply the unsigned repeat by the signed tile height. */
         in_eax(eax_value() * edx_value());
         in_edx(frame.sector_scratch.low);
         in_ebx(in_ebx(edx_value()) * 4);
-        in_esi(restored_actor_z_offset[ecx_value()]);
+        in_esi(actor_z_offset[ecx_value()]);
         in_edx(edx_value() + ebx_value());
         in_eax(eax_value() * 2);
         in_edx(edx_value() * 8);
         in_ebx(ecx_value());
-        in_edx(*(const long *)((unsigned long)restored_sector_floor + (unsigned long)edx_value()));
+        in_edx(((const sectortype *)((const char *)sector + edx_value()))->floorz);
         in_ebx(ebx_value() * 4);
         in_edx(edx_value() + esi_value());
         in_ebx(ebx_value() - ecx_value());
         in_edx(edx_value() - eax_value());
-        saved_actor_z[ebx_value()] = edx_value();
+        SAVED_AT(ebx_value() * 4).z = edx_value();
     }
 
     /* Install the saved pose and the template attributes in the engine's sprite record. */
     template_number = in_edx(frame.template_number);
-    template_offset = in_ebx(template_number * 29L);
+    template_offset = in_ebx(template_number * (long)sizeof(ActorTemplate));
     in_eax(frame.sector_scratch.low);
     in_edx(TEMPLATE_AT(template_offset).status);
     frame.sprite_result.full = insert_restored_actor_sprite(eax_value(), edx_value());
     in_eax(frame.sprite_result.full);
     sprite_index = (long)ax_value();
     hold_restore_esi(esi_value());
-    in_esi(sprite_index * 44);
+    in_esi(sprite_index * (long)sizeof(spritetype));
     frame.sprite_short.word = ax_value();
     row = in_eax(frame.slot.low);
     row = in_ecx(in_ecx(row) * 4 - row);
-    in_esi(esi_value() + (long)restored_sprite);
-    ((RestoredSprite *)esi_value())->x = in_edx(saved_actor_x[row]);
-    ((RestoredSprite *)esi_value())->y = in_edx(saved_actor_y[ecx_value()]);
-    ((RestoredSprite *)esi_value())->z = in_edx(saved_actor_z[ecx_value()]);
+    in_esi(esi_value() + (long)sprite);
+    ACTOR_SPRITE.x = in_edx(SAVED_AT(row * 4).x);
+    ACTOR_SPRITE.y = in_edx(SAVED_AT(ecx_value() * 4).y);
+    ACTOR_SPRITE.z = in_edx(SAVED_AT(ecx_value() * 4).z);
     in_edx(frame.cstat);
-    ((RestoredSprite *)esi_value())->cstat = dx_value();
+    ACTOR_SPRITE.cstat = dx_value();
 
-    ((RestoredSprite *)esi_value())->shade = in_dl(TEMPLATE_AT(ebx_value()).shade);
-    ((RestoredSprite *)esi_value())->palette = in_dl(TEMPLATE_AT(ebx_value()).palette);
-    ((RestoredSprite *)esi_value())->clip_distance = in_dl(TEMPLATE_AT(ebx_value()).clip_distance);
-    ((RestoredSprite *)esi_value())->xrepeat = in_dl(TEMPLATE_AT(ebx_value()).xrepeat);
-    ((RestoredSprite *)esi_value())->yrepeat = in_dl(TEMPLATE_AT(ebx_value()).yrepeat);
-    ((RestoredSprite *)esi_value())->xoffset = in_dl(TEMPLATE_AT(ebx_value()).xoffset);
-    ((RestoredSprite *)esi_value())->yoffset = in_dl(TEMPLATE_AT(ebx_value()).yoffset);
-    ((RestoredSprite *)esi_value())->tile = di_value();
-    ((RestoredSprite *)esi_value())->angle = in_dx(TEMPLATE_AT(ebx_value()).angle);
-    ((RestoredSprite *)esi_value())->xvel = in_dx(TEMPLATE_AT(ebx_value()).xvel);
-    ((RestoredSprite *)esi_value())->yvel = in_dx(TEMPLATE_AT(ebx_value()).yvel);
-    ((RestoredSprite *)esi_value())->zvel = in_dx(TEMPLATE_AT(ebx_value()).zvel);
-    ((RestoredSprite *)esi_value())->owner = in_dx(TEMPLATE_AT(ebx_value()).owner);
+    ACTOR_SPRITE.shade = in_dl(TEMPLATE_AT(ebx_value()).shade);
+    ACTOR_SPRITE.pal = in_dl(TEMPLATE_AT(ebx_value()).palette);
+    ACTOR_SPRITE.clipdist = in_dl(TEMPLATE_AT(ebx_value()).clip_distance);
+    ACTOR_SPRITE.xrepeat = in_dl(TEMPLATE_AT(ebx_value()).xrepeat);
+    ACTOR_SPRITE.yrepeat = in_dl(TEMPLATE_AT(ebx_value()).yrepeat);
+    ACTOR_SPRITE.xoffset = in_dl(TEMPLATE_AT(ebx_value()).xoffset);
+    ACTOR_SPRITE.yoffset = in_dl(TEMPLATE_AT(ebx_value()).yoffset);
+    ACTOR_SPRITE.picnum = di_value();
+    ACTOR_SPRITE.ang = in_dx(TEMPLATE_AT(ebx_value()).angle);
+    ACTOR_SPRITE.xvel = in_dx(TEMPLATE_AT(ebx_value()).xvel);
+    ACTOR_SPRITE.yvel = in_dx(TEMPLATE_AT(ebx_value()).yvel);
+    ACTOR_SPRITE.zvel = in_dx(TEMPLATE_AT(ebx_value()).zvel);
+    ACTOR_SPRITE.owner = in_dx(TEMPLATE_AT(ebx_value()).owner);
     in_edx(eax_value() * 2);
-    ((RestoredSprite *)esi_value())->lotag = in_ax(*(const short *)((const char *)saved_actor_lotag + edx_value()));
+    ACTOR_SPRITE.lotag = in_ax(*(const short *)((const char *)saved_actor_lotag + edx_value()));
     in_ax(TEMPLATE_AT(ebx_value()).hitag);
     in_ebx(sprite_index);
     in_ebx(ebx_value() * 4);
@@ -269,11 +262,11 @@ next:
     in_ecx(3);
     in_ebx(ebx_value() - sprite_index);
     hold_restore_edi(edi_value());
-    in_edi((long)restored_sprite_position);
+    in_edi((long)sprite_old_positions);
     in_ebx(ebx_value() * 4);
-    ((RestoredSprite *)esi_value())->extra = 0;
+    ACTOR_SPRITE.extra = 0;
     in_edi(edi_value() + ebx_value());
-    ((RestoredSprite *)esi_value())->hitag = ax_value();
+    ACTOR_SPRITE.hitag = ax_value();
     copybuf((const void *)esi_value(), (void *)edi_value(), ecx_value());
 
     /* Clear interpolation state and publish both actor-to-sprite indices. */
@@ -284,15 +277,21 @@ next:
     in_al(al_value() << cl_value());
     in_ebx(ebx_value() >> 3);
     mask = in_al(~al_value());
-    restored_sprite_interpolated[ebx_value()] &= mask;
+    show2dsprite[ebx_value()] &= mask;
     in_eax(frame.slot.full);
-    restored_sprite_actor[sprite_index] = ax_value();
+    sprite_actor_index[sprite_index] = ax_value();
     in_eax(frame.sprite_result.full);
-    *(short *)((char *)restored_actor_sprite + edx_value()) = ax_value();
+    *(short *)((char *)actor_sprite_index + edx_value()) = ax_value();
 
 advance:
     ++frame.slot.full;
 check_limit:
-    if (in_esi(frame.slot.low) <= 500)
+    if (in_esi(frame.slot.low) <= ACTOR_SLOTS - 1)
         goto next;
 }
+
+#ifdef FATE_DOS_SHORT_NAMES
+#include "gamerr.c"
+#else
+#include "game_error.c"
+#endif

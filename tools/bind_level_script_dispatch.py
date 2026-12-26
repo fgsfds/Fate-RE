@@ -4,8 +4,8 @@ from verify_c_leaf import DATA_OFFSETS, LEAVES
 
 BASE, SIZE, PREFIX = 0x1e74c, 462, 100
 DATA = {symbol: DATA_OFFSETS[symbol] for symbol in
-        ('_current_level', '_player_sector', '_player_z', '_player_y', '_player_x')}
-DATA.update({'_dispatch_actor_enabled': 0x7ecb6, '_dispatch_actor_board': 0x7eac1})
+        ('_current_level', '_player_sector', '_player_z', '_player_y', '_player_x',
+         '_actor_enabled', '_actor_board')}
 
 # The puzzle and encounter still enter through their first verified phases.
 # All other script calls resolve directly to the corresponding C public.

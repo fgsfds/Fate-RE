@@ -1,17 +1,7 @@
-#pragma pack(push, 1)
-typedef struct {
-    long x, y, z;
-    short cstat, picnum;
-    signed char shade;
-    unsigned char pal, clipdist, filler, xrepeat, yrepeat;
-    signed char xoffset, yoffset;
-    short sectnum, statnum, ang, owner, xvel, yvel, zvel, lotag, hitag, extra;
-} GameSprite;
-#pragma pack(pop)
+#include "bsprite.h"
 
-extern GameSprite game_sprites[];
 extern long status_right_tenths[], player_x[], player_y[];
-extern short player_status_sprite[], viewed_player, status_minimum_width;
+extern short player_sprite[], viewed_player, status_minimum_width;
 extern long presentation_height, presentation_width;
 extern const char depleted_status_message[], active_status_format[];
 extern char status_message_buffer[];
@@ -40,10 +30,22 @@ extern long status_in_ecx(long);
 #pragma aux status_in_ecx = "" parm [ecx] value [ecx] modify exact [];
 extern long hold_render_status(long);
 #pragma aux hold_render_status = parm [edi] value [edi] modify exact [];
+
 /* Read-only view of the same formatted label storage. */
 extern const unsigned char status_render_buffer[];
-extern const char *status_length_text(const char *, const unsigned char *);
-#pragma aux status_length_text = "" parm [eax] [ebx] value [eax] modify exact [];
+#pragma aux status_render_buffer "_status_message_buffer";
+extern const char *status_length_text(const unsigned char *, const char *);
+#pragma aux status_length_text = "" parm [ebx] [eax] value [eax] modify exact [];
+
+/* Watcom evaluates the renderer's Y argument before X. Stage the screen
+ * center and half the label width in EAX and ECX while returning the
+ * original height in EDX. These register views emit no instructions. */
+extern long stage_status_position(long, unsigned long, long);
+#pragma aux stage_status_position = "" parm [eax] [ecx] [edx] value [edx] modify exact [];
+extern long screen_center_x(void);
+#pragma aux screen_center_x = "" value [eax] modify exact [];
+extern unsigned long half_label_width(void);
+#pragma aux half_label_width = "" value [ecx] modify exact [];
 
 int adjust_player_status(short player, short change)
 {
@@ -64,7 +66,7 @@ int adjust_player_status(short player, short change)
             status_right_tenths[index] = status_in_ebx(-1);
             play_positioned_sound(status_depletion_sound, 0xfc0 + (status_sound_random() & 127), 256,
                                   &player_x[index], &player_y[index], 1);
-            game_sprites[player_status_sprite[index]].picnum = 0x71;
+            sprite[player_sprite[index]].picnum = 0x71;
         }
     }
 
@@ -78,14 +80,15 @@ int adjust_player_status(short player, short change)
         {
             const unsigned char *label = status_render_buffer;
             unsigned long length;
-            long width;
+            long height;
+            /* strlen preserves the incoming height. Width is read after it. */
             draw_status_message(
-                (length = (unsigned long)status_in_ecx((long)status_message_length(
-                     status_length_text(status_message_buffer, label))),
-                 width = hold_status_x(presentation_width),
-                 length = (unsigned long)status_in_ecx((long)(length << 2)),
-                 (long)((unsigned long)hold_status_x(width >> 1) - length)),
-                (long)((unsigned long)presentation_height - 24UL),
+                (long)((unsigned long)screen_center_x() - half_label_width()),
+                (height = presentation_height,
+                 length = status_message_length(
+                     status_length_text(label, status_message_buffer)),
+                 (long)((unsigned long)stage_status_position(
+                     presentation_width >> 1, length << 2, height) - 24UL)),
                 label, 0x49, 0x50);
         }
     }

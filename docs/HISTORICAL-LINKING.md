@@ -401,6 +401,27 @@ It leaves the compiler for each Fate unit, complete runtime configuration,
 original object order and full link unresolved. In particular the client
 object flags include 0x40, absent from Fate, and the data base differs.
 
+### Runtime members in the board link
+
+The [scripts trial](../experiments/conventional/README.md#linked-level-scripts)
+holds the 3,259 game bytes and their symbolic references constant across
+kits. The two WLINK maps select the same 57 runtime member names in the
+same order. The [post-link check](../experiments/conventional/check_scripts.py)
+compares three complete CLIB3R text segments in each image with the demo.
+
+| Member | 10.0a bytes / absolute fields | 10.5 bytes / absolute fields | Demo result |
+| --- | ---: | ---: | --- |
+| `strcat` | 55 / 0 | 51 / 0 | Only 10.0a matches at `0x60223` |
+| `seterrno` | 59 / 1 | 52 / 0 | Both match at `0x64689` for their own lengths |
+| `nfree` | 94 / 6 | 130 / 8 | Only 10.0a matches at `0x6170a` |
+
+The shorter `seterrno` ends before an indirect call and return present in
+both the demo and 10.0a. Those seven bytes account for one absolute field.
+The 10.5 `nfree` adds two fields. Together they explain the increase from
+429 to 430 unique LE sites. The examples overlap the startup comparison
+above and provide no additional source credit. They distinguish the runtime
+libraries even where both compilers produce identical game code.
+
 ## Palette link and DOS prefix
 
 The [conventional palette build](../experiments/conventional/README.md#linked-palette-and-input)

@@ -13,6 +13,7 @@ fate/crush.h
 fate/animrow.h
 fate/bindmenu.h
 fate/boardini.h
+fate/boardids.h
 fate/cfgabi.h
 fate/copybuf.h
 fate/dosio.h

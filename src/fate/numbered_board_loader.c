@@ -1,17 +1,18 @@
 /* Load a numbered board, replace its origin if requested, and restore board actors. */
+#include "boardids.h"
+#include "bgeom.h"
+#include "bsprite.h"
+
 typedef unsigned long BoardWord;
-typedef struct { short tile; unsigned char gap[22]; short lotag, hitag, extra; unsigned char tail[14]; } BoardSpriteFields;
-typedef struct { BoardWord value; unsigned char gap[36]; } SectorDwordField;
 typedef struct { BoardWord x, y, z; } BoardPosition;
 
 extern const char numbered_extension[], custom_start_missing_numbered_board[];
 extern const char default_start_missing_numbered_board[], level_names[][20];
 extern char board_filename[];
-extern signed char current_level;
 extern short trigger_count, map_mode, button_latch_disabled, held_sprite;
 extern short map_x, map_scale_or_y, player_sector, player_angle;
 extern BoardWord player_x, player_y, player_z;
-extern short numbered_actor_sprite[], numbered_sprite_actor[];
+
 /* The scalar player fields above are element zero of the frame arrays.
  * Limit the volatile view to the slot copy, which reads them between stores. */
 extern volatile short player_sprite[], frame_player_angle[], frame_player_sector[];
@@ -20,13 +21,16 @@ extern volatile BoardWord frame_player_x[], frame_player_y[], frame_player_z[];
 extern volatile BoardWord frame_player_horizon[], frame_player_height[], board_state_62edc[];
 extern volatile BoardWord frame_old_x[], frame_old_y[], frame_old_z[];
 extern volatile BoardWord frame_old_horizon[], frame_old_height[];
-extern short board_state_7494c[], board_state_1cf6c[];
-extern short activation_sprite_count, board_state_7deca, activation_sprite_index[];
+extern short turnspritelist[];
+extern short activation_sprite_count, turnspritecnt, activation_sprite_index[];
 extern unsigned char activation_counter[];
-extern short sine_table[], first_player, next_player[];
-/* Each alias starts at the named field, with the engine's original record stride. */
-extern BoardSpriteFields sprite_tile[];
-extern SectorDwordField sector_floor_z[];
+extern short sintable[], first_player, next_player[];
+
+#pragma aux frame_player_x "_player_x";
+#pragma aux frame_player_y "_player_y";
+#pragma aux frame_player_z "_player_z";
+#pragma aux frame_player_angle "_player_angle";
+#pragma aux frame_player_sector "_player_sector";
 
 /* These identities constrain register allocation without emitting instructions. */
 extern BoardWord in_ebx(BoardWord), in_edx(BoardWord);
@@ -38,25 +42,25 @@ extern short in_ax(short), in_bx(short), in_di(short);
 #pragma aux in_di = parm [di] value [di] modify exact [];
 
 extern char *copy_string(char *, const char *);
-#pragma aux copy_string parm [eax] [edx] value [eax] modify exact [eax edx];
+#pragma aux copy_string "strcpy_" parm [eax] [edx] value [eax] modify exact [eax edx];
 extern char *append_string(char *, const char *);
-#pragma aux append_string parm [eax] [edx] value [eax] modify exact [eax];
+#pragma aux append_string "strcat_" parm [eax] [edx] value [eax] modify exact [eax];
 extern int format_string(char *, const char *, ...);
-#pragma aux format_string parm caller [] value [eax] modify exact [eax edx];
-extern int load_map(const char *, BoardWord *, BoardWord *, BoardWord *, short *, short *);
-#pragma aux load_map parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
-extern void report_error(const char *);
-#pragma aux report_error parm [eax] modify exact [eax];
-extern void update_sector(BoardWord, BoardWord, short *);
-#pragma aux update_sector parm [eax] [edx] [ebx] modify exact [eax ebx edx];
+#pragma aux format_string "sprintf_" parm caller [] value [eax] modify exact [eax edx];
+extern int load_build_map(const char *, BoardWord *, BoardWord *, BoardWord *, short *, short *);
+#pragma aux load_build_map parm routine [eax] [edx] [ebx] [ecx] value [eax] modify exact [eax ebx ecx edx];
+extern void report_game_error(const char *);
+#pragma aux report_game_error parm [eax] modify exact [eax];
+extern void updatesector(BoardWord, BoardWord, short *);
+#pragma aux updatesector parm [eax] [edx] [ebx] modify exact [eax ebx edx];
 extern void restore_board_actor_sprites(void);
 #pragma aux restore_board_actor_sprites modify exact [eax];
 extern int find_sprite_type(short);
 #pragma aux find_sprite_type parm [eax] value [eax] modify exact [eax];
 extern short spawn_sprite_at_position(short, const BoardPosition *, short);
 #pragma aux spawn_sprite_at_position parm [eax] [edx] [ebx] value [ax] modify exact [eax ebx edx];
-extern void set_sprite_motion(int, BoardWord, BoardWord, int, int, int, int);
-#pragma aux set_sprite_motion parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
+extern void move_sprite(int, BoardWord, BoardWord, int, int, int, int);
+#pragma aux move_sprite parm routine [eax] [edx] [ebx] [ecx] modify exact [eax ebx ecx edx];
 extern void initialize_board_entry(int);
 #pragma aux initialize_board_entry parm [eax] modify exact [eax];
 
@@ -78,9 +82,9 @@ void load_numbered_board(int board_number, BoardWord start_x, BoardWord start_y,
     goto check_clear;
 clear_sprite:
     {
-        sprite_tile[index].hitag = 0;
-        sprite_tile[index].lotag = 0;
-        sprite_tile[index].extra = 0;
+        sprite[index].hitag = 0;
+        sprite[index].lotag = 0;
+        sprite[index].extra = 0;
         ++index;
     }
 check_clear:
@@ -92,31 +96,31 @@ check_clear:
 
     if (start_x != 0 && start_y != 0) {
         /* All five outputs intentionally alias the same four-byte stack cell. */
-        if (load_map(board_filename, &ignored_origin.word, &ignored_origin.word,
+        if (load_build_map(board_filename, &ignored_origin.word, &ignored_origin.word,
                      &ignored_origin.word, &ignored_origin.half, &ignored_origin.half) == -1)
-            report_error(custom_start_missing_numbered_board);
+            report_game_error(custom_start_missing_numbered_board);
         player_x = start_x;
         player_y = start_y;
         player_angle = (short)start_angle;
     } else {
-        if (load_map(board_filename, &player_x, &player_y, &player_z,
+        if (load_build_map(board_filename, &player_x, &player_y, &player_z,
                      &player_angle, &player_sector) == -1)
-            report_error(default_start_missing_numbered_board);
+            report_game_error(default_start_missing_numbered_board);
     }
-    update_sector(player_x, player_y, &player_sector);
-    player_z = sector_floor_z[player_sector].value - 8192UL;
+    updatesector(player_x, player_y, &player_sector);
+    player_z = (BoardWord)sector[player_sector].floorz - 8192UL;
 
     index = 0;
     goto actor_check;
 actor_clear:
-    numbered_actor_sprite[index] = -1;
+    actor_sprite_index[index] = -1;
     ++index;
 actor_check:
-    if (index <= 500) goto actor_clear;
+    if (index <= ACTOR_SLOTS - 1) goto actor_clear;
     index = 0;
     goto sprite_check;
 sprite_clear:
-    numbered_sprite_actor[index] = -1;
+    sprite_actor_index[index] = -1;
     ++index;
 sprite_check:
     if (index < 4096) goto sprite_clear;
@@ -129,10 +133,10 @@ sprite_check:
         position.z = player_z;
         sprite_id = spawn_sprite_at_position(sprite_id, &position, player_sector);
         /* Unsigned multiplication retains the original wrapped shift for negatives. */
-        position.x = (BoardWord)sine_table[((unsigned)player_angle + 512U) & 2047U] * 512UL;
-        position.y = (BoardWord)sine_table[(short)(player_angle & 2047)] * 512UL;
+        position.x = (BoardWord)sintable[((unsigned)player_angle + 512U) & 2047U] * 512UL;
+        position.y = (BoardWord)sintable[(short)(player_angle & 2047)] * 512UL;
         held_sprite = sprite_id;
-        set_sprite_motion(sprite_id, position.x, position.y, 0, 1024, 1024, 0);
+        move_sprite(sprite_id, position.x, position.y, 0, 1024, 1024, 0);
         map_x = 0;
         map_scale_or_y = 0;
     }
@@ -143,7 +147,7 @@ sprite_check:
 mirror_player:
     {
         BoardWord x, y, z, horizon, extra, zero;
-        short angle, saved_angle, sector;
+        short angle, saved_angle, player_room;
 
         ++index;
         x = in_edx(frame_player_x[0]);
@@ -152,10 +156,10 @@ mirror_player:
         frame_player_x[index - 1] = x;
         frame_player_angle[index - 1] = angle;
         y = in_edx(frame_player_y[0]);
-        sector = in_bx(frame_player_sector[0]);
+        player_room = in_bx(frame_player_sector[0]);
         saved_angle = in_ax(frame_player_angle[0]);
-        frame_player_sector[index - 1] = sector;
-        frame_previous_sector[index - 1] = sector;
+        frame_player_sector[index - 1] = player_room;
+        frame_previous_sector[index - 1] = player_room;
         zero = in_ebx(0);
         frame_player_y[index - 1] = y;
         board_state_62edc[index - 1] = zero;
@@ -177,12 +181,12 @@ mirror_check:
     if (index < 16) goto mirror_player;
 
     activation_sprite_count = 0;
-    board_state_7deca = 0;
+    turnspritecnt = 0;
     index = 0;
     goto check_tags;
 read_tags:
     {
-        tile = sprite_tile[index].tile;
+        tile = sprite[index].picnum;
         if (tile >= 934 && tile <= 937) {
             short count = activation_sprite_count;
             ++count;
@@ -190,14 +194,14 @@ read_tags:
             activation_sprite_index[count] = (short)index;
             activation_counter[count] = 0;
         }
-        tag = (short)(sprite_tile[index].hitag & 255);
+        tag = (short)(sprite[index].hitag & 255);
         if (tag >= 1 && tag <= 15)
-            board_state_7494c[tag] = (short)index;
-        tag = (short)(sprite_tile[index].lotag & 255);
+            board_script_sprites[tag] = (short)index;
+        tag = (short)(sprite[index].lotag & 255);
         if (tag == 3) {
-            short next = board_state_7deca;
-            board_state_1cf6c[next++] = (short)index;
-            board_state_7deca = next;
+            short next = turnspritecnt;
+            turnspritelist[next++] = (short)index;
+            turnspritecnt = next;
         }
         ++index;
     }

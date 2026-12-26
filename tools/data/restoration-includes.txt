@@ -1,4 +1,5 @@
 # Source stem and short DOS name for C files included by other units.
+fate/game_error gamerr
 fate/level_script_board_5 board5
 fate/level_script_board_7 board7
 fate/validate_key_binding keyvalid
