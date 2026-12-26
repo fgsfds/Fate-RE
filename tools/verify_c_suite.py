@@ -5155,9 +5155,7 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['txtrows'] = (('move_text_rows_', 0),)
 GROUPS['txframe'] = (233, ('move_text_rows_frame_save_', 'move_text_rows_frame_page_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['txframe'][1], 'txframe'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['txframe'] = (('move_text_rows_frame_', 0),)
-GROUPS['rtfmove'] = (148, ('far_move_part_0_', 'far_move_part_1_'))
-OBJECT_NAMES.update({f'far_move_part_{i}_': 'rtfmove' for i in range(2)})
-COMPILER_GROUP_PUBLIC_LAYOUTS['rtfmove'] = (('far_memmove_', 0),)
+OBJECT_NAMES['_fmemmove_'] = 'rtfmove'
 GROUPS['findgrow'] = (33, ('find_growth_region_',))
 OBJECT_NAMES['find_growth_region_'] = 'findgrow'
 COMPILER_GROUP_PUBLIC_LAYOUTS['findgrow'] = (('find_growth_region_', 0),)

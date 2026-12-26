@@ -20,16 +20,17 @@ from historical_vendor import inventory
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
     nearmal rtmemst rtopen rtlseek rtread dosfree clthunk rtwrite
-    asciiup stdwrap rtgetch segread dosint dosmove dosacc rtflen
+    asciiup stdwrap rtgetch segread dosint rtfmove dosacc rtflen
     asciilow errno alstream rtrecycl rtfseek strmbuf rawread rtfgetc
     pspsel rtflush cldesc rtfputc isatty doserrno iomode rtstack
     dosframe erraddr rttell conread dwrite dosunlnk dosio dossstat
 '''.split())
 # Single publics outside the grouped unit table.
 WHOLE = {'alstream': ('allocate_stream_',), 'dosfree': ('free_',),
-         'segread': ('segread_',), 'dossstat': ('dos_search_status_',)}
+         'segread': ('segread_',), 'dossstat': ('dos_search_status_',),
+         'rtfmove': ('_fmemmove_',)}
 # These are verification inputs only. The link uses ordinary source objects.
-WASM = {'dosframe': 'intxa386', 'dosio': 'io386', 'dosmove': 'fmemmove'}
+WASM = {'dosframe': 'intxa386', 'dosio': 'io386'}
 DOS_LAYOUT = {row['name']: row for row in inventory('clib105') if row['name'] in WASM.values()}
 STORAGE = {'errvals': ('_dos_errno_values', 20, 0x34), 'dosdesc': ('_descriptor_defaults', 88, 0x48),
            'heapvars': ('_near_heap_head', 12, 0xa0)}
@@ -52,7 +53,7 @@ SOURCE_MEMBERS = {
     'rtfread': (154, 110), 'rtfwrite': (159, 136), 'rtopen': (324, 453),
     'rawread': (328, 471), 'dwrite': (329, 472), 'rtread': (330, 473), 'rtwrite': (337, 480),
     'rtmemst': (11, 247), 'dosfree': (299, 429), 'nearmal': (304, 447),
-    'dosframe': (4, 421), 'dosio': (30, 39), 'dosmove': (246, 238), 'segread': (285, 427),
+    'dosframe': (4, 421), 'dosio': (30, 39), 'rtfmove': (246, 238), 'segread': (285, 427),
     'dossstat': (35, 32), 'dosacc': (339, 489),
 }
 CRT_NAMES = {
@@ -168,7 +169,7 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
                 f'Different {unit} library fixups')
         size += source['segment']['size']
         sites += len(bindings)
-    expected = ({'rtmemst', 'dosframe', 'dosio', 'dosmove', 'dosacc', 'dossstat', 'segread'}
+    expected = ({'rtmemst', 'dosframe', 'dosio', 'rtfmove', 'dosacc', 'dossstat', 'segread'}
                 if library == CLIB105 else set(SOURCE_MEMBERS))
     require({members[m['member']['ordinal']] for m in probe['matches']} == expected
             and len(probe['matches']) == len(expected)

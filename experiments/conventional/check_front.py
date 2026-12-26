@@ -33,8 +33,9 @@ DIRECT = {
     'getangle': (236, 1, 2, 0, 0x4c94c),
     'mouse': (90, 2, 2, 0, 0x5440e),
     'vgapal': (50, 2, 0, 0, 0x40b82),
+    'rtfmove': (98, 1, 0, 0, 0x630ce),
 }
-CRT = tuple("""vsprintf fmemmove argcv386 outp nmalloc set386 open lseek read nfree close sprintf labs strcpy
+CRT = tuple("""vsprintf argcv386 outp nmalloc set386 open lseek read nfree close sprintf labs strcpy
 write atoi ltoa strlen memmove stricmp toupper __stos flushall getch exit strupr strstr strtok
 segread intx386 int386 cstrt386 prtf initargv memalloc grownear nmemneed heapmod isatt seterrno
 dosret umaskval iomode iob _clse stack386 stk386 istable stinit flush crwd386 bits intxa386
@@ -47,12 +48,12 @@ colorr l1blockr std imagesizr gstklowr font8x8 hercfont seginitr l1liner cgautil
 hgcutils egautils vgautils svgautil fast256r svgainfor windfuncr l1fillr l1clipr l0drwlinr bit
 fdfs386 grmath fsi386 ifs386 fsfd386 dummyr""".split())
 IMAGES = {
-    LEGACY: (10832, 2188, 'f00a0eee5e286526fab9616664f0b22c544f1939d5b87150d1befa7499705cf9',
+    LEGACY: (10832, 2188, '5c663523891514bab7db2348a3c8a394a22219e480ab46195b2970167365939a',
              '93701eb6ae0d6bed268dc2b3217b5fe0b1da6ce43a9bea4b94c223b7ec4cc85e', 0x720),
-    CLIB105: (11392, 2211, '6e634a2caaf8e57880e2e762816e1c44f2ebaa80456d77dca4fe56451dfd80fb',
+    CLIB105: (11392, 2211, 'a8a41603d305da1be5997caa0a8e9a1df53fc40fda61a6abc1bdd56e822eae9b',
               '95a4c2dd3b078e65f3793e0451b654abadf63ce0d73a5a5c53b9a9f78f087c04', 0x730),
 }
-SIGNATURE = 'af984bf764e928327675e97180e04413d2f0fc8f993c4353668147e067cb3450'
+SIGNATURE = '9afe889ebb8f1d2802ffbb4ad3bda589173c22adab993dd2a93a9f7f7029e6eb'
 DATA = ('setupdat', 'animdefs')
 ANIMATION = {
     '_weapon_bob_angle': '_prestep_value',
@@ -65,7 +66,6 @@ ALIASES = {
     'report_timer_error_': 'report_game_error_',
     'report_audio_config_error_': 'report_game_error_',
     'video_vformat_': 'vsprintf_',
-    'far_memmove_': '_fmemmove_',
     '_argument_count': '__argc',
     '_argument_vector': '__argv',
     'output_video_string_': '_outtext_',
@@ -78,7 +78,7 @@ ALIASES = {
     'clear_screen_': '_clearscreen_',
     'set_cursor_enabled_': '_displaycursor_',
 }
-FRONT = Archive('front', UNITS, CRT, {'fronthst.obj': (491, 0x13d18)}, (22, 335, 316),
+FRONT = Archive('front', UNITS, CRT, {'fronthst.obj': (491, 0x13d7a)}, (23, 336, 316),
                 direct=DIRECT, aliases=ALIASES)
 
 
@@ -127,6 +127,7 @@ def internal_fields(info, demo, data_base):
         require(pos['offset'] == data + delta and len(pos['bindings']) == count,
                 f'{name} DATA layout')
     return local_fields(positions, dict(code=(1, positions['interp']['offset'], 15194),
+                                        move=(1, positions['rtfmove']['offset'], 98),
                                         data=(2, data, 161), pool=(2, pool, 1440)))
 
 
@@ -172,7 +173,8 @@ def verify(stage, rekit, reference, controls=None):
     for name in UNITS:
         require(linked[name] - 0x10010 == original[name] - 0x344e4, f'{name} relative placement changed')
     fields = targets[True]
-    require(fields == targets[False] and len(fields) == 359 and sum(k[2] for k in fields) == 115 and
+    require(fields.get(('cdaudio', 1041, True)) == ('move', 0), 'Wrong CD driver name copy')
+    require(fields == targets[False] and len(fields) == 360 and sum(k[2] for k in fields) == 116 and
             sum(v[0] == 'code' for v in fields.values()) == 159, 'Changed internal calls or data targets')
     return dict(sha256=digest, records=records, unique_sites=records - 1, signature=signature,
                 code=sum(x[0] for x in UNITS.values()), publics=sum(x[1] for x in UNITS.values()),

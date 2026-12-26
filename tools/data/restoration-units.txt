@@ -109,7 +109,7 @@ runtime/string_length rtstrlen /4r /s /or /os /ms /r /bt=dos
 runtime/strstr strfind /3r /s /bt=dos
 runtime/memory_copy rtmemcpy /4r /s /or /ot /ms /r /bt=dos
 runtime/far_memory_copy rtfmemcp /4r /s /or /ot /ms /r /bt=dos
-runtime/far_move rtfmove /4r /s /or /bt=dos
+runtime/far_move rtfmove /4r /s /or /ol /ms /r /fpc /zl /zld /nm=fmemmove /bt=dos
 runtime/dos_path_helpers dospath
 runtime/dos_search_status dossstat
 runtime/dos_dta_copy dosdta

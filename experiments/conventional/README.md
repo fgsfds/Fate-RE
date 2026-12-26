@@ -972,11 +972,12 @@ Four objects from `segread` through `access` cover the 249 bytes at
 references to the vector table at byte 222 of the dispatcher. The DOS
 read and write entries share a relative call to `dos_search_status_`.
 
-The flat NASM and relocatable WASM builds share the [interrupt routines](../../src/runtime/dosframe.inc),
-[segment I/O](../../src/runtime/dosio.inc) and [far move](../../src/runtime/dosmove.inc).
-These three whole objects supply 1,137 bytes from assembly in this trial.
-The default exact build takes 1,092 of those bytes from CLIB3R and keeps
-the other 45 in C objects. Linking the assembly adds no restored C credit.
+The flat NASM and relocatable WASM builds share the [interrupt routines](../../src/runtime/dosframe.inc)
+and [segment I/O](../../src/runtime/dosio.inc). These objects supply 1,039
+bytes of assembly here. The default exact build takes 1,003 of those
+bytes from CLIB3R and keeps 36 in C objects. The [far move](../../docs/EXACT-BUILD.md#far-memory-move)
+comes from a complete C object in both builds. Its full OMF matches
+the 10.5 library member, including the public name and module header.
 
 The verifier compares the linked source against 18 complete 10.0a members
 (4,082 bytes, 69 fixups) and seven 10.5 members (1,279 bytes, six fixups).
@@ -1208,8 +1209,10 @@ a page at `_numpalookups` in the palette lookup routine. WLINK selects
 
 The `frontend` target builds 15 complete CODE objects for [front.lib](front.lst).
 WLIB reads the list in reverse order because it prepends each member.
-[WLINK](front.rsp) loads them in physical order. Four loose objects supply
-square root, angle, mouse and VGA services. Two more supply the
+[WLINK](front.rsp) loads them in physical order. Five loose objects supply
+square root, angle, mouse, VGA and [far copy](../../src/runtime/far_move.c)
+services. The CD driver name copy resolves directly to `_fmemmove_`.
+The stream trial already counts these 98 bytes. Two more supply the
 [setup records](../../src/fate/setup_data.c) and weapon animation data.
 [fronthst.c](fronthst.c) provides link-only storage and entry points.
 **Never run this image.**
@@ -1218,7 +1221,7 @@ Use matching-decomp 2.5.223 or newer. Repeat both stages for the older
 compiler, linker and CRT with `-Watcom100a work/historical-kit`. Include
 the kit's `LIB386/DOS/GRAPH.LIB` alongside `CLIB3R.LIB`. The
 [staging script](build.ps1) checks the graphics library hash for each kit.
-Only the verifier reads the demo and 21 exact-build control objects.
+Only the verifier reads the demo and 22 exact-build control objects.
 
 ```powershell
 $a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target frontend
@@ -1229,12 +1232,12 @@ python experiments/conventional/check_front.py $a $rekit --reference work/refere
 The demo interval `[0x344e4, 0x3803e)` moves to `[0x10010, 0x13b6a)`.
 All 15,194 bytes retain their relative positions. The archive contains 114
 publics, 728 absolute fields and 307 relative fields. The
-[check](check_front.py) compares 359 internal targets across the two
-images. These comprise 115 calls, 44 CODE pointers, 120 table references
+[check](check_front.py) compares 360 internal targets across the two
+images. These comprise 116 calls, 44 CODE pointers, 120 table references
 and 80 string references. The timer, audio and game error names resolve to
 one function. Four animation names share storage with their respective
 providers. The 315 external names have 309 distinct providers in both
-layouts. Each map selects the same 77 CLIB3R and 59 GRAPH members.
+layouts. Each map selects the same 76 CLIB3R and 59 GRAPH members.
 
 WLINK places the 1,440 bytes of setup and CD strings together at DATA
 offset 4 (demo `0x61c`). The 148 bytes of video defaults and tables precede

@@ -54,42 +54,6 @@
     ]
   },
   {
-    "name": "fmemmove",
-    "member_offset": 111312,
-    "member_size": 326,
-    "sha256": "24bef9d22f6e5f54bf07db6b1ee055bbdbde6efef30e3e66c9b11973a5d487e5",
-    "address": 405710,
-    "size": 98,
-    "publics": [
-      [
-        1,
-        0,
-        "_fmemmove_"
-      ]
-    ],
-    "fixups": [],
-    "owners": [
-      [
-        558800,
-        68
-      ],
-      [
-        558870,
-        21
-      ]
-    ],
-    "slices": [
-      [
-        2,
-        68
-      ],
-      [
-        72,
-        21
-      ]
-    ]
-  },
-  {
     "name": "intxa386",
     "member_offset": 181456,
     "member_size": 1131,

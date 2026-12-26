@@ -425,6 +425,7 @@ if ($Target -eq 'frontend') {
         'src/fate/video_settings.c' = 'vidcfg.c'
         'src/fate/viddefs.h' = 'viddefs.h'
         'src/fate/write_configuration_value.c' = 'cfgvalue.c'
+        'src/runtime/far_move.c' = 'rtfmove.c'
         'experiments/conventional/fronthst.c' = 'fronthst.c'
         'experiments/conventional/front.rsp' = 'front.rsp'
         'experiments/conventional/front.lst' = 'front.lst'
@@ -504,7 +505,7 @@ if ($Target -in 'slopes', 'geometry') {
 if ($Target -eq 'streams') {
     $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls', 'rtfwrite',
                     'nearmal', 'rtmemst', 'rtopen', 'rtlseek', 'rtread', 'dosfree', 'clthunk', 'rtwrite',
-                    'asciiup', 'stdwrap', 'rtgetch', 'segread', 'dosint', 'dosmove', 'dosacc', 'rtflen',
+                    'asciiup', 'stdwrap', 'rtgetch', 'segread', 'dosint', 'rtfmove', 'dosacc', 'rtflen',
                     'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread', 'rtfgetc',
                     'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode', 'rtstack',
                     'dosframe', 'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk', 'dosio', 'dossstat',
@@ -567,10 +568,9 @@ if ($Target -eq 'streams') {
         'src/runtime/dos_search_status.c' = 'dossstat.c'
         'src/runtime/dosio.inc' = 'dosio.inc'
         'src/runtime/dosframe.inc' = 'dosframe.inc'
-        'src/runtime/dosmove.inc' = 'dosmove.inc'
+        'src/runtime/far_move.c' = 'rtfmove.c'
         'experiments/conventional/dosio.asm' = 'dosio.asm'
         'experiments/conventional/dosframe.asm' = 'dosframe.asm'
-        'experiments/conventional/dosmove.asm' = 'dosmove.asm'
         'experiments/conventional/iohost.c' = 'iohost.c'
         'experiments/conventional/streams.rsp' = 'streams.rsp'
     }
@@ -1081,7 +1081,7 @@ if ($isolated) {
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
         if ($Target -eq 'frontend') {
-            $members += 'setupdat', 'animdefs', 'ksqrt', 'getangle', 'mouse', 'vgapal', 'fronthst'
+            $members += 'setupdat', 'animdefs', 'ksqrt', 'getangle', 'mouse', 'vgapal', 'rtfmove', 'fronthst'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         foreach ($object in $members) {

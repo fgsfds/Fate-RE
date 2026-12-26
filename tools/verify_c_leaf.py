@@ -2402,7 +2402,7 @@ FUNCTION_ADDRESSES.update({
     'service_driver_': 0x66b75,
     'lastwall_': 0x528cf,
     'finish_neighbor_height_': 0x4c1ab,  # shared 12-byte search frame cleanup
-    'far_memmove_': 0x630ce,
+    '_fmemmove_': 0x630ce,
     'detect_cd_drives_': 0x376bb,
     'prepare_cd_request_buffers_': 0x3771a,
     'allocate_dos_memory_': 0x37659,
@@ -21772,12 +21772,10 @@ LEAF_CONTEXT_RECORD_SHA256['free_'] = 'f93af38f0320a303749eedd4ccc1b051737839310
 LEAF_CONTEXT_SHA256['memset_'] = '1375112f4506731219a65b00cc60b6528052ad6340b85c536d1bc4e55fb6f707'
 LEAF_CONTEXT_RECORD_SHA256['memset_'] = '2718ce9d05a2b89b9360268a30b1337f68f8c5fc6dbbe4982aec6d14005e1226'
 
-# The far-pointer move draft uses native segmented C accesses.
-LEAF_CONTEXT_SHA256['far_memmove_'] = '8145294b52c237b77f5aa58eaf56361a16b61b6435168e42f129f1b1a84b140b'
-for _i, (_original, _compiled, _length) in enumerate(((0, 0, 2), (0x5d, 0x8f, 5))):
-    _symbol = f'far_move_part_{_i}_'
-    LEAVES[_symbol] = (0x886ce + _original, _length)
-    LEAF_CODE_SLICES[_symbol] = ('far_memmove_', _compiled, _compiled + _length, 148)
+# Small-model far copy, including the forward MOVSW/MOVSB intrinsic.
+LEAVES['_fmemmove_'] = (0x886ce, 98)
+LEAF_CONTEXT_SHA256['_fmemmove_'] = 'f5af0e33c047bb9951605965125ccebb581c07e0efb3dab71aa368fc16ce98f3'
+LEAF_CONTEXT_RECORD_SHA256['_fmemmove_'] = 'd2388097d5c4c45ad16bdc36ac42722cf6f596e4f7ed1ef035782d90667c3f2f'
 
 # The entry now includes the heap-head load and saved growth span.
 LEAVES['find_growth_region_'] = (0x8abe8, 33)
@@ -22798,7 +22796,6 @@ RENDER_NATIVE_SLICES = (
     ('line_step_up_97364_', 0x97364, 'dispatch_device_line_prefix_', 0x57, 0x5a, 184, 'gfxlpre'),
     ('line_step_down_97369_', 0x97369, 'dispatch_device_line_prefix_', 0x5c, 0x5f, 184, 'gfxlpre'),
     ('line_signed_argument_load_973ab_', 0x973ab, 'dispatch_device_line_prefix_', 0x88, 0x8c, 184, 'gfxlpre'),
-    ('far_move_word_count_', 558868, 'memmove_', 34, 36, 76, 'rtmemmv'),
     ('text_glyph_saved_registers_', 0x94fa9, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('extended_mode_saved_registers_', 0x95d75, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('probe_far_word_load_', 0x986aa, 'read_graphics_mode_state_', 97, 101, 296, 'stdrows'),

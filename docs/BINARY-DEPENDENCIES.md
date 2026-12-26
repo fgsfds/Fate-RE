@@ -151,11 +151,11 @@ owner. The `library_matches` totals overlap the production selections.
 | Archive | Members | Matched CODE | Precompiled in default | Supplied by source | OMF fields | LE sites |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | GRAPH.LIB | 7 | 4,456 | 3,035 | 1,421 | 140 | 122 |
-| CLIB3R.LIB | 5 | 1,648 | 1,172 | 476 | 3 | 2 |
+| CLIB3R.LIB | 4 | 1,550 | 1,083 | 467 | 3 | 2 |
 | EMU387.LIB | 1 | 12,838 | 4,877 | 7,961 | 692 | 400 |
-| Total | 13 | 18,942 | 9,084 | 9,858 | 835 | 524 |
+| Total | 12 | 18,844 | 8,995 | 9,849 | 835 | 524 |
 
-Of the 9,858 bytes built from source, 6,777 are compiler instructions,
+Of the 9,849 bytes built from source, 6,768 are compiler instructions,
 1,732 are compiler tables or alignment and 1,349 are inline assembly.
 Keep the existing C when investigating how to link the original libraries.
 Matching CODE alone does not establish which historical release was used.
@@ -922,8 +922,8 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,790 bytes in the
-optional build. Each complete CODE segment is checked against the reference
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,701 bytes in the
+optional library comparison. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
 
@@ -941,7 +941,6 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `io386` | 49 |
 | `sbrk386` | 113 |
 | `__stos` | 94 |
-| `fmemmove` | 89 |
 | `initargv` | 81 |
 | `chk8087` | 16 |
 | `memalloc` | 51 |
@@ -950,7 +949,13 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `grownear` | 29 |
 | `setenvp` | 27 |
 | `strcat` | 8 |
-| Total | 2,790 |
+| Total | 2,701 |
+
+[Far-memory move](EXACT-BUILD.md#far-memory-move) now comes entirely from
+source. This removes 89 previously selected bytes from each CRT inventory.
+The complete object also matches the 10.5 archive. As with the other
+fully source-built members, its match is separate from the selection
+table above.
 
 The [source allocator](../src/runtime/near_malloc.c) now supplies the entire
 227-byte `nmalloc` function, including 96 bytes previously selected from the
@@ -1018,8 +1023,8 @@ original compiler or library version.
 The pinned 10.5 `GRAPH.LIB` supplies 3,035 assembly-owned bytes from seven
 graphics and software floating-point modules. The build checks member hashes,
 MetaWare OMF fixups, and selected assembly ownership. Other spans retain
-their existing owners. The selected code remains included in the assembly
-percentage. The standalone assembly source is retained as a fallback. Bindings are recorded in
+their existing owners. Selected CODE counts as precompiled. The standalone
+assembly source is retained as a fallback. Bindings are recorded in
 `tools/data/historical-graphics105-bindings.json`.
 
 Three complete C objects now own the two-bit packed colors, the planar
@@ -1031,11 +1036,11 @@ layout and the absence of OMF and LE references inside the table.
 
 ### Watcom 10.5 C runtime
 
-The default build also binds 1,172 assembly-owned bytes from the pinned
+The default build also binds 1,083 bytes from the pinned
 `CLIB3R.LIB`. This archive was reused from the local Deer-RE tool inputs and
 matches the separately available Watcom 10.5 archive by SHA-256. The
 `historical-clib105-bindings.json` inventory records the selected ranges.
-These bytes remain in the assembly total. Selecting the optional older CRT
+These bytes count as precompiled CODE. Selecting the optional older CRT
 replaces these bindings.
 
 ### Watcom x87 emulator
@@ -1044,7 +1049,7 @@ The default build binds 4,877 assembly-owned bytes from the pinned
 `EMU387.LIB`, also available in the local Deer-RE tool inputs. The complete
 12,838-byte CODE segment matches after resolving 692 fixups. The inventory in
 `historical-emu387-bindings.json` preserves existing C ownership and records
-the selected ranges. These bytes remain in the assembly total.
+the selected ranges. Only active library bytes count as precompiled CODE.
 The two source-built register-pop objects replace 144 bytes previously
 selected from the library.
 The [D9 register handlers](../src/runtime/fpu_d9_register.c) and their

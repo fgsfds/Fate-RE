@@ -300,13 +300,13 @@
       "kind": "CD audio status messages",
       "object": "cdaudio.obj",
       "bytes": 60,
-      "object_sha256": "0cf7f532c44666fd0b6f04aff01b6a6b90eda8edfaa5c17035a388c2d5ce36d0",
+      "object_sha256": "5cc71d907fe6d7f3b0b258c1d9a56ec2ec96fd9802c5334272d5d0a22bec701b",
       "payload_sha256": "825de26b503ffdad548c02c56fe2b9e2d345b3eac1235f48885df78e85307542",
       "raw_offset": "0x9c180",
       "ds_offset": "0xb80",
       "le_targets": 0,
       "object_segment": "CONST",
-      "object_content_sha256": "12de8272038253cec6615807370fb118f0022a89f2514b4cb6b5a8196ec9d956"
+      "object_content_sha256": "4b41565b84a53453dff21501e5ddbfcc2bf9f443e169720b0c1aa6459723472f"
     },
     {
       "kind": "sound, video and launch options captions",

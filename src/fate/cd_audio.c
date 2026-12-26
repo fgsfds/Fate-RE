@@ -37,8 +37,8 @@ extern int selected_cd_track;
 extern short active_cd_track, cd_playback_pending;
 extern unsigned char cd_track_start[][5], cd_lead_out[4];
 
-extern void __far *far_memmove(void __far *, const void __far *, unsigned);
-#pragma aux far_memmove modify exact [eax ebx ecx edx];
+extern void __far *_fmemmove(unsigned char __far *, const unsigned char __far *, unsigned);
+#pragma aux _fmemmove modify exact [eax ebx ecx edx];
 
 extern int format_cd_status(char *, const char *, ...);
 #pragma aux format_cd_status "sprintf_" parm caller [] modify exact [eax];
@@ -193,7 +193,7 @@ int initialize_cd_audio(void)
     cd_header_segment = (packet[4] << 8) + packet[3];
     cd_header_offset = (packet[2] << 8) + packet[1];
     cd_header_address.pointer = (unsigned char __far *)(void *)((unsigned long)cd_header_segment << 4);
-    far_memmove((void __far *)cd_driver_name, cd_header_address.pointer + 10, 8);
+    _fmemmove((unsigned char __far *)cd_driver_name, cd_header_address.pointer + 10, 8);
     if ((cd_device_handle = (short)dos_open(cd_driver_name, 2)) == -1)
         return 0;
     request_cd_disk_info(cd_device_handle);

@@ -1705,15 +1705,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 374,246 | 90.258% |
+| Compiler-generated instructions | 374,323 | 90.277% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 15,057 | 3.631% |
+| Inline assembly in C objects | 15,069 | 3.634% |
 | Standalone assembly, tables and alignment | 10,921 | 2.634% |
-| Precompiled libraries | 9,084 | 2.191% |
+| Precompiled libraries | 8,995 | 2.169% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 25,978 bytes (6.265% of CODE).**
+**Remaining assembly is 25,990 bytes (6.268% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.
@@ -1725,7 +1725,7 @@ ranges count here. Other matches still built from source retain their attributio
 | Dependency | Bytes | Percent of CODE |
 | --- | ---: | ---: |
 | Watcom GRAPH.LIB | 3,035 | 0.732% |
-| Watcom CLIB3R.LIB | 1,172 | 0.283% |
+| Watcom CLIB3R.LIB | 1,083 | 0.261% |
 | Watcom EMU387.LIB | 4,877 | 1.176% |
 <!-- code-attribution:end -->
 

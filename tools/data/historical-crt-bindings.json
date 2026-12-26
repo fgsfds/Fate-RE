@@ -1839,42 +1839,6 @@
     ]
   },
   {
-    "name": "fmemmove",
-    "member_offset": 116608,
-    "member_size": 330,
-    "sha256": "b3656b78b62d16182819fa0823e81c9e70e4ab8c0cad880d0c3e75b31087b076",
-    "address": 405710,
-    "size": 98,
-    "publics": [
-      [
-        1,
-        0,
-        "_fmemmove_"
-      ]
-    ],
-    "fixups": [],
-    "owners": [
-      [
-        558800,
-        68
-      ],
-      [
-        558870,
-        21
-      ]
-    ],
-    "slices": [
-      [
-        2,
-        68
-      ],
-      [
-        72,
-        21
-      ]
-    ]
-  },
-  {
     "name": "initargv",
     "member_offset": 94704,
     "member_size": 871,

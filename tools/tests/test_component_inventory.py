@@ -84,6 +84,24 @@ class ComponentTests(unittest.TestCase):
         self.assertEqual(result[2]['implementation'], 'inline assembly')
         self.assertEqual(audit.next_step(result[2]), 'preserve original assembly')
 
+    def test_far_move_keeps_only_the_measured_forward_helper(self):
+        claims = {(0, 98): [('crt/246', 'Watcom runtime and C library', 'fmemmove')]}
+        def part(offset, n, kind):
+            return dict(raw_offset=offset, bytes=n, implementation=kind,
+                        region='CODE', object='rtfmove.obj')
+        spans = [part(0, 66, 'compiler instructions'), part(66, 4, 'inline assembly'),
+                 part(70, 2, 'compiler instructions'), part(72, 8, 'inline assembly'),
+                 part(80, 18, 'compiler instructions')]
+        result = list(audit.split_regions(spans, claims))
+        self.assertEqual([r.get('historical_helper') for r in result],
+                         [None, 'copy_forward', None, 'copy_forward', None])
+        self.assertEqual(audit.next_step(result[1]), 'preserve original assembly')
+        for altered in [part(65, 4, 'inline assembly'), part(66, 4, 'compiler instructions'),
+                        part(66, 14, 'inline assembly'),
+                        dict(spans[1], object='other.obj')]:
+            row, = audit.split_regions([altered], claims)
+            self.assertNotIn('historical_assembly', row)
+
     def test_unmeasured_is_never_assumed_C(self):
         r = dict(raw_offset='0x23', symbol='test_', bytes=4, object='test.obj')
         self.assertEqual(list(audit.instructions(r, None)), [(0, 4, 'C object unmeasured')])

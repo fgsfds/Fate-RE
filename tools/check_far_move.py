@@ -1,4 +1,4 @@
-"""Compare far-memory moves with the original using protected-mode selectors."""
+"""Verify the complete far-memory move and run it with protected-mode selectors."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -12,6 +12,10 @@ from verify_c_leaf import parsed_leaf_object
 
 CODE, STOP, GDT, STACK = 0x100000, 0x180000, 0x600000, 0x700000
 BASES = (0x200000, 0x300000)
+# Complete fmemmove member from the pinned 10.5 CLIB3R, excluding archive padding.
+MEMBER_SHA256 = '24bef9d22f6e5f54bf07db6b1ee055bbdbde6efef30e3e66c9b11973a5d487e5'
+# Equal offsets in different segments must exercise a real copy.
+INITIAL = tuple(bytes((i * 73 + seed) & 255 for i in range(4096)) for seed in (19, 152))
 
 
 def descriptor(base):
@@ -29,8 +33,7 @@ def run(code, destination, source, count, source_selector):
     for reg in (r.UC_X86_REG_DS, r.UC_X86_REG_ES, r.UC_X86_REG_FS,
                 r.UC_X86_REG_GS, r.UC_X86_REG_SS):
         cpu.reg_write(reg, 0x10)
-    initial = bytes((i * 73 + 19) & 255 for i in range(4096))
-    for base in BASES:
+    for base, initial in zip(BASES, INITIAL):
         cpu.mem_write(base, initial)
     cpu.mem_write(STACK, struct.pack('<II', STOP, count))
     registers = ((r.UC_X86_REG_EAX, destination), (r.UC_X86_REG_EDX, 0x18),
@@ -58,19 +61,31 @@ def main():
     image = args.reference.read_bytes()
     if sha256(image).hexdigest() != TARGET_SHA256:
         raise ValueError('Unexpected reference image')
-    segments, publics, _, _, fixups = parsed_leaf_object(args.object.read_bytes())
-    if publics != ((1, 0, 'far_memmove_'),) or fixups:
+    blob = args.object.read_bytes()
+    if sha256(blob).hexdigest() != MEMBER_SHA256:
+        raise ValueError('Expected the complete Watcom 10.5 fmemmove object')
+    segments, publics, _, _, fixups = parsed_leaf_object(blob)
+    if publics != ((1, 0, '_fmemmove_'),) or fixups:
         raise ValueError('Unexpected far-move object')
     compiled = segments[1]['data']
     original = image[0x886ce:0x886ce + 98]
+    if bytes(compiled) != original:
+        raise ValueError('Expected one complete 98-byte far move')
     cases = 0
     for destination in (32, 40, 64, 96, 128, 512):
         for source in (32, 40, 64, 96, 128, 512):
             for count in (0, 1, 2, 7, 16, 33, 128):
                 for selector in (0x18, 0x20):
                     case = destination, source, count, selector
-                    if run(original, *case) != run(compiled, *case):
+                    result, memory = run(compiled, *case)
+                    expected = bytearray(INITIAL[0])
+                    data = INITIAL[0 if selector == 0x18 else 1]
+                    expected[destination:destination+count] = data[source:source+count]
+                    if memory != [expected, INITIAL[1]]:
                         raise AssertionError(f'Far move differs for {case}')
+                    if result != [destination, 0x18, 0x12345678, 0x87654321, 0xabcdef01,
+                                  STACK + 8, 0x10, 0x10, 0x10, 0x10]:
+                        raise AssertionError(f'Far move ABI differs for {case}')
                     cases += 1
     print(f'PASS: {cases} protected-mode far-move comparisons')
 

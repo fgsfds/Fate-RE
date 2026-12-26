@@ -4,7 +4,7 @@ option verbose
 option map=streams.map
 file openflag.obj,rtdoopen.obj,rtclose.obj,rtfread.obj,rtfclose.obj,rttmp.obj,rtdocls.obj,rtfwrite.obj
 file nearmal.obj,rtmemst.obj,rtopen.obj,rtlseek.obj,rtread.obj,dosfree.obj,clthunk.obj,rtwrite.obj
-file asciiup.obj,stdwrap.obj,rtgetch.obj,segread.obj,dosint.obj,dosmove.obj,dosacc.obj,rtflen.obj
+file asciiup.obj,stdwrap.obj,rtgetch.obj,segread.obj,dosint.obj,rtfmove.obj,dosacc.obj,rtflen.obj
 file asciilow.obj,errno.obj,alstream.obj,rtrecycl.obj,rtfseek.obj,strmbuf.obj,rawread.obj,rtfgetc.obj
 file pspsel.obj,rtflush.obj,cldesc.obj,rtfputc.obj,isatty.obj,doserrno.obj,iomode.obj,rtstack.obj
 file dosframe.obj,erraddr.obj,rttell.obj,conread.obj,dwrite.obj,dosunlnk.obj,dosio.obj,dossstat.obj

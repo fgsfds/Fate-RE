@@ -238,7 +238,6 @@ def instructions(row, markers):
             'scroll_frame_setup_': (),
             'scroll_text_count_test_': (),
             'scroll_graphics_count_test_': (),
-              'far_move_word_count_': (),
               'text_glyph_saved_registers_': (),
               'extended_mode_saved_registers_': (),
               'probe_far_word_load_': (),
@@ -431,6 +430,13 @@ def split_regions(parts, claims):
                 row.update(component=role, evidence='OMF comparison', alternatives=[r[0] for r in owners])
                 if part['region'] == 'CODE' and all(r[2].lower().endswith(('.asm', 'a.obj')) for r in owners):
                     row['historical_assembly'] = True
+                # The CRT forward copy has two inline parts around a C shift.
+                if (row['region'] == 'CODE' and row['implementation'] == 'inline assembly'
+                        and row.get('object') == 'rtfmove.obj' and row['alternatives'] == ['crt/246']
+                        and owners[0][2] == 'fmemmove' and found[0] - boundaries[index - 1] == 98):
+                    offset = lo - boundaries[index - 1]
+                    if (offset, row['bytes']) in ((66, 4), (72, 8)):
+                        row.update(historical_assembly=True, historical_helper='copy_forward')
             yield row
             lo = hi
             index += 1

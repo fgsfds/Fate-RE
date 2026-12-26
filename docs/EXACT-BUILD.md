@@ -198,6 +198,35 @@ member, while the C object requests byte alignment. The library comparison
 checks this difference explicitly. This evidence identifies matching
 runtime implementations without establishing a unique game compiler.
 
+## Far-memory move
+
+The [far move](../src/runtime/far_move.c) compiles as one 98-byte function
+with `/4r /s /or /ol /ms /r /fpc /zl /zld /nm=fmemmove /bt=dos`. Use far
+byte pointers as the parameters. In this test an extra pair of locals
+changed the register allocation. The `/3r` control used EBX in two places
+where the original uses EAX. The compiler emits the overlap decision,
+backward loop and return. The forward copy uses two inline
+helpers totaling 12 bytes. C halves the count between them. REP MOVSW
+preserves the carry for the trailing byte. The operand-size prefix
+precedes REP in the demo. The [later Open Watcom
+source](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/clib/memory/c/fmemmove.c#L136-L186)
+corroborates the division between C and the non-flat 386 helper.
+
+The compiler controls build a 326-byte OMF object identical to the
+10.5 CLIB3R member at ordinal 238. The module name and the absence of
+default-library and source metadata matter for this comparison. Dropping
+`/zl` also makes WLINK request MATH3R.LIB. Both tested compilers produced
+the same object with these switches. The 10.0a library member at ordinal
+246 has the same CODE but uses a separate LNAMES record for `_TEXT`.
+
+The [fixture](../tools/check_far_move.py) checks the complete object hash
+and all 98 bytes against the demo. It exercises 504 protected-mode cases
+including zero length, odd counts, overlap in both directions and distinct
+selectors with equal offsets. The three former placements supplied nine
+compiler bytes, including a shift borrowed from near `memmove`. The new
+object supplies 86 compiler bytes and 12 inline bytes. This retires 89
+precompiled bytes, preserves all nine earlier C bytes and adds 77 more.
+
 ## Choosing a compiler for a trial
 
 Use the compiler and flags already measured for the unit. Most probes
