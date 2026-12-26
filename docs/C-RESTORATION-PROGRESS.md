@@ -3,6 +3,23 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Timer, driver and sample modules
+
+The [HMI trial](../experiments/conventional/README.md#linked-hmi-drivers-and-timers)
+builds 78 functions in 11 translation units. The [driver initializer](../src/runtime/audio_driver_init.c)
+now includes shutdown, buffer allocation and the five service callbacks.
+The [detector](../src/runtime/audio_detector.c) owns its scan loop. The
+[sample controls](../src/runtime/audio_sample_controls.c) share declarations
+with the [sample queue](../src/runtime/audio_sample_start.c).
+
+The [timer state](../src/runtime/timer_state.c), [driver state](../src/runtime/audio_driver_state.c)
+and compiler string pools replace 10,220 bytes of assembled data. The
+timer stack, service callbacks and error messages use symbolic pointers.
+The marker audit transfers 18 instruction bytes in driver setup and
+shutdown and six in [image loading](../src/runtime/audio_driver_image.c)
+to compiler output. [VGA palette output](../src/fate/write_vga_palette.c)
+uses a C assignment to the low count word for another four bytes.
+
 ### Navigation and CD playback
 
 The board initializers and dispatcher use one [packed record](../src/fate/navtypes.h).
@@ -1630,15 +1647,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 373,714 | 90.130% |
+| Compiler-generated instructions | 373,742 | 90.137% |
 | Compiler tables and alignment | 5,323 | 1.284% |
-| Inline assembly in C objects | 15,160 | 3.656% |
+| Inline assembly in C objects | 15,132 | 3.649% |
 | Standalone assembly, tables and alignment | 11,358 | 2.739% |
 | Precompiled libraries | 9,084 | 2.191% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 26,518 bytes (6.395% of CODE).**
+**Remaining assembly is 26,490 bytes (6.389% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

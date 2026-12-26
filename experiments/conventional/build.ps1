@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Watcom,
-    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render')]
+    [ValidateSet('all', 'game', 'engine', 'direct', 'archive', 'replay', 'native', 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'gamecore', 'startup', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render')]
     [string]$Target = 'all',
     [ValidateNotNullOrEmpty()][string]$Watcom100a,
     [ValidateNotNullOrEmpty()][string]$Tasm,
@@ -24,7 +24,7 @@ if ($SosLibrary -and $Target -ne 'pcm') {
 if ($Target -in 'walls', 'collide', 'render' -and [string]::IsNullOrWhiteSpace($Watcom100a)) {
     throw "The $Target target needs -Watcom100a with the DOS compiler kit."
 }
-if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'updates', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
+if ($Target -notin 'walls', 'movement', 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'geometry', 'gamecore', 'startup', 'collide', 'render', 'defaults', 'updates', 'paths' -and $PSBoundParameters.ContainsKey('Watcom100a')) {
     throw "The $Target target does not accept -Watcom100a."
 }
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
@@ -53,7 +53,7 @@ $external = @{
     'binw/wlink.lnk' = '41698b441c9d5fed7f985077d95a919751b5a6fd640981335b3a6cbd22d46286'
     'binw/wlsystem.lnk' = '98c3b63e490e53a3518da65fd5611d96ed731edec2ee27854f6bf20cd756b0e2'
 }
-$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'paths' -and $Watcom100a
+$legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -69,9 +69,10 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $root 'tools/inputs.sha256
         $bundled[$Matches[2]] = $Matches[1]
     }
 }
-# The route dispatcher needs the 10.5 stack argument schedule. Isolate
-# the linker/CRT difference by keeping both paths compilations on 10.5.
-if ($Watcom100a -and $Target -ne 'paths') {
+# The routes and six HMI modules require WCC386 10.5. Keep their compiler
+# fixed in both trials so the comparison isolates the linker and runtime.
+$fixedCompiler = $Target -in 'paths', 'hmi'
+if ($Watcom100a -and !$fixedCompiler) {
     $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
         ConvertFrom-Json
     foreach ($path in 'binb/wcc386.exe', 'bin/w32run.exe', 'bin/dos4gw.exe') {
@@ -86,7 +87,7 @@ if ($Watcom100a -and $Target -ne 'paths') {
 if ($legacyLink) {
     # DOS WLINK 10.0 reads WLSYSTEM.LNK from BINB. Keep WMAKE and WLIB
     # on 10.5 and select the libraries and linker together.
-    if ($Target -eq 'paths') {
+    if ($fixedCompiler) {
         $pins = Get-Content -LiteralPath (Join-Path $root 'tools/data/watcom100a-compiler.json') -Raw |
             ConvertFrom-Json
         Copy-PinnedInput (Join-Path $Watcom100a 'bin/dos4gw.exe') 'binw/dos4gw.exe' $pins.'bin/dos4gw.exe'
@@ -189,6 +190,33 @@ if ($Target -eq 'netlink') {
         'experiments/conventional/netstate.c' = 'netstate.c'
         'experiments/conventional/netlink.lst' = 'netlink.lst'
         'experiments/conventional/netlink.rsp' = 'netlink.rsp'
+    }
+}
+if ($Target -eq 'hmi') {
+    $sources = @{
+        'src/runtime/audio_driver_control.c' = 'hmictrl.c'
+        'src/runtime/audio_driver_interface.c' = 'hmicaps.c'
+        'src/runtime/audio_backend.c' = 'hmilock.c'
+        'src/runtime/audio_driver_image.c' = 'hmiimage.c'
+        'src/runtime/audio_workspace.c' = 'hmiwork.c'
+        'src/runtime/audio_sample_start.c' = 'audstart.c'
+        'src/runtime/audio_sample_controls.c' = 'audctrl.c'
+        'src/runtime/audio_detector.c' = 'hmindet.c'
+        'src/runtime/audio_error_messages.c' = 'hmierr.c'
+        'src/runtime/audio_driver_init.c' = 'drvinit.c'
+        'src/runtime/timer_callbacks.c' = 'timercb.c'
+        'src/runtime/timer_irq_mask.c' = 'timerirq.c'
+        'src/runtime/audio_range_markers.c' = 'hmimark.c'
+        'src/runtime/timer_vector_noop.c' = 'tvnoop.c'
+        'src/runtime/timer_state.c' = 'timstate.c'
+        'src/runtime/audio_driver_state.c' = 'hmidata.c'
+        'src/runtime/hmidrv.h' = 'hmidrv.h'
+        'src/runtime/hmisamp.h' = 'hmisamp.h'
+        'src/runtime/hmitimer.h' = 'hmitimer.h'
+        'src/runtime/timdata.h' = 'timdata.h'
+        'experiments/conventional/hmihost.c' = 'hmihost.c'
+        'experiments/conventional/hmi.lst' = 'hmi.lst'
+        'experiments/conventional/hmi.rsp' = 'hmi.rsp'
     }
 }
 if ($Target -eq 'menus') {
@@ -655,7 +683,7 @@ if (@($sources.Values | Sort-Object -Unique).Count -ne $sources.Count) {
 foreach ($source in $sources.Keys) {
     Copy-Item -LiteralPath (Join-Path $root $source) -Destination (Join-Path $stage $sources[$source])
 }
-$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'netlink', 'slopes', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render', 'startup'
+$isolated = $archiveOnly -or $Target -in 'editor', 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'slopes', 'pcm', 'defaults', 'updates', 'paths', 'geometry', 'collide', 'render', 'startup'
 foreach ($item in 'makefile', 'common.rsp', 'direct.rsp', 'archive.rsp', 'replay.rsp', 'engine.lst',
                   'host.c', 'state.c', 'returns.asm') {
     if ($isolated -and $item -ne 'makefile') { continue }
@@ -673,7 +701,7 @@ if ($Target -eq 'render') {
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
-if ($Target -in 'palette', 'frontend', 'menus', 'netlink', 'gamecore', 'startup', 'editor', 'render') {
+if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'gamecore', 'startup', 'editor', 'render') {
     foreach ($path in $sources.Keys) {
         $aliases.Add([IO.Path]::GetFileName($path), $sources[$path])
     }
@@ -737,10 +765,11 @@ if ($isolated) {
         foreach ($object in $members) {
             Assert-UnitInputs $object (Get-UnitInputs "$object.c")
         }
-    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'netlink', 'defaults', 'updates', 'collide') {
+    } elseif ($Target -in 'gamecore', 'startup', 'frontend', 'menus', 'hmi', 'netlink', 'defaults', 'updates', 'collide') {
         $library = switch ($Target) {
             'frontend' { 'front' }
             'menus' { 'menus' }
+            'hmi' { 'hmi' }
             'netlink' { 'netlink' }
             'defaults' { 'defaults' }
             'updates' { 'updates' }
@@ -775,6 +804,10 @@ if ($isolated) {
         }
         if ($Target -eq 'netlink') {
             $members += 'engheap', 'netstate', 'nethost'
+            $objects = @($members | ForEach-Object { "$_.obj" })
+        }
+        if ($Target -eq 'hmi') {
+            $members += 'timerirq', 'hmimark', 'tvnoop', 'timstate', 'hmidata', 'hmihost'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'menus') {
@@ -899,6 +932,7 @@ $required = switch ($Target) {
     'updates' { 'updates.exe', 'updates.map', 'updates.lib'; $objects }
     'pcm' { 'pcm.exe', 'pcm.map', 'pcm.lib', 'pcmhost.obj', 'pcminput.obj', 'pcmaudio.obj' }
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
+    'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib'; $objects }
     'menus' { 'menus.exe', 'menus.map', 'menus.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }

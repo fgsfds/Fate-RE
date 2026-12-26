@@ -1,12 +1,12 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "build_inventory_sha256": "6e6a793ea045033fd453485b6a6ad6192d390dbb985c41b212949409323d846b",
-  "report_sha256": "defd100c707edd1f198b92103e14df6de0d8df38fb6e0c022706397fc64a4572",
+  "build_inventory_sha256": "270592da8fbc2375502b55f941131dbd653ae5ef10141db8a3b84b66abc48281",
+  "report_sha256": "086083c9f2162156745eb41810229b2359c0625559f3bfbece2d4df0aee9be1a",
   "method": "Fresh Watcom 10.5 marker comparison with distinct-end retry, checked segment overrides and packed banked switch. Counts use verified placements only. Older transfer records document individual changes.",
   "code_bytes": 414639,
-  "compiler_instructions": 373714,
+  "compiler_instructions": 373742,
   "compiler_tables_and_alignment": 5323,
-  "inline_assembly": 15160,
+  "inline_assembly": 15132,
   "standalone_assembly": 20442,
   "unattributed": 0,
   "measured_routines": 8474,
@@ -187,7 +187,7 @@
     {
       "source": "src/runtime/timer_irq_mask.c",
       "evidence": "tools/data/watcom-timer-port-transfer.json",
-      "sha256": "4a51f2551434b2378f6fe48de90595cde6fa5921750b0decc1aed07309d43d89"
+      "sha256": "e8cde7eef4fa339bcc79ea8313a0e4b6febbb243362c4b5fd3fe0a512c243002"
     },
     {
       "source": "src/runtime/graphics_vga_address.c",
@@ -738,13 +738,23 @@
       "source": "src/fate/install_keyboard_interrupt.c",
       "evidence": "tools/data/watcom-keyboard-selector-transfer.json",
       "sha256": "052a3c5a81572687eaf3ed820e4d1223a1f5f9111fec026bce260dd81512b4c1"
+    },
+    {
+      "source": "src/runtime/audio_driver_init.c",
+      "evidence": "tools/data/watcom-driver-init-transfer.json",
+      "sha256": "9f72a61ec9fa76cb8032c8e31cc5c3a8c3e61b907958d9619ec5d1fbe3206afb"
+    },
+    {
+      "source": "src/runtime/audio_driver_image.c",
+      "evidence": "tools/data/watcom-driver-image-transfer.json",
+      "sha256": "286f8cce260ebdb512a98900f60359fe3341666488ed5bcae512a55c26d7413a"
     }
   ],
   "standalone_transfers": [
     {
       "source": "src/fate/write_vga_palette.c",
       "evidence": "tools/data/watcom-vga-palette-transfer.json",
-      "sha256": "74bf212af9787ff5bceaace7d941abb8f89bbc1dd46a1139336c39abf1a38da8"
+      "sha256": "b0ee354c421c430b38e08ceaf9700b6f37dfd455e478d45afe22cea2aec8341c"
     },
     {
       "source": "src/runtime/graphics_planar_write_prepare.c",

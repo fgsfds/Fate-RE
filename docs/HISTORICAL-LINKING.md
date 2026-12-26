@@ -512,6 +512,31 @@ the two source ranges. Both C objects match inside that link at 0x1002d
 and 0x11f71 with all 640 fields intact. The source-only image still uses
 consecutive objects. The chart counts the same 10,408 source bytes once.
 
+## HMI driver and timer modules
+
+The [HMI link](../experiments/conventional/README.md#linked-hmi-drivers-and-timers)
+uses 11 C objects with the module boundaries of the SOS40 register
+library. In a separate compiler comparison with identical flags, WCC386
+10.0a reproduced the 10.5 driver control, resident locks, workspace,
+interface and error objects. It also reproduced the IRQ mask helper and
+both data objects, including the 562-byte message pool. The other six
+CODE sizes changed.
+
+| Object | WCC386 10.5 | WCC386 10.0a |
+| --- | ---: | ---: |
+| `timercb` | 1,858 | 1,906 |
+| `drvinit` | 2,415 | 2,445 |
+| `audstart` | 650 | 662 |
+| `audctrl` | 1,646 | 1,706 |
+| `hmiimage` | 722 | 727 |
+| `hmindet` | 3,193 | 3,245 |
+
+Keep WCC386 10.5 for both links. Compile the resident-range markers
+with optimization disabled. With `/or`, identical returns merged and the
+map lost distinct callback destinations. The checks compare all external
+providers, the order of the five driver callbacks and every message
+pointer in the demo and both DOS/4G images.
+
 ## Board actors and object sequences
 
 The [defaults trial](../experiments/conventional/README.md#linked-board-and-sequence-initializers)

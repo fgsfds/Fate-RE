@@ -397,12 +397,13 @@ def decode(blob, symbol, marked, tables=()):
             raise ValueError('Fixup spans opcode or marker boundary')
         if item.target[0] == 2:
             target = externals[item.target[1]]
-        elif symbol == 'run_key_binding_menu_' and item.target[0] == 0:
+        elif item.target[0] == 0 and symbol in (
+                'run_key_binding_menu_', 'open_audio_detector_', 'load_audio_driver_image_'):
             from hashlib import sha256
-            from verify_key_bindings import pool_anchor
-            if insn.size != 5 or insn.bytes[0] != 0x68 or site != insn.address + 1:
-                raise ValueError('Unexpected menu string argument')
-            name = pool_anchor(segments, item, insn.bytes[1:])
+            from bind_initialized_data import local_string
+            if site != insn.address + 1:
+                raise ValueError('Unexpected local string argument')
+            name = local_string(symbol, segments, item, insn.bytes)
             digest = sha256(segments[item.target[1]]['data']).hexdigest()
             target = f'CONST {name} {digest}'
         elif any(t.segment == segment and t.key_field == item.offset for t in tables):

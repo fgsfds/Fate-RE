@@ -240,6 +240,61 @@ menus.lib : menuunit.obj keyunit.obj menus.lst
 menus.exe : menus.lib menuhost.obj menus.rsp
     $(LD) @menus.rsp
 
+# The 11 complete HMI C modules retain the unoptimized 386 calling convention.
+hmi : hmi.exe .SYMBOLIC
+
+HMIFLAGS = /3r /s /od /bt=dos
+timercb.obj : timercb.c hmitimer.h timdata.h
+    $(CC) timercb.c $(HMIFLAGS) /fo=$@
+
+hmictrl.obj : hmictrl.c hmidrv.h
+    $(CC) hmictrl.c $(HMIFLAGS) /fo=$@
+
+drvinit.obj : drvinit.c hmidrv.h
+    $(CC) drvinit.c $(HMIFLAGS) /fo=$@
+
+audstart.obj : audstart.c hmisamp.h hmidrv.h
+    $(CC) audstart.c $(HMIFLAGS) /fo=$@
+
+audctrl.obj : audctrl.c hmisamp.h hmidrv.h
+    $(CC) audctrl.c $(HMIFLAGS) /fo=$@
+
+hmilock.obj : hmilock.c
+    $(CC) hmilock.c $(HMIFLAGS) /fo=$@
+
+hmiimage.obj : hmiimage.c hmidrv.h
+    $(CC) hmiimage.c $(HMIFLAGS) /fo=$@
+
+hmiwork.obj : hmiwork.c hmidrv.h
+    $(CC) hmiwork.c $(HMIFLAGS) /fo=$@
+
+hmicaps.obj : hmicaps.c hmidrv.h
+    $(CC) hmicaps.c $(HMIFLAGS) /fo=$@
+
+hmindet.obj : hmindet.c hmidrv.h
+    $(CC) hmindet.c $(HMIFLAGS) /fo=$@
+
+hmierr.obj : hmierr.c hmidrv.h
+    $(CC) hmierr.c $(HMIFLAGS) /fo=$@
+
+timerirq.obj : timerirq.c timdata.h
+# Keep the resident-range markers distinct until their hardware modules link.
+hmimark.obj : hmimark.c
+    $(CC) hmimark.c $(HMIFLAGS) /fo=$@
+tvnoop.obj : tvnoop.c
+    $(CC) tvnoop.c $(HMIFLAGS) /fo=$@
+timstate.obj : timstate.c timdata.h
+hmidata.obj : hmidata.c hmidrv.h hmitimer.h timdata.h
+hmihost.obj : hmihost.c
+    $(CC) hmihost.c /4r /s /od /bt=dos /fo=$@
+
+hmi.lib : timercb.obj hmictrl.obj drvinit.obj audstart.obj audctrl.obj &
+          hmilock.obj hmiimage.obj hmiwork.obj hmicaps.obj hmindet.obj hmierr.obj hmi.lst
+    $(AR) hmi.lib /n /b @hmi.lst
+
+hmi.exe : hmi.lib timerirq.obj hmimark.obj tvnoop.obj timstate.obj hmidata.obj hmihost.obj hmi.rsp
+    $(LD) @hmi.rsp
+
 # Runtime callbacks, cache, networking and the two DPMI entry points.
 netlink : netlink.exe .SYMBOLIC
 

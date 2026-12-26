@@ -17,7 +17,12 @@ class CompilerGroups(unittest.TestCase):
     def test_whole_game_modules_require_contiguous_placement(self):
         from unittest.mock import patch
         from verify_c_suite import verify_compiler_groups
-        for unit, count in (('cfgunit', 20), ('sprlists', 9), ('sprmake', 5), ('keyunit', 6)):
+        from verify_hmi_state import HMI_GROUPS
+        counts = {'cfgunit': 20, 'sprlists': 9, 'sprmake': 5, 'keyunit': 6,
+                  'timercb': 11, 'hmictrl': 4, 'drvinit': 12, 'audstart': 5, 'audctrl': 16,
+                  'hmilock': 4, 'hmiimage': 4, 'hmiwork': 6, 'hmicaps': 3, 'hmindet': 10, 'hmierr': 3}
+        self.assertEqual(set(counts) - {'cfgunit', 'sprlists', 'sprmake', 'keyunit'}, set(HMI_GROUPS))
+        for unit, count in counts.items():
             size, symbols = GROUPS[unit]
             self.assertEqual(len(symbols), count)
             position = origin = LEAVES[symbols[0]][0]

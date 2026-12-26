@@ -32,6 +32,7 @@ LINKED = (
     ('Menus, keyboard and save slots', 7288, 429),
     ('Board updates, hit dispatch and input', 8098 + 1078, 536 + 97),
     ('Slot transfers, board entry and reciprocal', 5432 + 5409 + 541 + 60, 254 + 253 + 31 + 5),
+    ('HMI drivers, timers and sampled audio', 13020, 433),
 )
 ARCHIVED = ()
 
@@ -167,6 +168,8 @@ def trial_details(total):
         'includes all six keyboard functions and retains six shared exits.',
         'WLINK also generates the 306 keyboard table fixups outside CODE.',
         'The menu cache uses a temporary target for the marker return.',
+        'The HMI trial links 11 complete modules and emits 30 DATA pointers',
+        'for the timer stack, driver services and error messages.',
         'The network trial includes',
         'the two engine heap wrappers and all 15 packet exits. The counts',
         'exclude test callers, temporary return stubs and runtime',

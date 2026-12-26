@@ -9,4 +9,4 @@ code_base equ 0x10000
     dd open_streams
     times 0x40 db 0
     dd argument_initializer - code_base
-    times 0x65 db 0
+    times 0x4f db 0             ; Timer state begins in timer_state.c.

@@ -105,14 +105,7 @@ DATA_OFFSETS.update({
 DATA_OFFSETS.update({
     '_pit_programming_enabled': 0x16528,
     '_use_dpmi_vector': 0x1652c,
-    '_timer_flags': 0x166c4,
-    '_pit_divisor': 0x166c8,
-    '_timer_callbacks': 0x166cc,
-    '_timer_frequencies': 0x1670c,
-    '_timer_increments': 0x1674c,
-    '_timer_accumulators': 0x1678c,
-    '_timer_contexts': 0x167cc,
-    '_current_timer_context': 0x1680c,
+    '_audio_timers': 0x166c4,
     '_spawn_path_variable': 0x1f18,
     '_fpu_present': 0x141a9,
     '_fpu_control_word': 0x17490,
@@ -125,9 +118,6 @@ DATA_OFFSETS.update({
     '_comspec_name': 0x1c36,
     '_spawn_cmd_name': 0x1c3e,
     '_spawn_command_name': 0x1c42,
-    '_default_timer_slot': 0x16708,
-    '_default_timer_frequency': 0x16748,
-    '_default_timer_increment': 0x16788,
 })
 
 DATA_OFFSETS.update({
@@ -220,16 +210,8 @@ DATA_OFFSETS.update({'_sprite_event_count': 0x3be6, '_sprite_events': 0x77124,
                      '_sprite_event_error_buffer': 0x67e3c})
 DATA_OFFSETS['_lastx'] = 0x197d50
 DATA_OFFSETS.update({
-    '_detector_data_selector': 0x169e4,
-    '_detector_code_selector': 0x169ec,
-    '_detector_data_offset': 0x169e0,
-    '_detector_code_offset': 0x169e8,
-    '_detector_values': 0x16a04,
-    '_detector_flags': 0x16810,
-    '_detector_file': 0x169f0,
-    '_detector_active_offset': 0x169f4,
-    '_detector_linear_base': 0x16a00,
-    '_detector_memory_handle': 0x169fc,
+    '_audio_detector': 0x16810,
+    '_audio_errors': 0x16a04,
     '_detector_parameter_ax': 0x16bf0,
     '_detector_parameter_cl': 0x16bf4,
     '_detector_parameter_ch': 0x16bf8,
@@ -239,22 +221,14 @@ DATA_OFFSETS.update({
     '_driver_callbacks': 0x16b68,
     '_driver_callbacks_selector': 0x16b6c,
     '_dpmi_memory_info': 0x16b70,
-    '_detector_path': 0x16894,
     '_detector_filename': 0x1ef0,
-    '_detector_header': 0x16914,
-    '_detector_data_pointer': 0x169e0,
-    '_detector_code_pointer': 0x169e8,
-    '_workspace_allocate_hook': 0x166bc,
-    '_workspace_release_hook': 0x166c0,
-    '_audio_system_flags': 0x16538,
-    '_audio_driver_path': 0x1653c,
+    '_audio_error_pool': 0x1c4c,
+    '_audio_system': 0x16538,
 })
 DATA_OFFSETS.update({
     '_pcm_mix_end': 0x16c10,
-    '_audio_driver_slots': 0x1663c,
     '_dma_count_ports': 0x16a64,
     '_audio_driver_services': 0x16a84,
-    '_dpmi_audio_exchange': 0x16650,
     '_timer_state_start': 0x144f8,
     '_timer_state_end': 0x16530,
     '_driver_state_start': 0x16534,
@@ -264,17 +238,6 @@ DATA_OFFSETS.update({
     '_mixer_state_start': 0x16c08,
     '_mixer_state_end': 0x16c4c,
     '_menu_font_zoom': 0x12de8,
-    '_dpmi_buffer_address': 0x1665c,
-    '_dpmi_buffer_low_address': 0x1665c,
-    '_detector_entry_index': 0x169f8,
-    '_detector_entry_count': 0x16934,
-    '_detector_entry_header': 0x16940,
-    '_detector_entry_size': 0x16964,
-    '_detector_entry_id': 0x16968,
-    '_detector_entry_flags': 0x1696d,
-    '_detector_active_commands': 0x169dc,
-    '_detector_commands': 0x16970,
-    '_detector_command_flags': 0x169ad,
     '_save_slot_menu_rows': 0x173fc0,
     '_save_slot_name_format': 0xd13,
     '_save_menu_title': 0xc23,
@@ -287,14 +250,7 @@ DATA_OFFSETS.update({
     '_save_name_key_ascii': 0x3d04,
     '_editing_save_slot': 0x1740c8,
     '_editing_save_slot_name': 0x1314e,
-    '_driver_file_path': 0x165bc,
     '_driver_filename': 0x1e80,
-    '_driver_file_header': 0x16660,
-    '_driver_entry_count': 0x16680,
-    '_driver_entry_header': 0x1668c,
-    '_driver_entry_id': 0x166b4,
-    '_driver_entry_flags': 0x166b9,
-    '_driver_entry_size': 0x166b0,
     '_pcm_sample_end': 0x16c20,
     '_pcm_fractional_step': 0x16c24,
     '_pcm_source_step': 0x16c28,
@@ -3935,9 +3891,9 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
             bindings[offset] = value
             generated_code_bindings[offset] = value
             continue
-        # WCC pools the empty label used by the menu and scan code zero.
-        # Use the original DATA anchor for this module's local CONST segment.
-        pooled = (public_name == 'run_key_binding_menu_' and fix.target[0] == 0)
+        # These modules address a local CONST pool in the same object.
+        pooled = fix.target[0] == 0 and public_name in (
+            'run_key_binding_menu_', 'open_audio_detector_', 'load_audio_driver_image_')
         if fix.location != 9 or (fix.target[0] != 2 and not pooled):
             raise ValueError('Unsupported leaf relocation')
         # Small-model Watcom emits frame-by-target near calls. Both addresses
@@ -3946,8 +3902,8 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                             and not fix.displacement and offset > 0
                             and code[offset-1:offset+4] == b'\xe8\x00\x00\x00\x00')
         if pooled:
-            from verify_key_bindings import pool_anchor
-            name = pool_anchor(segments, fix, code[offset:offset+4])
+            from bind_initialized_data import local_string
+            name = local_string(public_name, segments, fix, code[offset-1:offset+4])
         elif not 0 < fix.target[1] < len(externals):
             raise ValueError('External index outside table')
         else:

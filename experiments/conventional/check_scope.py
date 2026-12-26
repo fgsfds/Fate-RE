@@ -8,6 +8,7 @@ import sys
 from check_collide import COLLIDE
 import check_defaults
 import check_front
+import check_hmi
 import check_menus
 import check_netlink
 import check_gamecore
@@ -66,6 +67,7 @@ def trials():
     yield units(check_updates.UNITS) + units(check_updates.INPUT)
     yield (units(check_updates.ENTRY) + units(check_updates.SLOTS) + units(check_updates.RECIPROCAL)
            + units({k: check_updates.DIRECT[k] for k in ('ksqrt', 'krand', 'sprlists')}))
+    yield units(check_hmi.UNITS)
 
 
 def verify(image):

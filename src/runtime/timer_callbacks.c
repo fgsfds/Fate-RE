@@ -1,31 +1,13 @@
 /* HMI callback scheduling uses 16.16 PIT tick accumulators. */
+#include "hmitimer.h"
 #define PIT_CLOCK 0x1234dcUL
-#define TIMER_SLOTS 16
 #define BIOS_RATE 0xff00UL
 #define BIOS_DIVISOR 0xffffUL
 #define ONE_TICK 0x10000UL
 #define BIOS_RATE_SCALED 0x123333UL
 
-typedef void TimerCallback(void);
-#pragma aux TimerCallback modify exact [eax];
-
-typedef union {
-    unsigned long value;
-    struct { unsigned short fraction, ticks; } words;
-} TickAccumulator;
-
-typedef struct {
-    unsigned char value;
-    unsigned char reserved[3];
-} TimerContext;
-
-extern unsigned char pit_programming_enabled, use_dpmi_vector, timer_flags;
-extern unsigned long pit_divisor;
-extern TimerCallback *timer_callbacks[], *default_timer_slot;
-extern unsigned long timer_frequencies[], timer_increments[], default_timer_frequency, default_timer_increment;
-extern TickAccumulator timer_accumulators[];
-extern TimerContext timer_contexts[];
-extern unsigned long current_timer_context;
+/* The last timer slot chains the original BIOS handler. */
+#define BIOS_SLOT (TIMER_SLOTS - 1)
 
 extern void program_pit(unsigned long);
 #pragma aux program_pit parm caller [] modify exact [eax];
@@ -61,31 +43,31 @@ int timer_initialize(unsigned long frequency, unsigned flags)
     volatile int reserved;
 
     if (flags & 2)
-        use_dpmi_vector = 1;
+        use_dpmi_vector.enabled = 1;
     else
-        use_dpmi_vector = 0;
+        use_dpmi_vector.enabled = 0;
 
     if (!(flags & 1)) {
-        pit_programming_enabled = 1;
-        timer_flags |= 1;
+        pit_programming_enabled.enabled = 1;
+        audio_timers.flags.enabled |= 1;
         mask_timer_irq();
         install_timer_vector(BIOS_DIVISOR, timer_dispatch_callbacks);
         unmask_timer_irq();
     } else {
-        timer_flags &= ~1;
+        audio_timers.flags.enabled &= ~1;
     }
     if (frequency && !(flags & 1)) {
         if (frequency == BIOS_RATE) {
             timer_set_divisor(BIOS_DIVISOR);
-            default_timer_frequency = BIOS_RATE;
+            audio_timers.frequencies[BIOS_SLOT] = BIOS_RATE;
         } else {
             timer_set_divisor(PIT_CLOCK / frequency);
-            default_timer_frequency = frequency;
+            audio_timers.frequencies[BIOS_SLOT] = frequency;
         }
-        default_timer_slot = default_timer_callback;
-        default_timer_increment = ONE_TICK;
+        audio_timers.callbacks[BIOS_SLOT] = default_timer_callback;
+        audio_timers.increments[BIOS_SLOT] = ONE_TICK;
     } else {
-        pit_divisor = BIOS_DIVISOR;
+        audio_timers.divisor = BIOS_DIVISOR;
     }
     return 0;
 }
@@ -94,7 +76,7 @@ int timer_shutdown(unsigned);
 #pragma aux timer_shutdown parm [eax] modify exact [eax gs];
 int timer_shutdown(unsigned unused)
 {
-    if (timer_flags & 1) {
+    if (audio_timers.flags.enabled & 1) {
         mask_timer_irq();
         restore_timer_vector();
         unmask_timer_irq();
@@ -104,13 +86,13 @@ int timer_shutdown(unsigned unused)
 
 /* The three updating routines expand the same fixed-point calculation inline. */
 #define SET_INCREMENT(index) \
-    if (timer_frequencies[index] == BIOS_RATE) { \
-        if (pit_divisor == BIOS_DIVISOR) \
-            timer_increments[index] = ONE_TICK; \
+    if (audio_timers.frequencies[index] == BIOS_RATE) { \
+        if (audio_timers.divisor == BIOS_DIVISOR) \
+            audio_timers.increments[index] = ONE_TICK; \
         else \
-            timer_increments[index] = BIOS_RATE_SCALED / (PIT_CLOCK / pit_divisor); \
+            audio_timers.increments[index] = BIOS_RATE_SCALED / (PIT_CLOCK / audio_timers.divisor); \
     } else { \
-        timer_increments[index] = (timer_frequencies[index] << 16) / (PIT_CLOCK / pit_divisor); \
+        audio_timers.increments[index] = (audio_timers.frequencies[index] << 16) / (PIT_CLOCK / audio_timers.divisor); \
     }
 
 int timer_register_callback(unsigned long, TimerCallback *, unsigned *);
@@ -122,31 +104,31 @@ int timer_register_callback(unsigned long frequency, TimerCallback *callback, un
     unsigned long scaled;
 
     for (index = 0; index < TIMER_SLOTS; ++index) {
-        if (!timer_callbacks[index])
+        if (!audio_timers.callbacks[index])
             break;
     }
     if (index >= TIMER_SLOTS)
         return 11;
-    if (timer_flags & 1)
+    if (audio_timers.flags.enabled & 1)
         mask_timer_irq();
     selected = index;
-    timer_callbacks[index] = callback;
-    timer_frequencies[index] = frequency;
-    if ((PIT_CLOCK / frequency) < pit_divisor) {
+    audio_timers.callbacks[index] = callback;
+    audio_timers.frequencies[index] = frequency;
+    if ((PIT_CLOCK / frequency) < audio_timers.divisor) {
         timer_set_divisor(PIT_CLOCK / frequency);
-        ratio = (pit_divisor << 16) / (PIT_CLOCK / frequency);
+        ratio = (audio_timers.divisor << 16) / (PIT_CLOCK / frequency);
     }
     for (index = 0; index < TIMER_SLOTS; ++index) {
-        if (timer_callbacks[index]) {
+        if (audio_timers.callbacks[index]) {
             SET_INCREMENT(index)
             if (ratio) {
-                scaled = (timer_accumulators[index].value * (ratio & 0xffff)) >> 16;
-                scaled += (timer_accumulators[index].value * (ratio >> 16)) >> 16;
-                timer_accumulators[index].value = scaled;
+                scaled = (audio_timers.accumulators[index].value * (ratio & 0xffff)) >> 16;
+                scaled += (audio_timers.accumulators[index].value * (ratio >> 16)) >> 16;
+                audio_timers.accumulators[index].value = scaled;
             }
         }
     }
-    if (timer_flags & 1)
+    if (audio_timers.flags.enabled & 1)
         unmask_timer_irq();
     *slot = selected;
     return 0;
@@ -159,19 +141,19 @@ int timer_set_frequency(unsigned slot, unsigned long frequency)
     unsigned index;
     if (slot >= TIMER_SLOTS)
         return 10;
-    if (timer_callbacks[slot]) {
-        if (timer_flags & 1)
+    if (audio_timers.callbacks[slot]) {
+        if (audio_timers.flags.enabled & 1)
             mask_timer_irq();
-        timer_frequencies[slot] = frequency;
-        if ((PIT_CLOCK / frequency) < pit_divisor)
+        audio_timers.frequencies[slot] = frequency;
+        if ((PIT_CLOCK / frequency) < audio_timers.divisor)
             timer_set_divisor(PIT_CLOCK / frequency);
         for (index = 0; index < TIMER_SLOTS; ++index) {
-            if (timer_callbacks[index]) {
+            if (audio_timers.callbacks[index]) {
                 SET_INCREMENT(index)
-                timer_accumulators[index].value = 0;
+                audio_timers.accumulators[index].value = 0;
             }
         }
-        if (timer_flags & 1)
+        if (audio_timers.flags.enabled & 1)
             unmask_timer_irq();
     } else {
         return 10;
@@ -185,26 +167,26 @@ int timer_remove_callback(unsigned slot)
 {
     unsigned index;
     unsigned long max_frequency = 0;
-    timer_callbacks[slot] = 0;
+    audio_timers.callbacks[slot] = 0;
     for (index = 0; index < TIMER_SLOTS; ++index) {
-        if (timer_callbacks[index]) {
-            if (timer_frequencies[index] > max_frequency && timer_frequencies[index] != BIOS_RATE)
-                max_frequency = timer_frequencies[index];
+        if (audio_timers.callbacks[index]) {
+            if (audio_timers.frequencies[index] > max_frequency && audio_timers.frequencies[index] != BIOS_RATE)
+                max_frequency = audio_timers.frequencies[index];
         }
     }
     if (max_frequency)
         timer_set_divisor(PIT_CLOCK / max_frequency);
     else
         timer_set_divisor(BIOS_DIVISOR);
-    if (timer_flags & 1)
+    if (audio_timers.flags.enabled & 1)
         mask_timer_irq();
     for (index = 0; index < TIMER_SLOTS; ++index) {
-        if (timer_callbacks[index]) {
+        if (audio_timers.callbacks[index]) {
             SET_INCREMENT(index)
-            timer_accumulators[index].value = 0;
+            audio_timers.accumulators[index].value = 0;
         }
     }
-    if (timer_flags & 1)
+    if (audio_timers.flags.enabled & 1)
         unmask_timer_irq();
     return 0;
 }
@@ -213,12 +195,12 @@ unsigned long timer_get_frequency(unsigned);
 #pragma aux timer_get_frequency parm [eax] modify exact [eax gs];
 unsigned long timer_get_frequency(unsigned slot)
 {
-    return timer_frequencies[slot];
+    return audio_timers.frequencies[slot];
 }
 
 int timer_set_divisor(unsigned long divisor)
 {
-    pit_divisor = divisor;
+    audio_timers.divisor = divisor;
     program_pit(divisor);
     return 0;
 }
@@ -227,14 +209,14 @@ void timer_dispatch_callbacks(void)
 {
     unsigned index;
     for (index = 0; index < TIMER_SLOTS; ++index) {
-        if (timer_callbacks[index]) {
-            timer_accumulators[index].value += timer_increments[index];
-            if (timer_accumulators[index].words.ticks & 1) {
+        if (audio_timers.callbacks[index]) {
+            audio_timers.accumulators[index].value += audio_timers.increments[index];
+            if (audio_timers.accumulators[index].words.ticks & 1) {
                 /* Consume the elapsed tick and keep the fractional carry. */
-                timer_accumulators[index].words.ticks = 0;
-                if (timer_contexts[index].value != (unsigned char)0xff)
-                    current_timer_context = timer_contexts[index].value;
-                timer_callbacks[index]();
+                audio_timers.accumulators[index].words.ticks = 0;
+                if (audio_timers.contexts[index].value != (unsigned char)0xff)
+                    audio_timers.current_context = audio_timers.contexts[index].value;
+                audio_timers.callbacks[index]();
             }
         }
     }

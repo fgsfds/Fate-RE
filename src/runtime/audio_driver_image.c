@@ -1,32 +1,27 @@
 /* Load and release a mapped digital driver image. */
-/* Check both parts of the far address in the original word/dword registers. */
-extern void load_selector(const void *);
-#pragma aux load_selector = "mov ax,[eax+4]" parm [eax] modify exact [eax];
+#include "hmidrv.h"
+
+/* Test both halves of the far pointer. Watcom keeps the selector in AX
+   across the offset load through ECX. These declarations emit no code. */
+extern void hold_selector(unsigned short);
+#pragma aux hold_selector = "" parm [ax] modify exact [];
 extern unsigned short saved_selector(void);
 #pragma aux saved_selector = "" value [ax] modify exact [];
-extern unsigned long load_offset(const void *);
-#pragma aux load_offset = "mov edx,[ecx]" parm [ecx] value [edx] modify exact [edx];
-typedef union {
-    void __far *pointer;
-    struct {
-        unsigned long offset;
-        unsigned short selector, padding;
-    } address;
-} DriverFarAddress;
+extern unsigned long address_offset(unsigned long);
+#pragma aux address_offset = "" parm [edx] value [edx] modify exact [];
 
 typedef struct {
     char reserved[0xd8];
-    DriverFarAddress data, code;
+    DriverAddress data, code;
     unsigned long image_size, linear_base;
     char reservedf0[0xc];
     unsigned long memory_handle;
 } DriverImage;
 
-extern DriverImage *audio_driver_slots[];
-extern char audio_driver_path[], driver_file_path[], driver_filename[];
-extern char driver_file_header[], driver_entry_header[];
-extern unsigned driver_entry_count, driver_entry_id, driver_entry_size;
-extern unsigned char driver_entry_flags;
+extern DriverAddress *offset_source(DriverAddress *);
+#pragma aux offset_source = "" parm [ecx] value [ecx] modify exact [];
+
+#define DRIVER_FILENAME "hmidrv.386"
 
 extern char *driver_strcpy(char *, const char *);
 #pragma aux driver_strcpy "strcpy_" parm [eax] [edx] modify exact [eax edx];
@@ -54,10 +49,17 @@ extern int read_driver_image(int, void __far *, unsigned, unsigned *);
 #pragma aux read_driver_image parm routine [eax] [ebx ecx] [edx] [] modify exact [eax ebx ecx edx];
 
 /* GS is listed to suppress Watcom's unused save in the unoptimized frame. */
-int load_audio_driver_image(unsigned, unsigned, DriverFarAddress *, DriverFarAddress *,
+
+void audio_empty_range_stub_65efb(void);
+#pragma aux audio_empty_range_stub_65efb modify exact [eax gs];
+void audio_empty_range_stub_65efb(void)
+{
+}
+
+int load_audio_driver_image(unsigned, unsigned, DriverAddress *, DriverAddress *,
                             unsigned long *, unsigned char *, unsigned long *);
 #pragma aux load_audio_driver_image modify exact [eax ebx ecx edx gs];
-int load_audio_driver_image(unsigned id, unsigned slot, DriverFarAddress *code, DriverFarAddress *data,
+int load_audio_driver_image(unsigned id, unsigned slot, DriverAddress *code, DriverAddress *data,
                             unsigned long *handle, unsigned char *image_size_byte, unsigned long *linear)
 {
     int file;
@@ -71,29 +73,29 @@ int load_audio_driver_image(unsigned id, unsigned slot, DriverFarAddress *code, 
     if (id < 0xe000 || id > 0xe200)
         return 6;
 
-    driver_strcpy(driver_file_path, audio_driver_path);
-    driver_strcat(driver_file_path, driver_filename);
-    file = driver_open(driver_file_path, 0x200);
+    driver_strcpy(audio_system.path, audio_system.directory);
+    driver_strcat(audio_system.path, DRIVER_FILENAME);
+    file = driver_open(audio_system.path, 0x200);
     if (file == -1)
         return 15;
-    driver_read(file, driver_file_header, 0x2c);
-    while (index <= driver_entry_count && !found) {
-        driver_read(file, driver_entry_header, 0x30);
-        if (driver_entry_id == id && (driver_entry_flags & 0x80)) {
+    driver_read(file, &audio_system.header, sizeof(audio_system.header));
+    while (index <= audio_system.header.entry_count && !found) {
+        driver_read(file, &audio_system.entry, sizeof(audio_system.entry));
+        if (audio_system.entry.id == id && (audio_system.entry.flags & 0x80)) {
             found = 1;
-            data->pointer = allocate_driver_memory(driver_entry_size, handle, linear);
-            load_selector(data);
-            if (!load_offset(data)) {
+            data->pointer = allocate_driver_memory(audio_system.entry.size, handle, linear);
+            hold_selector(data->address.selector);
+            if (!address_offset(offset_source(data)->address.offset)) {
                 if (!saved_selector())
                     return 5;
             }
             code->pointer = get_driver_alias(data->address.offset, data->address.selector);
-            if (lock_memory_region(*linear, driver_entry_size))
+            if (lock_memory_region(*linear, audio_system.entry.size))
                 return 5;
-            read_driver_image(file, data->pointer, driver_entry_size, &image_state);
-            *image_size_byte = (unsigned char)driver_entry_size;
+            read_driver_image(file, data->pointer, audio_system.entry.size, &image_state);
+            *image_size_byte = (unsigned char)audio_system.entry.size;
         } else {
-            driver_seek(file, driver_entry_size, 1);
+            driver_seek(file, audio_system.entry.size, 1);
         }
         ++index;
     }
@@ -108,7 +110,7 @@ int unload_audio_driver_image(unsigned slot)
     DriverImage *driver;
     if (slot > 5)
         return 10;
-    driver = audio_driver_slots[slot];
+    driver = audio_system.drivers[slot];
     if (!driver)
         return 10;
     if (unlock_memory_region(driver->linear_base, driver->image_size))
@@ -116,4 +118,10 @@ int unload_audio_driver_image(unsigned slot)
     release_driver_memory(driver->data.address.offset, driver->data.address.selector, driver->memory_handle);
     release_driver_memory(driver->code.address.offset, driver->code.address.selector, driver->memory_handle);
     return 0;
+}
+
+void audio_empty_range_stub_661b8(void);
+#pragma aux audio_empty_range_stub_661b8 modify exact [eax gs];
+void audio_empty_range_stub_661b8(void)
+{
 }

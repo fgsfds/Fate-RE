@@ -1,7 +1,8 @@
+from struct import pack
 import unittest
 from unittest.mock import patch
 
-from bind_initialized_data import bind_data_fields, bind_initialized_data
+from bind_initialized_data import bind_data_fields, bind_initialized_data, local_string, verify_data_span
 from omf_fixups import Fixup
 
 
@@ -39,16 +40,78 @@ class InitializedDataBinding(unittest.TestCase):
                                  {'_names': 8}, constants={2: ('_names', b'AB\0C\0')})
 
     def test_key_menu_only_accepts_the_empty_label(self):
-        from verify_key_bindings import pool_anchor
+        name = 'run_key_binding_menu_'
         fix = Fixup(1, 0, 4, 9, False, (1, 2), (0, 2), 0)
         pool = dict(name='CONST', cls='DATA', data=bytes(719))
-        self.assertEqual(pool_anchor([None, None, pool], fix, bytes(4)), '_key_blank_name')
+        push = b'\x68' + bytes(4)
+        self.assertEqual(local_string(name, [None, None, pool], fix, push), '_key_blank_name')
         for bad in (dict(pool, name='_DATA'), dict(pool, cls='CODE'),
                     dict(pool, data=b'x' + bytes(718)), dict(pool, data=bytes(718))):
             with self.assertRaises(ValueError):
-                pool_anchor([None, None, bad], fix, bytes(4))
+                local_string(name, [None, None, bad], fix, push)
         with self.assertRaises(ValueError):
-            pool_anchor([None, None, pool], fix, b'\1\0\0\0')
+            local_string(name, [None, None, pool], fix, b'\x68\1\0\0\0')
+
+    def test_filename_loads_belong_to_their_driver(self):
+        fix = Fixup(1, 32, 4, 9, False, (1, 2), (0, 2), 0)
+        pool = dict(name='CONST', cls='DATA', data=b'hmidrv.386\0')
+        load = b'\xba' + bytes(4)
+        for name, anchor, data in (('load_audio_driver_image_', '_driver_filename', pool['data']),
+                                   ('open_audio_detector_', '_detector_filename', b'hmidet.386\0')):
+            parts = [None, None, dict(pool, data=data)]
+            self.assertEqual(local_string(name, parts, fix, load), anchor)
+            for insn in (b'\x68' + bytes(4), b'\xba\1\0\0\0', b'\xba'):
+                with self.assertRaises(ValueError):
+                    local_string(name, parts, fix, insn)
+        with self.assertRaises(ValueError):
+            local_string('open_audio_detector_', [None, None, pool], fix, load)
+
+    def test_driver_state_requires_all_message_slots_and_ordered_callbacks(self):
+        import verify_hmi_state as hmi
+        names = ('_driver_state_start', '_audio_system', '_audio_timers', '_audio_detector',
+                 '_audio_errors', '_dma_count_ports', '_audio_driver_services', '_driver_state_end')
+        base = hmi.DATA_OFFSETS[names[0]]
+        publics = [(4, hmi.DATA_OFFSETS[s] - base, s) for s in names]
+        services = [None] + [f'service_audio_driver_{n}_' for n in range(5)]
+        pool = dict(name='CONST', cls='DATA', data=bytes(562))
+        state = dict(name='_DATA', cls='DATA', data=bytes(1384))
+
+        def resolve(messages=1232, callbacks=1360, order=(1, 2, 3, 4, 5)):
+            fixes = [Fixup(4, messages + 4*i, 4, 9, False, (1, 2), (0, 2), 0) for i in range(24)]
+            fixes += [Fixup(4, callbacks + 4*i, 4, 9, False, (1, 2), (2, n), 0) for i, n in enumerate(order)]
+            obj = [None, None, pool, None, state], publics
+            with patch.object(hmi, 'read_object', return_value=obj), \
+                 patch.object(hmi, 'read_externals', return_value=services), \
+                 patch.object(hmi, 'read_fixups', return_value=fixes):
+                return hmi.sections('hmidata', b'obj')['_DATA']
+
+        self.assertEqual(resolve()[-1], set(range(1360, 1380, 4)))
+        with self.assertRaisesRegex(ValueError, 'message pointer'):
+            resolve(messages=1228)
+        with self.assertRaisesRegex(ValueError, 'callback order'):
+            resolve(callbacks=1364)
+        with self.assertRaisesRegex(ValueError, 'callback order'):
+            resolve(order=(1, 3, 2, 4, 5))
+
+    def test_table_with_code_and_data_pointers(self):
+        payload = pack('<II', 64, 32)
+        targets = {0: 64, 4: 32}
+        exe = bytes(0x9b600) + payload
+        pointers = {0x80000: 0x80040, 0x80004: 0x10020}
+        loaded = bytes(0x80000) + pack('<II', *pointers.values())
+
+        def verify(sites, image=loaded):
+            return verify_data_span(exe, b'obj', 'example.obj', 'mixed', 0, payload, targets,
+                                    code_sites=sites, pointers=pointers, loaded=image)
+
+        self.assertEqual(verify({4})['le_targets'], 2)
+        with self.assertRaisesRegex(ValueError, 'missing CODE pointer'):
+            verify({4, 8})
+        for sites in (set(), {0}, {0, 4}):
+            with self.assertRaisesRegex(ValueError, 'LE targets differ'):
+                verify(sites)
+        with self.assertRaisesRegex(ValueError, 'loaded bytes differ'):
+            verify({4}, loaded[:-1])
 
     def test_rejects_overlaps_and_relative_fixups(self):
         fix = Fixup(1, 0, 4, 9, False, (1, 2), (2, 1), 0)

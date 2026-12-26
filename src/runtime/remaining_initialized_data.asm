@@ -189,6 +189,10 @@ data_1bd5:
     db 0x0a
     db 0x00
 
+    ; Alignment around the HMI error strings in CONST.
+    dw 0
+    dw 0
+
 data_1e8b:
     db 0x00
 
@@ -261,9 +265,6 @@ data_141a8:
 
 data_141b8:
     times 12 db 0x00
-
-data_16a98:
-    times 4 db 0x00
 
 data_16ab0:
     times 4 db 0x00

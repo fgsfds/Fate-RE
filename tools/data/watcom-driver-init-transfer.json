@@ -1,0 +1,80 @@
+{
+  "object": "drvinit.obj",
+  "bytes": 2415,
+  "publics": [
+    {
+      "symbol": "audio_driver_init_",
+      "raw_offset": 552512,
+      "bytes": 1123,
+      "object_offset": 21,
+      "baseline_object": "drvinit.obj",
+      "baseline_offset": 0,
+      "baseline_source": "src/runtime/audio_driver_init.c",
+      "baseline_source_sha256": "fcce86fcbc385c2bec1b335010e2d19378eb4bb28ff0c914c124a5fec015d036",
+      "baseline_ordinary_sha256": "5c5d3784a75870af17fbbaeaf7053358241917fc58367401991c0336bf8e727f",
+      "baseline_marker_sha256": "626a1e3439138535b2898dbe9d3bc477e10a830cb10cddef3a6d521172e4909b",
+      "previous_inline": 3,
+      "transferred_ranges": [
+        [
+          364,
+          367
+        ]
+      ],
+      "inline_bytes": 0,
+      "inline_offsets": []
+    },
+    {
+      "symbol": "audio_driver_shutdown_",
+      "raw_offset": 553635,
+      "bytes": 477,
+      "object_offset": 1144,
+      "baseline_object": "hmibuf.obj",
+      "baseline_offset": 0,
+      "baseline_source": "src/runtime/audio_driver_buffers.c",
+      "baseline_source_sha256": "d21292933128bba35502370d48263780a01255bc97e1ca72c22db9623f78910b",
+      "baseline_ordinary_sha256": "a9c3a5cadeb98bf4cdaff78da938ec276ba1b71d3486167b304004167e3e8cd5",
+      "baseline_marker_sha256": "5c4cda6c922a63b1ceac3ee3708e15d00e4570a818ffd874babc7e466d30ade0",
+      "previous_inline": 15,
+      "transferred_ranges": [
+        [
+          272,
+          284
+        ],
+        [
+          309,
+          312
+        ]
+      ],
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ],
+  "previous_inline": 18,
+  "transferred_ranges": [
+    [
+      385,
+      388
+    ],
+    [
+      1416,
+      1428
+    ],
+    [
+      1453,
+      1456
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "fcce86fcbc385c2bec1b335010e2d19378eb4bb28ff0c914c124a5fec015d036",
+  "source_sha256": "c249a7e03865ffcf5741fecbbb148be196c4901ec770343431dfd179acefbca3",
+  "source_headers": {
+    "src/runtime/hmidrv.h": "788a5d53992173bc68807a3e5fa0909baea549f65c9184f1d9082bb1d488c3db"
+  },
+  "ordinary_object_sha256": "9bcbf478c2cb13e07fcb0157eed5363f8f575924bba654b993f61ebb2bc90d05",
+  "marker_object_sha256": "cd3570657c755c372ad26382529a8fd1f61d9fb03498c488c9718522644d8af6",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "6e6a793ea045033fd453485b6a6ad6192d390dbb985c41b212949409323d846b",
+  "build_inventory_sha256": "270592da8fbc2375502b55f941131dbd653ae5ef10141db8a3b84b66abc48281",
+  "method": "Watcom generates the ring test, the far DMA selector access and the two workspace arguments. The empty register contracts emit no instructions. Rebase the two former object offsets to the complete driver module before counting the measured transfers."
+}

@@ -45,6 +45,12 @@ extern char dpmi_state_end[];
 extern char mixer_state_start[];
 extern char mixer_state_end[];
 
+void audio_empty_range_stub_657ed(void);
+#pragma aux audio_empty_range_stub_657ed modify exact [eax gs];
+void audio_empty_range_stub_657ed(void)
+{
+}
+
 #define APPLY_RANGE(action, first, last) \
     if (action((unsigned long)(first), (unsigned long)(last) - (unsigned long)(first)) != 0) \
         return 5;
@@ -85,4 +91,10 @@ int shutdown_audio_backend(void)
 {
     AUDIO_MEMORY_RANGES(unlock_memory_region)
     return 0;
+}
+
+void audio_empty_range_stub_65ee6(void);
+#pragma aux audio_empty_range_stub_65ee6 modify exact [eax gs];
+void audio_empty_range_stub_65ee6(void)
+{
 }

@@ -2,17 +2,31 @@
   "symbol": "write_vga_palette_",
   "raw_offset": 418201,
   "bytes": 27,
-  "inline_bytes": 13,
-  "compiler_bytes": 14,
+  "inline_bytes": 9,
+  "compiler_bytes": 18,
   "inline_offsets": [
     [
-      13,
+      17,
       26
     ]
   ],
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
   "previous_assembly_sha256": "173b6f38372750635300d395e61c47e35a298bd733aa258a34226ce188990196",
-  "source_sha256": "330be4776a56e12d4ff2a2e5b8562f28fa5531da835e17235c6ca127fbdf3c89",
-  "object_sha256": "280a821a0d9cbd64da3a99623b35da0940defe1041bfb8cb1db959cde0005643",
-  "marker_sha256": "51fdf255c3644e009a41b41e235f3e50328f36179b6682e138c7672a5ab16dc3"
+  "source_sha256": "f1ccec97db6d1e64180273a0cb298d6f80905ee343dc14811b79589b96687a13",
+  "object_sha256": "d11ee3cea788c11e16ddc7421ce8930d4cca1b8f1d90edde6a409d2b4695f76a",
+  "marker_sha256": "3214c3ab2dba7c458e24740510d8aef09a63ba3b2dd5b83ad5168f5f594a1bfc",
+  "before_source_sha256": "330be4776a56e12d4ff2a2e5b8562f28fa5531da835e17235c6ca127fbdf3c89",
+  "baseline_ordinary_sha256": "b05627f575e4d4952e3a8b9f4bed3fe82fa63fb4cd39dae56134025f6277d02b",
+  "baseline_marker_sha256": "9fff05873493ad2543ea682ec46ae3931dacc540e1afc86f21a34270e6cf8f65",
+  "previous_inline": 13,
+  "transferred_ranges": [
+    [
+      13,
+      17
+    ]
+  ],
+  "source_headers": {
+    "src/fate/vgapal.h": "e62d9477f5a25bbf229a950694d1b90eae23d64f103da6489387d782a18ee91d",
+    "src/fate/wait_vertical_retrace.c": "3b229d15b5ff31f822e17aed12a3896f38fdba314be8dee60d25f47df24e7512"
+  }
 }

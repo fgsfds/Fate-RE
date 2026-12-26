@@ -23,7 +23,7 @@ check_update_palette_fade {exe} {build}/palfade.obj | palfade
 check_vga_palette {exe} {build}/vgapal.obj | vgapal
 check_palette_pipeline {exe} {build}/palfade.obj {build}/vgapal.obj | palfade vgapal
 check_presentation_input {exe} {build}/presinp.obj {build}/mouse.obj | presinp mouse
-check_audio_sample_controls {exe} | audctrl
+check_audio_sample_controls {exe} | audctrl audstart
 check_pcm_word_readers --exe {exe} --output {build}/pcm-word-readers.json | pcminput
 check_vga_modes {exe} {build}/setxmode.obj {build}/vgavtime.obj | setxmode vgavtime
 check_faketimerhandler {exe} {build}/faketick.obj | faketick
@@ -176,7 +176,7 @@ check_gameplay_checksum {exe} {build}/gamesum.obj | gamesum
 check_status_panel --exe {exe} --build {build} | statpan
 check_gameplay_update --exe {exe} --build {build} | gamup
 # Assembly-only caller baseline, checked with the related sample queue/control unit.
-check_play_sound --exe {exe} --build {build} --output {build}/play-sound-behavior.json | audctrl presgrp
+check_play_sound --exe {exe} --build {build} --output {build}/play-sound-behavior.json | audstart presgrp
 check_netsend --exe {exe} --object {build}/netsend.obj --output {build}/netsend-behavior.json | netsend
 check_sendpacket --exe {exe} --object {build}/netinitc.obj --output {build}/sendpacket-behavior.json | netinitc
 check_receivepacket --exe {exe} --production-object {build}/netinitc.obj --output {build}/receivepacket-behavior.json | netinitc

@@ -367,15 +367,17 @@ engine/keepaway keepaway
 engine/bunchfront bfront
 runtime/audio_output_pcm pcmaudio /4r /s /bt=dos
 runtime/audio_input_pcm pcminput /3r /s /bt=dos
+runtime/audio_sample_start audstart /3r /s /od /bt=dos
 runtime/audio_sample_controls audctrl /3r /s /od /bt=dos
 runtime/audio_detector hmindet /3r /s /od /bt=dos
 runtime/audio_backend hmilock /3r /s /od /bt=dos
+runtime/timer_state timstate
+runtime/audio_driver_state hmidata
 runtime/timer_callbacks timercb /3r /s /od /bt=dos
 runtime/audio_driver_init drvinit /3r /s /od /bt=dos
-runtime/audio_detector_scan hmiscan /3r /s /od /bt=dos
+runtime/audio_error_messages hmierr /3r /s /od /bt=dos
 runtime/audio_driver_image hmiimage /3r /s /od /bt=dos
-runtime/audio_driver_buffers hmibuf /3r /s /od /bt=dos
-runtime/audio_dpmi_buffers hmidpmi /3r /s /od /bt=dos
+runtime/audio_driver_interface hmicaps /3r /s /od /bt=dos
 runtime/audio_workspace hmiwork /3r /s /od /bt=dos
 runtime/audio_driver_control hmictrl /3r /s /od /bt=dos
 runtime/audio_range_markers hmimark

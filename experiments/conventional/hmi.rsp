@@ -1,0 +1,7 @@
+system dos4g
+name hmi.exe
+option verbose
+option map=hmi.map
+file hmi.lib
+file timerirq.obj,hmimark.obj,tvnoop.obj
+file timstate.obj,hmidata.obj,hmihost.obj

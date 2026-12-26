@@ -9,11 +9,11 @@ def signature(scopes):
     return sha256(json.dumps(scopes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def data_scopes(stage, rekit, controls, objects_by_name, expected):
+def data_scopes(stage, rekit, controls, objects_by_name, expected, *, segment='_DATA'):
     objects = [stage / (name + '.obj') for name in objects_by_name]
     if controls:
         objects.extend(controls / (name + '.obj') for name in objects_by_name)
-    inputs = report(rekit, 'omf-layouts', *objects, '--segment', '_DATA')['inputs']
+    inputs = report(rekit, 'omf-layouts', *objects, '--segment', segment)['inputs']
     scopes = []
     for obj in inputs:
         module, = obj['modules']

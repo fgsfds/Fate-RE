@@ -1,0 +1,55 @@
+{
+  "object": "hmiimage.obj",
+  "bytes": 722,
+  "publics": [
+    {
+      "symbol": "load_audio_driver_image_",
+      "raw_offset": 570640,
+      "bytes": 482,
+      "object_offset": 21,
+      "baseline_object": "hmiimage.obj",
+      "baseline_offset": 0,
+      "baseline_source": "src/runtime/audio_driver_image.c",
+      "baseline_source_sha256": "99c664fe219c2fb43d139f23b685cc612af098eeb9f08c12597516c5f7820499",
+      "baseline_ordinary_sha256": "08ccd42f6f449954a2b5091390d137a67567a818e46e6398f737f16e8b24ff0c",
+      "baseline_marker_sha256": "eec40062599c3549b9f7b5c7bd08b1c50f9019e3c3753eaf39abe0eb51aa1d82",
+      "previous_inline": 6,
+      "transferred_ranges": [
+        [
+          283,
+          287
+        ],
+        [
+          290,
+          292
+        ]
+      ],
+      "inline_bytes": 0,
+      "inline_offsets": []
+    }
+  ],
+  "previous_inline": 6,
+  "transferred_ranges": [
+    [
+      304,
+      308
+    ],
+    [
+      311,
+      313
+    ]
+  ],
+  "inline_bytes": 0,
+  "inline_offsets": [],
+  "before_source_sha256": "99c664fe219c2fb43d139f23b685cc612af098eeb9f08c12597516c5f7820499",
+  "source_sha256": "bb9153ea1f50b2408ab70ef1f97c38d98b529da0d1e45ddf4f8ac4c692a65c9e",
+  "source_headers": {
+    "src/runtime/hmidrv.h": "788a5d53992173bc68807a3e5fa0909baea549f65c9184f1d9082bb1d488c3db"
+  },
+  "ordinary_object_sha256": "94be4015b54dcc942a5615266c6986abc903223a3e3ed7afb287789d24bc0e2c",
+  "marker_object_sha256": "58aa4c935b9c53fa0f95224d00ab836b85e2a92dfb33c8a49a6c71be08c2405c",
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "baseline_inventory_sha256": "6e6a793ea045033fd453485b6a6ad6192d390dbb985c41b212949409323d846b",
+  "build_inventory_sha256": "270592da8fbc2375502b55f941131dbd653ae5ef10141db8a3b84b66abc48281",
+  "method": "An empty register contract retains the selector in AX across the offset test. Watcom emits both the load and the selector test."
+}

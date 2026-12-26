@@ -420,7 +420,13 @@ def targeted(args, names):
         for name in sorted(SCALAR_OBJECTS.keys() & set(names)):
             assert_fresh(args.build, {name})
             data[name] = SCALAR_OBJECTS[name](exe, (args.build / (name + '.obj')).read_bytes())
-        code = set(names) - data.keys()
+        import verify_hmi_state
+        for name in sorted(set(verify_hmi_state.UNITS).intersection(names)):
+            assert_fresh(args.build, {name})
+            parts = verify_hmi_state.verify(name, exe, (args.build / (name + '.obj')).read_bytes())
+            data[name] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
+        # The two HMI loaders also provide CODE alongside their file names.
+        code = set(names) - (data.keys() - verify_hmi_state.LOADERS.keys())
         rows = verify_objects(args.reference, args.build, code) if code else []
         if 'keyunit' in code:
             # The same object supplies complete CODE, CONST and _DATA segments.

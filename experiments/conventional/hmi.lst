@@ -1,0 +1,11 @@
+-+hmierr.obj
+-+hmindet.obj
+-+hmicaps.obj
+-+hmiwork.obj
+-+hmiimage.obj
+-+hmilock.obj
+-+audctrl.obj
+-+audstart.obj
+-+drvinit.obj
+-+hmictrl.obj
+-+timercb.obj

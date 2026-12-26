@@ -1,42 +1,10 @@
-/* The digital driver library stores sample records in a fixed DOS layout. */
-typedef struct AudioSample {
-    long source, cursor;
-    char reserved08[0x1c - 8];
-    long identifier;
-    char reserved20;
-    unsigned char flags;
-    char reserved22[6];
-    long handle;
-    long field_2c, field_30, field_34;
-    char reserved38[12];
-    long field_44, field_48;
-    char reserved4c[12];
-    long field_58;
-    char reserved5c[0xec - 0x5c];
-    struct AudioSample *next;
-} AudioSample;
-
-typedef struct AudioDriver {
-    char reserved[0x14];
-    unsigned sample_count;
-    char reserved18[4];
-    long field_1c;
-    char reserved20[0x30 - 0x20];
-    AudioSample *queue;
-    char reserved34[0x54 - 0x34];
-    long field_54;
-    AudioSample *samples;
-} AudioDriver;
-
-extern AudioDriver *audio_driver_slots[];
-
-/* In this unoptimized unit, listing GS suppresses Watcom's unused GS save. */
-enum { SAMPLE_ACTIVE = 0x80, SAMPLE_STOP_PENDING = 0x40, INVALID_SAMPLE = 10 };
+/* Read and update active sample properties. */
+#include "hmisamp.h"
 
 #define SAMPLE_GETTER(name, field, require_active) \
     long name(unsigned slot, unsigned index) \
     { \
-        AudioDriver *driver = audio_driver_slots[slot]; \
+        AudioDriver *driver = audio_system.drivers[slot]; \
         AudioSample *sample; \
         if (driver == 0) \
             return INVALID_SAMPLE; \
@@ -54,7 +22,7 @@ enum { SAMPLE_ACTIVE = 0x80, SAMPLE_STOP_PENDING = 0x40, INVALID_SAMPLE = 10 };
 #define SAMPLE_SETTER(name, field, delayed_return) \
     long name(unsigned slot, unsigned index, long value) \
     { \
-        AudioDriver *driver = audio_driver_slots[slot]; \
+        AudioDriver *driver = audio_system.drivers[slot]; \
         AudioSample *sample; \
         long previous; \
         if (driver == 0) \
@@ -76,131 +44,11 @@ enum { SAMPLE_ACTIVE = 0x80, SAMPLE_STOP_PENDING = 0x40, INVALID_SAMPLE = 10 };
 #define DRIVER_GETTER(name, field) \
     long name(unsigned slot) \
     { \
-        AudioDriver *driver = audio_driver_slots[slot]; \
+        AudioDriver *driver = audio_system.drivers[slot]; \
         if (driver == 0) \
             return INVALID_SAMPLE; \
         return driver->field; \
     }
-
-extern void service_driver(AudioDriver *);
-#pragma aux service_driver "service_driver_" parm caller [] modify exact [eax];
-
-extern void *sample_copy(void *, const void *, unsigned);
-#pragma aux sample_copy "memcpy_" parm [eax] [edx] [ebx] modify exact [eax ebx edx];
-
-void service_audio_driver_0(void);
-#pragma aux service_audio_driver_0 modify exact [eax gs];
-void service_audio_driver_0(void)
-{
-    service_driver(audio_driver_slots[0]);
-}
-
-void service_audio_driver_1(void);
-#pragma aux service_audio_driver_1 modify exact [eax gs];
-void service_audio_driver_1(void)
-{
-    service_driver(audio_driver_slots[1]);
-}
-
-void service_audio_driver_2(void);
-#pragma aux service_audio_driver_2 modify exact [eax gs];
-void service_audio_driver_2(void)
-{
-    service_driver(audio_driver_slots[2]);
-}
-
-void service_audio_driver_3(void);
-#pragma aux service_audio_driver_3 modify exact [eax gs];
-void service_audio_driver_3(void)
-{
-    service_driver(audio_driver_slots[3]);
-}
-
-void service_audio_driver_4(void);
-#pragma aux service_audio_driver_4 modify exact [eax gs];
-void service_audio_driver_4(void)
-{
-    service_driver(audio_driver_slots[4]);
-}
-
-void audio_noop_62185(void);
-#pragma aux audio_noop_62185 modify exact [eax gs];
-void audio_noop_62185(void)
-{
-}
-
-void audio_noop_6219f(void);
-#pragma aux audio_noop_6219f modify exact [eax gs];
-void audio_noop_6219f(void)
-{
-}
-
-long queue_audio_sample(unsigned, const AudioSample *);
-#pragma aux queue_audio_sample parm [eax] [edx] modify exact [eax edx gs];
-long queue_audio_sample(unsigned slot, const AudioSample *source)
-{
-    unsigned index;
-    AudioSample *tail;
-    AudioDriver *driver = audio_driver_slots[slot];
-
-    if (driver == 0)
-        return INVALID_SAMPLE;
-    for (index = 0; index < driver->sample_count; ++index) {
-        if (!(driver->samples[index].flags & SAMPLE_ACTIVE))
-            break;
-    }
-    if (index == driver->sample_count)
-        return -1;
-
-    sample_copy(&driver->samples[index], source, sizeof(*source));
-    driver->samples[index].cursor = source->source;
-    driver->samples[index].handle = index;
-    tail = driver->queue;
-    if (tail == 0) {
-        driver->samples[index].next = 0;
-        driver->samples[index].flags |= SAMPLE_ACTIVE;
-        driver->queue = &driver->samples[index];
-    } else {
-        while (tail->next != 0)
-            tail = tail->next;
-        driver->samples[index].next = 0;
-        driver->samples[index].flags |= SAMPLE_ACTIVE;
-        tail->next = &driver->samples[index];
-    }
-    return index;
-}
-
-long request_sample_stop(unsigned, unsigned);
-#pragma aux request_sample_stop parm [eax] [edx] modify exact [eax edx gs];
-long request_sample_stop(unsigned slot, unsigned index)
-{
-    AudioDriver *driver = audio_driver_slots[slot];
-    if (driver == 0)
-        return INVALID_SAMPLE;
-    if (!(driver->samples[index].flags & SAMPLE_ACTIVE))
-        return 0;
-    driver->samples[index].flags |= SAMPLE_STOP_PENDING;
-    return 0;
-}
-
-long request_all_samples_stop(unsigned);
-#pragma aux request_all_samples_stop parm [eax] modify exact [eax gs];
-long request_all_samples_stop(unsigned slot)
-{
-    AudioDriver *driver = audio_driver_slots[slot];
-    unsigned index;
-    if (driver == 0)
-        return INVALID_SAMPLE;
-    for (index = 0; index < driver->sample_count; ++index)
-        driver->samples[index].flags |= SAMPLE_STOP_PENDING;
-    return 0;
-}
-
-void audio_noop_62414(void);
-#pragma aux audio_noop_62414 modify exact [eax gs];
-void audio_noop_62414(void)
-{
-}
 
 void audio_noop_62429(void);
 #pragma aux audio_noop_62429 modify exact [eax gs];
@@ -256,7 +104,7 @@ long find_sample_by_identifier(unsigned, long);
 #pragma aux find_sample_by_identifier parm [eax] [edx] modify exact [eax edx gs];
 long find_sample_by_identifier(unsigned slot, long identifier)
 {
-    AudioDriver *driver = audio_driver_slots[slot];
+    AudioDriver *driver = audio_system.drivers[slot];
     unsigned index;
     if (driver == 0)
         return INVALID_SAMPLE;
@@ -274,7 +122,7 @@ long sample_is_inactive(unsigned, unsigned);
 #pragma aux sample_is_inactive parm [eax] [edx] modify exact [eax edx gs];
 long sample_is_inactive(unsigned slot, unsigned index)
 {
-    AudioDriver *driver = audio_driver_slots[slot];
+    AudioDriver *driver = audio_system.drivers[slot];
     AudioSample *sample;
     if (driver == 0)
         return INVALID_SAMPLE;

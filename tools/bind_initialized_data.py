@@ -1,4 +1,5 @@
 """Resolve supported Watcom OMF DATA pointers into file-form offsets."""
+import hashlib
 import struct
 
 from match_objects import read_object
@@ -53,3 +54,56 @@ def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=Non
         targets[off] = target
         occupied.update(range(off, off + 4))
     return bytes(payload), targets
+
+
+# Opcode, DATA anchor, size and required leading string for local CONST uses.
+LOCAL_STRINGS = {
+    'run_key_binding_menu_': (0x68, '_key_blank_name', 719, b'\0'),
+    'open_audio_detector_': (0xba, '_detector_filename', 11, b'hmidet.386\0'),
+    'load_audio_driver_image_': (0xba, '_driver_filename', 11, b'hmidrv.386\0'),
+}
+
+
+def local_string(symbol, segments, fix, instruction):
+    """Check a PUSH or MOV of the first string in a compiler constant pool."""
+    kind, index = fix.target
+    if (symbol not in LOCAL_STRINGS or kind != 0 or not 0 < index < len(segments)
+            or fix.relative or fix.width != 4 or fix.location != 9
+            or fix.frame != (1, 2) or fix.displacement):
+        raise ValueError(f'Unexpected string reference for {symbol}')
+    opcode, anchor, size, string = LOCAL_STRINGS[symbol]
+    pool = segments[index]
+    if (instruction != bytes((opcode, 0, 0, 0, 0)) or not pool or pool['name'] != 'CONST'
+            or pool['cls'] != 'DATA' or len(pool['data']) != size or not pool['data'].startswith(string)):
+        raise ValueError(f'Unexpected string pool or load for {symbol}')
+    return anchor
+
+
+def verify_data_span(exe, blob, obj, kind, offset, payload, targets, *, code_sites=frozenset(),
+                     loaded=None, pointers=None):
+    """Check file bytes, every LE target in the span and the loader's result."""
+    if loaded is None:
+        from check_start_hook import image
+        loaded = image(exe)
+    if pointers is None:
+        from le_fixups import read_le_fixups
+        pointers = read_le_fixups(exe)['pointers']
+    address = 0x80000 + offset
+    raw = 0x9b600 + offset
+    size = len(payload)
+    if not code_sites <= targets.keys():
+        raise ValueError(f'{kind} missing CODE pointer')
+    expected = {address + site: (0x10000 if site in code_sites else 0x80000) + value
+                for site, value in targets.items()}
+    observed = {k: v for k, v in pointers.items() if address <= k < address + size}
+    if observed != expected or exe[raw:raw+size] != payload:
+        raise ValueError(f'{kind} bytes or LE targets differ')
+    relocated = bytearray(payload)
+    for site, value in expected.items():
+        struct.pack_into('<I', relocated, site - address, value)
+    if loaded[address:address+size] != relocated:
+        raise ValueError(f'{kind} loaded bytes differ')
+    return dict(kind=kind, object=obj, bytes=size,
+                object_sha256=hashlib.sha256(blob).hexdigest(),
+                payload_sha256=hashlib.sha256(payload).hexdigest(),
+                raw_offset=hex(raw), ds_offset=hex(offset), le_targets=len(targets))

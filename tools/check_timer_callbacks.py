@@ -24,8 +24,16 @@ def check(executable):
     emu.mem_write(0, memory)
     calls = []
 
+    # Offsets within the C scheduler record are in dwords. Verify them
+    # independently of the fields chosen by Watcom for each instruction.
+    fields = dict(timer_flags=0, pit_divisor=1, timer_callbacks=2, timer_frequencies=18,
+                  timer_increments=34, timer_accumulators=50, timer_contexts=66,
+                  current_timer_context=82)
+
     def location(symbol, index):
-        return DS + DATA_OFFSETS['_'+symbol] + 4*index
+        if symbol in fields:
+            return DS + DATA_OFFSETS['_audio_timers'] + 4 * (fields[symbol] + index)
+        return DS + DATA_OFFSETS['_' + symbol] + 4 * index
 
     def get(symbol, index=0, fmt='I'):
         return unpack('<'+fmt, emu.mem_read(location(symbol, index), calcsize('<'+fmt)))[0]

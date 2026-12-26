@@ -80,6 +80,10 @@ def verify(exe, directory, binaries):
     pointers = read_le_fixups(exe)['pointers']
     from verify_key_bindings import verify as verify_keys
     rows.extend(verify_keys(exe, (directory/'keyunit.obj').read_bytes(), loaded, pointers))
+    import verify_hmi_state
+    for name in verify_hmi_state.UNITS:
+        blob = (directory / (name + '.obj')).read_bytes()
+        rows.extend(verify_hmi_state.verify(name, exe, blob, loaded, pointers))
     # These C tables have no pointer fields. Check each public and the loaded bytes.
     from match_objects import read_object
     from omf_fixups import read_fixups
@@ -154,14 +158,10 @@ def verify(exe, directory, binaries):
         ('VESA signatures and diagnostics', 'vesa_mode_messages.bin', 0x9cfe2, 0x19e2, 79),
         ('engine signature and video mode strings', 'video_mode_strings.bin', 0x9d031, 0x1a31, 200),
         ('engine frame rate format', 'frame_rate_format.bin', 0x9d1df, 0x1bdf, 29),
-        ('audio driver and timer defaults', 'audio_timer_defaults.bin', 0xb1c50, 0x16650, 448),
-        ('audio detector initial state', 'audio_detector_state.bin', 0xb1e10, 0x16810, 500),
         ('audio driver exchange and mixer state', 'audio_mixer_state.bin', 0xb210c, 0x16b0c, 324),
         ('real-mode IPX callback stored in DATA', 'ipx_receive_callback.bin', 0xaf466, 0x13e66, 384),
         ('Build video and capture defaults', 'video_state_defaults.bin', 0xaf5e6, 0x13fe6, 446),
         ('input and audio pan defaults', 'audio_pan_defaults.bin', 0xae228, 0x12c28, 200),
-        ('HMI status messages', 'hmi_status_messages.bin', 0x9d24a, 0x1c4a, 566),
-        ('HMI driver modes and selectors', 'hmi_driver_tables.bin', 0xb2064, 0x16a64, 32),
         ('engine video allocation diagnostics', 'video_allocation_messages.bin', 0x9d0f9, 0x1af9, 220),
         ('DPMI video memory diagnostics', 'dpmi_video_messages.bin', 0x9cf44, 0x1944, 158),
         ('gameplay board modification extension', 'gameplay_mod_extension.bin', 0x9b8d0, 0x2d0, 5),
@@ -178,8 +178,6 @@ def verify(exe, directory, binaries):
         ('sprite navigation diagnostics', 'sprite_navigation_messages.bin', 0x9b978, 0x378, 103),
         ('sprite path diagnostics', 'sprite_path_messages.bin', 0x9b8d8, 0x2d8, 158),
         ('level board transition diagnostics', 'level_board_transition_messages.bin', 0x9b888, 0x288, 71),
-        ('HMI detector filename', 'audio_detector_filename.bin', 0x9d4f0, 0x1ef0, 11),
-        ('HMI driver filename', 'audio_driver_filename.bin', 0x9d480, 0x1e80, 11),
         ('missing floating-point support message', 'float_message.bin', 0x9d48c, 0x1e8c, 36),
     ):
         payload = (binaries/binary).read_bytes()
@@ -215,13 +213,6 @@ def verify(exe, directory, binaries):
           0x729f2, 0x72a20, 0x72a4d, 0x72912)),
         ('configuration digit string pointer', 'configuration_hex_pointer.bin', 0xae2f0, 0x12cf0,
          0x80000, (0x80944,)),
-        ('HMI status message pointers', 'hmi_status_pointers.bin', 0xb2004, 0x16a04,
-         0x80000, (0x81c4c, 0x81c72, 0x81c91, 0x81cab, 0x81cd3, 0x81ce5,
-                   0x81cff, 0x81d11, 0x81d22, 0x81d4b, 0x81d78, 0x81d87,
-                   0x81d9c, 0x81db4, 0x81dc8, 0x81dda, 0x81df5, 0x81e04,
-                   0x81e12, 0x81e20, 0x81e32, 0x81e49, 0x81e56, 0x81e6c)),
-        ('HMI driver initialization dispatch', 'hmi_driver_close_dispatch.bin', 0xb2084, 0x16a84,
-         0x10000, (0x620d6, 0x620f9, 0x6211c, 0x6213f, 0x62162)),
     ):
         payload = (binaries/binary).read_bytes()
         size = 4 * len(targets)
@@ -238,7 +229,7 @@ def verify(exe, directory, binaries):
                          raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(targets)))
     # Verify repeated pointer fields and retain the surrounding scalar fields.
     for binary, ds, size, offsets, target_base in (
-        ('crt_startup_defaults.bin', 0x14461, 173, (0, 68), (0x80000, 0x10000)),
+        ('crt_startup_defaults.bin', 0x14461, 151, (0, 68), (0x80000, 0x10000)),
         ('difficulty_audio_control_menus.bin', 0x13a89, 287,
          (*range(10, 199, 21), *range(218, 281, 21)), 0x80000),
         ('graphics_mode_device_map.bin', 0x141c4, 138, range(2, 134, 6), 0x80000),
@@ -269,22 +260,6 @@ def verify(exe, directory, binaries):
                          binary=binary, bytes=size,
                          payload_sha256=hashlib.sha256(payload).hexdigest(),
                          raw_offset=hex(raw), ds_offset=hex(ds), le_targets=len(offsets)))
-    raw, ds = 0xafb0e, 0x1450e
-    size = 0x16650 - ds
-    address = 0x80000 + ds
-    irq_defaults = (binaries/'irq_stack_defaults.bin').read_bytes()
-    irq_stack_top = 0x1651e
-    irq_targets = {address: 0x80000 + irq_stack_top}
-    if (len(irq_defaults) != size or irq_defaults != exe[raw:raw + size]
-            or {site: target for site, target in pointers.items()
-                if address <= site < address + size} != irq_targets
-            or struct.unpack_from('<I', irq_defaults)[0] != irq_stack_top
-            or loaded[address:address + size] != struct.pack('<I', irq_targets[address]) + irq_defaults[4:]):
-        raise ValueError('HMI interrupt stack defaults DATA differs')
-    rows.append(dict(kind='HMI interrupt stack and driver state',
-                     binary='irq_stack_defaults.bin', bytes=size,
-                     payload_sha256=hashlib.sha256(irq_defaults).hexdigest(),
-                     raw_offset=hex(raw), ds_offset=hex(ds), le_targets=1))
     raw, ds = 0xb20b4, 0x16ab4
     from bind_dos_descriptor_defaults import bind_descriptor_defaults
     descriptor_object = (directory/'dosdesc.obj').read_bytes()
@@ -407,6 +382,8 @@ def verify(exe, directory, binaries):
         (0x18cb, 1, ()),
         (0x191d, 39, ()),
         (0x1bd5, 10, ()),
+        (0x1c4a, 2, ()),
+        (0x1e7e, 2, ()),
         (0x1e8b, 1, ()),
         (0x1ec0, 48, ()),
         (0x1efb, 1, ()),
@@ -417,7 +394,6 @@ def verify(exe, directory, binaries):
         (0x13cd9, 3, ()),
         (0x141a8, 4, ()),
         (0x141b8, 12, ()),
-        (0x16a98, 4, ()),
         (0x16ab0, 4, ()),
         (0x16c64, 32, ()),
         (0x16c97, 62, (26,)),

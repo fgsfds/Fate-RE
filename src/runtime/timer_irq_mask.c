@@ -1,5 +1,5 @@
 /* Mask and unmask the DOS timer interrupt through the 8259 PIC. */
-extern int pit_programming_enabled;
+#include "timdata.h"
 
 void mask_timer_irq(void);
 #pragma aux mask_timer_irq aborts;
@@ -42,7 +42,7 @@ extern void restore_timer_registers(void);
 void mask_timer_irq(void)
 {
     save_timer_registers();
-    if (pit_programming_enabled) {
+    if (pit_programming_enabled.value) {
         timer_padding();
         write_pic_mask(read_pic_mask() | 1);
     }
@@ -52,7 +52,7 @@ void mask_timer_irq(void)
 void unmask_timer_irq(void)
 {
     save_timer_registers();
-    if (pit_programming_enabled) {
+    if (pit_programming_enabled.value) {
         timer_padding();
         write_pic_mask(read_pic_mask() & 0xfe);
     }
@@ -62,7 +62,7 @@ void unmask_timer_irq(void)
 void program_pit(int divisor)
 {
     save_timer_registers();
-    if (pit_programming_enabled) {
+    if (pit_programming_enabled.value) {
         timer_padding();
         {
             unsigned char mask = read_pic_mask();

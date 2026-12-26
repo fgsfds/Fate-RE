@@ -11,6 +11,8 @@ complete game objects in demo order using the game's own main. The
 [front-end target](#linked-presentation-sound-and-settings) links the
 continuous block from interpolation through video settings. The
 [PCM target](#linked-pcm-mixer) links two complete mixer modules. The
+[HMI target](#linked-hmi-drivers-and-timers) links the resident timer,
+driver and sample modules with their initialized storage. The
 [defaults target](#linked-board-and-sequence-initializers) links the board
 actor and object sequence initializers with the crusher and animation code. The
 [updates target](#linked-board-updates) connects inventory, weapon and sprite
@@ -1075,6 +1077,45 @@ uses six passes for the row renderer.
 No field crosses a page. Each pair of clean stages gave identical
 objects and executable bytes. Only the two WLIB member timestamps changed.
 The older link also matches the first 10,832 demo bytes.
+
+## Linked HMI drivers and timers
+
+WCC386 10.5 builds the 11 complete C modules with `/3r /s /od /bt=dos`.
+[WLIB](hmi.lst) stores the last addition first. [WLINK](hmi.rsp) reads
+the archive as a file and places all 78 functions in physical member
+order from `0x10010` to `0x132ec` exclusive. The [host](hmihost.c) supplies
+temporary callbacks and storage. **Do not run this image.**
+
+Use matching-decomp 2.5.221 or newer for verification. Add
+`-Watcom100a work/historical-kit` to both builds to switch to the older
+linker, stub and runtime. The compiler stays at 10.5. The demo and loose
+controls are verification inputs only.
+
+```powershell
+$a = .\experiments\conventional\build.ps1 -Watcom $watcom -Target hmi
+$b = .\experiments\conventional\build.ps1 -Watcom $watcom -Target hmi
+python experiments/conventional/check_hmi.py $a $rekit --reference work/reference.exe --controls work/exact --repeat $b
+```
+
+The [verifier](check_hmi.py) checks 13,020 CODE bytes, 433 absolute
+fields and 191 relative fields. All 121 external names resolve to distinct
+providers. Of 627 named references in CODE and DATA, 407 point to 53
+publics inside the restored audio modules. The two filename literals
+belong to the loader and detector. The driver and timer objects supply
+9,636 bytes of initialized data and a 562-byte string pool. WLINK emits
+30 data pointers for the IRQ stack, 24 messages and five service routines.
+The verifier checks their destinations independently in both images.
+
+| WLINK and runtime | LE records | Unique sites | Repeat executable SHA-256 |
+| --- | ---: | ---: | --- |
+| 10.5 | 630 | 629 | `de367939b9446e67cff792ae85016064b62a7ff95631a98d813de9f875c09fd3` |
+| 10.0 and 10.0a | 629 | 628 | `ed88be2c194df417e1af504544153d350d7b6d71bd56663572c243e1ae2443ba` |
+
+Each link selects 55 CRT members and has one relocation across a page
+boundary. Both repeat builds reproduced the loose objects and executable.
+Only the 11 WLIB timestamps changed. The older stub matches the first
+10,832 demo bytes. The chart excludes the IRQ helper, range markers, host
+and runtime. The IRQ helper combines nonconsecutive demo routines.
 
 ## Linked cache, networking and DPMI
 

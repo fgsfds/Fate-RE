@@ -226,59 +226,10 @@ OBJECT_NAMES['nextsectorneighborz_'] = 'neighz'
 OBJECT_NAMES['keepaway_'] = 'keepaway'
 OBJECT_NAMES['bunchfront_'] = 'bfront'
 OBJECT_NAMES['dragpoint_'] = 'dragpt'
-OBJECT_NAMES['load_audio_driver_image_'] = 'hmiimage'
-OBJECT_NAMES['audio_driver_shutdown_'] = 'hmibuf'
-OBJECT_NAMES['allocate_audio_buffer_'] = 'hmibuf'
-OBJECT_NAMES['allocate_dpmi_audio_buffer_'] = 'hmidpmi'
-OBJECT_NAMES['release_dpmi_audio_buffer_'] = 'hmidpmi'
+from verify_hmi_state import HMI_GROUPS
+for _object, (_, _publics) in HMI_GROUPS.items():
+    OBJECT_NAMES.update(dict.fromkeys(_publics, _object))
 OBJECT_NAMES['draw_menu_text_'] = 'menuunit'
-OBJECT_NAMES['audio_driver_init_'] = 'drvinit'
-OBJECT_NAMES['initialize_audio_backend_'] = 'hmilock'
-OBJECT_NAMES['shutdown_audio_backend_'] = 'hmilock'
-HMI_SCAN_ROUTINES = (
-    'load_detector_command_table_',
-    'find_working_audio_driver_',
-    'find_next_working_audio_driver_',
-    'detect_audio_driver_',
-)
-OBJECT_NAMES.update(dict.fromkeys(HMI_SCAN_ROUTINES, 'hmiscan'))
-OBJECT_NAMES['unload_audio_driver_image_'] = 'hmiimage'
-HMINDET_ROUTINES = (
-    'audio_detection_noop_',
-    'open_audio_detector_',
-    'close_audio_detector_',
-    'query_detected_audio_parameters_',
-    'apply_detected_audio_parameters_',
-    'audio_detection_end_',
-    'audio_detection_lookup_start_',
-    'lookup_audio_detector_value_',
-    'audio_detection_lookup_end_',
-)
-OBJECT_NAMES.update(dict.fromkeys(HMINDET_ROUTINES, 'hmindet'))
-HMIWORK_ROUTINES = (
-    'allocate_driver_workspace_',
-    'release_driver_workspace_',
-    'set_workspace_allocate_hook_',
-    'set_workspace_release_hook_',
-)
-OBJECT_NAMES.update(dict.fromkeys(HMIWORK_ROUTINES, 'hmiwork'))
-HMICTRL_ROUTINES = (
-    'audio_init_noop_',
-    'audio_system_init_',
-    'audio_system_shutdown_',
-    'audio_noop_61816_',
-    'audio_noop_6182b_',
-    'audio_empty_range_stub_657ed_',
-    'audio_empty_range_stub_65ee6_',
-    'audio_empty_range_stub_65efb_',
-    'audio_empty_range_stub_661b8_',
-    'audio_empty_range_stub_661cd_',
-    'audio_empty_range_stub_662cc_',
-    'audio_empty_range_stub_662e1_',
-    'query_driver_interface_',
-    'audio_dispatch_noop_',
-)
-OBJECT_NAMES.update(dict.fromkeys(HMICTRL_ROUTINES, 'hmictrl'))
 HMIMARK_ROUTINES = (
     'audio_empty_range_stub_64cfc_',
     'audio_backend_region_start_',
@@ -290,11 +241,6 @@ HMIMARK_ROUTINES = (
     'audio_output_region_end_',
 )
 OBJECT_NAMES.update(dict.fromkeys(HMIMARK_ROUTINES, 'hmimark'))
-AUDIO_SAMPLE_ROUTINES = tuple(
-    symbol for symbol, (offset, _) in sorted(LEAVES.items(), key=lambda item: item[1][0])
-    if 0x876d6 <= offset < 0x88097 and symbol != "close_"
-)
-OBJECT_NAMES.update(dict.fromkeys(AUDIO_SAMPLE_ROUTINES, 'audctrl'))
 OBJECT_NAMES['int386x_'] = OBJECT_NAMES['int386_'] = 'dosint'
 from pcm_byte_layout import (PUBLICS as PCM_INPUT, TABLES as PCM_TABLES,
                              TABLE_SIZE as PCM_TABLE_SIZE, bind_pcm_dispatch, pcm_region)
@@ -855,21 +801,6 @@ LEAVES.update({
     'timer_tail_noop_': (0x86858, 21),
 })
 
-TIMER_CALLBACK_ROUTINES = (
-    'timer_module_noop_',
-    'timer_initialize_',
-    'timer_shutdown_',
-    'timer_register_callback_',
-    'timer_set_frequency_',
-    'timer_remove_callback_',
-    'timer_get_frequency_',
-    'timer_set_divisor_',
-    'timer_dispatch_callbacks_',
-    'default_timer_callback_',
-    'timer_tail_noop_',
-)
-
-OBJECT_NAMES.update(dict.fromkeys(TIMER_CALLBACK_ROUTINES, 'timercb'))
 
 
 OBJECT_NAMES.update({
@@ -4167,17 +4098,7 @@ GROUPS = {
     'keepaway': (167, ('keepaway_',)),
     'bfront': (154, ('bunchfront_',)),
     'dragpt': (173, ('dragpoint_',)),
-    'audctrl': (2492, AUDIO_SAMPLE_ROUTINES),
-    'hmindet': (1166, HMINDET_ROUTINES),
-    'hmiimage': (680, ('load_audio_driver_image_', 'unload_audio_driver_image_')),
-    'hmibuf': (678, ('audio_driver_shutdown_', 'allocate_audio_buffer_')),
-    'hmidpmi': (397, ('allocate_dpmi_audio_buffer_', 'release_dpmi_audio_buffer_')),
-    'drvinit': (1123, ('audio_driver_init_',)),
-    'timercb': (1858, TIMER_CALLBACK_ROUTINES),
-    'hmilock': (1764, ('initialize_audio_backend_', 'shutdown_audio_backend_')),
-    'hmiscan': (2111, HMI_SCAN_ROUTINES),
-    'hmiwork': (234, HMIWORK_ROUTINES),
-    'hmictrl': (517, HMICTRL_ROUTINES),
+    **HMI_GROUPS,
     'dosint': (52, ('int386x_', 'int386_')),
     'pcmaudio': (2408, (
         'output_signed_8_', 'output_signed_16_',
@@ -4355,8 +4276,9 @@ def verify_compiler_groups(exe, directory, names=None):
         for symbol in symbols:
             if name == 'presgrp' and LEAVES[symbol][0] != presentation_raw() + offset:
                 raise ValueError('Presentation group must stay contiguous')
-            # These complete objects retain Watcom's local jumps without rebinding.
-            if name in ('cfgunit', 'sprlists', 'sprmake', 'keyunit') and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
+            # Intact units must match all public positions relative to their first symbol.
+            contiguous = name in HMI_GROUPS or name in ('cfgunit', 'sprlists', 'sprmake', 'keyunit')
+            if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
                 raise ValueError(f'{name} must stay contiguous')
             layout.append((symbol, offset))
             offset += LEAVES[symbol][1]
@@ -4368,6 +4290,10 @@ def verify_compiler_groups(exe, directory, names=None):
         if name == 'keyunit':
             from verify_key_bindings import sections
             sections((directory/'keyunit.obj').read_bytes(), layout=layout)
+            continue
+        if name in ('hmindet', 'hmiimage'):
+            from verify_hmi_state import sections
+            sections(name, (directory / (name + '.obj')).read_bytes(), layout=layout)
             continue
         verify_group_layout((directory/(name+'.obj')).read_bytes(), size, layout)
     for name,size,public in (('tvmodes',43,'tile_modes_context_'),('rtfwrite',484,'fwrite_'),('rtfpost',484,'fwrite_post_context_'),('rtfwadv',490,'fwrite_advance_context_'),('rtfwbuf',476,'fwrite_buffer_context_'),('rtfwtxt',488,'fwrite_text_context_'),('rtfwret',491,'fwrite_return_context_'),('rtfwtlp',497,'fwrite_text_loop_context_'),('adjpstat',308,'adjust_player_status_'),('rtfread',463,'fread_context_'),('rdfbuf',471,'fread_buffer_context_'),('rdftxt',476,'fread_text_context_'),('rdfeof',12,'fread_eof_context_')):

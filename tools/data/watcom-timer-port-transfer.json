@@ -67,9 +67,22 @@
     }
   ],
   "before_source_sha256": "9bdcc8ac63bee3757a902d31004e6142a19ecd0c72e6c93a0129a5e23874a4cf",
-  "source_sha256": "12643fc82d217c1ce148030edd7fc7505505165bda161cc8ba3e4f7d2b430778",
-  "ordinary_object_sha256": "4bdbaaf2ce55fc5b20603fab81954889d24c583eaf0dccc19dcfd325a690368d",
-  "marker_object_sha256": "aa0c8f96ded281fb090bd976d3bae71a6bdbc7d3dc3a46a5b4b0504651ad2392",
+  "source_sha256": "bd14dd2cc900698f85f6701373e7569807381b7a39810c887ce819647aaced0e",
+  "ordinary_object_sha256": "cd9090e2a5f8b5e988215e29c9ae715f67aac4bd9d544d2926d5cc5cfa2ec22e",
+  "marker_object_sha256": "2b1debf885067d28f921ee9b96779dcebb852d6df9cbf8ec4275bef8b36cd31b",
   "baseline_marker_sha256": "c113f8b36fbb6fd1420b21d8c556e22913c7a568f9cb5dd5fd5b0e9985013dc3",
-  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons"
+  "method": "Watcom 10.5 ordinary and marked objects, exact placed comparisons",
+  "source_headers": {
+    "src/runtime/timdata.h": "366c741fd78b5aeece7ac384d8c80873e9e89bd59b9cfa67192b35f3d08927b9"
+  },
+  "prior_revision": {
+    "source_sha256": "12643fc82d217c1ce148030edd7fc7505505165bda161cc8ba3e4f7d2b430778",
+    "method": "Adding the shared timer header changed only the dependency comments. All three public instruction ranges, ordered OMF fixups and marker boundaries remain identical.",
+    "ordinary_object_sha256": "4bdbaaf2ce55fc5b20603fab81954889d24c583eaf0dccc19dcfd325a690368d",
+    "ordinary_rebuild_sha256": "85b68dc8232dc9473581bbd72811cb8521842e116f7af8933ac1d7632d9c732a",
+    "ordinary_without_header_comment_sha256": "4e3d96726fb8a9fddefbcc5c0c86e46210e5136a3d633a8ed31973ba4f528caf",
+    "marker_object_sha256": "aa0c8f96ded281fb090bd976d3bae71a6bdbc7d3dc3a46a5b4b0504651ad2392",
+    "marker_rebuild_sha256": "f71eb8e186fe04f688220286f9c399c4be5921d936c2d6a94b303d7a09ef8959",
+    "marker_without_header_comment_sha256": "a272fd0243f74d8750318ce56b77b546935280167ffa19b41b63624df7f46df7"
+  }
 }
