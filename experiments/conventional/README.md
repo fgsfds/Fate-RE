@@ -1305,9 +1305,8 @@ objects with `/4r /s /or /bt=dos`. WLIB takes the eight members in
 text selection and configuration. It then links the [tile preload and
 startup](../../src/fate/initialize_game_subsystems.c), [shutdown, level
 selection and main loop](../../src/fate/frame_prefix.c) and the audio
-settings shared with the front end. Each map selects 74 CLIB3R members,
-the MATH387R members `fchop` and `dosinite`, and both members of the
-[source-built emulator](#source-built-x87-emulator). The [harness](menuhost.c)
+settings shared with the front end. Each map selects 73 CLIB3R members
+and five [source-built x87 members](#source-built-x87-emulator). The [harness](menuhost.c)
 supplies storage and external callbacks. **Never run this image.**
 
 Use matching-decomp 2.5.231 or newer and a Python environment with
@@ -1369,12 +1368,12 @@ the linked ranges, including 44 relative targets.
 
 | Compiler and linker | LE records | Unique sites | Repeat executable SHA-256 |
 | --- | ---: | ---: | --- |
-| 10.5 | 1,819 | 1,817 | `810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50` |
-| 10.0a and 10.0 | 1,817 | 1,816 | `19b5612d4e1f220b83c000c50d4c7d29b1a0fe7317da7eb36a35d1d8861a538d` |
+| 10.5 | 1,819 | 1,817 | `45d12a77c1cd271f67ed67eaaf82f926e5b37c39b1085fd8b8909801e4a8b5a3` |
+| 10.0a and 10.0 | 1,817 | 1,816 | `ed8962717dd0666c33ccdd368e489b2c77fabff73a800dc9c88fdbd749084e13` |
 
 Two fields cross pages in the 10.5 link and one crosses in the older
 link. Each pair of clean stages gave identical objects and executable
-bytes. Only the eight WLIB member timestamps can differ. The older link
+bytes. Only the eight menu timestamps and one hook timestamp can differ. The older link
 matches the first 10,832 demo bytes.
 
 ### Source-built x87 emulator
@@ -1387,13 +1386,18 @@ no game routines.
 
 Windows WMAKE 10.5 runs `fpasm` with the pinned NASM. DOS WMAKE uses the
 same [makefile](makefile) and WLIB 10.5 to build `lib386/dos/emu387.lib`.
-WLIB records input timestamps, so the stage sets both object timestamps to
+WLIB records input timestamps, so the stage sets all four NASM object timestamps to
 local noon on January 1, 2000. All four fresh stages produced archive SHA-256
 `25aad6cff2fabba62a98a8c4c2da64683f33fbd6bc9511836d4691e1c4b0ebf3`.
-The menu build does not stage a vendor EMU387 library. The existing linker
-response selects both rebuilt members.
+The same rules assemble [dosinite](../../src/runtime/fpu_startup.asm)
+and [fchop](../../src/runtime/chp.asm) into `lib386/math387r.lib`.
+Its SHA-256 is `29c5d90ae9a2213c474cf6fe8984190d51bcc76ca78e39bc1061f97a1ed008ed`.
+The stage omits both original math and emulator archives. WCC386 10.5
+builds [hook387.c](../../src/runtime/hook387.c) in both configurations,
+using the separate `CC105` rule in the older stage. WLINK searches
+`hooks.lib` before the CRT. The map identifies the actual provider.
 
-[Verification](check_emulator.py) compares the five initialized sections
+[Verification](check_emulator.py) compares all eleven initialized sections
 with the loose objects and resolves the following fields in both the
 linked image and the demo.
 
@@ -1404,15 +1408,27 @@ linked image and the demo.
 | Software emulator | `0x67a44` | 12,838 | 292 relative and 400 absolute |
 | Emulator state | `0x17410` | 122 | None |
 
-The trial adds 12,848 distinct CODE bytes and 400 LE sites. These overlap
-the exact build's existing C and assembly. The precompiled CLIB3R and
-MATH387R support members in this trial receive no source or linker credit.
+The startup and hook checks add three complete CODE segments.
 
-For optional post-link controls, append `--compare-emu tools/inputs/watcom/lib386/dos/emu387.lib`
-and `--compare-menu PATH/menus.exe` to the verifier command above. Use a
-menu executable from revision `b901f132` built with the same kit. The
-[linker comparison](../../docs/HISTORICAL-LINKING.md#x87-library-and-fixup-order)
-explains the older linker's different file hash.
+| Member | Demo address | CODE bytes | OMF fields |
+| --- | --- | ---: | --- |
+| `fchop` | `0x60304` | 29 | None |
+| `dosinite` | `0x6439c` | 603 | 4 relative and 36 absolute |
+| `hook387` | `0x6ac6a` | 291 | 1 relative and 7 absolute |
+
+The verifier checks the startup calls, the interrupt entry addresses,
+73 bytes of startup state, a 16-byte vendor string, two flags and a
+128-byte uninitialized reservation. In total the x87 trial covers
+13,771 distinct CODE bytes, 443 CODE relocation sites and two DATA
+callbacks. It overlaps the exact build's existing source owners. The
+remaining precompiled CRT members receive no credit.
+
+Optional comparisons accept `--compare-emu PATH/EMU387.LIB`,
+`--compare-math PATH/MATH387R.LIB` (10.0a or 10.5) and
+`--compare-crt PATH/CLIB3R.LIB` (10.0a). Use `--compare-menu PATH/menus.exe`
+with the prior source-built EMU387 trial using the matching linker's
+vendor math and CRT members. The [linker comparison](../../docs/HISTORICAL-LINKING.md#x87-library-and-fixup-order)
+describes the expected differences.
 
 ## Linked HMI drivers and timers
 

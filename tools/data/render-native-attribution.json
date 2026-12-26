@@ -2051,14 +2051,6 @@
       "bytes": 3
     },
     {
-      "symbol": "native_register_9029f_",
-      "raw_offset": "0x9029f",
-      "public": "draw_clipped_patterned_line_",
-      "start": 39,
-      "end": 42,
-      "bytes": 3
-    },
-    {
       "symbol": "native_register_987ab_",
       "raw_offset": "0x987ab",
       "public": "move_graphics_rows_",

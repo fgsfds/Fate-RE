@@ -3,6 +3,23 @@
 The [current CODE breakdown](#code-attribution) counts inline assembly
 separately and identifies precompiled library contributions.
 
+### Software x87 interrupt handlers
+
+[hook387.c](../src/runtime/hook387.c) installs and removes the DOS/4G
+or Windows handler. The 202-byte installer and 89-byte remover reproduce
+the complete Watcom 10.0a member with eight OMF fields. WCC386 10.5
+with `/4r /ms /r /s /or /fpc /zl /zld /nm=hook387 /bt=dos` also
+reproduces the two flags, vendor string and 128-byte uninitialized area.
+A [later implementation](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/clib/fpu/c/hook387.c#L106)
+helped identify the services. The historical member and the demo determine
+the instruction sequence and field layout.
+
+The marker audit attributes 231 bytes to the compiler and 60 to inline
+assembly, including interrupt calls and control-register access. The two
+constant loads and one register clear already supplied 13 compiler bytes.
+Replacing the remaining 278 assembly bytes therefore adds **218** restored
+C bytes. The original member now serves only as a comparison.
+
 ### Emulator startup
 
 The [initialization and shutdown transfers](../src/runtime/emulator_init.c)
@@ -1255,7 +1272,7 @@ verified DATA bytes for the shifted and unshifted scan-code mappings.
 [Graphics mode and timing tables](../src/runtime/graphics_vendor_modes.c) and
 their companion tables supply another 179 DATA bytes.
 
-[Floating-point constants](../src/runtime/fp_constants.c) supply 215 verified bytes across 43 loads. Relocated operands remain excluded.
+[Floating-point constants](../src/runtime/fp_constants.c) supply 205 verified bytes across 41 loads. Relocated operands remain excluded.
 
 [Floating-point word assignments](../src/runtime/fp_word_constants.c) supply 68 verified bytes across 17 sites.
 
@@ -1754,15 +1771,15 @@ The [heap field accessors](../src/runtime/heap_region_fields.c) establish native
 <!-- code-attribution:start -->
 | CODE attribution (bundled Watcom 10.5) | Bytes | Percent |
 | --- | ---: | ---: |
-| Compiler-generated instructions | 374,466 | 90.311% |
+| Compiler-generated instructions | 374,684 | 90.364% |
 | Compiler tables and alignment | 5,331 | 1.286% |
-| Inline assembly in C objects | 14,926 | 3.600% |
-| Standalone assembly, tables and alignment | 19,916 | 4.803% |
+| Inline assembly in C objects | 14,986 | 3.614% |
+| Standalone assembly, tables and alignment | 19,638 | 4.736% |
 | Precompiled libraries | 0 | 0.000% |
 | Unattributed code | 0 | 0.000% |
 | **Total CODE** | **414,639** | **100.000%** |
 
-**Remaining assembly is 34,842 bytes (8.403% of CODE).**
+**Remaining assembly is 34,624 bytes (8.350% of CODE).**
 This combines standalone and inline assembly from source. Precompiled libraries count separately.
 
 The audit accounts for every CODE byte, including tables and alignment.

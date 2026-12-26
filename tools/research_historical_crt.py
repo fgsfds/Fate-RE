@@ -16,7 +16,7 @@ from match_objects import read_object
 from omf_fixups import read_fixups
 from omf_metaware import extended_records, record_features
 
-INITIAL = ('cstrt386', 'intxa386', 'spawn386', 'hook387', 'io386')
+INITIAL = ('cstrt386', 'intxa386', 'spawn386', 'io386')
 
 
 def digest(data):

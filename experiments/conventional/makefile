@@ -1,5 +1,6 @@
 # Isolated DOS Watcom link experiment. Run inside the stage only.
 CC = wcc386
+CC105 = $(CC)
 AS = wasm
 AR = wlib
 LD = wlink
@@ -447,23 +448,40 @@ menuhost.obj : menuhost.c saverow.h menurec.h bgeom.h bsprite.h
     $(CC) menuhost.c /4r /s /od /bt=dos /fo=$@
 
 # Run the NASM rules with host WMAKE before starting DOS WMAKE.
-fpasm : 386inite.obj emu387.obj .SYMBOLIC
+NASM = binnt\nasm.exe -f obj -Ox -Werror
+fpasm : 386inite.obj emu387.obj dosinite.obj fchop.obj .SYMBOLIC
 
 emu387.obj : emu387.asm
-    binnt\nasm.exe -f obj -Ox -Werror -o $@ emu387.asm
+    $(NASM) -o $@ emu387.asm
 
 386inite.obj : 386inite.asm
-    binnt\nasm.exe -f obj -Ox -Werror -o $@ 386inite.asm
+    $(NASM) -o $@ 386inite.asm
+
+dosinite.obj : dosinite.asm
+    $(NASM) -o $@ dosinite.asm
+
+fchop.obj : fchop.asm
+    $(NASM) -o $@ fchop.asm
+
+lib386\math387r.lib : dosinite.obj fchop.obj
+    $(AR) $@ /n /b -+fchop.obj -+dosinite.obj
 
 lib386\dos\emu387.lib : 386inite.obj emu387.obj
     $(AR) $@ /n /b -+emu387.obj -+386inite.obj
+
+hook387.obj : hook387.c
+    $(CC105) hook387.c $(STRINGFLAGS) /or /nm=hook387 /fo=$@
+
+hooks.lib : hook387.obj
+    $(AR) $@ /n /b -+hook387.obj
 
 menus.lib : menuunit.obj keyunit.obj demomenu.obj helpmenu.obj mouseui.obj diffmenu.obj audmenu.obj ctlmenu.obj menus.lst
     $(AR) menus.lib /n /b @menus.lst
 
 menus.exe : itemsel.obj gamecfg.obj animdefs.obj arcdefs.obj menudefs.obj &
             capmain.obj menus.lib cfgmenu.obj dlgstate.obj gameinit.obj shutstat.obj &
-            frameprf.obj lvldefs.obj audset.obj menuhost.obj lib386\dos\emu387.lib menus.rsp
+            frameprf.obj lvldefs.obj audset.obj menuhost.obj &
+            lib386\dos\emu387.lib lib386\math387r.lib hooks.lib menus.rsp
     $(LD) @menus.rsp
 
 # The 11 complete HMI C modules retain the unoptimized 386 calling convention.

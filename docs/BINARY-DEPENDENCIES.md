@@ -164,7 +164,7 @@ Matching CODE alone cannot identify the historical compiler release.
 ### Watcom assembly evidence
 
 The [evidence list](../tools/data/watcom-assembly-evidence.json) pairs
-11 exact member hashes with 114 public names in a later Open Watcom tree.
+13 exact member hashes with 117 public names in a later Open Watcom tree.
 The names identify assembly implementations of the DOS I/O, interrupt
 and floating-point helpers, seven graphics modules and the x87 emulator.
 The [graphics build rules](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/graphlib/fix/master.mif#L82-L98)
@@ -173,7 +173,12 @@ includes the assembly file declaring all three interrupt entries.
 
 The inventory counts assembly in these matches toward **ASM to keep**
 only after checking each complete member, fixups and LE targets. This
-covers 8,944 standalone and 1,259 inline assembly bytes. Existing C and
+covers 9,537 standalone and 1,259 inline assembly bytes. The two
+MATH387R members contribute 593 of the standalone bytes. The audit
+checks hashes of their complete bound CODE and all 36 absolute LE sites
+separately from the bundled archives. Their [startup](../src/runtime/fpu_startup.asm)
+and [conversion](../src/runtime/chp.asm) sources also reproduce the
+initialized sections and all 40 OMF fields in the menu trial. Existing C and
 tables keep their owners. The later sources corroborate implementation
 language without establishing a specific original release. The
 [allocator](https://github.com/open-watcom/open-watcom-v2/blob/9b2d603c019abc38fd23e43c9f3d9d3a2c3c52f8/bld/clib/heap/c/mem.c)
@@ -187,6 +192,9 @@ the source hashes after normalizing line endings and trailing whitespace.
 ```powershell
 python tools/watcom_assembly.py C:/sources/open-watcom-v2
 ```
+
+Add `--math PATH/TO/MATH387R.LIB` to repeat the segment comparison
+with a local Watcom 10.0a archive. The source build needs no such archive.
 
 ### Stored regions
 
@@ -950,7 +958,7 @@ floating-point helpers present in multiple archives.
 
 ## Optional historical CRT build
 
-The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,701 bytes in the
+The pinned Watcom 10.0a DOS `CLIB3R.LIB` supplies 2,423 bytes in the
 optional library comparison. Each complete CODE segment is checked against the reference
 during research. Only ranges previously owned by assembly are selected.
 Existing C and companion DATA owners remain in place.
@@ -965,7 +973,6 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `cstrt386` | 727 |
 | `intxa386` | 954 |
 | `spawn386` | 206 |
-| `hook387` | 278 |
 | `io386` | 49 |
 | `sbrk386` | 113 |
 | `__stos` | 94 |
@@ -977,7 +984,11 @@ and its OMF records. The executable hash remains the acceptance gate.
 | `grownear` | 29 |
 | `setenvp` | 27 |
 | `strcat` | 8 |
-| Total | 2,701 |
+| Total | 2,423 |
+
+[The x87 hooks](../src/runtime/hook387.c) now supply all 291 bytes of
+`hook387`, including the 278 bytes formerly selected from CLIB3R.
+The 10.0a member remains an independent verification input.
 
 [Far-memory move](EXACT-BUILD.md#far-memory-move) now comes entirely from
 source. This removes 89 previously selected bytes from each CRT inventory.

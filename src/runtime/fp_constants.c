@@ -1,12 +1,4 @@
 /* Integer constants used by the software floating-point runtime. */
-unsigned fp_constant_eax_7(void);
-#pragma aux fp_constant_eax_7 value [eax] modify exact [eax];
-unsigned fp_constant_eax_7(void) { return 0x7UL; }
-
-unsigned fp_constant_eax_a00(void);
-#pragma aux fp_constant_eax_a00 value [eax] modify exact [eax];
-unsigned fp_constant_eax_a00(void) { return 0xa00UL; }
-
 unsigned fp_constant_eax_e02(void);
 #pragma aux fp_constant_eax_e02 value [eax] modify exact [eax];
 unsigned fp_constant_eax_e02(void) { return 0xe02UL; }

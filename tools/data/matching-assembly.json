@@ -1,8 +1,8 @@
 {
   "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
-  "routines": 973,
-  "unique_code_bytes": 19916,
-  "le_pointers": 431,
+  "routines": 968,
+  "unique_code_bytes": 19638,
+  "le_pointers": 424,
   "non_routine_code_spans": [
     {
       "symbol": "code_padding_5d088",
@@ -1353,18 +1353,6 @@
       "public_entry": "0x67de0",
       "binary_offset": 36,
       "le_pointers": 0
-    },
-    {
-      "symbol": "remove_dpmi_emulator",
-      "source": "src/runtime/fpu_extender.asm",
-      "binary": "fpu_extender.bin",
-      "sha256": "e95fdf3e69976486157d982347a0056a2902595468243c19f9fec35a6b5f9f21",
-      "bytes": 89,
-      "raw_offset": "0x90334",
-      "loaded_address": "0x6ad34",
-      "public_entry": "0x6ad34",
-      "binary_offset": 202,
-      "le_pointers": 2
     },
     {
       "symbol": "runtime_init",
@@ -7763,18 +7751,6 @@
       "le_pointers": 0
     },
     {
-      "symbol": "install_dpmi_emulator_render_native_9029f_retained_0",
-      "source": "src/runtime/fpu_extender.asm",
-      "binary": "fpu_extender.bin",
-      "sha256": "69e7b4567542fe5c9495b195f1e3663c93fa4939558704ebf48321512d97e4cb",
-      "bytes": 53,
-      "raw_offset": "0x9026a",
-      "loaded_address": "0x6ac6a",
-      "public_entry": "0x6ac6a",
-      "binary_offset": 0,
-      "le_pointers": 0
-    },
-    {
       "symbol": "probe_video_adapter_bios_setup_retained_suffix_legacy_bios_retained_suffix_vga_register_retained_suffix_probe_bios_interrupt_retained_suffix_render_native_987f2_retained_suffix_render_native_987ff_retained_0",
       "source": "src/runtime/graphics_adapter_probe.asm",
       "binary": "graphics_adapter_probe.bin",
@@ -11036,42 +11012,6 @@
       "loaded_address": "0x69830",
       "public_entry": "0x69830",
       "binary_offset": 93,
-      "le_pointers": 0
-    },
-    {
-      "symbol": "install_dpmi_emulator_render_native_9029f_retained_suffix_fp_constant_902f0_retained_suffix",
-      "source": "src/runtime/fpu_extender.asm",
-      "binary": "fpu_extender.bin",
-      "sha256": "d2dcb345cfd8d3453176aa88fc19dd00ea9d84a12a75cc35ae7f37d8c425668c",
-      "bytes": 63,
-      "raw_offset": "0x902f5",
-      "loaded_address": "0x6acf5",
-      "public_entry": "0x6acf5",
-      "binary_offset": 139,
-      "le_pointers": 2
-    },
-    {
-      "symbol": "install_dpmi_emulator_render_native_9029f_retained_suffix_fp_constant_902f0_retained_0_fp_constant_902e1_retained_0",
-      "source": "src/runtime/fpu_extender.asm",
-      "binary": "fpu_extender.bin",
-      "sha256": "2e77d6e2a421f5e3f9d8bba19dd62ae5127344e1bbd1f894e4676586fd47d171",
-      "bytes": 63,
-      "raw_offset": "0x902a2",
-      "loaded_address": "0x6aca2",
-      "public_entry": "0x6aca2",
-      "binary_offset": 56,
-      "le_pointers": 3
-    },
-    {
-      "symbol": "install_dpmi_emulator_render_native_9029f_retained_suffix_fp_constant_902f0_retained_0_fp_constant_902e1_retained_suffix",
-      "source": "src/runtime/fpu_extender.asm",
-      "binary": "fpu_extender.bin",
-      "sha256": "d140f2da8ad1a818713a3ee4e106cb0dccfc9ec6c3bffb117a5e9d5605fc877b",
-      "bytes": 10,
-      "raw_offset": "0x902e6",
-      "loaded_address": "0x6ace6",
-      "public_entry": "0x6ace6",
-      "binary_offset": 124,
       "le_pointers": 0
     },
     {

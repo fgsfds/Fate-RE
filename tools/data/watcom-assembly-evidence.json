@@ -4,6 +4,7 @@
   "sources": {
     "bld/clib/_dos/a/io386.asm": "67dee6d5f36f4f3d22b5fef88bd80889dd94d55a754470fe78e262fc4121a2bd",
     "bld/clib/cgsupp/a/fdfs386.asm": "392466ed3ca70bbd76d5361f3de5d594544536d7676d2c98ea146c190ed5c242",
+    "bld/clib/fpu/a/dosinite.asm": "6f637a211e4f44f05d36be59b8d22592a6f50070dc5e9ba61e632436a8fce470",
     "bld/clib/intel/a/intxa386.asm": "1425194bc10a1fd79ad6bdc97158ece1be6dbe9a0d935a246bd086e6712359d8",
     "bld/fpuemu/386/asm/emu387.asm": "d759d848655031f8d9f7f2cecda0c30675dec3aa3b8e4dc5a5388adfae70dec2",
     "bld/fpuemu/386/inc/386fpemu.inc": "1a4ad8fb6540d3fcae228a10fb6f0414b300efbda67250a1141775b7b849e4b0",
@@ -15,7 +16,8 @@
     "bld/graphlib/asm/hgcutils.asm": "1d823246ad25dd572b5d7530671232d3126f6110c32c30adf28967bb722c4446",
     "bld/graphlib/asm/svgautil.asm": "6dfb6422f8ed63c7a50e8c76ca9c66ef731499bd72e8775557ddd16481f95330",
     "bld/graphlib/asm/vgautils.asm": "123df8c7c7268db563ced7aa339f86d943e846c6774443f294f59a4b5b15a24d",
-    "bld/graphlib/fix/master.mif": "03fe775e86659b993f1c193e2b9bd3230f103021eb4c32735e3c40947a11eb07"
+    "bld/graphlib/fix/master.mif": "03fe775e86659b993f1c193e2b9bd3230f103021eb4c32735e3c40947a11eb07",
+    "bld/mathlib/a/fchop87.asm": "19ecf99d3c57473b119f5f1daee89fe55ae6d847939934fe82ef2d5084b5d732"
   },
   "members": {
     "graphics105/grmath": {
@@ -61,6 +63,16 @@
     "emu387/emu387": {
       "source": "bld/fpuemu/386/inc/386fpemu.inc",
       "member_sha256": "532511cba5bca8b9ec8602ab60ed05917b5ba6266393b5c9fcab4b9a060c5b58"
+    },
+    "math/dosinite": {
+      "source": "bld/clib/fpu/a/dosinite.asm",
+      "member_sha256": "74667a0f5882e086be1530785d31c2df0ec3bcd77a7ff443db004c54fb628f5a",
+      "linked_sha256": "6f1ccfcd275b15517aa79384a69d54d16466c2581f3bc625ff3da283e8e24c69"
+    },
+    "math/fchop": {
+      "source": "bld/mathlib/a/fchop87.asm",
+      "member_sha256": "ba529dc6f7de18968ea9aa68551822d3c1136dc6e983c540676a1b99cd6a1427",
+      "linked_sha256": "e8e5057d4262fa80aa524f7f130d273e0dd9b35f25cbc72950dd0c7c37277a21"
     }
   }
 }

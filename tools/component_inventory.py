@@ -676,7 +676,10 @@ def inventory(build, marker_path=None, *, watcom100a=False):
     helpers.game_evidence(final, image, helper_ledger)
     check_cover(final, 0, END)
     from le_fixups import read_le_fixups
-    matches = match_library_members(final, image, read_le_fixups(image)['pointers'], members)
+    from watcom_assembly import math_evidence
+    pointers = read_le_fixups(image)['pointers']
+    matches = match_library_members(final, image, pointers, members)
+    math = match_library_members(final, image, pointers, math_evidence(image))
     totals = defaultdict(Counter)
     roles = defaultdict(Counter)
     methods = defaultdict(Counter)
@@ -697,7 +700,7 @@ def inventory(build, marker_path=None, *, watcom100a=False):
                 roles=roles, provenance=methods, comparison_library_code=candidates,
                 default_library_code=candidates if DEFAULT_PRECOMPILED_CODE else {},
                 selected_library_code=selected_libraries(final), library_matches=matches,
-                original_assembly_evidence=hand,
+                original_assembly_evidence=hand, math_assembly_evidence=math,
                 historical_helper_assembly=original_helpers, helper_ledger_sha256=digest(helper_data),
                 marker_report_sha256=digest(marker_path.read_bytes()) if marker_path else None,
                 historical_ledger_sha256=digest(HISTORY.read_bytes()), assembly_work=work,

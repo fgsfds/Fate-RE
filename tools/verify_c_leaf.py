@@ -1405,6 +1405,8 @@ LEAVES.update({
     'request_more_heap_': (0x8acf0, 3),
     'vsprintf_': (0x884ca, 21),
     '__null_int23_exit_': (0x85952, 1),
+    '__hook387': (0x9026a, 202),
+    '__unhook387': (0x90334, 89),
     '__init_387_emulator': (0x85922, 5),
     '__fini_387_emulator': (0x85927, 5),
     'console_exit_thunk_': (0x93c97, 5),
@@ -3354,6 +3356,17 @@ RADIX_OBJECTS = {
 }
 
 
+HOOK_CALLBACKS = ('__hook387', '__unhook387')
+
+
+def check_hook_object(blob):
+    # This module references local static DATA and BSS, its own CONST pool,
+    # an external CODE pointer and a near call. Pin all records together.
+    from omf_identity import content_digest
+    if content_digest(blob) != 'e2de7b81a915887739cb466702aee99c24ae0d0e580ec68c231967a280668681':
+        raise ValueError('Unexpected x87 hook object')
+
+
 def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                       absolute_code=None, code_bindings=None):
     """Return unchanged (code, all_absolute_bindings), plus optional CODE metadata.
@@ -3455,6 +3468,9 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                     and public_name in LEAF_CONTEXT_RECORD_SHA256 and not flat_groups
                     and publics == ((seg, 0, public_name), *WHOLE_DGROUP_PUBLICS[public_name])
                     and len(code) == len(segments[seg]['data']))
+    hook = public_name in HOOK_CALLBACKS
+    if hook:
+        check_hook_object(blob)
     local_alphabet = public_name in RADIX_OBJECTS
     if local_alphabet:
         from omf_identity import content_digest
@@ -3589,7 +3605,10 @@ def bind_leaf_details(blob, symbol, values, *, address=None, functions=None,
                                  and code[offset-len(opcode):offset] == opcode)))
         flat_frame = fix.frame[0] == 1 and fix.frame[1] in flat_groups
         local_code = local_alphabet and is_code_pointer and name == '_Alphabet'
-        if not (flat_frame or small_model_call or small_model_data or local_code):
+        # The verified hook member has DGROUP at index 1 and otherwise
+        # uses the target frame for external names, including __int7.
+        hook_frame = hook and (pooled or fix.frame == (5, None))
+        if not (flat_frame or small_model_call or small_model_data or local_code or hook_frame):
             raise ValueError('Unsupported leaf frame')
         if is_code_pointer and name in values:
             raise ValueError(f'Ambiguous absolute DATA/CODE symbol: {name}')
@@ -21794,6 +21813,11 @@ LEAF_CONTEXT_RECORD_SHA256['free_'] = 'f93af38f0320a303749eedd4ccc1b051737839310
 LEAF_CONTEXT_SHA256['memset_'] = '1375112f4506731219a65b00cc60b6528052ad6340b85c536d1bc4e55fb6f707'
 LEAF_CONTEXT_RECORD_SHA256['memset_'] = 'f0bf9e732b20a2b12986366e72131cfc30333c96b0a20fcb4130f8c4dae427fa'
 
+# Module-local names use DATA-relative offsets. __int7 is in CODE.
+DATA_OFFSETS.update({'_dpmi_vendor': 0x1eb0, '_hooked': 0x1748c,
+                     '_has_wgod_emu': 0x1748d, '_FPArea': 0x28925c})
+CODE_OFFSETS['__int7'] = 0x57e2c
+
 # Near search, tokenizer and delimiter table.
 LEAF_CONTEXT_SHA256['strstr_'] = '171be38107a07f478f46485f7b5d88044ead4db1ef28a95470bef8d3c5200f35'
 LEAF_CONTEXT_RECORD_SHA256['strstr_'] = 'd2388097d5c4c45ad16bdc36ac42722cf6f596e4f7ed1ef035782d90667c3f2f'
@@ -22911,7 +22935,6 @@ RENDER_NATIVE_SLICES = (
     ('native_register_8dd3a_', 0x8dd3a, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
     ('native_register_8dd0f_', 0x8dd0f, 'get_fill_pattern_', 12, 17, 42, 'gfxfill'),
     ('native_register_8f3b0_', 0x8f3b0, 'scale_graphics_byte_eax_', 0, 3, 4, 'spanoffs'),
-    ('native_register_9029f_', 0x9029f, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
     ('native_register_987ab_', 0x987ab, 'move_graphics_rows_', 45, 48, 303, 'growmov'),
     ('native_register_987ff_', 0x987ff, 'draw_clipped_patterned_line_', 39, 42, 176, 'gclipwr'),
     ('native_register_98826_', 0x98826, 'set_vbe_mode_retry_', 17, 21, 83, 'vberet'),

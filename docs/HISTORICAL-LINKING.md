@@ -872,7 +872,8 @@ pointers to state and one to `___FPE_handler`. The older vendor transfer
 object uses target frames for its jumps. NASM names the source segment.
 Both end up in the same CODE object.
 
-WLINK 10.5 reproduces the complete prior menu image. WLINK 10.0 with the
+The EMU387-only replacement reproduced the complete prior menu image with
+WLINK 10.5. WLINK 10.0 with the
 10.0a compiler preserves every byte outside the LE fixup records. Comparing
 against the prior SHA-256
 `01780996b5e95687051719a0b370624eb25dea9b44a73fb7df8ff63812dfe13b`
@@ -880,8 +881,32 @@ with `le-summary menus.exe --compare old/menus.exe` finds the same encoded
 records on each page, including duplicates, with unchanged sites, classes
 and targets. On zero-based pages 5 through 8, respectively 188, 143, 56
 and 10 records change position. That changes 1,492 file bytes and fails
-byte equality. The next control is to vary OMF data record boundaries
-while holding the resolved fields fixed. The cause remains unproven.
+byte equality. The reason for this ordering remains under investigation.
+
+### Source-built math and interrupt hooks
+
+The next control held EMU387 constant. The two MATH387R members have
+the same individual hashes in Watcom 10.0a (ordinals 10 and 31) and
+10.5 (35 and 37). NASM reproduces both CODE segments and 73 bytes of
+DATA. Declaring the CODE externals before selecting a USE32 segment
+keeps target frames for the interrupts and hooks. DGROUP supplies the
+DATA frames. All 40 OMF fields match the historical definitions.
+
+* With WLINK 10.0, replacing just the math archive changed 128 file
+  bytes relative to `19b5612d4e1f220b83c000c50d4c7d29b1a0fe7317da7eb36a35d1d8861a538d`.
+  All 36 absolute records for `dosinite` moved on zero-based page 5.
+  All other bytes and every encoded record, site and target survived.
+  The older object splits CODE into 269- and 334-byte data records.
+  NASM uses one 603-byte record. Substituting the new C hooks next
+  reproduced the math-only image exactly.
+* With WLINK 10.5, the math-only change reproduced
+  `810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50`.
+  The new 291-byte hooks replace a 301-byte CRT member. Later addresses
+  move, with 86 sites removed, 86 added and 10 changed bindings.
+  The two linkers therefore require different control checks.
+
+The [menu verifier](../experiments/conventional/check_menus.py) checks
+both source-built outcomes. Neither experiment edits linker output.
 
 ## Next controls and acceptance
 

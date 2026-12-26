@@ -48,12 +48,12 @@ ENDS = {'trim_and_uppercase_': ('draw_animated_intro_', 51, 50),
 CRT = tuple("""sprintf open read close lseek write flushall strlen strupr strcpy set386 toupper
 accss _8087386 printf stricmp strcat cstrt386 prtf isatt seterrno dosret umaskval iomode iob _clse stack386 stk386
 stinit flush __stos chk8087 crwd386 fprtf cmain386 inirt386 seg386 itoa noefgfmt ltoa errno xmsg
-initfile ioexit qwrit hook387 8087cw save8087 ini87386 fputc ioalloc cinit ___argc exit enterdb nmalloc
+initfile ioexit qwrit 8087cw save8087 ini87386 fputc ioalloc cinit ___argc exit enterdb nmalloc
 allocfp fclose d_setvec chktty amblksiz memalloc grownear nmemneed heapmod nfree gtpid ftell remove
 minreal heapen sbrk386 tell unlnk""".split())
 IMAGES = {
-    LEGACY: (10832, 1817, 1, '19b5612d4e1f220b83c000c50d4c7d29b1a0fe7317da7eb36a35d1d8861a538d'),
-    CLIB105: (11392, 1819, 2, '810851601a85943ed08525f63becfec4a17e189a97ea633b80420914793fde50'),
+    LEGACY: (10832, 1817, 1, 'ed8962717dd0666c33ccdd368e489b2c77fabff73a800dc9c88fdbd749084e13'),
+    CLIB105: (11392, 1819, 2, '45d12a77c1cd271f67ed67eaaf82f926e5b37c39b1085fd8b8909801e4a8b5a3'),
 }
 SIGNATURES = {
     LEGACY: '3d63653cfa64675e088e42fabe77eaf1ec027e35d4cf42992fa54b5dd2da5b88',
@@ -328,7 +328,7 @@ def dialogs(stage, rekit, image, reference, digest, targets):
                 data_sites=376, providers=len(groups), internal=len(fields))
 
 
-def verify(stage, rekit, reference, controls=None, *, vendor=None, control=None):
+def verify(stage, rekit, reference, controls=None, **comparisons):
     demo = reference.read_bytes()
     require(sha256(demo).hexdigest() == DEMO, 'Unknown demo')
     key = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
@@ -342,7 +342,7 @@ def verify(stage, rekit, reference, controls=None, *, vendor=None, control=None)
             'Unexpected menu image or LE layout')
     if key == LEGACY:
         require(demo[:header] == image.read_bytes()[:header], 'DOS stub or alignment changed')
-    emulator = check_emulator.verify(stage, rekit, reference, key, vendor=vendor, control=control)
+    emulator = check_emulator.verify(stage, rekit, reference, key, **comparisons)
     lib = stage / 'menus.lib'
     scopes = batch_scopes(rekit, lib, UNITS, controls if key == CLIB105 else None, direct=DIRECT)
     signature = scope_digest({'menuunit': scopes['menuunit']})
@@ -406,16 +406,19 @@ if __name__ == '__main__':
     parser.add_argument('--controls', type=Path, help='Exact build directory with the loose menu object')
     parser.add_argument('--repeat', type=Path, help='A second clean stage made with the same compiler')
     parser.add_argument('--compare-emu', type=Path, help='Original EMU387 library, for comparison only')
-    parser.add_argument('--compare-menu', type=Path, help='Earlier menus.exe linked with that library')
+    parser.add_argument('--compare-math', type=Path, help='Historical 10.0a or 10.5 MATH387R control')
+    parser.add_argument('--compare-crt', type=Path, help='Historical 10.0a CLIB3R control for hook387')
+    parser.add_argument('--compare-menu', type=Path, help='Earlier menus.exe with source EMU387 and vendor math/hooks')
     args = parser.parse_args()
     results = verify(args.stage, args.rekit, args.reference, args.controls,
-                     vendor=args.compare_emu, control=args.compare_menu)
+                     vendor=args.compare_emu, control=args.compare_menu, math=args.compare_math, crt=args.compare_crt)
     if args.repeat:
         require(not args.stage.samefile(args.repeat), 'Choose a second stage')
         for unit in (*UNITS, *DIRECT, *DEFAULTS, 'lvldefs', 'shutstat', 'capmain', 'cfgmenu', 'dlgstate', 'menuhost',
-                     '386inite', 'emu387'):
+                     '386inite', 'emu387', 'dosinite', 'fchop', 'hook387'):
             name = unit + '.obj'
             require((args.stage / name).read_bytes() == (args.repeat / name).read_bytes(), f'{name} changed')
         require(results == verify(args.repeat, args.rekit, args.reference), 'Changed menu build')
+        results['hooks_repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'hooks.lib')
         results['repeat'] = compare_archive(args.rekit, args.stage, args.repeat, 'menus.lib')
     print(json.dumps(results, indent=2))

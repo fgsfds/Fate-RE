@@ -54,6 +54,14 @@ class Registrations(unittest.TestCase):
         for unit in units:
             self.assertTrue(build.dependencies(build.ROOT / 'src' / (unit.source + '.c'), staged))
 
+    def test_focused_mixed_units_keep_their_code_checks(self):
+        from restore import focused_code
+        names = {'hook387', 'rtdefs', 'x87state', 'ini387', 'frameprf', 'hmiimage', 'rttok'}
+        data = names - {'ini387'}
+        self.assertEqual(focused_code(names, data), names - {'rtdefs', 'x87state'})
+        self.assertEqual(focused_code({'rtdefs'}, {'rtdefs'}), set())
+        self.assertEqual(focused_code({'unregistered'}, data), {'unregistered'})
+
     def test_special_flags_and_generated_board_variants(self):
         units = {unit.name: unit for unit in build.load_units()}
         self.assertEqual(units['timercb'].flags, '/3r /s /od /bt=dos')

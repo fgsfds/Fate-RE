@@ -15,29 +15,29 @@ The source figures use the **Default (10.5)** build.
 
 | Measure | Share of CODE | Progress |
 | --- | ---: | --- |
-| Restored C | **90.311%** | `█████████████████████▋░░` |
-| ASM to reconstruct | **1.749%** | `▍░░░░░░░░░░░░░░░░░░░░░░░` |
-| ASM to keep | **6.653%** | `█▋░░░░░░░░░░░░░░░░░░░░░░` |
-| WMAKE / WLINK | **78.530%** | `██████████████████▉░░░░░` |
+| Restored C | **90.364%** | `█████████████████████▋░░` |
+| ASM to reconstruct | **1.554%** | `▍░░░░░░░░░░░░░░░░░░░░░░░` |
+| ASM to keep | **6.797%** | `█▋░░░░░░░░░░░░░░░░░░░░░░` |
+| WMAKE / WLINK | **78.753%** | `██████████████████▉░░░░░` |
 | Precompiled libraries | **0.000%** | `░░░░░░░░░░░░░░░░░░░░░░░░` |
 
 <details>
 <summary>Default and mixed builds, assembly and precompiled libraries</summary>
 
 **Default (10.5)** uses the Watcom compiler included in this repository.
-Of 414,639 CODE bytes, 19,916 standalone assembly bytes
-(4.803%, including tables and alignment) and 14,926 inline bytes
-(3.600%) make up the remaining assembly.
-Together they account for **8.403%** (34,842 bytes).
+Of 414,639 CODE bytes, 19,638 standalone assembly bytes
+(4.736%, including tables and alignment) and 14,986 inline bytes
+(3.614%) make up the remaining assembly.
+Together they account for **8.350%** (34,624 bytes).
 
-**ASM to keep** covers 27,588 bytes supported by [historical assembly](docs/RECONSTRUCTION.md#when-to-keep-assembly)
+**ASM to keep** covers 28,181 bytes supported by [historical assembly](docs/RECONSTRUCTION.md#when-to-keep-assembly)
 or matching inline helpers, including their tables and alignment.
-**ASM to reconstruct** covers the remaining 7,254 bytes,
+**ASM to reconstruct** covers the remaining 6,443 bytes,
 including runtime code still under review for a verified library match.
 WMAKE / WLINK measures the share compiled and linked in subsystem trials.
 It overlaps the source rows.
 
-**Restored C** counts 374,466 instruction bytes (90.311%).
+**Restored C** counts 374,684 instruction bytes (90.364%).
 It excludes precompiled libraries, inline and standalone assembly, tables and alignment.
 Compiler tables and alignment account for 5,331 more bytes.
 All CODE bytes are now accounted for.
@@ -55,9 +55,9 @@ supply 91,401 and 4,124 bytes respectively. GRAPH.LIB supplies
 recompiles 31 functions in 25 complete units with Watcom 10.0a.
 The other C units still use 10.5. Both builds match the same demo byte for byte.
 
-It uses **36,206 assembly bytes (8.732%)**,
-including 19,916 standalone (4.803%)
-and 16,290 inline (3.929%).
+It uses **35,988 assembly bytes (8.679%)**,
+including 19,638 standalone (4.736%)
+and 16,350 inline (3.943%).
 Precompiled libraries supply 0 CODE bytes (0%).
 The 10.0a units use 1,364 more inline assembly bytes.
 
@@ -66,13 +66,13 @@ The 10.0a units use 1,364 more inline assembly bytes.
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 325,617 distinct CODE bytes (78.530%).
-WLINK placed 325,617 of those bytes (78.530% of demo CODE)
+WMAKE built 326,540 distinct CODE bytes (78.753%).
+WLINK placed 326,540 of those bytes (78.753% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **18,274 of 22,549 unique LE relocation
-sites in demo CODE (81.041%)**. This measures the
+The linked ranges contain **18,317 of 22,549 unique LE relocation
+sites in demo CODE (81.232%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -103,7 +103,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Level scripts and gameplay | WLINK | 7,441 | 532 |
 | Stream and DOS file services | WLINK | 7,331 | 54 |
 | String and memory functions | WLINK | 1,255 | 10 |
-| x87 emulator and startup | WLINK | 12,848 | 400 |
+| x87 emulator, startup and hooks | WLINK | 13,771 | 443 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte

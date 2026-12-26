@@ -641,6 +641,8 @@ OBJECT_NAMES.update(dict.fromkeys(FLOAT_FALLBACK, 'fltfback'))
 DOS_EXIT_WRAPPERS = ('exit_', '_exit_')
 OBJECT_NAMES.update(dict.fromkeys(DOS_EXIT_WRAPPERS, 'exitwrap'))
 
+from verify_c_leaf import HOOK_CALLBACKS
+OBJECT_NAMES.update(dict.fromkeys(HOOK_CALLBACKS, 'hook387'))
 EMULATOR_CALLBACKS = ('__init_387_emulator', '__fini_387_emulator')
 OBJECT_NAMES.update(dict.fromkeys(EMULATOR_CALLBACKS, 'ini387'))
 DOS_RUNTIME_TRANSFERS = (
@@ -3883,6 +3885,7 @@ GROUPS = {
     'fpudam': (132, ('fadd_m64real_', 'fmul_m64real_', 'fld_m64real_')),
     'fpudsv': (140, ('fsub_m64real_', 'fsubr_m64real_', 'fdiv_m64real_', 'fdivr_m64real_')),
     'ini387': (10, EMULATOR_CALLBACKS),
+    'hook387': (291, HOOK_CALLBACKS),
     'rtthunk': (22, DOS_RUNTIME_TRANSFERS),
     'exitwrap': (46, DOS_EXIT_WRAPPERS),
     'printfmt': (57, FORMATTED_OUTPUT),
@@ -4238,7 +4241,7 @@ def verify_compiler_groups(exe, directory, names=None):
                 raise ValueError('Presentation group must stay contiguous')
             # Intact units must match all public positions relative to their first symbol.
             contiguous = name in HMI_GROUPS or name in DESCRIPTOR_UNITS or name in (
-                'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
+                'hook387', 'cfgunit', 'sprlists', 'sprmake', 'keyunit', 'itemsel', 'cdaudio', 'gameinit', 'frameprf',
                 'demomenu', 'mouseui', 'ctlmenu', 'rtfgetc', 'rtfseek', 'stdwrap', 'rtfclose',
                 'rtrecycl', 'errno', 'rtdoopen', 'rtclose', 'rttmp', 'strmbuf', 'rtflush')
             if contiguous and LEAVES[symbol][0] != LEAVES[symbols[0]][0] + offset:
@@ -4257,7 +4260,7 @@ def verify_compiler_groups(exe, directory, names=None):
             from verify_key_bindings import sections
             sections((directory/'keyunit.obj').read_bytes(), layout=layout)
             continue
-        if name in ('rttok', 'delimmap'):
+        if name in ('rttok', 'delimmap', 'hook387'):
             from verify_runtime_tables import sections
             sections(name, (directory / (name + '.obj')).read_bytes(), layout=layout)
             continue

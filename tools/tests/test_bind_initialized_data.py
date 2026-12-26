@@ -24,6 +24,20 @@ class InitializedDataBinding(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown DATA pointer'):
             self.bind([fix], {})
 
+    def test_small_model_dpmi_vendor_and_frame(self):
+        pool = dict(name='CONST', cls='DATA', data=b'RATIONAL DOS/4G\0')
+        insn = b'\xbe' + bytes(4)
+        def bind(group, data=pool, load=insn):
+            fix = Fixup(1, 0, 4, 9, False, (1, group), (0, 2), 0)
+            return local_string('__hook387', [None, None, data], fix, load)
+        self.assertEqual(bind(1), '_dpmi_vendor')
+        with self.assertRaises(ValueError):
+            bind(2)
+        with self.assertRaises(ValueError):
+            bind(1, dict(pool, data=pool['data'].lower()))
+        with self.assertRaises(ValueError):
+            bind(1, load=b'\xbb' + insn[1:])
+
     def test_crt_callbacks_and_last_loaded_byte(self):
         from bind_crt_records import TARGETS
         from verify_initialized_suite import verify_crt_records

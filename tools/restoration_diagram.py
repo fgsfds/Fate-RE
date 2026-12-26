@@ -37,7 +37,7 @@ LINKED = (
     ('Stream and DOS file services', 7331, 54),
     # The stream trial already covers memset, toupper, both fill functions and _fmemmove.
     ('String and memory functions', 1554 - 24 - 14 - 163 - 98, 10),
-    ('x87 emulator and startup', 12838 + 10, 400),
+    ('x87 emulator, startup and hooks', 12838 + 10 + 29 + 603 + 291, 400 + 36 + 7),
 )
 ARCHIVED = ()
 

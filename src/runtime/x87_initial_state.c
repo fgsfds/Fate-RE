@@ -1,2 +1,2 @@
-/* The emulator starts with its 128-byte register state cleared. */
-unsigned char x87_emulator_state[128] = { 0 };
+/* The 122-byte emulator state and two alignment bytes precede hook387. */
+unsigned char x87_emulator_state[124] = { 0 };

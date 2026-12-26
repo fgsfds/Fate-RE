@@ -55,6 +55,7 @@ $external = @{
 }
 $legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'scripts', 'streams', 'strings', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
+    if ($Target -eq 'menus' -and $path -eq 'lib386/math387r.lib') { continue }
     if ($Target -eq 'strings' -and $path -like '*.lib') { continue }
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
         !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates', 'hmi', 'streams', 'strings' -and $path -eq 'binw/wasm.exe')) { continue }
@@ -106,7 +107,7 @@ if ($legacyLink) {
     }
     foreach ($path in $legacy.Keys) {
         if ($Target -eq 'strings' -and $path -like '*.lib') { continue }
-        if ($Target -eq 'menus' -and $path -eq 'lib386/dos/emu387.lib') { continue }
+        if ($Target -eq 'menus' -and $path -in 'lib386/dos/emu387.lib', 'lib386/math387r.lib') { continue }
         $dest = $path -replace '^bin/', 'binw/'
         Copy-PinnedInput (Join-Path $Watcom100a $path) $dest $legacy[$path]
     }
@@ -338,6 +339,9 @@ if ($Target -eq 'menus') {
         'experiments/conventional/menuhost.c' = 'menuhost.c'
         'experiments/conventional/386inite.asm' = '386inite.asm'
         'experiments/conventional/emu387.asm' = 'emu387.asm'
+        'src/runtime/chp.asm' = 'fchop.asm'
+        'src/runtime/hook387.c' = 'hook387.c'
+        'src/runtime/fpu_startup.asm' = 'dosinite.asm'
         'experiments/conventional/menus.lst' = 'menus.lst'
         'experiments/conventional/menus.rsp' = 'menus.rsp'
     }
@@ -1120,7 +1124,7 @@ if ($isolated) {
         }
         if ($Target -eq 'menus') {
             $members += 'itemsel', 'gamecfg', 'animdefs', 'arcdefs', 'menudefs', 'capmain', 'cfgmenu',
-                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost', '386inite', 'emu387'
+                        'dlgstate', 'gameinit', 'shutstat', 'frameprf', 'lvldefs', 'audset', 'menuhost', '386inite', 'emu387', 'fchop', 'dosinite', 'hook387'
             $objects = @($members | ForEach-Object { "$_.obj" })
         }
         if ($Target -eq 'startup') { $members += 'ksqrt', 'sprdefs', 'gchost' }
@@ -1135,6 +1139,8 @@ if ($isolated) {
                 'sprret'   { 'mirret.asm' }
                 'emu387'   { 'emu387.asm' }
                 '386inite' { '386inite.asm' }
+                'fchop'    { 'fchop.asm' }
+                'dosinite' { 'dosinite.asm' }
                 'mixserv'  { 'mixserv.asm' }
                 default    { "$object.c" }
             }
@@ -1157,13 +1163,12 @@ if ($Target -eq 'menus') {
     Push-Location -LiteralPath $stage
     try {
         & .\binnt\wmake.exe fpasm *> nasm.log
-        if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath 'emu387.obj') -or
-            !(Test-Path -LiteralPath '386inite.obj')) {
+        if ($LASTEXITCODE -ne 0) {
             throw "NASM build failed. Inspect $stage\nasm.log"
         }
         # WLIB puts each input's DOS file time into the archive. Use the same
         # reproducible stage time as the source files before building it.
-        foreach ($obj in '386inite.obj', 'emu387.obj') {
+        foreach ($obj in '386inite.obj', 'emu387.obj', 'dosinite.obj', 'fchop.obj') {
             (Get-Item -LiteralPath $obj).LastWriteTime = $sourceTime
         }
     } finally {
@@ -1172,6 +1177,15 @@ if ($Target -eq 'menus') {
 }
 $dosPath = if ($legacyLink) { 'C:\BINW;C:\BINB;Z:\' } else { 'C:\BINW;Z:\' }
 $makeTarget = if ($SosLibrary) { 'pcmpair' } else { $Target }
+if ($legacyLink -and $Target -eq 'menus') {
+    # The hook's byte and word comparisons widen with WCC386 10.0a.
+    # Keep 10.5 for this member while exercising the older menu compiler.
+    New-Item -ItemType Directory -Path (Join-Path $stage 'bin105') | Out-Null
+    foreach ($file in 'wcc386.exe', 'w32run.exe') {
+        Copy-PinnedInput (Join-Path $inputs "watcom/binw/$file") "bin105/$file" $bundled["watcom/binw/$file"]
+    }
+    $makeTarget += ' CC105=bin105\wcc386'
+}
 @"
 @echo off
 set WATCOM=C:
@@ -1272,7 +1286,7 @@ $required = switch ($Target) {
     'netlink' { 'netlink.exe', 'netlink.map', 'netlink.lib'; $objects }
     'syncplay' { 'syncplay.exe', 'syncplay.map', 'netlink.lib'; $objects }
     'hmi' { 'hmi.exe', 'hmi.map', 'hmi.lib', 'pcm.lib'; $objects }
-    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'lib386/dos/emu387.lib'; $objects }
+    'menus' { 'menus.exe', 'menus.map', 'menus.lib', 'hooks.lib', 'lib386/dos/emu387.lib', 'lib386/math387r.lib'; $objects }
     'frontend' { 'front.exe', 'front.map', 'front.lib'; $objects }
     'gamecore' { 'gamecore.lib'; $objects }
     'startup' { 'startup.exe', 'startup.map', 'gamecore.lib', 'ksqrt.obj', 'sprdefs.obj', 'gchost.obj'; $objects }

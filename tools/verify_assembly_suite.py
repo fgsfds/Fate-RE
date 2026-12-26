@@ -376,10 +376,6 @@ ROUTINES = [
     ('extender_exception_entry', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67dbc, 33, {}),
     ('alternate_exception_entry', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67de0, 74, {}),
     ('emulator_exception_entry', 'runtime/fpu_exception_entries.asm', 'fpu_exception_entries.bin', 0x67e2c, 35, {}),
-    ('install_dpmi_emulator', 'runtime/fpu_extender.asm', 'fpu_extender.bin', 0x6ac6a, 202,
-     {0x44: 0x9748d, 0x51: 0x30925c, 0x73: 0x81eb0, 0x8c: 0x67e2c, 0xba: 0x9748c}),
-    ('remove_dpmi_emulator', 'runtime/fpu_extender.asm', 'fpu_extender.bin', 0x6ad34, 89,
-     {7: 0x9748d, 0x31: 0x9748c}),
     ('probe_fpu', 'runtime/fpu_probe.asm', 'fpu_probe.bin', 0x6463b, 64,
      {3: 0x941a8, 0xd: 0x941a9, 0x2b: 0x94498, 0x34: 0x941a8, 0x3a: 0x941a9}),
     ('runtime_init', 'runtime/fpu_startup.asm', 'fpu_startup.bin', 0x6439c, 48, {0x1f: 0x97490}),
@@ -1132,8 +1128,6 @@ GROUP_SLICES = {
     'emulator_exception_entry': (112, 148),
     'emulator_entry_alignment': (147, 148),
 
-    'install_dpmi_emulator': (0, 291),
-    'remove_dpmi_emulator': (202, 291),
 
     'runtime_init': (0, 603),
     'install_fpu_handler': (48, 603),
@@ -1283,8 +1277,6 @@ DATA_POINTER_SITES = {
     'sbrk_suffix': (71, 76),
     'signal_x87_exception': (0x29,),
     'emulate_x87_instruction': (0x68, 0xf3),
-    'install_dpmi_emulator': (0x44, 0x51, 0x73, 0xba),
-    'remove_dpmi_emulator': (7, 0x31),
     'probe_fpu': (3, 0xd, 0x2b, 0x34, 0x3a),
     'runtime_init': (0x1f,),
     'install_fpu_handler': (2, 9, 0x12, 0x19, 0x31, 0x40, 0x54, 0x78, 0x95, 0xa0, 0xaa),

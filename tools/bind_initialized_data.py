@@ -58,6 +58,7 @@ def bind_data_fields(segment, data, externals, fixups, symbols, *, constants=Non
 
 # Anchor, extent and valid PUSH/MOV operands for local string pools.
 LOCAL_STRINGS = {
+    '__hook387': ('_dpmi_vendor', 16, {0xbe: (b'RATIONAL DOS/4G',)}),
     'confirm_reset_key_bindings_': ('_key_blank_name', 852, {0xb9: (b'KEYBOARD DEFAULTS',)}),
     'run_key_binding_menu_': ('_key_blank_name', 852, {
         0x68: (b'', b'%s %-6s'), 0xb9: (b'KEYBOARD CONFIG', b'PRESS A KEY', b'BAD CHOICE')}),
@@ -70,9 +71,12 @@ LOCAL_STRINGS = {
 def local_string(symbol, segments, fix, instruction):
     """Validate a whole pooled string. The binder adds its OMF offset once."""
     kind, index = fix.target
+    # Small-model hook387 declares DGROUP first. The other callers declare
+    # FLAT first. The marker audit and exact binder must agree on the frame.
+    dgroup = 1 if symbol == '__hook387' else 2
     if (symbol not in LOCAL_STRINGS or kind != 0 or not 0 < index < len(segments)
             or fix.relative or fix.width != 4 or fix.location != 9
-            or fix.frame != (1, 2) or fix.displacement or len(instruction) != 5):
+            or fix.frame != (1, dgroup) or fix.displacement or len(instruction) != 5):
         raise ValueError(f'Unexpected string reference for {symbol}')
     anchor, size, allowed = LOCAL_STRINGS[symbol]
     pool = segments[index]

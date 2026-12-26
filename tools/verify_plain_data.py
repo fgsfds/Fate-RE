@@ -38,7 +38,7 @@ UNITS = {
          (('_near_heap_head', 0), ('_near_heap_rover', 4), ('_largest_prior_free_block', 8))),
         ('runtime DOS errno mapping', 'errvals', 0xb209c, 0x16a9c, 20,
          (('_dos_errno_values', 0),)),
-        ('runtime x87 emulator state', 'x87state', 0xb2a10, 0x17410, 128,
+        ('runtime x87 emulator state', 'x87state', 0xb2a10, 0x17410, 124,
          (('_x87_emulator_state', 0),)),
         ('runtime shell and spawn strings', 'shlstr', 0x9d1fc, 0x1bfc, 78,
          (('_runtime_shell_strings', 0),)),

@@ -1,24 +1,47 @@
 ; Initialize the x87 and install or restore the extender-specific handler.
 BITS 32
+%ifidn __OUTPUT_FORMAT__,obj
+; Declare external code before selecting a segment so NASM uses the
+; target frame for both near calls and interrupt handler addresses.
+extern __int7, __int7_pl3, __hook387, __unhook387
+segment _TEXT public use32 class=CODE align=2
+segment _DATA public use32 class=DATA align=4
+group DGROUP _DATA
+
+extender_config:        times 64 db 0
+saved_vector_offset:    dd 0
+saved_vector_selector:  dw 0
+saved_msw_bits:         dw 0
+fpu_handler_installed:  db 0
+
+extern __8087:wrt DGROUP, __8087cw:wrt DGROUP
+extern __Extender:wrt DGROUP, __X32VM:wrt DGROUP
+extern __D16Infoseg:wrt DGROUP, __x386_zero_base_selector:wrt DGROUP
+extern __GDAptr:wrt DGROUP
+global __sys_init_387_emulator, __sys_fini_387_emulator
+segment _TEXT
+%else
 ORG 0x6439c
 
-install_dpmi_emulator equ 0x6ac6a
-remove_dpmi_emulator equ 0x6ad34
-initial_fpu_control_word equ 0x17490
-fpu_type equ 0x141a8
+__hook387 equ 0x6ac6a
+__unhook387 equ 0x6ad34
+__8087cw equ 0x17490
+__8087 equ 0x141a8
 fpu_handler_installed equ 0x144f4
 saved_msw_bits equ 0x144f2
-direct_idt_access equ 0x1449c
-idt_selector equ 0x1419a
-extender_type equ 0x1449a
-emulator_handler equ 0x57e2c
-extender_handler equ 0x57dbc
-extender_services equ 0x14194
-extender_selector equ 0x14198
+__X32VM equ 0x1449c
+__x386_zero_base_selector equ 0x1419a
+__Extender equ 0x1449a
+__int7 equ 0x57e2c
+__int7_pl3 equ 0x57dbc
+__GDAptr equ 0x14194
+__D16Infoseg equ 0x14198
 saved_vector_offset equ 0x144ec
 saved_vector_selector equ 0x144f0
 extender_config equ 0x144ac
+%endif
 
+__sys_init_387_emulator:
 runtime_init:
     push es
     push ecx
@@ -40,7 +63,7 @@ check_init_request:
 reset_fpu:
     wait
     fninit
-    fldcw word [initial_fpu_control_word]
+    fldcw word [__8087cw]
     fldz
     fldz
     fldz
@@ -52,7 +75,7 @@ reset_fpu:
     ret
 
 install_fpu_handler:
-    mov byte [fpu_type], 3
+    mov byte [__8087], 3
     mov byte [fpu_handler_installed], 1
     db 0x66 ; Preserve the original operand-size prefix.
     smsw [saved_msw_bits]
@@ -62,24 +85,24 @@ install_fpu_handler:
     mov ebx, dword [esp + 2]
     add ebx, 0x38
     add esp, 8
-    cmp byte [direct_idt_access], 0
+    cmp byte [__X32VM], 0
     je short check_native_dos
     call build_interrupt_gate
     db 0x66 ; Preserve the original operand-size prefix.
-    mov es, [idt_selector]
+    mov es, [__x386_zero_base_selector]
     mov dword es:[ebx], edx
     mov dword es:[ebx + 4], ecx
     call enable_extender_emulation
     jmp short return_from_install
 
 check_native_dos:
-    cmp byte [extender_type], 0
+    cmp byte [__Extender], 0
     jne short check_extender_type_9
     mov ax, 0x2507
     push ds
     mov cx, cs
     mov ds, ecx
-    lea edx, [emulator_handler]
+    lea edx, [__int7]
     int 0x21
     pop ds
     mov al, 4
@@ -88,29 +111,29 @@ check_native_dos:
     jmp short return_from_install
 
 check_extender_type_9:
-    cmp byte [extender_type], 9
+    cmp byte [__Extender], 9
     jne short check_extender_type_1
     call build_interrupt_gate
     mov dword [ebx], edx
     mov dword [ebx + 4], ecx
     mov eax, 0xe02
     mov ebx, 4
-    mov ecx, dword [extender_services]
+    mov ecx, dword [__GDAptr]
     call dword [ecx + 0x30]
     jmp short return_from_install
 
 check_extender_type_1:
-    cmp byte [extender_type], 1
+    cmp byte [__Extender], 1
     jne short install_default_emulator
-    mov dx, word [extender_selector]
+    mov dx, word [__D16Infoseg]
     sub eax, eax
-    call install_dpmi_emulator
+    call __hook387
     jmp short return_from_install
 
 install_default_emulator:
     sub dx, dx
     sub eax, eax
-    call install_dpmi_emulator
+    call __hook387
     cmp al, 1
     je short return_from_install
     call install_extender_vector
@@ -119,7 +142,7 @@ return_from_install:
     ret
 
 build_interrupt_gate:
-    lea ecx, [emulator_handler]
+    lea ecx, [__int7]
     mov dx, cs
     shl edx, 0x10
     mov dx, cx
@@ -136,21 +159,21 @@ install_extender_vector:
     mov dword [saved_vector_offset], ebx
     db 0x66 ; Preserve the original operand-size prefix.
     mov [saved_vector_selector], es
-    cmp byte [extender_type], 3
+    cmp byte [__Extender], 3
     mov cl, 7
     mov ax, 0x2504
     push ds
     push cs
     pop ds
     jl short install_legacy_vector
-    lea edx, [extender_handler]
+    lea edx, [__int7_pl3]
     int 0x21
     pop ds
     call enable_extender_emulation
     jmp short return_from_vector_install
 
 install_legacy_vector:
-    lea edx, [emulator_handler]
+    lea edx, [__int7]
     int 0x21
     pop ds
     mov ecx, cr0
@@ -172,6 +195,7 @@ enable_extender_emulation:
     int 0x21
     ret
 
+__sys_fini_387_emulator:
 runtime_fini:
     cmp byte [fpu_handler_installed], 1
     je short restore_handler
@@ -181,8 +205,8 @@ restore_handler:
     push ecx
     push ebx
     push edx
-    mov al, byte [extender_type]
-    cmp byte [direct_idt_access], 0
+    mov al, byte [__Extender]
+    cmp byte [__X32VM], 0
     je short check_restore_type_9
     call restore_extender_emulation
     jmp short clear_installed_flag
@@ -192,7 +216,7 @@ check_restore_type_9:
     jne short check_restore_native_dos
     mov eax, 0xe02
     mov ebx, 0
-    mov ecx, dword [extender_services]
+    mov ecx, dword [__GDAptr]
     call dword [ecx + 0x30]
     jmp short clear_installed_flag
 
@@ -207,14 +231,14 @@ check_restore_native_dos:
 check_restore_type_1:
     cmp al, 1
     jne short remove_default_emulator
-    mov dx, word [extender_selector]
+    mov dx, word [__D16Infoseg]
     sub eax, eax
-    call remove_dpmi_emulator
+    call __unhook387
     jmp short clear_installed_flag
 
 remove_default_emulator:
     sub edx, edx
-    call remove_dpmi_emulator
+    call __unhook387
     cmp al, 1
     je short clear_installed_flag
     call restore_extender_vector
@@ -235,7 +259,7 @@ restore_extender_vector:
     mov ds, [saved_vector_selector]
     int 0x21
     pop ds
-    cmp byte [extender_type], 3
+    cmp byte [__Extender], 3
     jl short restore_cr0
     call restore_extender_emulation
     jmp short return_from_vector_restore

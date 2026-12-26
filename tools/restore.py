@@ -398,6 +398,16 @@ def research_probe(args, unit):
                  object=unit.name, research_only=True)]
 
 
+def focused_code(names, data):
+    """A verified DATA contribution does not discharge any registered CODE."""
+    if not data:
+        return set(names)
+    from verify_c_suite import CONTROL_LEAVES, OBJECT_NAMES
+    owners = {row['object'] for row in registrations().values()}
+    owners.update(OBJECT_NAMES[symbol] for symbol in CONTROL_LEAVES)
+    return set(names) - (set(data) - owners)
+
+
 def targeted(args, names):
     from validation_workflow import (
         ensure_dependencies, python_environment, StageRunner, run_fixtures, validation_inputs,
@@ -429,16 +439,18 @@ def targeted(args, names):
                 assert_fresh(args.build, {name})
                 parts = verifier.verify(name, exe, (args.build / (name + '.obj')).read_bytes())
                 data[name] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
+        if 'rtdefs' in names:
+            from verify_runtime_data_defaults import verify as verify_runtime_defaults
+            assert_fresh(args.build, {'rtdefs'})
+            parts = verify_runtime_defaults(exe, (args.build / 'rtdefs.obj').read_bytes())
+            data['rtdefs'] = dict(bytes=sum(part['bytes'] for part in parts), spans=parts)
         from verify_initialized_suite import verify_crt_records, verify_descriptors
         for name, check in (('dosdesc', verify_descriptors), ('crtinitr', verify_crt_records)):
             if name in names:
                 assert_fresh(args.build, {name})
                 table = check(exe, (args.build / (name + '.obj')).read_bytes())
                 data[name] = dict(bytes=table['bytes'], spans=[table])
-        # These objects also contain the code that consumes the strings.
-        mixed = (verify_hmi_state.LOADERS.keys() | verify_menu_records.WITH_CODE.keys()
-                 | verify_runtime_tables.STRINGS.keys())
-        code = set(names) - (data.keys() - mixed)
+        code = focused_code(names, data)
         rows = verify_objects(args.reference, args.build, code) if code else []
         if 'keyunit' in code:
             # The same object supplies complete CODE, CONST and _DATA segments.

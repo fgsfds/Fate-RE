@@ -67,6 +67,20 @@ class ComponentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.match_library_members([r.copy() for r in bad], image, pointers, members)
 
+    def test_math_evidence_is_separate_from_bundled_code_and_requires_full_images(self):
+        from watcom_assembly import assembly_source, math_evidence
+        from historical_vendor import bundled_members
+        self.assertNotIn('math', {kind for kind, _, _ in bundled_members()})
+        items = list(math_evidence())
+        self.assertEqual([(m['name'], len(m['fixups'])) for _, m, _ in items], [('dosinite', 40), ('fchop', 0)])
+        for kind, row, code in items:
+            self.assertIsNone(code)
+            self.assertTrue(assembly_source(kind, row).endswith('.asm'))
+            with self.assertRaisesRegex(ValueError, 'Stale Watcom assembly'):
+                assembly_source(kind, dict(row, sha256='changed'))
+        with self.assertRaisesRegex(ValueError, 'Historical math CODE differs'):
+            list(math_evidence(bytes(audit.END)))
+
     def test_watcom_source_evidence_only_keeps_measured_source_assembly(self):
         from historical_vendor import inventory
         from watcom_assembly import assembly_source, declarations

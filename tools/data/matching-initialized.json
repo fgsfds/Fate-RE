@@ -549,6 +549,30 @@
       "object_content_sha256": "f789c95a9909bb67a566d8b2d03feb52bf01a3942a1d9406fcc6a9955824c07b"
     },
     {
+      "kind": "runtime DPMI vendor name",
+      "object": "hook387.obj",
+      "bytes": 16,
+      "object_sha256": "e2de7b81a915887739cb466702aee99c24ae0d0e580ec68c231967a280668681",
+      "payload_sha256": "3b878e8cb01c28066be36cd51b21c44fbebac1a6d8af46b10b6ae56d6100264e",
+      "raw_offset": "0x9d4b0",
+      "ds_offset": "0x1eb0",
+      "le_targets": 0,
+      "object_segment": "CONST",
+      "object_content_sha256": "e2de7b81a915887739cb466702aee99c24ae0d0e580ec68c231967a280668681"
+    },
+    {
+      "kind": "x87 hook flags",
+      "object": "hook387.obj",
+      "bytes": 2,
+      "object_sha256": "e2de7b81a915887739cb466702aee99c24ae0d0e580ec68c231967a280668681",
+      "payload_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "raw_offset": "0xb2a8c",
+      "ds_offset": "0x1748c",
+      "le_targets": 0,
+      "object_segment": "_DATA",
+      "object_content_sha256": "e2de7b81a915887739cb466702aee99c24ae0d0e580ec68c231967a280668681"
+    },
+    {
       "kind": "CRT character classes",
       "object": "rtctype.obj",
       "object_sha256": "d4c80146337eec877be02b8ebbf8e4a9985fe07c56589f5351835be5dbf4fd25",
@@ -641,11 +665,11 @@
     {
       "kind": "runtime x87 emulator state",
       "object": "x87state.obj",
-      "object_sha256": "fa54c9eaef5a21433855ea78431d9d9cf18ece20e49cbfdcd53279efa6f9c314",
-      "bytes": 128,
+      "object_sha256": "183896161b37397d4f493ea4eb1d1eabafcec48304061ceab957959db7617471",
+      "bytes": 124,
       "raw_offset": "0xb2a10",
       "ds_offset": "0x17410",
-      "object_content_sha256": "52b23f3294a1be53ccf009cd77d265f7f90f7c040827989ff13791a458a6c5e0"
+      "object_content_sha256": "46e84ab660101540d139851fe5bc2a9713ee32e87d80d661cb281ba60b3e6574"
     },
     {
       "kind": "runtime shell and spawn strings",
@@ -702,81 +726,70 @@
       "object_content_sha256": "31f197924a93754a6409b2cd873454d58c518d16994f0913ae97386a6ae83921"
     },
     {
-      "kind": "runtime initial x87 control word",
+      "kind": "runtime initial x87 control word and alignment",
       "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
+      "object_sha256": "cd3b72ed6104922ce2d8bf66b935e304cd960f5b345522b73e0d490291e13880",
       "object_data_offset": 0,
-      "bytes": 2,
-      "raw_offset": "0xb2a90",
-      "ds_offset": "0x17490",
-      "payload_sha256": "89584a3755980c23302d1c9b012cc9269492040006ece50d2bcc52ac55ff4bd1",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
+      "bytes": 4,
+      "raw_offset": "0xb2a8e",
+      "ds_offset": "0x1748e",
+      "payload_sha256": "d95f2019f06d7fb5469adfeb2e6973cb8b2cab4b48899bb90833c1920c75b8fc",
+      "object_content_sha256": "79d70a91885d74a609812242b3d4829b5526fedd0af83e8519bc49036f0090a2"
     },
     {
       "kind": "runtime heap defaults",
       "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
-      "object_data_offset": 2,
+      "object_sha256": "cd3b72ed6104922ce2d8bf66b935e304cd960f5b345522b73e0d490291e13880",
+      "object_data_offset": 4,
       "bytes": 10,
       "raw_offset": "0xb2a92",
       "ds_offset": "0x17492",
       "payload_sha256": "4eada413225fc6b30e4c6c391337bb002fd3e26d457db3bf34f65569223b70c4",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
+      "object_content_sha256": "79d70a91885d74a609812242b3d4829b5526fedd0af83e8519bc49036f0090a2"
     },
     {
       "kind": "runtime file translation default",
       "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
-      "object_data_offset": 12,
+      "object_sha256": "cd3b72ed6104922ce2d8bf66b935e304cd960f5b345522b73e0d490291e13880",
+      "object_data_offset": 14,
       "bytes": 4,
       "raw_offset": "0xafa5d",
       "ds_offset": "0x1445d",
       "payload_sha256": "bf5e8ffa51a9e748985800c1d3d7f1a2a6ae7435136593ca8d9637e3f87c699c",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
+      "object_content_sha256": "79d70a91885d74a609812242b3d4829b5526fedd0af83e8519bc49036f0090a2"
     },
     {
       "kind": "runtime random seed",
       "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
-      "object_data_offset": 16,
+      "object_sha256": "cd3b72ed6104922ce2d8bf66b935e304cd960f5b345522b73e0d490291e13880",
+      "object_data_offset": 18,
       "bytes": 4,
       "raw_offset": "0xaf7a4",
       "ds_offset": "0x141a4",
       "payload_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
+      "object_content_sha256": "79d70a91885d74a609812242b3d4829b5526fedd0af83e8519bc49036f0090a2"
     },
     {
       "kind": "runtime PATH variable name",
       "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
-      "object_data_offset": 20,
+      "object_sha256": "cd3b72ed6104922ce2d8bf66b935e304cd960f5b345522b73e0d490291e13880",
+      "object_data_offset": 22,
       "bytes": 5,
       "raw_offset": "0x9d518",
       "ds_offset": "0x1f18",
       "payload_sha256": "0b71980571e71c06bf232e496876f9d914e66b8faa444e96ccc5ba8d3b757a3b",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
-    },
-    {
-      "kind": "runtime DPMI vendor name",
-      "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
-      "object_data_offset": 25,
-      "bytes": 16,
-      "raw_offset": "0x9d4b0",
-      "ds_offset": "0x1eb0",
-      "payload_sha256": "3b878e8cb01c28066be36cd51b21c44fbebac1a6d8af46b10b6ae56d6100264e",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
+      "object_content_sha256": "79d70a91885d74a609812242b3d4829b5526fedd0af83e8519bc49036f0090a2"
     },
     {
       "kind": "runtime stack selector and overflow message",
       "object": "rtdefs.obj",
-      "object_sha256": "8d1dd2cde20a4e35180ca020bd0e7aa0e2f5ff97d65108685c714bcf513d0074",
-      "object_data_offset": 41,
+      "object_sha256": "cd3b72ed6104922ce2d8bf66b935e304cd960f5b345522b73e0d490291e13880",
+      "object_data_offset": 27,
       "bytes": 20,
       "raw_offset": "0xb2250",
       "ds_offset": "0x16c50",
       "payload_sha256": "e7922b806af440bb9e16aae436c1d573aea2ee7366c1c7446fd075e2d440fe1a",
-      "object_content_sha256": "ab86d294840f7f3eb61af8d9d343b2da38921c9a1a4d1088276698a860113e6b"
+      "object_content_sha256": "79d70a91885d74a609812242b3d4829b5526fedd0af83e8519bc49036f0090a2"
     },
     {
       "kind": "level modification and status strings",

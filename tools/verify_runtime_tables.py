@@ -3,7 +3,7 @@ from bind_initialized_data import bind_initialized_data, verify_data_span
 from graphics_device_data import TABLES
 from match_objects import read_object
 from omf_fixups import read_fixups
-from verify_c_leaf import DATA_OFFSETS
+from verify_c_leaf import DATA_OFFSETS, check_hook_object
 
 
 # The token cursor is module-private. The delimiter masks are a public constant.
@@ -11,10 +11,21 @@ STRINGS = {
     'rttok': ('strtok_', 149, '_DATA', '_nexttok', 4, 'token continuation pointer'),
     'delimmap': ('__setbits_', 62, 'CONST2', '__Bits', 8, 'delimiter bit masks'),
 }
-UNITS = (*STRINGS, 'gfxmode')
+UNITS = (*STRINGS, 'gfxmode', 'hook387')
 
 
 def sections(name, blob, *, layout=None):
+    if name == 'hook387':
+        check_hook_object(blob)
+        segments, symbols = read_object(blob)
+        if layout is not None and layout != [(n, off) for _, off, n in symbols]:
+            raise ValueError('Unexpected hook387 callback layout')
+        data = {s['name']: bytes(s['data']) for s in segments if s and s['cls'] == 'DATA' and s['data']}
+        # FPArea occupies 128 bytes of BSS and contributes no stored bytes.
+        return {
+            'CONST': ('runtime DPMI vendor name', DATA_OFFSETS['_dpmi_vendor'], data['CONST'], {}, set()),
+            '_DATA': ('x87 hook flags', DATA_OFFSETS['_hooked'], data['_DATA'], {}, set()),
+        }
     if name == 'gfxmode':
         # Each mode selects one complete row of 20 pointers in an adapter table.
         bases = {symbol: ds for _, ds, _, symbol in TABLES.values()}

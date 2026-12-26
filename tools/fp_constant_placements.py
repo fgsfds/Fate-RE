@@ -1,8 +1,6 @@
 """Verified constant loads in the software floating-point runtime."""
 
 PLACEMENTS = (
-    ('fp_constant_eax_7_', (0x902f0,), '7500687ab6484f894dd29beddc484e671de6539e4faf19ef80805cfd49e55624'),
-    ('fp_constant_eax_a00_', (0x902e1,), '859b850b62b055a4291ca3dcf97de3948479b20251ef1aa33f137dd8f18a76fe'),
     ('fp_constant_eax_e02_', (0x89b47, 0x89a55,), '58ce08a089952a196a09052aa182336f1cd97429ed729eb6e313e3de80971a6f'),
     ('fp_constant_eax_5c17f0bd_', (0x8fa1b,), '12efb8de5ad933f7561c5d1478f1eb49d2a7941bc1acfc681704618060d4ee1d'),
     ('fp_constant_eax_ff000000_', (0x8f2bc,), 'dc4aa2c15c8a6f41de636aa9b5c516357e3999544c05d6ba98895af8ed8e3aa6'),

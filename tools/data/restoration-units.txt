@@ -205,6 +205,7 @@ runtime/graphics_planar_320 plan320 /4r /s /or /os /bt=dos
 runtime/graphics_dos_buffer gfxdos /4r /s /or /os /bt=dos
 runtime/upload_bios_palette upal /4r /s /or /os /ms /r /bt=dos
 runtime/port_word_io portio
+runtime/hook387 hook387 /4r /ms /r /s /or /fpc /zl /zld /nm=hook387 /bt=dos
 runtime/emulator_init ini387 /4r /s /or /bt=dos /fpc /zl /zld /nm=386inite
 runtime/dos_runtime_transfers rtthunk
 runtime/dos_interrupt_vectors rtgetvec /4r /s /or /os /bt=dos

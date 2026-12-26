@@ -9,13 +9,12 @@ from research_startup import layout
 
 # Kind, object offset, size, original DATA offset.
 FIELDS = (
-    ('runtime initial x87 control word', 0, 2, 0x17490),
-    ('runtime heap defaults', 2, 10, 0x17492),
-    ('runtime file translation default', 12, 4, 0x1445d),
-    ('runtime random seed', 16, 4, 0x141a4),
-    ('runtime PATH variable name', 20, 5, 0x1f18),
-    ('runtime DPMI vendor name', 25, 16, 0x1eb0),
-    ('runtime stack selector and overflow message', 41, 20, 0x16c50),
+    ('runtime initial x87 control word and alignment', 0, 4, 0x1748e),
+    ('runtime heap defaults', 4, 10, 0x17492),
+    ('runtime file translation default', 14, 4, 0x1445d),
+    ('runtime random seed', 18, 4, 0x141a4),
+    ('runtime PATH variable name', 22, 5, 0x1f18),
+    ('runtime stack selector and overflow message', 27, 20, 0x16c50),
 )
 
 
@@ -29,9 +28,9 @@ def verify(exe, blob):
         raise ValueError('Expected one initialized runtime DATA segment')
     index, segment = populated[0]
     payload = bytes(segment['data'])
-    if (segment['name'] != '_DATA' or segment['cls'] != 'DATA' or len(payload) != 61
+    if (segment['name'] != '_DATA' or segment['cls'] != 'DATA' or len(payload) != 47
             or publics != [(index, 0, '_runtime_defaults')]
-            or initialized != {index: set(range(61))} or read_fixups(blob)):
+            or initialized != {index: set(range(47))} or read_fixups(blob)):
         raise ValueError('Unexpected runtime DATA layout or fixups')
     pointers = read_le_fixups(exe)['pointers']
     rows = []
