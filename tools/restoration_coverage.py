@@ -110,6 +110,18 @@ def check_absorbed_slices(previous, owners):
             raise ValueError('Retired compiler bytes became inline')
 
 
+def check_retired_transfer(source, transfer, owners):
+    """Keep historical slice evidence after merging a helper into one complete public."""
+    rows = transfer.get('transfers', [transfer])
+    owner = owners.get(rows[0]['symbol'])
+    if (not owner or not transfer.get('source_sha256')
+            or owner.get('retired_sources', {}).get(source) != transfer['source_sha256']
+            or any(owners.get(row['symbol']) is not owner for row in rows)
+            or owner.get('compiler_slice') != [0, owner['bytes']]
+            or owner.get('compiler_public_bytes') != owner['bytes']):
+        raise ValueError('Retired source lacks a complete measured replacement')
+
+
 def check_consolidated_public(changes, row):
     """Keep a retired one-public C unit's measurement chain attached to its new owner."""
     prior = next((item for item in reversed(changes) if item.get('kind') != 'header_revision'), {})
@@ -245,7 +257,12 @@ def read_attribution_audit():
         source_heads[entry['source']] = transfer['source_sha256']
         header_heads[entry['source']] = transfer.get('source_headers', {})
     for source, transfer in replacements:
-        check_standalone_revision(transfer, (ROOT / source).read_bytes(), source_transfers.get(source))
+        if (ROOT / source).is_file():
+            check_standalone_revision(transfer, (ROOT / source).read_bytes(), source_transfers.get(source))
+        else:
+            # The evidence file and each retired range were checked above.
+            # Publics with later revisions still require their full chain below.
+            check_retired_transfer(source, transfer, owners)
     if consolidated.keys() - source_heads.keys():
         raise ValueError('Missing history for consolidated C public')
     for source, digest in source_heads.items():

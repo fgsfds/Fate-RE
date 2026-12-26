@@ -262,6 +262,7 @@ LINKED_BRANCH_PUBLICS = frozenset({
     'scan_physical_free_blocks_', 'select_heap_free_cursor_', 'split_heap_block_',
     'expand_check_limit_', 'expand_return_zero_', 'expand_separate_heap_',
     'scan_two_planes_left_', 'scan_two_planes_right_',
+    'select_dos_translation_',
 })
 
 

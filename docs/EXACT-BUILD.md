@@ -78,13 +78,14 @@ the resulting state and callbacks with the original prefix.
 
 ## Stream input
 
-The bundled compiler now emits three complete stream input objects.
+The bundled compiler now emits four complete stream input objects.
 
 | Object | Public entries in order | CODE bytes |
 | --- | --- | ---: |
 | [rtfread](../src/runtime/stdio_read_items.c) | `fread` | 458 |
 | [rtfgetc](../src/runtime/stdio_read_character.c) | `fgetc`, `refill_and_get_character`, `fill_buffer` | 355 |
 | [rtfseek](../src/runtime/seek_stream.c) | `seek_within_buffer`, `fseek` | 318 |
+| [rtread](../src/runtime/read_descriptor.c) | `read` | 275 |
 
 [Deer-RE's fread](https://github.com/fgsfds/Deer-RE/blob/83288c94291a6532600cb55232745c209d618b5a/src/runtime/fread.c)
 adapted the earlier Fate source. Its register staging for the intrinsic
@@ -95,6 +96,13 @@ requires six relative calls. The [behavior tests](../tools/check_fread_buffer.py
 cover text and binary input, partial items, allocation, short reads and
 segmented copies. These changes consolidate existing C coverage.
 
+[rtread](../src/runtime/read_descriptor.c) replaces the partial C objects,
+the shared `fwrite` epilogue and the remaining assembly of `read`. WCC386
+10.5 with `/4r /s /or /bt=dos` emits all four relative calls. Two inline
+DOS interrupts with carry conversion account for 12 bytes. The compiler
+generates the other 263. The [descriptor tests](../tools/check_dos_read.py)
+check in-place CR removal, the seek past Ctrl-Z, device reads and errors.
+
 ## Stream output
 
 [rtfwrite](../src/runtime/stdio_write_items.c) supplies the entire 487-byte
@@ -102,8 +110,7 @@ segmented copies. These changes consolidate existing C coverage.
 contexts supplied 30 placements, including the intrinsic copy taken
 from a separate wrapper. The complete object uses the same flags as
 `rtfread`. Watcom generates the copy, all branches and seven relative
-calls. The exact build still reuses six epilogue bytes for the DOS
-`read` function. The [WLINK trial](../experiments/conventional/README.md#linked-stream-and-dos-file-services)
+calls. The [WLINK trial](../experiments/conventional/README.md#linked-stream-and-dos-file-services)
 places the whole `fwrite` object once.
 
 [Deer-RE's fwrite](https://github.com/fgsfds/Deer-RE/blob/7585db3094602d35707dffa28e2bdd17542e5da0/src/runtime/fwrite.c)

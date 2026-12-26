@@ -240,7 +240,6 @@ def instructions(row, markers):
             'scroll_graphics_count_test_': (),
               'dos_write_service_88116_': (),
               'far_move_word_count_': (),
-              'read_saved_argument_': (),
               'text_glyph_saved_registers_': (),
               'extended_mode_saved_registers_': (),
               'probe_far_word_load_': (),

@@ -3861,7 +3861,8 @@ GROUPS = {
     'upal': (344, BIOS_PALETTE_UPLOAD),
     'portio': (33, PORT_IO),
     **DESCRIPTOR_UNITS,
-    'rwparts': (306, ()),
+    'openpart': (220, ()),
+    'rtread': (275, ('read_',)),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
     **{unit: (75 * len(names), names) for unit, (_, names) in X87_POP_GROUPS.items()},
     **{unit: (sum(size for _, size in ops), tuple(f'x87_target_{op}_' for op, _ in ops))
@@ -4144,6 +4145,7 @@ GROUPS = {
 
 OBJECT_NAMES['fread_'] = 'rtfread'
 OBJECT_NAMES['fwrite_'] = 'rtfwrite'
+OBJECT_NAMES['read_'] = 'rtread'
 OBJECT_NAMES['interact_with_sector_sprites_'] = 'pickup'
 
 
@@ -5099,27 +5101,33 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['heapgrow'] = tuple(
 
 OBJECT_NAMES.update(dict.fromkeys(('new_heap_request_load_', 'new_heap_link_', 'heap_region_test_', 'heap_region_compare_'), 'heapgrow'))
 OBJECT_NAMES['sopen_default_mode_'] = 'openflag'
-OBJECT_NAMES['read_mode_error_'] = 'cldesc'
-OBJECT_NAMES.update(dict.fromkeys(('read_text_eof_check_', 'read_text_cr_check_', 'read_eof_cursor_', 'read_eof_distance_', 'read_eof_origin_', 'read_eof_seek_', 'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_', 'open_file_path_', 'open_file_sentinel_', 'open_file_service_', 'open_file_test_', 'open_file_clear_', 'open_access_test_', 'open_handle_test_', 'open_terminal_check_', 'reject_existing_dos_file_', 'truncate_handle_', 'truncate_count_', 'truncate_service_', 'truncate_interrupt_', 'create_path_', 'create_attribute_', 'create_service_', 'create_interrupt_', 'translate_read_dos_error_', 'prepare_dos_creation_attributes_', 'created_close_service_', 'reopen_path_', 'reopen_service_', 'truncate_close_service_', 'created_handle_clear_', 'derive_dos_handle_flags_', 'access_mode_readwrite_', 'access_mode_read_', 'access_mode_write_', 'access_mode_copy_', 'access_mode_text_', 'translation_test_', 'translation_copy_', 'read_binary_service_', 'read_text_service_', 'translate_text_error_word_'), 'rwparts'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['rwparts'] = (
-    ('copy_read_text_byte_', 0),
-    ('classify_read_text_byte_', 11),
-    ('rewind_read_text_eof_', 38),
-    ('skip_dos_path_spaces_', 56),
-    ('combine_dos_open_mode_', 64),
-    ('open_existing_dos_file_', 71),
-    ('select_open_dos_handle_', 86),
-    ('check_existing_dos_handle_', 95),
-    ('reject_existing_dos_file_', 126),
-    ('truncate_open_dos_file_', 151),
-    ('create_open_dos_file_', 163),
-    ('translate_read_dos_error_', 179),
-    ('prepare_dos_creation_attributes_', 189),
-    ('derive_dos_handle_flags_', 215),
-    ('apply_dos_access_mode_', 233),
-    ('select_dos_translation_', 260),
-    ('read_dos_buffer_', 286),
-    ('translate_text_dos_error_', 296),
+OBJECT_NAMES.update(dict.fromkeys((
+    'skip_dos_path_spaces_', 'open_mode_mask_', 'open_mode_share_',
+    'open_file_path_', 'open_file_sentinel_', 'open_file_service_',
+    'open_file_test_', 'open_file_clear_', 'open_access_test_',
+    'open_handle_test_', 'open_terminal_check_', 'reject_existing_dos_file_',
+    'truncate_handle_', 'truncate_count_', 'truncate_service_',
+    'truncate_interrupt_', 'create_path_', 'create_attribute_',
+    'create_service_', 'create_interrupt_', 'prepare_dos_creation_attributes_',
+    'created_close_service_', 'reopen_path_', 'reopen_service_',
+    'truncate_close_service_', 'created_handle_clear_', 'derive_dos_handle_flags_',
+    'access_mode_readwrite_', 'access_mode_read_', 'access_mode_write_',
+    'access_mode_copy_', 'access_mode_text_', 'translation_test_',
+    'translation_copy_',
+), 'openpart'))
+COMPILER_GROUP_PUBLIC_LAYOUTS['openpart'] = (
+    ('skip_dos_path_spaces_', 0),
+    ('combine_dos_open_mode_', 8),
+    ('open_existing_dos_file_', 15),
+    ('select_open_dos_handle_', 30),
+    ('check_existing_dos_handle_', 39),
+    ('reject_existing_dos_file_', 70),
+    ('truncate_open_dos_file_', 95),
+    ('create_open_dos_file_', 107),
+    ('prepare_dos_creation_attributes_', 123),
+    ('derive_dos_handle_flags_', 149),
+    ('apply_dos_access_mode_', 167),
+    ('select_dos_translation_', 194),
 )
 GROUPS['dwrite'] = (124, ())
 OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
@@ -5394,15 +5402,8 @@ GROUPS['resfail'] = (17, ('resize_failure_',))
 OBJECT_NAMES['resize_failure_'] = 'resfail'
 COMPILER_GROUP_PUBLIC_LAYOUTS['resfail'] = (('resize_failure_', 0),)
 
-# The shared translation loop replaces the independently compiled fragments.
 OBJECT_NAMES['sbrk_entry_frame_'] = 'rtflen'
 OBJECT_NAMES.update(dict.fromkeys(('dos_resize_result_0_', 'dos_resize_result_1_'), 'cldesc'))
-for _symbol in ('read_text_eof_check_', 'read_text_cr_check_', 'copy_read_text_byte_'):
-    del LEAVES[_symbol]
-GROUPS['readloop'] = (62, ('read_loop_seek_handle_', 'read_loop_eof_', 'read_loop_copy_', 'read_loop_limit_', 'read_loop_repeat_'))
-OBJECT_NAMES.update(dict.fromkeys(GROUPS['readloop'][1], 'readloop'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['readloop'] = (('translate_loop_', 0),)
-
 GROUPS['wrcopy'] = (26, ('write_loop_advance_', 'write_loop_increment_', 'write_loop_compare_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['wrcopy'][1], 'wrcopy'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['wrcopy'] = (('copy_write_byte_', 0),)
@@ -5428,10 +5429,6 @@ GROUPS['wrtmode'] = (36, ('write_mode_lookup_', 'write_mode_test_', 'write_mode_
                                 'write_access_test_', 'write_access_error_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['wrtmode'][1], 'wrtmode'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['wrtmode'] = (('writable_descriptor_mode_', 0),)
-
-GROUPS['rdmode'] = (36, ('read_mode_lookup_', 'read_mode_test_', 'read_access_test_', 'read_access_error_'))
-OBJECT_NAMES.update(dict.fromkeys(GROUPS['rdmode'][1], 'rdmode'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['rdmode'] = (('readable_descriptor_mode_', 0),)
 
 
 # The narrowing helper contributes independently verified native instructions.
@@ -5567,7 +5564,6 @@ OBJECT_NAMES['extend_double_exponent_limit_'] = 'pkdbl'
 OBJECT_NAMES['sopen_register_saves_'] = 'alstream'
 OBJECT_NAMES['sopen_mode_cursor_'] = 'rtopen'
 OBJECT_NAMES['sopen_register_restore_'] = 'adjbrk'
-OBJECT_NAMES['read_register_restore_'] = 'rtfwrite'
 OBJECT_NAMES['extend_integer_save_'] = 'extint'
 for _raw in (0x8f1a2, 0x8f1a3, 0x8f1ab, 0x8f1d5):
     OBJECT_NAMES[f'extend_integer_frame_{_raw:x}_'] = 'extint'
@@ -5688,18 +5684,7 @@ OBJECT_NAMES.update({
     'write_loop_count_load_': 'wrreset',
 })
 
-OBJECT_NAMES['finish_read_slots_'] = 'rdslots'
-OBJECT_NAMES['finish_read_count_'] = 'rdslots'
-
-OBJECT_NAMES['prepare_read_slots_'] = 'rdprep'
-
-OBJECT_NAMES.update({'load_read_arguments_': 'rdargs', 'save_read_result_': 'rdresult'})
-
-OBJECT_NAMES.update({'read_binary_handle_': 'rdargs', 'read_binary_result_': 'rdresult'})
-
 OBJECT_NAMES.update(dict.fromkeys(('free_scan_allocation_count_',), 'heapfld'))
-
-OBJECT_NAMES['save_read_mode_'] = 'rdmodefr'
 
 OBJECT_NAMES['apply_open_access_frame_'] = 'opnframe'
 OBJECT_NAMES['save_interrupt_register_block_'] = 'regsav'
@@ -5707,7 +5692,7 @@ OBJECT_NAMES['load_interrupt_register_block_'] = 'regsav'
 from open_result_placements import OPEN_RESULT_OFFSETS
 OBJECT_NAMES.update({f'open_result_test_{raw:x}_': 'opnframe' for raw in OPEN_RESULT_OFFSETS})
 
-OBJECT_NAMES['open_translation_frame_'] = 'rwparts'
+OBJECT_NAMES['open_translation_frame_'] = 'openpart'
 
 OBJECT_NAMES['prepare_open_translation_'] = 'opnframe'
 
@@ -5716,8 +5701,6 @@ OBJECT_NAMES['write_binary_partial_error_'] = 'wrpart'
 OBJECT_NAMES.update(dict.fromkeys(('write_binary_result_save_', 'write_tail_result_save_'), 'wrpart'))
 OBJECT_NAMES.update(dict.fromkeys((name + part for name in ('write_cr_result_save_', 'write_chunk_result_save_')
                                   for part in ('frame_',)), 'wrpart'))
-OBJECT_NAMES['read_binary_count_slot_'] = 'rdbinres'
-OBJECT_NAMES['read_return_count_load_'] = 'rdbinres'
 OBJECT_NAMES['sqrt_special_exponent_compare_'] = 'pksngl'
 
 

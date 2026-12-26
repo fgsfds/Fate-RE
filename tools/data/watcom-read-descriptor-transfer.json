@@ -1,0 +1,70 @@
+{
+  "target_sha256": "61df230ffb83629764f8c2656f068c6fbcfa17d5180eafb660504b6069a0906f",
+  "source_sha256": "f00e8402004456b75b4c5d23b86056263151f5206c7bf8364afdf398f9f19024",
+  "source_headers": {
+    "src/runtime/dosmode.h": "c2c1dc11a99ea0e294a337a3a4cacf16bb55f2112935f9fb259a2d5408fadeb8"
+  },
+  "objects": {
+    "rtread.obj": {
+      "object_sha256": "f43dd72d67b8d057eedc456bcfeffb4125a3f297e373f5b3fb73303525cb288a",
+      "marker_object_sha256": "c0d215f13eddd3da8cf35c44276795f64a2b12619d644fa76c5ba4e52483ab5c"
+    }
+  },
+  "baseline_inventory_sha256": "e42a5bdb5ce522b5dc5837fe428ddfeca82519ee733ce6e0a9b3c745a3d6bd8d",
+  "inventory_sha256": "4998f1665824f007bff03b10b31acfcb7d9adab402cb7e7a85634ef929f0d408",
+  "previous_standalone_bytes": 80,
+  "previous_inline_transferred": 0,
+  "net_compiler_bytes": 80,
+  "transfers": [
+    {
+      "symbol": "read_",
+      "object": "rtread.obj",
+      "raw_offset": 551927,
+      "bytes": 275,
+      "compiler_bytes": 263,
+      "inline_bytes": 12,
+      "inline_offsets": [
+        [
+          69,
+          75
+        ],
+        [
+          125,
+          131
+        ]
+      ],
+      "compiler_public": "read_",
+      "compiler_public_bytes": 275,
+      "compiler_slice": [
+        0,
+        275
+      ],
+      "previous_inline_ranges": [
+        [
+          69,
+          75
+        ],
+        [
+          125,
+          131
+        ]
+      ],
+      "transferred_ranges": [],
+      "absorbs": [
+        "finish_read_slots_",
+        "finish_read_count_",
+        "prepare_read_slots_",
+        "load_read_arguments_",
+        "read_binary_handle_",
+        "save_read_result_",
+        "read_binary_result_"
+      ],
+      "retired_sources": {
+        "src/runtime/read_chunk_slots.c": "907a1fe70a769342cb9ec95fc325dc4884536c1a57ffd9a76457e05f897cf6b2",
+        "src/runtime/read_chunk_prepare.c": "f3b71f943da10fced2ad7e1a5f1a02174946af758976ddd6cb6b942d1b4aa4b9",
+        "src/runtime/read_chunk_arguments.c": "6bbc4997d4ac74ab0dc3d6d6e4d421d712501238e9db5982b69ad9b53a5fcf77",
+        "src/runtime/read_chunk_result.c": "605afd0e621d6b6dbb2f186a6827afbbfb7d161f827d0237351b58be6b317893"
+      }
+    }
+  ]
+}

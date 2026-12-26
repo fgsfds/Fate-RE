@@ -558,6 +558,7 @@ check_fwrite_text {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_return {exe} {build}/rtfwrite.obj | rtfwrite
 check_fwrite_text_loop {exe} {build}/rtfwrite.obj | rtfwrite
 check_player_status_native {exe} {build}/adjpstat.obj | adjpstat
+check_dos_read {exe} {build}/rtread.obj | rtread
 check_fread_header {exe} {build}/rtfread.obj | rtfread
 check_fread_buffer {exe} {build}/rtfread.obj | rtfread
 check_board_setup {exe} {build} | boardset bsslots bsdepth bswalls bscenter bsmode bsheight bsangle

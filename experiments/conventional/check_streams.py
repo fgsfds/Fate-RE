@@ -18,7 +18,7 @@ from verify_c_suite import GROUPS
 
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
-    rtlseek clthunk asciiup stdwrap rtgetch rtflen
+    rtlseek rtread clthunk asciiup stdwrap rtgetch rtflen
     asciilow errno alstream rtrecycl rtfseek strmbuf rawread
     rtfgetc pspsel rtflush cldesc rtfputc isatty doserrno iomode
     erraddr rttell conread dwrite dosunlnk
@@ -34,8 +34,8 @@ CRT = tuple('''
     heapen sbrk386 amblksiz cinit ___argc exit initfile ioexit enterdb allocfp
 '''.split())
 IMAGES = {
-    CLIB105: (11392, 192, 0, '6be5a2ac1e5d341900cc7c0742c86e8f5beba8b8c805889fea3b0a26eec753fe'),
-    LEGACY: (10832, 192, 1, 'ee56b9b54db7bc3e4b0b40e59e93e4643a03bde2ae037051795cbb901a8952f5'),
+    CLIB105: (11392, 192, '27de8e8911c0d5203cf5555a65b8e91eb474bcafe9bffc0be601e382fc65a57e'),
+    LEGACY: (10832, 191, '8478d29cfd56d7948bc70aa20d342362e7b4b3eb460ecde1890039f9ce44c6f1'),
 }
 
 
@@ -73,7 +73,7 @@ def candidates(stage, rekit, image, demo):
         link = proof['wlink_map']
         require(not link['unsupported_inputs'] and not link['diagnostics'] and
                 (link['supported_placements'], link['public_names'], link['referenced_names']) ==
-                (37, 59, 55), 'Incomplete stream map')
+                (38, 60, 55), 'Incomplete stream map')
     return inputs
 
 
@@ -141,7 +141,7 @@ def check_image(stage, rekit, image, *, demo=False):
             fields['_descriptor_defaults'] == [0, 84, 84, 84, 84], 'Changed table access')
     result = dict(code=cursor - 0x10010, publics=len(entries), calls=sum(uses.values()),
                   absolute=sum(map(len, fields.values())))
-    require(result == dict(code=4177, publics=56, calls=96, absolute=34), 'Changed stream coverage')
+    require(result == dict(code=4452, publics=57, calls=100, absolute=34), 'Changed stream coverage')
     return result
 
 
@@ -154,7 +154,7 @@ def verify(stage, rekit, reference=None, controls=None):
                     parsed_leaf_object((controls / name).read_bytes()), f'{name} differs from exact build')
     library = sha256((stage / 'lib386/dos/clib3r.lib').read_bytes()).hexdigest()
     require(library in IMAGES, 'Unknown stream runtime')
-    header, records, cross, digest = IMAGES[library]
+    header, records, digest = IMAGES[library]
     members = re.findall(r'^Module: .*?clib3r\.lib\(([^)]+)\)',
                          (stage / 'streams.map').read_text('ascii'), re.I | re.M)
     require(tuple(members) == CRT, 'Unexpected stream runtime members')
@@ -162,15 +162,8 @@ def verify(stage, rekit, reference=None, controls=None):
     le = report(rekit, 'le-summary', image)
     require(le['sha256'] == digest and not le['issues'] and
             (le['header_offset'], le['objects'], le['pages'], le['records'], le['unique_sites'],
-             le['cross_page_sites']) == (header, 2, 4, records, records - cross, cross),
+             le['cross_page_sites']) == (header, 2, 4, records, records, 0),
             'Changed stream image')
-    if cross:
-        # WLINK 10.0 emits one record per page for the same four-byte field.
-        pair = [r for r in report(rekit, 'relocs', image) if r['site'] == 0x11ffe]
-        require([(r['page'], r['page_offset']) for r in pair] == [(1, 4094), (2, -2)]
-                and all(r['object'] == 1 and r['width'] == 4 and r['kind'] == 'LE:7'
-                        and r['target'] == {'object': 2, 'offset': 0x354} for r in pair),
-                'Changed page-spanning stream fixup')
     result = dict(sha256=digest, records=records, trial=check_image(stage, rekit, image))
     if reference:
         require(sha256(reference.read_bytes()).hexdigest() == DEMO, 'Unknown reference')

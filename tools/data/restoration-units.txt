@@ -96,7 +96,8 @@ runtime/read_descriptor_raw rawread
 runtime/read_console_character conread
 runtime/getch rtgetch
 runtime/file_length rtflen
-runtime/dos_open_read_contexts rwparts
+runtime/dos_open_contexts openpart
+runtime/read_descriptor rtread
 runtime/stdio_helpers stdwrap
 runtime/ascii_uppercase asciiup
 runtime/close_handle clthunk
@@ -1046,13 +1047,11 @@ runtime/adjust_break adjbrk /4r /s /or /bt=dos
 runtime/resize_page_preparation pageprep
 runtime/resize_limit_publication reslimit
 runtime/resize_failure resfail
-runtime/read_translation_loop readloop
 runtime/write_cursor_updates wrcopy
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
 runtime/apply_open_mode openmode
 runtime/check_write_mode wrtmode
-runtime/check_read_mode rdmode
 runtime/digit_tables digittab
 runtime/fpu_constant_tables fpuctbl
 runtime/fpu_fraction_masks fpufrac
@@ -1142,13 +1141,7 @@ runtime/write_tail_prepare wrtail
 runtime/write_copy_prepare wrcprep
 runtime/write_carriage_return wrcr
 runtime/write_buffer_slots wrslots
-runtime/read_chunk_slots rdslots
-runtime/read_chunk_prepare rdprep
-runtime/read_chunk_arguments rdargs
-runtime/read_chunk_result rdresult
-runtime/read_binary_result rdbinres
 
-runtime/read_mode_frame rdmodefr
 runtime/open_access_frame opnframe
 runtime/write_partial_result wrpart
 runtime/extended_bit_fields expbits /4r /s /or /os /bt=dos

@@ -40,11 +40,11 @@ from reconstructed operands.
 ## Build inventories and evidence
 
 <!-- restoration-coverage:start -->
-- [C CODE inventory](../tools/data/matching-routines.json) covers 8,297 routines
-  and compiler-generated tables, totaling 394,205 bytes (95.07% of CODE).
+- [C CODE inventory](../tools/data/matching-routines.json) covers 8,268 routines
+  and compiler-generated tables, totaling 394,285 bytes (95.09% of CODE).
   This includes mixed C/inline-assembly objects, not just assembly-free C.
 - [Assembly CODE inventory](../tools/data/matching-assembly.json) includes the fallbacks.
-  The default build uses 11,350 bytes (2.737% of CODE)
+  The default build uses 11,270 bytes (2.718% of CODE)
   from standalone assembly, including its tables and alignment.
 - [Precompiled libraries](BINARY-DEPENDENCIES.md#complete-library-matches) supply
   9,084 bytes (2.191% of CODE) in place of those fallbacks.

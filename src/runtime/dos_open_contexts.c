@@ -1,32 +1,16 @@
+/* Partial compiler contexts for opening DOS files. */
 extern int isatty(int);
 #pragma aux isatty modify exact [eax];
 
 extern void set_errno(int);
 #pragma aux set_errno modify exact [eax];
 
-extern int set_dos_errno(int);
-#pragma aux set_dos_errno modify exact [eax];
-
-extern long lseek(int, long, int);
-#pragma aux lseek modify exact [eax edx ebx];
-
-/* Copy a byte after the text reader has excluded EOF and carriage return. */
 extern unsigned long read_ax(void);
 #pragma aux read_ax = value [eax] modify exact [];
-extern unsigned long read_bx(void);
-#pragma aux read_bx = value [ebx] modify exact [];
 extern unsigned long read_dx(void);
 #pragma aux read_dx = value [edx] modify exact [];
 extern unsigned long read_si(void);
 #pragma aux read_si = value [esi] modify exact [];
-extern unsigned long read_di(void);
-#pragma aux read_di = value [edi] modify exact [];
-extern unsigned long read_bp(void);
-#pragma aux read_bp = value [ebp] modify exact [];
-extern unsigned char read_cl(void);
-#pragma aux read_cl = value [cl] modify exact [];
-extern void put_cl(unsigned char);
-#pragma aux put_cl = parm [cl] modify exact [];
 extern void put_ax(unsigned long);
 #pragma aux put_ax = parm [eax] modify exact [];
 extern void put_bx(unsigned long);
@@ -35,52 +19,6 @@ extern void put_dx(unsigned long);
 #pragma aux put_dx = parm [edx] modify exact [];
 extern void put_si(unsigned long);
 #pragma aux put_si = parm [esi] modify exact [];
-extern void put_di(unsigned long);
-#pragma aux put_di = parm [edi] modify exact [];
-
-void copy_read_text_byte(void);
-#pragma aux copy_read_text_byte modify exact [eax ebx ecx edx esi edi] aborts;
-void copy_read_text_byte(void)
-{
-    put_bx(read_dx());
-    put_si(read_si() + 1UL);
-    put_cl(*(const volatile unsigned char *)read_ax());
-    put_dx(read_dx() + 1UL);
-    *(volatile unsigned char *)(read_bp() + read_bx()) = read_cl();
-    put_ax(read_ax() + 1UL);
-    put_di(read_di() + 1UL);
-}
-
-extern unsigned char read_bl(void);
-#pragma aux read_bl = value [bl] modify exact [];
-extern void put_bl(unsigned char);
-#pragma aux put_bl = parm [bl] modify exact [];
-
-/* Classify DOS EOF and carriage return before translating a byte. */
-int classify_read_text_byte(void);
-#pragma aux classify_read_text_byte value [eax] modify exact [eax ebx];
-int classify_read_text_byte(void)
-{
-    put_bl(*(const volatile unsigned char *)read_ax());
-    if (read_bl() == 0x1a)
-        return 1;
-    if (read_bl() == 0x0d)
-        return 2;
-    return 0;
-}
-
-/* Rewind unread bytes after the DOS text EOF marker. */
-void rewind_read_text_eof(void);
-#pragma aux rewind_read_text_eof modify exact [eax ebx edx] aborts;
-void rewind_read_text_eof(void)
-{
-    put_dx(read_di());
-    put_dx(read_dx() - read_bp());
-    put_bx(1);
-    put_dx(read_dx() + 1UL);
-    lseek((int)read_ax(), (long)read_dx(), (int)read_bx());
-    put_ax(read_si());
-}
 
 /* DOS ignores leading spaces in the filename passed to the open service. */
 void skip_dos_path_spaces(const char *path);
@@ -188,21 +126,6 @@ void create_open_dos_file(void)
     dos_handle_service();
 }
 
-extern unsigned short read_si_word(void);
-#pragma aux read_si_word = value [si] modify exact [];
-extern void put_ax_word(unsigned short);
-#pragma aux put_ax_word = parm [ax] modify exact [];
-
-/* Translate the low DOS error word to the runtime error code. */
-void translate_read_dos_error(void);
-#pragma aux translate_read_dos_error modify exact [eax] aborts;
-void translate_read_dos_error(void)
-{
-    put_ax(0);
-    put_ax_word(read_si_word());
-    set_dos_errno((int)read_ax());
-}
-
 extern unsigned long file_creation_mask;
 /* Apply the default permissions and DOS read-only attribute for a new file. */
 void prepare_dos_creation_attributes(void);
@@ -232,8 +155,6 @@ void derive_dos_handle_flags(void)
         put_dh(read_dh() | 0x20);
 }
 
-extern unsigned char read_dl(void);
-#pragma aux read_dl = value [dl] modify exact [];
 extern void put_dl(unsigned char);
 #pragma aux put_dl = parm [dl] modify exact [];
 /* Set the access and translation flags for the opened descriptor. */
@@ -265,26 +186,4 @@ void select_dos_translation(void)
         return;
     }
     put_dx(read_ax());
-}
-
-/* Read into the current DOS buffer, preserving the carry result in EAX. */
-void read_dos_buffer(void);
-#pragma aux read_dos_buffer modify exact [eax edx] aborts;
-void read_dos_buffer(void)
-{
-    put_dx(read_bp());
-    put_ah(0x3f);
-    dos_handle_service();
-}
-
-extern unsigned short read_bx_word(void);
-#pragma aux read_bx_word = value [bx] modify exact [];
-/* Translate a DOS read failure returned in the low word of EBX. */
-void translate_text_dos_error(void);
-#pragma aux translate_text_dos_error modify exact [eax] aborts;
-void translate_text_dos_error(void)
-{
-    put_ax(0);
-    put_ax_word(read_bx_word());
-    set_dos_errno((int)read_ax());
 }

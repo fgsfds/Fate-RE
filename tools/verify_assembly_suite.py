@@ -604,7 +604,6 @@ ROUTINES = [
     ('fill_byte_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62de0, 49, {}),
     ('fill_dword_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e17, 108, {}),
     ('write_', 'runtime/dos_write_and_convert.asm', 'dos_write_and_convert.bin', 0x62a97, 465, {}),
-    ('read_', 'runtime/dos_read_free.asm', 'dos_read_free.bin', 0x615f7, 275, {}),
     ('sopen_', 'runtime/dos_file_open.asm', 'dos_file_open.bin', 0x6138c, 453, {0xee: 0x96ab0, 0x1a7: 0x9445d}),
     ('__MemAllocator', 'runtime/memallocator.asm', 'memallocator.bin', 0x64f9e, 168, {}),
     ('__MemFree', 'runtime/memallocator.asm', 'memallocator.bin', 0x65046, 267, {}),
@@ -1183,8 +1182,6 @@ GROUP_SLICES = {
 
 
 
-
-    'read_': (0, 275),
 
     'sopen_': (0, 619),
 
@@ -1852,7 +1849,6 @@ _split_assembly_c_slices('execute_graphics_line_kernel',
 _split_assembly_c_slices('strcat_', ((0, 7), (7, 10), (10, 25), (31, 45), (47, 48), (48, 49), (49, 55)), 'intrinsic')
 _split_assembly_c_slices('write_', ((0x44, 0x5a), (0x111, 0x11b), (0x16b, 0x175), (0x19d, 0x1a5)), 'append_seek')
 _split_assembly_c_slices('sopen_', ((0xc, 0x14), (0x18, 0x1d), (0x27, 0x29), (0x29, 0x2b), (0x2b, 0x30), (0x30, 0x38), (0x3c, 0x3e), (0x40, 0x42), (0x4b, 0x4e), (0x54, 0x57), (0x59, 0x62), (0x6b, 0x84), (0x92, 0x94), (0x94, 0x96), (0x96, 0x98), (0x98, 0x9e), (0xa6, 0xb0), (0xe3, 0xfd), (0xfd, 0xff), (0xff, 0x105), (0x105, 0x107), (0x107, 0x10d), (0x119, 0x121), (0x130, 0x132), (0x134, 0x13c), (0x148, 0x14a), (0x156, 0x168), (0x172, 0x175), (0x17b, 0x17e), (0x184, 0x187), (0x191, 0x193), (0x197, 0x199), (0x199, 0x1a5), (0x1a5, 0x1b1), (0x1b1, 0x1b3)), 'default_mode', {0xee: 0x96ab0, 0x1a7: 0x9445d})
-_split_assembly_c_slices('read_', ((0x1b, 0x2a), (0x41, 0x4b), (0x59, 0x63), (0x79, 0x83), (0x8f, 0x94), (0xaf, 0xb6), (0xba, 0xbc), (0xbf, 0xc1), (0xc1, 0xc6), (0xc7, 0xce), (0xd0, 0xe0), (0xe4, 0xe6)), 'mode_error')
 _split_assembly_c_slices('strcpy_', ((0, 28),), 'copy')
 _split_assembly_c_slices('__MemFree', ((0xa, 0x23), (0x23, 0x42), (0x42, 0x68), (0x6a, 0x71), (0x71, 0x78), (0x85, 0x9d), (0x9d, 0xa7), (0xa7, 0xbe), (0xbe, 0xdd), (0xdd, 0xee), (0xee, 0x106)), 'update')
 _split_assembly_c_slices('__MemAllocator', ((10, 31), (0x1f, 0x33), (0x33, 0x4f), (0x53, 0x63), (0x63, 0x81), (0x81, 0x96), (0x96, 0x9e)), 'c')
@@ -2277,11 +2273,6 @@ for _start, _end in ((0x62aa3, 0x62aa8), (0x62aad, 0x62aaf), (0x62ab1, 0x62ac0),
                 and row[3] <= _start and _end <= row[3] + row[4])
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'write_mode_check')
 
-for _start, _end in ((0x61603, 0x61608), (0x6160e, 0x61610), (0x61626, 0x61628), (0x6162a, 0x6162f)):
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_read_free.asm'
-                and row[3] <= _start and _end <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'read_mode_check')
-
 # Native C implements these individual operations in double_to_float.
 _split_assembly_c_slices('double_to_float',
     ((1, 7), (0x11, 0x16), (0x1b, 0x21), (0x23, 0x29)), 'narrowing')
@@ -2588,7 +2579,7 @@ if _address == _row[3]:
 _split_assembly_c_slices(_row[0], ((_address - _row[3], _address + 5 - _row[3]),),
                          'binary64_exponent_limit')
 
-for _raw, _size in ((0x8698c, 5), (0x86a69, 6), (0x86b4b, 5), (0x86d02, 6),
+for _raw, _size in ((0x8698c, 5), (0x86a69, 6), (0x86b4b, 5),
                     (0x8f192, 1), (0x8f1a2, 1), (0x8f1a3, 1), (0x8f1ab, 1), (0x8f1d5, 3)):
     _address = _raw - 0x25600
     _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
@@ -2777,37 +2768,6 @@ for _raw in (0x880d4, 0x8810d, 0x88181):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'write_frame_load_' + format(_raw, 'x'))
 
-# DOS text-read chunk frame updates.
-for _raw, _size in ((0x86cdd, 14), (0x86ced, 4)):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'read_chunk_slots_' + format(_raw, 'x'))
-
-# DOS text-read chunk preparation.
-_address = 0x86c93 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 17 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 17),), 'read_chunk_prepare')
-
-# DOS read argument and result slots.
-for _raw, _size in ((0x86c65, 11), (0x86c7a, 8)):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'read_slots_' + format(_raw, 'x'))
-
-# Reuse DOS read handle and result moves in the binary path.
-for _raw, _size in ((0x86c35, 3), (0x86c42, 2)):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'read_binary_' + format(_raw, 'x'))
-
 # Reuse the allocator's C field accessors in the free-list path.
 for _raw in (0x8a6be,):
     _address = _raw - 0x25600
@@ -2815,13 +2775,6 @@ for _raw in (0x8a6be,):
     _start = _address - _row[3]
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'free_heap_field_' + format(_raw, 'x'))
-
-# Descriptor mode frame setup.
-_address = 0x86c08 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 6 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 6),), 'read_mode_frame')
 
 # The binary partial-write result is saved by C.
 _address = 0x8813a - 0x25600
@@ -2845,18 +2798,6 @@ for _raw in (0x881b0, 0x8820a):
         _start = _address - _row[3]
         SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
         _split_assembly_c_slices(_row[0], ((_start, _start + _hi - _lo),), 'text_result_' + format(_raw, 'x'))
-
-_address = 0x86cfe - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'read_return_count')
-
-_address = 0x86c44 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'read_binary_count')
 
 _address = 0x9012f - 0x25600
 _row = next(row for row in ROUTINES if row[3] <= _address and _address + 5 <= row[3] + row[4])
@@ -3029,19 +2970,6 @@ GROUP_SLICES['step_interleaved_up_fragment_length'] = (0xc1, 361)
 ROUTINES.append(('step_interleaved_up', _planar_source, _planar_binary, 0x721f8, 17, {}))
 GROUP_SLICES['step_interleaved_up'] = (0xc2, 361)
 _split_assembly_c_slices('step_interleaved_up', ((12, 16),), 'planar_step')
-
-# Direct stack-relative limit comparison from the C read loop.
-_address = 0x86cd7 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 4 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 4),), 'read_loop_limit')
-
-_address = 0x86cb3 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'read_seek_handle')
 
 # The signed packing flags are emitted by the C compiler.
 SPLIT_ENTRY_POINTS.setdefault('pack_integer_with_sign_flag', 0x8f0ce - 0x25600)

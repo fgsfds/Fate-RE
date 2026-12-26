@@ -133,6 +133,7 @@ rtfwrite.obj : rtfwrite.c rtstream.h
     $(CC) rtfwrite.c $(ITEMFLAGS) /fo=$@
 rtlseek.obj : rtlseek.c
     $(CC) rtlseek.c /4r /s /bt=dos /fo=$@
+rtread.obj : rtread.c dosmode.h
 clthunk.obj : clthunk.c
 asciiup.obj : asciiup.c
 stdwrap.obj : stdwrap.c rtstream.h
@@ -168,7 +169,7 @@ dosdesc.obj : dosdesc.c dosmode.h
     $(CC) dosdesc.c /4r /s /or /os /bt=dos /fo=$@
 
 streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj rtfwrite.obj &
-              rtlseek.obj clthunk.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
+              rtlseek.obj rtread.obj clthunk.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
               asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj &
               rtfgetc.obj pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj &
               erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj &

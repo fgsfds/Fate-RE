@@ -19554,6 +19554,7 @@ LEAF_CODE_SLICES.update({'player_entry_0_': ('player_motion_entry_', 0, 9, 1082)
 
 LEAVES['fread_'] = (0x85c38, 458)
 LEAVES['fwrite_'] = (0x85f44, 487)
+LEAVES['read_'] = (0x86bf7, 275)
 
 # Globals shared by the startup and destination loaders.
 DATA_OFFSETS.update({
@@ -21255,33 +21256,12 @@ for _symbol, _raw, _public, _size in (
     LEAVES[_symbol] = (_raw, 3)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, _size)
 
-LEAVES['finish_read_slots_'] = (0x86cdd, 14)
-LEAF_CODE_SLICES['finish_read_slots_'] = ('finish_read_slots_', 0, 14, 18)
-LEAVES['finish_read_count_'] = (0x86ced, 4)
-LEAF_CODE_SLICES['finish_read_count_'] = ('finish_read_slots_', 14, 18, 18)
-
-LEAVES['prepare_read_slots_'] = (0x86c93, 17)
-
-LEAVES['load_read_arguments_'] = (0x86c65, 11)
-LEAVES['save_read_result_'] = (0x86c7a, 8)
-
-LEAVES['read_binary_handle_'] = (0x86c35, 3)
-LEAF_CODE_SLICES['read_binary_handle_'] = ('load_read_arguments_', 4, 7, 11)
-LEAVES['read_binary_result_'] = (0x86c42, 2)
-LEAF_CODE_SLICES['read_binary_result_'] = ('save_read_result_', 2, 4, 8)
-
 # Reuse the native heap-field accessors in the free-list unlink and scan paths.
 for _symbol, _raw, _public, _lo, _hi in (
     ('free_scan_allocation_count_', 0x8a6be, 'record_heap_allocation_', 1, 4),
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, __import__('heap_field_placements').CONTEXTS[_public][0])
-
-# Native descriptor mode frame setup.
-LEAF_CONTEXT_SHA256['save_read_mode_'] = '78cb92476e777527f4f543047fa354a1d5a5218c71dbc52be31a996d5673ff0b'
-LEAF_CONTEXT_FIXUPS['save_read_mode_'] = {}
-LEAVES['save_read_mode_'] = (0x86c08, 6)
-LEAF_CODE_SLICES['save_read_mode_'] = ('save_read_mode_', 0, 6, 6)
 
 # Complete access-mode flag calculation in the active open frame.
 LEAF_CONTEXT_SHA256['apply_open_access_frame_'] = '2f8d5431bde338fe58a35dc254cd65a8d069281a80f44c8c682a40336ba51cf8'
@@ -21326,15 +21306,6 @@ for _name, _raw in (('write_cr_result_save_', 0x881b0), ('write_chunk_result_sav
 # The square-root special-value check uses the same native exponent comparison.
 LEAVES['sqrt_special_exponent_compare_'] = (0x9012f, 5)
 LEAF_CODE_SLICES['sqrt_special_exponent_compare_'] = ('pack_single_model_', 0x5e, 0x63, 156)
-
-LEAF_CONTEXT_SHA256['save_binary_read_result_'] = hashlib.sha256(bytes.fromhex('89c689442408')).hexdigest()
-LEAF_CONTEXT_FIXUPS['save_binary_read_result_'] = {}
-LEAVES['read_binary_count_slot_'] = (0x86c44, 4)
-LEAF_CODE_SLICES['read_binary_count_slot_'] = ('save_binary_read_result_', 2, 6, 6)
-LEAF_CONTEXT_SHA256['load_read_count_'] = hashlib.sha256(bytes.fromhex('8b442408c3')).hexdigest()
-LEAF_CONTEXT_FIXUPS['load_read_count_'] = {}
-LEAVES['read_return_count_load_'] = (0x86cfe, 4)
-LEAF_CODE_SLICES['read_return_count_load_'] = ('load_read_count_', 0, 4, 5)
 
 if __name__ == '__main__':
     _cli_main()
@@ -21451,8 +21422,6 @@ LEAVES['strcat_scan_copy_'] = (0x8582d, 15)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 7, 22, 47)
 LEAVES['write_append_seek_'] = (0x880db, 22)
 LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
-LEAVES['read_mode_error_'] = (0x86c12, 15)
-LEAF_CODE_SLICES['read_mode_error_'] = ('close_descriptor_', 0x20, 0x2f, 50)
 for _name, _raw, _end in (('write_chunk_flush_', 0x881a8, 0x55), ('write_full_flush_', 0x88202, 0x55), ('write_tail_flush_', 0x88234, 0x53)):
     LEAVES[_name] = (_raw, _end - 0x4b)
     LEAF_CODE_SLICES[_name] = ('write_stream_descriptor_', 0x4b, _end, 124)
@@ -21531,15 +21500,6 @@ LEAVES['heap_region_test_'] = (0x8ac09, 2)
 LEAF_CODE_SLICES['heap_region_test_'] = ('is_contiguous_heap_region_', 2, 4, 25)
 LEAVES['heap_region_compare_'] = (0x8ac0d, 9)
 LEAF_CODE_SLICES['heap_region_compare_'] = ('is_contiguous_heap_region_', 7, 16, 25)
-LEAVES['copy_read_text_byte_'] = (0x86ccc, 11)
-LEAF_CODE_SLICES['copy_read_text_byte_'] = ('copy_read_text_byte_', 0, 11, 11)
-LEAVES['read_text_eof_check_'] = (0x86ca6, 5)
-LEAF_CODE_SLICES['read_text_eof_check_'] = ('classify_read_text_byte_', 0, 5, 27)
-LEAVES['read_text_cr_check_'] = (0x86cc7, 3)
-LEAF_CODE_SLICES['read_text_cr_check_'] = ('classify_read_text_byte_', 13, 16, 27)
-for _name, _raw, _start, _end in (('read_eof_cursor_', 0x86cb1, 0, 2), ('read_eof_distance_', 0x86cb6, 7, 9), ('read_eof_origin_', 0x86cb8, 2, 7), ('read_eof_seek_', 0x86cbe, 11, 18)):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('rewind_read_text_eof_', _start, _end, 18)
 LEAVES['skip_dos_path_spaces_'] = (0x86998, 8)
 LEAF_CODE_SLICES['skip_dos_path_spaces_'] = ('skip_dos_path_spaces_', 0, 8, 8)
 LEAVES['open_mode_mask_'] = (0x869a4, 5)
@@ -21557,9 +21517,6 @@ LEAF_CODE_SLICES['reject_existing_dos_file_'] = ('reject_existing_dos_file_', 0,
 for _name, _raw, _public, _start, _end, _size in (('truncate_handle_', 0x86a1e, 'truncate_open_dos_file_', 2, 4, 12), ('truncate_count_', 0x86a20, 'truncate_open_dos_file_', 4, 6, 12), ('truncate_service_', 0x86a22, 'truncate_open_dos_file_', 0, 2, 12), ('truncate_interrupt_', 0x86a24, 'truncate_open_dos_file_', 6, 12, 12), ('create_path_', 0x86a89, 'create_open_dos_file_', 0, 2, 16), ('create_attribute_', 0x86a8b, 'create_open_dos_file_', 4, 10, 16), ('create_service_', 0x86a91, 'create_open_dos_file_', 2, 4, 16), ('create_interrupt_', 0x86a93, 'create_open_dos_file_', 10, 16, 16)):
     LEAVES[_name] = (_raw, _end - _start)
     LEAF_CODE_SLICES[_name] = (_public, _start, _end, _size)
-LEAVES['translate_read_dos_error_'] = (0x86c50, 10)
-LEAF_CODE_SLICES['translate_read_dos_error_'] = ('translate_read_dos_error_', 0, 10, 10)
-
 DATA_OFFSETS['_file_creation_mask'] = 0x16ab0
 LEAVES['prepare_dos_creation_attributes_'] = (0x86a6f, 26)
 LEAF_CODE_SLICES['prepare_dos_creation_attributes_'] = ('prepare_dos_creation_attributes_', 0, 26, 26)
@@ -21583,17 +21540,6 @@ LEAVES['derive_dos_handle_flags_'] = (0x86ae2, 18)
 LEAF_CODE_SLICES['derive_dos_handle_flags_'] = ('derive_dos_handle_flags_', 0, 18, 18)
 
 DATA_OFFSETS['_default_translation_mode'] = 0x1445d
-for _name, _raw, _start, _end in (
-):
-    LEAVES[_name] = (_raw, _end - _start)
-    LEAF_CODE_SLICES[_name] = ('select_dos_translation_', _start, _end, 26)
-
-for _name, _raw in (('read_binary_service_', 0x86c38), ('read_text_service_', 0x86c70)):
-    LEAVES[_name] = (_raw, 10)
-    LEAF_CODE_SLICES[_name] = ('read_dos_buffer_', 0, 10, 10)
-
-LEAVES['translate_text_error_word_'] = (0x86c86, 5)
-LEAF_CODE_SLICES['translate_text_error_word_'] = ('translate_text_dos_error_', 0, 5, 10)
 
 # The text row selector is bound as a complete compiler context. Each small
 # model DATA operand is pinned to its instruction prefix and target.
@@ -22595,24 +22541,6 @@ LEAF_CODE_SLICES['resize_failure_'] = ('resize_failure_', 0, 16, 17)
 LEAF_CONTEXT_SHA256['resize_failure_'] = 'da4f2cff1385268cd0beca05c6e417e07c17db29c9768a42db2b95911af56283'
 LEAF_CONTEXT_FIXUPS['resize_failure_'] = {1: ('get_errno_address_', True)}
 
-# The DOS text loop shares its branch layout with the caller's read frame.
-FUNCTION_ADDRESSES['finish_read_'] = 0x61702
-FUNCTION_ADDRESSES['translate_loop_'] = 0x616a6
-LEAF_CONTEXT_SHA256['translate_loop_'] = '4c5c127e678381eca1fc98d74dd9d6f871acca46c2d577f2bd8e69e3e9f22c15'
-LEAF_CONTEXT_FIXUPS['translate_loop_'] = {
-    0x18: ('lseek_', True), 0x1f: ('finish_read_', True), 0x3a: ('finish_read_', True),
-}
-LEAF_SECTION_BRANCHES['translate_loop_'] = (62, 0x58, {
-    5: (b'u', 0x23, 0x21), 0x26: (b't', 0x31, 0x2f),
-    0x37: (b'r', 0, 0),
-})
-for _symbol, _raw, _lo, _hi in (
-    ('read_loop_eof_', 0x86ca6, 0, 7), ('read_loop_seek_handle_', 0x86cb3, 9, 12), ('read_loop_copy_', 0x86cc7, 0x23, 0x33),
-    ('read_loop_limit_', 0x86cd7, 0x33, 0x37), ('read_loop_repeat_', 0x86cdb, 0x37, 0x39),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('translate_loop_', _lo, _hi, 62)
-
 # Native cursor updates in the DOS text-write loop.
 LEAF_CONTEXT_SHA256['copy_write_byte_'] = '32c31a90e62ccc265aa8f19df53bea9145c35981622b551d6891d63fcf0fdd73'
 LEAF_CONTEXT_FIXUPS['copy_write_byte_'] = {0x16: ('check_source_', True)}
@@ -22687,20 +22615,6 @@ for _symbol, _raw, _lo, _hi in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = ('writable_descriptor_mode_', _lo, _hi, 36)
-
-# Read access uses the same descriptor validation with the read flag.
-LEAF_CONTEXT_SHA256['readable_descriptor_mode_'] = '3ffd96b672c6d482b9e2973bae00322d36e35e297c19bb07035bf68b8e03e31f'
-LEAF_CONTEXT_FIXUPS['readable_descriptor_mode_'] = {
-    1: ('get_io_mode_', True), 0xf: ('set_errno_', True),
-}
-for _symbol, _raw, _lo, _hi in (
-    ('read_mode_lookup_', 0x86c03, 0, 5),
-    ('read_mode_test_', 0x86c0e, 5, 7),
-    ('read_access_test_', 0x86c26, 0x19, 0x1b),
-    ('read_access_error_', 0x86c2a, 0x1d, 0x22),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('readable_descriptor_mode_', _lo, _hi, 36)
 
 # Native instructions shared with the historical binary64 narrowing helper.
 LEAF_CONTEXT_SHA256['double_to_float_'] = 'c6bc16d48a7585dc2a70b9c919fbe33bb200f541c948a2d9d97b3985d5402cbd'
@@ -23012,11 +22926,9 @@ LEAF_CODE_SLICES['sopen_register_saves_'] = ('allocate_stream_', 0, 5, 168)
 LEAVES['sopen_mode_cursor_'] = (0x86a69, 6)
 LEAF_CODE_SLICES['sopen_mode_cursor_'] = ('open_', 6, 12, 36)
 
-# Native register restoration shared by the DOS open and read paths.
+# Native register restoration shared with the DOS open path.
 LEAVES['sopen_register_restore_'] = (0x86b4b, 5)
 LEAF_CODE_SLICES['sopen_register_restore_'] = ('sbrk_', 198, 203, 204)
-LEAVES['read_register_restore_'] = (0x86d02, 6)
-LEAF_CODE_SLICES['read_register_restore_'] = ('fwrite_', 480, 486, 487)
 
 # The signed integer expansion uses the compiler's EBX save and restore.
 LEAVES['extend_integer_save_'] = (0x8f192, 1)
@@ -23118,7 +23030,6 @@ RENDER_NATIVE_SLICES = (
     ('line_signed_argument_load_973ab_', 0x973ab, 'dispatch_device_line_prefix_', 0x88, 0x8c, 184, 'gfxlpre'),
     ('dos_write_service_88116_', 557334, 'write_stream_descriptor_', 75, 77, 124, 'dwrite'),
     ('far_move_word_count_', 558868, 'memmove_', 34, 36, 76, 'rtmemmv'),
-    ('read_saved_argument_', 552033, 'convert_format_value_', 23, 27, 1097, 'fmtconv'),
     ('text_glyph_saved_registers_', 0x94fa9, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('extended_mode_saved_registers_', 0x95d75, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('probe_far_word_load_', 0x986aa, 'read_graphics_mode_state_', 97, 101, 296, 'stdrows'),
