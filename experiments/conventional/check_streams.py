@@ -14,17 +14,23 @@ from verify import DEMO, report, require
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
 from verify_c_leaf import DATA_OFFSETS, FUNCTION_ADDRESSES, LEAVES, parsed_leaf_object
 from verify_c_suite import GROUPS
+from historical_vendor import inventory
 
 
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
-    nearmal rtmemst rtopen rtlseek rtread dosfree clthunk rtwrite asciiup stdwrap rtgetch rtflen
-    asciilow errno alstream rtrecycl rtfseek strmbuf rawread
-    rtfgetc pspsel rtflush cldesc rtfputc isatty doserrno iomode
-    rtstack erraddr rttell conread dwrite dosunlnk
+    nearmal rtmemst rtopen rtlseek rtread dosfree clthunk rtwrite
+    asciiup stdwrap rtgetch segread dosint dosmove dosacc rtflen
+    asciilow errno alstream rtrecycl rtfseek strmbuf rawread rtfgetc
+    pspsel rtflush cldesc rtfputc isatty doserrno iomode rtstack
+    dosframe erraddr rttell conread dwrite dosunlnk dosio dossstat
 '''.split())
 # Single publics outside the grouped unit table.
-WHOLE = {'alstream': ('allocate_stream_',), 'dosfree': ('free_',)}
+WHOLE = {'alstream': ('allocate_stream_',), 'dosfree': ('free_',),
+         'segread': ('segread_',), 'dossstat': ('dos_search_status_',)}
+# These are verification inputs only. The link uses ordinary source objects.
+WASM = {'dosframe': 'intxa386', 'dosio': 'io386', 'dosmove': 'fmemmove'}
+DOS_LAYOUT = {row['name']: row for row in inventory('clib105') if row['name'] in WASM.values()}
 STORAGE = {'errvals': ('_dos_errno_values', 20, 0x34), 'dosdesc': ('_descriptor_defaults', 88, 0x48),
            'heapvars': ('_near_heap_head', 12, 0xa0)}
 HEAP_FIELDS = {'_near_heap_head': 0, '_near_heap_rover': 4, '_largest_prior_free_block': 8}
@@ -35,17 +41,19 @@ CRT = tuple('''
     initfile ioexit errno cinit ___argc exit allocfp seterrno
 '''.split())
 IMAGES = {
-    CLIB105: (11392, 182, 182, 0, '41e0bb6c52943c6149991902c73b71f674da4e87e7bbafe3a3f05b6d6f93681d'),
-    LEGACY: (10832, 183, 183, 0, '8a34aba7c23c6287ec85e8eb6026fdcd4d7d00b49b107e3e6ba6f4ea685e6554'),
+    CLIB105: (11392, 185, 184, 1, 'e4490e811a50a2a75bbf1f1be98d00f0882d88a35e6ed336ca8b9ab40d3d5338'),
+    LEGACY: (10832, 186, 185, 1, '1771eca7d5e458581ee9c4e44f045711c0ad5c2362c898f66484f277e8f726f9'),
 }
 
 # Post-link controls only. Select complete members by physical ordinal.
-# The runtime supplies five of these. The other ten come from source.
+# Five providers come from the linked CRT. Compare the other members to source.
 PROVIDERS = {LEGACY: (3, 56, 165, 293, 305), CLIB105: (19, 142, 431, 438, 448)}
 SOURCE_MEMBERS = {
     'rtfread': (154, 110), 'rtfwrite': (159, 136), 'rtopen': (324, 453),
     'rawread': (328, 471), 'dwrite': (329, 472), 'rtread': (330, 473), 'rtwrite': (337, 480),
     'rtmemst': (11, 247), 'dosfree': (299, 429), 'nearmal': (304, 447),
+    'dosframe': (4, 421), 'dosio': (30, 39), 'dosmove': (246, 238), 'segread': (285, 427),
+    'dossstat': (35, 32), 'dosacc': (339, 489),
 }
 CRT_NAMES = {
     '__set_errno_': 'set_errno_', '__set_errno_dos_': 'set_dos_errno_',
@@ -54,10 +62,41 @@ CRT_NAMES = {
     '__flush_': 'flush_stream_', '__IOMode_': 'get_io_mode_', '__SetIOMode_': 'set_io_mode_',
     '___umaskval': '_file_creation_mask', '__fmode': '_default_file_mode',
     '__STKOVERFLOW_': 'report_stack_overflow_',
+    '__doserror_': 'dos_search_status_', '_dosret0_': 'dosret0_',
     '___nheapbeg': '_near_heap_head', '___MiniHeapRover': '_near_heap_rover',
     '___LargestSizeB4MiniHeapRover': '_largest_prior_free_block', '___nheap_clean': '_near_heap_clean',
     '__ExpandDGROUP_': 'expand_dgroup_', '__nmemneed_': 'request_more_heap_', '__STOSB': 'fill_byte_pattern_',
 }
+
+
+def check_interrupt_members(stage, rekit, image, inputs, library):
+    """The source object contains two adjacent functions, each a separate CRT member."""
+    old = library == LEGACY
+    ordinals = (279, 277) if old else (420, 418)
+    probe, = report(rekit, 'omf-candidates', image, stage / 'lib386/dos/clib3r.lib', '--all-code',
+                    '--members', ','.join(map(str, ordinals)))['inputs']
+    require(probe['counts']['compared'] == 2 and not probe['skipped'] and
+            len(probe['matches']) == (2 if old else 0), 'Changed DOS interrupt wrapper controls')
+    if not old:
+        return
+    source, = inputs['dosint']['matches']
+    compiled, = [p for p in source['placements'] if p['wlink']['supported']]
+    by_id = {row['member']['ordinal']: row for row in probe['matches']}
+    fields = []
+    for ordinal, name, offset, size in zip(ordinals, ('int386x_', 'int386_'), (0, 25), (25, 27)):
+        member = by_id[ordinal]
+        pos, = member['placements']
+        require(member['segment'] == dict(source['segment'], size=size) and
+                member['publics'] == [dict(name=name, offset=0, segment=1, local=False)] and
+                pos['address'] == compiled['address'] + offset, 'Changed interrupt wrapper layout')
+        for item in pos['bindings']:
+            require(item['frame'] == 'target' and item['relative'], 'Wrong interrupt call frame')
+            target = item['target']
+            if target['external'] == '__int386x_':
+                target = dict(target, external='dispatch_interrupt_registers_')
+            fields.append(dict(item, site=offset + item['site'], target=target,
+                               frame=dict(group=2, name='FLAT')))
+    require(len(fields) == 3 and fields == compiled['bindings'], 'Wrong interrupt calls')
 
 
 def check_runtime_io(stage, rekit, image, inputs, data, library):
@@ -77,6 +116,7 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
         require(part['segment']['size'] == size and part['segment']['segment'] == field['segment']
                 and pos['offset'] + field['offset'] == base, f'Wrong provider for {name}')
 
+    check_interrupt_members(stage, rekit, image, inputs, library)
     column = 0 if library == LEGACY else 1
     members = {pair[column]: unit for unit, pair in SOURCE_MEMBERS.items()}
     probe, = report(rekit, 'omf-candidates', image, clib, '--all-code',
@@ -94,27 +134,45 @@ def check_runtime_io(stage, rekit, image, inputs, data, library):
             require(public == [dict(segment=1, name=n, offset=0, local=False) for n in names],
                     'Changed near-heap aliases')
             public = [dict(public[0], name='near_allocate_' if unit == 'nearmal' else 'free_')]
+        source_publics = source['publics']
+        if unit == 'dosacc':
+            # The archive offers an alias. Our second public exposes the translation step.
+            require(public == [dict(segment=1, name=n, offset=0, local=False)
+                               for n in ('access_', '_access_')], 'Changed access aliases')
+            require(source_publics[1:] == [dict(segment=1, name='access_translate_', offset=29, local=False)],
+                    'Changed access translation entry')
+            public, source_publics = public[:1], source_publics[:1]
         segment = source['segment']
+        if unit == 'dossstat':
+            require(segment['attributes'] == 0x29, 'Unexpected DOS error source alignment')
+            segment = dict(segment, attributes=0x49)
         if unit == 'rtmemst':
             # Both archives use paragraph alignment for the assembly provider.
             require(segment['attributes'] == 0x29, 'Unexpected memset source alignment')
             segment = dict(segment, attributes=0x69)
-        require(public == source['publics'] and member['segment'] == segment
+        require(public == source_publics and member['segment'] == segment
                 and source['literal_bytes'] == member['literal_bytes'], f'Different {unit} layout')
         pos, = member['placements']
         compiled, = [p for p in source['placements'] if p['wlink']['supported']]
         bindings = []
         for item in pos['bindings']:
             target = item['target']
-            name = target['external']
-            bindings.append(dict(item, target=dict(target, external=CRT_NAMES.get(name, name))))
+            if 'external' in target:
+                name = target['external']
+                target = dict(target, external=CRT_NAMES.get(name, name))
+            if unit in ('dosframe', 'dossstat', 'dosacc'):
+                require(item['frame'] == 'target', 'Changed DOS member frame')
+                item = dict(item, frame=dict(group=1 if unit == 'dosframe' else 2, name='FLAT'))
+            bindings.append(dict(item, target=target))
         require(pos['address'] == compiled['address'] and bindings == compiled['bindings'],
                 f'Different {unit} library fixups')
         size += source['segment']['size']
         sites += len(bindings)
-    expected = ('rtmemst',) if library == CLIB105 else tuple(members[i] for i in sorted(members))
-    require(tuple(members[m['member']['ordinal']] for m in probe['matches']) == expected
-            and (size, sites) == ((24, 1) if library == CLIB105 else (2775, 61)),
+    expected = ({'rtmemst', 'dosframe', 'dosio', 'dosmove', 'dosacc', 'dossstat', 'segread'}
+                if library == CLIB105 else set(SOURCE_MEMBERS))
+    require({members[m['member']['ordinal']] for m in probe['matches']} == expected
+            and len(probe['matches']) == len(expected)
+            and (size, sites) == ((1279, 6) if library == CLIB105 else (4030, 66)),
             'Changed runtime comparison scope')
 
 
@@ -140,6 +198,7 @@ def check_aliases(stage, rekit, image, options, library, link):
                for row in link['aliases']}
     require(aliases == {
         'report_stack_overflow_': ('__STKOVERFLOW_', 1), '_stack_bottom': ('__STACKLOW', 2),
+        'dispatch_interrupt_registers_': ('__int386x_', 1),
         '_file_creation_mask': ('___umaskval', 2), '_default_file_mode': ('__fmode', 2),
         'malloc_': ('near_allocate_', 1), '_nmalloc_': ('near_allocate_', 1), '_nfree_': ('free_', 1),
         '___nheapbeg': ('_near_heap_head', 2), '___MiniHeapRover': ('_near_heap_rover', 2),
@@ -149,6 +208,9 @@ def check_aliases(stage, rekit, image, options, library, link):
 
 
 def layout(unit):
+    if unit in WASM:
+        row = DOS_LAYOUT[WASM[unit]]
+        return row['address'], row['size'], {name: offset for _, offset, name in row['publics']}
     names = WHOLE[unit] if unit in WHOLE else GROUPS[unit][1]
     start = LEAVES[names[0]][0]
     size, entries = 0, {}
@@ -185,7 +247,7 @@ def candidates(stage, rekit, image, demo, library):
         link = proof['wlink_map']
         require(not link['unsupported_inputs'] and not link['diagnostics'] and
                 (link['supported_placements'], link['public_names'], link['referenced_names']) ==
-                (44, 70, 68), 'Incomplete stream map')
+                (51, 81, 73), 'Incomplete stream map')
         require(group['wlink_map']['supported_placements'] == 1, 'Incorrect descriptor close thunk')
         check_aliases(stage, rekit, image, options, library, link)
     return inputs
@@ -212,8 +274,15 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
     inputs = candidates(stage, rekit, image, demo, library)
     entries, data, positions = {}, {}, []
     cursor = 0x10010
+    previous_end = code = 0
     for unit in CODE:
         start, size, names = layout(unit)
+        require(start >= previous_end, f'Overlapping or out-of-order demo unit {unit}')
+        previous_end = start + size
+        code += size
+        # WLINK aligns these two WASM segments to a word. Padding is not source.
+        if not demo and unit in ('dosframe', 'dosio'):
+            cursor += cursor % 2
         pos = placement(inputs[unit], unit, size, names, demo, start if demo else cursor)
         for name, offset in names.items():
             require(name not in entries, f'Repeated public {name}')
@@ -238,9 +307,21 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
             require(not pos['bindings'], f'Unexpected {unit} fixups')
 
     # Calls from the stream layer and the runtime share this single public.
-    destinations = dict(entries, malloc_=entries['near_allocate_'])
+    destinations = dict(entries, malloc_=entries['near_allocate_'],
+                        dispatch_interrupt_registers_=entries['__int386x_'])
     uses, fields = Counter(), defaultdict(list)
+    code_sites = 0
     for pos in positions:
+        if pos['address'] == entries['__int386x_']:
+            # Both LE pointers land at the start of the 256 three-byte vector slots.
+            base = pos['address'] - 0x10000
+            require([item['site'] for item in pos['bindings']] == [62, 181] and all(
+                not item['relative'] and item['frame'] == dict(group=1, name='FLAT') and
+                item['object'] == 1 and item['target']['segment'] == 1 and
+                item['addend'] == 222 and item['offset'] == base + 222
+                for item in pos['bindings']), 'Wrong interrupt vector table')
+            code_sites += len(pos['bindings'])
+            continue
         for field in pos['bindings']:
             name = field['target']['external']
             if field['relative']:
@@ -261,13 +342,16 @@ def check_image(stage, rekit, image, *, library=None, demo=False):
             and fields['_near_heap_clean'] == [0, 0], 'Wrong heap calls or clean flags')
     require(fields['_static_streams'] == [0, 520] and fields['_dos_errno_values'] == [-3] and
             fields['_descriptor_defaults'] == [0, 84, 84, 84, 84], 'Changed table access')
+    require(uses['dispatch_interrupt_registers_'] == uses['segread_'] == uses['int386x_'] ==
+            uses['dos_search_status_'] == 1, 'Changed DOS interrupt or I/O calls')
     require(uses['sopen_'] == 2 and fields['_file_creation_mask'] == [0] and
             fields['_default_file_mode'] == [0, 0, 0], 'Wrong shared open path')
     if not demo:
         check_runtime_io(stage, rekit, image, inputs, data, library)
-    result = dict(code=cursor - 0x10010, publics=len(entries), calls=sum(uses.values()),
-                  absolute=sum(map(len, fields.values())))
-    require(result == dict(code=5861, publics=65, calls=123, absolute=52), 'Changed stream coverage')
+    result = dict(code=code, publics=len(entries), calls=sum(uses.values()),
+                  absolute=sum(map(len, fields.values())) + code_sites, code_sites=code_sites)
+    require(result == dict(code=7168, publics=76, calls=129, absolute=54, code_sites=2),
+            'Changed stream coverage')
     return result
 
 
@@ -275,6 +359,8 @@ def verify(stage, rekit, reference=None, controls=None):
     data_scopes(stage, rekit, controls, STORAGE, DATA_SIGNATURE)
     if controls:
         for unit in CODE:
+            if unit in WASM:
+                continue  # The flat build uses the same includes with mixed C ownership.
             name = unit + '.obj'
             require(parsed_leaf_object((stage / name).read_bytes()) ==
                     parsed_leaf_object((controls / name).read_bytes()), f'{name} differs from exact build')

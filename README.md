@@ -18,7 +18,7 @@ The source figures use the **Default (10.5)** build.
 | Restored C | **90.258%** | `█████████████████████▋░░` |
 | ASM to reconstruct | **2.075%** | `▌░░░░░░░░░░░░░░░░░░░░░░░` |
 | ASM to keep | **4.190%** | `█░░░░░░░░░░░░░░░░░░░░░░░` |
-| WMAKE / WLINK | **74.774%** | `██████████████████░░░░░░` |
+| WMAKE / WLINK | **75.090%** | `██████████████████░░░░░░` |
 | Precompiled libraries | **2.191%** | `▌░░░░░░░░░░░░░░░░░░░░░░░` |
 
 <details>
@@ -70,13 +70,13 @@ Precompiled libraries supply 0 CODE bytes (0%). Assembly fallbacks replace the
 <details>
 <summary>How the WMAKE and WLINK trials were counted</summary>
 
-WMAKE built 310,044 distinct CODE bytes (74.774%).
-WLINK placed 310,044 of those bytes (74.774% of demo CODE)
+WMAKE built 311,351 distinct CODE bytes (75.090%).
+WLINK placed 311,351 of those bytes (75.090% of demo CODE)
 in isolated DOS/4G executables with native LE relocations.
 The table counts each demo byte once, even when several trials use it.
 
-The linked ranges contain **17,862 of 22,549 unique LE relocation
-sites in demo CODE (79.214%)**. This measures the
+The linked ranges contain **17,864 of 22,549 unique LE relocation
+sites in demo CODE (79.223%)**. This measures the
 subsystems tested with WLINK. The full executable still uses Python to
 place the objects and emit all 23,359 LE records. Cross-page records
 count once per site. The 801 sites outside CODE are excluded.
@@ -105,7 +105,7 @@ count once per site. The 801 sites outside CODE are excluded.
 | Multiplayer gameplay and input | WLINK | 14,211 | 836 |
 | Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |
 | Level scripts and gameplay | WLINK | 7,441 | 532 |
-| Stream and DOS file services | WLINK | 5,861 | 52 |
+| Stream and DOS file services | WLINK | 7,168 | 54 |
 
 Each demo byte counts once. The three interpolation link orders use the same
 objects. The slope, collision and geometry trials reuse the 823-byte
@@ -134,10 +134,10 @@ The script trial keeps 21 empty board hooks distinct. Gameplay dispatch,
 projectiles, floating sprites, teleporters, board save and restore, loading
 and status use shared game state. Temporary callbacks for boards 3 and 4
 are excluded.
-The stream trial links 65 entries, the DOS error table, descriptor defaults
-and near-heap state. WLINK resolves allocation, release and the pointer
-into the descriptor table. Support
-code from CLIB3R and the test harness are excluded from this total.
+The stream trial links 76 entries, the DOS error table, descriptor defaults
+and near-heap state. WLINK resolves allocation, release, the descriptor
+pointer and both references to the interrupt vector table. The total
+excludes the test harness, CLIB3R support code and linker padding.
 The network trial includes
 the two engine heap wrappers and all 15 packet exits. The multiplayer
 trial links that same library to input, frame processing, packet reception,

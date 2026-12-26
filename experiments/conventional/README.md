@@ -925,7 +925,7 @@ verification inputs.
 
 ## Linked stream and DOS file services
 
-`streams` links 41 restored CODE objects in [demo order](streams.rsp).
+`streams` links 48 restored CODE objects in [demo order](streams.rsp).
 The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
 call the same descriptor and buffer services as the other entries.
 The first eight objects reproduce 1,824 consecutive bytes starting at
@@ -935,7 +935,7 @@ at `0x6467b`. Several of these objects also supply small pieces of other
 routines in the exact build. Only complete source objects count here.
 
 The [link harness](iohost.c) supplies an empty main and temporary
-runtime state. Of 123 calls and tail jumps, 117 resolve inside the
+runtime state. Of 129 calls and tail jumps, 123 resolve inside the
 restored objects. The six external calls allocate or release a block,
 grow DGROUP, request more memory, fill a byte pattern or report stack
 overflow. Both linkers select the same 28 CLIB3R members.
@@ -943,7 +943,7 @@ overflow. Both linkers select the same 28 CLIB3R members.
 The [near-heap wrappers](../../docs/EXACT-BUILD.md#near-heap-and-memory-fill)
 replace the `nmalloc`, `nfree` and `set386` members. `initfile` and
 `grownear` call the same allocation and release entries as the stream layer.
-The verifier checks all 13 aliases against the consumers in both source
+The verifier checks all 14 aliases against the consumers in both source
 objects and archive members. Thirteen independent DATA references from
 allocation and release locate the [three zeroed heap variables](../../src/runtime/near_heap_defaults.c).
 The five-byte close thunk is checked separately because its candidate
@@ -966,6 +966,25 @@ post-link check verifies the two provider segments and public offsets
 in each image. It also compares seven complete I/O members against the
 [historical library controls](../../docs/EXACT-BUILD.md#raw-descriptors-and-file-creation).
 
+Four objects from `segread` through `access` cover the 249 bytes at
+`0x63072`. The C interrupt wrappers call the WASM dispatcher through
+`dispatch_interrupt_registers_=__int386x_`. WLINK emits the two absolute
+references to the vector table at byte 222 of the dispatcher. The DOS
+read and write entries share a relative call to `dos_search_status_`.
+
+The flat NASM and relocatable WASM builds share the [interrupt routines](../../src/runtime/dosframe.inc),
+[segment I/O](../../src/runtime/dosio.inc) and [far move](../../src/runtime/dosmove.inc).
+These three whole objects supply 1,137 bytes from assembly in this trial.
+The default exact build takes 1,092 of those bytes from CLIB3R and keeps
+the other 45 in C objects. Linking the assembly adds no restored C credit.
+
+The verifier compares the linked source against 18 complete 10.0a members
+(4,082 bytes, 69 fixups) and seven 10.5 members (1,279 bytes, six fixups).
+The 10.0a archive splits the 52-byte C interrupt object into two entries
+of 25 and 27 bytes. The check compares their individual publics and all
+three calls. It also distinguishes the two archive names at offset zero
+of `access` from the source translation helper at offset 29.
+
 The [descriptor defaults](../../src/runtime/dos_descriptor_defaults.c)
 begin with a count and 20 mode words. WLINK resolves the final pointer
 to the first mode word. The mode routines reference the count at byte
@@ -983,11 +1002,13 @@ python experiments/conventional/check_streams.py $a $rekit --repeat $b --referen
 ```
 
 Add `-Watcom100a $kit` to both builds to compare historical links.
-Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 45
-objects and each executable. WLINK 10.5 emits 182 LE records and WLINK
-10.0 emits 183, each at a distinct site. The [post-link checks](check_streams.py)
-verify 5,861 CODE bytes, 65 public entries, 52 absolute references in
-CODE and one pointer in 120 bytes of initialized DATA. The five-byte
+Both trials keep WCC386 and WASM 10.5 fixed. Fresh stages reproduced
+all 52 objects and each executable. WLINK 10.5 emits 185 LE records at
+184 sites and WLINK 10.0 emits 186 at 185 sites. One site crosses a page
+boundary in each link. The [post-link checks](check_streams.py) verify
+7,168 CODE bytes, 76 public entries, 54 absolute references in CODE and
+one pointer in 120 bytes of initialized DATA. The two bytes WLINK adds
+to align the dispatcher and DOS I/O objects are excluded from coverage. The five-byte
 `close` transfer has multiple literal matches. Its destination identifies
 the jump to the restored descriptor close routine. The trial excludes
 all host and vendor code from the source totals.

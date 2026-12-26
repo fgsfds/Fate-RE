@@ -3,11 +3,13 @@ name streams.exe
 option verbose
 option map=streams.map
 file openflag.obj,rtdoopen.obj,rtclose.obj,rtfread.obj,rtfclose.obj,rttmp.obj,rtdocls.obj,rtfwrite.obj
-file nearmal.obj,rtmemst.obj,rtopen.obj,rtlseek.obj,rtread.obj,dosfree.obj,clthunk.obj,rtwrite.obj,asciiup.obj,stdwrap.obj,rtgetch.obj,rtflen.obj
-file asciilow.obj,errno.obj,alstream.obj,rtrecycl.obj,rtfseek.obj,strmbuf.obj,rawread.obj
-file rtfgetc.obj,pspsel.obj,rtflush.obj,cldesc.obj,rtfputc.obj,isatty.obj,doserrno.obj,iomode.obj
-file rtstack.obj,erraddr.obj,rttell.obj,conread.obj,dwrite.obj,dosunlnk.obj
+file nearmal.obj,rtmemst.obj,rtopen.obj,rtlseek.obj,rtread.obj,dosfree.obj,clthunk.obj,rtwrite.obj
+file asciiup.obj,stdwrap.obj,rtgetch.obj,segread.obj,dosint.obj,dosmove.obj,dosacc.obj,rtflen.obj
+file asciilow.obj,errno.obj,alstream.obj,rtrecycl.obj,rtfseek.obj,strmbuf.obj,rawread.obj,rtfgetc.obj
+file pspsel.obj,rtflush.obj,cldesc.obj,rtfputc.obj,isatty.obj,doserrno.obj,iomode.obj,rtstack.obj
+file dosframe.obj,erraddr.obj,rttell.obj,conread.obj,dwrite.obj,dosunlnk.obj,dosio.obj,dossstat.obj
 file iohost.obj,errvals.obj,dosdesc.obj,heapvars.obj
+alias dispatch_interrupt_registers_=__int386x_
 alias report_stack_overflow_=__STKOVERFLOW_
 alias _stack_bottom=__STACKLOW
 alias _file_creation_mask=___umaskval

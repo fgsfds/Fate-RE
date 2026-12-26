@@ -351,6 +351,7 @@ class CoverageRendering(unittest.TestCase):
         scripts += (0x134c2 - 0x13115) + (0x13860 - 0x136af) + (0x14897 - 0x13d9f)
         streams = (0x60b2b - 0x6040b) + (0x61768 - 0x6126d) + 5 + 465 + 14 + 52 + 29 + 61
         streams += (0x64cfb - 0x6467b) + (0x657ed - 0x656f3) + 9 + 12 + 17 + 29 + 124 + 31
+        streams += (0x6316b - 0x63072) + 990 + 49 + 19
         self.assertEqual(linked, streams + scripts + playback + other_links + collision - 823 +
                          13259 + 1886 + geometry + renderer +
                          startup + frontend + menus + network + 5055 + drawing + updates + slots + hmi + multiplayer)
@@ -358,8 +359,8 @@ class CoverageRendering(unittest.TestCase):
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('74.774%).\nWLINK placed', details)
-        self.assertIn('74.774% of demo CODE', details)
+        self.assertIn('75.090%).\nWLINK placed', details)
+        self.assertIn('75.090% of demo CODE', details)
         self.assertIn('| Map editor | WLINK | 6,596 | 124 |', details)
         self.assertIn('| Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 18,543 | 324 |', details)
@@ -371,10 +372,10 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('| HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |', details)
         self.assertIn('| Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |', details)
         self.assertIn('| Level scripts and gameplay | WLINK | 7,441 | 532 |', details)
-        self.assertIn('| Stream and DOS file services | WLINK | 5,861 | 52 |', details)
+        self.assertIn('| Stream and DOS file services | WLINK | 7,168 | 54 |', details)
         self.assertIn('| Multiplayer gameplay and input | WLINK | 14,211 | 836 |', details)
-        self.assertIn('17,862 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (79.214%)', details)
+        self.assertIn('17,864 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (79.223%)', details)
         self.assertIn('| Cache, networking and DPMI | WLINK | 11,891 | 709 |', details)
         self.assertIn('| Presentation, sound and settings | WLINK | 12,888 | 576 |', details)
         self.assertIn('| Startup and gameplay | WLINK | 4,497 | 274 |', details)

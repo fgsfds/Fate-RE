@@ -56,7 +56,7 @@ $external = @{
 $legacyLink = $Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'slopes', 'geometry', 'collide', 'render', 'startup', 'defaults', 'updates', 'scripts', 'streams', 'paths' -and $Watcom100a
 foreach ($path in $external.Keys) {
     if (($archiveOnly -or $legacyLink) -and $path -notin 'binw/wmake.exe', 'binw/wlib.exe' -and
-        !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates', 'hmi' -and $path -eq 'binw/wasm.exe')) { continue }
+        !($Target -in 'slopes', 'geometry', 'collide', 'render', 'updates', 'hmi', 'streams' -and $path -eq 'binw/wasm.exe')) { continue }
     Copy-PinnedInput (Join-Path $Watcom $path) $path $external[$path]
 }
 
@@ -503,10 +503,11 @@ if ($Target -in 'slopes', 'geometry') {
 }
 if ($Target -eq 'streams') {
     $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls', 'rtfwrite',
-                    'nearmal', 'rtmemst', 'rtopen', 'rtlseek', 'rtread', 'dosfree', 'clthunk', 'rtwrite', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
-                    'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread',
-                    'rtfgetc', 'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode',
-                    'rtstack', 'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk',
+                    'nearmal', 'rtmemst', 'rtopen', 'rtlseek', 'rtread', 'dosfree', 'clthunk', 'rtwrite',
+                    'asciiup', 'stdwrap', 'rtgetch', 'segread', 'dosint', 'dosmove', 'dosacc', 'rtflen',
+                    'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread', 'rtfgetc',
+                    'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode', 'rtstack',
+                    'dosframe', 'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk', 'dosio', 'dossstat',
                     'iohost', 'errvals', 'dosdesc', 'heapvars'
     $sources = @{
         'src/runtime/parse_stdio_mode.c' = 'openflag.c'
@@ -559,6 +560,17 @@ if ($Target -eq 'streams') {
         'src/runtime/refill_stream_buffer.c' = 'rtfillb.c'
         'src/runtime/seek_within_buffer.c' = 'bufseek.c'
         'src/runtime/rtstream.h' = 'rtstream.h'
+        'src/fate/dpmiregs.h' = 'dpmiregs.h'
+        'src/runtime/segread.c' = 'segread.c'
+        'src/runtime/dos_interrupt.c' = 'dosint.c'
+        'src/runtime/dos_access.c' = 'dosacc.c'
+        'src/runtime/dos_search_status.c' = 'dossstat.c'
+        'src/runtime/dosio.inc' = 'dosio.inc'
+        'src/runtime/dosframe.inc' = 'dosframe.inc'
+        'src/runtime/dosmove.inc' = 'dosmove.inc'
+        'experiments/conventional/dosio.asm' = 'dosio.asm'
+        'experiments/conventional/dosframe.asm' = 'dosframe.asm'
+        'experiments/conventional/dosmove.asm' = 'dosmove.asm'
         'experiments/conventional/iohost.c' = 'iohost.c'
         'experiments/conventional/streams.rsp' = 'streams.rsp'
     }
@@ -926,14 +938,6 @@ $sourceTime = [datetime]::new(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Local)
 if ($Target -eq 'render') {
     (Get-Item -LiteralPath (Join-Path $stage 'raster.asm')).LastWriteTime = $sourceTime
 }
-if ($Target -eq 'hmi') {
-    foreach ($item in 'mixserv.asm', 'mixbody.inc') {
-        (Get-Item -LiteralPath (Join-Path $stage $item)).LastWriteTime = $sourceTime
-    }
-    $mixIncludes = @(Get-Content -LiteralPath (Join-Path $stage 'mixserv.asm') | ForEach-Object {
-        if ($_ -match '^\s*include\s+(\S+)') { $Matches[1] }
-    })
-}
 # The DOS build selects short include names. The alternate long forms in
 # those same sources must map to the very same staged files.
 $aliases = @{}
@@ -943,7 +947,17 @@ if ($Target -in 'palette', 'frontend', 'menus', 'hmi', 'netlink', 'syncplay', 'g
     }
 }
 $includes = @{}
-if ($Target -eq 'hmi') { $includes['mixserv.asm'] = $mixIncludes }
+if ($Target -in 'hmi', 'streams') {
+    $assemblyFiles = Get-ChildItem -LiteralPath $stage -File | Where-Object { $_.Extension -in '.asm', '.inc' }
+    foreach ($file in $assemblyFiles) {
+        $file.LastWriteTime = $sourceTime
+        $includes[$file.Name] = @(foreach ($line in Get-Content -LiteralPath $file.FullName) {
+            if ($line -notmatch '^\s*include\s+(\S+)') { continue }
+            if ($Matches[1] -notin $assemblyFiles.Name) { throw "$($file.Name) includes missing file $($Matches[1])" }
+            $Matches[1]
+        })
+    }
+}
 foreach ($file in $files) {
     $file.LastWriteTime = $sourceTime
     $includes[$file.Name] = @()
@@ -982,7 +996,8 @@ if ($isolated) {
         }
     } elseif ($Target -in 'scripts', 'streams') {
         foreach ($object in $orderedUnits) {
-            Assert-UnitInputs $object (Get-UnitInputs "$object.c")
+            $source = if ($includes.ContainsKey("$object.asm")) { "$object.asm" } else { "$object.c" }
+            Assert-UnitInputs $object (Get-UnitInputs $source)
         }
     } elseif ($Target -eq 'paths') {
         foreach ($object in 'brdpath', 'navdata', 'pathhost', 'routesec', 'rtehost') {

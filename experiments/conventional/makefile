@@ -184,11 +184,21 @@ dosunlnk.obj : dosunlnk.c
 dosdesc.obj : dosdesc.c dosmode.h
     $(CC) dosdesc.c /4r /s /or /os /bt=dos /fo=$@
 
+# The runtime's far copy follows the C register wrappers with byte alignment.
+segread.obj : segread.c dpmiregs.h
+dosint.obj : dosint.c dpmiregs.h
+dosmove.obj : dosmove.asm dosmove.inc
+dosacc.obj : dosacc.c
+dosframe.obj : dosframe.asm dosframe.inc
+dosio.obj : dosio.asm dosio.inc
+dossstat.obj : dossstat.c
+
 streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj rtfwrite.obj &
-              nearmal.obj rtmemst.obj rtopen.obj rtlseek.obj rtread.obj dosfree.obj clthunk.obj rtwrite.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
-              asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj &
-              rtfgetc.obj pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj &
-              rtstack.obj erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj &
+              nearmal.obj rtmemst.obj rtopen.obj rtlseek.obj rtread.obj dosfree.obj clthunk.obj rtwrite.obj &
+              asciiup.obj stdwrap.obj rtgetch.obj segread.obj dosint.obj dosmove.obj dosacc.obj rtflen.obj &
+              asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj rtfgetc.obj &
+              pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj rtstack.obj &
+              dosframe.obj erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj dosio.obj dossstat.obj &
               iohost.obj errvals.obj dosdesc.obj heapvars.obj streams.rsp
     $(LD) @streams.rsp
 
