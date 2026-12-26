@@ -8,7 +8,8 @@ AI performed the entire restoration. The original game and engine are the work o
 
 **100% binary match.** The rebuilt DOS executable matches all 741,347 bytes
 of the demo, including 23,359 LE relocation records. Source recovery continues
-on `main`. All percentages in the chart use the demo's CODE segment as the denominator.
+on `main`. The table shows each measure as a share of the demo's CODE segment.
+The source figures use the **Default (10.5)** build.
 
 <!-- code-attribution:start -->
 
@@ -18,15 +19,16 @@ on `main`. All percentages in the chart use the demo's CODE segment as the denom
 | ASM to reconstruct | **2.075%** | `▌░░░░░░░░░░░░░░░░░░░░░░░` |
 | ASM to keep | **4.190%** | `█░░░░░░░░░░░░░░░░░░░░░░░` |
 | WMAKE / WLINK | **74.774%** | `██████████████████░░░░░░` |
-
-**Remaining assembly 6.265%** (25,978 bytes) · **Precompiled libraries 2.191%** (9,084 bytes)
+| Precompiled libraries | **2.191%** | `▌░░░░░░░░░░░░░░░░░░░░░░░` |
 
 <details>
-<summary>CODE attribution and precompiled libraries</summary>
+<summary>Default and mixed builds, assembly and precompiled libraries</summary>
 
-Of 414,639 CODE bytes, the default build uses 10,921 standalone assembly bytes
+**Default (10.5)** uses the Watcom compiler included in this repository.
+Of 414,639 CODE bytes, 10,921 standalone assembly bytes
 (2.634%, including tables and alignment) and 15,057 inline bytes
-(3.631%). Together they make up the remaining assembly.
+(3.631%) make up the remaining assembly.
+Together they account for **6.265%** (25,978 bytes).
 
 **ASM to keep** covers 17,373 bytes supported by [historical assembly](docs/RECONSTRUCTION.md#when-to-keep-assembly)
 or matching inline helpers, including their tables and alignment.
@@ -39,14 +41,29 @@ C generated **374,246 instruction bytes (90.258%)**.
 Compiler tables and alignment account for 5,331 more bytes.
 All CODE bytes are now accounted for.
 
-Precompiled CODE comes from Watcom GRAPH.LIB (3,035), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,877).
+Precompiled libraries supply **9,084 CODE bytes** (2.191%).
+The selected members come from Watcom GRAPH.LIB (3,035), Watcom CLIB3R.LIB (1,172), Watcom EMU387.LIB (4,877).
 These bytes count separately from both assembly and restored C.
 The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match 18,942 CODE bytes.
 Our source supplies the other 9,858 bytes of those members.
 
+[Watcom 10.5 can also build with 0% precompiled CODE](docs/EXACT-BUILD.md#watcom-105-without-precompiled-code).
+The assembly fallbacks bring source assembly to 8.456% without changing the C share.
+
 **Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)
 supply 91,006 and 4,519 bytes respectively. GRAPH.LIB supplies
 9,406 bytes of font data outside CODE.
+
+**[Mixed (10.5 + 10.0a)](docs/EXACT-BUILD.md#optional-watcom-100a-modules)**
+recompiles 31 functions in 25 complete units with Watcom 10.0a.
+The other C units still use 10.5. Both builds match the same demo byte for byte.
+
+It uses **36,426 assembly bytes (8.785%)**,
+including 20,005 standalone (4.825%)
+and 16,421 inline (3.960%).
+Precompiled libraries supply 0 CODE bytes (0%). Assembly fallbacks replace the
+9,084 library bytes in the default build. The 10.0a units use
+1,364 more inline assembly bytes.
 
 </details>
 
@@ -132,32 +149,13 @@ for commands, verification results and the [relocation count](experiments/conven
 </details>
 <!-- code-attribution:end -->
 
-The [optional Watcom 10.0a build](docs/EXACT-BUILD.md#optional-watcom-100a-modules)
-also matches the demo. It compiles thirty complete functions in
-twenty-four units, including [opaque and masked walls](src/engine/wall_columns.c),
-[planar text](src/engine/print_text_16.c),
-[packet reception](src/fate/receive_packets.c),
-[frame presentation](src/engine/nextpage.c),
-[ray tracing, tag search and intersections](src/engine/hitscan.c),
-the [textured map](src/engine/drawmapview.c),
-[sprite rotation](src/engine/rotated_sprite.c),
-[world sprites](src/engine/world_sprite.c), [sector scanning](src/engine/sector_scan.c),
-[wall rendering](src/engine/wall_bunch.c), [vertical collision](src/engine/vertical_range.c),
-[sliding and collision lines](src/engine/clip_lines.c),
-[wall separation](src/engine/wall_push.c) and the
-[gameplay frame](src/fate/render_gameplay_frame.c).
-The historical build has 36,930 assembly bytes (8.907%), including
-20,434 standalone (4.928%) and 16,496 inline (3.978%).
-It selects no precompiled CODE (0%).
-The chart's source breakdown describes the bundled build. Each profile counts
-its own emitted code. Several complete historical units retain original
-inline helpers where the bundled build uses smaller C fragments.
-
 The `assembly` branch preserves the earlier assembly reconstruction.
 
 ## Project goals
 
 Continue matching C restoration while preserving original hand assembly.
+Aim for **0% precompiled CODE** in the default build. Prefer verified
+[source-built libraries](docs/BINARY-DEPENDENCIES.md) wherever possible.
 Develop a [conventional WMAKE and WLINK build](docs/HISTORICAL-LINKING.md#conventional-build-migration)
 alongside the exact build. The current image still depends on a custom packer.
 Switch defaults only after a clean source build generates native LE relocations

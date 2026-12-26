@@ -22,7 +22,8 @@
   Report selected precompiled libraries separately for each build.
   Preserve source attribution and licenses.
 - Apply the [binary dependency policy](docs/BINARY-DEPENDENCIES.md).
-  Keep source-built objects distinct from verified vendor dependencies.
+  Aim for zero precompiled CODE. Prefer verified source-built libraries
+  and count any selected vendor dependencies separately.
   Extracted game objects are temporary. Count neither extracts nor reused
   binaries as recovered source. Preserve supported original hand assembly.
 - Follow the [conventional build migration](docs/HISTORICAL-LINKING.md#conventional-build-migration).

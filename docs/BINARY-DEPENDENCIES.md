@@ -13,7 +13,7 @@ results.
 | Build engine, cache and multiplayer | Prefer the closest verified historical sources. Preserve attribution and [Build terms](../BUILDLIC.TXT). Use precompiled snapshots to test versions and ABI. |
 | Original hand assembly | Preserve the symbolic routines and data. Emit relocatable objects, including the original instruction encodings, ABI, alignment and patchable operands. |
 | Assembly standing in for compiled code | Continue restoring readable C for owned code. Keep inline instructions visible in the accounting. |
-| Compiler runtime, standard, graphics, audio and other SDK libraries | An authentic unmodified matching binary can remain permanently when its use is authorized. Prefer that to reimplementing the library. Reconstruct missing portions when necessary. |
+| Compiler runtime, standard, graphics, audio and other SDK libraries | Aim for zero precompiled CODE. Prefer verified builds from authorized source. A matching, unmodified vendor library may remain when source is unavailable or fails verification and use of the library is authorized. |
 | DOS extender and loader | Prefer the authentic stub processed by the vendor linker and the matching runtime. Distinguish an external runner from bytes inside the executable. |
 | Unknown material | Record the range and unresolved evidence. Investigate before assigning a vendor, an original language or source credit. |
 
@@ -24,6 +24,12 @@ hash, exact scope, missing symbols, replacement task and deletion test.
 Block final acceptance while any such dependency is required. Rebuilding a
 source unit into a library preserves its source attribution. An OBJ suffix,
 an archive entry or a matching checksum alone cannot establish origin.
+
+The fifth README row counts only precompiled library CODE used by the
+default build. It excludes font DATA, the DOS stub, build tools and
+unselected comparison members. Replacing a library with an existing
+assembly fallback changes the provider and increases source assembly.
+Only newly verified compiler output counts as additional C.
 
 ## Admission and accounting
 

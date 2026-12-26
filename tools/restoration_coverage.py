@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from build_watcom100a import MODULES as WATCOM100A_MODULES
 from code_attribution import assembly_bytes, default_library_counts
 from compare_exe import TARGET_SHA256
 from restoration_diagram import progress_table, trial_details
@@ -454,6 +455,8 @@ def read_attribution_audit():
               'standalone_assembly', 'unattributed')
     if (audit['target_sha256'] != TARGET_SHA256 or audit['code_bytes'] != 414639
             or sum(audit[field] for field in fields) != audit['code_bytes']
+            or type(audit['watcom100a_inline_delta']) is not int
+            or not -audit['inline_assembly'] <= audit['watcom100a_inline_delta'] <= audit['compiler_instructions']
             or any(audit[field] < 0 for field in fields)):
         raise ValueError('Invalid compiler attribution audit')
     return audit
@@ -522,6 +525,11 @@ def initialized_bytes(data):
     return c_data, asm_data
 
 
+def historical_assembly(standalone, inline):
+    """The optional build uses the assembly fallbacks and swaps complete compiler units."""
+    return assembly_bytes(standalone, inline + AUDIT['watcom100a_inline_delta'], 0)
+
+
 def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initialized):
     c_data, asm_data = initialized
     total = AUDIT['code_bytes']
@@ -529,24 +537,27 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
     reused = sum(n for _, n in libraries)
     counts = assembly_bytes(asm_bytes, INLINE_BYTES, reused)
     standalone, known = counts['standalone'], counts['combined']
+    historical = historical_assembly(asm_bytes, INLINE_BYTES)
+    delta = historical["inline"] - INLINE_BYTES
+    direction = 'more' if delta >= 0 else 'fewer'
+    functions = sum(len(module.regions) for module in WATCOM100A_MODULES)
     if not reused <= matched <= total:
         raise ValueError('Invalid complete library match size')
-    members = ', '.join(f'{label} ({size:,})' for label, size in libraries)
+    members = ', '.join(f'{label} ({size:,})' for label, size in libraries if size)
     return '\n'.join((ATTR_START,
         '',
         progress_table(dict(AUDIT, compiler_instructions=compiler, standalone_assembly=asm_bytes,
                             inline_assembly=INLINE_BYTES, compiler_tables_and_alignment=COMPILER_TABLE_BYTES,
                             unattributed=UNATTRIBUTED_BYTES), libraries),
         '',
-        f'**Remaining assembly {100*known/total:.3f}%** ({known:,} bytes) · '
-        f'**Precompiled libraries {100*reused/total:.3f}%** ({reused:,} bytes)',
-        '',
         '<details>',
-        '<summary>CODE attribution and precompiled libraries</summary>',
+        '<summary>Default and mixed builds, assembly and precompiled libraries</summary>',
         '',
-        f'Of {total:,} CODE bytes, the default build uses {standalone:,} standalone assembly bytes',
+        '**Default (10.5)** uses the Watcom compiler included in this repository.',
+        f'Of {total:,} CODE bytes, {standalone:,} standalone assembly bytes',
         f'({100*standalone/total:.3f}%, including tables and alignment) and {INLINE_BYTES:,} inline bytes',
-        f'({100*INLINE_BYTES/total:.3f}%). Together they make up the remaining assembly.',
+        f'({100*INLINE_BYTES/total:.3f}%) make up the remaining assembly.',
+        f'Together they account for **{100*known/total:.3f}%** ({known:,} bytes).',
         '',
         f'**ASM to keep** covers {AUDIT["preserved_assembly"]:,} bytes supported by [historical assembly](docs/RECONSTRUCTION.md#when-to-keep-assembly)',
         'or matching inline helpers, including their tables and alignment.',
@@ -560,14 +571,29 @@ def readme_attribution_text(asm_bytes, libraries, font_bytes, matched, initializ
         (f'Unattributed code accounts for {UNATTRIBUTED_BYTES:,} bytes ({100*UNATTRIBUTED_BYTES/total:.3f}%).'
          if UNATTRIBUTED_BYTES else 'All CODE bytes are now accounted for.'),
         '',
-        f'Precompiled CODE comes from {members}.',
+        f'Precompiled libraries supply **{reused:,} CODE bytes** ({100*reused/total:.3f}%).',
+        f'The selected members come from {members}.' if reused else 'All CODE comes from source.',
         'These bytes count separately from both assembly and restored C.',
         f'The [complete library members](docs/BINARY-DEPENDENCIES.md#complete-library-matches) match {matched:,} CODE bytes.',
         f'Our source supplies the other {matched-reused:,} bytes of those members.',
         '',
+        '[Watcom 10.5 can also build with 0% precompiled CODE](docs/EXACT-BUILD.md#watcom-105-without-precompiled-code).',
+        f'The assembly fallbacks bring source assembly to {100*(known+reused)/total:.3f}% without changing the C share.',
+        '',
         f'**Initialized DATA** is tracked separately. [C objects and assembly](docs/RECONSTRUCTION.md)',
         f'supply {c_data:,} and {asm_data:,} bytes respectively. GRAPH.LIB supplies',
         f'{font_bytes:,} bytes of font data outside CODE.',
+        '',
+        '**[Mixed (10.5 + 10.0a)](docs/EXACT-BUILD.md#optional-watcom-100a-modules)**',
+        f'recompiles {functions} functions in {len(WATCOM100A_MODULES)} complete units with Watcom 10.0a.',
+        'The other C units still use 10.5. Both builds match the same demo byte for byte.',
+        '',
+        f'It uses **{historical["combined"]:,} assembly bytes ({100*historical["combined"]/total:.3f}%)**,',
+        f'including {historical["standalone"]:,} standalone ({100*historical["standalone"]/total:.3f}%)',
+        f'and {historical["inline"]:,} inline ({100*historical["inline"]/total:.3f}%).',
+        'Precompiled libraries supply 0 CODE bytes (0%). Assembly fallbacks replace the',
+        f'{reused:,} library bytes in the default build. The 10.0a units use',
+        f'{abs(delta):,} {direction} inline assembly bytes.',
         '',
         '</details>',
         '',

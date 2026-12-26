@@ -1,10 +1,36 @@
+import argparse
 import unittest
+from unittest.mock import patch
 
 import historical_vendor as vendor
 from research_historical_vendor import positions, generate_vendor
 
 
 class HistoricalVendorTests(unittest.TestCase):
+    def test_source_only_code_keeps_font_data_and_skips_all_vendor_code(self):
+        import build_object_images as images
+        parser = argparse.ArgumentParser()
+        images.add_code_option(parser)
+        self.assertTrue(parser.parse_args([]).precompiled_code)
+        args = parser.parse_args(['--no-precompiled-code'])
+        self.assertFalse(args.precompiled_code)
+        code = b'x' * images.CODE_SIZE
+        data = b'y' * images.DATA_SIZE
+        with patch.object(images, 'code_images', return_value=[(images.CODE_RAW, code)]) as compiler, \
+             patch.object(images, 'data_images', return_value=[(images.DATA_RAW, data)]) as initialized, \
+             patch.object(images.Path, 'read_bytes', side_effect=AssertionError('unexpected archive read')), \
+             patch.object(vendor, 'bind_members', side_effect=AssertionError('unexpected library binding')):
+            result = images.build('objects', 'asm', b'fonts', precompiled_code=args.precompiled_code)
+        self.assertEqual(result, (code, data))
+        compiler.assert_called_once_with('objects', 'asm')
+        initialized.assert_called_once_with('objects', 'asm', b'fonts')
+
+    def test_source_only_code_rejects_explicit_vendor_selections(self):
+        from build_object_images import build
+        for selection in [dict(runtime_library=b''), dict(vendor_libraries={'math': b'archive'})]:
+            with self.subTest(selection=selection), self.assertRaisesRegex(ValueError, 'no-precompiled-code'):
+                build(None, None, None, precompiled_code=False, **selection)
+
     def test_all_vendor_owners_follow_current_assembly(self):
         from build_object_images import read_inventory
         from sync_historical_crt_owners import sync_owners

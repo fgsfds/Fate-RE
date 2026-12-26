@@ -49,7 +49,7 @@ def linked_sites():
 
 
 def progress_table(audit, libraries):
-    """Four independent shares of demo CODE, readable as plain text and on GitHub."""
+    """Report the default source and library shares alongside independent WLINK coverage."""
     total = audit['code_bytes']
     compiler = audit['compiler_instructions']
     tables = audit['compiler_tables_and_alignment']
@@ -71,7 +71,8 @@ def progress_table(audit, libraries):
 
     rows = ['| Measure | Share of CODE | Progress |', '| --- | ---: | --- |']
     for name, count in (('C', compiler), ('ASM to reconstruct', assembly - keep),
-                        ('ASM to keep', keep), ('WMAKE / WLINK', linked)):
+                        ('ASM to keep', keep), ('WMAKE / WLINK', linked),
+                        ('Precompiled libraries', vendor)):
         rows.append(f'| {name} | **{100 * count / total:.3f}%** | `{bar(count)}` |')
     return '\n'.join(rows)
 

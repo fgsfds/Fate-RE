@@ -4,7 +4,7 @@ import json
 import struct
 from pathlib import Path
 
-from build_object_images import CODE_SIZE, DATA_SIZE, ROOT, build, digest
+from build_object_images import CODE_SIZE, DATA_SIZE, ROOT, add_code_option, build, digest
 from compare_exe import TARGET_SHA256
 from graphics_font_dependency import GRAPH_LIBRARY
 
@@ -117,14 +117,19 @@ if __name__ == '__main__':
                         help='Use pinned Watcom 10.0a MATH387R.LIB CODE members')
     parser.add_argument('--runtime-report', type=Path,
                         help='Write separate historical runtime attribution after a successful build')
+    add_code_option(parser)
     args = parser.parse_args()
+    if not args.precompiled_code and (args.runtime_library or args.historical_graphics_library
+                                      or args.historical_math_library):
+        parser.error('Cannot select historical library CODE with --no-precompiled-code')
     vendors = {kind: path.read_bytes() for kind, path in
                [('graphics', args.historical_graphics_library), ('math', args.historical_math_library)] if path}
     if args.runtime_report and not (args.runtime_library or vendors):
         parser.error('--runtime-report requires a historical library')
     order = json.loads((ROOT / 'tools/data/le-relocation-order.json').read_text(encoding='utf-8'))
     code, data = build(args.objects, args.binaries, args.graph_library.read_bytes(),
-                       args.runtime_library.read_bytes() if args.runtime_library else None, vendors)
+                       args.runtime_library.read_bytes() if args.runtime_library else None, vendors,
+                       precompiled_code=args.precompiled_code)
     executable = pack(code, data, args.stub_source.read_bytes(), order)
     if len(executable) != TARGET_SIZE:
         raise SystemExit(f'FATE.EXE size mismatch: expected {TARGET_SIZE}, got {len(executable)} bytes')

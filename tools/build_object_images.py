@@ -226,16 +226,23 @@ def data_images(objects, binaries, library):
         yield DATA_RAW + ds, payload
 
 
-def build(objects, binaries, library, runtime_library=None, vendor_libraries=None):
-    code = code_images(objects, binaries)
-    # The pinned GRAPH.LIB also supplies verified MetaWare CODE. Its DATA
-    # members are independently bound by data_images below.
-    vendor_libraries = {**(vendor_libraries or {}), 'graphics105': library}
-    vendor_libraries['emu387'] = (ROOT / 'tools/inputs/watcom/lib386/dos/EMU387.LIB').read_bytes()
-    # The optional older CRT replaces these selections when explicitly used.
-    if runtime_library is None:
-        vendor_libraries['clib105'] = (ROOT / 'tools/inputs/watcom/lib386/dos/CLIB3R.LIB').read_bytes()
-    if runtime_library is not None or vendor_libraries:
+def add_code_option(parser):
+    parser.add_argument('--no-precompiled-code', dest='precompiled_code', action='store_false',
+                        help='Use source assembly for library CODE. GRAPH.LIB still supplies font DATA.')
+
+
+def build(objects, binaries, library, runtime_library=None, vendor_libraries=None, *, precompiled_code=True):
+    if not precompiled_code:
+        if runtime_library is not None or vendor_libraries:
+            raise ValueError('Cannot select library CODE with --no-precompiled-code')
+        code = code_images(objects, binaries)
+    else:
+        # The optional older CRT replaces the bundled CRT selections.
+        directory = ROOT / 'tools/inputs/watcom/lib386/dos'
+        vendor_libraries = {**(vendor_libraries or {}), 'graphics105': library,
+                            'emu387': (directory / 'EMU387.LIB').read_bytes()}
+        if runtime_library is None:
+            vendor_libraries['clib105'] = (directory / 'CLIB3R.LIB').read_bytes()
         from historical_crt import bind_members, inventory, selected_ranges, RAW_BIAS
         import historical_vendor
         members = []
@@ -274,8 +281,10 @@ if __name__ == '__main__':
     parser.add_argument('binaries', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--graph-library', type=Path, default=ROOT / GRAPH_LIBRARY)
+    add_code_option(parser)
     args = parser.parse_args()
-    code, data = build(args.objects, args.binaries, args.graph_library.read_bytes())
+    code, data = build(args.objects, args.binaries, args.graph_library.read_bytes(),
+                       precompiled_code=args.precompiled_code)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'code.bin').write_bytes(code)
     (args.output / 'data.bin').write_bytes(data)

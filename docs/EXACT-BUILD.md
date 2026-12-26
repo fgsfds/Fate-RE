@@ -216,6 +216,26 @@ function below shows why the older compiler remains useful. The
 [Watcom 11 trials](WATCOM-105-RECOVERY.md#watcom-110c-comparison) are
 separate comparisons and do not run during ordinary development.
 
+## Watcom 10.5 without precompiled CODE
+
+After the default build, use the same C and NASM outputs to make an
+independent comparison with **0% precompiled CODE**. No 10.0a kit is
+required. Write the result separately to preserve the default receipt.
+
+```powershell
+$b = "work/ci-build"
+python tools/build_fate_exe.py $b "$b/asm" tools/inputs/demo/dos-stub.bin work/FATE-SOURCE.EXE --no-precompiled-code
+python tools/compare_exe.py "$b/FATE.EXE" work/FATE-SOURCE.EXE
+```
+
+This option also works with `tools/build_object_images.py`. It keeps
+every verified assembly owner in CODE and skips all library CODE
+selections. The same image size and SHA-256 checks apply. The C share
+stays the same. The bytes in the README's fifth row move to standalone
+assembly. The DOS/4G stub and GRAPH.LIB fonts are outside CODE and
+remain required. Omit the optional runtime, graphics and math library
+overrides for this comparison.
+
 ## Optional Watcom 10.0a modules
 
 To build a second exact executable, supply a local copy of the DOS Watcom
@@ -228,7 +248,13 @@ python tools/restore.py validate --build work/restoration-build --full --jobs 4 
 python tools/restore.py doctor --build work/restoration-build
 ```
 
-The bundled build remains at `work/restoration-build/FATE.EXE`.
+**Default (10.5)** remains at `work/restoration-build/FATE.EXE`.
+**Mixed (10.5 + 10.0a)** writes `work/restoration-build/wat100a/FATE.EXE`.
+It reuses the other 10.5 objects and the assembly fallbacks for the
+default build's precompiled CODE. Both builds use the same font data.
+The profiles describe two verified recipes. The exact compiler used
+for the original game remains unknown.
+
 The [module registry](../tools/build_watcom100a.py) selects complete C
 objects for a second link. Before reading the remaining inputs, it omits
 the previous C and assembly ranges covered by each complete function.
@@ -243,7 +269,7 @@ The tenth module, [nextpage](../src/engine/nextpage.c), contributes a
 [execution test](../tools/check_nextpage.py) covers 71 scenarios at the
 original and an alternate address. A second compilation instruments
 the Watcom inline helpers. The inventory rechecks the marker object
-and counts 387 inline bytes separately from 1,268 compiler-generated
+and counts 367 inline bytes separately from 1,288 compiler-generated
 bytes. Only the ordinary object is linked.
 
 The bundled compiler uses the same source for the display, guard and
@@ -251,7 +277,7 @@ index passes. It also keeps the earlier C implementations of parts of the
 pixel loops. The [fixture](../tools/check_nextpage.py) executes each full
 pass at two placements, checks the instruction boundaries and LE targets
 of all 40 new slices and the six table entries, and executes the final
-linked routine. The bundled build needs 119 inline bytes here.
+linked routine. The default build needs 96 inline bytes here.
 
 The eleventh module compiles [four geometry queries](../src/engine/hitscan.c)
 into one 6,413-byte object with 58 DATA references and six relative

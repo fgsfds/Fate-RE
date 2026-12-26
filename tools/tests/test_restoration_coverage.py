@@ -112,7 +112,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('391,239 instruction bytes', text)
         self.assertIn('19,000 standalone', text)
         self.assertIn('(21,000 bytes)', text)
-        self.assertIn('Precompiled libraries 0.241%', text)
+        self.assertIn('| Precompiled libraries | **0.241%** |', text)
+        self.assertIn('Precompiled libraries supply **1,000 CODE bytes**', text)
         self.assertIn('2,000 inline', text)
         self.assertIn('First (200), Second (800)', text)
         self.assertIn('500 bytes of font data outside CODE', text)
@@ -121,6 +122,40 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('source supplies the other 1,200 bytes', text)
         with self.assertRaisesRegex(ValueError, 'complete library'):
             restoration_coverage.readme_attribution_text(20000, [('First', 200)], 500, 199, (0, 0))
+
+    def test_optional_profile_includes_fallbacks_and_measured_inline_change(self):
+        class Module:
+            regions = (0, 1, 2)
+
+        with patch.dict(restoration_coverage.AUDIT, watcom100a_inline_delta=150), \
+             patch.object(restoration_coverage, 'WATCOM100A_MODULES', (Module(), Module())), \
+             patch.object(restoration_coverage, 'INLINE_BYTES', 2000):
+            text = restoration_coverage.readme_attribution_text(
+                20000, [('Library', 400)], 0, 400, (0, 0))
+        self.assertIn('Default (10.5)', text)
+        self.assertIn('Mixed (10.5 + 10.0a)', text)
+        self.assertIn('400 library bytes', text)
+        self.assertIn('150 more inline assembly bytes', text)
+        self.assertIn('6 functions in 2 complete units', text)
+        self.assertIn('22,150 assembly bytes (5.342%)', text)
+        self.assertIn('20,000 standalone', text)
+        self.assertIn('2,150 inline', text)
+        self.assertIn('0 CODE bytes (0%)', text)
+
+    def test_checkpoint_rejects_stale_assembly_counts_for_either_build(self):
+        import checkpoint_report
+
+        with patch.dict(restoration_coverage.AUDIT, standalone_assembly=100,
+                        inline_assembly=45, watcom100a_inline_delta=-2), \
+             patch.object(checkpoint_report, 'default_library_counts', return_value=([('Library', 7)], 7)):
+            for historical, counts in [(False, (93, 45, 138, 7)), (True, (100, 43, 143, 0))]:
+                keys = ('standalone', 'inline', 'combined', 'precompiled')
+                profile = {key: dict(bytes=n) for key, n in zip(keys, counts)}
+                checkpoint_report.check_profile(profile, historical)
+                for key in keys:
+                    with self.subTest(historical=historical, category=key), self.assertRaisesRegex(
+                            ValueError, 'historical' if historical else 'bundled'):
+                        checkpoint_report.check_profile(dict(profile, **{key: dict(bytes=99)}), historical)
 
     def test_initialized_counts_reject_nonpositive_or_fractional_spans(self):
         for size in (0, -1, 0.5, True):
@@ -143,7 +178,8 @@ class CoverageRendering(unittest.TestCase):
             self.assertRegex(bar, r'^`[█▏▎▍▌▋▊▉░]{24}`$')
         self.assertEqual(labels, [
             ('C', '**75.000%**'), ('ASM to reconstruct', '**5.800%**'),
-            ('ASM to keep', '**15.800%**'), ('WMAKE / WLINK', f'**{scope_bytes()[1] / 5000:.3f}%**')])
+            ('ASM to keep', '**15.800%**'), ('WMAKE / WLINK', f'**{scope_bytes()[1] / 5000:.3f}%**'),
+            ('Precompiled libraries', '**1.400%**')])
         self.assertIn('`' + '█' * 18 + '░' * 6 + '`', rows[0])
         for bad in (dict(unattributed=1), dict(preserved_assembly=-1),
                     dict(preserved_assembly=108001), dict(preserved_assembly=True)):
@@ -154,6 +190,19 @@ class CoverageRendering(unittest.TestCase):
         # Unmeasured code can never be credited to assembly.
         partial = dict(audit, compiler_instructions=374000, unattributed=1000)
         self.assertEqual(progress_table(partial, [('A', 7000)]).splitlines()[3:], rows[1:])
+
+    def test_progress_fifth_row_tracks_selected_code_and_can_reach_zero(self):
+        audit = dict(code_bytes=500000, compiler_instructions=460000,
+                     compiler_tables_and_alignment=5000, inline_assembly=10000,
+                     standalone_assembly=25000, unattributed=0, preserved_assembly=15000)
+        with_library = progress_table(audit, [('Archive', 2500)]).splitlines()[2:]
+        without = progress_table(audit, []).splitlines()[2:]
+        self.assertEqual(with_library[-1].split('|')[2].strip(), '**0.500%**')
+        self.assertEqual(without[-1], '| Precompiled libraries | **0.000%** | `' + chr(0x2591) * 24 + '` |')
+        self.assertIn('**3.500%**', with_library[1])
+        self.assertIn('**4.000%**', without[1])
+        for i in (0, 2, 3):
+            self.assertEqual(with_library[i], without[i])
 
     def test_assembly_plan_requires_original_evidence_and_excludes_default_libraries(self):
         kept = dict(region='CODE', implementation='inline assembly', bytes=7, historical_assembly=True)

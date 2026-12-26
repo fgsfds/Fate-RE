@@ -8,6 +8,7 @@
   "compiler_tables_and_alignment": 5331,
   "inline_assembly": 15057,
   "standalone_assembly": 20005,
+  "watcom100a_inline_delta": 1364,
   "preserved_assembly": 17373,
   "unattributed": 0,
   "measured_routines": 8179,

@@ -3,11 +3,11 @@ import argparse
 import json
 from pathlib import Path
 
-from code_attribution import assembly_bytes, assembly_plan
+from code_attribution import assembly_bytes, assembly_plan, default_library_counts
 from compare_exe import TARGET_SHA256
 from component_inventory import CODE, CODE_END, inventory
 from restoration_build import digest, write_json
-from restoration_coverage import AUDIT, initialized_bytes
+from restoration_coverage import AUDIT, ROOT, historical_assembly, initialized_bytes
 from restoration_diagram import scope_bytes, linked_sites, DEMO_CODE_SITES
 from validation_workflow import validation_inputs
 
@@ -22,6 +22,19 @@ def breakdown(counts, precompiled=0):
     parts = dict(compiler=counts['compiler instructions'], tables=counts['compiler table or alignment'])
     parts.update(assembly_bytes(standalone, inline, precompiled))
     return {name: dict(bytes=n, percent=round(n * 100 / total, 3)) for name, n in parts.items()}
+
+
+def check_profile(profile, historical):
+    """Check the README's assembly and library counts against measured ownership."""
+    standalone, inline = AUDIT['standalone_assembly'], AUDIT['inline_assembly']
+    if historical:
+        expected = historical_assembly(standalone, inline)
+    else:
+        selected, _ = default_library_counts(ROOT / 'tools/data')
+        expected = assembly_bytes(standalone, inline, sum(n for _, n in selected))
+    if any(profile[key]['bytes'] != count for key, count in expected.items()):
+        label = 'historical' if historical else 'bundled'
+        raise ValueError(f'Check {label} assembly and library counts in the attribution audit')
 
 
 def checkpoint(build, markers):
@@ -56,6 +69,7 @@ def checkpoint(build, markers):
                                               sum(data['selected_library_code'].values()))
         plan = assembly_plan(data['spans'])
         profile = summary['profiles'][name]
+        check_profile(profile, old)
         if (sum(plan.values()) != profile['combined']['bytes']
                 or not old and plan['keep'] != AUDIT['preserved_assembly']):
             raise ValueError('Assembly plan differs from the measured ownership inventory')
