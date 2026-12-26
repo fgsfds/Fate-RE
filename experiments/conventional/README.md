@@ -925,7 +925,7 @@ verification inputs.
 
 ## Linked stream and DOS file services
 
-`streams` links 35 restored CODE objects in [demo order](streams.rsp).
+`streams` links 37 restored CODE objects in [demo order](streams.rsp).
 The [stream input objects](../../docs/EXACT-BUILD.md#stream-input)
 call the same descriptor and buffer services as the other entries.
 The first eight objects reproduce 1,824 consecutive bytes starting at
@@ -935,11 +935,19 @@ at `0x6467b`. Several of these objects also supply small pieces of other
 routines in the exact build. Only complete source objects count here.
 
 The [link harness](iohost.c) supplies an empty main and temporary
-runtime state. Of the 100 calls and tail jumps, 92 resolve inside the
+runtime state. Of 108 calls and tail jumps, 100 resolve inside the
 restored objects. The other eight go to `sopen`, `malloc`, `free`, `memset`
-and `write` in CLIB3R. Both linkers select the same 36 library members.
-They can contain extra copies of some helpers and tables. The checker
-uses map-confirmed locations to distinguish the source contributions.
+and the stack overflow handler in CLIB3R. Both linkers select the same
+34 library members. The map identifies the source contributions even
+when the library supplies another copy of a helper or table.
+
+The complete [writer](../../src/runtime/write_descriptor.c) and
+[stack size query](../../src/runtime/stack_available.c) replace the
+`write` and `stack386` library members. The response file maps the
+overflow call to `__STKOVERFLOW_` from `stk386` and the stack limit to
+`__STACKLOW` from `crwd386`. Both aliases are checked against both maps.
+The original `stk386` entry at offset 57 from `0x67010` also gives the
+demo call target at `0x67049`.
 
 The [descriptor defaults](../../src/runtime/dos_descriptor_defaults.c)
 begin with a count and 20 mode words. WLINK resolves the final pointer
@@ -958,12 +966,10 @@ python experiments/conventional/check_streams.py $a $rekit --repeat $b --referen
 ```
 
 Add `-Watcom100a $kit` to both builds to compare historical links.
-Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 38
+Both trials keep WCC386 10.5 fixed. Fresh stages reproduced all 40
 objects and each executable. WLINK 10.5 emits 192 LE records and WLINK
-10.0 emits 191. Each record has a distinct site. Adding the complete
-`read` moved the four-byte field that previously crossed a page in the
-10.0 trial. The [post-link checks](check_streams.py) verify 4,452 CODE
-bytes, 57 public entries, 34 absolute references in
+10.0 emits 191. Each record has a distinct site. The [post-link checks](check_streams.py)
+verify 4,926 CODE bytes, 59 public entries, 35 absolute references in
 CODE and one pointer in 108 bytes of initialized DATA. The five-byte
 `close` transfer has multiple literal matches. Its destination identifies
 the jump to the restored descriptor close routine. The trial excludes

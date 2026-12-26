@@ -18,24 +18,23 @@ from verify_c_suite import GROUPS
 
 CODE = tuple('''
     openflag rtdoopen rtclose rtfread rtfclose rttmp rtdocls rtfwrite
-    rtlseek rtread clthunk asciiup stdwrap rtgetch rtflen
+    rtlseek rtread clthunk rtwrite asciiup stdwrap rtgetch rtflen
     asciilow errno alstream rtrecycl rtfseek strmbuf rawread
     rtfgetc pspsel rtflush cldesc rtfputc isatty doserrno iomode
-    erraddr rttell conread dwrite dosunlnk
+    rtstack erraddr rttell conread dwrite dosunlnk
 '''.split())
-# The exact build also reuses small sections of these two objects elsewhere.
-# Only the complete original routines are counted here.
-WHOLE = {'alstream': ('allocate_stream_',), 'dwrite': ('write_stream_descriptor_',)}
+# The exact build reuses part of alstream elsewhere. Count its original entry once.
+WHOLE = {'alstream': ('allocate_stream_',)}
 STORAGE = {'errvals': ('_dos_errno_values', 20, 0x38), 'dosdesc': ('_descriptor_defaults', 88, 0x4c)}
 DATA_SIGNATURE = 'b8bdd46b437655f587424a1fd5557cd492ffbbc8d9aebd33fa1f06576510ac86'
 CRT = tuple('''
-    open nfree write nmalloc set386 cstrt386 seterrno dosret umaskval iomode iob memalloc
-    heapmod stack386 stk386 grownear nmemneed __stos cmain386 inirt386 seg386 crwd386 errno stinit xmsg minreal
-    heapen sbrk386 amblksiz cinit ___argc exit initfile ioexit enterdb allocfp
+    stk386 crwd386 open nfree nmalloc set386 cstrt386 xmsg seterrno dosret umaskval iomode iob memalloc
+    heapmod grownear nmemneed __stos cmain386 inirt386 seg386 enterdb errno stinit minreal heapen
+    sbrk386 amblksiz cinit ___argc exit initfile ioexit allocfp
 '''.split())
 IMAGES = {
-    CLIB105: (11392, 192, '27de8e8911c0d5203cf5555a65b8e91eb474bcafe9bffc0be601e382fc65a57e'),
-    LEGACY: (10832, 191, '8478d29cfd56d7948bc70aa20d342362e7b4b3eb460ecde1890039f9ce44c6f1'),
+    CLIB105: (11392, 192, 'b0c197161c602a7eb54df6230eddb93154abd4dc6ec2210faed7b78333c61d55'),
+    LEGACY: (10832, 191, '8ee7ff25fc0ec8097287510d180171eb1f91d95ba55c4b0ef25ffdc1728fc974'),
 }
 
 
@@ -60,7 +59,8 @@ def candidates(stage, rekit, image, demo):
         units.remove('clthunk')
     else:
         units.append('iohost')
-        options = ['--wlink-map', stage / 'streams.map', '--require-clean-map']
+        options = ['--wlink-map', stage / 'streams.map', '--wlink-aliases', stage / 'streams.rsp',
+                   '--require-clean-map']
     proof = report(rekit, 'omf-candidates', image, *(stage / (u + '.obj') for u in units),
                    '--all-code', '--min-literal-bytes', '1', *options,
                    *(arg for u in STORAGE for arg in ('--with-data', '2', stage / (u + '.obj'))))
@@ -73,7 +73,12 @@ def candidates(stage, rekit, image, demo):
         link = proof['wlink_map']
         require(not link['unsupported_inputs'] and not link['diagnostics'] and
                 (link['supported_placements'], link['public_names'], link['referenced_names']) ==
-                (38, 60, 55), 'Incomplete stream map')
+                (40, 62, 58), 'Incomplete stream map')
+        aliases = [(row['alias'], row['target']['symbol'], row['target']['object'],
+                    row['target']['module'].split('(')[-1].rstrip(')'), row['verified'])
+                   for row in link['aliases']]
+        require(aliases == [('report_stack_overflow_', '__STKOVERFLOW_', 1, 'stk386', True),
+                            ('_stack_bottom', '__STACKLOW', 2, 'crwd386', True)], 'Wrong stack providers')
     return inputs
 
 
@@ -136,12 +141,13 @@ def check_image(stage, rekit, image, *, demo=False):
                         (not demo or base == DATA_OFFSETS[name]), f'Wrong data base for {name}')
                 fields[name].append(field['addend'])
     imports = {name: count for name, count in uses.items() if name not in entries}
-    require(imports == {'sopen_': 1, 'free_': 2, 'malloc_': 3, 'memset_': 1, 'write_': 1}, 'Wrong CRT imports')
+    require(imports == {'sopen_': 1, 'free_': 2, 'malloc_': 3, 'memset_': 1,
+                        'report_stack_overflow_': 1}, 'Wrong CRT imports')
     require(fields['_static_streams'] == [0, 520] and fields['_dos_errno_values'] == [-3] and
             fields['_descriptor_defaults'] == [0, 84, 84, 84, 84], 'Changed table access')
     result = dict(code=cursor - 0x10010, publics=len(entries), calls=sum(uses.values()),
                   absolute=sum(map(len, fields.values())))
-    require(result == dict(code=4452, publics=57, calls=100, absolute=34), 'Changed stream coverage')
+    require(result == dict(code=4926, publics=59, calls=108, absolute=35), 'Changed stream coverage')
     return result
 
 

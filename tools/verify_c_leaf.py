@@ -19555,6 +19555,7 @@ LEAF_CODE_SLICES.update({'player_entry_0_': ('player_motion_entry_', 0, 9, 1082)
 LEAVES['fread_'] = (0x85c38, 458)
 LEAVES['fwrite_'] = (0x85f44, 487)
 LEAVES['read_'] = (0x86bf7, 275)
+LEAVES['write_'] = (0x88097, 465)
 
 # Globals shared by the startup and destination loaders.
 DATA_OFFSETS.update({
@@ -21228,34 +21229,6 @@ LEAF_CODE_SLICES['probe_fpu_type_select_'] = ('choose_fpu_probe_type_', 0, 13, 1
 LEAF_CONTEXT_SUFFIXES['choose_fpu_probe_type_'] = b'\xc3'
 LEAF_CONTEXT_FIXUPS['choose_fpu_probe_type_'] = {7: ('init_fpu_callbacks_', True)}
 
-LEAVES['prepare_write_chunk_'] = (0x881fb, 7)
-
-LEAVES['prepare_write_tail_'] = (0x8822c, 8)
-
-LEAVES['prepare_write_cr_chunk_'] = (0x881a1, 7)
-LEAF_CODE_SLICES['prepare_write_cr_chunk_'] = ('prepare_write_chunk_', 0, 7, 7)
-
-LEAVES['prepare_write_copy_'] = (0x881dd, 12)
-
-LEAVES['insert_write_cr_load_'] = (0x88195, 3)
-LEAF_CODE_SLICES['insert_write_cr_load_'] = ('insert_write_cr_', 0, 3, 7)
-
-for _symbol, _raw, _lo, _hi in (
-    ('write_slots_counts_', 0x88172, 0, 6),
-    ('write_slots_source_load_', 0x88178, 6, 9),
-    ('write_slots_source_store_', 0x8817e, 9, 12),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('initialize_write_slots_', _lo, _hi, 12)
-
-for _symbol, _raw, _public, _size in (
-    ('write_mode_handle_', 0x880d4, 'prepare_write_chunk_', 7),
-    ('write_binary_handle_', 0x8810d, 'prepare_write_chunk_', 7),
-    ('write_loop_count_load_', 0x88181, 'reset_chunk_', 8),
-):
-    LEAVES[_symbol] = (_raw, 3)
-    LEAF_CODE_SLICES[_symbol] = (_public, 0, 3, _size)
-
 # Reuse the native heap-field accessors in the free-list unlink and scan paths.
 for _symbol, _raw, _public, _lo, _hi in (
     ('free_scan_allocation_count_', 0x8a6be, 'record_heap_allocation_', 1, 4),
@@ -21280,28 +21253,6 @@ LEAF_CONTEXT_SHA256['prepare_open_translation_'] = '9f91fe1a701f270fde624115f1de
 LEAF_CONTEXT_FIXUPS['prepare_open_translation_'] = {}
 LEAVES['prepare_open_translation_'] = (0x86b1d, 8)
 LEAF_CODE_SLICES['prepare_open_translation_'] = ('prepare_open_translation_', 0, 8, 8)
-
-# The binary partial-write path also stores the returned count.
-LEAF_CONTEXT_SHA256['record_partial_write_'] = '5c76c6eb4038dc81c8b56dd04d08b75441d684d43f169ff5e432bff3e0607e7b'
-LEAF_CONTEXT_FIXUPS['record_partial_write_'] = {6: ('set_errno_', True)}
-LEAVES['write_binary_partial_error_'] = (0x88130, 13)
-LEAF_CODE_SLICES['write_binary_partial_error_'] = ('record_partial_write_', 0, 13, 13)
-
-# Save the binary and tail write results in the active frame.
-LEAF_CONTEXT_SHA256['save_binary_result_'] = 'a6ce527d819cf84a757f5fb3338e297e4886e4cc3dfa633d149796f434f974ff'
-LEAF_CONTEXT_FIXUPS['save_binary_result_'] = {}
-for _symbol, _raw in (('write_binary_result_save_', 0x8811e), ('write_tail_result_save_', 0x8823c)):
-    LEAVES[_symbol] = (_raw, 5)
-    LEAF_CODE_SLICES[_symbol] = ('save_binary_result_', 0, 5, 5)
-
-# Save the text-write result and frame slot after each chunk flush.
-LEAF_CONTEXT_SHA256['save_text_result_'] = hashlib.sha256(bytes.fromhex('89c68945f0')).hexdigest()
-LEAF_CONTEXT_FIXUPS['save_text_result_'] = {}
-for _name, _raw in (('write_cr_result_save_', 0x881b0), ('write_chunk_result_save_', 0x8820a)):
-    for _suffix, _lo, _hi in (('frame_', 2, 5),):
-        _symbol = _name + _suffix
-        LEAVES[_symbol] = (_raw + _lo, _hi - _lo)
-        LEAF_CODE_SLICES[_symbol] = ('save_text_result_', _lo, _hi, 5)
 
 # The square-root special-value check uses the same native exponent comparison.
 LEAVES['sqrt_special_exponent_compare_'] = (0x9012f, 5)
@@ -21420,11 +21371,6 @@ LEAVES['strcat_prologue_'] = (0x85823, 7)
 LEAF_CODE_SLICES['strcat_prologue_'] = ('strcat_', 0, 7, 47)
 LEAVES['strcat_scan_copy_'] = (0x8582d, 15)
 LEAF_CODE_SLICES['strcat_scan_copy_'] = ('strcat_', 7, 22, 47)
-LEAVES['write_append_seek_'] = (0x880db, 22)
-LEAF_CODE_SLICES['write_append_seek_'] = ('write_stream_descriptor_', 0x1d, 0x33, 124)
-for _name, _raw, _end in (('write_chunk_flush_', 0x881a8, 0x55), ('write_full_flush_', 0x88202, 0x55), ('write_tail_flush_', 0x88234, 0x53)):
-    LEAVES[_name] = (_raw, _end - 0x4b)
-    LEAF_CODE_SLICES[_name] = ('write_stream_descriptor_', 0x4b, _end, 124)
 LEAVES['strcat_copy_pair_'] = (0x85842, 14)
 LEAF_CODE_SLICES['strcat_copy_pair_'] = ('strcat_', 24, 38, 47)
 LEAVES['strcat_restore_dest_'] = (0x85852, 1)
@@ -22541,19 +22487,6 @@ LEAF_CODE_SLICES['resize_failure_'] = ('resize_failure_', 0, 16, 17)
 LEAF_CONTEXT_SHA256['resize_failure_'] = 'da4f2cff1385268cd0beca05c6e417e07c17db29c9768a42db2b95911af56283'
 LEAF_CONTEXT_FIXUPS['resize_failure_'] = {1: ('get_errno_address_', True)}
 
-# Native cursor updates in the DOS text-write loop.
-LEAF_CONTEXT_SHA256['copy_write_byte_'] = '32c31a90e62ccc265aa8f19df53bea9145c35981622b551d6891d63fcf0fdd73'
-LEAF_CONTEXT_FIXUPS['copy_write_byte_'] = {0x16: ('check_source_', True)}
-FUNCTION_ADDRESSES['check_source_'] = 0x62b81
-for _symbol, _raw, _lo, _hi in (
-    ('write_loop_advance_', 0x881e9, 0, 4),
-    ('write_loop_save_source_', 0x881ed, 4, 7),
-    ('write_loop_increment_', 0x881f3, 0xe, 0xf),
-    ('write_loop_compare_', 0x881f7, 0x12, 0x14),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('copy_write_byte_', _lo, _hi, 26)
-
 # Stack bounds and selector comparisons in the shared stack-check frame.
 DATA_OFFSETS['_initial_stack_selector'] = 0x16c50
 LEAF_CONTEXT_SHA256['check_stack_space_'] = '025b79c7ab528e0547707201e9e51df244fccabfae7bbe03d037365471f1d039'
@@ -22600,21 +22533,6 @@ for _symbol, _raw, _public, _lo, _hi, _size in (
 ):
     LEAVES[_symbol] = (_raw, _hi - _lo)
     LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
-
-# Validate descriptor access before the DOS write frame.
-LEAF_CONTEXT_SHA256['writable_descriptor_mode_'] = '983cea548ff00263748075d285c903a19db54bc781d88d5778ee8d99c2902458'
-LEAF_CONTEXT_FIXUPS['writable_descriptor_mode_'] = {
-    1: ('get_io_mode_', True), 0xf: ('set_errno_', True),
-}
-for _symbol, _raw, _lo, _hi in (
-    ('write_mode_lookup_', 0x880a3, 0, 5),
-    ('write_mode_test_', 0x880ad, 5, 7),
-    ('write_mode_failure_', 0x880b1, 9, 0x18),
-    ('write_access_test_', 0x880c5, 0x19, 0x1b),
-    ('write_access_error_', 0x880c9, 0x1d, 0x22),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = ('writable_descriptor_mode_', _lo, _hi, 36)
 
 # Native instructions shared with the historical binary64 narrowing helper.
 LEAF_CONTEXT_SHA256['double_to_float_'] = 'c6bc16d48a7585dc2a70b9c919fbe33bb200f541c948a2d9d97b3985d5402cbd'
@@ -22670,27 +22588,6 @@ for _symbol, _raw, _public, _length, _size in (
 ):
     LEAVES[_symbol] = (_raw, _length)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, _length, _size)
-
-LEAVES['write_text_buffer_size_'] = (0x88155, 18)
-LEAF_CODE_SLICES['write_text_buffer_size_'] = ('text_write_buffer_size_', 0, 18, 19)
-LEAF_CONTEXT_SHA256['text_write_buffer_size_'] = 'e9f6c62f348caa36585ad407b5c1f4341e0fd00aad4bf59631cb5e01be1a65f0'
-LEAF_CONTEXT_FIXUPS['text_write_buffer_size_'] = {}
-
-for _public, _hash in (
-    ('align_write_buffer_', '16985cf3cf454c97ec950c63f36ccf7b74e2c278f023778566ccdc36822800a4'),
-    ('clear_write_count_', '7da8ea48463a7bfec783482b323dc93d622698e5e82f51edc777836b284d305d'),
-    ('clear_write_cursor_', 'c6f3ff3d47d676591a8edb018246e3af1bbdc2648576af29cb709ce1d2f30901'),
-):
-    LEAF_CONTEXT_SHA256[_public] = _hash
-    LEAF_CONTEXT_FIXUPS[_public] = {}
-for _symbol, _raw, _public, _lo, _hi, _size in (
-    ('write_align_address_', 0x88167, 'align_write_buffer_', 0, 3, 6),
-    ('write_align_mask_', 0x8816c, 'align_write_buffer_', 3, 5, 6),
-    ('write_zero_count_', 0x8816a, 'clear_write_count_', 0, 2, 3),
-    ('write_zero_cursor_', 0x8816e, 'clear_write_cursor_', 0, 2, 3),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
 
 # The x87 classification model tests the explicit significand bit in EBX.
 LEAVES['x87_explicit_bit_'] = (0x6a2ea + 0x25600 + 0x7a, 4)
@@ -22830,52 +22727,12 @@ for _raw, _field, _size in extended_field_placements():
     LEAF_CONTEXT_SHA256[_public] = _hash
     LEAF_CONTEXT_FIXUPS[_public] = {}
 
-# CRLF translation uses a compiler-generated byte comparison and store.
-for _public, _hash in (
-    ('append_write_carriage_return_', '05327edd3cff0a5b02d8fc4537f1ae057fe9b015ab9008dfbfbae9172c09a6bd'),
-    ('is_write_line_feed_', '7b749d449eae26fe144521a451b9fc1f5444ba57c427823ab3cee30d8edc1c45'),
-):
-    LEAF_CONTEXT_SHA256[_public] = _hash
-    LEAF_CONTEXT_FIXUPS[_public] = {}
-for _symbol, _raw, _public, _lo, _hi, _size in (
-    ('write_carriage_return_', 0x88198, 'append_write_carriage_return_', 0, 5, 6),
-    ('write_line_feed_test_', 0x88190, 'is_write_line_feed_', 0, 3, 12),
-):
-    LEAVES[_symbol] = (_raw, _hi - _lo)
-    LEAF_CODE_SLICES[_symbol] = (_public, _lo, _hi, _size)
-
-# The DOS text writer reports partial writes through the same errno call as
-# the descriptor writer. Verify the complete compiler context and its bindings.
 LEAF_CONTEXT_SHA256['write_stream_descriptor_'] = 'c6bc51c4eb8bed9aed93f6703ed21469bf9d67b418d1b23e4e554fec2dec63ba'
 LEAF_CONTEXT_FIXUPS['write_stream_descriptor_'] = {
     0x0f: ('get_io_mode_', True),
     0x3e: ('set_dos_errno_', True),
     0x6e: ('set_errno_', True),
 }
-for _symbol, _raw in (
-    ('write_cr_partial_error_', 0x881c1),
-    ('write_tail_partial_error_', 0x8824d),
-):
-    LEAVES[_symbol] = (_raw, 10)
-    LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', 0x68, 0x72, 124)
-
-# The buffered copy uses the native byte store before advancing the cursor.
-LEAF_CONTEXT_SHA256['append_write_byte_'] = '8af57a5e4245825d639e26d5f048af19d98b10b1f65e9eb6ef34a73c19592ea6'
-LEAF_CONTEXT_FIXUPS['append_write_byte_'] = {}
-LEAVES['write_buffer_byte_store_'] = (0x881f0, 3)
-LEAF_CODE_SLICES['write_buffer_byte_store_'] = ('append_write_byte_', 0, 3, 5)
-
-# The DOS descriptor writer tests the signed results of seek and write calls.
-for _symbol, _raw, _lo in (
-    ('write_seek_result_test_', 0x880f3, 0x34),
-    ('write_binary_result_test_', 0x88123, 0x59),
-    ('write_cr_result_test_', 0x881b5, 0x59),
-    ('write_full_result_test_', 0x8820f, 0x59),
-    ('write_tail_result_test_', 0x88241, 0x59),
-):
-    LEAVES[_symbol] = (_raw, 2)
-    LEAF_CODE_SLICES[_symbol] = ('write_stream_descriptor_', _lo, _lo + 2, 124)
-
 # Reuse the native slot-address calculation in additional x87 handlers.
 _X87_EXTRA_ADDRESSES = (
     (0x8d584, 'slot_address_ebx_'),
@@ -23028,7 +22885,6 @@ RENDER_NATIVE_SLICES = (
     ('line_step_up_97364_', 0x97364, 'dispatch_device_line_prefix_', 0x57, 0x5a, 184, 'gfxlpre'),
     ('line_step_down_97369_', 0x97369, 'dispatch_device_line_prefix_', 0x5c, 0x5f, 184, 'gfxlpre'),
     ('line_signed_argument_load_973ab_', 0x973ab, 'dispatch_device_line_prefix_', 0x88, 0x8c, 184, 'gfxlpre'),
-    ('dos_write_service_88116_', 557334, 'write_stream_descriptor_', 75, 77, 124, 'dwrite'),
     ('far_move_word_count_', 558868, 'memmove_', 34, 36, 76, 'rtmemmv'),
     ('text_glyph_saved_registers_', 0x94fa9, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
     ('extended_mode_saved_registers_', 0x95d75, 'configure_ega_text_font_', 0, 4, 149, 'stdrows'),
@@ -23486,14 +23342,6 @@ for _n, _raw in ((7, 0x985ec), (8, 0x98676), (10, 0x986d0), (12, 0x987e8)):
     LEAF_CONTEXT_FIXUPS[_public] = {}
     LEAVES[_symbol] = (_raw, 5)
     LEAF_CODE_SLICES[_symbol] = (_public, 0, 5, 6)
-
-
-
-LEAF_CONTEXT_FIXUPS['reset_chunk_'] = {}
-for _i, _raw in enumerate((0x881d5, 0x8821b)):
-    _symbol = f'write_chunk_reset_{_i}_'
-    LEAVES[_symbol] = (_raw, 8)
-    LEAF_CODE_SLICES[_symbol] = ('reset_chunk_', 0, 8, 8)
 
 
 # Watcom saves the row-copy registers and ES in the generated prologue.

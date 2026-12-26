@@ -135,6 +135,9 @@ rtlseek.obj : rtlseek.c
     $(CC) rtlseek.c /4r /s /bt=dos /fo=$@
 rtread.obj : rtread.c dosmode.h
 clthunk.obj : clthunk.c
+rtwrite.obj : rtwrite.c dosmode.h
+rtstack.obj : rtstack.c
+    $(CC) rtstack.c /4r /s /bt=dos /fo=$@
 asciiup.obj : asciiup.c
 stdwrap.obj : stdwrap.c rtstream.h
 asciilow.obj : asciilow.c
@@ -169,10 +172,10 @@ dosdesc.obj : dosdesc.c dosmode.h
     $(CC) dosdesc.c /4r /s /or /os /bt=dos /fo=$@
 
 streams.exe : openflag.obj rtdoopen.obj rtclose.obj rtfread.obj rtfclose.obj rttmp.obj rtdocls.obj rtfwrite.obj &
-              rtlseek.obj rtread.obj clthunk.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
+              rtlseek.obj rtread.obj clthunk.obj rtwrite.obj asciiup.obj stdwrap.obj rtgetch.obj rtflen.obj &
               asciilow.obj errno.obj alstream.obj rtrecycl.obj rtfseek.obj strmbuf.obj rawread.obj &
               rtfgetc.obj pspsel.obj rtflush.obj cldesc.obj rtfputc.obj isatty.obj doserrno.obj iomode.obj &
-              erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj &
+              rtstack.obj erraddr.obj rttell.obj conread.obj dwrite.obj dosunlnk.obj &
               iohost.obj errvals.obj dosdesc.obj streams.rsp
     $(LD) @streams.rsp
 

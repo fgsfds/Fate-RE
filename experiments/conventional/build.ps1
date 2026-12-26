@@ -503,10 +503,10 @@ if ($Target -in 'slopes', 'geometry') {
 }
 if ($Target -eq 'streams') {
     $orderedUnits = 'openflag', 'rtdoopen', 'rtclose', 'rtfread', 'rtfclose', 'rttmp', 'rtdocls', 'rtfwrite',
-                    'rtlseek', 'rtread', 'clthunk', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
+                    'rtlseek', 'rtread', 'clthunk', 'rtwrite', 'asciiup', 'stdwrap', 'rtgetch', 'rtflen',
                     'asciilow', 'errno', 'alstream', 'rtrecycl', 'rtfseek', 'strmbuf', 'rawread',
                     'rtfgetc', 'pspsel', 'rtflush', 'cldesc', 'rtfputc', 'isatty', 'doserrno', 'iomode',
-                    'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk',
+                    'rtstack', 'erraddr', 'rttell', 'conread', 'dwrite', 'dosunlnk',
                     'iohost', 'errvals', 'dosdesc'
     $sources = @{
         'src/runtime/parse_stdio_mode.c' = 'openflag.c'
@@ -520,6 +520,8 @@ if ($Target -eq 'streams') {
         'src/runtime/seek_dos_descriptor.c' = 'rtlseek.c'
         'src/runtime/read_descriptor.c' = 'rtread.c'
         'src/runtime/close_handle.c' = 'clthunk.c'
+        'src/runtime/write_descriptor.c' = 'rtwrite.c'
+        'src/runtime/stack_available.c' = 'rtstack.c'
         'src/runtime/ascii_uppercase.c' = 'asciiup.c'
         'src/runtime/stdio_helpers.c' = 'stdwrap.c'
         'src/runtime/ascii_lowercase.c' = 'asciilow.c'

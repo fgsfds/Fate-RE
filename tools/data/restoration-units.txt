@@ -98,6 +98,7 @@ runtime/getch rtgetch
 runtime/file_length rtflen
 runtime/dos_open_contexts openpart
 runtime/read_descriptor rtread
+runtime/write_descriptor rtwrite
 runtime/stdio_helpers stdwrap
 runtime/ascii_uppercase asciiup
 runtime/close_handle clthunk
@@ -1047,11 +1048,9 @@ runtime/adjust_break adjbrk /4r /s /or /bt=dos
 runtime/resize_page_preparation pageprep
 runtime/resize_limit_publication reslimit
 runtime/resize_failure resfail
-runtime/write_cursor_updates wrcopy
 runtime/stack_bounds stkbound
 runtime/report_stack_overflow ovrflow
 runtime/apply_open_mode openmode
-runtime/check_write_mode wrtmode
 runtime/digit_tables digittab
 runtime/fpu_constant_tables fpuctbl
 runtime/fpu_fraction_masks fpufrac
@@ -1081,7 +1080,6 @@ runtime/set_extended_indefinite setindef
 runtime/extended_fields extfld
 runtime/floor_extended flrext
 runtime/narrow_fields narfld
-runtime/write_buffer_size wrbufsz
 runtime/fpu_slot_addresses slotaddr /4r /s /ot /bt=dos
 runtime/integer_word_ops wordops /4r /s /or /bt=dos
 runtime/exponent_constants expbias /4r /s /or /bt=dos
@@ -1135,15 +1133,8 @@ runtime/graphics_rom_scan_step romstep
 
 runtime/graphics_adapter_results adapres
 
-runtime/write_chunk_reset wrreset
-runtime/write_chunk_prepare wrprep
-runtime/write_tail_prepare wrtail
-runtime/write_copy_prepare wrcprep
-runtime/write_carriage_return wrcr
-runtime/write_buffer_slots wrslots
 
 runtime/open_access_frame opnframe
-runtime/write_partial_result wrpart
 runtime/extended_bit_fields expbits /4r /s /or /os /bt=dos
 runtime/fp_word_constants fpwords /4r /s /or /os /bt=dos
 runtime/fp_constants fpconst /4r /s /or /os /bt=dos

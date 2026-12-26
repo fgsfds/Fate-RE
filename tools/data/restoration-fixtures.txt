@@ -96,7 +96,8 @@ check_wallmost_entry {exe} {build}/wallproj.obj | wallproj
 check_dos_search_status {exe} {build}/dossstat.obj | dossstat
 check_dos_dta_copy {exe} {build}/dosdta.obj | dosdta
 check_write_stream_descriptor {exe} {build}/dwrite.obj | dwrite
-check_write_buffer_size {build}/wrbufsz.obj | wrbufsz
+check_write_buffer_size {exe} {build}/rtwrite.obj | rtwrite
+check_dos_write {exe} {build}/rtwrite.obj | rtwrite
 check_initksqrt {exe} {build}/videoun.obj --initializer {build}/sqrtinit.obj | sqrtinit videoun
 check_krecip {exe} {build}/krecip.obj | krecip
 check_cansee_handoff {exe} {build} | vizporta tilecopy

@@ -120,6 +120,24 @@ Both paths discard the item count, even after earlier successful writes.
 A return of -1 preserves the descriptor error. The [whole-call tests](../tools/check_fwrite_items.py)
 model these outcomes along with text mode, allocation and buffer flushing.
 
+[rtwrite](../src/runtime/write_descriptor.c) supplies the entire 465-byte
+DOS descriptor writer with WCC386 10.5 and `/4r /s /or /bt=dos`. In text
+mode a CR can fill the buffer before the corresponding LF is consumed.
+After a short write, the result adds the bytes accepted by DOS in that
+chunk to the source count saved at the last successful flush. The
+[whole-call tests](../tools/check_dos_write.py) cover both buffer sizes,
+append seeks, stack exhaustion, short writes and errors.
+
+The compiler generates 428 bytes. The DOS seek, four writes and their
+carry conversions account for 32 inline bytes. The stack reservation and
+the direct save of ESP into the buffer slot account for five more.
+The ordinary pointer assignment with Watcom's dynamic allocation idiom
+used a temporary register. Controlled builds of that candidate yielded
+467 bytes under 10.5 and 484 under 10.0a. The older compiler retained
+the temporary and widened the mode and newline tests. Both controls
+used the same local mode union, omitting unrelated packed declarations
+that 10.0a rejects. These results describe that candidate alone.
+
 ## Choosing a compiler for a trial
 
 Use the compiler and flags already measured for the unit. Most probes

@@ -3863,6 +3863,8 @@ GROUPS = {
     **DESCRIPTOR_UNITS,
     'openpart': (220, ()),
     'rtread': (275, ('read_',)),
+    'rtwrite': (465, ('write_',)),
+    'dwrite': (124, ('write_stream_descriptor_',)),
     **{obj: (LEAVES[name][1], (name,)) for name, obj in SPRITE_PATH_OBJECTS.items()},
     **{unit: (75 * len(names), names) for unit, (_, names) in X87_POP_GROUPS.items()},
     **{unit: (sum(size for _, size in ops), tuple(f'x87_target_{op}_' for op, _ in ops))
@@ -4146,6 +4148,7 @@ GROUPS = {
 OBJECT_NAMES['fread_'] = 'rtfread'
 OBJECT_NAMES['fwrite_'] = 'rtfwrite'
 OBJECT_NAMES['read_'] = 'rtread'
+OBJECT_NAMES['write_'] = 'rtwrite'
 OBJECT_NAMES['interact_with_sector_sprites_'] = 'pickup'
 
 
@@ -5129,13 +5132,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['openpart'] = (
     ('apply_dos_access_mode_', 167),
     ('select_dos_translation_', 194),
 )
-GROUPS['dwrite'] = (124, ())
-OBJECT_NAMES.update(dict.fromkeys(('write_append_seek_', 'write_chunk_flush_', 'write_full_flush_', 'write_tail_flush_'), 'dwrite'))
-OBJECT_NAMES.update(dict.fromkeys(('write_binary_partial_error_', 'write_cr_partial_error_',
-                                   'write_tail_partial_error_', 'write_seek_result_test_',
-                                   'write_binary_result_test_', 'write_cr_result_test_',
-                                   'write_full_result_test_', 'write_tail_result_test_'), 'dwrite'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['dwrite'] = (('write_stream_descriptor_', 0),)
 
 COMPILER_GROUP_PUBLIC_LAYOUTS['strmore'] = (
     ('strncpy_', 0), ('format_integer_', 37), ('strncmp_', 64), ('strcat_', 105), ('copy_string_pair_', 152))
@@ -5404,10 +5400,6 @@ COMPILER_GROUP_PUBLIC_LAYOUTS['resfail'] = (('resize_failure_', 0),)
 
 OBJECT_NAMES['sbrk_entry_frame_'] = 'rtflen'
 OBJECT_NAMES.update(dict.fromkeys(('dos_resize_result_0_', 'dos_resize_result_1_'), 'cldesc'))
-GROUPS['wrcopy'] = (26, ('write_loop_advance_', 'write_loop_increment_', 'write_loop_compare_'))
-OBJECT_NAMES.update(dict.fromkeys(GROUPS['wrcopy'][1], 'wrcopy'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['wrcopy'] = (('copy_write_byte_', 0),)
-
 GROUPS['stkbound'] = (39, ('stack_check_bounds_', 'stack_check_selector_'))
 OBJECT_NAMES.update(dict.fromkeys(GROUPS['stkbound'][1], 'stkbound'))
 COMPILER_GROUP_PUBLIC_LAYOUTS['stkbound'] = (('check_stack_space_', 0),)
@@ -5424,11 +5416,6 @@ OBJECT_NAMES.update({
     'line_kernel_finish_': 'gfxlpre', 'text_rows_error_return_': 'stdrows',
     'text_rows_monitor_check_': 'stdrows', 'text_window_cursor_lookup_': 'txtout',
 })
-
-GROUPS['wrtmode'] = (36, ('write_mode_lookup_', 'write_mode_test_', 'write_mode_failure_',
-                                'write_access_test_', 'write_access_error_'))
-OBJECT_NAMES.update(dict.fromkeys(GROUPS['wrtmode'][1], 'wrtmode'))
-COMPILER_GROUP_PUBLIC_LAYOUTS['wrtmode'] = (('writable_descriptor_mode_', 0),)
 
 
 # The narrowing helper contributes independently verified native instructions.
@@ -5459,11 +5446,6 @@ OBJECT_NAMES.update(dict.fromkeys(('floor_save_', 'floor_save_ecx_', 'floor_save
 OBJECT_NAMES['floor_overflow_'] = 'flrext'
 OBJECT_NAMES.update(dict.fromkeys(('narrow_rebase_', 'narrow_merge_high_', 'narrow_result_',
                                    'narrow_infinity_', 'narrow_merge_infinity_'), 'narfld'))
-OBJECT_NAMES['write_text_buffer_size_'] = 'wrbufsz'
-OBJECT_NAMES.update(dict.fromkeys(('write_align_address_', 'write_align_mask_',
-                                   'write_zero_count_', 'write_zero_cursor_',
-                                   'write_carriage_return_', 'write_line_feed_test_',
-                                   'write_buffer_byte_store_'), 'wrbufsz'))
 
 OBJECT_NAMES.update(dict.fromkeys(('round_double_mask_setup_', 'round_double_increment_'), 'rnddbl'))
 
@@ -5660,30 +5642,6 @@ for _symbol in ('rom_scan_cursor_', 'rom_scan_advance_', 'rom_scan_second_'):
 for _n in (7, 8, 10, 12):
     OBJECT_NAMES[f'adapter_result_code_{_n}_'] = 'adapres'
 
-for _i in range(2):
-    OBJECT_NAMES[f'write_chunk_reset_{_i}_'] = 'wrreset'
-
-GROUPS['wrcopy'] = (26, GROUPS['wrcopy'][1] + ('write_loop_save_source_',))
-OBJECT_NAMES['write_loop_save_source_'] = 'wrcopy'
-
-OBJECT_NAMES['prepare_write_chunk_'] = 'wrprep'
-
-OBJECT_NAMES['prepare_write_tail_'] = 'wrtail'
-
-OBJECT_NAMES['prepare_write_cr_chunk_'] = 'wrprep'
-
-OBJECT_NAMES['prepare_write_copy_'] = 'wrcprep'
-
-OBJECT_NAMES['insert_write_cr_load_'] = 'wrcr'
-
-OBJECT_NAMES.update(dict.fromkeys(
-    ('write_slots_counts_', 'write_slots_source_load_', 'write_slots_source_store_'), 'wrslots'))
-
-OBJECT_NAMES.update({
-    'write_mode_handle_': 'wrprep', 'write_binary_handle_': 'wrprep',
-    'write_loop_count_load_': 'wrreset',
-})
-
 OBJECT_NAMES.update(dict.fromkeys(('free_scan_allocation_count_',), 'heapfld'))
 
 OBJECT_NAMES['apply_open_access_frame_'] = 'opnframe'
@@ -5696,11 +5654,6 @@ OBJECT_NAMES['open_translation_frame_'] = 'openpart'
 
 OBJECT_NAMES['prepare_open_translation_'] = 'opnframe'
 
-OBJECT_NAMES['write_binary_partial_error_'] = 'wrpart'
-
-OBJECT_NAMES.update(dict.fromkeys(('write_binary_result_save_', 'write_tail_result_save_'), 'wrpart'))
-OBJECT_NAMES.update(dict.fromkeys((name + part for name in ('write_cr_result_save_', 'write_chunk_result_save_')
-                                  for part in ('frame_',)), 'wrpart'))
 OBJECT_NAMES['sqrt_special_exponent_compare_'] = 'pksngl'
 
 

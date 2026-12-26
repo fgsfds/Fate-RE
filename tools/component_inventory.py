@@ -238,7 +238,6 @@ def instructions(row, markers):
             'scroll_frame_setup_': (),
             'scroll_text_count_test_': (),
             'scroll_graphics_count_test_': (),
-              'dos_write_service_88116_': (),
               'far_move_word_count_': (),
               'text_glyph_saved_registers_': (),
               'extended_mode_saved_registers_': (),

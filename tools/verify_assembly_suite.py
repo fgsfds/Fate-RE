@@ -603,7 +603,6 @@ ROUTINES = [
     ('far_memmove', 'runtime/dos_interrupt_wrappers.asm', 'dos_interrupt_wrappers.bin', 0x630ce, 98, {}),
     ('fill_byte_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62de0, 49, {}),
     ('fill_dword_pattern', 'runtime/runtime_text_and_fill.asm', 'runtime_text_and_fill.bin', 0x62e17, 108, {}),
-    ('write_', 'runtime/dos_write_and_convert.asm', 'dos_write_and_convert.bin', 0x62a97, 465, {}),
     ('sopen_', 'runtime/dos_file_open.asm', 'dos_file_open.bin', 0x6138c, 453, {0xee: 0x96ab0, 0x1a7: 0x9445d}),
     ('__MemAllocator', 'runtime/memallocator.asm', 'memallocator.bin', 0x64f9e, 168, {}),
     ('__MemFree', 'runtime/memallocator.asm', 'memallocator.bin', 0x65046, 267, {}),
@@ -1177,7 +1176,6 @@ GROUP_SLICES = {
     'fill_alignment': (67, 676),
     'fill_dword_pattern': (73, 676),
 
-    'write_': (0, 766),
 
 
 
@@ -1847,7 +1845,6 @@ _split_assembly_c_slices('execute_graphics_line_kernel',
                           ((194, 212), (270, 288), (375, 393)), 'copy')
 
 _split_assembly_c_slices('strcat_', ((0, 7), (7, 10), (10, 25), (31, 45), (47, 48), (48, 49), (49, 55)), 'intrinsic')
-_split_assembly_c_slices('write_', ((0x44, 0x5a), (0x111, 0x11b), (0x16b, 0x175), (0x19d, 0x1a5)), 'append_seek')
 _split_assembly_c_slices('sopen_', ((0xc, 0x14), (0x18, 0x1d), (0x27, 0x29), (0x29, 0x2b), (0x2b, 0x30), (0x30, 0x38), (0x3c, 0x3e), (0x40, 0x42), (0x4b, 0x4e), (0x54, 0x57), (0x59, 0x62), (0x6b, 0x84), (0x92, 0x94), (0x94, 0x96), (0x96, 0x98), (0x98, 0x9e), (0xa6, 0xb0), (0xe3, 0xfd), (0xfd, 0xff), (0xff, 0x105), (0x105, 0x107), (0x107, 0x10d), (0x119, 0x121), (0x130, 0x132), (0x134, 0x13c), (0x148, 0x14a), (0x156, 0x168), (0x172, 0x175), (0x17b, 0x17e), (0x184, 0x187), (0x191, 0x193), (0x197, 0x199), (0x199, 0x1a5), (0x1a5, 0x1b1), (0x1b1, 0x1b3)), 'default_mode', {0xee: 0x96ab0, 0x1a7: 0x9445d})
 _split_assembly_c_slices('strcpy_', ((0, 28),), 'copy')
 _split_assembly_c_slices('__MemFree', ((0xa, 0x23), (0x23, 0x42), (0x42, 0x68), (0x6a, 0x71), (0x71, 0x78), (0x85, 0x9d), (0x9d, 0xa7), (0xa7, 0xbe), (0xbe, 0xdd), (0xdd, 0xee), (0xee, 0x106)), 'update')
@@ -2235,14 +2232,6 @@ _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_break.asm'
 _split_assembly_c_slices(_row[0], ((0x6b08f - _row[3], 0x6b09f - _row[3]),),
                          'resize_error')
 
-_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-            and row[3] <= 0x62be9 and 0x62bf9 <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], (
-    (0x62be9 - _row[3], 0x62bed - _row[3]),
-    (0x62bf3 - _row[3], 0x62bf4 - _row[3]),
-    (0x62bf7 - _row[3], 0x62bf9 - _row[3]),
-), 'write_cursor')
-
 _row = next(row for row in ROUTINES if row[0] == 'check_stack_space')
 _split_assembly_c_slices(_row[0], ((6, 14), (0x14, 0x1b)), 'stack_bounds',
                          {0xa: 0x9447c, 0x17: 0x96c50})
@@ -2266,12 +2255,6 @@ for _start, _end, _source in (
              if _start <= _row[3] + site and _row[3] + site + 4 <= _end}
     _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),),
                              'additional_context', _refs)
-
-for _start, _end in ((0x62aa3, 0x62aa8), (0x62aad, 0x62aaf), (0x62ab1, 0x62ac0),
-                     (0x62ac5, 0x62ac7), (0x62ac9, 0x62ace)):
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-                and row[3] <= _start and _end <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'write_mode_check')
 
 # Native C implements these individual operations in double_to_float.
 _split_assembly_c_slices('double_to_float',
@@ -2336,39 +2319,6 @@ for _raw, _fields in LOAD_GROUPS:
         _cuts.append((_pos, _pos + _length))
         _pos += _length
     _split_assembly_c_slices(_row[0], _cuts, 'field_reads')
-
-_write_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-                  and row[3] <= 0x62b55 and 0x62b67 <= row[3] + row[4])
-_split_assembly_c_slices(_write_row[0],
-                         ((0x62b55 - _write_row[3], 0x62b67 - _write_row[3]),), 'buffer_size')
-_write_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-                  and row[3] <= 0x62b67 and 0x62b70 <= row[3] + row[4])
-_split_assembly_c_slices(_write_row[0],
-    tuple((0x62b67 + lo - _write_row[3], 0x62b67 + hi - _write_row[3])
-          for lo, hi in ((0, 3), (3, 5), (5, 7), (7, 9))), 'buffer_setup')
-
-# Translate LF and insert CR using the compiled text-write helpers.
-for _start, _end in ((0x62b90, 0x62b93), (0x62b98, 0x62b9d)):
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-                and row[3] <= _start and _end <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _end - _row[3]),), 'crlf')
-
-# Reuse the descriptor writer's verified errno call on each partial write.
-for _start in (0x62b30, 0x62bc1, 0x62c4d):
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-                and row[3] <= _start and _start + 10 <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + 10 - _row[3]),), 'partial_error')
-
-# The ordinary byte store is compiled separately from the cursor increment.
-_row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-            and row[3] <= 0x62bf0 and 0x62bf3 <= row[3] + row[4])
-_split_assembly_c_slices(_row[0], ((0x62bf0 - _row[3], 0x62bf3 - _row[3]),), 'byte_store')
-
-# The same signed-result tests guard the seek and write error paths.
-for _start in (0x62af3, 0x62b23, 0x62bb5, 0x62c0f, 0x62c41):
-    _row = next(row for row in ROUTINES if row[1] == 'runtime/dos_write_and_convert.asm'
-                and row[3] <= _start and _start + 2 <= row[3] + row[4])
-    _split_assembly_c_slices(_row[0], ((_start - _row[3], _start + 2 - _row[3]),), 'result_test')
 
 from verify_c_leaf import X87_ADDRESS_PLACEMENTS
 SPLIT_ENTRY_POINTS = {}
@@ -2701,73 +2651,6 @@ for _raw in (0x985ec, 0x98676, 0x986d0, 0x987e8):
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'adapter_result_' + format(_raw, 'x'))
 
-# DOS text-write chunk cursor reset.
-for _raw in (0x881d5, 0x8821b):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 8 <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + 8),), 'write_reset_' + format(_raw, 'x'))
-
-# DOS text-write source cursor saved by the compiled loop.
-_address = 0x881ed - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'write_source_cursor')
-
-# DOS text-write flush arguments.
-_address = 0x881fb - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 7),), 'write_chunk_prepare')
-
-# DOS text-write tail arguments.
-_address = 0x8822c - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 8 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 8),), 'write_tail_prepare')
-
-# Reuse the same argument setup when flushing after a carriage return.
-_address = 0x881a1 - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 7 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 7),), 'write_cr_chunk_prepare')
-
-# DOS text-write copy cursor loads.
-_address = 0x881dd - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 12 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 12),), 'write_copy_prepare')
-
-# Insert a carriage return in the text output buffer.
-for _raw, _size in ((0x88195, 3),):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'write_insert_cr_' + format(_raw, 'x'))
-
-# DOS text-write frame slot initialization.
-for _raw, _size in ((0x88172, 6), (0x88178, 3), (0x8817e, 3)):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + _size <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + _size),), 'write_slots_' + format(_raw, 'x'))
-
-# Reuse matching text-write frame loads in the other paths.
-for _raw in (0x880d4, 0x8810d, 0x88181):
-    _address = _raw - 0x25600
-    _row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-    _start = _address - _row[3]
-    SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-    _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'write_frame_load_' + format(_raw, 'x'))
-
 # Reuse the allocator's C field accessors in the free-list path.
 for _raw in (0x8a6be,):
     _address = _raw - 0x25600
@@ -2775,29 +2658,6 @@ for _raw in (0x8a6be,):
     _start = _address - _row[3]
     SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
     _split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'free_heap_field_' + format(_raw, 'x'))
-
-# The binary partial-write result is saved by C.
-_address = 0x8813a - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 3 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 3),), 'partial_write_count')
-
-# Preserve the surrounding binary-write instructions.
-_address = 0x8811e - 0x25600
-_row = next(row for row in ROUTINES if row[3] <= _address and _address + 5 <= row[3] + row[4])
-_start = _address - _row[3]
-SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-_split_assembly_c_slices(_row[0], ((_start, _start + 5),), 'binary_write_result')
-
-# The two text-write chunk results are compiled from C.
-for _raw in (0x881b0, 0x8820a):
-    for _lo, _hi in ((2, 5),):
-        _address = _raw - 0x25600 + _lo
-        _row = next(row for row in ROUTINES if row[3] <= _address and _address + _hi - _lo <= row[3] + row[4])
-        _start = _address - _row[3]
-        SPLIT_ENTRY_POINTS.setdefault(_row[0], _row[3])
-        _split_assembly_c_slices(_row[0], ((_start, _start + _hi - _lo),), 'text_result_' + format(_raw, 'x'))
 
 _address = 0x9012f - 0x25600
 _row = next(row for row in ROUTINES if row[3] <= _address and _address + 5 <= row[3] + row[4])

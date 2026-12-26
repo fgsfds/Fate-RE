@@ -122,6 +122,36 @@ def check_retired_transfer(source, transfer, owners):
         raise ValueError('Retired source lacks a complete measured replacement')
 
 
+def public_sites(ranges, size):
+    result = set()
+    end = 0
+    for a, b in ranges:
+        if not end <= a < b <= size:
+            raise ValueError('Consolidated inline range outside public or overlapping')
+        result.update(range(a, b))
+        end = b
+    return result
+
+
+def check_standalone_inline(transfer, rows):
+    """Only previously standalone bytes may become new inline instructions."""
+    total = gain = 0
+    for row in rows:
+        size = row['bytes']
+        standalone = public_sites(row.get('previous_standalone_ranges', ()), size)
+        before = public_sites(row.get('previous_inline_ranges', ()), size)
+        after = public_sites(row['inline_offsets'], size)
+        moved = public_sites(row.get('standalone_to_inline_ranges', ()), size)
+        if (standalone & before or not moved <= standalone or after != before | moved
+                or len(after) != row['inline_bytes'] or row.get('transferred_ranges')):
+            raise ValueError('Changed standalone and inline byte ownership')
+        total += len(standalone)
+        gain += len(standalone - moved)
+    if (total != transfer['previous_standalone_bytes'] or gain != transfer['net_compiler_bytes']
+            or transfer.get('previous_inline_transferred', 0)):
+        raise ValueError('Incorrect standalone transfer totals')
+
+
 def check_consolidated_public(changes, row):
     """Keep a retired one-public C unit's measurement chain attached to its new owner."""
     prior = next((item for item in reversed(changes) if item.get('kind') != 'header_revision'), {})
@@ -140,14 +170,7 @@ def check_consolidated_public(changes, row):
     # the original hardware macros requires full public evidence in the
     # historical engine. Equal totals could conceal unrelated changes.
     def sites(ranges):
-        result = set()
-        end = 0
-        for a, b in ranges:
-            if not end <= a < b <= row['bytes']:
-                raise ValueError('Consolidated inline range outside public or overlapping')
-            result.update(range(a, b))
-            end = b
-        return result
+        return public_sites(ranges, row['bytes'])
 
     before = sites(prior.get('inline_offsets', ()))
     current = sites(row.get('inline_offsets', ()))
@@ -208,6 +231,8 @@ def read_attribution_audit():
         rows = transfer.get('transfers', [transfer])
         if not rows:
             raise ValueError('Empty standalone transfer evidence')
+        if any('standalone_to_inline_ranges' in row or 'previous_standalone_ranges' in row for row in rows):
+            check_standalone_inline(transfer, rows)
         for row in rows:
             if (row['compiler_bytes'] + row['inline_bytes'] != row['bytes']
                     or sum(b-a for a, b in row['inline_offsets']) != row['inline_bytes']):

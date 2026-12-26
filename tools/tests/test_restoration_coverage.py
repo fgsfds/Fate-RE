@@ -17,6 +17,23 @@ from restoration_coverage import (START, END, ATTR_START, ATTR_END, attribution_
 
 
 class CoverageRendering(unittest.TestCase):
+    def test_new_inline_sites_only_replace_standalone_code(self):
+        check = restoration_coverage.check_standalone_inline
+        transfer = dict(previous_standalone_bytes=6, net_compiler_bytes=4)
+        row = dict(bytes=16, previous_standalone_ranges=[[1, 5], [8, 10]],
+                   previous_inline_ranges=[[12, 14]], standalone_to_inline_ranges=[[2, 4]],
+                   inline_offsets=[[2, 4], [12, 14]], inline_bytes=4)
+        check(transfer, [row])
+        for change in (dict(standalone_to_inline_ranges=[[3, 5]]),
+                       dict(previous_standalone_ranges=[[4, 8], [8, 10]]),
+                       dict(previous_inline_ranges=[[11, 13]]),
+                       dict(inline_offsets=[[2, 4], [13, 15]]),
+                       dict(previous_standalone_ranges=[[1, 5], [4, 6]])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                check(transfer, [dict(row, **change)])
+        with self.assertRaises(ValueError):
+            check(dict(transfer, net_compiler_bytes=6), [row])
+
     def test_retired_source_requires_all_slices_in_one_whole_measured_owner(self):
         verify = restoration_coverage.check_retired_transfer
         source = 'previous.c'
@@ -115,8 +132,8 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('2.000%', labels)
         self.assertIn('21,000 B', labels)
         self.assertIn('7,000 bytes', labels)
-        self.assertIn('17,844 / 22,549', labels)
-        self.assertIn('79.134%', labels)
+        self.assertIn('17,845 / 22,549', labels)
+        self.assertIn('79.139%', labels)
         self.assertNotIn('Unclassified', labels)
         with self.assertRaises(ValueError):
             progress_svg(audit, [('Oversized', 28001)])
@@ -256,8 +273,8 @@ class CoverageRendering(unittest.TestCase):
         playback = (0x2eeae - 0x2e350) + (0x60304 - 0x602ca)
         scripts = (0x1e91a - 0x1e41d) + 2 + (0x26a2a - 0x26749) + (0x27a8c - 0x276e5) + 308
         scripts += (0x134c2 - 0x13115) + (0x13860 - 0x136af) + (0x14897 - 0x13d9f)
-        streams = (0x60b2b - 0x6040b) + (0x6170a - 0x615b6) + 5 + 14 + 52 + 29 + 61
-        streams += (0x64cfb - 0x6467b) + (0x657ed - 0x656f3) + 12 + 17 + 29 + 124 + 31
+        streams = (0x60b2b - 0x6040b) + (0x6170a - 0x615b6) + 5 + 465 + 14 + 52 + 29 + 61
+        streams += (0x64cfb - 0x6467b) + (0x657ed - 0x656f3) + 9 + 12 + 17 + 29 + 124 + 31
         self.assertEqual(linked, streams + scripts + playback + other_links + collision - 823 +
                          13259 + 1886 + geometry + renderer +
                          startup + frontend + menus + network + 5055 + drawing + updates + slots + hmi + multiplayer)
@@ -265,8 +282,8 @@ class CoverageRendering(unittest.TestCase):
         details = trial_details(414639)
         self.assertIn(f'{linked:,} of those bytes', details)
         self.assertIn(f'{compiled:,} distinct CODE bytes', details)
-        self.assertIn('74.435%).\nWLINK placed', details)
-        self.assertIn('74.435% of demo CODE', details)
+        self.assertIn('74.549%).\nWLINK placed', details)
+        self.assertIn('74.549% of demo CODE', details)
         self.assertIn('| Map editor | WLINK | 6,596 | 124 |', details)
         self.assertIn('| Board actors, sequences and crushers | WLINK | 54,755 | 4,719 |', details)
         self.assertIn('| Movement and collision queries | WLINK | 18,543 | 324 |', details)
@@ -278,10 +295,10 @@ class CoverageRendering(unittest.TestCase):
         self.assertIn('| HMI drivers, timers and sampled audio | WLINK | 14,188 | 476 |', details)
         self.assertIn('| Playback, spawn, teleport, ripples and RNG | WLINK | 2,968 | 137 |', details)
         self.assertIn('| Level scripts and gameplay | WLINK | 7,441 | 532 |', details)
-        self.assertIn('| Stream and DOS file services | WLINK | 4,452 | 34 |', details)
+        self.assertIn('| Stream and DOS file services | WLINK | 4,926 | 35 |', details)
         self.assertIn('| Multiplayer gameplay and input | WLINK | 14,211 | 836 |', details)
-        self.assertIn('17,844 of 22,549 unique LE relocation', details)
-        self.assertIn('sites in demo CODE (79.134%)', details)
+        self.assertIn('17,845 of 22,549 unique LE relocation', details)
+        self.assertIn('sites in demo CODE (79.139%)', details)
         self.assertIn('| Cache, networking and DPMI | WLINK | 11,891 | 709 |', details)
         self.assertIn('| Presentation, sound and settings | WLINK | 12,888 | 576 |', details)
         self.assertIn('| Startup and gameplay | WLINK | 4,497 | 274 |', details)
